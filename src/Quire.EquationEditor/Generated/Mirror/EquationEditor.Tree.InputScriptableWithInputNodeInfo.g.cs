@@ -11,57 +11,13 @@ namespace Quire.EquationEditor.Tree;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.InputScriptableWithInputNodeInfo, Ptc.EquationEditor")]
 public partial class InputScriptableWithInputNodeInfo : global::Quire.EquationEditor.Tree.MatrixNodeInfo, global::Quire.EquationEditor.Tree.IInputScriptableWithInputNodeInfo, global::Quire.EquationEditor.Tree.IInputControlNodeInfo, global::Quire.EquationEditor.Tree.INodeInfoNotifyModel, global::Quire.EquationEditor.Tree.INodeInfo, global::System.ICloneable, global::Quire.EquationEditor.Tree.IReadOnlyAbstract
 {
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("a")]
-    private object a__;
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsInputsAreaShown { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsInputsExists { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.IInputControlDataCalculatedValue Value { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string ValueSExpression { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Controls.Core.InputControlTypes InputControlType { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public InputScriptableWithInputNodeInfo() { }
-    [global::Quire.Mirror.MirrorStub]
-    public InputScriptableWithInputNodeInfo(global::Quire.EquationEditor.Tree.IInputControlNodeInfo other) { }
-    [global::Quire.Mirror.MirrorStub]
-    public InputScriptableWithInputNodeInfo(string mathNodeName, global::Quire.Controls.Core.InputControlTypes inputControlType) { }
-    [global::Quire.Mirror.MirrorStub]
-    public InputScriptableWithInputNodeInfo(global::Quire.EquationEditor.Tree.IInputControlData data) { }
-    [global::Quire.Mirror.MirrorStub]
-    public InputScriptableWithInputNodeInfo(global::Quire.EquationEditor.Tree.IInputControlDataCalculatedValue value, global::Quire.TableSize size, int origin, global::Quire.TableCoordinate offset, global::Quire.TableSize totalSize, bool isInResult, bool showResultMatrixIndices) { }
-    [global::Quire.Mirror.MirrorStub]
-    public override global::Quire.EquationEditor.Tree.MatrixNodeInfo Clone() => base.Clone();
-    [global::Quire.Mirror.MirrorStub]
-    private object[] a(global::Quire.EquationEditor.Tree.InputScriptableControlDataWithInputs A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void NotifyValueChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.InputScriptableWithInputNodeInfo+a, Ptc.EquationEditor")]
     private sealed partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Tree.InputScriptableWithInputNodeInfo a__;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.IInputControlDataCalculatedValue b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.InputScriptableWithInputNodeInfo+b, Ptc.EquationEditor")]
     private sealed partial class b_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public object a_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.InputScriptableWithInputNodeInfo.a_ b;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }
