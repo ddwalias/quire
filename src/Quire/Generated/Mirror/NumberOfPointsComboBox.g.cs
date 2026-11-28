@@ -11,14 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.NumberOfPointsComboBox, MathcadPrime")]
 public partial class NumberOfPointsComboBox : global::System.Windows.Controls.ComboBox, global::System.ComponentModel.IDataErrorInfo
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty SelectedTracesNumOfPointsProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private static bool _handleSelection;
-    [global::Quire.Mirror.MirrorStub]
-    private int _minimumValidValue;
-    [global::Quire.Mirror.MirrorStub]
-    private int _maximumValidValue;
-    [global::Quire.Mirror.MirrorStub]
-    public NumberOfPointsComboBox() { }
 }

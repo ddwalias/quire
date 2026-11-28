@@ -159,4 +159,17 @@ public partial class NumberOfPointsComboBox
             _maximumValidValue = int.Parse(source.ElementAt(source.Count() - 1));
         }
     }
+    public static readonly DependencyProperty SelectedTracesNumOfPointsProperty;
+
+    private static bool _handleSelection;
+
+    private int _minimumValidValue;
+
+    private int _maximumValidValue;
+
+    static NumberOfPointsComboBox()
+    {
+        SelectedTracesNumOfPointsProperty = PlotControlBase.SelectedTracesNumOfPointsProperty.AddOwner(typeof(NumberOfPointsComboBox), new PropertyMetadata(PlotControlBase.SelectedTracesNumOfPointsProperty.DefaultMetadata.DefaultValue, (PropertyChangedCallback)HandleSelectedTracesNumOfPointsChanged));
+    }
+
 }

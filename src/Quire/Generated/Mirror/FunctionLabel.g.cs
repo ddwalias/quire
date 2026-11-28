@@ -11,14 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.FunctionLabel, MathcadPrime")]
 public partial class FunctionLabel : global::System.Windows.Controls.Label, global::System.Windows.Input.ICommandSource
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.RoutedEvent ItemCommandExecutedEvent;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty CommandProperty;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty CommandParameterProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Type TypeOfThis;
-    [global::Quire.Mirror.MirrorStub]
-    private void ExecuteCommandWithParameter() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

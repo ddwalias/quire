@@ -113,4 +113,38 @@ public partial class FunctionLabel
     {
         UpdateCanExecute();
     }
+    public static RoutedEvent ItemCommandExecutedEvent;
+
+    public static readonly DependencyProperty CommandProperty;
+
+    public static readonly DependencyProperty CommandParameterProperty;
+
+    private static readonly Type TypeOfThis;
+
+    private void ExecuteCommandWithParameter()
+    {
+        if (DebugTools.AssertNotNull(Command, null).Failed)
+        {
+            return;
+        }
+        bool executed = true;
+        switch (Command)
+        {
+            case RoutedCommand routedCommand:
+                routedCommand.Execute(CommandParameter, null);
+                break;
+            case UIFunctionalityCommandWrapper wrapper:
+                wrapper.Execute(CommandParameter, out executed);
+                break;
+            default:
+                Command.Execute(CommandParameter);
+                break;
+        }
+
+        if (executed)
+        {
+            RaiseEvent(new RoutedEventArgs(ItemCommandExecutedEvent));
+        }
+    }
+
 }

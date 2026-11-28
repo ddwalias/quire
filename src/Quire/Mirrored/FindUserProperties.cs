@@ -80,4 +80,20 @@ public partial class FindUserProperties
         DebugTools.DevAssert(d != null && d is FindUserProperties, null);
         (d as FindUserProperties).Status = FindReplaceStatus.Empty;
     }
+    public static readonly DependencyProperty OptionsProperty = DependencyProperty.Register("Options", typeof(FindOptions), typeof(FindUserProperties), (PropertyMetadata)new FrameworkPropertyMetadata((object)(FindOptions.FindInMath | FindOptions.FindInText), (PropertyChangedCallback)OnOptionsChanged));
+
+    public static readonly DependencyProperty StatusProperty = DependencyProperty.Register("Status", typeof(FindReplaceStatus), typeof(FindUserProperties), (PropertyMetadata)new FrameworkPropertyMetadata((object)FindReplaceStatus.Empty));
+
+    public static readonly DependencyProperty SearchTextProperty = DependencyProperty.Register("FindText", typeof(string), typeof(FindUserProperties), (PropertyMetadata)new FrameworkPropertyMetadata(OnFindTextChanged));
+
+    public static readonly DependencyProperty ReplaceTextProperty = DependencyProperty.Register("ReplaceText", typeof(string), typeof(FindUserProperties), (PropertyMetadata)new FrameworkPropertyMetadata((object)""));
+
+    public static readonly DependencyProperty FindTextSubscriptPositionsProperty = DependencyProperty.Register("FindTextSubscriptPositions", typeof(List<Pair<int, int>>), typeof(FindUserProperties), (PropertyMetadata)new FrameworkPropertyMetadata(null));
+
+    public static readonly DependencyProperty ReplaceTextSubscriptPositionsProperty = DependencyProperty.Register("ReplaceTextSubscriptPositions", typeof(List<Pair<int, int>>), typeof(FindUserProperties), (PropertyMetadata)new FrameworkPropertyMetadata(null));
+
+    public static readonly DependencyProperty FindReplaceIsActiveProperty = DependencyProperty.Register("FindReplaceIsActive", typeof(bool), typeof(FindUserProperties), (PropertyMetadata)new FrameworkPropertyMetadata((object)false));
+
+    public static readonly DependencyProperty IsSubscriptAndActiveProperty = DependencyProperty.Register("IsSubscriptAndActive", typeof(bool), typeof(FindUserProperties), (PropertyMetadata)new FrameworkPropertyMetadata((object)false));
+
 }

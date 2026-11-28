@@ -1,6 +1,11 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
+using System.Linq;
+using DevComponents.WpfRibbon;
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,11 +25,17 @@ namespace Quire;
 public partial class FunctionBrowser
 {
     public static Type _typeOfthis = typeof(FunctionBrowser);
+
     public static readonly string FunctionViewByCategory = "FunctionViewByCategory";
+
     public static readonly string FunctionViewByName = "FunctionViewByName";
+
     public static readonly string FunctionLabelName = "PART_FunctionLabel";
+
     public static readonly string HeaderName = "PART_Header";
+
     private DispatcherTimer _refreshTimer;
+
     public static readonly DependencyProperty DocumentActiveItemProperty = DependencyProperty.Register("DocumentActiveItem", typeof(IWhiteboardItem), _typeOfthis, new PropertyMetadata());
 
     public IWhiteboardItem DocumentActiveItem
@@ -142,6 +153,11 @@ public partial class FunctionBrowser
         e.Accepted = text.Contains(searchText) || description.Contains(searchText) || ContainedInCategories(searchText, visualFunctionDescriptor.Categories);
     }
 
+    private static bool ContainedInCategories(string match, IEnumerable<string> categories)
+    {
+        return categories.Any((string category) => category.ToLower().Contains(match));
+    }
+
     private void SearchCommandExecuted(object sender, RoutedEventArgs e)
     {
         UpdateView();
@@ -173,6 +189,12 @@ public partial class FunctionBrowser
         }
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad copies the parameter into a synthesized Control temp for the type-pattern switch; Roslyn switches on the parameter directly")]
+    internal void DoMoveFocus(FunctionLabel label, Control parentItem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad emits call (not callvirt) for IsFocused on a null-checked local; Roslyn emits callvirt")]
+    private FunctionLabel GetNotFocusedChildLabel(Control item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void TabControl_OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
         if ((int)e.Key == 6)
@@ -181,35 +203,13 @@ public partial class FunctionBrowser
         }
     }
 
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
-    {
-        switch (connectionId)
-        {
-            case 1:
-                ((CollectionViewSource)target).Filter += FunctionFilter;
-                return;
-            case 2:
-                ((CollectionViewSource)target).Filter += FunctionFilter;
-                return;
-            case 5:
-                matchingTextBox = (TextBox)target;
-                matchingTextBox.TextChanged += matchingTextBox_TextChanged;
-                return;
-            case 6:
-                ((global::DevComponents.WpfRibbon.ButtonEx)target).Click += SearchCommandExecuted;
-                return;
-            case 7:
-                ((TabControl)target).PreviewKeyDown += TabControl_OnPreviewKeyDown;
-                return;
-            case 8:
-                FunctionsTreeView = (TreeView)target;
-                return;
-            case 9:
-                FunctionsListView = (ListView)target;
-                return;
-        }
-        _contentLoaded = true;
-    }
+    internal TextBox matchingTextBox;
+
+    internal TreeView FunctionsTreeView;
+
+    internal ListView FunctionsListView;
+
+    private bool _contentLoaded;
 
     [global::System.Diagnostics.DebuggerNonUserCode]
     public void InitializeComponent()
@@ -218,14 +218,69 @@ public partial class FunctionBrowser
         {
             return;
         }
+
         _contentLoaded = true;
-        global::System.Uri resourceLocator = new global::System.Uri("/Quire;component/functionbrowser.xaml", global::System.UriKind.Relative);
-        global::System.Windows.Application.LoadComponent(this, resourceLocator);
+        Uri resourceLocator = new Uri("/Quire;component/functionbrowser.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCode]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler)
+    internal Delegate _CreateDelegate(Type delegateType, string handler)
     {
-        return global::System.Delegate.CreateDelegate(delegateType, this, handler);
+        return Delegate.CreateDelegate(delegateType, this, handler);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                ((CollectionViewSource)target).Filter += FunctionFilter;
+                break;
+            case 2:
+                ((CollectionViewSource)target).Filter += FunctionFilter;
+                break;
+            case 5:
+                matchingTextBox = (TextBox)target;
+                matchingTextBox.TextChanged += matchingTextBox_TextChanged;
+                break;
+            case 6:
+                ((ButtonEx)target).Click += SearchCommandExecuted;
+                break;
+            case 7:
+                ((TabControl)target).PreviewKeyDown += TabControl_OnPreviewKeyDown;
+                break;
+            case 8:
+                FunctionsTreeView = (TreeView)target;
+                break;
+            case 9:
+                FunctionsListView = (ListView)target;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IStyleConnector.Connect(int connectionId, object target)
+    {
+        EventSetter eventSetter;
+        switch (connectionId)
+        {
+            case 3:
+                eventSetter = new EventSetter();
+                eventSetter.Event = UIElement.GotKeyboardFocusEvent;
+                eventSetter.Handler = new KeyboardFocusChangedEventHandler(MoveFocusToLabel);
+                ((Style)target).Setters.Add(eventSetter);
+                break;
+            case 4:
+                eventSetter = new EventSetter();
+                eventSetter.Event = UIElement.GotKeyboardFocusEvent;
+                eventSetter.Handler = new KeyboardFocusChangedEventHandler(MoveFocusToLabel);
+                ((Style)target).Setters.Add(eventSetter);
+                break;
+        }
     }
 }

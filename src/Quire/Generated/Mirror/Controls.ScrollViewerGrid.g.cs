@@ -11,16 +11,4 @@ namespace Quire.Controls;
 [global::Quire.Mirror.MirrorOf("Spirit.Controls.ScrollViewerGrid, MathcadPrime")]
 public partial class ScrollViewerGrid : global::System.Windows.Controls.Grid
 {
-    [global::Quire.Mirror.MirrorStub]
-    private const string ScrollViewerToolTipHeaderKey = "ScrollViewerToolTipHeader";
-    [global::Quire.Mirror.MirrorStub]
-    private void SetTooltipAndMinScrollbarThumbSize(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal void UpdateEngineeringDocument(global::Quire.Controls.EngineeringDocument engineeringDocument) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void OnScrollChanged(object sender, global::System.Windows.Controls.ScrollChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdatePageNumbersTooltip() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void OnPagesCollectionChanged(object sender, global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

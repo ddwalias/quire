@@ -20,3 +20,15 @@ Remaining mismatches (blocked on the generated base classes, report to maintaine
 ApplicationMenuControl, DropDownSelector(Item), LabelDropDown, QatControl, MathFormatWithDebugTab,
 MultiLineBinaryLinearNodeDebugFormat (generated base is Fluent.*, Mathcad's is DevComponents.WpfRibbon.*); BaseUI
 `Behavior<T>` members; ColorPicker ShowDialog and TextStyles Execute (Roslyn emits `call` for a newobj receiver).
+
+## Batch 4 (root project)
+
+Mirrored: FontSizeComboBox, FontFamilyComboBox, TextStyleComboBox, NumberOfPointsComboBox, OptOutQualityAgentHandler,
+FindUserProperties, FlexingStackPanel, ScrollViewerGrid, FunctionLabel, FunctionBrowser, FreemiumAboutBox,
+PrintInProgressDialog (XAML members + handlers).
+
+Blocked (kept as `[MirrorStub, MirrorBlocked]`): FontSizeComboBox.UpdateTagFontSizeDataSource and
+OptOutQualityAgentHandler.UpdateIsReportSendingEnabled (Mathcad materializes the comparison chain as a bool before
+branching), FlexingStackPanel.MeasureOverride (Where result kept on the eval stack across statements),
+FunctionBrowser.GetNotFocusedChildLabel (call vs callvirt), FunctionBrowser.DoMoveFocus (synthesized Control temp for the
+pattern switch), FunctionLabel Execute shape matches via a switch on Command.
