@@ -394,7 +394,7 @@ public partial class RegionCollectionWithProperty : DependencyObject, IRegionCol
         {
             return true;
         }
-        return regions.OfType<ICalculationHideableChild>().All((ICalculationHideableChild hideable) => hideable?.HideFromCalculationContext ?? true);
+        return regions.OfType<ICalculationHideableChild>().All((ICalculationHideableChild hideable) => hideable == null || hideable.HideFromCalculationContext);
     }
 
     private static BackgroundTypeE GetPlotBackgroundType(IList regions, BackgroundTypeE? globalType)
