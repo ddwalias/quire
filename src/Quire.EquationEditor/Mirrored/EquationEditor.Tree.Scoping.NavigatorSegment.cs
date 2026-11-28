@@ -120,8 +120,6 @@ public partial class NavigatorSegment
         }
     }
 
-    internal bool HasNodes => a();
-
     // The HasNodes getter is the obfuscated method a in the original.
     internal bool a()
     {
