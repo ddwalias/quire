@@ -2156,4 +2156,19 @@ public partial class MathNode
         }
         return true;
     }
+
+    [MirrorVerified("Release IL")]
+    public override string ToString()
+    {
+        string expression;
+        try
+        {
+            expression = SExpression;
+        }
+        catch (Exception)
+        {
+            expression = string.Format("No S-exp; label = {0}", Label);
+        }
+        return string.Format("{0}: SExpression = {1}", DescriptorName, expression);
+    }
 }
