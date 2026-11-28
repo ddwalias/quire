@@ -11,27 +11,6 @@ namespace Quire.EquationEditor.Tree.Scoping;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Scoping.NavigatorSegment, Ptc.EquationEditor")]
 public partial class NavigatorSegment
 {
-    [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("a")]
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState a_;
-    [global::Quire.Mirror.MirrorStub]
-    public bool Linearizable { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.MathNode LeftNode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.MathNode RightNode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    internal bool HasNodes { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.EquationEditor.Tree.Scoping.NavigatorSegment NavigatorSegmentFromLinearSegment(global::Quire.EquationEditor.Tree.Scoping.LinearSegment linearSegment) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::Quire.EquationEditor.Tree.Scoping.NavigatorSegment a(global::Quire.Native.PtcEquationEditor.aw A_0, global::Quire.EquationEditor.Tree.Scoping.LinearSegment A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsInSegment(global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public int[] GetPartsOfOperatorInSegment(global::Quire.EquationEditor.Tree.MathNode current) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.EquationEditor.Tree.Scoping.LinearSegment a(global::Quire.Native.PtcEquationEditor.aw A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle> A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
