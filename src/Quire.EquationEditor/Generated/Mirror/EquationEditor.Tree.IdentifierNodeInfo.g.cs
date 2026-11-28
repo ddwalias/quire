@@ -14,17 +14,7 @@ public partial class IdentifierNodeInfo : global::Quire.EquationEditor.Tree.Valu
     [global::Quire.Mirror.MirrorStub]
     private global::System.Nullable<global::Quire.Controls.Core.IdLabels> b;
     [global::Quire.Mirror.MirrorStub]
-    public string algorithm;
-    [global::Quire.Mirror.MirrorStub]
     public global::System.Nullable<global::Quire.Controls.Core.IdLabels> IdLabel { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public IdentifierNodeInfo() { }
-    [global::Quire.Mirror.MirrorStub]
-    public IdentifierNodeInfo(global::Quire.EquationEditor.Tree.FormattedString value) { }
-    [global::Quire.Mirror.MirrorStub]
-    public IdentifierNodeInfo(global::Quire.EquationEditor.Tree.IdentifierNodeInfo other) { }
-    [global::Quire.Mirror.MirrorStub]
-    public IdentifierNodeInfo(global::Quire.EquationEditor.Tree.StringValueNodeInfo other) { }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.IdentifierNodeInfo+a, Ptc.EquationEditor")]
     private sealed partial class a

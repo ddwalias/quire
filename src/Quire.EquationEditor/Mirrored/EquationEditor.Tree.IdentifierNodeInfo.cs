@@ -6,6 +6,8 @@ namespace Quire.EquationEditor.Tree;
 
 public partial class IdentifierNodeInfo
 {
+    public string algorithm = string.Empty;
+
     private IdLabels c;
 
     public new FormattedString Value
@@ -34,6 +36,33 @@ public partial class IdentifierNodeInfo
             }
             return ResolvedIdLabel;
         }
+    }
+
+    public IdentifierNodeInfo()
+    {
+        Value = FormattedString.CreateEditable();
+        ResolvedIdLabel = IdLabels.None;
+    }
+
+    public IdentifierNodeInfo(FormattedString value)
+    {
+        Value = value;
+        ResolvedIdLabel = IdLabels.None;
+    }
+
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    public IdentifierNodeInfo(IdentifierNodeInfo other)
+    {
+        Value = other.Value.Clone();
+        IdLabel = other.IdLabel;
+        ResolvedIdLabel = other.ResolvedIdLabel;
+        algorithm = other.algorithm;
+    }
+
+    public IdentifierNodeInfo(StringValueNodeInfo other)
+    {
+        Value = FormattedString.CreateEditable(other.Value);
+        ResolvedIdLabel = IdLabels.None;
     }
 
     public IdentifierNodeInfo Clone()
