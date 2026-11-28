@@ -12,68 +12,10 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class RibbonBorder : global::System.Windows.Controls.Decorator
 {
     [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_BackgroundGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_BorderGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_BorderGeometryMouseOver;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_LightBorderGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_LightBorderGeometryMouseOver;
-    [global::Quire.Mirror.MirrorStub]
-    private const double FadeDuration = 0.4d;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.RibbonBorder.RenderOverlayBrushes m_RenderBrushes;
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_UseGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Rect m_SelectedTabRect;
-    [global::Quire.Mirror.MirrorStub]
-    private object m_ResourceAccessLock;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Rect SelectedTabRect { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private bool AnimationEnabled { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnRibbonBarStateChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateOverlay(global::Quire.DevComponents.WpfRibbon.eRibbonBarRenderingState oldState, global::Quire.DevComponents.WpfRibbon.eRibbonBarRenderingState newState) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateVisualState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void AnimationCompleted(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnRender(global::System.Windows.Media.DrawingContext dc) => base.OnRender(dc);
-    [global::Quire.Mirror.MirrorStub]
-    private static bool IsCornerRadiusValid(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.RibbonBorder.RenderOverlayBrushes GetRenderOverlayBrushes() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void DestroyRendererOverlayBrushes() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void CreateRendererOverlayBrushes(global::Quire.DevComponents.WpfRibbon.eRibbonBarRenderingState renderingState) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private string GetStateKey(global::Quire.DevComponents.WpfRibbon.eRibbonBarRenderingState renderingState) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public RibbonBorder() { }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.RibbonBorder+RenderOverlayBrushes, DevComponents.WpfRibbon")]
     private partial class RenderOverlayBrushes
     {
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Media.Brush Background;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Media.Brush TopHighlight;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Media.Brush BorderBrush;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Media.Brush LightBorderBrush;
-        [global::Quire.Mirror.MirrorStub]
-        internal void BeginAnimation(global::System.Windows.Media.Animation.DoubleAnimation animation1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }
