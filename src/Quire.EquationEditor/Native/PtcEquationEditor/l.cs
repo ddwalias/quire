@@ -183,25 +183,107 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
     public override void ap() => base.ap();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    protected override bool aq(global::Quire.Direction A_0, global::Quire.EquationEditor.Tree.MathNode A_1) => base.aq(A_0, A_1);
-    protected override global::Quire.Direction ar(global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool @as(global::Quire.Controls.Core.IdLabels A_0) => base.@as(A_0);
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool at() => base.at();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool au() => base.au();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    protected override bool av(out global::Quire.EquationEditor.Tree.MathNode A_0) => base.av(out A_0);
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool aw() => base.aw();
+    [MirrorVerified("Release IL")]
+    protected override bool aq(Direction direction, MathNode node)
+    {
+        if (bq.b(ag().Current) && ag().Current.ContainerRoot.Parent == node)
+        {
+            return ag().WhatSideOfTheNodeIsTheCaret() == Direction.Left;
+        }
+        return false;
+    }
+    protected override Direction ar(NavigatorState state) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public override bool @as(global::Quire.Controls.Core.IdLabels labels)
+    {
+        bool flag = base.@as(labels);
+        if (flag)
+        {
+            NavigatorState state = ag();
+            base.b(state);
+            b(state);
+        }
+        return flag;
+    }
+    [MirrorVerified("Release IL")]
+    public override bool at()
+    {
+        bool flag = base.at();
+        if (flag)
+        {
+            NavigatorState state = ag();
+            base.b(state);
+            b(state);
+        }
+        return flag;
+    }
+    [MirrorVerified("Release IL")]
+    public override bool au()
+    {
+        NavigatorState state = al().a(ag());
+        if (state.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+        base.b(state);
+        b(state);
+        return true;
+    }
+    [MirrorVerified("Release IL")]
+    protected override bool av(out MathNode node)
+    {
+        node = null;
+        try
+        {
+            bool flag = f().Current.DescriptorName == "STRING" && f().CaretPosition.HasValue;
+            if (!f().Current.IsPlaceholder && !flag)
+            {
+                return false;
+            }
+            if (!base.av(out node))
+            {
+                return false;
+            }
+            if (flag && !node.CarriesValue)
+            {
+                return false;
+            }
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+        return true;
+    }
+    [MirrorVerified("Release IL")]
+    public override bool aw()
+    {
+        if (!av(out var node))
+        {
+            return false;
+        }
+        NavigatorState state;
+        if (f().Current.DescriptorName == "STRING")
+        {
+            state = al().a(f().Current, f().CaretPosition.Value, node.NodeInfoValueAsString);
+        }
+        else
+        {
+            if (!f().Current.IsNonLabeledIdDescendantAllowed)
+            {
+                node.ForceUnlabeledIdDescendantsToHaveLabelNone();
+            }
+            base.a_.HookupDescendantsMatrixFormatChanged(node);
+            state = al().a(f().Current, node, global::Quire.Native.PtcEquationEditor.a1.b | global::Quire.Native.PtcEquationEditor.a1.c);
+        }
+        if (!state.Equals(NavigatorState.Empty))
+        {
+            base.b(state);
+            b(state);
+            return true;
+        }
+        return false;
+    }
     [global::Quire.Mirror.MirrorOf("l+a, Ptc.EquationEditor")]
     private sealed partial class a_
     {
