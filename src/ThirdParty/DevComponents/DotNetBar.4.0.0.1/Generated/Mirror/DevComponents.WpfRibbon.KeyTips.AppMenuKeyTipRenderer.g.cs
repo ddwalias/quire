@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon.KeyTips;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.KeyTips.AppMenuKeyTipRenderer, DevComponents.WpfRibbon")]
 internal partial class AppMenuKeyTipRenderer : global::Quire.DevComponents.WpfRibbon.KeyTips.ButtonPopupKeyRenderer
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override void Render(global::System.Windows.Media.DrawingContext dc, object elem, global::Quire.DevComponents.WpfRibbon.KeyTipRenderInfo info) => base.Render(dc, elem, info);
 }

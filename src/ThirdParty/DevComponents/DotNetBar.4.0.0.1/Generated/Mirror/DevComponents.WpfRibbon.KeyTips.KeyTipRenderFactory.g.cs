@@ -11,16 +11,4 @@ namespace Quire.DevComponents.WpfRibbon.KeyTips;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.KeyTips.KeyTipRenderFactory, DevComponents.WpfRibbon")]
 internal static partial class KeyTipRenderFactory
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.DevComponents.WpfRibbon.KeyTips.KeyTipRenderer m_RibbonKeyTipRenderer;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.DevComponents.WpfRibbon.KeyTips.KeyTipRenderer m_RibbonTabKeyTipRenderer;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.DevComponents.WpfRibbon.KeyTips.KeyTipRenderer m_RibbonBarKeyTipRenderer;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.DevComponents.WpfRibbon.KeyTips.KeyTipRenderer m_ButtonPopupKeyTipRenderer;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.DevComponents.WpfRibbon.KeyTips.KeyTipRenderer m_AppMenuKeyTipRenderer;
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.DevComponents.WpfRibbon.KeyTips.KeyTipRenderer GetRenderer(object o) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

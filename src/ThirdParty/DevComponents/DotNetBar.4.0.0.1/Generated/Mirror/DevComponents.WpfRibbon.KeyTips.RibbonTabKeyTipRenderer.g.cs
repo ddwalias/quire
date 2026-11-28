@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon.KeyTips;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.KeyTips.RibbonTabKeyTipRenderer, DevComponents.WpfRibbon")]
 internal partial class RibbonTabKeyTipRenderer : global::Quire.DevComponents.WpfRibbon.KeyTips.KeyTipRenderer
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override void Render(global::System.Windows.Media.DrawingContext dc, object elem, global::Quire.DevComponents.WpfRibbon.KeyTipRenderInfo info) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
