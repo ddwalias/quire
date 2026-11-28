@@ -1005,35 +1005,35 @@ public partial class ButtonDropDown
                 TextBlock textBlock = m_ButtonContent as TextBlock;
                 FormattedText formattedText = new FormattedText((string)Header, CultureInfo.CurrentCulture, textBlock.FlowDirection, new Typeface(textBlock.FontFamily, textBlock.FontStyle, textBlock.FontWeight, textBlock.FontStretch), textBlock.FontSize, textBlock.Foreground);
                 formattedText.BuildGeometry(new Point(0.0, 0.0));
-                double num = Math.Ceiling(formattedText.Height) * 2.0 + 2.0;
-                double num2 = Math.Ceiling(formattedText.MinWidth);
-                double num3 = Math.Max(2.0, Math.Ceiling(formattedText.Width * 0.1));
-                int num4 = 0;
+                double twoLineHeight = Math.Ceiling(formattedText.Height) * 2.0 + 2.0;
+                double wrapWidth = Math.Ceiling(formattedText.MinWidth);
+                double widthStep = Math.Max(2.0, Math.Ceiling(formattedText.Width * 0.1));
+                int attempts = 0;
                 do
                 {
-                    formattedText.MaxTextWidth = num2;
-                    if (formattedText.Height > num)
+                    formattedText.MaxTextWidth = wrapWidth;
+                    if (formattedText.Height > twoLineHeight)
                     {
-                        num2 += num3;
+                        wrapWidth += widthStep;
                     }
-                    num4++;
+                    attempts++;
                 }
-                while (formattedText.Height > num && num4 < 11);
-                num2 = Math.Ceiling(formattedText.Width);
-                double num5 = 0.0;
+                while (formattedText.Height > twoLineHeight && attempts < 11);
+                wrapWidth = Math.Ceiling(formattedText.Width);
+                double imageWidth = 0.0;
                 if (m_ImageFixedSize.Width > 0.0)
                 {
-                    num5 = m_ImageFixedSize.Width;
+                    imageWidth = m_ImageFixedSize.Width;
                 }
                 else if (Image is Image)
                 {
                     Image image = (Image)Image;
                     if (image.IsArrangeValid)
                     {
-                        num5 = image.ActualWidth;
+                        imageWidth = image.ActualWidth;
                     }
                 }
-                num2 = Math.Max(num2, num5 + 6.0);
+                wrapWidth = Math.Max(wrapWidth, imageWidth + 6.0);
                 if (m_ButtonExpandInline != null && m_ButtonExpandInline.Visibility == Visibility.Visible)
                 {
                     Size desiredSize = m_ButtonExpandInline.DesiredSize;
@@ -1041,15 +1041,15 @@ public partial class ButtonDropDown
                     {
                         m_ButtonExpandInline.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                     }
-                    double num6 = num2;
+                    double baseWidth = wrapWidth;
                     desiredSize = m_ButtonExpandInline.DesiredSize;
-                    num2 = num6 + (desiredSize.Width + 2.0);
+                    wrapWidth = baseWidth + (desiredSize.Width + 2.0);
                 }
-                if (num2 % 2.0 != 0.0)
+                if (wrapWidth % 2.0 != 0.0)
                 {
-                    num2++;
+                    wrapWidth++;
                 }
-                textBlock.Width = num2;
+                textBlock.Width = wrapWidth;
             }
             else if (!double.IsNaN(m_ButtonContent.Width))
             {
@@ -1068,7 +1068,7 @@ public partial class ButtonDropDown
         FrameworkElement frameworkElement = null;
         if (Role == eButtonRole.SplitButton && m_ButtonExpand != null && (m_ButtonContent != null || m_ButtonImage != null) && (HasVisibleItems || ExpandVisibility == eExpandVisibility.Visible))
         {
-            Rect val2 = Rect.Empty;
+            Rect imageBounds = Rect.Empty;
             if (m_ButtonImage != null)
             {
                 val = LayoutInformation.GetLayoutSlot(m_ButtonImage);
@@ -1076,10 +1076,10 @@ public partial class ButtonDropDown
                 if (frameworkElement != null && !LayoutHelpers.IsZero(val.Width) && !LayoutHelpers.IsZero(val.Height))
                 {
                     val.Location = frameworkElement.TranslatePoint(val.Location, m_ButtonBorder);
-                    val2 = val;
+                    imageBounds = val;
                 }
             }
-            Rect val3 = Rect.Empty;
+            Rect contentBounds = Rect.Empty;
             if (m_ButtonContent != null)
             {
                 val = LayoutInformation.GetLayoutSlot(m_ButtonContent);
@@ -1087,38 +1087,38 @@ public partial class ButtonDropDown
                 if (frameworkElement != null && !LayoutHelpers.IsZero(val.Width) && !LayoutHelpers.IsZero(val.Height))
                 {
                     val.Location = frameworkElement.TranslatePoint(val.Location, m_ButtonBorder);
-                    val3 = val;
+                    contentBounds = val;
                 }
             }
-            Rect val4 = Rect.Empty;
+            Rect expandBounds = Rect.Empty;
             val = LayoutInformation.GetLayoutSlot(m_ButtonExpand);
             frameworkElement = m_ButtonExpand.Parent as FrameworkElement;
             if (frameworkElement != null)
             {
                 val.Location = frameworkElement.TranslatePoint(val.Location, m_ButtonBorder);
-                val4 = val;
+                expandBounds = val;
             }
-            Rect innerContent = val2;
-            innerContent.Union(val3);
-            innerContent.Union(val4);
+            Rect innerContent = imageBounds;
+            innerContent.Union(contentBounds);
+            innerContent.Union(expandBounds);
             Size renderSize = m_ButtonBorder.RenderSize;
-            if (ContentExpands && !val2.IsEmpty && !val3.IsEmpty)
+            if (ContentExpands && !imageBounds.IsEmpty && !contentBounds.IsEmpty)
             {
-                Rect r = val3;
+                Rect r = contentBounds;
                 if (ImagePosition == eButtonImagePosition.Top)
                 {
                     r.Y += 2.0;
                     r.Height -= 2.0;
                 }
-                r.Union(val4);
+                r.Union(expandBounds);
                 m_ExpandBounds = GetFullRectangle(r, innerContent, renderSize);
-                m_CommandBounds = GetFullRectangle(val2, innerContent, renderSize);
+                m_CommandBounds = GetFullRectangle(imageBounds, innerContent, renderSize);
             }
             else
             {
-                Rect r2 = val2;
-                r2.Union(val3);
-                m_ExpandBounds = GetFullRectangle(val4, innerContent, renderSize);
+                Rect r2 = imageBounds;
+                r2.Union(contentBounds);
+                m_ExpandBounds = GetFullRectangle(expandBounds, innerContent, renderSize);
                 m_CommandBounds = GetFullRectangle(r2, innerContent, renderSize);
             }
             m_ButtonBorder.ExpandBounds = m_ExpandBounds;
