@@ -283,7 +283,8 @@ public partial class TabManager
         commonDragger.onDragProgress += endPoint =>
         {
             double delta = endPoint.X - lastPointCache.X;
-            if (Math.Abs(delta) <= MouseMoveSensitivity)
+            // The IL branches on `>` (bgt), so the guard is the negated comparison rather than `<=`.
+            if (!(Math.Abs(delta) > MouseMoveSensitivity))
             {
                 return;
             }

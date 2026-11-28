@@ -11,22 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.MarginSelectorItemGrid, MathcadPrime")]
 public partial class MarginSelectorItemGrid : global::System.Windows.Controls.Grid, global::System.ComponentModel.INotifyPropertyChanged, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string _header;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource _imageSource;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty PageSizeUnitsProperty;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.MarginSelectorItemGrid _this;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-    [global::Quire.Mirror.MirrorStub]
-    public MarginSelectorItemGrid() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

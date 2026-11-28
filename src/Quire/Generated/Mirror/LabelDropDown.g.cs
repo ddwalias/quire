@@ -16,12 +16,6 @@ public partial class LabelDropDown : global::Fluent.DropDownButton, global::Syst
     [global::Quire.Mirror.MirrorStub]
     public static readonly global::System.Windows.DependencyProperty CurrentLabelProperty;
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.LabelDropDown labelsDropDown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button autoMenuItem;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public object CurrentDisplayLabel { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     [global::Quire.Mirror.MirrorStub]
     public object CurrentLabel { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
@@ -35,8 +29,4 @@ public partial class LabelDropDown : global::Fluent.DropDownButton, global::Syst
     private void UpdateDropdownHeader() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private global::Fluent.Button FindCheckedMenuItem() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

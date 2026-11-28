@@ -11,12 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.CustomMarginsDialog, MathcadPrime")]
 public partial class CustomMarginsDialog : global::Quire.Wpf.WindowLocatedRelativelyToPositionProvider, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    private CustomMarginsDialog(global::Quire.SpiritMainWindow owner, global::Quire.Controls.Core.WorksheetPageLayout currentPageLayout, global::Quire.IPositionProvider positionProvider) { }
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

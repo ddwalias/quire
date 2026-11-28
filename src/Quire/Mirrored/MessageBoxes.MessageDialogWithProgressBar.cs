@@ -1,3 +1,6 @@
+using System.Windows.Controls.Primitives;
+using System.Windows.Markup;
+
 #nullable disable
 
 using System;
@@ -64,6 +67,88 @@ public partial class MessageDialogWithProgressBar
         {
             _progressBarProgressNotifier.ProgressChanged -= HandleProgressValueChanged;
             _progressBarProgressNotifier.ProgressStopped -= HandleProgressStopped;
+        }
+    }
+
+    private TextBlock _message;
+
+    private TextBlock _progressBarMessage;
+
+    private ProgressBar _progressBar;
+
+    private ItemsControl _buttons;
+
+    private readonly INotifyProgress _progressBarProgressNotifier;
+
+    private MessageDialogWithProgressBar(Window ownerWindow, string title, ProgressBarData progressBarData)
+        : base(ownerWindow, title)
+    {
+        InitializeComponent();
+        if (progressBarData != null)
+        {
+            _progressBar.Visibility = Visibility.Visible;
+            if (!string.IsNullOrEmpty(progressBarData.MessageFormat))
+            {
+                _progressBarMessage.Visibility = Visibility.Visible;
+                ProgressBarMessageFormat = progressBarData.MessageFormat;
+            }
+            if (DebugTools.DevAssert(progressBarData.ProgressNotifier != null, null).Passed)
+            {
+                _progressBarProgressNotifier = progressBarData.ProgressNotifier;
+                _progressBar.Maximum = 100.0;
+                _progressBarProgressNotifier.ProgressChanged += HandleProgressValueChanged;
+                _progressBarProgressNotifier.ProgressStopped += HandleProgressStopped;
+            }
+        }
+    }
+
+    private bool _contentLoaded;
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+
+        _contentLoaded = true;
+        Uri resourceLocator = new Uri("/Quire;component/messageboxes/messagedialogwithprogressbar.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                _message = (TextBlock)target;
+                break;
+            case 2:
+                _progressBarMessage = (TextBlock)target;
+                break;
+            case 3:
+                _progressBar = (ProgressBar)target;
+                break;
+            case 4:
+                _buttons = (ItemsControl)target;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IStyleConnector.Connect(int connectionId, object target)
+    {
+        if (connectionId == 5)
+        {
+            EventSetter eventSetter = new EventSetter();
+            eventSetter.Event = ButtonBase.ClickEvent;
+            eventSetter.Handler = new RoutedEventHandler(OnButtonClick);
+            ((Style)target).Setters.Add(eventSetter);
         }
     }
 }

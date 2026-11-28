@@ -8,3 +8,15 @@
 - TabManager (all members except those blocked by nothing; DockWindow now the original `DevComponents.WpfDock.DockWindow`), WindowTabTupleData (`Wnd`, `Header`), Controls.CustomNumericUpDown, Controls.ExcelGrid, Controls.ColorPicker, StatusBarControls.StatusRibbonBar, Behaviors.BaseUIFunctionalityAttachedBehavior (members not touching the `Behavior<T>` base).
 - XAML-compiler members (fields typed with the original `DevComponents.WpfRibbon` types, `InitializeComponent`, `_CreateDelegate`, both `Connect`s) of the 36 ribbon-bar types and ColorPicker/CustomNumericUpDown/ExcelGrid/StatusRibbonBar.
 - Blocked: every ribbon-bar `.ctor` (generated base is `Fluent.RibbonGroupBox`, Mathcad calls `DevComponents.WpfRibbon.RibbonBar::.ctor`); BaseUI `OnAttached`/`OnLoaded`/`AddTrialAndFreemiumToolTip`/`.ctor` (generated base is `Microsoft.Xaml.Behaviors.Behavior<T>`, Mathcad calls `System.Windows.Interactivity.Behavior<T>`); `ColorPicker.HandleDisplayCustomColorPickerDialog` (callvirt `ShowDialog` on a newobj receiver).
+
+## Batch 3 (root project)
+
+Owner: claude-root2. Branch: `feature/claude-root2`. XAML-compiler members (fields, `InitializeComponent`,
+`_CreateDelegate`, `Connect`) and handlers for ~24 more XAML-backed types (CustomColorCanvas, CustomColorPicker, Zoom,
+DimensionsEditDialog, MathFormatWithDebugTab, VCardDisplay, dictionaries, etc.). TabManager drag closure guard fixed
+(`!(Math.Abs(delta) > MouseMoveSensitivity)`).
+
+Remaining mismatches (blocked on the generated base classes, report to maintainer): ctors of the ribbon bars,
+ApplicationMenuControl, DropDownSelector(Item), LabelDropDown, QatControl, MathFormatWithDebugTab,
+MultiLineBinaryLinearNodeDebugFormat (generated base is Fluent.*, Mathcad's is DevComponents.WpfRibbon.*); BaseUI
+`Behavior<T>` members; ColorPicker ShowDialog and TextStyles Execute (Roslyn emits `call` for a newobj receiver).

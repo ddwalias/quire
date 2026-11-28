@@ -1,3 +1,6 @@
+using System.Windows.Markup;
+using DevComponents.WpfRibbon;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -206,5 +209,26 @@ public partial class DropDownSelector
         }
 
         return null;
+    }
+
+    private bool _contentLoaded;
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+
+        _contentLoaded = true;
+        Uri resourceLocator = new Uri("/Quire;component/dropdownselector.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        _contentLoaded = true;
     }
 }

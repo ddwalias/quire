@@ -16,8 +16,6 @@ public partial class DropDownSelector : global::Fluent.DropDownButton, global::S
     [global::Quire.Mirror.MirrorStub]
     public static readonly global::System.Windows.DependencyProperty CheckedValueProperty;
     [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public DropDownSelector() { }
     [global::Quire.Mirror.MirrorStub]
     private void SubscribeElementToClickEvent(global::Quire.DropDownSelectorItem element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -27,8 +25,4 @@ public partial class DropDownSelector : global::Fluent.DropDownButton, global::S
     protected virtual void UpdateHeaderFromChildItem(global::Quire.IDropDownSelectorItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     protected virtual void SelectionChanged(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

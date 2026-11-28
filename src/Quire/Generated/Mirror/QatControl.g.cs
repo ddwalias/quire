@@ -12,21 +12,5 @@ namespace Quire;
 public partial class QatControl : global::Fluent.QuickAccessToolBar, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_Qat_NewDocument;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_Qat_OpenDocument;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_Qat_SaveDocument;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_Qat_Undo;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_Qat_Redo;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public QatControl() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
