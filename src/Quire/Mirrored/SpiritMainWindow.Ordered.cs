@@ -21,42 +21,6 @@ namespace Quire;
 
 public partial class SpiritMainWindow
 {
-    // Mathcad nested types precede the outer method stream.
-    [global::Quire.Mirror.MirrorOf("Spirit.SpiritMainWindow+PropertyNames, MathcadPrime")]
-
-    public static partial class PropertyNames
-
-    {
-
-        public const string AnyDocumentRequestToUpdateInputsEnabled = "AnyDocumentRequestToUpdateInputsEnabled";
-
-    }
-    [global::Quire.Mirror.MirrorOf("Spirit.SpiritMainWindow+SaveAndSyncFinalMessage, MathcadPrime")]
-
-    private enum SaveAndSyncFinalMessage
-
-    {
-
-        NoMessage = 0,
-
-        InfoMessage = 1,
-
-        WarningMessage = 2,
-
-    }
-    [global::Quire.Mirror.MirrorOf("Spirit.SpiritMainWindow+SaveStatus, MathcadPrime")]
-
-    private partial struct SaveStatus
-
-    {
-
-        public global::System.Exception Exception;
-
-        public bool CancelSave;
-
-        public bool OK { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-
-    }
     public const string FileTypeNotSupportedKey = "Application.FileTypeNotSupported";
     public const string FileNotCompatibleKey = "Application.FileNotCompatibleKey";
     public const string LogFileIsLocatedAtKey = "Application.LogFileIsLocatedAt";
@@ -106,20 +70,6 @@ public partial class SpiritMainWindow
     private global::System.Nullable<global::System.Windows.Thickness> _lastCustomMarginValueSetting;
     private readonly global::Quire.Controls.Help.HelpManager _helpManager;
     private bool _anyDocumentRequestToUpdateInputsEnabled;
-    public const string InUseByAnotherResourceKey = "Application.InUseByAnother";
-    public const string FileIsReadonlyResourceKey = "Application.FileIsReadOnly";
-    private bool _isShowWarningsEnabled;
-    private global::Quire.Controls.Core.WarningsTypesToShow _displayWarningsFilter;
-    private readonly global::Quire.FindUserProperties _findProperties;
-    internal global::Quire.SpiritMainWindow _this;
-    internal global::System.Windows.Shapes.Ellipse CalcIndicator;
-    internal global::System.Windows.Controls.TextBlock AutoCalcIndicator;
-    internal global::Quire.FindControl FindBar;
-    internal global::Fluent.DropDownButton _pageModeCheckButton;
-    internal global::Fluent.DropDownButton _draftModeCheckButton;
-    private global::Quire.Zoom _zoomControl;
-    internal global::System.Windows.Controls.DockPanel EngineNotificationBar;
-    internal global::AvalonDock.DockingManager appDock;
     [global::Quire.Mirror.MirrorStub]
 
     private static readonly global::System.Type TypeOfThis;
@@ -134,16 +84,20 @@ public partial class SpiritMainWindow
     public static readonly global::System.Windows.DependencyProperty ShowLicenseErrorProperty;
     [global::Quire.Mirror.MirrorStub]
 
-    private bool _contentLoaded;
     // The first four Mathcad events precede the closure-bearing methods.
     public event global::System.Action<string, string, string, string> DocumentRenamed;
     public event global::System.Action<string, string> DocumentClosed;
     public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument> DocumentSaved;
     public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument> DocumentModified;
+    public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, global::System.Collections.Generic.List<string>, global::System.Collections.Generic.List<string>> DocumentInputsOutputsSelected;
+    public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, global::Quire.Controls.Core.IORegions.IInputOutputItemsStates, global::Quire.Controls.IO.IInputOutputItemsConflicts> DocumentInputsOutputsStatesGeneratedWhenSave;
+    public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, global::Quire.Controls.Core.IORegions.IInputOutputItemsStates, global::Quire.Controls.IO.IInputOutputItemsConflicts> DocumentInputsOutputsStatesGeneratingBeforeSave;
+    public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, global::Quire.Controls.Core.IORegions.IValuesSetter> RequestToUpdateInputs;
     public global::Quire.IntegrationCommands IntegrationCommands { get; set; }
     public bool IsComInstance { get; set; }
-    public static bool IsFeLinesInstance { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public static bool IsFeLinesInstance { get; set; }
     public global::System.Collections.Generic.Dictionary<string, string> TemplatesFolderLocations { get; private set; }
+    public event global::System.Action OptionsAboutDialogOpening;
     public global::Quire.PageMarginSelectorType PageMarginSelectorType
 
     {
@@ -153,8 +107,8 @@ public partial class SpiritMainWindow
         set => SetValue(PageMarginSelectorTypeProperty, value);
 
     }
-    public global::System.Action<string, global::System.Exception> OpenFileExceptionHandler { private get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    public global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, string, global::System.Exception, global::Quire.Controls.Core.IDocumentSaveOptions> SaveFileExceptionHandler { private get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::System.Action<string, global::System.Exception> OpenFileExceptionHandler { private get; set; }
+    public global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, string, global::System.Exception, global::Quire.Controls.Core.IDocumentSaveOptions> SaveFileExceptionHandler { private get; set; }
     public global::Quire.Wpf.IMessageBoxManager MessageBoxManager =>
 
         global::Quire.Services.AppServiceRegistry.GetService<global::Quire.Wpf.IMessageBoxManager>();
@@ -649,14 +603,6 @@ public partial class SpiritMainWindow
     {
         return OpenDocumentsList.Select(item => item.FilePath);
     }
-    // These five fields follow GetOpenFilesList to preserve the Mathcad lambda ordinal.
-    private string _defaultQuickAccessToolbarLayoutValue;
-    // These five fields follow GetOpenFilesList to preserve the Mathcad lambda ordinal.
-    private global::Quire.FunctionBrowserWindow _functionBrowserWindow;
-    // These five fields follow GetOpenFilesList to preserve the Mathcad lambda ordinal.
-    private global::System.Diagnostics.Process _converterProcess;
-    // These five fields follow GetOpenFilesList to preserve the Mathcad lambda ordinal.
-    private int _nextUntitledIndex;
     private void UnhandledDispatcherExceptionHandler(
 
         object sender,
@@ -1026,6 +972,9 @@ public partial class SpiritMainWindow
 
     }
     private void HandleWindowLoaded(bool isEmbedding) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private string _defaultQuickAccessToolbarLayoutValue;
+    public const string InUseByAnotherResourceKey = "Application.InUseByAnother";
+    public const string FileIsReadonlyResourceKey = "Application.FileIsReadOnly";
     private void OnFunctionalityServiceLicenseTypeChanged()
 
     {
@@ -1335,6 +1284,7 @@ public partial class SpiritMainWindow
         ActiveDocument as global::Quire.Controls.EngineeringDocument;
     public global::Quire.MruFiles.MruFileManager MruFileManager { get; } = new global::Quire.MruFiles.MruFileManager();
     internal global::Quire.Zoom ZoomControl => _zoomControl;
+    private global::Quire.FunctionBrowserWindow _functionBrowserWindow;
     [global::Quire.Mirror.MirrorStub]
     private void BindCommands() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleDocumentZoomIn(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
@@ -1377,8 +1327,6 @@ public partial class SpiritMainWindow
     {
         return aliases.Select(alias => doc.InputOutputRegionManager.Inputs.GetItem(alias, doc.ReadonlyOptions.CaseInsensitiveAliasComparisonEnabled)).All(ioItem => ioItem != null);
     }
-    // This field follows the capturing lambda to preserve the Mathcad closure ordinal.
-    private bool _useDocumentTabs;
     internal void UpdateInputsEngNote(object sender)
 
     {
@@ -1396,6 +1344,7 @@ public partial class SpiritMainWindow
         _helpManager.EngNbLocalHelpEnvironmentVariableName = global::Quire.Controls.Help.EngNoteContextData.HelpEnvVarName;
 
     }
+    private global::System.Diagnostics.Process _converterProcess;
     [global::Quire.Mirror.MirrorStub]
     private void HandleOpenFuncitonBrowser(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
@@ -2423,7 +2372,9 @@ public partial class SpiritMainWindow
 
     }
     private static global::System.Collections.Generic.IList<T> ExtractCaseInsensitiveDuplicates<T>(global::System.Collections.Generic.IEnumerable<T> allItems, out global::System.Collections.Generic.IList<string> duplicates) where T : global::Quire.Controls.Core.IORegions.IItemAlias => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private int _nextUntitledIndex;
     private global::Quire.Controls.Core.IORegions.IInputOutputItemsStates GenerateInputOutputStatesOnSave(global::Quire.Controls.Core.IEngineeringDocument doc, string dlgTitle, out bool cancelSave, out global::Quire.SpiritMainWindow.SaveAndSyncFinalMessage needsFinalMessage) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool _useDocumentTabs;
     private bool TrySaveFile(global::Quire.Controls.Core.IEngineeringDocument doc, string fileName, global::Quire.Controls.Core.IDocumentSaveOptions options) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void OnCWDChanged(string directory)
 
@@ -3798,6 +3749,8 @@ public partial class SpiritMainWindow
         return string.Format((string)TryFindResource("Application.UntitledWithIndex"), index);
 
     }
+    private bool _isShowWarningsEnabled;
+    private global::Quire.Controls.Core.WarningsTypesToShow _displayWarningsFilter;
     private void InitializeDocument(global::Quire.Controls.EngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void OnDocumentLoaded(global::Quire.Controls.Core.IEngineeringDocument document)
 
@@ -3989,7 +3942,10 @@ public partial class SpiritMainWindow
         }
 
     }
-    private void ShowFailedToOpenUrlMessage(string url) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ShowFailedToOpenUrlMessage(string url)
+    {
+        ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowError(window, string.Format((string)TryFindResource(global::Quire.IO.NavigateUrlErrorWarningKeys.FailedToOpenUrl), url), title));
+    }
     private void DisplayFreemiumAboutBox(object sender, ExecutedRoutedEventArgs e)
 
     {
@@ -4060,6 +4016,7 @@ public partial class SpiritMainWindow
     }
     protected override void OnClosing(global::System.ComponentModel.CancelEventArgs e) => base.OnClosing(e);
     private void SaveWindowState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private readonly global::Quire.FindUserProperties _findProperties;
     private bool AskToSaveDocument(global::Quire.Controls.Core.IEngineeringDocument doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public global::Quire.FindUserProperties FindProperties => _findProperties;
     private bool HandleFindNext()
@@ -4324,7 +4281,13 @@ public partial class SpiritMainWindow
 
     }
     [global::Quire.Mirror.MirrorStub]
-    private void OnDictionaryUpdated() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void OnDictionaryUpdated()
+    {
+        _openDocumentsList.Each((global::Quire.Controls.Core.IEngineeringDocument doc) =>
+        {
+            doc.NeedsDictionaryRefresh = doc != ActiveDocument;
+        });
+    }
     private void WorksheetPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e)
 
     {
@@ -4466,6 +4429,7 @@ public partial class SpiritMainWindow
         AppCommands.DisplayHelp.Execute("Ribbon.SymbolicEngineChangesBar.HyperlinkEngineChanges", this);
 
     }
+    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
     private void FirePropertyChanged(string propertyName)
 
     {
@@ -4510,11 +4474,52 @@ public partial class SpiritMainWindow
 
     }
     void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, global::System.Collections.Generic.List<string>, global::System.Collections.Generic.List<string>> DocumentInputsOutputsSelected;
-    public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, global::Quire.Controls.Core.IORegions.IInputOutputItemsStates, global::Quire.Controls.IO.IInputOutputItemsConflicts> DocumentInputsOutputsStatesGeneratedWhenSave;
-    public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, global::Quire.Controls.Core.IORegions.IInputOutputItemsStates, global::Quire.Controls.IO.IInputOutputItemsConflicts> DocumentInputsOutputsStatesGeneratingBeforeSave;
-    public event global::System.Action<global::Quire.Controls.Core.IEngineeringDocument, global::Quire.Controls.Core.IORegions.IValuesSetter> RequestToUpdateInputs;
-    public event global::System.Action OptionsAboutDialogOpening;
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+    internal global::Quire.SpiritMainWindow _this;
+    internal global::System.Windows.Shapes.Ellipse CalcIndicator;
+    internal global::System.Windows.Controls.TextBlock AutoCalcIndicator;
+    internal global::Quire.FindControl FindBar;
+    internal global::Fluent.DropDownButton _pageModeCheckButton;
+    internal global::Fluent.DropDownButton _draftModeCheckButton;
+    private global::Quire.Zoom _zoomControl;
+    internal global::System.Windows.Controls.DockPanel EngineNotificationBar;
+    internal global::AvalonDock.DockingManager appDock;
+    private global::Quire.DevComponents.WpfDock.IDockWindowGroup _mainDockWindowGroup;
+    private bool _contentLoaded;
+    // Nested types follow the other members in the Mathcad member table.
+    [global::Quire.Mirror.MirrorOf("Spirit.SpiritMainWindow+PropertyNames, MathcadPrime")]
+
+    public static partial class PropertyNames
+
+    {
+
+        public const string AnyDocumentRequestToUpdateInputsEnabled = "AnyDocumentRequestToUpdateInputsEnabled";
+
+    }
+    [global::Quire.Mirror.MirrorOf("Spirit.SpiritMainWindow+SaveAndSyncFinalMessage, MathcadPrime")]
+
+    private enum SaveAndSyncFinalMessage
+
+    {
+
+        NoMessage = 0,
+
+        InfoMessage = 1,
+
+        WarningMessage = 2,
+
+    }
+    [global::Quire.Mirror.MirrorOf("Spirit.SpiritMainWindow+SaveStatus, MathcadPrime")]
+
+    private partial struct SaveStatus
+
+    {
+
+        public global::System.Exception Exception;
+
+        public bool CancelSave;
+
+        public bool OK { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    }
 }
 
