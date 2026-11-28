@@ -2,9 +2,11 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using Quire.Controls.Core;
+using Quire.Wpf;
 
 namespace Quire.Controls.Worksheet;
 
@@ -586,33 +588,6 @@ public partial class WorksheetControlDebugger
     {
         private string _textPages = string.Empty;
         private string _textVisiblePages = string.Empty;
-        private string _textItemsPart = string.Empty;
-
-        private T TryFindVisualChild<T>(DependencyObject parent) where T : class
-        {
-            if (parent == null)
-            {
-                return null;
-            }
-
-            int childrenCount = VisualTreeHelper.GetChildrenCount(parent);
-            for (int index = 0; index < childrenCount; index++)
-            {
-                DependencyObject child = VisualTreeHelper.GetChild(parent, index);
-                if (child is T result)
-                {
-                    return result;
-                }
-
-                T descendant = TryFindVisualChild<T>(child);
-                if (descendant != null)
-                {
-                    return descendant;
-                }
-            }
-
-            return null;
-        }
 
         public VisibleObjects(object spiritMainWindow, DependencyProperty activeDocumentProperty)
             : base(spiritMainWindow, activeDocumentProperty)
@@ -645,14 +620,30 @@ public partial class WorksheetControlDebugger
             DisableAdornerUpdates();
         }
 
-        private void RemoveStatusBarItemFromStatusBar()
+        private T TryFindVisualChild<T>(DependencyObject parent) where T : class
         {
-            if (_indicationStatusBarItem != null && _statusBar.Items.Contains(_indicationStatusBarItem))
+            if (parent == null)
             {
-                _statusBar.Items.Remove(_indicationStatusBarItem);
+                return null;
             }
-            _indicationTextBlock = null;
-            _indicationStatusBarItem = null;
+
+            int childrenCount = VisualTreeHelper.GetChildrenCount(parent);
+            for (int index = 0; index < childrenCount; index++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(parent, index);
+                if (child is T result)
+                {
+                    return result;
+                }
+
+                T descendant = TryFindVisualChild<T>(child);
+                if (descendant != null)
+                {
+                    return descendant;
+                }
+            }
+
+            return null;
         }
 
         private void AddStatusBarItemToStatusBar()
@@ -684,6 +675,16 @@ public partial class WorksheetControlDebugger
                 };
             }
             _statusBar.Items.Insert(4, _indicationStatusBarItem);
+        }
+
+        private void RemoveStatusBarItemFromStatusBar()
+        {
+            if (_indicationStatusBarItem != null && _statusBar.Items.Contains(_indicationStatusBarItem))
+            {
+                _statusBar.Items.Remove(_indicationStatusBarItem);
+            }
+            _indicationTextBlock = null;
+            _indicationStatusBarItem = null;
         }
 
         private void UpdateIndicationInStatusBar()
@@ -730,122 +731,6 @@ public partial class WorksheetControlDebugger
             UpdateWorksheetItemsVisibilityAdorner(
                 ((global::System.Windows.Controls.Grid)(object)ScrollViewerInst.Parent).Children[1],
                 isItemOnVisiblePage: false);
-        }
-
-        private void InitializePreviewWindow()
-        {
-            if (_win2 == null)
-            {
-                _grid2 = new global::System.Windows.Controls.Grid
-                {
-                    Background = WorksheetControlInst.TryFindResource("WorksheetBackgroundBrush") as global::System.Windows.Media.LinearGradientBrush,
-                    HorizontalAlignment = global::System.Windows.HorizontalAlignment.Center,
-                    VerticalAlignment = global::System.Windows.VerticalAlignment.Top
-                };
-                _grid2.RowDefinitions.Add(new global::System.Windows.Controls.RowDefinition());
-                _grid2.RowDefinitions.Add(new global::System.Windows.Controls.RowDefinition());
-                global::System.Windows.Controls.ScrollViewer content = new global::System.Windows.Controls.ScrollViewer
-                {
-                    Background = global::System.Windows.Media.Brushes.Gray,
-                    HorizontalAlignment = global::System.Windows.HorizontalAlignment.Stretch,
-                    VerticalAlignment = global::System.Windows.VerticalAlignment.Stretch,
-                    VerticalScrollBarVisibility = global::System.Windows.Controls.ScrollBarVisibility.Auto,
-                    HorizontalScrollBarVisibility = global::System.Windows.Controls.ScrollBarVisibility.Auto,
-                    Content = _grid2
-                };
-                _win2 = new global::System.Windows.Window
-                {
-                    Content = content,
-                    HorizontalAlignment = global::System.Windows.HorizontalAlignment.Stretch,
-                    SizeToContent = global::System.Windows.SizeToContent.Width,
-                    Title = "Preview",
-                    Topmost = true,
-                    ShowActivated = false,
-                    ResizeMode = global::System.Windows.ResizeMode.CanResizeWithGrip,
-                    Height = 731.0,
-                    MinWidth = 200.0,
-                    MaxWidth = 600.0
-                };
-                _win2.Show();
-                _win2.Closed += WorksheetPreviewClosed;
-                _win2.SizeChanged += OnWin2SizeChanged;
-            }
-        }
-
-        private void UpdatePreviewVisual()
-        {
-            if (_win2 == null)
-            {
-                return;
-            }
-
-            global::System.Windows.Media.VisualBrush visualBrush = new global::System.Windows.Media.VisualBrush(WorksheetControlInst)
-            {
-                Stretch = global::System.Windows.Media.Stretch.Uniform
-            };
-            global::System.Windows.Rect descendantBounds =
-                global::System.Windows.Media.VisualTreeHelper.GetDescendantBounds(visualBrush.Visual);
-            double width = _win2.Width - 40.0;
-            double scale = descendantBounds.Width / width;
-            double height = descendantBounds.Height / scale;
-            _grid2.Children.RemoveAll();
-            _viewbox = new global::System.Windows.Controls.Viewbox
-            {
-                Child = new global::System.Windows.Shapes.Rectangle
-                {
-                    Fill = visualBrush,
-                    Width = width,
-                    Height = height
-                }
-            };
-            if (descendantBounds.Y > 0.0)
-            {
-                double pixels = descendantBounds.Y / scale;
-                _grid2.RowDefinitions[0].Height = new global::System.Windows.GridLength(pixels);
-            }
-            global::System.Windows.Controls.Border firstBorder = new global::System.Windows.Controls.Border
-            {
-                BorderBrush = global::System.Windows.Media.Brushes.Transparent,
-                BorderThickness = new global::System.Windows.Thickness(2.0, 2.0, 2.0, 0.0)
-            };
-            _grid2.Children.Add(firstBorder);
-            global::System.Windows.Controls.Grid.SetRow(firstBorder, 0);
-            global::System.Windows.Controls.Border secondBorder = new global::System.Windows.Controls.Border
-            {
-                BorderBrush = global::System.Windows.Media.Brushes.Transparent,
-                BorderThickness = new global::System.Windows.Thickness(2.0, 0.0, 2.0, 0.0)
-            };
-            _grid2.Children.Add(secondBorder);
-            global::System.Windows.Controls.Grid.SetRow(secondBorder, 1);
-            _grid2.Children.Add(_viewbox);
-            global::System.Windows.Controls.Grid.SetRow(_viewbox, 1);
-        }
-
-        // Keep this declaration here to preserve Mathcad's b__25_0 lambda ordinal.
-        private void UpdateVisibleItemsCounter()
-        {
-            int visibleItems = WorksheetControlInst.WorksheetItems.Sum(
-                item => WorksheetViewModel.ItemManager.GetItemIsOnVisiblePage(item) ? 1 : 0);
-            int embeddedItems = 0;
-            int visibleEmbeddedItems = 0;
-            foreach (IWhiteboardItem item in WorksheetControlInst.WorksheetItems)
-            {
-                if (item is global::Quire.Controls.Core.Whiteboard.IWhiteboardControl)
-                {
-                    global::Quire.Controls.Core.Whiteboard.IWhiteboardControl control =
-                        item as global::Quire.Controls.Core.Whiteboard.IWhiteboardControl;
-                    embeddedItems += control.WhiteboardItems.Count;
-                    if (WorksheetViewModel.ItemManager.GetItemIsOnVisiblePage(item))
-                    {
-                        visibleEmbeddedItems += control.WhiteboardItems.Count;
-                    }
-                }
-            }
-            int itemCount = WorksheetControlInst.WorksheetItems.Count;
-            _textItemsPart = string.Format(
-                "Items: [{0}(+{1}e)/{2}(+{3}e)]",
-                [visibleItems, visibleEmbeddedItems, itemCount, embeddedItems]);
-            UpdateIndicationInStatusBar();
         }
 
         private void WorksheetControlSizeChanged(object sender, SizeChangedEventArgs e)
@@ -990,6 +875,33 @@ public partial class WorksheetControlDebugger
             UpdateVisibleItemsCounter();
         }
 
+        // Keep this declaration here to preserve Mathcad's b__25_0 lambda ordinal.
+        private void UpdateVisibleItemsCounter()
+        {
+            int visibleItems = WorksheetControlInst.WorksheetItems.Sum(
+                item => WorksheetViewModel.ItemManager.GetItemIsOnVisiblePage(item) ? 1 : 0);
+            int embeddedItems = 0;
+            int visibleEmbeddedItems = 0;
+            foreach (IWhiteboardItem item in WorksheetControlInst.WorksheetItems)
+            {
+                if (item is global::Quire.Controls.Core.Whiteboard.IWhiteboardControl)
+                {
+                    global::Quire.Controls.Core.Whiteboard.IWhiteboardControl control =
+                        item as global::Quire.Controls.Core.Whiteboard.IWhiteboardControl;
+                    embeddedItems += control.WhiteboardItems.Count;
+                    if (WorksheetViewModel.ItemManager.GetItemIsOnVisiblePage(item))
+                    {
+                        visibleEmbeddedItems += control.WhiteboardItems.Count;
+                    }
+                }
+            }
+            int itemCount = WorksheetControlInst.WorksheetItems.Count;
+            _textItemsPart = string.Format(
+                "Items: [{0}(+{1}e)/{2}(+{3}e)]",
+                [visibleItems, visibleEmbeddedItems, itemCount, embeddedItems]);
+            UpdateIndicationInStatusBar();
+        }
+
         private void AddItemIsOnVisiblePageChangedHandler(
             global::Quire.Controls.Core.IWhiteboardItem whiteboardItem,
             DependencyPropertyChangedEventHandler handler)
@@ -1097,6 +1009,197 @@ public partial class WorksheetControlDebugger
             UpdateWorksheetItemsVisibilityAdorner(sender as global::Quire.Controls.Core.IWhiteboardItem, (bool)args.NewValue);
         }
 
+        private void UpdateWorksheetItemsVisibilityAdorner(object uiElement, bool isItemOnVisiblePage, bool toBeClipped = false)
+        {
+            FrameworkElement frameworkElement = uiElement as FrameworkElement;
+            if (frameworkElement == null)
+            {
+                return;
+            }
+            if (isItemOnVisiblePage)
+            {
+                WpfUtils.ExecuteOnLoad(frameworkElement, () =>
+                {
+                    AdornerLayer adornerLayer2 = AdornerLayer.GetAdornerLayer(frameworkElement);
+                    if (adornerLayer2 != null)
+                    {
+                        IndicationVisibilityAdorner indicationVisibilityAdorner2 = null;
+                        Adorner[] adorners2 = adornerLayer2.GetAdorners(frameworkElement);
+                        if (adorners2 != null)
+                        {
+                            Adorner[] array2 = adorners2;
+                            foreach (Adorner adorner2 in array2)
+                            {
+                                if (adorner2 != null && adorner2 is IndicationVisibilityAdorner)
+                                {
+                                    indicationVisibilityAdorner2 = adorner2 as IndicationVisibilityAdorner;
+                                    break;
+                                }
+                            }
+                        }
+                        if (indicationVisibilityAdorner2 != null)
+                        {
+                            adornerLayer2.Remove(indicationVisibilityAdorner2);
+                        }
+                        Brush borderBrush;
+                        if (uiElement is IWhiteboardItemZombie)
+                        {
+                            borderBrush = Brushes.DarkOrange;
+                        }
+                        else if (uiElement is IWhiteboardItem)
+                        {
+                            borderBrush = Brushes.DeepSkyBlue;
+                        }
+                        else if (uiElement is HeaderFooterZombie)
+                        {
+                            borderBrush = Brushes.LightGreen;
+                        }
+                        else if (uiElement is HeaderFooterControl)
+                        {
+                            borderBrush = Brushes.Green;
+                        }
+                        else
+                        {
+                            borderBrush = Brushes.Violet;
+                        }
+                        adornerLayer2.Add(new IndicationVisibilityAdorner(frameworkElement, ScrollViewerInst, toBeClipped)
+                        {
+                            Child = new Border
+                            {
+                                BorderThickness = new Thickness(2.0),
+                                BorderBrush = borderBrush,
+                                IsHitTestVisible = false
+                            }
+                        });
+                    }
+                });
+                return;
+            }
+            AdornerLayer adornerLayer = AdornerLayer.GetAdornerLayer(frameworkElement);
+            if (adornerLayer != null)
+            {
+                IndicationVisibilityAdorner indicationVisibilityAdorner = null;
+                Adorner[] adorners = adornerLayer.GetAdorners(frameworkElement);
+                if (adorners != null)
+                {
+                    Adorner[] array = adorners;
+                    foreach (Adorner adorner in array)
+                    {
+                        if (adorner != null && adorner is IndicationVisibilityAdorner)
+                        {
+                            indicationVisibilityAdorner = adorner as IndicationVisibilityAdorner;
+                            break;
+                        }
+                    }
+                }
+                if (indicationVisibilityAdorner != null)
+                {
+                    adornerLayer.Remove(indicationVisibilityAdorner);
+                }
+            }
+        }
+
+        private string _textItemsPart = string.Empty;
+
+        private Window _win2;
+
+        private Grid _grid2;
+
+        private Viewbox _viewbox;
+
+        private const int InitialWinWidth = 200;
+
+        private const int InitialWinHeight = 731;
+
+        private void InitializePreviewWindow()
+        {
+            if (_win2 == null)
+            {
+                _grid2 = new global::System.Windows.Controls.Grid
+                {
+                    Background = WorksheetControlInst.TryFindResource("WorksheetBackgroundBrush") as global::System.Windows.Media.LinearGradientBrush,
+                    HorizontalAlignment = global::System.Windows.HorizontalAlignment.Center,
+                    VerticalAlignment = global::System.Windows.VerticalAlignment.Top
+                };
+                _grid2.RowDefinitions.Add(new global::System.Windows.Controls.RowDefinition());
+                _grid2.RowDefinitions.Add(new global::System.Windows.Controls.RowDefinition());
+                global::System.Windows.Controls.ScrollViewer content = new global::System.Windows.Controls.ScrollViewer
+                {
+                    Background = global::System.Windows.Media.Brushes.Gray,
+                    HorizontalAlignment = global::System.Windows.HorizontalAlignment.Stretch,
+                    VerticalAlignment = global::System.Windows.VerticalAlignment.Stretch,
+                    VerticalScrollBarVisibility = global::System.Windows.Controls.ScrollBarVisibility.Auto,
+                    HorizontalScrollBarVisibility = global::System.Windows.Controls.ScrollBarVisibility.Auto,
+                    Content = _grid2
+                };
+                _win2 = new global::System.Windows.Window
+                {
+                    Content = content,
+                    HorizontalAlignment = global::System.Windows.HorizontalAlignment.Stretch,
+                    SizeToContent = global::System.Windows.SizeToContent.Width,
+                    Title = "Preview",
+                    Topmost = true,
+                    ShowActivated = false,
+                    ResizeMode = global::System.Windows.ResizeMode.CanResizeWithGrip,
+                    Height = 731.0,
+                    MinWidth = 200.0,
+                    MaxWidth = 600.0
+                };
+                _win2.Show();
+                _win2.Closed += WorksheetPreviewClosed;
+                _win2.SizeChanged += OnWin2SizeChanged;
+            }
+        }
+
+        private void UpdatePreviewVisual()
+        {
+            if (_win2 == null)
+            {
+                return;
+            }
+
+            global::System.Windows.Media.VisualBrush visualBrush = new global::System.Windows.Media.VisualBrush(WorksheetControlInst)
+            {
+                Stretch = global::System.Windows.Media.Stretch.Uniform
+            };
+            global::System.Windows.Rect descendantBounds =
+                global::System.Windows.Media.VisualTreeHelper.GetDescendantBounds(visualBrush.Visual);
+            double width = _win2.Width - 40.0;
+            double scale = descendantBounds.Width / width;
+            double height = descendantBounds.Height / scale;
+            _grid2.Children.RemoveAll();
+            _viewbox = new global::System.Windows.Controls.Viewbox
+            {
+                Child = new global::System.Windows.Shapes.Rectangle
+                {
+                    Fill = visualBrush,
+                    Width = width,
+                    Height = height
+                }
+            };
+            if (descendantBounds.Y > 0.0)
+            {
+                double pixels = descendantBounds.Y / scale;
+                _grid2.RowDefinitions[0].Height = new global::System.Windows.GridLength(pixels);
+            }
+            global::System.Windows.Controls.Border firstBorder = new global::System.Windows.Controls.Border
+            {
+                BorderBrush = global::System.Windows.Media.Brushes.Transparent,
+                BorderThickness = new global::System.Windows.Thickness(2.0, 2.0, 2.0, 0.0)
+            };
+            _grid2.Children.Add(firstBorder);
+            global::System.Windows.Controls.Grid.SetRow(firstBorder, 0);
+            global::System.Windows.Controls.Border secondBorder = new global::System.Windows.Controls.Border
+            {
+                BorderBrush = global::System.Windows.Media.Brushes.Transparent,
+                BorderThickness = new global::System.Windows.Thickness(2.0, 0.0, 2.0, 0.0)
+            };
+            _grid2.Children.Add(secondBorder);
+            global::System.Windows.Controls.Grid.SetRow(secondBorder, 1);
+            _grid2.Children.Add(_viewbox);
+            global::System.Windows.Controls.Grid.SetRow(_viewbox, 1);
+        }
+
         private void OnWin2SizeChanged(object sender, SizeChangedEventArgs e)
         {
             UpdatePreviewVisual();
@@ -1167,6 +1270,22 @@ public partial class WorksheetControlDebugger
                     return _child;
                 }
                 return base.GetVisualChild(index);
+            }
+
+            protected override void OnRender(DrawingContext drawingContext)
+            {
+                base.OnRender(drawingContext);
+                if (_toBeClipped && AdornedElement.Clip != null)
+                {
+                    double width = ((FrameworkElement)AdornedElement).ActualWidth - AdornedElement.Clip.Bounds.Left;
+                    if (width > 0.0)
+                    {
+                        drawingContext.DrawRectangle(Brushes.Transparent, new Pen(((Border)Child).BorderBrush, 3.0)
+                        {
+                            DashStyle = DashStyles.Dot
+                        }, new Rect(AdornedElement.Clip.Bounds.Left, AdornedElement.Clip.Bounds.Top, width, ((FrameworkElement)AdornedElement).ActualHeight));
+                    }
+                }
             }
 
             private void UpdateOnScrollViewerChanged(object sender, System.EventArgs e)

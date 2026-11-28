@@ -123,18 +123,6 @@ public partial class WorksheetControlDebugger : global::Quire.Controls.Worksheet
         private global::System.Windows.Controls.TextBlock _indicationTextBlock;
         [global::Quire.Mirror.MirrorStub]
         private global::System.Windows.Controls.Primitives.StatusBarItem _indicationStatusBarItem;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.Window _win2;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.Controls.Grid _grid2;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.Controls.Viewbox _viewbox;
-        [global::Quire.Mirror.MirrorStub]
-        private const int InitialWinWidth = 200;
-        [global::Quire.Mirror.MirrorStub]
-        private const int InitialWinHeight = 731;
-        [global::Quire.Mirror.MirrorStub]
-        private void UpdateWorksheetItemsVisibilityAdorner(object uiElement, bool isItemOnVisiblePage, bool toBeClipped = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlDebugger+VisibleObjects+IndicationVisibilityAdorner, Ptc.Controls.Worksheet")]
         private partial class IndicationVisibilityAdorner : global::System.Windows.Documents.Adorner
@@ -143,8 +131,6 @@ public partial class WorksheetControlDebugger : global::Quire.Controls.Worksheet
             private readonly bool _toBeClipped;
             [global::Quire.Mirror.MirrorStub]
             private global::System.Windows.UIElement _child;
-            [global::Quire.Mirror.MirrorStub]
-            protected override void OnRender(global::System.Windows.Media.DrawingContext drawingContext) => base.OnRender(drawingContext);
         }
     }
 }
