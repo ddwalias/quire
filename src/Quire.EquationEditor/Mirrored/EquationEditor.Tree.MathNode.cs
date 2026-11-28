@@ -2137,8 +2137,23 @@ public partial class MathNode
         return panacea;
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Roslyn folds the LineSpan.None test into brtrue; Mathcad IL requires ceq before the short-circuit merge")]
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    [MirrorVerified("Release IL")]
     public bool CheckIsMultiline(bool stopAtMonoline)
-        => throw MirrorStub.NotImplemented();
+    {
+        // Materialize the boolean condition so Roslyn emits Mathcad's ceq before the short-circuit merge.
+        if (((stopAtMonoline && d__.LineSpan == LineSpan.MonoLine) || d__.LineSpan == LineSpan.None) is true)
+        {
+            return false;
+        }
+        if (LineSpan == LineSpan.SplitLine)
+        {
+            return true;
+        }
+        if (!Children[0].CheckIsMultiline(stopAtMonoline))
+        {
+            return Children[1].CheckIsMultiline(stopAtMonoline);
+        }
+        return true;
+    }
 }
