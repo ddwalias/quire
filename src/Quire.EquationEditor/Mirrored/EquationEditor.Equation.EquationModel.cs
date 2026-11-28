@@ -557,10 +557,7 @@ public partial class EquationModel
     {
         [MirrorStub]
         [MirrorBlocked("IL stores f before the base constructor call; C# field initializers and assignments run after the base call")]
-        public e_(global::Quire.EquationEditor.Equation.EquationModel model, global::Quire.DelegateFunction0<bool> doMethod, string name)
-        {
-            throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        }
+        public e_(global::Quire.EquationEditor.Equation.EquationModel model, global::Quire.DelegateFunction0<bool> doMethod, string name) { }
 
         [MirrorVerified("Release IL")]
         public e_(global::Quire.EquationEditor.Equation.EquationModel model, global::Quire.DelegateFunction0<bool> doMethod, string name, MathNode node)
