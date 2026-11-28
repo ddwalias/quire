@@ -11,12 +11,4 @@ namespace Quire.Controls.InputControls;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.InputControls.ComboBoxTableModel, Ptc.Controls.EquationControl")]
 public partial class ComboBoxTableModel : global::Quire.Controls.InputControls.IComboBoxTableModel
 {
-    [global::Quire.Mirror.MirrorStub]
-    private int _columns;
-    [global::Quire.Mirror.MirrorStub]
-    private int _selectedRowIndex;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.InputControls.ComboBoxTopRow _topRow;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Collections.Generic.List<global::Quire.Controls.InputControls.NameValuesRow> _nameValuesRows;
 }

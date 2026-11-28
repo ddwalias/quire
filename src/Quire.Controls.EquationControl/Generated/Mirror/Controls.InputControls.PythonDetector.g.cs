@@ -11,6 +11,4 @@ namespace Quire.Controls.InputControls;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.InputControls.PythonDetector, Ptc.Controls.EquationControl")]
 public static partial class PythonDetector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static string GetPythonInstallationPath() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

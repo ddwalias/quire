@@ -185,4 +185,42 @@ public static partial class PythonDetector
         }
         return string.Empty;
     }
+
+    private static string GetPythonInstallationPath()
+    {
+        string result = null;
+        string[] array = possibleRegistryKeys;
+        foreach (string name in array)
+        {
+            using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(name) ?? Registry.CurrentUser.OpenSubKey(name);
+            if (registryKey == null)
+            {
+                continue;
+            }
+            string[] subKeyNames = registryKey.GetSubKeyNames();
+            Array.Reverse(subKeyNames);
+            string[] array2 = subKeyNames;
+            foreach (string text in array2)
+            {
+                using RegistryKey registryKey2 = registryKey.OpenSubKey(text);
+                if (registryKey2 != null && IsVersionInRange(text))
+                {
+                    string text2 = null;
+                    using (RegistryKey registryKey3 = registryKey2.OpenSubKey("InstallPath"))
+                    {
+                        text2 = registryKey3?.GetValue(null) as string;
+                    }
+                    if (text2 == null)
+                    {
+                        text2 = registryKey2.GetValue("InstallLocation") as string;
+                    }
+                    if (!string.IsNullOrEmpty(text2) && IsValidPythonDirectory(text2))
+                    {
+                        return text2;
+                    }
+                }
+            }
+        }
+        return result;
+    }
 }
