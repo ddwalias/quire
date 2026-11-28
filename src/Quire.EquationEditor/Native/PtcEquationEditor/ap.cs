@@ -2,6 +2,7 @@
 using Quire.EquationEditor;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Navigation;
+using Quire.EquationEditor.Tree.Scoping;
 using System.Collections.Generic;
 using Quire.Mirror;
 
@@ -42,12 +43,37 @@ internal partial class ap
             }
         }
     }
-    private static void al(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static void al(ao A_0)
+    {
+        if (A_0.b.Current == null)
+        {
+            A_0.f = true;
+        }
+    }
+
     private static void ak(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void aj(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void ai(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void ai(ao A_0)
+    {
+        if (!A_0.b.Current.IsPlaceholder)
+        {
+            return;
+        }
+        bq bq2 = new bq(A_0.b).c(Direction.Right);
+        if (bq2.e() != null && bq2.e().DescriptorName == "SUBTRACTION")
+        {
+            A_0.f = true;
+            A_0.d = a(A_0.b.Current, A_0.h, A_0.c, Direction.Right);
+        }
+    }
+
     private void ah(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void ag(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState b(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void af(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -80,7 +106,20 @@ internal partial class ap
     private static void e(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void d(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void c(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private static void a(global::Quire.EquationEditor.Tree.Scoping.LinearSegment A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static void a(LinearSegment A_0)
+    {
+        if (A_0.RightNode.DescriptorName == "INTEGRAL")
+        {
+            int index = A_0.RightNode.ChildCount - 1;
+            A_0.RightNode = A_0.RightNode[index];
+        }
+        if (A_0.LeftNode.Parent.DescriptorName == "INTEGRAL" && A_0.LeftNode.IndexInParent == A_0.LeftNode.Parent.ChildCount - 1)
+        {
+            A_0.LeftNode = A_0.LeftNode.Parent;
+        }
+    }
+
     private void a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1, global::Quire.Native.PtcEquationEditor.ay A_2, ref global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_3, ref bool A_4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Native.PtcEquationEditor.ay A_1, global::Quire.Direction A_2, global::Quire.Direction A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool b(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
