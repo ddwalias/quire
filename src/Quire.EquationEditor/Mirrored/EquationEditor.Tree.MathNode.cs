@@ -2212,6 +2212,6 @@ public partial class MathNode
         throw new InvalidOperationException("Logic Error: somehow this node was not in the tree list of the root of this node!");
     }
 
-    [MirrorStub]
-    private IEnumerable<MathNode> g() => throw MirrorStub.NotImplemented();
+    [System.Runtime.CompilerServices.IteratorStateMachine(typeof(h_))]
+    private IEnumerable<MathNode> g() => new h_(-2) { d_ = this };
 }

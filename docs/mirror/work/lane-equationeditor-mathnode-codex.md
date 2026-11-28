@@ -10,7 +10,7 @@
 - Landed exact groups: initial 174-member batch, RLID traversal, `SplitNode`, constant RLID traversal, subtree membership, automatic identifier labels, and child insertion mediation.
 - `CheckIsMultiline` now matches with an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 - `ToString`, `e()`, `a(int)`, and `h()` are implemented and pass in `.mirror-cache/release-il-192a07e525ce/release-il.json` (2,193 checked).
-- `h()` calls the original `g()` tree-list accessor; that iterator remains a placeholder for its own group.
+- `h()` calls the original `g()` tree-list accessor. `g()` now constructs the bound `h_` iterator explicitly, matching Mathcad's `IteratorStateMachineAttribute`, constructor, and captured `d` field in Release IL; the iterator implementation remains pending.
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 
 ## MirrorBlocked members
