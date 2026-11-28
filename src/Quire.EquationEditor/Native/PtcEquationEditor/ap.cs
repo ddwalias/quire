@@ -2,6 +2,7 @@
 using Quire.EquationEditor;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Navigation;
+using System.Collections.Generic;
 using Quire.Mirror;
 
 namespace Quire.Native.PtcEquationEditor;
@@ -14,13 +15,33 @@ internal partial class ap
     private readonly global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> b__;
     [global::Quire.Mirror.MirrorName("c")]
     private readonly global::Quire.Native.PtcEquationEditor.a5 c__;
-    public ap(global::Quire.Native.PtcEquationEditor.a5 A_0) { }
-    private global::Quire.Native.PtcEquationEditor.a5 c() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public ap(a5 A_0)
+    {
+        c__ = A_0 ?? a5.a_;
+        a__ = b();
+        b__ = a();
+    }
+    [MirrorVerified("Release IL")]
+    private a5 c() => c__;
     private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public void an(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public void am(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private static void a(global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> A_0, global::Quire.Native.PtcEquationEditor.ao A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public void an(ao A_0) => a(a__, A_0);
+    [MirrorVerified("Release IL")]
+    public void am(ao A_0) => a(b__, A_0);
+    [MirrorVerified("Release IL")]
+    private static void a(IEnumerable<a_> A_0, ao A_1)
+    {
+        foreach (a_ item in A_0)
+        {
+            item(A_1);
+            if (A_1.f)
+            {
+                break;
+            }
+        }
+    }
     private static void al(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void ak(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void aj(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
