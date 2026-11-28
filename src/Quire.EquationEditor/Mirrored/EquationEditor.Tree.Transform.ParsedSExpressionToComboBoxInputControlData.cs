@@ -20,7 +20,7 @@ public static partial class ParsedSExpressionToComboBoxInputControlData
         ComboBoxInputControlData data = null;
         if (parsed.SExpList.Count == 8 && parsed.SExpList[0].Value == DefaultDescriptorTable.Default["ComboBoxControl"].OperatorSExpName && a(parsed, 1, out int A_) && a(parsed, 2, out int A_2) && a(parsed, 3, out int A_3) && a(parsed, 4, out string A_4) && a(parsed, 5, "@titles", out List<string> A_5) && a(parsed, 6, "@units", out List<MathNode> A_6) && a(parsed, 7, "@values", out List<MathNode> A_7))
         {
-            data = ComboBoxInputControlData.a(A_, A_2, A_3, A_4, A_5, A_6, A_7, A_7: true);
+            data = ComboBoxInputControlData.a(A_, A_2, A_3, A_4, A_5, A_6, A_7, true);
         }
         if (data == null)
         {
