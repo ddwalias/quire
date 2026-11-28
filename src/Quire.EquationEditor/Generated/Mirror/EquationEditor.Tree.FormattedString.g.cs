@@ -21,10 +21,6 @@ public partial class FormattedString : global::System.ICloneable, global::System
     private const char c = '\u0086';
     [global::Quire.Mirror.MirrorStub]
     private const char d = '\u0087';
-    [global::Quire.Mirror.MirrorStub]
-    public void MakeReadOnly() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void MakeEditable() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.FormattedString+a, Ptc.EquationEditor")]
     private partial class a_

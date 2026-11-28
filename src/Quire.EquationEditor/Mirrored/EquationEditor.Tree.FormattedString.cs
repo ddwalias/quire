@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-
+using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Markup;
 using Quire.Mirror;
 
 namespace Quire.EquationEditor.Tree;
@@ -138,12 +139,61 @@ public partial class FormattedString
         }
     }
 
-    public bool IsEditable
+    public bool IsEditable => k;
+
+    // Mathcad's private IsEditable setter is the obfuscated method a(bool).
+    private void a(bool value) => k = value;
+
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    public void MakeReadOnly()
     {
-        get => k;
-        // Mathcad names this private setter a(bool); its mapping remains unresolved.
-        [Quire.Mirror.MirrorStub]
-        private set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        if (!IsEditable)
+        {
+            return;
+        }
+        a();
+        if (IsSimpleString)
+        {
+            g = Text;
+        }
+        else
+        {
+            h = XamlWriter.Save(WpfTextBlock.Inlines.FirstInline);
+        }
+        a(false);
+    }
+
+    public void MakeEditable()
+    {
+        if (IsEditable)
+        {
+            return;
+        }
+        a(true);
+        if (g != null)
+        {
+            Inline inline = b(g);
+            Span span = inline as Span;
+            f = new TextBlock(span ?? new Span(inline));
+            j = Text.Length;
+        }
+        else if (h != null)
+        {
+            f = new TextBlock((Span)XamlReader.Parse(h));
+            j = Text.Length;
+        }
+        else if (i != null)
+        {
+            f = new TextBlock(i);
+            j = Text.Length;
+        }
+        else
+        {
+            f = new TextBlock();
+            f.Inlines.Add(new Span());
+            j = 0;
+        }
+        a();
     }
 
 
