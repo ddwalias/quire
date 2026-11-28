@@ -333,54 +333,7 @@ public partial class RibbonWindow
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("handle local scheduling differs from Mathcad")]
-    private void UpdateWindowStyle()
-    {
-        if (!m_SourceInitialized)
-        {
-            return;
-        }
-        if (IsGlassEnabled)
-        {
-            WindowInteropHelper helper = new WindowInteropHelper(this);
-            nint handle = helper.Handle;
-            WinApi.SetWindowRgn(handle, IntPtr.Zero, bRedraw: false);
-            int windowLong = WinApi.GetWindowLong(handle, -16);
-            if ((windowLong & 0x40000) == 0)
-            {
-                windowLong |= 0x40000;
-                WinApi.SetWindowLong(handle, -16, windowLong);
-                WinApi.SetWindowPos(handle, IntPtr.Zero, 0, 0, 0, 0, 39);
-            }
-            if (WindowStyle == WindowStyle.None)
-            {
-                WindowStyle = WindowStyle.SingleBorderWindow;
-            }
-            UpdateGlass();
-            IsUsingGlass = true;
-            return;
-        }
-        if (WindowStyle != WindowStyle.None)
-        {
-            WindowStyle = WindowStyle.None;
-        }
-        WindowInteropHelper helper2 = new WindowInteropHelper(this);
-        nint handle2 = helper2.Handle;
-        HwndSource.FromHwnd(handle2).CompositionTarget.BackgroundColor = Colors.Black;
-        if (m_RibbonControl != null && m_RibbonControl.IsUsingGlass)
-        {
-            m_RibbonControl.IsUsingGlass = false;
-        }
-        int windowLong2 = WinApi.GetWindowLong(handle2, -16);
-        windowLong2 &= ~(windowLong2 & 0x40000);
-        WinApi.SetWindowLong(handle2, -16, windowLong2);
-        WinApi.SetWindowPos(handle2, IntPtr.Zero, 0, 0, 0, 0, 39);
-        if (m_Border != null)
-        {
-            m_Border.TransparentMargin = new Thickness(0.0);
-        }
-        UpdateRegion(redraw: false);
-        IsUsingGlass = false;
-    }
+    private void UpdateWindowStyle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void UpdateRegion(bool redraw)
     {
@@ -418,66 +371,11 @@ public partial class RibbonWindow
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("branch layout differs from Mathcad")]
-    private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
-    {
-        bool isCaptureChanged = msg == 533;
-        nint result = IntPtr.Zero;
-        if (msg == 5)
-        {
-            result = WmSize(hwnd, msg, wParam, lParam, ref handled);
-        }
-        else if (msg == 562 || (msg == 533 && SizingWindow))
-        {
-            result = WmExitSizeMove(hwnd, msg, wParam, lParam, ref handled);
-        }
-        else if (msg == 561)
-        {
-            result = WmEnterSizeMove(hwnd, msg, wParam, lParam, ref handled);
-        }
-        else if (msg == 36)
-        {
-            result = WmGetMinMaxInfo(hwnd, msg, wParam, lParam, ref handled);
-        }
-        else if (msg == 798)
-        {
-            result = WmDwmCompositionChanged(hwnd, msg, wParam, lParam, ref handled);
-        }
-        else if (msg == 131)
-        {
-            result = WmNcCalcSize(hwnd, msg, wParam, lParam, ref handled);
-        }
-        else if (msg == 132)
-        {
-            result = WmNcHitTest(hwnd, msg, wParam, lParam, ref handled);
-        }
-        return result;
-    }
+    private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("local scheduling differs from Mathcad")]
-    private nint WmNcCalcSize(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
-    {
-        nint result = IntPtr.Zero;
-        if (IsGlassEnabled)
-        {
-            if (wParam == IntPtr.Zero)
-            {
-                WinApi.RECT rect = (WinApi.RECT)Marshal.PtrToStructure(lParam, typeof(WinApi.RECT));
-                Marshal.StructureToPtr(WinApi.RECT.FromRectangle(GetGlassClientRectangle(rect.ToRectangle())), lParam, fDeleteOld: false);
-                result = IntPtr.Zero;
-            }
-            else
-            {
-                WinApi.NCCALCSIZE_PARAMS structure = (WinApi.NCCALCSIZE_PARAMS)Marshal.PtrToStructure(lParam, typeof(WinApi.NCCALCSIZE_PARAMS));
-                WinApi.WINDOWPOS windowPos = (WinApi.WINDOWPOS)Marshal.PtrToStructure(structure.lppos, typeof(WinApi.WINDOWPOS));
-                structure.rgrc1 = (structure.rgrc0 = WinApi.RECT.FromRectangle(GetGlassClientRectangle(new Rect((double)windowPos.x, (double)windowPos.y, (double)windowPos.cx, (double)windowPos.cy))));
-                Marshal.StructureToPtr(structure, lParam, fDeleteOld: false);
-                result = new IntPtr(1024);
-            }
-            handled = true;
-        }
-        return result;
-    }
+    private nint WmNcCalcSize(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual Rect GetGlassClientRectangle(Rect r)
     {

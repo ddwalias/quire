@@ -355,24 +355,7 @@ public partial class AdvWindow
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("handle local scheduling differs from Mathcad")]
-    private void UpdateWindowStyle()
-    {
-        if (_SourceInitialized)
-        {
-            if (WindowStyle != WindowStyle.None)
-            {
-                WindowStyle = WindowStyle.None;
-            }
-            WindowInteropHelper helper = new WindowInteropHelper(this);
-            nint handle = helper.Handle;
-            HwndSource.FromHwnd(handle).CompositionTarget.BackgroundColor = Colors.Black;
-            int windowLong = WinApi.GetWindowLong(handle, -16);
-            windowLong &= ~(windowLong & 0x40000);
-            WinApi.SetWindowLong(handle, -16, windowLong);
-            WinApi.SetWindowPos(handle, IntPtr.Zero, 0, 0, 0, 0, 39);
-            UpdateRegion(redraw: false);
-        }
-    }
+    private void UpdateWindowStyle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void UpdateRegion(bool redraw)
     {
@@ -410,69 +393,7 @@ public partial class AdvWindow
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("handle kept on stack across branches in Mathcad")]
-    private void UpdateRegion(bool redraw, int width, int height)
-    {
-        if (WindowState == WindowState.Minimized || _WindowBorder == null)
-        {
-            return;
-        }
-        CornerRadius cornerRadius = _WindowBorder.CornerRadius;
-        if (cornerRadius.BottomLeft > 0.0)
-        {
-            cornerRadius.BottomLeft++;
-        }
-        if (cornerRadius.BottomRight > 0.0)
-        {
-            cornerRadius.BottomRight++;
-        }
-        if (cornerRadius.TopLeft > 0.0)
-        {
-            cornerRadius.TopLeft++;
-        }
-        if (cornerRadius.TopRight > 0.0)
-        {
-            cornerRadius.TopRight++;
-        }
-        nint handle = new WindowInteropHelper(this).Handle;
-        nint region = IntPtr.Zero;
-        if (WindowState != WindowState.Maximized)
-        {
-            if (cornerRadius.BottomLeft == cornerRadius.BottomRight && cornerRadius.BottomLeft == cornerRadius.TopLeft && cornerRadius.BottomLeft == cornerRadius.TopRight && cornerRadius.BottomLeft >= 1.0)
-            {
-                region = WinApi.CreateRoundRectRgn(0, 0, width, height, (int)cornerRadius.BottomLeft, (int)cornerRadius.BottomLeft);
-            }
-            else if (cornerRadius.BottomLeft >= 1.0 || cornerRadius.BottomRight >= 1.0 || cornerRadius.TopLeft >= 1.0 || cornerRadius.TopRight >= 1.0)
-            {
-                nint topLeft = IntPtr.Zero;
-                nint topRight = IntPtr.Zero;
-                nint bottomLeft = IntPtr.Zero;
-                nint bottomRight = IntPtr.Zero;
-                int right = width - (int)Math.Max(cornerRadius.TopRight, cornerRadius.BottomRight);
-                int bottom = height - (int)Math.Max(Math.Max(cornerRadius.BottomLeft, cornerRadius.BottomRight), Math.Max(cornerRadius.TopLeft, cornerRadius.TopRight));
-                topLeft = (((int)cornerRadius.TopLeft < 1) ? WinApi.CreateRectRgn(0, 0, right, bottom) : WinApi.CreateRoundRectRgn(0, 0, right, bottom, (int)cornerRadius.TopLeft, (int)cornerRadius.TopLeft));
-                right = width - (int)Math.Max(cornerRadius.TopLeft, cornerRadius.BottomLeft);
-                topRight = (((int)cornerRadius.TopRight < 1) ? WinApi.CreateRectRgn(width - right, 0, width, bottom) : WinApi.CreateRoundRectRgn(width - right, 0, width, bottom, (int)cornerRadius.TopRight, (int)cornerRadius.TopRight));
-                right = width - (int)Math.Max(cornerRadius.TopRight, cornerRadius.BottomRight);
-                bottom = height - (int)Math.Max(cornerRadius.TopLeft, cornerRadius.TopRight);
-                bottomLeft = (((int)cornerRadius.BottomLeft < 1) ? WinApi.CreateRectRgn(0, height - bottom, right, height) : WinApi.CreateRoundRectRgn(0, height - bottom, right, height, (int)cornerRadius.BottomLeft, (int)cornerRadius.BottomLeft));
-                right = width - (int)Math.Max(cornerRadius.TopLeft, cornerRadius.BottomLeft);
-                bottomRight = (((int)cornerRadius.BottomRight < 1) ? WinApi.CreateRectRgn(width - right, height - bottom, width, height) : WinApi.CreateRoundRectRgn(width - right, height - bottom, width, height, (int)cornerRadius.BottomRight, (int)cornerRadius.BottomRight));
-                region = WinApi.CreateRectRgn(0, 0, 0, 0);
-                nint topRegion = WinApi.CreateRectRgn(0, 0, 0, 0);
-                nint bottomRegion = WinApi.CreateRectRgn(0, 0, 0, 0);
-                WinApi.CombineRgn(topRegion, topLeft, topRight, 2);
-                WinApi.CombineRgn(bottomRegion, bottomLeft, bottomRight, 2);
-                WinApi.CombineRgn(region, topRegion, bottomRegion, 2);
-                WinApi.DeleteObject(topRegion);
-                WinApi.DeleteObject(bottomRegion);
-                WinApi.DeleteObject(topLeft);
-                WinApi.DeleteObject(topRight);
-                WinApi.DeleteObject(bottomLeft);
-                WinApi.DeleteObject(bottomRight);
-            }
-        }
-        WinApi.SetWindowRgn(handle, region, redraw);
-    }
+    private void UpdateRegion(bool redraw, int width, int height) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
     {

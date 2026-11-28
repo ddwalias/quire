@@ -1044,34 +1044,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("branch width differs by one byte from Mathcad")]
-    private int GetRibbonTabIndex(int start, int direction)
-    {
-        int num = start;
-        int end = Items.Count - 1;
-        int step = 1;
-        if (direction < 0)
-        {
-            end = 0;
-            step = -1;
-            if (start <= 0)
-            {
-                return -1;
-            }
-        }
-        else if (start >= end)
-        {
-            return -1;
-        }
-        while (end != num)
-        {
-            num += step;
-            if (Items[num] is RibbonTab { Visibility: Visibility.Visible })
-            {
-                return num;
-            }
-        }
-        return -1;
-    }
+    private int GetRibbonTabIndex(int start, int direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static void WindowBorderThicknessChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -1301,122 +1274,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the unnormalized !AutoExpand conditional")]
-    private void SetupCustomizeContextMenu(ContextMenu cm, FrameworkElement elem)
-    {
-        DependencyObject parent = LogicalTreeHelper.GetParent(elem);
-        Visibility visibility = Visibility.Collapsed;
-        Visibility visibility2 = Visibility.Collapsed;
-        Visibility visibility3 = Visibility.Collapsed;
-        Visibility visibility4 = Visibility.Collapsed;
-        Visibility visibility5 = Visibility.Collapsed;
-        bool isEnabled = true;
-        if (!(elem is RibbonTab))
-        {
-            if (parent is Qat || parent is QatPanel || parent is QatOverflowPanel)
-            {
-                visibility2 = Visibility.Visible;
-            }
-            else if (IsElementOnQat(elem))
-            {
-                if (elem.Parent == QuickAccessToolbar)
-                {
-                    visibility2 = Visibility.Visible;
-                }
-                else
-                {
-                    visibility = Visibility.Visible;
-                    isEnabled = false;
-                }
-            }
-            else
-            {
-                visibility = Visibility.Visible;
-            }
-        }
-        if (CanDialogCustomizeQat)
-        {
-            visibility3 = Visibility.Visible;
-        }
-        if (CanChangeQatPlacement)
-        {
-            visibility4 = Visibility.Visible;
-        }
-        visibility5 = ((!AutoExpand) ? Visibility.Collapsed : Visibility.Visible);
-        bool flag = true;
-        for (int i = 0; i < cm.Items.Count; i++)
-        {
-            object obj = cm.Items[i];
-            if (obj is MenuItem)
-            {
-                MenuItem menuItem = obj as MenuItem;
-                if (menuItem.Name == SystemQatChangePlacementMenuItem)
-                {
-                    if (IsQuickAccessToolbarBelow)
-                    {
-                        menuItem.Header = SystemText.QatPlaceAboveRibbonText;
-                    }
-                    else
-                    {
-                        menuItem.Header = SystemText.QatPlaceBelowRibbonText;
-                    }
-                    menuItem.Visibility = visibility4;
-                }
-                else if (menuItem.Name == SystemQatMinMaxRibbonMenuItem)
-                {
-                    if (IsMinimized)
-                    {
-                        menuItem.Header = SystemText.MaximizeRibbonText;
-                    }
-                    else
-                    {
-                        menuItem.Header = SystemText.MinimizeRibbonText;
-                    }
-                    menuItem.Visibility = visibility5;
-                }
-                else if (menuItem.Name == SystemAddToQatMenuItem)
-                {
-                    menuItem.Visibility = visibility;
-                    menuItem.IsEnabled = isEnabled;
-                    if (visibility == Visibility.Visible)
-                    {
-                        menuItem.CommandTarget = this;
-                        menuItem.CommandParameter = elem;
-                    }
-                    else
-                    {
-                        menuItem.CommandTarget = null;
-                        menuItem.CommandParameter = null;
-                    }
-                }
-                else if (menuItem.Name == SystemRemoveFromQatMenuItem)
-                {
-                    menuItem.Visibility = visibility2;
-                    if (visibility2 == Visibility.Visible)
-                    {
-                        menuItem.CommandTarget = this;
-                        menuItem.CommandParameter = elem;
-                    }
-                    else
-                    {
-                        menuItem.CommandTarget = null;
-                        menuItem.CommandParameter = null;
-                    }
-                }
-                else if (menuItem.Name == SystemCustomizeQatMenuItem)
-                {
-                    menuItem.Visibility = visibility3;
-                }
-            }
-            else if (obj is Separator && flag)
-            {
-                ((Separator)obj).Visibility = Visibility.Collapsed;
-            }
-            if (obj is FrameworkElement && ((FrameworkElement)obj).Visibility == Visibility.Visible)
-            {
-                flag = false;
-            }
-        }
-    }
+    private void SetupCustomizeContextMenu(ContextMenu cm, FrameworkElement elem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public bool IsElementOnQat(FrameworkElement elem)
     {
@@ -1521,134 +1379,15 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad emits ?? throw without the pop Roslyn adds")]
-    private string GetQatLayoutDescription()
-    {
-        ItemsControl obj = (QuickAccessToolbar as ItemsControl) ?? throw new InvalidOperationException("Ribbon.QuickAccessToolbar property must be set to an ItemsControl so layout can be saved.");
-        StringBuilder stringBuilder = new StringBuilder();
-        if (IsQuickAccessToolbarBelow)
-        {
-            stringBuilder.Append("1");
-        }
-        else
-        {
-            stringBuilder.Append("0");
-        }
-        foreach (object item in (IEnumerable)obj.Items)
-        {
-            FrameworkElement frameworkElement = item as FrameworkElement;
-            if (frameworkElement.Name == "SysQatButton_")
-            {
-                throw new InvalidOperationException("RibbonBar control was added to Quick Access Toolbar but it did not have unique name set.");
-            }
-            if (frameworkElement.Name != "" && frameworkElement.Name != null)
-            {
-                stringBuilder.Append("," + frameworkElement.Name);
-                continue;
-            }
-            throw new InvalidOperationException("Cannot serialize layout for element of type " + item.GetType().ToString() + " becouse Name is not assigned");
-        }
-        return stringBuilder.ToString();
-    }
+    private string GetQatLayoutDescription() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad emits ?? throw without the pop Roslyn adds")]
-    private void SetQatLayoutDescription(string layoutDesc)
-    {
-        if (layoutDesc == "" || layoutDesc == null)
-        {
-            return;
-        }
-        if (!(QuickAccessToolbar is ItemsControl itemsControl))
-        {
-            throw new InvalidOperationException("Ribbon.QuickAccessToolbar property must be set to an ItemsControl so layout can be loaded.");
-        }
-        string[] array = layoutDesc.Split(',');
-        if (array.Length == 0)
-        {
-            return;
-        }
-        bool flag = array[0] == "1";
-        List<object> list = new List<object>();
-        RibbonTab selectedTabItem = GetSelectedTabItem();
-        List<RibbonTab> visitedTabs = new List<RibbonTab> { selectedTabItem };
-        for (int i = 1; i < array.Length; i++)
-        {
-            int num = Utility.IndexOfName(itemsControl.Items, array[i]);
-            if (num >= 0)
-            {
-                list.Add(itemsControl.Items[num]);
-                continue;
-            }
-            if (array[i].StartsWith("SysQatButton_"))
-            {
-                RibbonBar ribbonBar = GetRibbonBar(array[i].Substring("SysQatButton_".Length), out var parentTab);
-                if (ribbonBar != null && GetIsCustomizable(ribbonBar))
-                {
-                    if (parentTab != null && !visitedTabs.Contains(parentTab))
-                    {
-                        parentTab.IsSelected = true;
-                        UpdateLayout();
-                        visitedTabs.Add(parentTab);
-                    }
-                    object obj = CreateQatItemCopy(ribbonBar);
-                    if (obj != null)
-                    {
-                        list.Add(obj);
-                    }
-                }
-                continue;
-            }
-            FrameworkElement frameworkElement = FindControlByName(array[i]);
-            if (frameworkElement != null && GetIsCustomizable(frameworkElement))
-            {
-                object itemCopy = CreateQatItemCopy(frameworkElement);
-                if (itemCopy != null)
-                {
-                    list.Add(itemCopy);
-                }
-            }
-        }
-        selectedTabItem.IsSelected = true;
-        if (itemsControl.Items.Count > 0 && itemsControl.Items[itemsControl.Items.Count - 1] is QatCustomizeButton)
-        {
-            list.Add(itemsControl.Items[itemsControl.Items.Count - 1]);
-        }
-        itemsControl.Items.Clear();
-        foreach (object item in list)
-        {
-            itemsControl.Items.Add(item);
-        }
-        if (IsQuickAccessToolbarBelow != flag)
-        {
-            IsQuickAccessToolbarBelow = flag;
-        }
-    }
+    private void SetQatLayoutDescription(string layoutDesc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad returns through a local")]
-    private FrameworkElement FindControlByName(string name)
-    {
-        FrameworkElement frameworkElement = null;
-        if (ApplicationMenu is ApplicationMenu)
-        {
-            frameworkElement = Utility.FindByName(((ItemsControl)ApplicationMenu).Items, name);
-            if (frameworkElement != null)
-            {
-                return frameworkElement;
-            }
-            frameworkElement = Utility.FindByName(((ApplicationMenu)ApplicationMenu).AppItems, name);
-            if (frameworkElement != null)
-            {
-                return frameworkElement;
-            }
-            frameworkElement = Utility.FindByName(((ApplicationMenu)ApplicationMenu).MruItems, name);
-            if (frameworkElement != null)
-            {
-                return frameworkElement;
-            }
-        }
-        return Utility.FindByName(Items, name);
-    }
+    private FrameworkElement FindControlByName(string name) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private RibbonBar GetRibbonBar(string name, out RibbonTab parentTab)
     {
@@ -1673,33 +1412,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad does not stack-schedule the ItemCopy local")]
-    public object CreateQatItemCopy(object element)
-    {
-        QatOperationAddEventArgs e = new QatOperationAddEventArgs(element, BeforeAddToQatEvent, element);
-        if (e.OriginalSource is ButtonDropDown)
-        {
-            e.ItemCopy = GetButtonDropDownQatCopy((ButtonDropDown)e.OriginalSource);
-        }
-        else if (e.OriginalSource is RibbonBar)
-        {
-            e.ItemCopy = GetRibbonBarQatCopy((RibbonBar)e.OriginalSource);
-        }
-        OnBeforeAddToQat(e);
-        if (e.Cancel)
-        {
-            return null;
-        }
-        object itemCopy = e.ItemCopy;
-        if (itemCopy == null)
-        {
-            throw new InvalidOperationException("QatOperationAddEventArgs.ItemCopy must be set to the copy of the QatOperationAddEventArgs.Item so the copy can be added to QAT");
-        }
-        if (itemCopy == e.Item)
-        {
-            throw new InvalidOperationException("QatOperationAddEventArgs.ItemCopy cannot be same as QatOperationAddEventArgs.Item. It must be set to the copy of the QatOperationAddEventArgs.Item so the copy can be added to QAT");
-        }
-        return itemCopy;
-    }
+    public object CreateQatItemCopy(object element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void AddToQat(object element)
     {
@@ -1913,54 +1626,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("branch layout differs from Mathcad")]
-    protected override void OnKeyDown(KeyEventArgs e)
-    {
-        base.OnKeyDown(e);
-        if (e.Handled)
-        {
-            return;
-        }
-        if (Keyboard.FocusedElement is RibbonTab)
-        {
-            if (e.Key == Key.Down)
-            {
-                if (SelectedContent != null && SelectedContent is RibbonBarPanel)
-                {
-                    RibbonBarPanel ribbonBarPanel = (RibbonBarPanel)SelectedContent;
-                    e.Handled = ribbonBarPanel.FocusFirstRibbonBar();
-                    ShowKeyTips = false;
-                }
-            }
-            else if (e.Key == Key.Up && QuickAccessToolbar is ItemsControl)
-            {
-                e.Handled = FocusHelpers.FocusFirstChild(QuickAccessToolbar as ItemsControl);
-                ShowKeyTips = false;
-            }
-        }
-        if (e.Key == Key.Left || e.Key == Key.Right || e.Key == Key.Up || e.Key == Key.Tab || e.Key == Key.Back)
-        {
-            ShowKeyTips = false;
-        }
-        if (e.Key == Key.Escape)
-        {
-            if (m_KeyTipsAdorner != null && m_KeyTipsAdorner.ContextObject != null && SelectedItem is RibbonTab)
-            {
-                m_KeyTipsAdorner.ContextObject = null;
-                m_KeyTipsAdorner.KeyTipsStack = "";
-                ((RibbonTab)SelectedItem).Focus();
-                e.Handled = true;
-            }
-            else
-            {
-                RestorePreviousFocus();
-                e.Handled = true;
-            }
-            if (IsMinimized && IsRibbonMenuOpen)
-            {
-                IsRibbonMenuOpen = false;
-            }
-        }
-    }
+    protected override void OnKeyDown(KeyEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override void OnTextInput(TextCompositionEventArgs e)
     {
@@ -2015,28 +1681,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("local order differs from Mathcad")]
-    private bool ContainsElement(IInputElement elem)
-    {
-        if (elem == this)
-        {
-            return true;
-        }
-        MenuItem menuItem = elem as MenuItem;
-        while (menuItem != null)
-        {
-            DependencyObject parent = menuItem.Parent;
-            if (parent == null)
-            {
-                parent = ItemsControl.ItemsControlFromItemContainer(menuItem);
-            }
-            if (parent == this)
-            {
-                return true;
-            }
-            menuItem = parent as MenuItem;
-        }
-        return false;
-    }
+    private bool ContainsElement(IInputElement elem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override void OnIsKeyboardFocusWithinChanged(DependencyPropertyChangedEventArgs e)
     {
@@ -2088,40 +1733,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("branch layout differs from Mathcad")]
-    private void InternalPostProcessInput(object sender, ProcessInputEventArgs e)
-    {
-        if (e.StagingItem.Input.RoutedEvent != TextCompositionManager.TextInputEvent || (Keyboard.Modifiers & ModifierKeys.Alt) == ModifierKeys.None)
-        {
-            return;
-        }
-        TextCompositionEventArgs e2 = e.StagingItem.Input as TextCompositionEventArgs;
-        if (!(e2.SystemText != ""))
-        {
-            return;
-        }
-        if (m_KeyTipsAdorner != null)
-        {
-            m_KeyTipsAdorner.ProcessTextInput(e2);
-            return;
-        }
-        UIElement elementWithKeyTip = GetElementWithKeyTip(e2.SystemText);
-        if (elementWithKeyTip != null)
-        {
-            EnterKeyTipsMode();
-            if (m_KeyTipsAdorner != null)
-            {
-                if (elementWithKeyTip is RibbonTab)
-                {
-                    ShowKeyTipsForContext(elementWithKeyTip as RibbonTab);
-                }
-                else
-                {
-                    m_KeyTipsAdorner.ExecuteAction(elementWithKeyTip);
-                }
-            }
-            e2.Handled = true;
-        }
-    }
+    private void InternalPostProcessInput(object sender, ProcessInputEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private Key GetKey(KeyEventArgs e)
     {
@@ -2154,20 +1766,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("branch width differs from Mathcad")]
-    private void MergeDictionary(ResourceDictionary rd)
-    {
-        ResourceDictionary resourceDictionary = null;
-        resourceDictionary = ((Application.Current != null) ? Application.Current.Resources : Resources);
-        foreach (ResourceDictionary mergedDictionary in resourceDictionary.MergedDictionaries)
-        {
-            if (mergedDictionary is BlackSkin || mergedDictionary is BlueSkin)
-            {
-                resourceDictionary.MergedDictionaries.Remove(mergedDictionary);
-                break;
-            }
-        }
-        resourceDictionary.MergedDictionaries.Add(rd);
-    }
+    private void MergeDictionary(ResourceDictionary rd) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public static void SetColorScheme(eRibbonVisualStyle colorTable)
     {
@@ -2208,16 +1807,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the dead null initializer")]
-    private static ResourceDictionary GetColorTable(eRibbonVisualStyle colorTable)
-    {
-        ResourceDictionary resourceDictionary = null;
-        return colorTable switch
-        {
-            eRibbonVisualStyle.Office2007Black => (ResourceDictionary)new BlackSkin(), 
-            eRibbonVisualStyle.Office2007Blue => new BlueSkin(), 
-            _ => throw new InvalidEnumArgumentException("Color table not not recognized"), 
-        };
-    }
+    private static ResourceDictionary GetColorTable(eRibbonVisualStyle colorTable) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static ResourceDictionary CreateColorScheme(ResourceDictionary rd, Color baseColor)
     {
@@ -2388,25 +1978,7 @@ public partial class Ribbon
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("branch layout differs from Mathcad")]
-    private void InternalPreviewMouseButtonDown(MouseButtonEventArgs e)
-    {
-        if (IsRibbonMenuOpen && m_PopupBorder != null)
-        {
-            DependencyObject source = e.OriginalSource as DependencyObject;
-            if (source != null)
-            {
-                while (source != null)
-                {
-                    if (source == m_PopupBorder.Child || source is Popup || source == m_PopupHandler.CurrentSelection || source.GetType().ToString().Contains("PopupRoot"))
-                    {
-                        return;
-                    }
-                    source = ((!(source is Visual)) ? LogicalTreeHelper.GetParent(source) : VisualTreeHelper.GetParent(source));
-                }
-                IsRibbonMenuOpen = false;
-            }
-        }
-    }
+    private void InternalPreviewMouseButtonDown(MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void PopupHandlerInternalMenuModeChanged(object sender, EventArgs e)
     {
