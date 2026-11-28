@@ -100,20 +100,76 @@ internal partial class ap
         a(current, A_0.c, A_0.h, ref A_0.d, ref A_0.f);
     }
 
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void w(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void v(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (IL field/branch order)")]
     private static void u(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void t(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void t(ao A_0)
+    {
+        aw aw2 = c().f();
+        LinkedList<MathNodeAnalysisHandle> a_ = aw2.b(A_0.b.Current.ContainerRoot);
+        LinkedListNode<MathNodeAnalysisHandle> linkedListNode = aw.a(aw2.c(a_, A_0.b.Current), A_0.c);
+        NavigatorState navigatorState = new bq(A_0.b).b(A_0.c);
+        if (navigatorState.Current != null && linkedListNode != null && linkedListNode.Value.Node.NavigablePartCount > 0)
+        {
+            MathNode node = linkedListNode.Value.Node;
+            int branchIndexInAncestor = navigatorState.Current.GetBranchIndexInAncestor(node);
+            if (branchIndexInAncestor != -1 && node.IsContainerSlot(branchIndexInAncestor))
+            {
+                int value = 0;
+                A_0.b = new NavigatorState(node, Direction.Indeterminate, value);
+                return;
+            }
+        }
+        A_0.b = navigatorState;
+        if (A_0.b.Current != null && A_0.b.Current.NoLogicOnlyVisual)
+        {
+            A_0.b = new NavigatorState(A_0.b.Current.Parent);
+        }
+    }
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void s(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (IL field/branch order)")]
     private void r(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void q(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void p(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void o(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void n(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void n(ao A_0)
+    {
+        bool flag = a(A_0);
+        bool flag2 = b(A_0);
+        if (!flag && !flag2)
+        {
+            return;
+        }
+        A_0.f = true;
+        MathNode current = A_0.b.Current;
+        MathNode mathNode;
+        if (current.IsEvaluation)
+        {
+            mathNode = current;
+        }
+        else
+        {
+            mathNode = current.GetNearestEvaluationAncestor();
+            if (flag2 && A_0.c == Direction.Right && mathNode.DescriptorName == "SYMBOLIC_EVALUATION" && current.GetBranchIndexInAncestor(mathNode) == mathNode.ChildCount - 1)
+            {
+                mathNode = mathNode.GetNearestEvaluationAncestor();
+            }
+        }
+        MathNode node = c().f().b(mathNode).Last.Value.Node;
+        LinearSegment linearSegment = new LinearSegment(mathNode, node);
+        a(linearSegment);
+        A_0.a(new TypeoverState(linearSegment, A_0.b, includePrimalChildren: true));
+    }
     private static void m(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void l(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void k(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
