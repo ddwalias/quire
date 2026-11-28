@@ -110,26 +110,75 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
 
     [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
     public override void ad() => base.ad();
-    public override void ae() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override void af() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override void ag(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override void ah() => base.ah();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override void ai() => base.ai();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override void aj() => base.aj();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override void ak() => base.ak();
+    [MirrorVerified("Release IL")]
+    public override void ae()
+    {
+        b(bq.c(Direction.Left, base.a_.EquationRoot).f());
+    }
+    [MirrorVerified("Release IL")]
+    public override void af()
+    {
+        b(bq.c(Direction.Right, base.a_.EquationRoot).f());
+    }
+    [MirrorVerified("Release IL")]
+    public override void ag(MathNode node, Direction direction)
+    {
+        b(new NavigatorState(node, direction));
+    }
+    [MirrorVerified("Release IL")]
+    public override void ah()
+    {
+        if (!ag().ValueRange.HasValue)
+        {
+            return;
+        }
+        a(ag().CaretPosition.Value - 1);
+    }
+    [MirrorVerified("Release IL")]
+    public override void ai()
+    {
+        if (!ag().ValueRange.HasValue)
+        {
+            return;
+        }
+        a(ag().CaretPosition.Value + 1);
+        base.ai();
+    }
+    [MirrorVerified("Release IL")]
+    public override void aj()
+    {
+        if (!ag().ValueRange.HasValue)
+        {
+            return;
+        }
+        a(ag().Current.NodeInfoValueLength);
+    }
+    [MirrorVerified("Release IL")]
+    public override void ak()
+    {
+        if (!ag().ValueRange.HasValue)
+        {
+            return;
+        }
+        a(0);
+    }
     private void a(int A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public override void al(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1, global::Quire.Direction A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override void am() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override void an() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override void ao() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public override void am()
+    {
+        a(aa().b);
+    }
+    [MirrorVerified("Release IL")]
+    public override void an()
+    {
+        a(aa().c);
+    }
+    [MirrorVerified("Release IL")]
+    public override void ao()
+    {
+        a(aa().a);
+    }
     private void a(global::Quire.Delegate1<global::Quire.EquationEditor.Tree.Navigation.NavigatorState> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
