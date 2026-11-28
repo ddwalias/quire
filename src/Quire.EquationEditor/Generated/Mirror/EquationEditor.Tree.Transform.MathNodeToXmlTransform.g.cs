@@ -12,8 +12,6 @@ namespace Quire.EquationEditor.Tree.Transform;
 public partial class MathNodeToXmlTransform
 {
     [global::Quire.Mirror.MirrorStub]
-    public static readonly global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform Default;
-    [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("a")]
     private static global::Quire.Native.PtcEquationEditor.r a__;
     [global::Quire.Mirror.MirrorStub]
@@ -22,96 +20,6 @@ public partial class MathNodeToXmlTransform
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("c")]
     private global::Quire.EquationEditor.Tree.MathNode c__;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Collections.Generic.Dictionary<string, global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform.MathNodeToXmlNodeTransformation> a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public MathNodeToXmlTransform() { }
-    [global::Quire.Mirror.MirrorStub]
-    public MathNodeToXmlTransform(global::System.Collections.Generic.Dictionary<string, global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform.MathNodeToXmlNodeTransformation> formatMap) { }
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Xml.XmlNode b(global::System.Xml.XmlDocument A_0, global::Quire.EquationEditor.Tree.MathNode A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Xml.XmlNode[] ConvertChildNodes(global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlElement a(global::System.Xml.XmlDocument A_0, string A_1, global::System.Xml.XmlNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform.MathNodeToXmlNodeTransformation b(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode a(string A_0, global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_1, global::System.Xml.XmlDocument A_2, global::Quire.EquationEditor.Tree.MathNode A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode h(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformOperatorNode(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformArgumentsList(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformMatrix(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode g(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool b(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool a(global::Quire.EquationEditor.Tree.MathNode A_0, string A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void a(global::System.Xml.XmlDocument A_0, global::System.Xml.XmlNode A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool a(global::Quire.EquationEditor.Tree.MathNode A_0, global::System.Xml.XmlElement A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformInlineDivision(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformed, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformEvaluation(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformSymbolicEvaluation(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode symEvalNode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void a(global::System.Xml.XmlDocument A_0, global::System.Xml.XmlNode A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformStr(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Xml.XmlNode a(global::System.Xml.XmlDocument A_0, global::Quire.EquationEditor.Tree.MathNode A_1, global::System.Xml.XmlNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformIntegralNode(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformDerivativeNode(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformLimitNode(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Xml.XmlNode TransformStepRange(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Xml.XmlNode a(global::System.Xml.XmlDocument A_0, bool A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Xml.XmlNode a(global::System.Xml.XmlDocument A_0, global::Quire.EquationEditor.Tree.MathNode A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode f(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode a(global::System.Xml.XmlDocument A_0, global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_1, string A_2, global::Quire.EquationEditor.Tree.MathNode A_3, global::Quire.EquationEditor.Tree.MathNode A_4, global::System.Collections.Generic.IEnumerable<global::System.Xml.XmlNode> A_5) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlElement a(global::System.Xml.XmlDocument A_0, global::System.Xml.XmlElement A_1, global::System.Xml.XmlElement A_2, global::System.Xml.XmlElement A_3, global::System.Collections.Generic.IEnumerable<global::System.Xml.XmlNode> A_4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsBaseNumericNode(global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsCapitalBaseNumericNode(global::Quire.EquationEditor.Tree.MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static string a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode e(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode d(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode c(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void a(global::System.Xml.XmlDocument A_0, ref global::System.Xml.XmlElement A_1, global::Quire.EquationEditor.Tree.InputScriptableControlDataWithInputs A_2, global::Quire.EquationEditor.Tree.IInputControlNodeInfo A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode b(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void a(global::System.Xml.XmlDocument A_0, global::System.Xml.XmlElement A_1, global::Quire.EquationEditor.Tree.IInputScriptableControlDataWithInputs A_2, global::Quire.EquationEditor.Tree.MathNode A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.EquationEditor.Tree.MathNode a(object A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Xml.XmlNode a(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void a(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::System.Xml.XmlElement A_2, global::Quire.EquationEditor.Tree.MathNode A_3, int A_4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+MathNodeToXmlNodeTransformation, Ptc.EquationEditor")]
     public delegate global::System.Xml.XmlNode MathNodeToXmlNodeTransformation(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform transformer, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode mathNode);
@@ -123,8 +31,6 @@ public partial class MathNodeToXmlTransform
         public readonly global::System.Xml.XmlDocument xmlDocument;
         [global::Quire.Mirror.MirrorStub]
         public readonly global::Quire.EquationEditor.Tree.MathNode mathNode;
-        [global::Quire.Mirror.MirrorStub]
-        public TranformNodeException(global::System.Exception innerException, global::System.Xml.XmlDocument document, global::Quire.EquationEditor.Tree.MathNode node) { }
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+a, Ptc.EquationEditor")]
@@ -194,8 +100,6 @@ public partial class MathNodeToXmlTransform
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("a")]
         public string a_;
-        [global::Quire.Mirror.MirrorStub]
-        internal global::System.Xml.XmlNode a(global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform A_0, global::System.Xml.XmlDocument A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+c, Ptc.EquationEditor")]
@@ -204,8 +108,6 @@ public partial class MathNodeToXmlTransform
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("a")]
         public global::System.Xml.XmlElement a_;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a(global::System.Xml.XmlNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+d, Ptc.EquationEditor")]
@@ -214,8 +116,6 @@ public partial class MathNodeToXmlTransform
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("a")]
         public string a_;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+e, Ptc.EquationEditor")]
@@ -224,8 +124,6 @@ public partial class MathNodeToXmlTransform
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("a")]
         public string a_;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+f, Ptc.EquationEditor")]
@@ -243,8 +141,6 @@ public partial class MathNodeToXmlTransform
         public global::System.Xml.XmlElement a_;
         [global::Quire.Mirror.MirrorStub]
         public global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform.f_ b;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+h, Ptc.EquationEditor")]
@@ -255,8 +151,6 @@ public partial class MathNodeToXmlTransform
         public global::System.Xml.XmlElement a_;
         [global::Quire.Mirror.MirrorStub]
         public global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform.f_ b;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a(object A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+i, Ptc.EquationEditor")]
@@ -276,8 +170,6 @@ public partial class MathNodeToXmlTransform
         public global::System.Xml.XmlElement a_;
         [global::Quire.Mirror.MirrorStub]
         public global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform.i b;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+k, Ptc.EquationEditor")]
@@ -288,8 +180,6 @@ public partial class MathNodeToXmlTransform
         public global::System.Xml.XmlElement a_;
         [global::Quire.Mirror.MirrorStub]
         public global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform.i b;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToXmlTransform+l, Ptc.EquationEditor")]
@@ -300,7 +190,5 @@ public partial class MathNodeToXmlTransform
         public global::System.Xml.XmlElement a_;
         [global::Quire.Mirror.MirrorStub]
         public global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform.i b;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }
