@@ -8,6 +8,14 @@ namespace Quire.Controls.Worksheet;
 
 public partial class RtfItemModel
 {
+    private readonly RtfTree _model;
+
+    private readonly Brush _background;
+
+    private readonly bool _hasBorder;
+
+    private readonly Brush _borderColor;
+
     public string Rtf => _model.Rtf;
 
     public RtfItemModel(RtfTree model, Size size, Brush background, bool hasBorder, Brush borderColor, bool noLeftOffset = false)

@@ -11,33 +11,9 @@ namespace Quire.Controls.Worksheet.Printing;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.Printing.EngineeringPages, Ptc.Controls.Worksheet")]
 public partial class EngineeringPages : global::System.Windows.Controls.ListBox, global::System.Windows.Documents.IDocumentPaginatorSource, global::System.IDisposable, global::Quire.Controls.Core.IWorksheetPageLayoutSize, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Core.WorksheetPageLayout _pageLayout;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Size _pageSizeDips;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Worksheet.Printing.EngineeringPages.EngPagesPaginator _engPagesPaginator;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.Controls.Primitives.Popup _popup;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    public EngineeringPages() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void CreateVisualTreeForPrinting(bool shouldEnrichPrintingTree) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void Dispose() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.Printing.EngineeringPages+EngPagesPaginator, Ptc.Controls.Worksheet")]
     private partial class EngPagesPaginator : global::System.Windows.Documents.DocumentPaginator
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Worksheet.Printing.EngineeringPages _engineeringPages;
-        [global::Quire.Mirror.MirrorStub]
-        public override global::System.Windows.Documents.DocumentPage GetPage(int pageNumber) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

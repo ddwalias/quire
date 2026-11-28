@@ -903,6 +903,8 @@ public partial class WorksheetControlContent
 
     internal abstract partial class WorksheetContentCommand : global::Quire.Undo.IUndoableCommand
     {
+        protected readonly IWorksheetContent _worksheetContent;
+
         protected WorksheetControlContent WorksheetContent => _worksheetContent as WorksheetControlContent;
 
         public string Name { get; private set; }
@@ -991,10 +993,114 @@ public partial class WorksheetControlContent
 
     internal partial class MoveItemsCommand
     {
+        private readonly Dictionary<IWhiteboardItem, Point> _itemsAtOldLocations = new Dictionary<IWhiteboardItem, Point>();
+
+        private readonly Dictionary<IWhiteboardItem, Point> _itemsAtNewLocations = new Dictionary<IWhiteboardItem, Point>();
+
+        private readonly List<IWhiteboardItem> _savedSelectedItems = new List<IWhiteboardItem>();
+
+        private IWhiteboardItem _activeItem;
+
+        public MoveItemsCommand(IWorksheetContent content, Vector offset, IEnumerable<IWhiteboardItem> itemsToMove)
+            : base(content, "Move worksheet items")
+        {
+            itemsToMove = _worksheetContent.SortItemsByLocation(itemsToMove, offset.Y > 0.0 || (offset.Y == 0.0 && offset.X > 0.0));
+            _savedSelectedItems.AddRange(_worksheetContent.SelectedItems);
+            itemsToMove.Where((IWhiteboardItem item) => !(item is IPageWideSizable)).Each((IWhiteboardItem item) =>
+            {
+                Point itemLocation = _worksheetContent.GetItemLocation(item);
+                Point worksheetLocation = offset + itemLocation;
+                Vector snappedOffset = _worksheetContent.CalculateItemWorksheetLocation(item, worksheetLocation, GridRestriction.Ignore) - itemLocation;
+                if (Math.Abs(offset.X) > Math.Abs(snappedOffset.X) + _worksheetContent.GridCellSize.Width
+                    || Math.Abs(offset.Y) > Math.Abs(snappedOffset.Y) + _worksheetContent.GridCellSize.Height)
+                {
+                    offset = snappedOffset;
+                }
+            });
+            foreach (IWhiteboardItem item in itemsToMove)
+            {
+                Point itemLocation = _worksheetContent.GetItemLocation(item);
+                _itemsAtOldLocations.Add(item, itemLocation);
+                _itemsAtNewLocations.Add(item, offset + itemLocation);
+            }
+        }
+
+        public MoveItemsCommand(IWorksheetContent content, IDictionary<IWhiteboardItem, Vector> itemsToMove)
+            : base(content, "Move worksheet items")
+        {
+            IEnumerable<IWhiteboardItem> items = itemsToMove.Keys;
+            if (itemsToMove.Count > 0)
+            {
+                Vector firstOffset = itemsToMove.ElementAt(0).Value;
+                items = _worksheetContent.SortItemsByLocation(items, firstOffset.Y > 0.0 || (firstOffset.Y == 0.0 && firstOffset.X > 0.0));
+            }
+            IDictionary<IWhiteboardItem, Vector> sortedItemsToMove = new Dictionary<IWhiteboardItem, Vector>();
+            items.Each((IWhiteboardItem item) =>
+            {
+                sortedItemsToMove.Add(item, itemsToMove[item]);
+            });
+            _savedSelectedItems.AddRange(_worksheetContent.SelectedItems);
+            foreach (KeyValuePair<IWhiteboardItem, Vector> item in sortedItemsToMove)
+            {
+                Point itemLocation = _worksheetContent.GetItemLocation(item.Key);
+                _itemsAtOldLocations.Add(item.Key, itemLocation);
+                _itemsAtNewLocations.Add(item.Key, item.Value + itemLocation);
+            }
+        }
+
+        private bool _assertOnRestrictedItemLocations = true;
+
         public bool AssertOnRestrictedItemLocations
         {
             get => _assertOnRestrictedItemLocations;
             set => _assertOnRestrictedItemLocations = value;
+        }
+
+        public override bool Do()
+        {
+            if (!_worksheetContent.CheckPotentialMove(_itemsAtNewLocations, AssertOnRestrictedItemLocations))
+            {
+                return false;
+            }
+            _activeItem = _worksheetContent.ActiveItem;
+            MoveItemsToPositions(_itemsAtNewLocations);
+            List<IWhiteboardItem> itemsToSelect = new List<IWhiteboardItem>();
+            _savedSelectedItems.Each((IWhiteboardItem item) =>
+            {
+                if (_worksheetContent.SelectedItems.Contains(item))
+                {
+                    WorksheetItemManager.SelectItem(item);
+                }
+                else
+                {
+                    itemsToSelect.Add(item);
+                }
+            });
+            _worksheetContent.SelectItems(itemsToSelect);
+            if (_activeItem != null && WorksheetItemManager.GetCanActivate(_activeItem) && _itemsAtNewLocations.ContainsKey(_activeItem))
+            {
+                _activeItem.Activate(isActive: true);
+            }
+            return _itemsAtOldLocations.Keys.Any((IWhiteboardItem item) =>
+            {
+                return _worksheetContent.GetItemLocation(item) != _itemsAtOldLocations[item];
+            });
+        }
+
+        public override void Undo()
+        {
+            WorksheetContent.FireActivated();
+            Dictionary<IWhiteboardItem, Point> reversedItemsAtOldLocations = new Dictionary<IWhiteboardItem, Point>();
+            _itemsAtOldLocations.Reverse().Each((KeyValuePair<IWhiteboardItem, Point> item) =>
+            {
+                reversedItemsAtOldLocations.Add(item.Key, item.Value);
+            });
+            MoveItemsToPositions(reversedItemsAtOldLocations);
+            if (_activeItem != null && _activeItem != WorksheetContent.ActiveItem)
+            {
+                _activeItem.Activate(isActive: true);
+                WorksheetContent.ActiveItem = _activeItem;
+            }
         }
 
         public override void Redo()
@@ -1117,6 +1223,25 @@ public partial class WorksheetControlContent
 
     internal partial class ResizeItemCommand
     {
+        private readonly Size _oldSize;
+
+        private readonly Size _newSize;
+
+        private readonly IWhiteboardItem _resizedItem;
+
+        private readonly DragMode _dragMode;
+
+        private IResizeData _oldData;
+
+        public ResizeItemCommand(IWorksheetContent worksheetContent, IWhiteboardItem item, Size oldSize, Size newSize, DragMode dragMode)
+            : base(worksheetContent, "WorksheetResizeItem")
+        {
+            _oldSize = oldSize;
+            _newSize = newSize;
+            _resizedItem = item;
+            _dragMode = dragMode;
+        }
+
         public override bool Do()
         {
             DoRedo(true);
@@ -1163,6 +1288,11 @@ public partial class WorksheetControlContent
 
     internal partial class ResizeItemCommandWithSizeEffects
     {
+        public ResizeItemCommandWithSizeEffects(IWorksheetContent content, IWhiteboardItem item, Size oldSize, Size newSize)
+            : base(content, item, oldSize, newSize, DragMode.None)
+        {
+        }
+
         public override void Redo()
         {
         }

@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Media;
@@ -13,6 +14,18 @@ namespace Quire.Controls.Worksheet;
 
 public partial class WhiteboardItemZombie
 {
+    private readonly Rectangle _zombieRect;
+
+    private ZombieAdorner _zombieAdorner;
+
+    private static IWhiteboardItemManager _itemManager;
+
+    private readonly IWhiteboardItem _item;
+
+    private readonly FrameworkElement _itemElement;
+
+    private SnappableZombieItemHelper _snappableHelper;
+
     public static IWhiteboardItemManager ItemManager
     {
         get
@@ -27,28 +40,21 @@ public partial class WhiteboardItemZombie
 
     public IWhiteboardItem Item => _item;
 
-    public Size ItemSize { get; set; }
-
-    public Rect ItemBounds { get; set; }
-
-    public double ItemVerticalAlignmentOffset { get; set; }
-
-    public double VerticalAlignmentOffset => 0.0;
-
-    public bool IsEmpty => throw new NotImplementedException();
-
-    public ISnapToPixelHelper SnappingHelper => _snappableHelper;
-
-    public GeneralTransform ItemToZombieTransform
+    public WhiteboardItemZombie(IWhiteboardItem item)
     {
-        get
+        _item = item;
+        _itemElement = item as FrameworkElement;
+        SnapsToPixelItem = _item as IMaybeHasPointThatSnapsToPixel;
+        _zombieRect = new Rectangle();
+        _snappableHelper = SnappableZombieItemHelper.Create(this, isPageDescendant: true);
+        _snappableHelper.RenderTarget = _zombieRect;
+        Content = _zombieRect;
+        Loaded += (object sender, RoutedEventArgs args) =>
         {
-            Point val = ZombieCreator.ConvertPointFromZombieToItem(default, this);
-            return new TranslateTransform(val.X, val.Y).Inverse;
-        }
+            HandleZombieLoaded();
+        };
+        DependencyPropertyChangeManager.AddPropertyChangedHandler(UIElement.VisibilityProperty, this, HandleZombieVisibilityChanged);
     }
-
-    public IMaybeHasPointThatSnapsToPixel SnapsToPixelItem { get; private set; }
 
     private void HandleZombieVisibilityChanged(object sender, DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs)
     {
@@ -76,6 +82,29 @@ public partial class WhiteboardItemZombie
     {
         Visibility = Visibility.Visible;
     }
+
+    public Size ItemSize { get; set; }
+
+    public Rect ItemBounds { get; set; }
+
+    public double ItemVerticalAlignmentOffset { get; set; }
+
+    private void HandleZombieLoaded()
+    {
+        if (_isDisposed)
+        {
+            return;
+        }
+        ItemManager.ExecuteOnLayoutUpdated(Item, () =>
+        {
+            if (!_isDisposed)
+            {
+                UpdateZombieRect();
+            }
+        });
+    }
+
+    private bool _isDisposed;
 
     public void UpdateZombieRect()
     {
@@ -110,6 +139,16 @@ public partial class WhiteboardItemZombie
         }
     }
 
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    public event Action<IWhiteboardItem> OnGotFocusEvent;
+
+    public event Action<IWhiteboardItem, Direction> RequestRemove;
+
+    public double VerticalAlignmentOffset => 0.0;
+
+    public bool IsEmpty => throw new NotImplementedException();
+
     public void Activate(bool isActive)
     {
         throw new NotImplementedException();
@@ -123,6 +162,19 @@ public partial class WhiteboardItemZombie
     public void SimulateMouseClick(Point location, int numberOfClicks)
     {
     }
+
+    public ISnapToPixelHelper SnappingHelper => _snappableHelper;
+
+    public GeneralTransform ItemToZombieTransform
+    {
+        get
+        {
+            Point val = ZombieCreator.ConvertPointFromZombieToItem(default, this);
+            return new TranslateTransform(val.X, val.Y).Inverse;
+        }
+    }
+
+    public IMaybeHasPointThatSnapsToPixel SnapsToPixelItem { get; private set; }
 
     public void Dispose()
     {

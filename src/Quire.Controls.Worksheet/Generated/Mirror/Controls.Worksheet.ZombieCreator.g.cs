@@ -11,23 +11,9 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.ZombieCreator, Ptc.Controls.Worksheet")]
 public partial class ZombieCreator
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Nullable<global::System.Windows.Rect> _itemBounds;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Nullable<global::System.Windows.Size> _itemSize;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.Core.WorksheetPageLayout _pageLayout;
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Collections.Generic.ICollection<global::Quire.Controls.Worksheet.IWhiteboardItemZombie> CreateZombies(out global::Quire.Controls.Worksheet.IWhiteboardItemZombie activeZombie) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void CreateZombiesAboveItemPage(global::Quire.Controls.Worksheet.ZombieCreator.CreateZombiesData data, global::Quire.Controls.Core.ICustomSplitItem customSplitItem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Worksheet.IWhiteboardItemZombie CreateZombiesBelowItemPage(global::Quire.Controls.Worksheet.ZombieCreator.CreateZombiesData data, global::Quire.Controls.Core.ICustomSplitItem customSplitItem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.ZombieCreator+CreateZombiesData, Ptc.Controls.Worksheet")]
     private partial class CreateZombiesData
     {
-        [global::Quire.Mirror.MirrorStub]
-        public int LineNumberHint;
     }
 }

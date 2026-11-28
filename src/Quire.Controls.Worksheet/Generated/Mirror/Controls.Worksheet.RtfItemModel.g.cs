@@ -11,12 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.RtfItemModel, Ptc.Controls.Worksheet")]
 public partial class RtfItemModel : global::Quire.Controls.Worksheet.RtfItemBase
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Net.Sgoliver.NRtfTree.Core.RtfTree _model;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.Media.Brush _background;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly bool _hasBorder;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.Media.Brush _borderColor;
 }

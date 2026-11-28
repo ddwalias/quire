@@ -11,12 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.PrintTreeXpsDecorator, Ptc.Controls.Worksheet")]
 public static partial class PrintTreeXpsDecorator
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.Controls.Core.Whiteboard.IWhiteboardItemManager _whiteboardItemMgr;
-    [global::Quire.Mirror.MirrorStub]
-    private static void EnrichPagePart(global::Quire.Controls.Core.Whiteboard.IWhiteboardControl pagePart, string name) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void RecursiveSetItemsName(global::Quire.Controls.Core.IWhiteboardItem childItem, int index, global::System.Windows.UIElement parent, string prefix) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void ProcessAddorners(global::System.Windows.FrameworkElement rootElement) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -7,6 +7,33 @@ namespace Quire.Controls.Worksheet;
 
 internal partial class WorksheetDragResizer
 {
+    private readonly DragMode _mode;
+
+    private readonly FrameworkElement _container;
+
+    private readonly Point _startPoint;
+
+    public event Action<Size, Size, DragMode> DragDone = delegate
+    {
+    };
+
+    public event Action<Point> DragProgress = delegate
+    {
+    };
+
+    public WorksheetDragResizer(FrameworkElement container, Point startPosition, DragMode mode, FrameworkElement elementToResize, bool preserveAspectRatio, bool automation)
+        : base(elementToResize, preserveAspectRatio)
+    {
+        _container = container;
+        _mode = mode;
+        _startPoint = startPosition;
+        ResizableElementAttachedProperties.SetIsResizing(ElementToResize, value: true);
+        if (!automation)
+        {
+            HookupMouseEvents();
+        }
+    }
+
     private Point StartPointInElementCoordinates
     {
         get

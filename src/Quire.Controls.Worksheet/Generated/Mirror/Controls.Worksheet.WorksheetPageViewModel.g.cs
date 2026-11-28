@@ -11,26 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetPageViewModel, Ptc.Controls.Worksheet")]
 public partial class WorksheetPageViewModel : global::Quire.Controls.Core.ViewModelBase, global::Quire.Controls.Worksheet.IWorksheetPageViewModel
 {
-    [global::Quire.Mirror.MirrorStub]
-    private int _pageNumber;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Worksheet.IHeaderFooter _header;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Worksheet.IHeaderFooter _footer;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _hasPageBreak;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _showNonPrintableSpaceIndicator;
-    [global::Quire.Mirror.MirrorStub]
-    private double _nonPrintableSpaceButtonPosition;
-    [global::Quire.Mirror.MirrorStub]
-    private double _nonPrintableSpaceIndicatorHeight;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::Quire.Controls.Worksheet.IWorksheetPageSection, global::System.Windows.Rect> RequestScrollTo;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action PageBodyActivated;
-    [global::Quire.Mirror.MirrorStub]
-    public WorksheetPageViewModel(global::System.Nullable<global::System.Windows.Size> gridCellSize, bool isPrinting = false) { }
-    [global::Quire.Mirror.MirrorStub]
-    public void UpdateNonPrintableSpaceIndicator(double maxXLocation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

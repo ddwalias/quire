@@ -11,16 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetDragResizer, Ptc.Controls.Worksheet")]
 internal partial class WorksheetDragResizer : global::Quire.Controls.Core.ItemResizerBase, global::Quire.Controls.Core.IResizer
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.Core.DragMode _mode;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.FrameworkElement _container;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.Point _startPoint;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::System.Windows.Size, global::System.Windows.Size, global::Quire.Controls.Core.DragMode> DragDone;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::System.Windows.Point> DragProgress;
-    [global::Quire.Mirror.MirrorStub]
-    public WorksheetDragResizer(global::System.Windows.FrameworkElement container, global::System.Windows.Point startPosition, global::Quire.Controls.Core.DragMode mode, global::System.Windows.FrameworkElement elementToResize, bool preserveAspectRatio, bool automation) : base(default(global::System.Windows.FrameworkElement), default(bool)) { }
 }

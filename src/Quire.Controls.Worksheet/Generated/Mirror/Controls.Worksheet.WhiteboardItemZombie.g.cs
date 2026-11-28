@@ -11,28 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WhiteboardItemZombie, Ptc.Controls.Worksheet")]
 public partial class WhiteboardItemZombie : global::System.Windows.Controls.ContentControl, global::Quire.Controls.Worksheet.IWhiteboardItemZombie, global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Controls.Core.IHelpContext, global::System.ComponentModel.INotifyPropertyChanged, global::Quire.Controls.Core.IZombie, global::Quire.Core.IMaybeHasPointThatSnapsToPixel, global::System.IDisposable
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.Shapes.Rectangle _zombieRect;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Worksheet.ZombieAdorner _zombieAdorner;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.Controls.Core.Whiteboard.IWhiteboardItemManager _itemManager;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.Core.IWhiteboardItem _item;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.FrameworkElement _itemElement;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Core.SnappableZombieItemHelper _snappableHelper;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _isDisposed;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnGotFocusEvent;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Direction> RequestRemove;
-    [global::Quire.Mirror.MirrorStub]
-    public WhiteboardItemZombie(global::Quire.Controls.Core.IWhiteboardItem item) { }
-    [global::Quire.Mirror.MirrorStub]
-    private void HandleZombieLoaded() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

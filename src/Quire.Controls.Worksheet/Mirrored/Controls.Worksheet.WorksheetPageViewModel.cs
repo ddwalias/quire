@@ -9,7 +9,38 @@ namespace Quire.Controls.Worksheet;
 
 public partial class WorksheetPageViewModel
 {
+    // Mathcad declares exactly one member before the constructor; closure ordinals depend on it.
+    private int _pageNumber;
+
+    public WorksheetPageViewModel(Size? gridCellSize, bool isPrinting = false)
+    {
+        PageBody = new WorksheetPageBody(gridCellSize, isPrinting);
+        PageBody.RequestScrollTo += OnSectionRequestScrollTo;
+        PageBody.Activated += PageBodyActivated;
+    }
+
+    public void OnRequestBringIntoView(object sender, RequestBringIntoViewEventArgs args)
+    {
+        IWorksheetPageSection arg = args.OriginalSource as IWorksheetPageSection;
+        if (arg == null)
+        {
+            return;
+        }
+        Rect targetRect = args.TargetRect;
+        if (targetRect.IsEmpty && args.OriginalSource is IWhiteboardControl whiteboardControl && whiteboardControl.SelectedItems.IsNullOrEmpty())
+        {
+            targetRect = whiteboardControl.GetInsertionPointRect();
+        }
+        RequestScrollTo(arg, targetRect);
+        args.Handled = true;
+    }
+
     public IWorksheetPageBody PageBody { get; private set; }
+
+    public Point GetNavigateOutLocation(Direction direction)
+    {
+        return PageBody.GetNavigationStartLocation(direction);
+    }
 
     public IHeaderFooterZombie HeaderZombie { get; set; }
 
@@ -18,6 +49,8 @@ public partial class WorksheetPageViewModel
     public IHeaderFooterZombie FirstPageHeaderZombie { get; set; }
 
     public IHeaderFooterZombie FirstPageFooterZombie { get; set; }
+
+    private IHeaderFooter _header;
 
     public IHeaderFooter Header
     {
@@ -46,6 +79,8 @@ public partial class WorksheetPageViewModel
         }
     }
 
+    private IHeaderFooter _footer;
+
     public IHeaderFooter Footer
     {
         get
@@ -71,102 +106,6 @@ public partial class WorksheetPageViewModel
             _footer = value;
             OnPropertyChanged("Footer");
         }
-    }
-
-    public int PageNumber
-    {
-        get
-        {
-            return _pageNumber;
-        }
-        set
-        {
-            if (_pageNumber == value)
-            {
-                return;
-            }
-            _pageNumber = value;
-            OnPropertyChanged("PageNumber");
-        }
-    }
-
-    public bool HasPageBreak
-    {
-        get
-        {
-            return _hasPageBreak;
-        }
-        set
-        {
-            if (_hasPageBreak != value)
-            {
-                _hasPageBreak = value;
-                OnPropertyChanged("HasPageBreak");
-            }
-        }
-    }
-
-    public bool ShowNonPrintableSpaceIndicator
-    {
-        get
-        {
-            return _showNonPrintableSpaceIndicator;
-        }
-        set
-        {
-            if (_showNonPrintableSpaceIndicator != value)
-            {
-                _showNonPrintableSpaceIndicator = value;
-                OnPropertyChanged("ShowNonPrintableSpaceIndicator");
-            }
-        }
-    }
-
-    public double NonPrintableSpaceButtonPosition
-    {
-        get
-        {
-            return _nonPrintableSpaceButtonPosition;
-        }
-        set
-        {
-            _nonPrintableSpaceButtonPosition = value;
-            OnPropertyChanged("NonPrintableSpaceButtonPosition");
-        }
-    }
-
-    public double NonPrintableSpaceIndicatorHeight
-    {
-        get
-        {
-            return _nonPrintableSpaceIndicatorHeight;
-        }
-        set
-        {
-            _nonPrintableSpaceIndicatorHeight = value;
-            OnPropertyChanged("NonPrintableSpaceIndicatorHeight");
-        }
-    }
-
-    public void OnRequestBringIntoView(object sender, RequestBringIntoViewEventArgs args)
-    {
-        IWorksheetPageSection arg = args.OriginalSource as IWorksheetPageSection;
-        if (arg == null)
-        {
-            return;
-        }
-        Rect targetRect = args.TargetRect;
-        if (targetRect.IsEmpty && args.OriginalSource is IWhiteboardControl whiteboardControl && whiteboardControl.SelectedItems.IsNullOrEmpty())
-        {
-            targetRect = whiteboardControl.GetInsertionPointRect();
-        }
-        RequestScrollTo(arg, targetRect);
-        args.Handled = true;
-    }
-
-    public Point GetNavigateOutLocation(Direction direction)
-    {
-        return PageBody.GetNavigationStartLocation(direction);
     }
 
     private void OnSectionRequestScrollTo(IWhiteboardControl section, Rect rect)
@@ -202,6 +141,89 @@ public partial class WorksheetPageViewModel
             FirstPageFooterZombie = null;
         }
         base.OnDispose();
+    }
+
+    public int PageNumber
+    {
+        get
+        {
+            return _pageNumber;
+        }
+        set
+        {
+            if (_pageNumber == value)
+            {
+                return;
+            }
+            _pageNumber = value;
+            OnPropertyChanged("PageNumber");
+        }
+    }
+
+    private bool _hasPageBreak;
+
+    public bool HasPageBreak
+    {
+        get
+        {
+            return _hasPageBreak;
+        }
+        set
+        {
+            if (_hasPageBreak != value)
+            {
+                _hasPageBreak = value;
+                OnPropertyChanged("HasPageBreak");
+            }
+        }
+    }
+
+    private bool _showNonPrintableSpaceIndicator;
+
+    public bool ShowNonPrintableSpaceIndicator
+    {
+        get
+        {
+            return _showNonPrintableSpaceIndicator;
+        }
+        set
+        {
+            if (_showNonPrintableSpaceIndicator != value)
+            {
+                _showNonPrintableSpaceIndicator = value;
+                OnPropertyChanged("ShowNonPrintableSpaceIndicator");
+            }
+        }
+    }
+
+    private double _nonPrintableSpaceButtonPosition;
+
+    public double NonPrintableSpaceButtonPosition
+    {
+        get
+        {
+            return _nonPrintableSpaceButtonPosition;
+        }
+        set
+        {
+            _nonPrintableSpaceButtonPosition = value;
+            OnPropertyChanged("NonPrintableSpaceButtonPosition");
+        }
+    }
+
+    private double _nonPrintableSpaceIndicatorHeight;
+
+    public double NonPrintableSpaceIndicatorHeight
+    {
+        get
+        {
+            return _nonPrintableSpaceIndicatorHeight;
+        }
+        set
+        {
+            _nonPrintableSpaceIndicatorHeight = value;
+            OnPropertyChanged("NonPrintableSpaceIndicatorHeight");
+        }
     }
 
     public void AddItemAtLocation(IWhiteboardItem item, Point location)
@@ -240,4 +262,39 @@ public partial class WorksheetPageViewModel
         PageBody.UnSelectItems(items);
         PageBody.WhiteboardItems.RemoveRange(items);
     }
+
+    public void UpdateNonPrintableSpaceIndicator(double maxXLocation)
+    {
+        IEnumerable<IWhiteboardItem> enumerable = PageBody.WhiteboardItems.Where((IWhiteboardItem item) =>
+        {
+            ICollapsibleAreaControl area = item as ICollapsibleAreaControl;
+            if (area != null && !area.IsCollapsed)
+            {
+                return area.WhiteboardItems.Any((IWhiteboardItem subItem) =>
+                {
+                    Point itemLocation3 = area.GetItemLocation(subItem);
+                    return itemLocation3.X.IsGreaterThanOrEqual(maxXLocation);
+                });
+            }
+            Point itemLocation2 = PageBody.GetItemLocation(item);
+            return itemLocation2.X.IsGreaterThanOrEqual(maxXLocation);
+        });
+        ShowNonPrintableSpaceIndicator = !enumerable.IsNullOrEmpty();
+        if (!ShowNonPrintableSpaceIndicator)
+        {
+            return;
+        }
+        IWhiteboardItem whiteboardItem = enumerable.First();
+        NonPrintableSpaceButtonPosition = PageBody.GetItemLocation(whiteboardItem).Y + whiteboardItem.VerticalAlignmentOffset;
+        IWhiteboardItem whiteboardItem2 = enumerable.Last();
+        NonPrintableSpaceIndicatorHeight = PageBody.GetItemLocation(whiteboardItem2).Y + whiteboardItem2.VerticalAlignmentOffset + PageBody.GetItemHeight(whiteboardItem2) - NonPrintableSpaceButtonPosition;
+    }
+
+    public event Action<IWorksheetPageSection, Rect> RequestScrollTo = delegate
+    {
+    };
+
+    public event Action PageBodyActivated = () =>
+    {
+    };
 }

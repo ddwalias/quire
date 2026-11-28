@@ -9,7 +9,13 @@ namespace Quire.Controls.Worksheet;
 
 public partial class ZombieCreator
 {
+    private Rect? _itemBounds;
+
+    private Size? _itemSize;
+
     private readonly IDictionary<IWhiteboardItemZombie, int> _zombiePageIndexMap = new Dictionary<IWhiteboardItemZombie, int>();
+
+    private readonly WorksheetPageLayout _pageLayout;
 
     private static IWorksheetItemManager ItemManager => WorksheetViewModel.ItemManager;
 
@@ -72,6 +78,81 @@ public partial class ZombieCreator
         return 0;
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the created-zombie count delta on the evaluation stack across the DevAssert call and branches; C# cannot emit that")]
+    public ICollection<IWhiteboardItemZombie> CreateZombies(out IWhiteboardItemZombie activeZombie)
+    {
+        DebugTools.DevAssert(ItemBounds.Left <= 0.0 && ItemBounds.Right >= ItemSize.Width && ItemBounds.Top <= 0.0 && ItemBounds.Bottom >= ItemSize.Height, null);
+        _zombiePageIndexMap.Clear();
+        ItemManager.SetItemClipGeometry(Item, null);
+        CreateZombiesData data = new CreateZombiesData
+        {
+            ItemBoundsTopLeft = GetItemBoundsTopLeftRelativeToItemPage(ItemBounds)
+        };
+        data.ItemClipLeft = ItemBounds.Left - (data.ItemBoundsLeft + _pageLayout.PageMargin.Left);
+        data.ZombieClipLeft = ConvertXcoordFromItemToZombie(data.ItemClipLeft);
+        data.ItemClipWidth = ItemBounds.Right - data.ItemClipLeft + _pageLayout.PageWidth;
+        data.ZombieClipWidth = ConvertXcoordFromItemToZombie(ItemBounds.Right) - data.ZombieClipLeft + _pageLayout.PageWidth;
+        data.ZombieXLocation = RoundLocation(data.ItemBoundsLeft);
+        ICustomSplitItem customSplitItem = Item as ICustomSplitItem;
+        CreateZombiesAboveItemPage(data, customSplitItem);
+        int numZombiesAbove = _zombiePageIndexMap.Keys.Count;
+        UpdateItemClipAndOffset(data, customSplitItem);
+        activeZombie = CreateZombiesBelowItemPage(data, customSplitItem);
+        ICollection<IWhiteboardItemZombie> zombies = _zombiePageIndexMap.Keys;
+        int numZombiesBelow = zombies.Count - numZombiesAbove;
+        DebugTools.DevAssert(numZombiesBelow + numZombiesAbove > 0 || (PageIndex == 0 && data.ItemBoundsTop < 0.0 && data.ItemBoundsTop + ItemBounds.Height <= PageBodyHeight), null);
+        double extraHeight = _pageLayout.PageHeight * 2.0;
+        bool firstItemAboveWorksheet;
+        if (numZombiesAbove != 0)
+        {
+            firstItemAboveWorksheet = GetZombiePageIndex(zombies.First()) == 0 && ItemManager.GetItemLocation(zombies.First()).Y < 0.0;
+        }
+        else
+        {
+            firstItemAboveWorksheet = PageIndex == 0 && data.ItemBoundsTop < 0.0;
+        }
+        if (!firstItemAboveWorksheet)
+        {
+            IWhiteboardItem firstItem = (numZombiesAbove <= 0) ? Item : zombies.First();
+            Rect bounds = ItemManager.GetItemClipGeometry(firstItem).Bounds;
+            ItemManager.SetItemClipGeometry(firstItem, new RectangleGeometry(new Rect(bounds.Left, bounds.Top - extraHeight, bounds.Width, bounds.Height + extraHeight)));
+        }
+        IWhiteboardItem lastItem = (numZombiesBelow <= 0) ? Item : zombies.Last();
+        Rect lastBounds = ItemManager.GetItemClipGeometry(lastItem).Bounds;
+        ItemManager.SetItemClipGeometry(lastItem, new RectangleGeometry(new Rect(lastBounds.Left, lastBounds.Top, lastBounds.Width, lastBounds.Height + extraHeight)));
+        return _zombiePageIndexMap.Keys;
+    }
+
+    private void CreateZombiesAboveItemPage(CreateZombiesData data, ICustomSplitItem customSplitItem)
+    {
+        if (data.ItemBoundsTop >= 0.0)
+        {
+            return;
+        }
+        int firstZombiePageIndex = (int)((double)PageIndex - Math.Ceiling(-data.ItemBoundsTop / PageBodyHeight));
+        int numZombies = PageIndex - firstZombiePageIndex;
+        numZombies.Times((int zombieIndex) =>
+        {
+            int zombiePageIndex = firstZombiePageIndex + zombieIndex;
+            if (zombiePageIndex >= 0)
+            {
+                double zombieTop = PageBodyHeight * (double)(numZombies - zombieIndex) + data.ItemBoundsTop + data.CollectiveClipOffset;
+                Point zombieLocation = new Point(data.ZombieXLocation, zombieTop);
+                IWhiteboardItemZombie item = CreateZombie(zombieLocation, zombiePageIndex);
+                double clipBottom = ConvertYcoordFromZombieToItem(PageBodyHeight - zombieTop);
+                if (CompareLocation(clipBottom, 0.0) <= 0)
+                {
+                    clipBottom = 0.0;
+                }
+                double splitBottom = ((customSplitItem == null) ? clipBottom : customSplitItem.GetValidSplitOffset(clipBottom, PageBodyHeight, ref data.LineNumberHint));
+                data.CollectiveClipOffset += clipBottom - splitBottom;
+                double clipTop = ((zombieTop > 0.0) ? 0.0 : (-zombieTop));
+                double zombieSplitBottom = ConvertYcoordFromItemToZombie(splitBottom);
+                ItemManager.SetItemClipGeometry(item, new RectangleGeometry(new Rect(data.ZombieClipLeft, clipTop, data.ZombieClipWidth, zombieSplitBottom - clipTop)));
+            }
+        });
+    }
+
     private void UpdateItemClipAndOffset(CreateZombiesData data, ICustomSplitItem customSplitItem)
     {
         DebugTools.DevAssert(CompareLocation(data.CollectiveClipOffset, 0.0) == 0, null);
@@ -90,6 +171,52 @@ public partial class ZombieCreator
         data.CollectiveClipOffset += clipBottom - splitBottom;
         double clipTop = ItemBounds.Top + ((itemTop > 0.0) ? 0.0 : -itemTop);
         ItemManager.SetItemClipGeometry(Item, new RectangleGeometry(new Rect(data.ItemClipLeft, clipTop, data.ItemClipWidth, splitBottom - clipTop)));
+    }
+
+    private IWhiteboardItemZombie CreateZombiesBelowItemPage(CreateZombiesData data, ICustomSplitItem customSplitItem)
+    {
+        if (!CanCreateZombieBelowItemPage(1))
+        {
+            return null;
+        }
+        IWhiteboardItemZombie activeZombie = null;
+        double? activeItemTop = null;
+        if (Item is IWhiteboardItemContainer { ActiveItem: not null } container)
+        {
+            activeItemTop = container.ContainerItemManager.TranslatePoint(container.ActiveItem, container, new Point()).Y;
+        }
+        for (int nZombie = 1; CanCreateZombieBelowItemPage(nZombie); nZombie++)
+        {
+            double zombieTop = GetZombieTop(nZombie);
+            Point zombieLocation = new Point(data.ZombieXLocation, zombieTop);
+            IWhiteboardItemZombie zombie = CreateZombie(zombieLocation, PageIndex + nZombie);
+            double clipBottom = ConvertYcoordFromZombieToItem(Math.Min(GetZombieBottom(nZombie), PageBodyHeight) - zombieTop);
+            double splitBottom = customSplitItem?.GetValidSplitOffset(clipBottom, PageBodyHeight, ref data.LineNumberHint) ?? clipBottom;
+            double zombieSplitBottom = ConvertYcoordFromItemToZombie(splitBottom);
+            double clipTop = ((zombieTop > 0.0) ? 0.0 : (-zombieTop));
+            ItemManager.SetItemClipGeometry(zombie, new RectangleGeometry(new Rect(data.ZombieClipLeft, clipTop, data.ZombieClipWidth, zombieSplitBottom - clipTop)));
+            data.CollectiveClipOffset += clipBottom - splitBottom;
+            if (activeZombie == null && activeItemTop < zombieSplitBottom)
+            {
+                activeZombie = zombie;
+            }
+        }
+        return activeZombie;
+
+        double GetZombieTop(int nZombie)
+        {
+            return RoundLocation(data.ItemBoundsTop - PageBodyHeight * (double)nZombie) + data.CollectiveClipOffset;
+        }
+
+        double GetZombieBottom(int nZombie)
+        {
+            return GetZombieTop(nZombie) + ItemBounds.Height;
+        }
+
+        bool CanCreateZombieBelowItemPage(int nZombie)
+        {
+            return GetZombieBottom(nZombie) > 0.0;
+        }
     }
 
     private Point GetItemBoundsTopLeftRelativeToItemPage(Rect itemBounds)
@@ -219,6 +346,8 @@ public partial class ZombieCreator
 
     private partial class CreateZombiesData
     {
+        public int LineNumberHint;
+
         public Point ItemBoundsTopLeft { get; set; }
 
         public double ItemBoundsTop => ItemBoundsTopLeft.Y;

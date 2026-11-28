@@ -15,8 +15,6 @@ public partial class WorksheetControlContent : global::Quire.Controls.Worksheet.
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlContent+WorksheetContentCommand, Ptc.Controls.Worksheet")]
     internal abstract partial class WorksheetContentCommand : global::Quire.Undo.IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        protected readonly global::Quire.Controls.Worksheet.IWorksheetContent _worksheetContent;
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlContent+DeleteSelectedItemsCommand, Ptc.Controls.Worksheet")]
@@ -27,24 +25,6 @@ public partial class WorksheetControlContent : global::Quire.Controls.Worksheet.
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlContent+MoveItemsCommand, Ptc.Controls.Worksheet")]
     internal partial class MoveItemsCommand : global::Quire.Controls.Worksheet.WorksheetControlContent.WorksheetContentCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Collections.Generic.Dictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Windows.Point> _itemsAtOldLocations;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Collections.Generic.Dictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Windows.Point> _itemsAtNewLocations;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Collections.Generic.List<global::Quire.Controls.Core.IWhiteboardItem> _savedSelectedItems;
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Core.IWhiteboardItem _activeItem;
-        [global::Quire.Mirror.MirrorStub]
-        private bool _assertOnRestrictedItemLocations;
-        [global::Quire.Mirror.MirrorStub]
-        public MoveItemsCommand(global::Quire.Controls.Worksheet.IWorksheetContent content, global::System.Windows.Vector offset, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemsToMove) : base(default(global::Quire.Controls.Worksheet.IWorksheetContent), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public MoveItemsCommand(global::Quire.Controls.Worksheet.IWorksheetContent content, global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Windows.Vector> itemsToMove) : base(default(global::Quire.Controls.Worksheet.IWorksheetContent), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlContent+AddItemsCommand, Ptc.Controls.Worksheet")]
@@ -60,25 +40,11 @@ public partial class WorksheetControlContent : global::Quire.Controls.Worksheet.
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlContent+ResizeItemCommand, Ptc.Controls.Worksheet")]
     internal partial class ResizeItemCommand : global::Quire.Controls.Worksheet.WorksheetControlContent.WorksheetContentCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Windows.Size _oldSize;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Windows.Size _newSize;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Core.IWhiteboardItem _resizedItem;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Core.DragMode _dragMode;
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Core.IResizeData _oldData;
-        [global::Quire.Mirror.MirrorStub]
-        public ResizeItemCommand(global::Quire.Controls.Worksheet.IWorksheetContent worksheetContent, global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Size oldSize, global::System.Windows.Size newSize, global::Quire.Controls.Core.DragMode dragMode) : base(default(global::Quire.Controls.Worksheet.IWorksheetContent), default(string)) { }
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlContent+ResizeItemCommandWithSizeEffects, Ptc.Controls.Worksheet")]
     internal partial class ResizeItemCommandWithSizeEffects : global::Quire.Controls.Worksheet.WorksheetControlContent.ResizeItemCommand, global::Quire.Undo.IUndoableCommandWithSideEffects, global::Quire.Undo.IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        public ResizeItemCommandWithSizeEffects(global::Quire.Controls.Worksheet.IWorksheetContent content, global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Size oldSize, global::System.Windows.Size newSize) : base(default(global::Quire.Controls.Worksheet.IWorksheetContent), default(global::Quire.Controls.Core.IWhiteboardItem), default(global::System.Windows.Size), default(global::System.Windows.Size), default(global::Quire.Controls.Core.DragMode)) { }
     }
 
 }
