@@ -16,23 +16,23 @@ public partial class LessThanConverter
 
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        double num = (double)value;
+        double actual = (double)value;
         double result;
         if (parameter is double)
         {
             result = (double)parameter;
         }
-        else
+        else if (parameter is string)
         {
-            if (!(parameter is string))
-            {
-                throw new ArgumentException("Unsupported paramter type. Supported are double and string.");
-            }
             if (!double.TryParse(parameter.ToString(), out result))
             {
                 throw new FormatException("paramter not in supported double format and cannot be parsed.");
             }
         }
-        return num < result;
+        else
+        {
+            throw new ArgumentException("Unsupported paramter type. Supported are double and string.");
+        }
+        return actual < result;
     }
 }

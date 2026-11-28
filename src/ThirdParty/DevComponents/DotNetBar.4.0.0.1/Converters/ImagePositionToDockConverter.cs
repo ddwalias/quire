@@ -13,6 +13,7 @@ public partial class ImagePositionToDockConverter
     [MirrorVerified("Release IL")]
     public ImagePositionToDockConverter() { }
 
+    // The IL requires compare-and-branch chains here, not a switch jump table.
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         eButtonImagePosition position = (eButtonImagePosition)value;
@@ -22,15 +23,20 @@ public partial class ImagePositionToDockConverter
         }
         if (targetType == typeof(Dock))
         {
-            switch (position)
+            if (position == eButtonImagePosition.Bottom)
             {
-            case eButtonImagePosition.Bottom:
                 return Dock.Bottom;
-            case eButtonImagePosition.Left:
+            }
+            if (position == eButtonImagePosition.Left)
+            {
                 return Dock.Left;
-            case eButtonImagePosition.Right:
+            }
+            if (position == eButtonImagePosition.Right)
+            {
                 return Dock.Right;
-            case eButtonImagePosition.Top:
+            }
+            if (position == eButtonImagePosition.Top)
+            {
                 return Dock.Top;
             }
         }

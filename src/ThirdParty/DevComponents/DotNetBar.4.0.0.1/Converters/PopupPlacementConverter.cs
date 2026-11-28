@@ -10,6 +10,7 @@ public partial class PopupPlacementConverter
     [MirrorVerified("Release IL")]
     public PopupPlacementConverter() { }
 
+    // The IL requires compare-and-branch chains here, not a switch jump table.
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         ePopupPlacement placement = (ePopupPlacement)value;
@@ -19,18 +20,25 @@ public partial class PopupPlacementConverter
         }
         if (targetType == typeof(PlacementMode))
         {
-            switch (placement)
+            if (placement == ePopupPlacement.Bottom)
             {
-                case ePopupPlacement.Bottom:
-                    return PlacementMode.Bottom;
-                case ePopupPlacement.Left:
-                    return PlacementMode.Left;
-                case ePopupPlacement.Right:
-                    return PlacementMode.Right;
-                case ePopupPlacement.Top:
-                    return PlacementMode.Top;
-                case ePopupPlacement.Custom:
-                    return PlacementMode.Absolute;
+                return PlacementMode.Bottom;
+            }
+            if (placement == ePopupPlacement.Left)
+            {
+                return PlacementMode.Left;
+            }
+            if (placement == ePopupPlacement.Right)
+            {
+                return PlacementMode.Right;
+            }
+            if (placement == ePopupPlacement.Top)
+            {
+                return PlacementMode.Top;
+            }
+            if (placement == ePopupPlacement.Custom)
+            {
+                return PlacementMode.Absolute;
             }
         }
         return null;
@@ -38,13 +46,23 @@ public partial class PopupPlacementConverter
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        return (PlacementMode)value switch
+        PlacementMode mode = (PlacementMode)value;
+        if (mode == PlacementMode.Left)
         {
-            PlacementMode.Left => (object)ePopupPlacement.Left,
-            PlacementMode.Right => ePopupPlacement.Right,
-            PlacementMode.Top => ePopupPlacement.Top,
-            PlacementMode.Bottom => ePopupPlacement.Bottom,
-            _ => ePopupPlacement.Custom,
-        };
+            return ePopupPlacement.Left;
+        }
+        if (mode == PlacementMode.Right)
+        {
+            return ePopupPlacement.Right;
+        }
+        if (mode == PlacementMode.Top)
+        {
+            return ePopupPlacement.Top;
+        }
+        if (mode == PlacementMode.Bottom)
+        {
+            return ePopupPlacement.Bottom;
+        }
+        return ePopupPlacement.Custom;
     }
 }

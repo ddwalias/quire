@@ -13,6 +13,7 @@ public partial class ExpandPositionToDockConverter
     [MirrorVerified("Release IL")]
     public ExpandPositionToDockConverter() { }
 
+    // The IL requires compare-and-branch chains here, not a switch jump table.
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         eExpandPosition position = (eExpandPosition)value;
@@ -22,15 +23,20 @@ public partial class ExpandPositionToDockConverter
         }
         if (targetType == typeof(Dock))
         {
-            switch (position)
+            if (position == eExpandPosition.Bottom)
             {
-            case eExpandPosition.Bottom:
                 return Dock.Bottom;
-            case eExpandPosition.Left:
+            }
+            if (position == eExpandPosition.Left)
+            {
                 return Dock.Left;
-            case eExpandPosition.Right:
+            }
+            if (position == eExpandPosition.Right)
+            {
                 return Dock.Right;
-            case eExpandPosition.Top:
+            }
+            if (position == eExpandPosition.Top)
+            {
                 return Dock.Top;
             }
         }
