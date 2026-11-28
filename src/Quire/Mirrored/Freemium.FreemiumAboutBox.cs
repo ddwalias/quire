@@ -1,8 +1,6 @@
 #nullable disable
 #pragma warning disable
 
-using System.Windows.Markup;
-
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,7 +23,6 @@ public partial class FreemiumAboutBox
     internal global::System.Windows.Controls.StackPanel vCardDisplay;
     private bool _contentLoaded;
     public static readonly DependencyProperty AboutCategoryTitleProperty = DependencyProperty.Register("AboutCategoryTitle", typeof(string), typeof(FreemiumAboutBox), new UIPropertyMetadata((object)null));
-
     public static readonly DependencyProperty BenefitTextProperty = DependencyProperty.Register("BenefitText", typeof(string), typeof(FreemiumAboutBox), new UIPropertyMetadata(null, OnBenefitTextChanged));
 
     public static FreemiumAboutBox Instance => _instance ??= new FreemiumAboutBox();
@@ -186,14 +183,6 @@ public partial class FreemiumAboutBox
         }
     }
 
-    internal ScrollViewer benefitTextScrollViewer;
-
-    internal TextBlock benefitTextBlock;
-
-    internal StackPanel vCardDisplay;
-
-    private bool _contentLoaded;
-
     [global::System.Diagnostics.DebuggerNonUserCode]
     public void InitializeComponent()
     {
@@ -201,41 +190,33 @@ public partial class FreemiumAboutBox
         {
             return;
         }
-
         _contentLoaded = true;
-        Uri resourceLocator = new Uri("/Quire;component/freemium/freemiumaboutbox.xaml", UriKind.Relative);
-        Application.LoadComponent(this, resourceLocator);
+        global::System.Uri resourceLocator = new global::System.Uri("/Quire;component/freemium/freemiumaboutbox.xaml", global::System.UriKind.Relative);
+        global::System.Windows.Application.LoadComponent(this, resourceLocator);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCode]
-    internal Delegate _CreateDelegate(Type delegateType, string handler)
-    {
-        return Delegate.CreateDelegate(delegateType, this, handler);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCode]
+    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
     void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
     {
         switch (connectionId)
         {
             case 1:
-                benefitTextScrollViewer = (ScrollViewer)target;
-                break;
+                benefitTextScrollViewer = (global::System.Windows.Controls.ScrollViewer)target;
+                return;
             case 2:
-                benefitTextBlock = (TextBlock)target;
-                break;
+                benefitTextBlock = (global::System.Windows.Controls.TextBlock)target;
+                return;
             case 3:
-                ((Hyperlink)target).Click += BenefitHyperlinkClick;
-                break;
+                ((global::System.Windows.Documents.Hyperlink)target).Click += BenefitHyperlinkClick;
+                return;
             case 4:
-                vCardDisplay = (StackPanel)target;
-                break;
+                vCardDisplay = (global::System.Windows.Controls.StackPanel)target;
+                return;
             case 5:
-                ((Button)target).Click += OnCloseButtonClick;
-                break;
-            default:
-                _contentLoaded = true;
-                break;
+                ((global::System.Windows.Controls.Button)target).Click += OnCloseButtonClick;
+                return;
         }
+        _contentLoaded = true;
     }
 }
