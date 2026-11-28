@@ -1,9 +1,69 @@
+using System;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Markup;
+using DevComponents.WpfRibbon;
+using Quire.Controls;
+
 namespace Quire;
 
 public partial class DataMatrixDataAndMatricesRibbonBar
 {
-    internal global::Quire.Controls.DimensionSelectorButton Part_DataAndMatrices_InsertMatrix_DimensionSelector;
-    internal global::Quire.Controls.DimensionSelectorButton Part_DataAndMatrices_InsertTable_DimensionSelector;
-    internal global::Fluent.DropDownButton vectorAndMatrixOperatorsDropdown;
-    internal global::Fluent.DropDownButton vectorAndMatrixFunctionsDropdown;
+    internal DimensionSelectorButton Part_DataAndMatrices_InsertMatrix_DimensionSelector;
+
+    internal DimensionSelectorButton Part_DataAndMatrices_InsertTable_DimensionSelector;
+
+    internal ButtonDropDown vectorAndMatrixOperatorsDropdown;
+
+    internal ButtonDropDown vectorAndMatrixFunctionsDropdown;
+
+    private bool _contentLoaded;
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+
+        _contentLoaded = true;
+        Uri resourceLocator = new Uri("/Quire;component/datamatrixdataandmatricesribbonbar.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    internal Delegate _CreateDelegate(Type delegateType, string handler)
+    {
+        return Delegate.CreateDelegate(delegateType, this, handler);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                ((CollectionViewSource)target).Filter += VectorAndMatrixOperators;
+                break;
+            case 2:
+                ((CollectionViewSource)target).Filter += VectorAndMatrixFunctions;
+                break;
+            case 3:
+                Part_DataAndMatrices_InsertMatrix_DimensionSelector = (DimensionSelectorButton)target;
+                break;
+            case 4:
+                Part_DataAndMatrices_InsertTable_DimensionSelector = (DimensionSelectorButton)target;
+                break;
+            case 5:
+                vectorAndMatrixOperatorsDropdown = (ButtonDropDown)target;
+                break;
+            case 6:
+                vectorAndMatrixFunctionsDropdown = (ButtonDropDown)target;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
+    }
 }

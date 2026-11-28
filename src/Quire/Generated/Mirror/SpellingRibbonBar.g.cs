@@ -12,15 +12,5 @@ namespace Quire;
 public partial class SpellingRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_SpellingRibbonBar_SpellCheck;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_SpellingRibbonBar_AddToDictionary;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.ProofingLanguageDropDownSelector Part_SpellingRibbonBar_ProofingLanguage;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public SpellingRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

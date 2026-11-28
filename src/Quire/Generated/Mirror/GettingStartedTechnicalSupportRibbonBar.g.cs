@@ -12,11 +12,5 @@ namespace Quire;
 public partial class GettingStartedTechnicalSupportRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_GettingStartedTechnicalSupportRibbonBar_SupportCenter;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public GettingStartedTechnicalSupportRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

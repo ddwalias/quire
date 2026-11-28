@@ -12,21 +12,5 @@ namespace Quire;
 public partial class PlotLabelsRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotLabelsRibbonBar_PlotTitle;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotLabelsRibbonBar_AxisTitle;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_PlotLabelsRibbonBar_Markers;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_PlotMarkersRibbonBar_AddVerticalMarker;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_PlotMarkersRibbonBar_AddHorizontalMarker;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_PlotMarkersRibbonBar_Delete;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public PlotLabelsRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

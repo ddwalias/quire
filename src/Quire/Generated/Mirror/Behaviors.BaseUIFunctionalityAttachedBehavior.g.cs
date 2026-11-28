@@ -12,48 +12,10 @@ namespace Quire.Behaviors;
 public partial class BaseUIFunctionalityAttachedBehavior : global::Microsoft.Xaml.Behaviors.Behavior<global::System.Windows.FrameworkElement>
 {
     [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource _originalImageSource;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource _originalImageSmallSource;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource _originalHeaderImageSource;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource _originalIconImageSource;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.Image _lockImage32X32;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.Image _lockImage16X16;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly int _stackPanelToolTipEnumCount;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Windows.DependencyPropertyKey _uiFunctionalityBehaviorKeyPropertyKey;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty UIFunctionalityBehaviorKeyProperty;
-    [global::Quire.Mirror.MirrorStub]
     protected override void OnAttached() => base.OnAttached();
-    [global::Quire.Mirror.MirrorStub]
-    protected static global::System.Windows.Controls.Image GetImage(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     protected virtual void OnLoaded() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    private void GetLockImages(global::System.Windows.FrameworkElement uiElement) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected void UpdateUIElementImageForPrimeContextMenu(object primeContextMenuIconImage, global::Quire.FunctionalitiesLimitation.EnumFunctionalityBehaviorKey functionalityBehaviorKey) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private bool ShouldReplaceWithLockImages(global::Quire.FunctionalitiesLimitation.EnumFunctionalityBehaviorKey functionalityBehaviorKey) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ReplaceWithAppropiateLockImageIfOriginalImageExist(global::System.Windows.Media.ImageSource originalImageSource, object currentElementImage) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ReplaceWithAppropiateLockImageForHeaderImageIfOriginalImageExist(global::System.Windows.Media.ImageSource originalImageSource, object currentElementImage) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void RestoreOriginalImagesIfExist(global::System.Windows.Media.ImageSource originalImageSource, object currentElementImage) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private void AddTrialAndFreemiumToolTip(object toolTipObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void AddToolTipToStackPanel(global::System.Windows.Controls.StackPanel stackPanel, global::System.Windows.Controls.TextBlock toolTip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected void UpdateUIToolTip(global::System.Windows.FrameworkElement element, global::Quire.FunctionalitiesLimitation.EnumFunctionalityBehaviorKey functionalityBehaviorKey) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void SetStackPanelChildrenVisibility(global::System.Windows.Controls.StackPanel toolTipStackPanel, global::System.Windows.Visibility visibilityOriginalToolTip, global::System.Windows.Visibility visibilityTrialToolTip, global::System.Windows.Visibility visibilityFreemiumToolTip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public BaseUIFunctionalityAttachedBehavior() { }
 

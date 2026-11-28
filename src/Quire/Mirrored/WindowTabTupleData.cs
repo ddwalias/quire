@@ -2,7 +2,7 @@
 
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using AvalonDock.Layout;
+using DevComponents.WpfDock;
 
 namespace Quire;
 
@@ -10,7 +10,9 @@ public partial class WindowTabTupleData : INotifyPropertyChanged
 {
     private int _order;
 
-    public LayoutAnchorable Wnd { get; private set; }
+    public DockWindow Wnd { get; private set; }
+
+    public string Header => Wnd.Header as string;
 
     public int Order
     {
@@ -32,7 +34,7 @@ public partial class WindowTabTupleData : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler PropertyChanged;
 
-    public WindowTabTupleData(LayoutAnchorable wnd, int order)
+    public WindowTabTupleData(DockWindow wnd, int order)
     {
         Wnd = wnd;
         Order = order;

@@ -12,31 +12,5 @@ namespace Quire;
 public partial class MathRegionsRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.MathRegionsRibbonBar Part_MathRegionsRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_AddMath;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_AddSolveBlock;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_MathRegionsRibbonBar_ChartComponent;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_ChartComponent_New;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_ChartComponent_XAxis;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_ChartComponent_YAxis;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_AddTextBlock;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_AddTextBox;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_AddImage;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathRegionsRibbonBar_DeleteRegion;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public MathRegionsRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

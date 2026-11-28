@@ -12,25 +12,7 @@ namespace Quire;
 public partial class StylesAndLabelsFormatRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.ComboBox LabelSelectionComboBox;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_StylesAndLabelsFormatRibbonBar_Bold;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_StylesAndLabelsFormatRibbonBar_Italic;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_StylesAndLabelsFormatRibbonBar_Underline;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.ColorPicker LabelFontColorPicker;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public StylesAndLabelsFormatRibbonBar() { }
     [global::Quire.Mirror.MirrorStub]
     private void OnDropDownClosedLabelSelection(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

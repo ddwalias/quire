@@ -12,25 +12,5 @@ namespace Quire;
 public partial class PlotTraceStylesRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.ColorPicker TraceColorPicker;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.ColorPicker SurfaceColorPicker;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotTraceStylesRibbonBar_Display_Background_Paper;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotTraceStylesRibbonBar_Display_Background_Transparent;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotTraceStylesRibbonBar_Display_Background_White;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotTraceStylesRibbonBar_Display_Background_Gray;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotTraceStylesRibbonBar_ShowContourValues;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotTraceStylesRibbonBar_PerspectiveCamera;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public PlotTraceStylesRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

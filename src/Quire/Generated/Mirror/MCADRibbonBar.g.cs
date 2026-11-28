@@ -12,19 +12,5 @@ namespace Quire;
 public partial class MCADRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MCADRibbonBar_ToggleInputRegion;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MCADRibbonBar_ToggleOutputRegion;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MCADRibbonBar_OpenInputOutputDesignationWindow;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MCADRibbonBar_ShowInputOutputDesignation;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MCADRibbonBar_RequestToUpdateInputs;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public MCADRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

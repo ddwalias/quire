@@ -12,19 +12,5 @@ namespace Quire;
 public partial class LinksRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.LinksRibbonBar Part_LinksRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_LinksRibbonBar_LinkButton;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_LinksRibbonBar_RemoveLinksButton;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_LinksRibbonBar_Tag;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_LinksRibbonBar_RemoveTag;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public LinksRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

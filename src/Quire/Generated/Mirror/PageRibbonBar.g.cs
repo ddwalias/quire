@@ -12,23 +12,7 @@ namespace Quire;
 public partial class PageRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.PageRibbonBar _this;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_Document_Page_Background_Paper;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_Document_Page_Background_Gray;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_Document_Page_Background_White;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public PageRibbonBar() { }
     [global::Quire.Mirror.MirrorStub]
     private void A1A2PageSize_OnPreviewMouseLeftButtonDown(object sender, global::System.Windows.Input.MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -13,8 +13,36 @@ namespace Quire.Controls;
 
 public partial class ExcelGrid
 {
+    private static readonly DependencyPropertyKey RowsPropertyKey = DependencyProperty.RegisterReadOnly("Rows", typeof(IEnumerable<ExcelRow>), typeof(ExcelGrid), new FrameworkPropertyMetadata(new List<ExcelRow>()));
+
+    public static readonly DependencyProperty RowsProperty = RowsPropertyKey.DependencyProperty;
+
+    public static readonly DependencyPropertyKey ColumnsPropertyKey = DependencyProperty.RegisterReadOnly("Columns", typeof(IEnumerable<string>), typeof(ExcelGrid), new FrameworkPropertyMetadata((object)null));
+
+    public static readonly DependencyProperty ColumnsProperty = ColumnsPropertyKey.DependencyProperty;
+
+    private static readonly DependencyPropertyKey SheetNamePropertyKey = DependencyProperty.RegisterReadOnly("SheetName", typeof(string), typeof(ExcelGrid), new FrameworkPropertyMetadata((object)null));
+
+    public static readonly DependencyProperty SheetNameProperty = SheetNamePropertyKey.DependencyProperty;
+
+    public static readonly DependencyProperty SelectedRangeProperty = DependencyProperty.Register("SelectedRange", typeof(string), typeof(ExcelGrid));
+
+    public static readonly DependencyProperty SelectedColumnsProperty = DependencyProperty.Register("SelectedColumns", typeof(string), typeof(ExcelGrid), new FrameworkPropertyMetadata(SelectedRangeChanged));
+
+    public static readonly DependencyProperty SelectedRowsProperty = DependencyProperty.Register("SelectedRows", typeof(string), typeof(ExcelGrid), new FrameworkPropertyMetadata(SelectedRangeChanged));
+
+    private static readonly DependencyProperty SelectionValidProperty = DependencyProperty.Register("SelectionValid", typeof(bool), typeof(ExcelGrid), new FrameworkPropertyMetadata(false));
+
+    public static readonly DependencyProperty ZoomProperty = DependencyProperty.Register("Zoom", typeof(double), typeof(ExcelGrid), new FrameworkPropertyMetadata(1.0));
+
+    public static readonly DependencyProperty WorksheetHasDataProperty = DependencyProperty.Register("WorksheetHasData", typeof(bool), typeof(ExcelGrid), new FrameworkPropertyMetadata(false));
+
     private bool _userSelection;
-    internal global::System.Windows.Controls.DataGrid dataGrid1;
+
+    public ExcelGrid()
+    {
+        InitializeComponent();
+    }
 
     public IEnumerable<ExcelRow> Rows
     {
@@ -88,6 +116,19 @@ public partial class ExcelGrid
         }
     }
 
+    private static void SelectedRangeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ExcelGrid excelGrid = (ExcelGrid)d;
+        if (excelGrid.IsLoaded)
+        {
+            excelGrid.SelectCells();
+        }
+        else
+        {
+            excelGrid.Dispatcher.BeginInvoke(new Action(excelGrid.SelectCells), DispatcherPriority.Loaded);
+        }
+    }
+
     public bool SelectionValid
     {
         get
@@ -121,19 +162,6 @@ public partial class ExcelGrid
         set
         {
             SetValue(WorksheetHasDataProperty, value);
-        }
-    }
-
-    private static void SelectedRangeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        ExcelGrid excelGrid = (ExcelGrid)d;
-        if (excelGrid.IsLoaded)
-        {
-            excelGrid.SelectCells();
-        }
-        else
-        {
-            excelGrid.Dispatcher.BeginInvoke(new Action(excelGrid.SelectCells), DispatcherPriority.Loaded);
         }
     }
 
@@ -232,6 +260,58 @@ public partial class ExcelGrid
         }
     }
 
+    private void SelectCells()
+    {
+        if (_userSelection || string.IsNullOrEmpty(SelectedRows) || string.IsNullOrEmpty(SelectedColumns))
+        {
+            return;
+        }
+
+        if (!new ColumnsValidationRule().GetFirstLastColumns(SelectedColumns, out string firstColumn, out string lastColumn))
+        {
+            return;
+        }
+
+        firstColumn = ExcelReader.MinColumn(firstColumn, Columns.Last());
+        lastColumn = ExcelReader.MinColumn(lastColumn, Columns.Last());
+        if (!new RowsValidationRule().GetFirstLastRows(SelectedRows, out int firstRow, out int lastRow))
+        {
+            return;
+        }
+
+        firstRow = Math.Min(firstRow, Rows.Count());
+        lastRow = Math.Min(lastRow, Rows.Count());
+        dataGrid1.SelectedCellsChanged -= OnSelectedCellsChanged;
+        dataGrid1.SelectedCells.Clear();
+        try
+        {
+            DataGridColumn first = dataGrid1.Columns.First(dataGridColumn => (string)dataGridColumn.Header == firstColumn);
+            int firstColumnIndex = dataGrid1.Columns.IndexOf(first);
+            DataGridColumn last = dataGrid1.Columns.First(dataGridColumn => (string)dataGridColumn.Header == lastColumn);
+            int lastColumnIndex = dataGrid1.Columns.IndexOf(last);
+            InvokeAddRegion(dataGrid1, firstRow, lastRow, firstColumnIndex, lastColumnIndex);
+        }
+        catch
+        {
+            List<ExcelRow> rows = Rows.ToList();
+            for (int row = firstRow; row <= lastRow; row++)
+            {
+                string columnName = firstColumn;
+                while (ExcelReader.CompareColumn(columnName, lastColumn) <= 0)
+                {
+                    string col1 = columnName;
+                    ExcelRow excelRow = rows[row - 1];
+                    DataGridColumn column = dataGrid1.Columns.First(dataGridColumn => (string)dataGridColumn.Header == col1);
+                    dataGrid1.SelectedCells.Add(new DataGridCellInfo(excelRow, column));
+                    columnName = ExcelReader.GetNextColumn(columnName);
+                }
+            }
+        }
+
+        dataGrid1.SelectedCellsChanged += OnSelectedCellsChanged;
+        Dispatcher.BeginInvoke(new Action(HandleSelectedCellsChanged));
+    }
+
     internal static void InvokeAddRegion(DataGrid dataGrid, int firstRow, int lastRow, int firstColumn, int lastColumn)
     {
         dataGrid.SelectedCells.GetType().GetMethod("AddRegion", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(dataGrid.SelectedCells, new object[4]
@@ -246,5 +326,44 @@ public partial class ExcelGrid
     private void SetSelectedRange(int firstRow, int lastRow, string firstColumn, string lastColumn)
     {
         SelectedRange = string.Format("{0}!{1}{2}:{3}{4}", SheetName, firstColumn, firstRow, lastColumn, lastRow);
+    }
+
+    internal ExcelGrid _this;
+
+    internal DataGrid dataGrid1;
+
+    private bool _contentLoaded;
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+
+        _contentLoaded = true;
+        Uri resourceLocator = new Uri("/Quire;component/controls/excelgrid.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                _this = (ExcelGrid)target;
+                _this.DataContextChanged += OnDataContextChanged;
+                break;
+            case 2:
+                dataGrid1 = (DataGrid)target;
+                dataGrid1.SelectedCellsChanged += OnSelectedCellsChanged;
+                dataGrid1.PreviewMouseDown += dataGrid1_PreviewMouseDown;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
     }
 }

@@ -14,38 +14,6 @@ public partial class NumberFormatRibbonBar : global::Fluent.RibbonGroupBox, glob
     [global::Quire.Mirror.MirrorStub]
     private double ThresholdMaxWidth;
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.NumberFormatRibbonBar numberFormatRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.DropDownSelector numberStyle;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.DropDownSelector radixStyle;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton moreDecimalPlaces;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton lessDecimalPlaces;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.DropDownSelector displayPrecision;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button showTrailingZeros;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.DropDownSelector complexStyle;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.ScrollViewer ThresholdScrollView;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.Grid ThresholdGrid;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.CustomNumericUpDown.CustomNumericUpDown ComplexThresholdUpDown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.CustomNumericUpDown.CustomNumericUpDown ZeroThresholdUpDown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.CustomNumericUpDown.CustomNumericUpDown ExponentialThresholdUpDown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.Image ThresholdsSeparator;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_NumberFormatRibbonBar_ClearFormat;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public NumberFormatRibbonBar() { }
     [global::Quire.Mirror.MirrorStub]
     private void NumberFormatRibbonBarLoaded(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -53,10 +21,4 @@ public partial class NumberFormatRibbonBar : global::Fluent.RibbonGroupBox, glob
     private void UpdateThresholdSection(string uid) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private void AlignThresholdsWidthWithLargestWidth() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

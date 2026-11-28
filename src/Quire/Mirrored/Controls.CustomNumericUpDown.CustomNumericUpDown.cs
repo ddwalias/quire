@@ -5,20 +5,39 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace Quire.Controls.CustomNumericUpDown;
 
 public partial class CustomNumericUpDown
 {
+    public static readonly DependencyProperty TargetObjectProperty = DependencyProperty.Register("TargetObject", typeof(global::Quire.Controls.Core.IPropertyAggregate), typeof(CustomNumericUpDown));
+
+    public static readonly DependencyProperty BaseCommandProperty = DependencyProperty.Register("BaseCommand", typeof(ICommand), typeof(CustomNumericUpDown));
+
+    public static readonly DependencyProperty PropertyNameProperty = DependencyProperty.Register("PropertyName", typeof(string), typeof(CustomNumericUpDown));
+
+    public static readonly DependencyProperty NumberValueProperty = DependencyProperty.Register("NumberValue", typeof(int), typeof(CustomNumericUpDown), new PropertyMetadata(-1, OnNumberValueChanged));
+
+    public static readonly DependencyProperty LabelTextProperty = DependencyProperty.Register("LabelText", typeof(string), typeof(CustomNumericUpDown));
+
+    public static readonly DependencyProperty MinimumValueProperty = DependencyProperty.Register("MinimumValue", typeof(int), typeof(CustomNumericUpDown), new PropertyMetadata(int.MinValue));
+
+    public static readonly DependencyProperty MaximumValueProperty = DependencyProperty.Register("MaximumValue", typeof(int), typeof(CustomNumericUpDown), new PropertyMetadata(int.MaxValue));
+
+    public static readonly DependencyProperty ShownValueProperty = DependencyProperty.Register("ShownValue", typeof(string), typeof(CustomNumericUpDown), new PropertyMetadata(""));
+
+    public static readonly DependencyProperty FunctionalityKeyProperty = DependencyProperty.Register("FunctionalityKey", typeof(global::Quire.FunctionalitiesLimitation.EnumFunctionalityKey), typeof(CustomNumericUpDown), new PropertyMetadata(global::Quire.FunctionalitiesLimitation.EnumFunctionalityKey.GlobalCategory, OnFunctionalityKeyChanged));
+
+    public static readonly DependencyProperty CurrentElementOriginProperty = DependencyProperty.RegisterAttached("CurrentElementOrigin", typeof(DependencyObject), typeof(CustomNumericUpDown), new PropertyMetadata(null, CurrentElementChanged));
+
     public const string Increase = "increase";
+
     public const string Decrease = "decrease";
+
     public const int DefaultNumberValue = -1;
+
     public RoutedUICommand PropertyChangingWrappingCommand;
-    internal global::System.Windows.Controls.Label Label;
-    internal global::System.Windows.Controls.Image LockImage;
-    internal global::System.Windows.Controls.TextBox ValueTextBox;
-    internal global::Fluent.DropDownButton UpButton;
-    internal global::Fluent.DropDownButton DownButton;
 
     public global::Quire.Controls.Core.IPropertyAggregate TargetObject
     {
@@ -147,12 +166,21 @@ public partial class CustomNumericUpDown
         }
     }
 
-    public bool IsFunctionalityEnabled => global::Quire.Services.FunctionalityService.Instance.IsFunctionalityEnabled(FunctionalityKey);
-
     private void CanExecuteWrappingCommandHandler(object sender, CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = false;
     }
+
+    public CustomNumericUpDown()
+    {
+        InitializeComponent();
+        DataContext = this;
+        PropertyChangingWrappingCommand = new RoutedUICommand("Execute base command with extracted value", "PropertyChangingWrappingCommand", typeof(CustomNumericUpDown));
+        CommandBindings.Add(new CommandBinding(PropertyChangingWrappingCommand, ExecuteWrappingCommandHandler));
+        global::Quire.License.LicenseManager.Instance.LicenseTypeChanged += OnLicenseTypeChanged;
+    }
+
+    public bool IsFunctionalityEnabled => global::Quire.Services.FunctionalityService.Instance.IsFunctionalityEnabled(FunctionalityKey);
 
     private void OnLicenseTypeChanged(object sender, EventArgs e)
     {
@@ -206,6 +234,30 @@ public partial class CustomNumericUpDown
         {
             customNumericUpDown.SetIsEnabledToElements(customNumericUpDown.IsEnabled);
         }
+    }
+
+    private void SetIsEnabledToElements(bool isEnabled)
+    {
+        isEnabled = isEnabled && IsFunctionalityEnabled;
+        ValueTextBox.IsEnabled = isEnabled;
+        Label.IsEnabled = isEnabled;
+        UpButton.IsEnabled = isEnabled;
+        DownButton.IsEnabled = isEnabled;
+        if (isEnabled || !IsFunctionalityEnabled)
+        {
+            UpdateShownValue();
+        }
+    }
+
+    private bool IsPlotControls()
+    {
+        bool isPlot = CurrentElementOrigin is global::Quire.Controls.Core.IPlotRegionCommonProperties;
+        if (!isPlot && CurrentElementOrigin is global::Quire.Controls.Core.RegionCollectionWithProperty collection && collection.AtLeastOneItemImplementsIPlotRegionCommonProperties)
+        {
+            isPlot = collection.Regions.All(region => region is global::Quire.Controls.Core.IPlotRegionCommonProperties);
+        }
+
+        return isPlot;
     }
 
     private void UpdateShownValue()
@@ -273,6 +325,63 @@ public partial class CustomNumericUpDown
         BaseCommand?.Execute(commandParameters);
     }
 
+    public void ExecuteWrappingCommandHandler(object sender, ExecutedRoutedEventArgs args)
+    {
+        if (!IsFunctionalityEnabled)
+        {
+            return;
+        }
+
+        global::Quire.Controls.Core.SetPropertyValueCommandParameter parameter = (global::Quire.Controls.Core.SetPropertyValueCommandParameter)args.Parameter;
+        if (parameter.DependencyPropVal.Equals(-1) && parameter.UserData != null)
+        {
+            parameter.DependencyPropVal = null;
+            ExecuteBaseCommand(parameter);
+            return;
+        }
+
+        if (parameter.DependencyPropVal is int number)
+        {
+            string userData = parameter.UserData;
+            switch (userData)
+            {
+                case Increase:
+                    parameter.DependencyPropVal = Math.Min(MaximumValue, number + 1);
+                    break;
+                case Decrease:
+                    parameter.DependencyPropVal = Math.Max(MinimumValue, number - 1);
+                    break;
+            }
+
+            if (IsValidNumberValue(parameter.DependencyPropVal) && parameter.TargetObject != null && (!(parameter.TargetObject.GetValueByName(parameter.PropertyName) is int current) || !current.Equals(parameter.DependencyPropVal)))
+            {
+                ExecuteBaseCommand(parameter);
+            }
+        }
+    }
+
+    private void CustomNumericUpDownPreviewLostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        if (sender is CustomNumericUpDown)
+        {
+            string text = ValueTextBox.Text;
+            if (int.TryParse(text, out int result) && IsValidNumberValue(result))
+            {
+                if (!text.Equals(result.ToString()))
+                {
+                    ValueTextBox.Text = result.ToString();
+                }
+
+                CallWrappingCommand(result);
+            }
+            else
+            {
+                UpdateShownValue();
+                ValueTextBox.Text = ShownValue;
+            }
+        }
+    }
+
     private void CustomNumericUpDownPreviewGotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
     {
         if (sender is CustomNumericUpDown)
@@ -305,6 +414,14 @@ public partial class CustomNumericUpDown
         SelectAllTextInValueTextBox();
     }
 
+    private void SelectAllTextInValueTextBox()
+    {
+        Dispatcher.BeginInvoke((Action)(() =>
+        {
+            ValueTextBox.SelectAll();
+        }), DispatcherPriority.Input);
+    }
+
     private void CustomNumericUpDownOnPreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (sender is CustomNumericUpDown && e != null && ((int)e.Key == 6 || (int)e.Key == 6))
@@ -319,6 +436,73 @@ public partial class CustomNumericUpDown
         if (sender is TextBox element)
         {
             Keyboard.Focus(element);
+        }
+    }
+
+    internal global::System.Windows.Controls.Label Label;
+
+    internal global::System.Windows.Controls.Image LockImage;
+
+    internal global::System.Windows.Controls.TextBox ValueTextBox;
+
+    internal global::DevComponents.WpfRibbon.ButtonDropDown UpButton;
+
+    internal global::DevComponents.WpfRibbon.ButtonDropDown DownButton;
+
+    private bool _contentLoaded;
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+
+        _contentLoaded = true;
+        Uri resourceLocator = new Uri("/Quire;component/controls/customnumericupdown/customnumericupdown.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    internal Delegate _CreateDelegate(Type delegateType, string handler)
+    {
+        return Delegate.CreateDelegate(delegateType, this, handler);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                ((CustomNumericUpDown)target).PreviewLostKeyboardFocus += CustomNumericUpDownPreviewLostKeyboardFocus;
+                ((CustomNumericUpDown)target).PreviewGotKeyboardFocus += CustomNumericUpDownPreviewGotKeyboardFocus;
+                ((CustomNumericUpDown)target).PreviewKeyDown += CustomNumericUpDownOnPreviewKeyDown;
+                break;
+            case 2:
+                Label = (Label)target;
+                break;
+            case 3:
+                LockImage = (Image)target;
+                break;
+            case 4:
+                ValueTextBox = (TextBox)target;
+                ValueTextBox.GotKeyboardFocus += ValueTextBox_OnGotFocus;
+                ValueTextBox.PreviewMouseLeftButtonDown += ValueTextBox_OnPreviewMouseLeftButtonDown;
+                ValueTextBox.AddHandler(DataObject.PastingEvent, new DataObjectPastingEventHandler(ValueTextBox_Pasting));
+                break;
+            case 5:
+                UpButton = (global::DevComponents.WpfRibbon.ButtonDropDown)target;
+                UpButton.Click += UpButton_Click;
+                break;
+            case 6:
+                DownButton = (global::DevComponents.WpfRibbon.ButtonDropDown)target;
+                DownButton.Click += DownButton_Click;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
         }
     }
 }

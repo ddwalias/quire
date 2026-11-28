@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.WindowTabTupleData, MathcadPrime")]
 public partial class WindowTabTupleData : global::System.ComponentModel.INotifyPropertyChanged
 {
-    [global::Quire.Mirror.MirrorStub]
-    public string Header { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }

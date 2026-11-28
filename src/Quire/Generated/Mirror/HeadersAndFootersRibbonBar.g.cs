@@ -12,27 +12,7 @@ namespace Quire;
 public partial class HeadersAndFootersRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.HeadersAndFootersRibbonBar Part_HeadersAndFootersRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_HeadersAndFootersRibbonBar_Header;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_HeadersAndFootersRibbonBar_Footer;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_HeadersAndFootersRibbonBar_Options;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_HeadersAndFootersRibbonBar_FileName;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_HeadersAndFootersRibbonBar_FilePath;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public HeadersAndFootersRibbonBar() { }
     [global::Quire.Mirror.MirrorStub]
     private void FileButtonDropDown_OnPopupOpened(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -22,10 +22,6 @@ public partial class TextStylesRibbonBar : global::Fluent.RibbonGroupBox, global
     [global::Quire.Mirror.MirrorStub]
     public static readonly global::System.Windows.Input.RoutedUICommand DeleteTextStyleCommand;
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Gallery Gallery;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public TextStylesRibbonBar() { }
     [global::Quire.Mirror.MirrorStub]
     private void ButtonDropDown_OnChecked(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -37,10 +33,4 @@ public partial class TextStylesRibbonBar : global::Fluent.RibbonGroupBox, global
     public void HandleCreateTextStyle(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private void StyleButtonOnContextMenuOpening(object sender, global::System.Windows.Controls.ContextMenuEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IStyleConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

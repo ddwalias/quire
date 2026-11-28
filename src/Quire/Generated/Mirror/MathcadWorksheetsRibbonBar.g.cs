@@ -12,17 +12,5 @@ namespace Quire;
 public partial class MathcadWorksheetsRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathcadWorksheets_IncludeReference;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathcadWorksheets_CacheWorksheet;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathcadWorksheets_Converter;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_DocumentViewRibbonBar_ClearAnnotations;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public MathcadWorksheetsRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

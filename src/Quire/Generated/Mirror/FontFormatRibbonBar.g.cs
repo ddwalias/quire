@@ -12,16 +12,6 @@ namespace Quire;
 public partial class FontFormatRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.FontSizeComboBox fontSizeDropDown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextFormatRibbonBar_ClearFormat;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.ColorPicker FontColorPicker;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.ColorPicker HighlightColorPicker;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public FontFormatRibbonBar() { }
     [global::Quire.Mirror.MirrorStub]
     private void ChangeFontSize(global::Quire.DelegateFunction1<double, double> impl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -29,10 +19,4 @@ public partial class FontFormatRibbonBar : global::Fluent.RibbonGroupBox, global
     private void IncreaseFontSize(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private void DecreaseFontSize(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

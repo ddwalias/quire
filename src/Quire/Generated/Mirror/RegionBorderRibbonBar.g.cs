@@ -12,13 +12,5 @@ namespace Quire;
 public partial class RegionBorderRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_RegionBorderRibbonBar_ShowBorder;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_RegionBorderRibbonBar_SolveBlockLabels;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public RegionBorderRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

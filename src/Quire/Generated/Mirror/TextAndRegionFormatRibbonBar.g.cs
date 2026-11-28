@@ -12,27 +12,5 @@ namespace Quire;
 public partial class TextAndRegionFormatRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.TextAndRegionFormatRibbonBar Part_TextAndRegionFormatRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_ToggleBullets;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_ToggleNumbering;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_IncreaseIndentation;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_DecreaseIndentation;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_AlignLeft;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_AlignCenter;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_AlignRight;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_AlignJustify;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public TextAndRegionFormatRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -1,10 +1,18 @@
 #nullable disable
 #pragma warning disable
 
+using System;
+using System.Windows;
+using System.Windows.Markup;
+using DevComponents.WpfRibbon;
+
 namespace Quire;
 
 public partial class ExperimentalCalculationRibbonBar
 {
+    internal ExperimentalCalculationRibbonBar Part_ExperimentalCalculationRibbonBar;
+
+    private bool _contentLoaded;
 
     [global::System.Diagnostics.DebuggerNonUserCode]
     public void InitializeComponent()
@@ -13,15 +21,28 @@ public partial class ExperimentalCalculationRibbonBar
         {
             return;
         }
+
         _contentLoaded = true;
-        global::System.Uri resourceLocator = new global::System.Uri("/Quire;component/experimentalcalculationribbonbar.xaml", global::System.UriKind.Relative);
-        global::System.Windows.Application.LoadComponent(this, resourceLocator);
+        Uri resourceLocator = new Uri("/Quire;component/experimentalcalculationribbonbar.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCode]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler)
+    internal Delegate _CreateDelegate(Type delegateType, string handler)
     {
-        return global::System.Delegate.CreateDelegate(delegateType, this, handler);
+        return Delegate.CreateDelegate(delegateType, this, handler);
     }
 
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        if (connectionId == 1)
+        {
+            Part_ExperimentalCalculationRibbonBar = (ExperimentalCalculationRibbonBar)target;
+        }
+        else
+        {
+            _contentLoaded = true;
+        }
+    }
 }

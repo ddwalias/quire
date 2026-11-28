@@ -12,15 +12,5 @@ namespace Quire;
 public partial class MatricesAndTablesFormatRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.MatricesAndTablesFormatRibbonBar matricesAndTablesFormatRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button showHideHeadings;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button collapseNestedMatrices;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public MatricesAndTablesFormatRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

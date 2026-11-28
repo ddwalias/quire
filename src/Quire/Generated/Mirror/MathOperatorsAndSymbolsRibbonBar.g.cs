@@ -12,20 +12,6 @@ namespace Quire;
 public partial class MathOperatorsAndSymbolsRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.MathOperatorsAndSymbolsRibbonBar _this;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton operatorsAndSymbolsOperators;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton operatorsAndSymbolsSymbols;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton programmingOperatorsAndSymbolsOperators;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton operatorsAndSymbolsConstants;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton operatorsAndSymbolsSymbolics;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public MathOperatorsAndSymbolsRibbonBar() { }
     [global::Quire.Mirror.MirrorStub]
     private void FilterNonProgrammingOperators(object sender, global::System.Windows.Data.FilterEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -33,10 +19,4 @@ public partial class MathOperatorsAndSymbolsRibbonBar : global::Fluent.RibbonGro
     private void FilterProgrammingOperators(object sender, global::System.Windows.Data.FilterEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private void FilterSymbolicOperators(object sender, global::System.Windows.Data.FilterEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

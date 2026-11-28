@@ -12,25 +12,5 @@ namespace Quire;
 public partial class MathGroupingRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.MathGroupingRibbonBar Part_MathGroupingRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton mathGrouping;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathGroupingRibbonBar_Expand;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathGroupingRibbonBar_Decrease;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathGroupingRibbonBar_All;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathGroupingRibbonBar_Left;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathGroupingRibbonBar_Right;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_MathGroupingRibbonBar_Reverse;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public MathGroupingRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -1,10 +1,18 @@
 #nullable disable
 #pragma warning disable
 
+using System;
+using System.Windows;
+using System.Windows.Markup;
+using DevComponents.WpfRibbon;
+
 namespace Quire;
 
 public partial class GettingStartedTechnicalSupportRibbonBar
 {
+    internal ButtonEx Part_GettingStartedTechnicalSupportRibbonBar_SupportCenter;
+
+    private bool _contentLoaded;
 
     [global::System.Diagnostics.DebuggerNonUserCode]
     public void InitializeComponent()
@@ -13,9 +21,22 @@ public partial class GettingStartedTechnicalSupportRibbonBar
         {
             return;
         }
+
         _contentLoaded = true;
-        global::System.Uri resourceLocator = new global::System.Uri("/Quire;component/gettingstartedtechnicalsupportribbonbar.xaml", global::System.UriKind.Relative);
-        global::System.Windows.Application.LoadComponent(this, resourceLocator);
+        Uri resourceLocator = new Uri("/Quire;component/gettingstartedtechnicalsupportribbonbar.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
     }
 
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        if (connectionId == 1)
+        {
+            Part_GettingStartedTechnicalSupportRibbonBar_SupportCenter = (ButtonEx)target;
+        }
+        else
+        {
+            _contentLoaded = true;
+        }
+    }
 }

@@ -12,43 +12,5 @@ namespace Quire;
 public partial class PlotCreationRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.PlotCreationRibbonBar Part_PlotCreationRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_XYPlot;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_InsertPolarPlot;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_InsertContourPlot;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_Insert3DPlot;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_TraceType_Line;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_TraceType_Column;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_TraceType_Bars;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_TraceType_Stems;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_TraceType_Waterfall;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_TraceType_Errors;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_TraceType_BoxPlot;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_TraceType_Effects;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_AddTrace;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_DeleteTrace;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotCreationRibbonBar_PlotLegend;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.NumberOfPointsComboBox numberOfPointsComboBox;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public PlotCreationRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

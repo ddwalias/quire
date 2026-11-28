@@ -12,33 +12,5 @@ namespace Quire;
 public partial class InputControlsRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_InputControlsRibbonBar_BasicControls;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_BasicControls_ComboBox;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_InputControlsRibbonBar_AdvancedControls;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_ScriptableControls_ListBox;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_ScriptableControls_CheckBox;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_ScriptableControls_TextBox;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_ScriptableControls_RadioButton;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_ScriptableControls_Slider;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_ScriptableControls_Button;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_EditInputControl;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_ShowLhsOfDefinition;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_InputControlsRibbonBar_CollapseLhsOfDefinition;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public InputControlsRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

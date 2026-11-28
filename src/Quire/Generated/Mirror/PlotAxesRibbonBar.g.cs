@@ -12,27 +12,5 @@ namespace Quire;
 public partial class PlotAxesRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.PlotAxesRibbonBar Part_PlotAxesRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotAxesRibbonBar_ToggleLogScaling;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotAxesRibbonBar_CrossedAtOrigin;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotAxesRibbonBar_ShowTicks;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotAxesRibbonBar_ShowValues;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotAxesRibbonBar_ShowGridLines;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton Part_PlotAxesRibbonBar_GridLineColor;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.ColorPicker GridLineColorPicker;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.Button Part_PlotAxesRibbonBar_ShowAxisExpressions;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public PlotAxesRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

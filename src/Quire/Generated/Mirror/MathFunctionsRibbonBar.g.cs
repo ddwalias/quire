@@ -12,36 +12,6 @@ namespace Quire;
 public partial class MathFunctionsRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.MathFunctionsRibbonBar Part_MathFunctionsRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton besselFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton curveFittingFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton dataAnalysisFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton designOfExperimentsFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton differentialEquationsFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton fileAccessFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton imageProcessingFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton probabilityFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton signalProcessingFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton solvingFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton statisticsFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton vectorAndMatrixFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Fluent.DropDownButton allFunctionsDropdown;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
     public MathFunctionsRibbonBar() { }
     [global::Quire.Mirror.MirrorStub]
     private void BesselFunctions(object sender, global::System.Windows.Data.FilterEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -67,10 +37,4 @@ public partial class MathFunctionsRibbonBar : global::Fluent.RibbonGroupBox, glo
     private void StatisticsFunctions(object sender, global::System.Windows.Data.FilterEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private void VectorAndMatrixFunctions(object sender, global::System.Windows.Data.FilterEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
