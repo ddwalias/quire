@@ -11,36 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ApplicationMenu, DevComponents.WpfRibbon")]
 public partial class ApplicationMenu : global::Quire.DevComponents.WpfRibbon.ButtonDropDown
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Windows.DependencyPropertyKey MruItemsPropertyKey;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Windows.DependencyPropertyKey AppItemsPropertyKey;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Windows.DependencyPropertyKey HasMruItemsPropertyKey;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Windows.DependencyPropertyKey HasAppItemsPropertyKey;
-    [global::Quire.Mirror.MirrorStub]
-    public ApplicationMenu() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void AppItemsCollectionChanged(object sender, global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void MruItemsCollectionChanged(object sender, global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void SetRole(global::System.Collections.IList col, global::Quire.DevComponents.WpfRibbon.eElementRole role) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnPopupOpened(global::System.Windows.RoutedEventArgs e) => base.OnPopupOpened(e);
-    [global::Quire.Mirror.MirrorStub]
-    private object ShowCuesAfterRender(object arg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseDoubleClick(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseDoubleClick(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseLeftButtonDown(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseLeftButtonDown(e);
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.ButtonDropDown GetOpenButton() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnItemsChanged(global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => base.OnItemsChanged(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnKeyDown(global::System.Windows.Input.KeyEventArgs e) => base.OnKeyDown(e);
-    [global::Quire.Mirror.MirrorStub]
-    private void FocusFirstItem(global::System.Collections.IEnumerable en) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

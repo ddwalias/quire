@@ -11,30 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.QatBorder, DevComponents.WpfRibbon")]
 public partial class QatBorder : global::System.Windows.Controls.Decorator
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_BackgroundGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_BorderGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_LightBorderGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private const int ArcWidth = 12;
-    [global::Quire.Mirror.MirrorStub]
-    private bool RendersBorder { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private static bool IsThicknessValid(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.QatCustomizeButton GetQatCustomizeButton() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnRender(global::System.Windows.Media.DrawingContext dc) => base.OnRender(dc);
-    [global::Quire.Mirror.MirrorStub]
-    private static void CreateGeometry(global::System.Windows.Media.StreamGeometryContext ctx, global::System.Windows.Rect rect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Windows.Rect DeflateRect(global::System.Windows.Rect r, global::System.Windows.Thickness thick) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Windows.Size GetThicknessSize(global::System.Windows.Thickness t) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

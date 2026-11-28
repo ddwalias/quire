@@ -11,40 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.RibbonBar, DevComponents.WpfRibbon")]
 public partial class RibbonBar : global::Quire.DevComponents.WpfRibbon.HeaderedPopupControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.RoutedEvent LaunchDialogEvent;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty MinAutoSizeHintProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private const string RibbonBarBorderName = "PART_RibbonBarBorder";
-    [global::Quire.Mirror.MirrorStub]
-    private const string RibbonBarTitleName = "PART_RibbonBarTitle";
-    [global::Quire.Mirror.MirrorStub]
-    private const string DialogLauncherButtonName = "PART_DialogLauncher";
-    [global::Quire.Mirror.MirrorStub]
-    private const string RibbonBarPanelName = "PART_RibbonBarPanel";
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.RibbonBorder m_Border;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.RibbonBorder m_Title;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.ButtonDropDown m_DialogLauncherButton;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Windows.RoutedEventHandler LaunchDialog;
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void OnLaunchDialog() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public override void OnApplyTemplate() => base.OnApplyTemplate();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseEnter(global::System.Windows.Input.MouseEventArgs e) => base.OnMouseEnter(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseLeave(global::System.Windows.Input.MouseEventArgs e) => base.OnMouseLeave(e);
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.DevComponents.WpfRibbon.eAutoSizeHint GetMinAutoSizeHint(global::System.Windows.UIElement element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static void SetMinAutoSizeHint(global::System.Windows.UIElement element, global::Quire.DevComponents.WpfRibbon.eAutoSizeHint part) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnMinAutoSizeHintChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool IsMinAutoSizeHintValid(object o) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

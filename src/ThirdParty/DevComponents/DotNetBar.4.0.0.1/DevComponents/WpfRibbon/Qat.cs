@@ -1,5 +1,10 @@
 #nullable disable
+using System;
+using System.Collections;
+using System.Collections.Specialized;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
 using Quire.Mirror;
 
 namespace Quire.DevComponents.WpfRibbon;
@@ -70,4 +75,120 @@ public partial class Qat
 
     [MirrorVerified("Release IL")]
     public bool IsGlassEnabled { get => (bool)base.GetValue(IsGlassEnabledProperty); set => base.SetValue(IsGlassEnabledProperty, value); }
+
+    public static readonly DependencyProperty IsOverflowItemProperty;
+
+    private const string OverflowButtonName = "PART_OverflowButton";
+
+    private const string OverflowPanelName = "PART_OverflowPanel";
+
+    static Qat()
+    {
+        FrameworkElement.DefaultStyleKeyProperty.OverrideMetadata(typeof(Qat), new FrameworkPropertyMetadata(typeof(Qat)));
+        IsOverflowItemPropertyKey = DependencyProperty.RegisterAttachedReadOnly("IsOverflowItem", typeof(bool), typeof(Qat), new FrameworkPropertyMetadata(false));
+        IsOverflowItemProperty = IsOverflowItemPropertyKey.DependencyProperty;
+        HasOverflowItemsPropertyKey = DependencyProperty.RegisterReadOnly("HasOverflowItems", typeof(bool), typeof(Qat), new FrameworkPropertyMetadata(false));
+        HasOverflowItemsProperty = HasOverflowItemsPropertyKey.DependencyProperty;
+        IsOverflowOpenProperty = DependencyProperty.Register("IsOverflowOpen", typeof(bool), typeof(Qat), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnIsOverflowOpenChanged, CoerceIsOverflowOpen));
+        IsAboveRibbonPropertyKey = DependencyProperty.RegisterReadOnly("IsAboveRibbon", typeof(bool), typeof(Qat), new FrameworkPropertyMetadata(true));
+        IsAboveRibbonProperty = IsAboveRibbonPropertyKey.DependencyProperty;
+        IsActiveProperty = Ribbon.IsActiveProperty.AddOwner(typeof(Qat), new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.AffectsRender));
+        IsGlassEnabledProperty = DependencyProperty.Register("IsGlassEnabled", typeof(bool), typeof(Qat), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
+        UIElement.FocusableProperty.OverrideMetadata(typeof(Qat), new FrameworkPropertyMetadata(true));
+        Control.IsTabStopProperty.OverrideMetadata(typeof(Qat), new FrameworkPropertyMetadata(false));
+    }
+
+    protected override void OnItemsChanged(NotifyCollectionChangedEventArgs e)
+    {
+        if (e.NewItems != null)
+        {
+            foreach (object newItem in e.NewItems)
+            {
+                if (newItem is ButtonDropDown button)
+                {
+                    button.UseSmallImage = true;
+                }
+            }
+        }
+        else if (e.Action == NotifyCollectionChangedAction.Reset)
+        {
+            foreach (object item in (IEnumerable)Items)
+            {
+                if (item is ButtonDropDown button)
+                {
+                    button.UseSmallImage = true;
+                }
+            }
+        }
+        base.OnItemsChanged(e);
+    }
+
+    public static bool GetIsOverflowItem(DependencyObject element)
+    {
+        if (element == null)
+        {
+            throw new ArgumentNullException("elem");
+        }
+        return (bool)element.GetValue(IsOverflowItemProperty);
+    }
+
+    private void RegisterToOpenOnLoad()
+    {
+        Loaded += OpenOnLoad;
+    }
+
+    private void OpenOnLoad(object sender, RoutedEventArgs e)
+    {
+        base.Dispatcher.BeginInvoke(DispatcherPriority.Input, new DispatcherOperationCallback(OpenPopupOnLoad), null);
+    }
+
+    private static void OnIsOverflowOpenChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        Qat qat = (Qat)d;
+        if ((bool)e.NewValue)
+        {
+            ((IPopupParentControl)qat).IsPopupMode = true;
+            qat.FocusOverflowPanel();
+        }
+        else
+        {
+            ((IPopupParentControl)qat).IsPopupMode = false;
+        }
+    }
+
+    private void FocusOverflowPanel()
+    {
+        base.Dispatcher.BeginInvoke(DispatcherPriority.Input, new DispatcherOperationCallback(FocusOverflowPanel), null);
+    }
+
+    private object FocusOverflowPanel(object arg)
+    {
+        if (OverflowPanel != null)
+        {
+            OverflowPanel.Focus();
+        }
+        return null;
+    }
+
+    private static object CoerceIsOverflowOpen(DependencyObject d, object value)
+    {
+        if ((bool)value)
+        {
+            Qat qat = (Qat)d;
+            if (!qat.IsLoaded)
+            {
+                qat.RegisterToOpenOnLoad();
+                return false;
+            }
+        }
+        return value;
+    }
+
+    protected internal override void OnInternalMenuModeChanged(EventArgs e)
+    {
+        if (!((IPopupParentControl)this).IsPopupMode && IsOverflowOpen)
+        {
+            IsOverflowOpen = false;
+        }
+    }
 }

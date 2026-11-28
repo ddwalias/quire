@@ -11,46 +11,6 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.RibbonBarPanel, DevComponents.WpfRibbon")]
 public partial class RibbonBarPanel : global::System.Windows.Controls.Panel
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.CollapsedRibbonBarControl[] m_CollapsedControls;
-    [global::Quire.Mirror.MirrorStub]
-    private double m_AvailableWidth;
-    [global::Quire.Mirror.MirrorStub]
-    private double m_Spacing;
-    [global::Quire.Mirror.MirrorStub]
-    protected override int VisualChildrenCount { get => base.VisualChildrenCount; }
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size availableSize) => base.MeasureOverride(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.CollapsedRibbonBarControl CollapseRibbonBar(global::Quire.DevComponents.WpfRibbon.RibbonBar bar) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void RestoreAllCollapsed() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private object CreateCollapsedHeader(global::Quire.DevComponents.WpfRibbon.RibbonBar bar) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Media.Visual GetVisualChild(int index) => base.GetVisualChild(index);
-    [global::Quire.Mirror.MirrorStub]
-    internal bool FocusFirstRibbonBar() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnPropertyChanged(global::System.Windows.DependencyPropertyChangedEventArgs e) => base.OnPropertyChanged(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnRenderSizeChanged(global::System.Windows.SizeChangedInfo sizeInfo) => base.OnRenderSizeChanged(sizeInfo);
-    [global::Quire.Mirror.MirrorStub]
-    private void MeasureScrollButtons(global::System.Windows.Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void CreateScrollButtons() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ScrollRight_Click(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ScrollLeft_Click(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateScrollButtonVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void RemoveButton(global::System.Windows.Controls.Primitives.RepeatButton b) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public RibbonBarPanel() { }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.RibbonBarPanel+ResizeOrderComparer, DevComponents.WpfRibbon")]
     private partial class ResizeOrderComparer : global::System.Collections.Generic.IComparer<global::Quire.DevComponents.WpfRibbon.RibbonBar>

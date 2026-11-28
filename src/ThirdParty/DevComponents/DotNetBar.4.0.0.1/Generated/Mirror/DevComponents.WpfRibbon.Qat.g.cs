@@ -11,28 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.Qat, DevComponents.WpfRibbon")]
 public partial class Qat : global::Quire.DevComponents.WpfRibbon.BasePopupControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty IsOverflowItemProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private const string OverflowButtonName = "PART_OverflowButton";
-    [global::Quire.Mirror.MirrorStub]
-    private const string OverflowPanelName = "PART_OverflowPanel";
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnItemsChanged(global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => base.OnItemsChanged(e);
-    [global::Quire.Mirror.MirrorStub]
-    public static bool GetIsOverflowItem(global::System.Windows.DependencyObject element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void RegisterToOpenOnLoad() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void OpenOnLoad(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnIsOverflowOpenChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void FocusOverflowPanel() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private object FocusOverflowPanel(object arg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static object CoerceIsOverflowOpen(global::System.Windows.DependencyObject d, object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected internal override void OnInternalMenuModeChanged(global::System.EventArgs e) => base.OnInternalMenuModeChanged(e);
 }

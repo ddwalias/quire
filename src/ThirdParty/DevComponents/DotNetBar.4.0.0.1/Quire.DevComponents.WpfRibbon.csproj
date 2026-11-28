@@ -2,9 +2,15 @@
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
     <AssemblyName>Quire.DevComponents.WpfRibbon</AssemblyName>
     <RootNamespace>Quire.DevComponents.WpfRibbon</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Remove="WpfDock\**\*.cs" />
     <None Remove="WpfDock\**\*" />
