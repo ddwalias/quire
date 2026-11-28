@@ -27,9 +27,7 @@ public partial class SpecTablePresenter
     [MirrorName("e")]
     private static IFrameworkElementFacade e_;
 
-    protected static IFrameworkElementFacade FrameworkElementFacade => f();
-
-    // Mathcad's FrameworkElementFacade getter is the obfuscated method f.
+    // The FrameworkElementFacade getter is the obfuscated method f in the original.
     protected static IFrameworkElementFacade f()
     {
         if (e_ == null || !e_.IsConnected)

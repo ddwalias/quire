@@ -21,15 +21,7 @@ public partial class ColumnMemento
     [MirrorName("d")]
     private IList<k> d__;
 
-    internal ISpecTableColumn Column => d();
-
-    internal k HeaderMemento => c();
-
-    internal k ScalingMemento => b();
-
-    internal IList<k> DataCells => a();
-
-    // Mathcad's property getters are the obfuscated methods d, c, b and a.
+    // The Column, HeaderMemento, ScalingMemento and DataCells getters are the obfuscated methods d, c, b and a in the original.
     internal ISpecTableColumn d() => a__;
 
     internal k c() => b__;

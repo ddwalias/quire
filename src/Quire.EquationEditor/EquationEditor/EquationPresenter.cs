@@ -48,9 +48,7 @@ public partial class EquationPresenter
     [MirrorName("i")]
     private a_ i_;
 
-    protected static IFrameworkElementFacade FrameworkElementFacade => y();
-
-    // Mathcad's FrameworkElementFacade getter is the obfuscated method y.
+    // The FrameworkElementFacade getter is the obfuscated method y in the original.
     protected static IFrameworkElementFacade y()
     {
         if (h_ == null || !h_.IsConnected)
