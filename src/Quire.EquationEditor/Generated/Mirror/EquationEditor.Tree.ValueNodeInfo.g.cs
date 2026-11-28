@@ -12,10 +12,6 @@ namespace Quire.EquationEditor.Tree;
 public abstract partial class ValueNodeInfo : global::Quire.EquationEditor.Tree.INodeInfo, global::System.ICloneable, global::Quire.EquationEditor.Tree.IReadOnlyAbstract
 {
     [global::Quire.Mirror.MirrorStub]
-    private object a;
-    [global::Quire.Mirror.MirrorStub]
-    public object Value { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
     public abstract string ValueSExpression { get; }
     [global::Quire.Mirror.MirrorStub]
     protected abstract object bk();
@@ -23,25 +19,10 @@ public abstract partial class ValueNodeInfo : global::Quire.EquationEditor.Tree.
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.ValueNodeInfo+a, Ptc.EquationEditor")]
     private sealed partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Tree.ValueNodeInfo a__;
-        [global::Quire.Mirror.MirrorStub]
-        public object b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.ValueNodeInfo+b, Ptc.EquationEditor")]
     private sealed partial class b
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public object a_;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("b")]
-        public global::Quire.EquationEditor.Tree.ValueNodeInfo.a_ b_;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }
