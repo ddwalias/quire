@@ -11,54 +11,13 @@ namespace Quire.EquationEditor.Tree.Transform;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.ParsedSExpressionToComboBoxInputControlData, Ptc.EquationEditor")]
 public static partial class ParsedSExpressionToComboBoxInputControlData
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.EquationEditor.Tree.ComboBoxInputControlData Transform(global::Quire.EquationEditor.Tree.Transform.ParsedSExpression parsed) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.EquationEditor.Tree.IInputControlData Transform(string mathNodeName, global::Quire.Controls.Core.InputControlTypes inputControlTypes, global::Quire.EquationEditor.Tree.Transform.ParsedSExpression parsed) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool a(global::Quire.EquationEditor.Tree.Transform.ParsedSExpression A_0, int A_1, string A_2, out global::System.Collections.Generic.List<global::Quire.EquationEditor.Tree.MathNode> A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool a(global::Quire.EquationEditor.Tree.Transform.ParsedSExpression A_0, int A_1, string A_2, out global::System.Collections.Generic.List<string> A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.ParsedSExpressionToComboBoxInputControlData+a, Ptc.EquationEditor")]
     private static partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        public const int a = 0;
-        [global::Quire.Mirror.MirrorStub]
-        public const int b = 1;
-        [global::Quire.Mirror.MirrorStub]
-        public const int c = 2;
-        [global::Quire.Mirror.MirrorStub]
-        public const int d = 3;
-        [global::Quire.Mirror.MirrorStub]
-        public const int e = 4;
-        [global::Quire.Mirror.MirrorStub]
-        public const int f = 5;
-        [global::Quire.Mirror.MirrorStub]
-        public const int g = 6;
-        [global::Quire.Mirror.MirrorStub]
-        public const int h = 7;
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.ParsedSExpressionToComboBoxInputControlData+b, Ptc.EquationEditor")]
     private sealed partial class b
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public static readonly global::Quire.EquationEditor.Tree.Transform.ParsedSExpressionToComboBoxInputControlData.b a_;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("b")]
-        public static global::System.Func<global::Quire.EquationEditor.Tree.Transform.ParsedSExpression, bool> b_;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("c")]
-        public static global::System.Func<global::Quire.EquationEditor.Tree.Transform.ParsedSExpression, global::Quire.EquationEditor.Tree.MathNode> c_;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("d")]
-        public static global::System.Func<global::Quire.EquationEditor.Tree.Transform.ParsedSExpression, bool> d_;
-        [global::Quire.Mirror.MirrorStub]
-        public static global::System.Func<global::Quire.EquationEditor.Tree.Transform.ParsedSExpression, string> e;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool b__(global::Quire.EquationEditor.Tree.Transform.ParsedSExpression A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }
