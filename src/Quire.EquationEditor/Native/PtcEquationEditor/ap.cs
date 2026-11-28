@@ -64,8 +64,8 @@ internal partial class ap
         {
             return;
         }
-        bq bq2 = new bq(A_0.b).c(Direction.Right);
-        if (bq2.e() != null && bq2.e().DescriptorName == "SUBTRACTION")
+        bq nextNavigator = new bq(A_0.b).c(Direction.Right);
+        if (nextNavigator.e() != null && nextNavigator.e().DescriptorName == "SUBTRACTION")
         {
             A_0.f = true;
             A_0.d = a(A_0.b.Current, A_0.h, A_0.c, Direction.Right);
@@ -110,9 +110,9 @@ internal partial class ap
     [MirrorVerified("Release IL")]
     private void t(ao A_0)
     {
-        aw aw2 = c().f();
-        LinkedList<MathNodeAnalysisHandle> a_ = aw2.b(A_0.b.Current.ContainerRoot);
-        LinkedListNode<MathNodeAnalysisHandle> linkedListNode = aw.a(aw2.c(a_, A_0.b.Current), A_0.c);
+        aw analysis = c().f();
+        LinkedList<MathNodeAnalysisHandle> a_ = analysis.b(A_0.b.Current.ContainerRoot);
+        LinkedListNode<MathNodeAnalysisHandle> linkedListNode = aw.a(analysis.c(a_, A_0.b.Current), A_0.c);
         NavigatorState navigatorState = new bq(A_0.b).b(A_0.c);
         if (navigatorState.Current != null && linkedListNode != null && linkedListNode.Value.Node.NavigablePartCount > 0)
         {
