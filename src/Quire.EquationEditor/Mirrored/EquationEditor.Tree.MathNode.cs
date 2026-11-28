@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using Quire.Core;
 using Quire.EquationEditor.Tree.Parsing;
@@ -2085,6 +2086,20 @@ public partial class MathNode
 
     partial class d_
     {
+        [MirrorName("a")]
+        public string a_;
+
         internal bool a(MathNode node) => node.DescriptorName == a_;
+    }
+}
+
+public partial class MathNode
+{
+    [MirrorVerified("Release IL")]
+    public bool ContainsOrIs(string mathNodeName)
+    {
+        d_ closure = new d_();
+        closure.a_ = mathNodeName;
+        return WalkSubTree().Any(closure.a);
     }
 }
