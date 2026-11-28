@@ -212,6 +212,9 @@ public partial class SpecTableModel
         a(Direction.Down, d() - 1, ColumnCount - 1, 0);
     }
 
+    public void AddColumn(Direction direction, int activeRow, int activeColumn)
+        => CommandBuffer.Execute(new b_(this, direction, activeRow, activeColumn));
+
     public ISpecTableMemento CreateMemento() => new SpecTableMemento(Columns);
 
     public SpecTableCalculatableWrapper GetColumnWrapper(ISpecTableColumn column)
@@ -660,6 +663,67 @@ public partial class SpecTableModel
     {
         [MirrorVerified("Release IL")]
         public void Redo() => Do();
+    }
+
+    partial class b_
+    {
+        public string Name => "Insert Spec Table Column";
+
+        public b_(SpecTableModel model, Direction direction, int activeRow, int activeColumn)
+        {
+            a = model;
+            b = direction;
+            c = activeRow < 0 ? 0 : activeRow;
+            d = activeColumn;
+        }
+
+        public bool Do()
+        {
+            int dataCellCount = a.e();
+            e = new SpecTableColumn(a.e, dataCellCount);
+            f = a.b__.Count;
+            if (d >= 0 && d < f)
+            {
+                switch (b)
+                {
+                    case Direction.Left:
+                        f = d;
+                        break;
+                    case Direction.Right:
+                    case Direction.Indeterminate:
+                        f = d + 1;
+                        break;
+                    default:
+                        DebugTools.FailAssertion(null, global::System.Array.Empty<object>());
+                        break;
+                }
+            }
+
+            a.b__.Insert(f, e);
+            a.f(e);
+            a.d(e);
+            a.f(c, f);
+            return true;
+        }
+
+        public void Undo()
+        {
+            ISpecTableColumn column = a.b__[f];
+            a.b__.RemoveAt(f);
+            a.e(column);
+            a.b();
+            a.f(c, d);
+        }
+
+        // Mathcad emits initlocals False for this command replay.
+        [global::System.Runtime.CompilerServices.SkipLocalsInit]
+        public void Redo()
+        {
+            a.b__.Insert(f, e);
+            a.f(e);
+            a.d(e);
+            a.f(c, f);
+        }
     }
 
     partial class d_

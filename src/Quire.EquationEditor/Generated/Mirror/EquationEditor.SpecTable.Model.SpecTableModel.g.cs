@@ -18,8 +18,6 @@ public partial class SpecTableModel : global::Quire.EquationEditor.SpecTable.ISp
     [global::Quire.Mirror.MirrorStub]
     public SpecTableModel(int dataRows, int columns) { }
     [global::Quire.Mirror.MirrorStub]
-    public void AddColumn(global::Quire.Direction direction, int activeRow, int activeColumn) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     internal void a(global::Quire.Direction A_0, int A_1, int A_2, int A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private void i(int A_0, int A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -112,16 +110,6 @@ public partial class SpecTableModel : global::Quire.EquationEditor.SpecTable.ISp
         private global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn e;
         [global::Quire.Mirror.MirrorStub]
         private int f;
-        [global::Quire.Mirror.MirrorStub]
-        public string Name { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public b_(global::Quire.EquationEditor.SpecTable.Model.SpecTableModel A_0, global::Quire.Direction A_1, int A_2, int A_3) { }
-        [global::Quire.Mirror.MirrorStub]
-        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Undo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Redo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.SpecTable.Model.SpecTableModel+c, Ptc.EquationEditor")]
