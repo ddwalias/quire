@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-27T18:54:17+00:00",
-  "revision": "402088638f7ab417c7047cb2bf68255e00bbf693",
+  "generated_at": "2026-11-28T12:29:05+00:00",
+  "revision": "6ed45c05a626964911455d13b2cf1384f7c5fb2d",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -19,8 +19,12 @@
       },
       "language": "CSharp",
       "host": "Quire.Automation.Native",
-      "split": false,
-      "project_references": [],
+      "split": true,
+      "project_references": [
+        "Quire.Automationmgd",
+        "Quire.Interop.Mathcad",
+        "Quire.Mpl"
+      ],
       "dependencies": [
         "Quire.Automationmgd",
         "Quire.Interop.Mathcad",
@@ -37,13 +41,17 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 0,
       "status": "unconfirmed",
-      "audit": null,
-      "dependents": [
-        "Quire.Calculation",
-        "Quire.Componentsmgd",
-        "Quire.Controls.ExcelComponent",
-        "Quire.EngutilsMgd"
-      ],
+      "audit": {
+        "exact": 275,
+        "declarations": 99,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 0,
+        "report": ".mirror-cache/release-il-dc53649cdafd/release-il.json",
+        "missing_original_methods": 0,
+        "current_revision": false
+      },
+      "dependents": [],
       "satellites": []
     },
     {
@@ -68,11 +76,18 @@
         "native_imports": []
       },
       "language": "CSharp",
-      "host": "Quire.Automation.Native",
-      "split": false,
-      "project_references": [],
+      "host": "Quire.Automationmgd",
+      "split": true,
+      "project_references": [
+        "Quire.AutomationPrivate",
+        "Quire.Interop.Mathcad",
+        "Quire.Mpl",
+        "Quire.Utils"
+      ],
       "dependencies": [
+        "Quire.AutomationPrivate",
         "Quire.EfiSymbolicsEmitter",
+        "Quire.Interop.Mathcad",
         "Quire.Mpl",
         "Quire.Utils"
       ],
@@ -125,13 +140,12 @@
       "host": "Quire.Componentsmgd",
       "split": true,
       "project_references": [
-        "Quire.Automation.Native",
+        "Quire.Automationmgd",
         "Quire.Interop.Mathcad",
         "Quire.Interop.VSInterfacesLib",
         "Quire.Mpl"
       ],
       "dependencies": [
-        "Quire.Automation.Native",
         "Quire.Automationmgd",
         "Quire.Interop.Mathcad",
         "Quire.Interop.VSInterfacesLib",
@@ -146,9 +160,18 @@
         "abstract": 38
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 10,
+      "stub_bodies": 8,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 101,
+        "declarations": 38,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 8,
+        "report": ".mirror-cache/release-il-dc53649cdafd/release-il.json",
+        "missing_original_methods": 8,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdTranslator"
       ],
@@ -186,18 +209,9 @@
       "dependencies": [],
       "tiers": {},
       "scope": "deferred / out of scope",
-      "stub_bodies": 593,
+      "stub_bodies": 268,
       "status": "incomplete",
-      "audit": {
-        "exact": 28,
-        "declarations": 14,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 731,
-        "report": ".mirror-cache/release-il-fd7c256e3df2/release-il.json",
-        "missing_original_methods": 760,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire"
       ],
@@ -258,18 +272,9 @@
       ],
       "tiers": {},
       "scope": "deferred / out of scope",
-      "stub_bodies": 1916,
+      "stub_bodies": 759,
       "status": "incomplete",
-      "audit": {
-        "exact": 56,
-        "declarations": 15,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 1607,
-        "report": ".mirror-cache/release-il-f6310be4c09c/release-il.json",
-        "missing_original_methods": 1690,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire",
         "Quire.Controls",
@@ -6282,11 +6287,10 @@
       "host": "Quire.EngutilsMgd",
       "split": true,
       "project_references": [
-        "Quire.Automation.Native",
+        "Quire.Automationmgd",
         "Quire.Mpl"
       ],
       "dependencies": [
-        "Quire.Automation.Native",
         "Quire.Automationmgd",
         "Quire.Mpl",
         "Quire.Native.Engutils",
@@ -6571,7 +6575,7 @@
         "abstract": 92
       },
       "scope": "active / mixed",
-      "stub_bodies": 137,
+      "stub_bodies": 122,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -6604,10 +6608,22 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 0,
       "status": "unconfirmed",
-      "audit": null,
+      "audit": {
+        "exact": 43,
+        "declarations": 480,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 0,
+        "report": ".mirror-cache/release-il-dc53649cdafd/release-il.json",
+        "missing_original_methods": 0,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.Automation.Native",
+        "Quire.Automationmgd",
+        "Quire.Calculation",
         "Quire.Componentsmgd",
+        "Quire.Controls.ExcelComponent",
         "Quire.Engine",
         "Quire.Mcfront12"
       ],
@@ -6635,6 +6651,7 @@
       "status": "unconfirmed",
       "audit": null,
       "dependents": [
+        "Quire.Automationmgd",
         "Quire.Mcfront12"
       ],
       "satellites": []
@@ -6787,7 +6804,7 @@
         "abstract": 23
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 766,
+      "stub_bodies": 381,
       "status": "incomplete",
       "audit": null,
       "dependents": [],
@@ -10063,18 +10080,19 @@
       "host": "Quire.Calculation",
       "split": true,
       "project_references": [
-        "Quire.Automation.Native",
-        "Quire.Calculation.Core",
-        "Quire.Core",
-        "Quire.Engine",
-        "Quire.Mpl"
-      ],
-      "dependencies": [
-        "Quire.Automation.Native",
         "Quire.Automationmgd",
         "Quire.Calculation.Core",
         "Quire.Core",
         "Quire.Engine",
+        "Quire.Interop.Mathcad",
+        "Quire.Mpl"
+      ],
+      "dependencies": [
+        "Quire.Automationmgd",
+        "Quire.Calculation.Core",
+        "Quire.Core",
+        "Quire.Engine",
+        "Quire.Interop.Mathcad",
         "Quire.Mpl"
       ],
       "tiers": {
@@ -10086,9 +10104,18 @@
         "abstract": 7
       },
       "scope": "active / mixed",
-      "stub_bodies": 23,
+      "stub_bodies": 21,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 237,
+        "declarations": 9,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 23,
+        "report": ".mirror-cache/release-il-dc53649cdafd/release-il.json",
+        "missing_original_methods": 23,
+        "current_revision": false
+      },
       "dependents": [
         "Quire",
         "Quire.Controls.ExcelComponent",
@@ -10502,7 +10529,7 @@
         "abstract": 189
       },
       "scope": "active / mixed",
-      "stub_bodies": 720,
+      "stub_bodies": 684,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -10568,23 +10595,24 @@
       "host": "Quire.Controls.ExcelComponent",
       "split": true,
       "project_references": [
-        "Quire.Automation.Native",
-        "Quire.Calculation",
-        "Quire.Calculation.Core",
-        "Quire.Controls.Core",
-        "Quire.Controls.EquationControl",
-        "Quire.Controls.Whiteboard",
-        "Quire.Core"
-      ],
-      "dependencies": [
-        "Quire.Automation.Native",
         "Quire.Automationmgd",
         "Quire.Calculation",
         "Quire.Calculation.Core",
         "Quire.Controls.Core",
         "Quire.Controls.EquationControl",
         "Quire.Controls.Whiteboard",
-        "Quire.Core"
+        "Quire.Core",
+        "Quire.Interop.Mathcad"
+      ],
+      "dependencies": [
+        "Quire.Automationmgd",
+        "Quire.Calculation",
+        "Quire.Calculation.Core",
+        "Quire.Controls.Core",
+        "Quire.Controls.EquationControl",
+        "Quire.Controls.Whiteboard",
+        "Quire.Core",
+        "Quire.Interop.Mathcad"
       ],
       "tiers": {
         "A": 0,
@@ -10595,9 +10623,18 @@
         "abstract": 151
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 69,
+      "stub_bodies": 65,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 1155,
+        "declarations": 180,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 92,
+        "report": ".mirror-cache/release-il-2f08670aca3a/release-il.json",
+        "missing_original_methods": 107,
+        "current_revision": false
+      },
       "dependents": [
         "Quire",
         "Quire.Controls",
@@ -10754,7 +10791,7 @@
         "abstract": 596
       },
       "scope": "active / mixed",
-      "stub_bodies": 290,
+      "stub_bodies": 174,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11092,7 +11129,7 @@
         "abstract": 574
       },
       "scope": "active / mixed",
-      "stub_bodies": 395,
+      "stub_bodies": 278,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11332,7 +11369,7 @@
         "abstract": 856
       },
       "scope": "active / mixed",
-      "stub_bodies": 2052,
+      "stub_bodies": 1539,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -13105,13 +13142,6 @@
   ],
   "hosts": [
     {
-      "name": "Quire.Automation.Native",
-      "role": "target and D2 host",
-      "hosts": [
-        "automationmgd"
-      ]
-    },
-    {
       "name": "Quire.Efi",
       "role": "D2 host",
       "hosts": [
@@ -13418,11 +13448,9 @@
     ],
     [
       "Quire.Automation.Native",
-      "Quire.McdDynamicEfi"
-    ],
-    [
       "Quire.Componentsmgd",
-      "Quire.EngutilsMgd"
+      "Quire.EngutilsMgd",
+      "Quire.McdDynamicEfi"
     ],
     [
       "Quire.Engine",
