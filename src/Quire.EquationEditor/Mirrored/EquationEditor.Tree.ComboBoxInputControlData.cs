@@ -295,14 +295,14 @@ public partial class ComboBoxInputControlData
             switch (state)
             {
                 case 0:
-                    goto Start;
+                    goto Start; // iterator state machine: Mathcad resumes state 1 at the loop increment
                 case 1:
-                    goto Resume;
+                    goto Resume; // iterator state machine: Mathcad resumes state 1 at the loop increment
                 default:
                     return false;
             }
 
-        Start:
+        Start: // iterator state machine: Mathcad resumes state 1 at the loop increment
             a_ = -1;
             g_ = data.Cols * (e + 1);
             if (DebugTools.DevAssert(e <= data.Rows && g_ <= data.Values.Count, null).Failed)
@@ -311,22 +311,22 @@ public partial class ComboBoxInputControlData
             }
 
             h = g_ - data.Cols;
-            goto Condition;
+            goto Condition; // iterator state machine: Mathcad resumes state 1 at the loop increment
 
-        Body:
+        Body: // iterator state machine: Mathcad resumes state 1 at the loop increment
             b__ = data.Values[h];
             a_ = 1;
             return true;
 
-        Resume:
+        Resume: // iterator state machine: Mathcad resumes state 1 at the loop increment
             a_ = -1;
             var previous = h;
             h = previous + 1;
 
-        Condition:
+        Condition: // iterator state machine: Mathcad resumes state 1 at the loop increment
             if (h < g_)
             {
-                goto Body;
+                goto Body; // iterator state machine: Mathcad resumes state 1 at the loop increment
             }
 
             return false;
