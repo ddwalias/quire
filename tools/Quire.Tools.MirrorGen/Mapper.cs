@@ -34,7 +34,16 @@ public sealed class Mapper
             foreach (var t in asm.Types.Where(t => t.IsEmbeddedInterop))
                 if (interop.FirstOrDefault(i => i.Types.Any(x => x.FullName == t.FullName)) is { } source)
                     Embedded[(asm.Name, t.FullName)] = source.Name;
+                else if (Rules.ExternalInteropAssembly(t.FullName) is { } pia)
+                    ExternalInterop[(asm.Name, t.FullName)] = pia;
     }
+
+    /// <summary>
+    /// NoPIA copies of a vendor's primary interop assembly (Microsoft.Office.Interop.Excel, D22): the Mathcad assembly
+    /// and type, with the assembly the copy comes from. Quire embeds the vendor's own package, so such a type is no
+    /// type of its own and references to it name the package's type.
+    /// </summary>
+    public Dictionary<(string Asm, string Type), string> ExternalInterop { get; } = new(new EmbeddedKeyComparer());
 
     /// <summary>
     /// NoPIA copies (D22): the Mathcad assembly and type of each embedded interop interface, with the interop assembly
@@ -79,7 +88,7 @@ public sealed class Mapper
             foreach (var t in asm.Types)
             {
                 if (!_rules.TryFind(asm.Name, t.FullName, out var e)) continue;
-                if (Embedded.ContainsKey((asm.Name, t.FullName))) continue;
+                if (Embedded.ContainsKey((asm.Name, t.FullName)) || ExternalInterop.ContainsKey((asm.Name, t.FullName))) continue;
                 string project = _rules.HostFor(e.Assembly);
                 switch (e.Disposition)
                 {
@@ -230,6 +239,7 @@ public sealed class Mapper
     private NamedSig? MapNamed(NamedSig n, string fromProject, out string? reason)
     {
         reason = null;
+        if (ExternalInterop.TryGetValue((n.Assembly, n.Name), out var pia)) return new NamedSig(pia, n.Name);
         if (_mathcad.IsMathcad(n.Assembly))
         {
             if (!_rules.TryFind(n.Assembly, n.Name, out var e)) { reason = $"unlisted Mathcad type {n.Name}"; return null; }

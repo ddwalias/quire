@@ -4,7 +4,6 @@ using System;
 using System.Linq;
 using Quire.Controls.Core.AttachedBehavior;
 using System.Runtime.InteropServices;
-using Quire.Microsoft.Office.Interop.Excel;
 using Quire.Calculation;
 using Quire.Calculation.Core;
 using Quire.Controls.Core;
@@ -15,6 +14,8 @@ using Quire.Serialization;
 using Quire.OLE;
 using IValue = Mathcad.IValue;
 using System.Collections.Generic;
+using Microsoft.Office.Interop.Excel;
+using Action = System.Action;
 namespace Quire.Controls.ExcelComponent.Model;
 
 public partial class ExcelContainerModel
@@ -49,7 +50,7 @@ public partial class ExcelContainerModel
 
     private readonly global::System.Windows.Threading.DispatcherTimer _postOleClosedTimer;
 
-    private global::Quire.Microsoft.Office.Interop.Excel.AppEvents_Event _appEvents;
+    private global::Microsoft.Office.Interop.Excel.AppEvents_Event _appEvents;
 
     protected override bool CheckOleActiveState => true;
 
@@ -81,7 +82,7 @@ public partial class ExcelContainerModel
 
     public void SetValue(string place, object value, bool forceRun)
     {
-        Microsoft.Office.Interop.Excel.Range range = GetRange(place, forceRun);
+        global::Microsoft.Office.Interop.Excel.Range range = GetRange(place, forceRun);
         try
         {
             if (value is Array)
@@ -115,7 +116,7 @@ public partial class ExcelContainerModel
         CheckInstalledAndAvailable(forceRun: true);
         try
         {
-            global::Quire.Microsoft.Office.Interop.Excel.Range range = GetRange(place, forceRun: true);
+            global::Microsoft.Office.Interop.Excel.Range range = GetRange(place, forceRun: true);
             if (range.Areas.Count > 1)
             {
                 throw new AddressErrorException(_nonContiguousRangeErrorFormat);
@@ -132,7 +133,7 @@ public partial class ExcelContainerModel
                     {
                         int excelRow = i + 1;
                         int excelCol = j + 1;
-                        matrixValue.SetElement(i, j, ConvertToIValue(array[i + 1, j + 1], () => (dynamic)((global::Quire.Microsoft.Office.Interop.Excel.Range)(dynamic)range.get__Default(excelRow, excelCol)).Text));
+                        matrixValue.SetElement(i, j, ConvertToIValue(array[i + 1, j + 1], () => (dynamic)((global::Microsoft.Office.Interop.Excel.Range)(dynamic)range[excelRow, excelCol]).Text));
                     }
                 }
                 return (global::Mathcad.IValue)matrixValue;
@@ -145,9 +146,10 @@ public partial class ExcelContainerModel
         }
     }
 
-    private static global::Mathcad.IValue GetCellValue(global::Quire.Microsoft.Office.Interop.Excel.Range range)
+    private static global::Mathcad.IValue GetCellValue(global::Microsoft.Office.Interop.Excel.Range range)
     {
-        return ConvertToIValue(range.get_Value(Type.Missing), () => (string)(dynamic)range.Text);
+        // The (object) cast keeps the call static: an embedded interop member returns dynamic.
+        return ConvertToIValue((object)range.get_Value(Type.Missing), () => (string)(dynamic)range.Text);
     }
 
 
@@ -163,9 +165,9 @@ public partial class ExcelContainerModel
 
     public override bool ShouldCommitIfDirty => true;
 
-    private global::Quire.Microsoft.Office.Interop.Excel.Sheets GetWorksheets(bool forceRun)
+    private global::Microsoft.Office.Interop.Excel.Sheets GetWorksheets(bool forceRun)
     {
-        global::Quire.Microsoft.Office.Interop.Excel.Workbook workbook = GetWorkbook(forceRun);
+        global::Microsoft.Office.Interop.Excel.Workbook workbook = GetWorkbook(forceRun);
         if (workbook == null)
         {
             return null;
@@ -173,7 +175,7 @@ public partial class ExcelContainerModel
         return workbook.Worksheets;
     }
 
-    private Workbook GetWorkbook(bool forceRun)
+    private global::Microsoft.Office.Interop.Excel.Workbook GetWorkbook(bool forceRun)
     {
         object oleObject = GetOleObject(forceRun);
         try
@@ -190,7 +192,7 @@ public partial class ExcelContainerModel
         }
     }
 
-    internal global::Quire.Microsoft.Office.Interop.Excel.Workbook GetSafeWorkBook(bool forceRun)
+    internal global::Microsoft.Office.Interop.Excel.Workbook GetSafeWorkBook(bool forceRun)
     {
         try
         {
@@ -202,7 +204,7 @@ public partial class ExcelContainerModel
         }
     }
 
-    private Application GetSafeApplication(bool forceRun)
+    private global::Microsoft.Office.Interop.Excel.Application GetSafeApplication(bool forceRun)
     {
         try
         {
@@ -214,11 +216,11 @@ public partial class ExcelContainerModel
         }
     }
 
-    public global::Quire.Microsoft.Office.Interop.Excel.Range GetRange(string rangeAddress, bool forceRun)
+    public global::Microsoft.Office.Interop.Excel.Range GetRange(string rangeAddress, bool forceRun)
     {
         // Mathcad allocates the worksheet locals before the split array in Release IL.
         string address;
-        global::Quire.Microsoft.Office.Interop.Excel.Worksheet worksheet;
+        global::Microsoft.Office.Interop.Excel.Worksheet worksheet;
         string[] array = rangeAddress.Split('!');
         string sheetName;
         int rangePartCount = array.Length;
@@ -228,8 +230,8 @@ public partial class ExcelContainerModel
                 address = array[0];
                 try
                 {
-                    global::Quire.Microsoft.Office.Interop.Excel.Sheets worksheets = GetWorksheets(forceRun);
-                    worksheet = (global::Quire.Microsoft.Office.Interop.Excel.Worksheet)(dynamic)worksheets[1];
+                    global::Microsoft.Office.Interop.Excel.Sheets worksheets = GetWorksheets(forceRun);
+                    worksheet = (global::Microsoft.Office.Interop.Excel.Worksheet)(dynamic)worksheets[1];
                 }
                 catch (COMException innerException)
                 {
@@ -242,8 +244,8 @@ public partial class ExcelContainerModel
                 address = array[1];
                 try
                 {
-                    global::Quire.Microsoft.Office.Interop.Excel.Sheets worksheets = GetWorksheets(forceRun);
-                    worksheet = (global::Quire.Microsoft.Office.Interop.Excel.Worksheet)(dynamic)worksheets[sheetName];
+                    global::Microsoft.Office.Interop.Excel.Sheets worksheets = GetWorksheets(forceRun);
+                    worksheet = (global::Microsoft.Office.Interop.Excel.Worksheet)(dynamic)worksheets[sheetName];
                 }
                 catch (COMException)
                 {
@@ -256,7 +258,7 @@ public partial class ExcelContainerModel
         }
         try
         {
-            return ((global::Quire.Microsoft.Office.Interop.Excel._Worksheet)worksheet)[(object)address, Type.Missing];
+            return ((global::Microsoft.Office.Interop.Excel._Worksheet)worksheet).get_Range((object)address, Type.Missing);
         }
         catch (COMException)
         {
@@ -352,11 +354,11 @@ public partial class ExcelContainerModel
         {
             return null;
         }
-        global::Quire.Microsoft.Office.Interop.Excel.Workbook safeWorkBook = GetSafeWorkBook(forceRun: false);
-        global::Quire.Microsoft.Office.Interop.Excel.Application safeApplication = GetSafeApplication(forceRun: false);
+        global::Microsoft.Office.Interop.Excel.Workbook safeWorkBook = GetSafeWorkBook(forceRun: false);
+        global::Microsoft.Office.Interop.Excel.Application safeApplication = GetSafeApplication(forceRun: false);
         if (safeWorkBook != null && safeApplication != null)
         {
-            global::Quire.Microsoft.Office.Interop.Excel.Range range = safeApplication.Selection as global::Quire.Microsoft.Office.Interop.Excel.Range;
+            global::Microsoft.Office.Interop.Excel.Range range = safeApplication.Selection as global::Microsoft.Office.Interop.Excel.Range;
             if (range != null && (dynamic)range.Worksheet.Parent == safeWorkBook)
             {
                 return GetRangeFullName(range);
@@ -365,9 +367,9 @@ public partial class ExcelContainerModel
         return null;
     }
 
-    private static string GetRangeFullName(Microsoft.Office.Interop.Excel.Range range)
+    private static string GetRangeFullName(global::Microsoft.Office.Interop.Excel.Range range)
     {
-        return string.Format("{0}!{1}", range.Worksheet.Name, range[(object)false, (object)false, XlReferenceStyle.xlA1, Type.Missing, Type.Missing]);
+        return string.Format("{0}!{1}", range.Worksheet.Name, range.get_Address((object)false, (object)false, XlReferenceStyle.xlA1, Type.Missing, Type.Missing));
     }
 
     public bool Select(string rangeAddress, bool forceRun)
@@ -460,7 +462,37 @@ public partial class ExcelContainerModel
         RegisterOnActivateHandler();
     }
 
-    private global::Quire.Microsoft.Office.Interop.Excel.AppEvents_Event AppEvents { set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    private AppEvents_Event AppEvents
+    {
+        set
+        {
+            if (_appEvents != null)
+            {
+                try
+                {
+                    _appEvents.WorkbookActivate -= OnWorkbookActivate;
+                    _appEvents.WorkbookOpen -= OnWorkbookOpen;
+                }
+                catch (Exception ex)
+                {
+                    DebugTools.FailAssertion(ex.Message);
+                }
+            }
+            _appEvents = value;
+            if (_appEvents != null)
+            {
+                try
+                {
+                    _appEvents.WorkbookOpen += OnWorkbookOpen;
+                    _appEvents.WorkbookActivate += OnWorkbookActivate;
+                }
+                catch (Exception ex)
+                {
+                    DebugTools.FailAssertion(ex.Message);
+                }
+            }
+        }
+    }
 
     private void RegisterOnActivateHandler()
     {
@@ -471,13 +503,42 @@ public partial class ExcelContainerModel
         }
     }
 
-    private void OnWorkbookOpen(global::Quire.Microsoft.Office.Interop.Excel.Workbook wb)
+    // Declared here so the closure ordinal of OnWorkbookActivate matches Mathcad (a nested type counts as a member).
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ExcelContainerModel+CVErrEnum, Ptc.Controls.ExcelComponent")]
+    private enum CVErrEnum
+    {
+        ErrDiv0 = -2146826281,
+        ErrNA = -2146826246,
+        ErrName = -2146826259,
+        ErrNull = -2146826288,
+        ErrNum = -2146826252,
+        ErrRef = -2146826265,
+        ErrValue = -2146826273,
+    }
+
+    private void OnWorkbookOpen(global::Microsoft.Office.Interop.Excel.Workbook wb)
     {
     }
 
-    private void OnWorkbookActivate(global::Quire.Microsoft.Office.Interop.Excel.Workbook activeWb) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void OnWorkbookActivate(global::Microsoft.Office.Interop.Excel.Workbook activeWb)
+    {
+        DoActionWithLock(() =>
+        {
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Send, (Action)(() =>
+            {
+                try
+                {
+                    OnWorkbookActivateAsync(activeWb.Name);
+                }
+                catch (Exception ex)
+                {
+                    DebugTools.FailAssertion(ex.Message);
+                }
+            }));
+        });
+    }
 
-    private static bool HasVisibleWindow(Microsoft.Office.Interop.Excel.Windows windows)
+    private static bool HasVisibleWindow(global::Microsoft.Office.Interop.Excel.Windows windows)
     {
         if (windows == null)
         {
@@ -569,7 +630,7 @@ public partial class ExcelContainerModel
         }
     }
 
-    private static bool? IsExcelCalculationManualModel(Application application)
+    private static bool? IsExcelCalculationManualModel(global::Microsoft.Office.Interop.Excel.Application application)
     {
         try
         {
@@ -619,18 +680,6 @@ public partial class ExcelContainerModel
     }
 
 
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ExcelContainerModel+CVErrEnum, Ptc.Controls.ExcelComponent")]
-    private enum CVErrEnum
-    {
-        ErrDiv0 = -2146826281,
-        ErrNA = -2146826246,
-        ErrName = -2146826259,
-        ErrNull = -2146826288,
-        ErrNum = -2146826252,
-        ErrRef = -2146826265,
-        ErrValue = -2146826273,
-    }
-
     protected override bool IsDisconnected
     {
         get
@@ -665,7 +714,7 @@ public partial class ExcelContainerModel
         Workbook safeWorkBook = GetSafeWorkBook(forceRun: false);
         if (safeWorkBook != null)
         {
-            Microsoft.Office.Interop.Excel.Windows windows = safeWorkBook.Windows;
+            global::Microsoft.Office.Interop.Excel.Windows windows = safeWorkBook.Windows;
             int count = windows.Count;
             for (int i = 1; i <= count; i++)
             {
@@ -693,7 +742,7 @@ public partial class ExcelContainerModel
         }
     }
 
-    private void EnableWorksheetsCalculation(Sheets worksheets, bool enable)
+    private void EnableWorksheetsCalculation(global::Microsoft.Office.Interop.Excel.Sheets worksheets, bool enable)
     {
         try
         {
@@ -713,7 +762,28 @@ public partial class ExcelContainerModel
 
     private void CalculateWorkbook(bool forceRun)
     {
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        Workbook workbook = GetWorkbook(forceRun);
+        if (workbook != null)
+        {
+            try
+            {
+                Worksheet activeSheet = (dynamic)workbook.ActiveSheet;
+                Sheets worksheets = workbook.Worksheets;
+                EnableWorksheetsCalculation(worksheets, enable: true);
+                workbook.Application.Calculate();
+                EnableWorksheetsCalculation(worksheets, enable: false);
+                if (activeSheet != null)
+                {
+                    activeSheet.Activate();
+                }
+                return;
+            }
+            catch (Exception innerException)
+            {
+                throw new Exception(_comExceptionError, innerException);
+            }
+        }
+        throw new Exception(_comExceptionError);
     }
 
     public override void Dispose()

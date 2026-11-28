@@ -48,6 +48,18 @@ public sealed class Rules
     /// <summary>The COM interop assemblies PTC generated from type libraries (D22): interop.mathcad and its siblings.</summary>
     public static bool IsInteropAssembly(string asm) => asm.StartsWith("interop.", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>
+    /// The primary interop assembly a type embedded from a vendor's type library comes from, named by its namespace
+    /// (<c>Microsoft.Office.Interop.Excel.Range</c> → <c>Microsoft.Office.Interop.Excel</c>); null for other types.
+    /// </summary>
+    public static string? ExternalInteropAssembly(string fullName)
+    {
+        const string prefix = "Microsoft.Office.Interop.";
+        if (!fullName.StartsWith(prefix, StringComparison.Ordinal)) return null;
+        int end = fullName.IndexOf('.', prefix.Length);
+        return end < 0 ? null : fullName[..end];
+    }
+
     /// <summary>Assembly names compare case-insensitively: file names and assembly names differ in case.</summary>
     private sealed class ScopeKeyComparer : IEqualityComparer<(string Asm, string Type)>
     {

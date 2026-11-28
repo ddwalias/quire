@@ -20,6 +20,8 @@ public sealed class Externals
         // Mathcad ships 2.17.1, which has no separate Framework assembly and still exposes SpreadsheetDocument.Package.
         ["DocumentFormat.OpenXml"] = new("DocumentFormat.OpenXml", "2.17.1", "netstandard2.0"),
         ["Python.Runtime"] = new("pythonnet", "3.0.5", "netstandard2.0"),
+        // Mathcad embeds the Excel interop types (NoPIA, D22); the project embeds the package the same way.
+        ["Microsoft.Office.Interop.Excel"] = new("Microsoft.Office.Interop.Excel", "15.0.4795.1001", "netstandard2.0"),
         ["ClearScript.Core"] = new("Microsoft.ClearScript.Windows", "7.4.5", "net5.0"),
         ["ClearScript.Windows"] = new("Microsoft.ClearScript.Windows", "7.4.5", "net5.0"),
         ["ClearScript.Windows.Core"] = new("Microsoft.ClearScript.Windows", "7.4.5", "net5.0"),
