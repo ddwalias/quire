@@ -305,10 +305,13 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     {
         [MirrorVerified("Release IL")]
         public b_() { }
-            [global::Quire.Mirror.MirrorStub]
-            [global::Quire.Mirror.MirrorName("a")]
-            public global::Quire.EquationEditor.Tree.MathNode a_;
-            internal bool a(global::Quire.EquationEditor.Tree.FunctionOperatorDescriptor A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorVerified("Release IL")]
+        [global::Quire.Mirror.MirrorName("a")]
+        public global::Quire.EquationEditor.Tree.MathNode a_;
+
+        [MirrorVerified("Release IL")]
+        internal bool a(global::Quire.EquationEditor.Tree.FunctionOperatorDescriptor A_0) => A_0.Name == a_.NodeInfoValueAsString;
     }
 
     [global::Quire.Mirror.MirrorOf("l+c, Ptc.EquationEditor")]
@@ -316,12 +319,16 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     {
         [MirrorVerified("Release IL")]
         public c() { }
-            [global::Quire.Mirror.MirrorStub]
-            [global::Quire.Mirror.MirrorName("a")]
-            public global::Quire.Native.PtcEquationEditor.l a_;
-            [global::Quire.Mirror.MirrorStub]
-            public global::Quire.EquationEditor.Tree.LimitSideNodeInfo b;
-            internal global::Quire.EquationEditor.Tree.MathNode a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorVerified("Release IL")]
+        [global::Quire.Mirror.MirrorName("a")]
+        public global::Quire.Native.PtcEquationEditor.l a_;
+
+        [MirrorVerified("Release IL")]
+        public global::Quire.EquationEditor.Tree.LimitSideNodeInfo b;
+
+        [MirrorVerified("Release IL")]
+        internal global::Quire.EquationEditor.Tree.MathNode a() => a_.a3().b("LIMIT_SIDE", b);
     }
 
     [global::Quire.Mirror.MirrorOf("l+d, Ptc.EquationEditor")]
@@ -360,12 +367,16 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     {
         [MirrorVerified("Release IL")]
         public f_() { }
-            [global::Quire.Mirror.MirrorStub]
-            [global::Quire.Mirror.MirrorName("a")]
-            public string a_;
-            [global::Quire.Mirror.MirrorStub]
-            public global::Quire.Native.PtcEquationEditor.l.e_ b;
-            internal global::Quire.EquationEditor.Tree.MathNode a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorVerified("Release IL")]
+        [global::Quire.Mirror.MirrorName("a")]
+        public string a_;
+
+        [MirrorVerified("Release IL")]
+        public global::Quire.Native.PtcEquationEditor.l.e_ b;
+
+        [MirrorVerified("Release IL")]
+        internal global::Quire.EquationEditor.Tree.MathNode a() => b.a__.a3().a(a_);
     }
 
     [global::Quire.Mirror.MirrorOf("l+g, Ptc.EquationEditor")]
@@ -373,16 +384,22 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     {
         [MirrorVerified("Release IL")]
         public g_() { }
-            [global::Quire.Mirror.MirrorStub]
-            [global::Quire.Mirror.MirrorName("a")]
-            public global::Quire.Native.PtcEquationEditor.l a_;
-            [global::Quire.Mirror.MirrorStub]
-            public global::Quire.EquationEditor.Tree.FormattedString b;
-            [global::Quire.Mirror.MirrorStub]
-            public global::System.Nullable<global::Quire.Controls.Core.IdLabels> c;
-            [global::Quire.Mirror.MirrorStub]
-            public int d;
-            internal global::Quire.EquationEditor.Tree.MathNode a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorVerified("Release IL")]
+        [global::Quire.Mirror.MirrorName("a")]
+        public global::Quire.Native.PtcEquationEditor.l a_;
+
+        [MirrorVerified("Release IL")]
+        public global::Quire.EquationEditor.Tree.FormattedString b;
+
+        [MirrorVerified("Release IL")]
+        public global::System.Nullable<global::Quire.Controls.Core.IdLabels> c;
+
+        [MirrorVerified("Release IL")]
+        public int d;
+
+        [MirrorVerified("Release IL")]
+        internal global::Quire.EquationEditor.Tree.MathNode a() => a_.a3().a(b, c, d);
     }
 
     [global::Quire.Mirror.MirrorOf("l+h, Ptc.EquationEditor")]
