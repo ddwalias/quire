@@ -25,11 +25,7 @@ public partial class UniqueTextStyleNameRule
         }
     }
 
-    public override ValidationResult Validate(object value, CultureInfo cultureInfo)
-    {
-        string text = (string)value;
-        bool isValidText = text != null && text.IndexOfAny("\"~<>.".ToCharArray()) == -1;
-        bool isUnique = !_helper.TextStyleNames.Contains("," + text?.Trim() + ",");
-        return new ValidationResult(text.IsNotEmpty() & isValidText & isUnique, null);
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad calls String.IndexOfAny with call and branches brtrue; Roslyn emits callvirt/brfalse")]
+    public override ValidationResult Validate(object value, CultureInfo cultureInfo) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

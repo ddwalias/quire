@@ -131,7 +131,7 @@ public partial class TextStyleEditDialog
     {
         if (ViewModel.FontSize > 1)
         {
-            ViewModel.FontSize--;
+            ViewModel.FontSize -= 1;
         }
     }
 
