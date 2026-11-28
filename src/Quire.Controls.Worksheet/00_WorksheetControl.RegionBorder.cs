@@ -27,13 +27,24 @@ partial class WorksheetControl
     public static readonly global::System.Windows.DependencyProperty IsScriptingRunWorksheetRecalculateProperty;
     public static readonly global::System.Windows.DependencyProperty CustomPathToPythonDirProperty;
     public const string WorksheetBackgroundBrushKey = "WorksheetBackgroundBrush";
-    private readonly global::Quire.Controls.Core.NumberFormat _defaultDisplayNumberFormat;
+    private readonly global::Quire.Controls.Core.NumberFormat _defaultDisplayNumberFormat = new global::Quire.Controls.Core.NumberFormat();
     private static global::System.Type _typeOfThis;
     private readonly global::Quire.Controls.Worksheet.IWorksheetViewModel _viewModel;
     private readonly global::Quire.Controls.Worksheet.IWorksheetModel _model;
     public static readonly global::System.Windows.RoutedEvent ChangedEvent;
-    private readonly global::System.Collections.Generic.IList<string> _onPropertyChangedNotificationList;
-    private readonly global::System.Windows.RoutedEventHandler _handleSpellCheckTimerStartEvent;
+    private readonly global::System.Collections.Generic.IList<string> _onPropertyChangedNotificationList = new global::System.Collections.Generic.List<string>
+    {
+        "CurrentPageNumber", "EnableEditCurrentPageNumber", "PageCount", "WorksheetPageLayoutMode", "ActiveDescendant", "SelectedDescendants", "IsHeaderActive", "IsFooterActive", "HideFromCalculationButtonEnabled", "HideFromCalculationButtonChecked",
+        "IsAutoCalcOn", "IsRegionBorderShown", "IsCalculationsEnabled", "IsAutoCalcChecked", "IsCalculating", "IsContentActive", "DisplayGrid", "DisplayHFGrid", "DisplayFrame", "DisplayHeaderFrame",
+        "DisplayFooterFrame", "UseHFMajorGridLines", "UseMajorGridLines", "OleObjectAutoResize", "DisplayFilePath", "CurrentProofingLanguage", "IsSolveBlockLabelVisible"
+    };
+    private readonly global::System.Windows.RoutedEventHandler _handleSpellCheckTimerStartEvent = (object sender, global::System.Windows.RoutedEventArgs args) =>
+    {
+        args.Handled = true;
+    };
+    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged = delegate
+    {
+    };
     public const string PageBodyWidthResourceKey = "PageBodyWidth";
     public const string PageBodyContentWidthResourceKey = "PageBodyContentWidth";
     private static readonly global::System.Windows.Media.SolidColorBrush TransparentBrushClone;
@@ -52,10 +63,6 @@ partial class WorksheetControl
     internal global::System.Windows.Controls.ItemsControl PageBreaksControl;
     internal global::Quire.Controls.Worksheet.WorksheetItemsControl WorksheetItemsCanvasControl;
     internal global::System.Windows.Controls.Canvas HeaderFooterCanvasControl;
-    internal global::System.Windows.Controls.ContentPresenter HeaderControl;
-    internal global::System.Windows.Controls.ContentPresenter FooterControl;
-    internal global::System.Windows.Controls.ContentPresenter FirstPageHeaderControl;
-    internal global::System.Windows.Controls.ContentPresenter FirstPageFooterControl;
     private bool _contentLoaded;
     private static void HandleWorksheetTopChanged(global::System.Windows.DependencyObject obj, global::System.Windows.DependencyPropertyChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void HandleWorksheetLeftChanged(global::System.Windows.DependencyObject obj, global::System.Windows.DependencyPropertyChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -224,6 +231,27 @@ partial class WorksheetControl
         }
     }
 
+    public WorksheetControl(global::Quire.Controls.Core.ITextStylesManager textStylesManager)
+    {
+        InitializeComponent();
+        TextStylesManager = textStylesManager;
+        global::System.Windows.ResourceDictionary resourceDictionary = (global::System.Windows.ResourceDictionary)Resources["WorksheetMessages"];
+        _model = new WorksheetModel();
+        _viewModel = new WorksheetViewModel(_model, resourceDictionary, textStylesManager);
+        _viewModel.PageLayout.PropertyChanged += OnPageLayoutPropertyChanged;
+        OnPageLayoutPropertyChanged(_viewModel.PageLayout, new global::System.ComponentModel.PropertyChangedEventArgs("PageBodyWidth"));
+        HookupToViewModelEvents();
+        DataContext = _viewModel;
+        WorksheetPropertiesManager.SetOrRemoveWorksheetPropertiesSource(this, doSet: true);
+        InitializeCalculationOptionsAndSystemVariables();
+        SetupCommandBindings();
+        SetupDisplayFormats();
+        SetCurrentElement();
+        UpdateIsClickableSectionResources();
+        global::Quire.Controls.Whiteboard.WhiteboardControl.DragSelectBeyondBorder += OnDragSelectBeyondBorder;
+        AddHandler(global::Quire.Controls.Text.RichTextBase.SpellCheckTimerStartEvent, _handleSpellCheckTimerStartEvent);
+        SpellCheckEnabled = true;
+    }
     private static void SetStatusSynchronized(object control) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public void ApplyWorksheetData(global::Quire.PersistentData.IWorksheetPersistentData worksheetData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleDisableScriptableControls(global::Quire.Controls.Core.IWhiteboardItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

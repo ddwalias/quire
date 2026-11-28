@@ -18,6 +18,14 @@ public partial class WorksheetControl
 {
     private static global::System.Type TypeOfThis => _typeOfThis ?? (_typeOfThis = typeof(WorksheetControl));
 
+    internal global::System.Windows.Controls.ContentPresenter HeaderControl;
+
+    internal global::System.Windows.Controls.ContentPresenter FooterControl;
+
+    internal global::System.Windows.Controls.ContentPresenter FirstPageHeaderControl;
+
+    internal global::System.Windows.Controls.ContentPresenter FirstPageFooterControl;
+
     public bool HasScriptingControls { get; set; }
 
     public string HelpServerPath
@@ -343,17 +351,43 @@ public partial class WorksheetControl
 
     public List<UnitDescriptor> CustomBaseUnitDescriptors { get; set; }
 
+
     public List<UnitDescriptor> CustomDerivedUnitDescriptors { get; set; }
+
+
+    public SymbolicEngine SymbolicEngine => _model.SymbolicEngine;
+
+    private static void HandleInputOutputRegionManagerChanged(DependencyObject dObject, DependencyPropertyChangedEventArgs args)
+    {
+        if (!(dObject is WorksheetControl worksheetControl))
+        {
+            return;
+        }
+        if (global::Quire.DebugTools.DevAssert((IIORegionManager)args.OldValue == null, null).Failed)
+        {
+            worksheetControl.InputOutputRegionManager.IODataChanged -= worksheetControl.FireChanged;
+            if (global::Quire.DebugTools.DevAssert(worksheetControl.WorksheetItems.IsEmpty(), null).Failed)
+            {
+                worksheetControl.WorksheetItems.OfType<IIORegionContainer>().Each((IIORegionContainer ioContainer) =>
+                {
+                    ioContainer.InputOutputRegionManager = (IIORegionManager)args.NewValue;
+                });
+            }
+        }
+        worksheetControl._model.InputOutputRegionManager = worksheetControl.InputOutputRegionManager;
+        worksheetControl.InputOutputRegionManager.IODataChanged += worksheetControl.FireChanged;
+    }
 
     public ITextStylesManager TextStylesManager { get; set; }
 
-    public SymbolicEngine SymbolicEngine => _model.SymbolicEngine;
+
 
     public string DisplayFilePath
     {
         get => _viewModel.DisplayFilePath;
         set => _viewModel.DisplayFilePath = value;
     }
+
 
     public bool OleObjectAutoResize
     {
@@ -1028,6 +1062,7 @@ public partial class WorksheetControl
         return false;
     }
 
+
     private static void HandleBookmarksManagerChanged(
         DependencyObject dObject,
         DependencyPropertyChangedEventArgs args)
@@ -1090,6 +1125,44 @@ public partial class WorksheetControl
             "/Quire.Controls.Worksheet;component/worksheetcontrol.xaml",
             UriKind.Relative);
         Application.LoadComponent(this, resourceLocator);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
+    [global::System.CodeDom.Compiler.GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+    void IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+        case 1:
+            VisiblePagesControl = (global::System.Windows.Controls.ItemsControl)target;
+            VisiblePagesControl.SizeChanged += VisiblePagesControlSizeChangedHandler;
+            break;
+        case 2:
+            PageBreaksControl = (global::System.Windows.Controls.ItemsControl)target;
+            break;
+        case 3:
+            WorksheetItemsCanvasControl = (WorksheetItemsControl)target;
+            break;
+        case 4:
+            HeaderFooterCanvasControl = (global::System.Windows.Controls.Canvas)target;
+            break;
+        case 5:
+            HeaderControl = (global::System.Windows.Controls.ContentPresenter)target;
+            break;
+        case 6:
+            FooterControl = (global::System.Windows.Controls.ContentPresenter)target;
+            break;
+        case 7:
+            FirstPageHeaderControl = (global::System.Windows.Controls.ContentPresenter)target;
+            break;
+        case 8:
+            FirstPageFooterControl = (global::System.Windows.Controls.ContentPresenter)target;
+            break;
+        default:
+            _contentLoaded = true;
+            break;
+        }
     }
 
     object IWorksheetControl.FindResource(object key)
