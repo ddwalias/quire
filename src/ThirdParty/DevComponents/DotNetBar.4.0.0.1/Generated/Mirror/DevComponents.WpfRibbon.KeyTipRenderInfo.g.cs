@@ -11,24 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.KeyTipRenderInfo, DevComponents.WpfRibbon")]
 internal partial class KeyTipRenderInfo
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.DevComponents.WpfRibbon.KeyTipColors EnabledColors;
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.DevComponents.WpfRibbon.KeyTipColors DisabledColors;
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Windows.Media.Typeface Typeface;
-    [global::Quire.Mirror.MirrorStub]
-    public double FontSize;
-    [global::Quire.Mirror.MirrorStub]
-    public string KeyTipsStack;
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.DevComponents.WpfRibbon.KeyTipsAdorner Adorner;
-    [global::Quire.Mirror.MirrorStub]
-    public bool UseSpecKeyTipPositioning;
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Collections.Generic.List<global::System.Windows.UIElement> ActiveKeyTipsElements;
-    [global::Quire.Mirror.MirrorStub]
-    public bool RibbonMenuMode;
-    [global::Quire.Mirror.MirrorStub]
-    public KeyTipRenderInfo() { }
 }

@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.QatOperationEventArgs, DevComponents.WpfRibbon")]
 public partial class QatOperationEventArgs : global::System.Windows.RoutedEventArgs
 {
-    [global::Quire.Mirror.MirrorStub]
-    public bool Cancel;
 }

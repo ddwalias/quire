@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.CommandHelpers, DevComponents.WpfRibbon")]
 internal static partial class CommandHelpers
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal static void ExecuteCommand(global::System.Windows.Input.ICommand command, object parameter, global::System.Windows.IInputElement target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

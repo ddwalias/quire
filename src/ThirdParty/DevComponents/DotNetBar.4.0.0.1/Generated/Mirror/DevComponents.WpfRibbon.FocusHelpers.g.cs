@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.FocusHelpers, DevComponents.WpfRibbon")]
 internal static partial class FocusHelpers
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool FocusFirstChild(global::System.Windows.Controls.ItemsControl ic) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool FocusFirstChild(global::System.Windows.Controls.Panel p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

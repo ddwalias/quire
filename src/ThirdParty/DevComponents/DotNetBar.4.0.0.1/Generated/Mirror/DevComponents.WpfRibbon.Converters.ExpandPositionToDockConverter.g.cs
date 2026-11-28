@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon.Converters;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.Converters.ExpandPositionToDockConverter, DevComponents.WpfRibbon")]
 public partial class ExpandPositionToDockConverter : global::System.Windows.Data.IValueConverter
 {
-    [global::Quire.Mirror.MirrorStub]
-    public object Convert(object value, global::System.Type targetType, object parameter, global::System.Globalization.CultureInfo culture) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

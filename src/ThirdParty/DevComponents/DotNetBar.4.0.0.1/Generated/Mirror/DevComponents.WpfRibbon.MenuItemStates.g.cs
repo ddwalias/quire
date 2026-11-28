@@ -11,10 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.MenuItemStates, DevComponents.WpfRibbon")]
 public static partial class MenuItemStates
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static string MouseOver;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Checked;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Disabled;
 }

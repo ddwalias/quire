@@ -26,4 +26,6 @@ public partial class QatOperationEventArgs
     {
         Item = item;
     }
+
+    public bool Cancel;
 }

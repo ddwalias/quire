@@ -11,14 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.PaneItemStates, DevComponents.WpfRibbon")]
 public static partial class PaneItemStates
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static string Normal;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Selected;
-    [global::Quire.Mirror.MirrorStub]
-    public static string MouseOver;
-    [global::Quire.Mirror.MirrorStub]
-    public static string SelectedMouseOver;
-    [global::Quire.Mirror.MirrorStub]
-    public static string MouseDown;
 }

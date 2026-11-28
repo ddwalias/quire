@@ -14,4 +14,6 @@ public partial class QatOperationAddEventArgs
 
     [MirrorVerified("Release IL")]
     public QatOperationAddEventArgs(object item, RoutedEvent e, object originalSource) : base(item, e, originalSource) { }
+
+    public object ItemCopy;
 }

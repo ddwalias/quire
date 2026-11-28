@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.PaneItemDescriptionList, DevComponents.WpfRibbon")]
 internal partial class PaneItemDescriptionList : global::System.Collections.ObjectModel.ObservableCollection<global::Quire.DevComponents.WpfRibbon.PaneItemDescription>
 {
-    [global::Quire.Mirror.MirrorStub]
-    public PaneItemDescriptionList(global::Quire.DevComponents.WpfRibbon.NavigationPane np) { }
 }

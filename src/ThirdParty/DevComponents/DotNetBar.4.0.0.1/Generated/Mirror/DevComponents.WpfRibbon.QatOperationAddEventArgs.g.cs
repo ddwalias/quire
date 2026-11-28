@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.QatOperationAddEventArgs, DevComponents.WpfRibbon")]
 public partial class QatOperationAddEventArgs : global::Quire.DevComponents.WpfRibbon.QatOperationEventArgs
 {
-    [global::Quire.Mirror.MirrorStub]
-    public object ItemCopy;
 }
