@@ -48,16 +48,16 @@ public partial class EquationPresenter
     [MirrorName("i")]
     private a_ i_;
 
-    protected static IFrameworkElementFacade FrameworkElementFacade
+    protected static IFrameworkElementFacade FrameworkElementFacade => y();
+
+    // Mathcad's FrameworkElementFacade getter is the obfuscated method y.
+    protected static IFrameworkElementFacade y()
     {
-        get
+        if (h_ == null || !h_.IsConnected)
         {
-            if (h_ == null || !h_.IsConnected)
-            {
-                return h_ = AppServiceRegistry.GetService<IFrameworkElementFacade>();
-            }
-            return h_;
+            return h_ = AppServiceRegistry.GetService<IFrameworkElementFacade>();
         }
+        return h_;
     }
 
     [MirrorVerified("Release IL")]
@@ -387,9 +387,15 @@ public partial class EquationPresenter
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("calls the FrameworkElementFacade getter, which Mathcad names y(); the accessor name cannot be mapped")]
-    private void m() => throw MirrorStub.NotImplemented();
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    private void m()
+    {
+        b__.CloseEditingMode();
+        b__.CloseComboBoxDropDown();
+        c__.Regenerate(a__.EquationRoot, b__.RootMathFormat, y().GetOverrideLabelColor(b__), y().GetLabeledIdFormatProperty(b__));
+        b__.RootNode = c__.RootVisualNode;
+        a__.SetDataExchangeModel(c__);
+    }
 
     private void l()
     {
@@ -397,9 +403,23 @@ public partial class EquationPresenter
         p();
     }
 
-    [MirrorStub]
-    [MirrorBlocked("calls the FrameworkElementFacade getter, which Mathcad names y(); the accessor name cannot be mapped")]
-    private void k() => throw MirrorStub.NotImplemented();
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    private void k()
+    {
+        f_ = true;
+        if (c__.RootVisualNode == null)
+        {
+            c__.Regenerate(a__.EquationRoot, b__.RootMathFormat, y().GetOverrideLabelColor(b__), y().GetLabeledIdFormatProperty(b__));
+        }
+        try
+        {
+            a__.FireSynchEvents();
+        }
+        finally
+        {
+            f_ = false;
+        }
+    }
 
     private void j()
     {
