@@ -2214,4 +2214,13 @@ public partial class MathNode
 
     [System.Runtime.CompilerServices.IteratorStateMachine(typeof(h_))]
     private IEnumerable<MathNode> g() => new h_(-2) { d_ = this };
+
+    private sealed partial class h_
+    {
+        [System.Diagnostics.DebuggerHidden]
+        void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
+
+        [System.Diagnostics.DebuggerHidden]
+        object System.Collections.IEnumerator.Current => b_;
+    }
 }

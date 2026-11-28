@@ -11,6 +11,7 @@
 - `CheckIsMultiline` now matches with an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 - `ToString`, `e()`, `a(int)`, and `h()` are implemented and pass in `.mirror-cache/release-il-192a07e525ce/release-il.json` (2,193 checked).
 - `h()` calls the original `g()` tree-list accessor. `g()` now constructs the bound `h_` iterator explicitly, matching Mathcad's `IteratorStateMachineAttribute`, constructor, and captured `d` field in Release IL; the iterator implementation remains pending.
+- On `MathNode+h_`, `IEnumerator.Reset` and non-generic `IEnumerator.Current` now match. Generic `IEnumerator<MathNode>.Current` remains a stub because implementing it triggers the MethodAudit pairing error recorded below; Release IL report `.mirror-cache/release-il-28993fd79edd/release-il.json` has no MathNode mismatches (the gate also reports unrelated SpecTableModel changes on main).
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 
 ## MirrorBlocked members
@@ -18,5 +19,6 @@
 - `MathNode+a_+a__::a()`: the Mathcad call to `MathNode+a::a(int32)` uses the captured `c` field receiver; the Quire method is non-virtual, but Roslyn emits `callvirt` for that field receiver.
 - `MathNode+b_::a()`: the Mathcad NodeInfo access uses the captured outer `MathNode` field receiver; Roslyn emits `callvirt`.
 - `MathNode+c_::a()`: the Mathcad NodeInfo access uses the captured outer `MathNode` field receiver; Roslyn emits `callvirt`.
+- `MathNode+h_::System.Collections.Generic.IEnumerator<MathNode>.get_Current()`: MethodAudit reports exactly: no Mathcad counterpart: Ptc.EquationEditor Ptc.EquationEditor.Tree.MathNode+h has no member named System.Collections.Generic.IEnumerator`1<Ptc.EquationEditor.Tree.MathNode>.get_Current.
 
 The generated declarations for these members were replaced by handwritten `[MirrorStub]` / `[MirrorBlocked]` placeholders so MirrorGen will preserve the explicit blockers. Other unfinished MathNode members remain generated stubs.
