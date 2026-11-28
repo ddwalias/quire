@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.IDockSiteLayoutSerializer, DevComponents.WpfDock")]
 public partial interface IDockSiteLayoutSerializer
 {
-    [global::Quire.Mirror.MirrorStub]
-    string SaveLayout(global::Quire.DevComponents.WpfDock.DockSite ds) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void LoadLayout(global::Quire.DevComponents.WpfDock.DockSite ds, string layout) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

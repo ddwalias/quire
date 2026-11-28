@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockHint, DevComponents.WpfDock")]
 public partial class DockHint : global::System.Windows.Controls.Control
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.DevComponents.WpfDock.eDockHintHitTest HitTest(global::System.Windows.Point p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

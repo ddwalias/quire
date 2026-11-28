@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockHintWindow, DevComponents.WpfDock")]
 internal partial class DockHintWindow : global::Quire.DevComponents.WpfDock.Primitives.EmptyWindow
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Documents.AdornerLayer GetAdornerLayer() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

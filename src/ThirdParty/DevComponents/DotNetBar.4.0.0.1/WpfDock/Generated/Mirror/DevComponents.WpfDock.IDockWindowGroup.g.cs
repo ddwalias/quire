@@ -11,22 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.IDockWindowGroup, DevComponents.WpfDock")]
 public partial interface IDockWindowGroup
 {
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Collections.Generic.IEnumerable<global::Quire.DevComponents.WpfDock.DockWindow> WindowItems { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    int WindowsCount { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    global::Quire.DevComponents.WpfDock.DockWindow SelectedWindow { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    event global::System.Windows.Controls.SelectionChangedEventHandler SelectionChanged { add { } remove { } }
-    [global::Quire.Mirror.MirrorStub]
-    void AddDockWindow(global::Quire.DevComponents.WpfDock.DockWindow wnd) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void RemoveDockWindow(global::Quire.DevComponents.WpfDock.DockWindow wnd) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void MoveCurrentTabToIndex(int index) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    int GetTabIndexForWindow(global::Quire.DevComponents.WpfDock.DockWindow wnd) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void SelectDifferentTab() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

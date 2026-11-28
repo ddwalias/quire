@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.ITabManager, DevComponents.WpfDock")]
 public partial interface ITabManager : global::Quire.DevComponents.WpfDock.ITabSelector
 {
-    [global::Quire.Mirror.MirrorStub]
-    void MoveCurrentTabToIndex(int targetId) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    int GetTabIndexForWindow(global::Quire.DevComponents.WpfDock.DockWindow wnd) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

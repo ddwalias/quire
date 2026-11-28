@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.ITabSelector, DevComponents.WpfDock")]
 public partial interface ITabSelector
 {
-    [global::Quire.Mirror.MirrorStub]
-    int SelectedViewIndex { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Collections.Generic.IList<global::System.Windows.UIElement> ViewItems { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }

@@ -1,5 +1,9 @@
 #nullable disable
+using System;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Quire.Mirror;
 
 namespace Quire.DevComponents.WpfDock;
@@ -38,4 +42,33 @@ public partial class DockWindowInfo
 
     [MirrorVerified("Release IL")]
     public bool IsSelected { get => (bool)base.GetValue(IsSelectedProperty); set => base.SetValue(IsSelectedProperty, value); }
+
+    [MirrorVerified("Release IL")]
+    public static DockWindowInfo FromDockWindow(DockWindow dw)
+    {
+        DockWindowInfo info = new DockWindowInfo();
+        if (dw.Image == null)
+        {
+            string text = "images/ToolWindowImage16.png";
+            if (DockSite.GetIsDocument(dw))
+            {
+                text = "images/DocumentImage16.png";
+            }
+
+            BitmapImage source = new BitmapImage(new Uri("/Quire.DevComponents.WpfDock;component/" + text, UriKind.RelativeOrAbsolute));
+            Image image = new Image();
+            image.Source = source;
+            image.Stretch = Stretch.None;
+            info.Image = image;
+        }
+        else
+        {
+            info.Image = DockWindowGroup.XamlClone(dw.Image);
+        }
+
+        info.Header = DockWindowGroup.XamlClone(dw.Header);
+        info.Description = dw.Description;
+        info.DockWindow = dw;
+        return info;
+    }
 }

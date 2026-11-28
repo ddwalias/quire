@@ -13,6 +13,4 @@ public partial class DockWindowInfo : global::System.Windows.Controls.Control
 {
     [global::Quire.Mirror.MirrorStub]
     protected override void OnMouseLeftButtonUp(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseLeftButtonUp(e);
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.DevComponents.WpfDock.DockWindowInfo FromDockWindow(global::Quire.DevComponents.WpfDock.DockWindow dw) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

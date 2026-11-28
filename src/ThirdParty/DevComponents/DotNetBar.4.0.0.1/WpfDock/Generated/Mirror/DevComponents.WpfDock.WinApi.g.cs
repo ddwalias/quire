@@ -17,20 +17,6 @@ internal partial class WinApi
     internal const uint MF_GRAYED = 1u;
     [global::Quire.Mirror.MirrorStub]
     internal static bool KeyValidated;
-    [global::Quire.Mirror.MirrorStub]
-    public static int SetWindowLong(nint hWnd, int nIndex, int dwNewLong) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static int GetWindowLong(nint hWnd, int nIndex) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool SetWindowPos(nint hWnd, nint hWndInsertAfter, int X, int Y, int cx, int cy, int uFlags) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static nint GetSystemMenu(nint hWnd, bool bRevert) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool EnableMenuItem(nint hMenu, uint uIDEnableItem, uint uEnable) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool DeleteMenu(nint hMenu, uint uPosition, uint uFlags) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static void ValidateLicenseKey(string p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.WinApi+WindowLongValues, DevComponents.WpfDock")]
     public enum WindowLongValues

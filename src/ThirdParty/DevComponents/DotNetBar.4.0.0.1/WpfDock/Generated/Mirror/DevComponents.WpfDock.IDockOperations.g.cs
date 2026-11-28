@@ -11,16 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.IDockOperations, DevComponents.WpfDock")]
 public partial interface IDockOperations
 {
-    [global::Quire.Mirror.MirrorStub]
-    void BeginDockOperation(bool isFloatWindowOperation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::Quire.DevComponents.WpfDock.DockWindowGroup TearOffSelectedDockWindow(global::Quire.DevComponents.WpfDock.DockWindowGroup currentGroup) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void DockWindow(global::Quire.DevComponents.WpfDock.DockWindowGroup dragDockWindowGroup, global::Quire.DevComponents.WpfDock.eDockSide dockSide, bool fullSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void DockWindow(global::Quire.DevComponents.WpfDock.DockWindowGroup dragDockWindowGroup, global::System.Windows.UIElement mouseOverElement, global::Quire.DevComponents.WpfDock.eDockSide dockSide) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void FloatWindow(global::Quire.DevComponents.WpfDock.DockWindowGroup dragDockWindowGroup, global::System.Windows.Rect floatingRect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void EndDockOperation() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -7,6 +7,8 @@ Batch 1 (MemberGen, D33): Dock 242 mechanical members, Ribbon 559. Release IL PA
 treats both projects as assigned assemblies, and leaves explicit-interface-implementation
 stubs and incomplete types to manual work.
 
-Remaining: Dock ~233 stubs, Ribbon ~500 stubs (Ribbon, ButtonDropDown, NavigationPane,
+Batch 2 (hand-written): Dock interfaces (IDockWindowGroup, ITabManager, ITabSelector, IDockSiteLayoutSerializer, IDockOperations), WinApi, ColorBlendFactory, three skin InitializeComponent/Connect, DockHint.HitTest, DockWindowInfo.FromDockWindow, DockHintWindow.GetAdornerLayer: 44 members, Release IL PASS (394 checked). Skin XAML resources still to author.
+
+Remaining:
 RibbonBackgroundChrome, WinApi, RibbonWindow, ...); XAML InitializeComponent/Connect pending.
 Consumer switch (Quire, Controls*, Plots) from install references to ProjectReference pending.
