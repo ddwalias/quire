@@ -14,19 +14,5 @@ public partial class DockLocalization
     [global::Quire.Mirror.MirrorStub]
     private readonly global::System.Windows.ResourceDictionary _stringResources;
     [global::Quire.Mirror.MirrorStub]
-    public string OptionsMenuAutoHideText { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string OptionsMenuHideText { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string OptionsMenuFloatingText { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string OptionsMenuTabbedDocumentText { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string OptionsMenuDockableText { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string DockSelectorActiveToolWindowsText { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string DockSelectorActiveFilesText { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
     public DockLocalization() { }
 }

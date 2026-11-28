@@ -11,6 +11,8 @@ Batch 2 (hand-written): Dock interfaces (IDockWindowGroup, ITabManager, ITabSele
 
 Batch 3 (DockSite): 71 hand-written members exact (Release IL 465 checked). DockSite still stubbed (IL mismatch): MeasureArrange, StartDockWindowDrag, UpdateMouseOverDockHint, SaveCurrentDockInfo(3 args), GetDockPosition, DockWindowInternal, SetAutoHide, ExecuteDockAsDocumentWindow, OpenAutoHidePopup(dw, bool).
 
+Batch 4 (Dock adorners, DockTabPanel, SnapshotImage, DockLocalization): 50 members exact (Release IL 515 checked).
+
 Remaining:
 RibbonBackgroundChrome, WinApi, RibbonWindow, ...); XAML InitializeComponent/Connect pending.
 Consumer switch (Quire, Controls*, Plots) from install references to ProjectReference pending.

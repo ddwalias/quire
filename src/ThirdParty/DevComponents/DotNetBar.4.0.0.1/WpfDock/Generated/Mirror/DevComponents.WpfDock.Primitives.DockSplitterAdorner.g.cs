@@ -14,9 +14,5 @@ internal partial class DockSplitterAdorner : global::System.Windows.Documents.Ad
     [global::Quire.Mirror.MirrorStub]
     private double m_Offset;
     [global::Quire.Mirror.MirrorStub]
-    public double Offset { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
     protected override void OnRender(global::System.Windows.Media.DrawingContext dc) => base.OnRender(dc);
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Rect GetSplitterRect() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

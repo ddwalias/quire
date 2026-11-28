@@ -1,6 +1,11 @@
 #nullable disable
 using System.Windows;
 using System.Windows.Media;
+using System;
+using System.ComponentModel;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using Quire.Mirror;
 
 namespace Quire.DevComponents.WpfDock.Primitives;
@@ -30,4 +35,134 @@ public partial class DockTabPanel
 
     [MirrorVerified("Release IL")]
     public Brush BackgroundInner { get => (Brush)base.GetValue(BackgroundInnerProperty); set => base.SetValue(BackgroundInnerProperty, value); }
+
+    [MirrorVerified("Release IL")]
+    private Size MeasureInternal(Size availableSize, double reduction)
+    {
+        m_TabsSize = 0.0;
+        Size result = default;
+        UIElementCollection internalChildren = InternalChildren;
+        bool flag = !LayoutHelpers.IsZero(reduction);
+        foreach (UIElement item in internalChildren)
+        {
+            if (item.Visibility != Visibility.Collapsed)
+            {
+                Size itemSize = availableSize;
+                if (flag)
+                {
+                    itemSize = item.DesiredSize;
+                    itemSize.Width = Math.Round(itemSize.Width);
+                    itemSize.Height = Math.Round(itemSize.Height);
+                    itemSize.Width = Math.Max(22.0, Math.Floor(itemSize.Width * reduction));
+                }
+                item.Measure(itemSize);
+                Size desiredSize = item.DesiredSize;
+                desiredSize.Width = Math.Round(desiredSize.Width);
+                desiredSize.Height = Math.Round(desiredSize.Height);
+                if (result.Height < desiredSize.Height)
+                {
+                    result.Height = desiredSize.Height;
+                }
+                result.Width += desiredSize.Width;
+                m_TabsSize += desiredSize.Width;
+            }
+        }
+        result.Width += m_Padding.Left + m_Padding.Right;
+        result.Height += m_Padding.Top + m_Padding.Bottom;
+        return result;
+    }
+
+    [MirrorVerified("Release IL")]
+    private Rect GetSelectedItemBounds()
+    {
+        Rect result = default;
+        foreach (UIElement child in Children)
+        {
+            if (child is DockWindow { IsSelected: not false })
+            {
+                result = LayoutInformation.GetLayoutSlot(child as FrameworkElement);
+                break;
+            }
+        }
+        return result;
+    }
+
+    [MirrorVerified("Release IL")]
+    [AttachedPropertyBrowsableForChildren]
+    public static eDockTabElementAlignment GetPanelAlignment(UIElement element)
+    {
+        if (element == null)
+        {
+            throw new ArgumentNullException("elem");
+        }
+        return (eDockTabElementAlignment)((DependencyObject)element).GetValue(PanelAlignmentProperty);
+    }
+
+    [MirrorVerified("Release IL")]
+    public static void SetPanelAlignment(UIElement element, eDockTabElementAlignment part)
+    {
+        if (element == null)
+        {
+            throw new ArgumentNullException("elem");
+        }
+        ((DependencyObject)element).SetValue(PanelAlignmentProperty, (object)part);
+    }
+
+    [MirrorVerified("Release IL")]
+    private static void OnPanelAlignmentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is UIElement reference && VisualTreeHelper.GetParent(reference) is DockTabPanel dockTabPanel)
+        {
+            dockTabPanel.InvalidateArrange();
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    private static bool IsPanelAlignmentValid(object o)
+    {
+        eDockTabElementAlignment alignment = (eDockTabElementAlignment)o;
+        if (alignment != eDockTabElementAlignment.Left && alignment != eDockTabElementAlignment.Right)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    [MirrorVerified("Release IL")]
+    private void OnBorderBrushChanged()
+    {
+        m_BorderPen = null;
+        if (BorderBrush != null)
+        {
+            m_BorderPen = new Pen(BorderBrush, 1.0);
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    private void OnBorderInnerBrushChanged()
+    {
+        m_BorderInnerPen = null;
+        if (BorderInnerBrush != null)
+        {
+            m_BorderInnerPen = new Pen(BorderInnerBrush, 1.0);
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    private static void OnTabSelected(object sender, RoutedEventArgs e)
+    {
+        if (sender is DockTabPanel)
+        {
+            ((DockTabPanel)sender).OnTabSelected(e.OriginalSource as DockWindow);
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    private void OnTabSelected(DockWindow dockWindow)
+    {
+        if (BackgroundInner != null)
+        {
+            InvalidateVisual();
+        }
+    }
 }

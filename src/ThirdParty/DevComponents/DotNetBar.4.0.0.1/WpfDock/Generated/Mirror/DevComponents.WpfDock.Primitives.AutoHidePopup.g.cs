@@ -13,8 +13,4 @@ internal partial class AutoHidePopup : global::System.Windows.Controls.Canvas
 {
     [global::Quire.Mirror.MirrorStub]
     protected override void OnIsKeyboardFocusWithinChanged(global::System.Windows.DependencyPropertyChangedEventArgs e) => base.OnIsKeyboardFocusWithinChanged(e);
-    [global::Quire.Mirror.MirrorStub]
-    internal void CleanupPopup() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfDock.DockWindowGroup GetGroup() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
