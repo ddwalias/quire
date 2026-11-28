@@ -3,8 +3,10 @@
     <Project Path="src/Quire.Automation.Native/Quire.Automation.Native.csproj" />
     <Project Path="src/Quire.Automation/Quire.Automation.csproj" />
     <Project Path="src/Quire.AutomationPrivate/Quire.AutomationPrivate.csproj" />
+    <Project Path="src/Quire.Automationmgd/Quire.Automationmgd.csproj" />
     <Project Path="src/Quire.Calculation.Core/Quire.Calculation.Core.csproj" />
     <Project Path="src/Quire.Calculation/Quire.Calculation.csproj" />
+    <Project Path="src/Quire.Componentsmgd/Quire.Componentsmgd.csproj" />
     <Project Path="src/Quire.Controls.CollapsibleArea/Quire.Controls.CollapsibleArea.csproj" />
     <Project Path="src/Quire.Controls.Core/Quire.Controls.Core.csproj" />
     <Project Path="src/Quire.Controls.EquationControl/Quire.Controls.EquationControl.csproj" />
@@ -17,8 +19,6 @@
     <Project Path="src/Quire.Controls.Worksheet/Quire.Controls.Worksheet.csproj" />
     <Project Path="src/Quire.Controls/Quire.Controls.csproj" />
     <Project Path="src/Quire.Core/Quire.Core.csproj" />
-    <Project Path="src/ThirdParty/DevComponents/DotNetBar.4.0.0.1/WpfDock/Quire.DevComponents.WpfDock.csproj" />
-    <Project Path="src/ThirdParty/DevComponents/DotNetBar.4.0.0.1/Quire.DevComponents.WpfRibbon.csproj" />
     <Project Path="src/Quire.Efi/Quire.Efi.csproj" />
     <Project Path="src/Quire.EngNotebook.Automation/Quire.EngNotebook.Automation.csproj" />
     <Project Path="src/Quire.EngNotebookPlus.Automation/Quire.EngNotebookPlus.Automation.csproj" />
@@ -26,11 +26,16 @@
     <Project Path="src/Quire.Engine.Native/Quire.Engine.Native.csproj" />
     <Project Path="src/Quire.Engine.Utl/Quire.Engine.Utl.csproj" />
     <Project Path="src/Quire.Engine/Quire.Engine.csproj" />
+    <Project Path="src/Quire.EngutilsMgd/Quire.EngutilsMgd.csproj" />
     <Project Path="src/Quire.EquationEditor/Quire.EquationEditor.csproj" />
     <Project Path="src/Quire.Interop.Mathcad/Quire.Interop.Mathcad.csproj" />
     <Project Path="src/Quire.Interop.MathcadOld/Quire.Interop.MathcadOld.csproj" />
     <Project Path="src/Quire.Interop.VSInterfacesLib/Quire.Interop.VSInterfacesLib.csproj" />
+    <Project Path="src/Quire.Mccore12/Quire.Mccore12.csproj" />
     <Project Path="src/Quire.Mcd/Quire.Mcd.csproj" />
+    <Project Path="src/Quire.Mcdepman/Quire.Mcdepman.csproj" />
+    <Project Path="src/Quire.Mceng/Quire.Mceng.csproj" />
+    <Project Path="src/Quire.Mcfront12/Quire.Mcfront12.csproj" />
     <Project Path="src/Quire.Media3D/Quire.Media3D.csproj" />
     <Project Path="src/Quire.Mirror/Quire.Mirror.csproj" />
     <Project Path="src/Quire.Mpl.Emit/Quire.Mpl.Emit.csproj" />
@@ -38,8 +43,13 @@
     <Project Path="src/Quire.Mpl.Runtime/Quire.Mpl.Runtime.csproj" />
     <Project Path="src/Quire.Mpl/Quire.Mpl.csproj" />
     <Project Path="src/Quire.Msclr/Quire.Msclr.csproj" />
+    <Project Path="src/Quire.Msgen/Quire.Msgen.csproj" />
+    <Project Path="src/Quire.Mslisp/Quire.Mslisp.csproj" />
+    <Project Path="src/Quire.MspconsMgd/Quire.MspconsMgd.csproj" />
     <Project Path="src/Quire.Utils/Quire.Utils.csproj" />
     <Project Path="src/Quire/Quire.csproj" />
+    <Project Path="src/ThirdParty/DevComponents/DotNetBar.4.0.0.1/Quire.DevComponents.WpfRibbon.csproj" />
+    <Project Path="src/ThirdParty/DevComponents/DotNetBar.4.0.0.1/WpfDock/Quire.DevComponents.WpfDock.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quire.Calculation.Tests/Quire.Calculation.Tests.csproj" />

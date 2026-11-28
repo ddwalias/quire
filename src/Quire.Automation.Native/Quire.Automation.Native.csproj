@@ -4,7 +4,4 @@
     <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
   <Import Project="Generated\Mirror.props" />
-  <ItemGroup>
-    <ProjectReference Include="..\Quire.Efi\Quire.Efi.csproj" />
-  </ItemGroup>
 </Project>

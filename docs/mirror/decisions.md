@@ -176,7 +176,7 @@ MirrorGen writes no shell for a top-level type bound that way when hand-written 
 `componentsmgd`, `iengine`, `mcfront12` and `automation` reference `interop.mathcad` directly. (The Excel and chart
 type libraries `ExcelComponent` embeds have no interop assembly here and are mirrored as source.) The build does what
 Mathcad's did: MirrorGen writes `<ProjectReference ... EmbedInteropTypes="true">` into a project's `Generated/Mirror.props`
-for each interop project whose types a hosted assembly embeds (`Quire.Automation.Native`: `Quire.Interop.Mathcad` and
+for each interop project whose types a hosted assembly embeds (`Quire.Automationmgd`: `Quire.Interop.Mathcad` and
 `Quire.AutomationPrivate`; `Quire.Calculation` and `Quire.Controls.ExcelComponent`: `Quire.Interop.Mathcad`), generates
 no copy of an embedded type, and maps every reference to such a type onto the interop project's own type
 (`Mathcad.IValue`, written with the type library's name because TlbImp does not rename). Roslyn embeds a reference only
@@ -189,8 +189,8 @@ MethodAudit binds each embedded copy in a Quire assembly to the original's embed
 project mirrors (same name, or the type map's name for `Quire.AutomationPrivate.*`), so the member rows pair and a
 call through the copy names `[automationmgd]`, `[ptc.calculation]` or `[interop.mathcad]` as the original does; the
 gate counts a hand-written declaration that the embedded copy replaced as moved when its Mathcad member is now paired
-by a verified member. `Quire.Automation.Native` still hosts both `automation` (a direct reference) and `automationmgd`
-(an embedder) until `automationmgd` gets its own project.
+by a verified member. `automationmgd` (the embedder) is its own project, `Quire.Automationmgd`; `automation` stays
+`Quire.Automation.Native` and references the interop project directly.
 
 For `interop.mathcadautomationprivate`, Roslyn cannot express the remaining differences, so they are accepted: `runtime managed internalcall` on the 50
 interface members (Roslyn emits `cil managed`), `hidebysig` on the coclass constructor, the `instance` bit on 4

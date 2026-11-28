@@ -25,7 +25,7 @@ original's language ([decisions](decisions.md#d20-one-quire-project-per-mathcad-
 | `Ptc.X`, `MathcadPrime`, `Ptc.MathcadPrime.Automation` | as in the namespace rules | `Ptc.Controls.Text` → `Quire.Controls.Text` |
 | Projects already 1:1 before D20 | kept: `mplasb` → `Quire.Mpl.Emit`, `mplrun` → `Quire.Mpl`, `utilsmgd` → `Quire.Utils`, `utl-mgd` → `Quire.Engine.Utl`, `mcmisc` → `Quire.Engine.Misc`, `iengine` → `Quire.Engine` | |
 | Other managed originals | `Quire.` + the metadata assembly name; lower-case names use `NativeAssemblyName` (`_` → `Impl`, `-x` → `X`) | `EfiBessel` → `Quire.EfiBessel`, `efibessel_` → `Quire.EfibesselImpl`, `engutils-mgd` → `Quire.EngutilsMgd` |
-| Name collisions | `automation` → `Quire.Automation.Native` (`Quire.Automation` is `Ptc.MathcadPrime.Automation`); `mpl` → `Quire.MplModule` (`Quire.Mpl` is mplrun) | |
+| Name collisions | `automation` → `Quire.Automation.Native` (`Quire.Automation` is `Ptc.MathcadPrime.Automation`); `automationmgd` → `Quire.Automationmgd`; `mpl` → `Quire.MplModule` (`Quire.Mpl` is mplrun) | |
 | Native DLLs | `Quire.Native.` + `NativeAssemblyName` | `utl` → `Quire.Native.Utl`, `efistatsci_` → `Quire.Native.EfistatsciImpl` |
 
 **Hosting during the migration.** A target counts as split once its project exists in the original's language
@@ -35,8 +35,7 @@ project may keep a `.csproj` wrapper that runs the `.vcxproj` in Release, as `Qu
 generating it and other projects reference the wrapper. Only a bare `.vcxproj` project gets no C# and is referenced
 directly. The Release IL gate measures the mixed-mode DLL either way. The Mpl project format arrives with the Mpl toolchain, so no Mpl target is
 split yet. Until then MirrorGen keeps writing an assembly's members to its D2 host: `Quire.Mpl.Modules` (`mpl*`,
-`hashtable`, `mcdrun`, `mcdstaticunitsystem*`), `Quire.Efi` (`efi*`), `Quire.Automation.Native` (`automation`,
-`automationmgd`, `componentsmgd`), `Quire.Engine` (`iengine`, `engutils-mgd`), `Quire.Mcd` (the other `mcd*`) and
+`hashtable`, `mcdrun`, `mcdstaticunitsystem*`), `Quire.Efi` (`efi*`), `Quire.Engine` (`iengine`, `engutils-mgd`), `Quire.Mcd` (the other `mcd*`) and
 `Quire.Engine.Native` (`mccore12`, `mcfront12`, `mceng`, `msclr`, `msgen`, `mslisp`, `mspcons-mgd`). MirrorGen never
 writes C# into a bare C++/CLI project, and refuses to run while one still hosts another assembly (split
 `engutils-mgd` out of `Quire.Engine` before `iengine` becomes C++/CLI). Each split moves that assembly's hand-written
