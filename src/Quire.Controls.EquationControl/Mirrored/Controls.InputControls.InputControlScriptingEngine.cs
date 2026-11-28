@@ -234,18 +234,18 @@ public abstract partial class InputControlScriptingEngine
         {
             text = engineParams.Data.ScriptObjectControlName;
         }
-        int num = convertUserScript.IndexOf(_lookFor);
-        int num2 = -1;
-        if (num > -1)
+        int scriptStart = convertUserScript.IndexOf(_lookFor);
+        int nameStart = -1;
+        if (scriptStart > -1)
         {
-            num2 = convertUserScript.Substring(0, num).LastIndexOf(" ");
+            nameStart = convertUserScript.Substring(0, scriptStart).LastIndexOf(" ");
         }
-        if (num2 > -1 && num > -1)
+        if (nameStart > -1 && scriptStart > -1)
         {
-            num2 += " ".Length;
+            nameStart += " ".Length;
             if (text == null)
             {
-                text = convertUserScript.Substring(num2, num - num2);
+                text = convertUserScript.Substring(nameStart, scriptStart - nameStart);
             }
         }
         return text;
