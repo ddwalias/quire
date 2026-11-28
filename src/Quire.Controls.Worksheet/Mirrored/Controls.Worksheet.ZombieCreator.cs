@@ -134,22 +134,23 @@ public partial class ZombieCreator
         numZombies.Times((int zombieIndex) =>
         {
             int zombiePageIndex = firstZombiePageIndex + zombieIndex;
-            if (zombiePageIndex >= 0)
+            if (zombiePageIndex < 0)
             {
-                double zombieTop = PageBodyHeight * (double)(numZombies - zombieIndex) + data.ItemBoundsTop + data.CollectiveClipOffset;
-                Point zombieLocation = new Point(data.ZombieXLocation, zombieTop);
-                IWhiteboardItemZombie item = CreateZombie(zombieLocation, zombiePageIndex);
-                double clipBottom = ConvertYcoordFromZombieToItem(PageBodyHeight - zombieTop);
-                if (CompareLocation(clipBottom, 0.0) <= 0)
-                {
-                    clipBottom = 0.0;
-                }
-                double splitBottom = ((customSplitItem == null) ? clipBottom : customSplitItem.GetValidSplitOffset(clipBottom, PageBodyHeight, ref data.LineNumberHint));
-                data.CollectiveClipOffset += clipBottom - splitBottom;
-                double clipTop = ((zombieTop > 0.0) ? 0.0 : (-zombieTop));
-                double zombieSplitBottom = ConvertYcoordFromItemToZombie(splitBottom);
-                ItemManager.SetItemClipGeometry(item, new RectangleGeometry(new Rect(data.ZombieClipLeft, clipTop, data.ZombieClipWidth, zombieSplitBottom - clipTop)));
+                return;
             }
+            double zombieTop = PageBodyHeight * (double)(numZombies - zombieIndex) + data.ItemBoundsTop + data.CollectiveClipOffset;
+            Point zombieLocation = new Point(data.ZombieXLocation, zombieTop);
+            IWhiteboardItemZombie item = CreateZombie(zombieLocation, zombiePageIndex);
+            double clipBottom = ConvertYcoordFromZombieToItem(PageBodyHeight - zombieTop);
+            if (CompareLocation(clipBottom, 0.0) <= 0)
+            {
+                clipBottom = 0.0;
+            }
+            double splitBottom = ((customSplitItem == null) ? clipBottom : customSplitItem.GetValidSplitOffset(clipBottom, PageBodyHeight, ref data.LineNumberHint));
+            data.CollectiveClipOffset += clipBottom - splitBottom;
+            double clipTop = ((zombieTop > 0.0) ? 0.0 : (-zombieTop));
+            double zombieSplitBottom = ConvertYcoordFromItemToZombie(splitBottom);
+            ItemManager.SetItemClipGeometry(item, new RectangleGeometry(new Rect(data.ZombieClipLeft, clipTop, data.ZombieClipWidth, zombieSplitBottom - clipTop)));
         });
     }
 
