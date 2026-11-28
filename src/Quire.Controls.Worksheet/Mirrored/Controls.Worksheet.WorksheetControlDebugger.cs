@@ -1020,26 +1020,26 @@ public partial class WorksheetControlDebugger
             {
                 WpfUtils.ExecuteOnLoad(frameworkElement, () =>
                 {
-                    AdornerLayer adornerLayer2 = AdornerLayer.GetAdornerLayer(frameworkElement);
-                    if (adornerLayer2 != null)
+                    AdornerLayer loadedAdornerLayer = AdornerLayer.GetAdornerLayer(frameworkElement);
+                    if (loadedAdornerLayer != null)
                     {
-                        IndicationVisibilityAdorner indicationVisibilityAdorner2 = null;
-                        Adorner[] adorners2 = adornerLayer2.GetAdorners(frameworkElement);
-                        if (adorners2 != null)
+                        IndicationVisibilityAdorner existingIndicator = null;
+                        Adorner[] layerAdorners = loadedAdornerLayer.GetAdorners(frameworkElement);
+                        if (layerAdorners != null)
                         {
-                            Adorner[] array2 = adorners2;
-                            foreach (Adorner adorner2 in array2)
+                            Adorner[] adornerArray = layerAdorners;
+                            foreach (Adorner layerAdorner in adornerArray)
                             {
-                                if (adorner2 != null && adorner2 is IndicationVisibilityAdorner)
+                                if (layerAdorner != null && layerAdorner is IndicationVisibilityAdorner)
                                 {
-                                    indicationVisibilityAdorner2 = adorner2 as IndicationVisibilityAdorner;
+                                    existingIndicator = layerAdorner as IndicationVisibilityAdorner;
                                     break;
                                 }
                             }
                         }
-                        if (indicationVisibilityAdorner2 != null)
+                        if (existingIndicator != null)
                         {
-                            adornerLayer2.Remove(indicationVisibilityAdorner2);
+                            loadedAdornerLayer.Remove(existingIndicator);
                         }
                         Brush borderBrush;
                         if (uiElement is IWhiteboardItemZombie)
@@ -1062,7 +1062,7 @@ public partial class WorksheetControlDebugger
                         {
                             borderBrush = Brushes.Violet;
                         }
-                        adornerLayer2.Add(new IndicationVisibilityAdorner(frameworkElement, ScrollViewerInst, toBeClipped)
+                        loadedAdornerLayer.Add(new IndicationVisibilityAdorner(frameworkElement, ScrollViewerInst, toBeClipped)
                         {
                             Child = new Border
                             {
@@ -1082,8 +1082,8 @@ public partial class WorksheetControlDebugger
                 Adorner[] adorners = adornerLayer.GetAdorners(frameworkElement);
                 if (adorners != null)
                 {
-                    Adorner[] array = adorners;
-                    foreach (Adorner adorner in array)
+                    Adorner[] adornerArray = adorners;
+                    foreach (Adorner adorner in adornerArray)
                     {
                         if (adorner != null && adorner is IndicationVisibilityAdorner)
                         {
