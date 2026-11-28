@@ -11,31 +11,8 @@ namespace Quire.EquationEditor.SpecTable.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.SpecTable.Model.ColumnMemento, Ptc.EquationEditor")]
 public partial class ColumnMemento : global::Quire.EquationEditor.SpecTable.Model.IColumnMemento
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn a;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Native.PtcEquationEditor.k b;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Native.PtcEquationEditor.k c;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IList<global::Quire.Native.PtcEquationEditor.k> d;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn Column { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Native.PtcEquationEditor.k HeaderMemento { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Native.PtcEquationEditor.k ScalingMemento { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Collections.Generic.IList<global::Quire.Native.PtcEquationEditor.k> DataCells { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ColumnMemento(global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn column) { }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn RestoreData() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.SpecTable.Model.ColumnMemento+a, Ptc.EquationEditor")]
     private static partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        public static global::System.Func<global::Quire.EquationEditor.IEquationModel, global::Quire.Native.PtcEquationEditor.k> a;
     }
 }
