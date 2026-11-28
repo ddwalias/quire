@@ -661,20 +661,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         private global::Quire.Native.PtcEquationEditor.s f;
         [global::Quire.Mirror.MirrorStub]
         private global::Quire.Undo.CompoundCommand g;
-        [global::Quire.Mirror.MirrorStub]
-        public string Name { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public e_(global::Quire.EquationEditor.Equation.EquationModel A_0, global::Quire.DelegateFunction0<bool> A_1, string A_2) { }
-        [global::Quire.Mirror.MirrorStub]
-        public e_(global::Quire.EquationEditor.Equation.EquationModel A_0, global::Quire.DelegateFunction0<bool> A_1, string A_2, global::Quire.EquationEditor.Tree.MathNode A_3) { }
-        [global::Quire.Mirror.MirrorStub]
-        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Undo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Redo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+f, Ptc.EquationEditor")]

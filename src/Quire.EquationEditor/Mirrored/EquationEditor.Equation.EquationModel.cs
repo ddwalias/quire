@@ -552,4 +552,71 @@ public partial class EquationModel
             ScopeNode(EvaluationRoot[1]);
         }
     }
+
+    private partial class e_
+    {
+        [MirrorStub]
+        [MirrorBlocked("IL stores f before the base constructor call; C# field initializers and assignments run after the base call")]
+        public e_(global::Quire.EquationEditor.Equation.EquationModel model, global::Quire.DelegateFunction0<bool> doMethod, string name)
+        {
+            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        }
+
+        [MirrorVerified("Release IL")]
+        public e_(global::Quire.EquationEditor.Equation.EquationModel model, global::Quire.DelegateFunction0<bool> doMethod, string name, MathNode node)
+            : this(model, doMethod, name)
+        {
+            f = DebugTools.DevAssert(node.RootNode == model.Root, null).Passed ? new global::Quire.Native.PtcEquationEditor.s(node) : global::Quire.Native.PtcEquationEditor.s.a_;
+        }
+
+        [MirrorVerified("Release IL")]
+        public string Name => a_;
+
+        [MirrorVerified("Release IL")]
+        public bool Do()
+        {
+            bool result = d.Invoke();
+            g = new CompoundCommand();
+            using (CommandScope scope = new CommandScope(g))
+            {
+                c.y();
+            }
+
+            return result;
+        }
+
+        [MirrorVerified("Release IL")]
+        public void Undo()
+        {
+            e.a(c, f);
+            g.Undo();
+        }
+
+        [MirrorVerified("Release IL")]
+        public void Redo()
+        {
+            b_.a(c, f);
+            g.Redo();
+        }
+
+        [MirrorVerified("Release IL")]
+        [SkipLocalsInit] // Mathcad has .initlocals False
+        public bool a()
+        {
+            e = new c_(c);
+            if (!CommandBuffer.Execute(this, null))
+            {
+                return false;
+            }
+
+            if (!b())
+            {
+                c.j();
+            }
+
+            b_ = new c_(c);
+
+            return true;
+        }
+    }
 }
