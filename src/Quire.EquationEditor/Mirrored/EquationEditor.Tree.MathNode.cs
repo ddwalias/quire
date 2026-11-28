@@ -2136,4 +2136,9 @@ public partial class MathNode
         }
         return panacea;
     }
+
+    [MirrorStub]
+    [MirrorBlocked("Roslyn folds the LineSpan.None test into brtrue; Mathcad IL requires ceq before the short-circuit merge")]
+    public bool CheckIsMultiline(bool stopAtMonoline)
+        => throw MirrorStub.NotImplemented();
 }
