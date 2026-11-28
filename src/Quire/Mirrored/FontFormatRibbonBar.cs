@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
 using System;
 using System.Globalization;
 using System.Windows;
@@ -12,6 +14,26 @@ namespace Quire;
 
 public partial class FontFormatRibbonBar
 {
+    private void ChangeFontSize(DelegateFunction1<double, double> impl)
+    {
+        if (fontSizeDropDown.Text != null && FontSizeValidationRule.ValidateFontSizeStringInput(fontSizeDropDown.Text, CultureInfo.InvariantCulture, out var fontSize))
+        {
+            double num = impl(fontSize);
+            fontSizeDropDown.Tag = num.ToString(CultureInfo.InvariantCulture);
+            fontSizeDropDown.UpdateTagFontSizeDataSource();
+        }
+    }
+
+    private void IncreaseFontSize(object sender, RoutedEventArgs e)
+    {
+        ChangeFontSize((double input) => ++input);
+    }
+
+    private void DecreaseFontSize(object sender, RoutedEventArgs e)
+    {
+        ChangeFontSize((double input) => --input);
+    }
+
     internal FontSizeComboBox fontSizeDropDown;
 
     internal ButtonEx Part_TextFormatRibbonBar_ClearFormat;

@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
 using System;
 using System.Windows;
 using System.Windows.Input;

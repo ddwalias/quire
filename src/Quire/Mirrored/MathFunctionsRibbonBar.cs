@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
 using System;
 using System.Windows;
 using System.Windows.Data;
@@ -12,6 +14,66 @@ namespace Quire;
 
 public partial class MathFunctionsRibbonBar
 {
+    private void BesselFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "BesselCategoryForFunctions");
+    }
+
+    private void CurveFittingFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "CurveFittingAndSmoothingCategoryForFunctions");
+    }
+
+    private void DataAnalysisFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "DataAnalysisCategoryForFunctions");
+    }
+
+    private void DesignOfExperimentsFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "DesignOfExperimentsCategoryForFunctions");
+    }
+
+    private void DifferentialEquationsFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "DifferentialEquationsCategoryForFunctions");
+    }
+
+    private void FileAccessFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "FileAccessCategoryForFunctions");
+    }
+
+    private void ImageProcessingFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "ImageProcessingCategoryForFunctions");
+    }
+
+    private void ProbabilityFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "ProbabilityDistributionCategoryForFunctions");
+    }
+
+    private void SignalProcessingFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "SignalProcessingCategoryForFunctions");
+    }
+
+    private void SolvingFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "SolvingCategoryForFunctions");
+    }
+
+    private void StatisticsFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "StatisticsCategoryForFunctions");
+    }
+
+    private void VectorAndMatrixFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "VectorAndMatrixCategory");
+    }
+
     internal MathFunctionsRibbonBar Part_MathFunctionsRibbonBar;
 
     internal ButtonDropDown besselFunctionsDropdown;

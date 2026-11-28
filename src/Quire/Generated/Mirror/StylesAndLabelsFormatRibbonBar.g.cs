@@ -13,6 +13,4 @@ public partial class StylesAndLabelsFormatRibbonBar : global::Fluent.RibbonGroup
 {
     [global::Quire.Mirror.MirrorStub]
     public StylesAndLabelsFormatRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void OnDropDownClosedLabelSelection(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -283,34 +283,36 @@ public partial class TabManager
         commonDragger.onDragProgress += endPoint =>
         {
             double delta = endPoint.X - lastPointCache.X;
-            if (Math.Abs(delta) > MouseMoveSensitivity)
+            if (Math.Abs(delta) <= MouseMoveSensitivity)
             {
-                MoveDirection direction = delta > 0.0 ? MoveDirection.Right : MoveDirection.Left;
-                ContentPresenter selectedContainer = TabItemContainerAtIndex(SelectedIndex);
-                double mouseX = Mouse.GetPosition(selectedContainer).X;
-                int targetIndex = mouseX < 0.0 ? SelectedIndex - 1 : selectedContainer.ActualWidth < mouseX ? SelectedIndex + 1 : -1;
-                if (IsIndexInCollectionRange(targetIndex) && (lastPointOwnerContext?.Wnd != ItemsCollection[targetIndex].Wnd || lastDirection != direction))
-                {
-                    lastPointOwnerContext = ItemsCollection[targetIndex];
-                    ContentPresenter targetContainer = TabItemContainerAtIndex(targetIndex);
-                    SwitchAdjacentTabs(targetIndex, SelectedIndex);
-                    SelectedIndex = targetIndex;
-                    lastDirection = direction;
-                    if (_scrollViewer == null || targetContainer == null)
-                    {
-                        return;
-                    }
+                return;
+            }
 
-                    if (IsContainerOutOfView(targetContainer, out Rect rect))
-                    {
-                        int margin = 50;
-                        double offset = direction == MoveDirection.Right ? rect.Right - _scrollViewer.ViewportWidth + margin : rect.Left - margin;
-                        _scrollViewer.ScrollToHorizontalOffset(CoerceScrollingOffset(_scrollViewer.HorizontalOffset + offset));
-                    }
+            MoveDirection direction = delta > 0.0 ? MoveDirection.Right : MoveDirection.Left;
+            ContentPresenter selectedContainer = TabItemContainerAtIndex(SelectedIndex);
+            double mouseX = Mouse.GetPosition(selectedContainer).X;
+            int targetIndex = mouseX < 0.0 ? SelectedIndex - 1 : selectedContainer.ActualWidth < mouseX ? SelectedIndex + 1 : -1;
+            if (IsIndexInCollectionRange(targetIndex) && (lastPointOwnerContext?.Wnd != ItemsCollection[targetIndex].Wnd || lastDirection != direction))
+            {
+                lastPointOwnerContext = ItemsCollection[targetIndex];
+                ContentPresenter targetContainer = TabItemContainerAtIndex(targetIndex);
+                SwitchAdjacentTabs(targetIndex, SelectedIndex);
+                SelectedIndex = targetIndex;
+                lastDirection = direction;
+                if (_scrollViewer == null || targetContainer == null)
+                {
+                    return;
                 }
 
-                lastPointCache = endPoint;
+                if (IsContainerOutOfView(targetContainer, out Rect rect))
+                {
+                    int margin = 50;
+                    double offset = direction == MoveDirection.Right ? rect.Right - _scrollViewer.ViewportWidth + margin : rect.Left - margin;
+                    _scrollViewer.ScrollToHorizontalOffset(CoerceScrollingOffset(_scrollViewer.HorizontalOffset + offset));
+                }
             }
+
+            lastPointCache = endPoint;
         };
     }
 

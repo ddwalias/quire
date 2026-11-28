@@ -12,13 +12,5 @@ namespace Quire;
 public partial class NumberFormatRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    private double ThresholdMaxWidth;
-    [global::Quire.Mirror.MirrorStub]
     public NumberFormatRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void NumberFormatRibbonBarLoaded(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateThresholdSection(string uid) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void AlignThresholdsWidthWithLargestWidth() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

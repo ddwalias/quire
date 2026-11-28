@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -17,6 +19,52 @@ namespace Quire;
 
 public partial class TextStylesRibbonBar
 {
+    private const int NumberOfStylesPerLine = 6;
+
+    private const int ContextMenuDeleteItemIndex = 1;
+
+    public static readonly RoutedUICommand EditTextStyleCommand = new RoutedUICommandWithFunctionalityKey("Open Text Style Dialog for Editing", "EditTextStyle", typeof(TextStylesRibbonBar), EnumFunctionalityKey.EditTextStyle);
+
+    public static readonly RoutedUICommand CreateTextStyleCommand = new RoutedUICommandWithFunctionalityKey("Open Text Style Dialog for Creation", "CreateTextStyle", typeof(TextStylesRibbonBar), EnumFunctionalityKey.CreateTextStyle);
+
+    public static readonly RoutedUICommand DeleteTextStyleCommand = new RoutedUICommandWithFunctionalityKey("Open Text Style Dialog for Creation", "CreateTextStyle", typeof(TextStylesRibbonBar), EnumFunctionalityKey.DeleteTextStyle);
+
+    private void ButtonDropDown_OnChecked(object sender, RoutedEventArgs e)
+    {
+        int num = ((Collection<TextStyleData>)Gallery.ItemsSource).IndexOf(((ButtonEx)sender).CommandParameter);
+        Gallery.GalleryScrollViewer.BringIntoView((double)(num / 6) * ((ButtonEx)sender).Height);
+    }
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad calls Execute with callvirt on the freshly created command; Roslyn emits call for a newobj receiver")]
+    public void HandleEditTextStyle(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad calls Execute with callvirt on the freshly created command; Roslyn emits call for a newobj receiver")]
+    public void HandleDeleteTextStyle(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public void HandleCreateTextStyle(object sender, ExecutedRoutedEventArgs e)
+    {
+        SpiritMainWindow spiritMainWindow = Application.Current.MainWindow as SpiritMainWindow;
+        if (spiritMainWindow?.ActiveDocument.Worksheet is not WorksheetControl worksheetControl)
+        {
+            return;
+        }
+
+        TextStyle textStyle = new TextStyle(StyleActionTypeEnum.New.ToString());
+        if (TextStyleEditDialog.ShowTextStyleEditDialog(textStyle, StyleActionTypeEnum.New, worksheetControl.TextStylesManager, spiritMainWindow))
+        {
+            worksheetControl.TextStylesManager.CreateAndAddStyle(textStyle.Name, textStyle.StyleKey.Replace(StyleActionTypeEnum.New.ToString(), textStyle.Name), textStyle.Style, textStyle.BasedOnKey);
+        }
+    }
+
+    private void StyleButtonOnContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        ButtonEx buttonEx = (ButtonEx)sender;
+        if (buttonEx.DataContext is TextStyleData textStyleData && TextStylesDictionary.Instance.Contains(textStyleData.StyleKey))
+        {
+            ((MenuItem)buttonEx.ContextMenu.Items[1]).IsEnabled = false;
+        }
+    }
+
     internal Gallery Gallery;
 
     private bool _contentLoaded;

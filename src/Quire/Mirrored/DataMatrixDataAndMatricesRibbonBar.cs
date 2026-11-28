@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Data;
@@ -9,6 +10,26 @@ namespace Quire;
 
 public partial class DataMatrixDataAndMatricesRibbonBar
 {
+    private void VectorAndMatrixFunctions(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "VectorAndMatrixCategory");
+    }
+
+    private void VectorAndMatrixOperators(object sender, FilterEventArgs e)
+    {
+        object[] visualOperatorDescriptors = new object[7]
+        {
+            VisualOperatorDescriptorTable.Default["CROSSPRODUCT"],
+            VisualOperatorDescriptorTable.Default["DETERMINANT"],
+            VisualOperatorDescriptorTable.Default["MATRIX_COLUMN"],
+            VisualOperatorDescriptorTable.Default["MATRIX_INDEX"],
+            VisualOperatorDescriptorTable.Default["MATRIX_ROW"],
+            VisualOperatorDescriptorTable.Default["MATRIX_TRANSPOSE"],
+            VisualOperatorDescriptorTable.Default["VECTORIZATION"]
+        };
+        SymbolDescriptorFilter.FilterByCanonicalName(e, visualOperatorDescriptors);
+    }
+
     internal DimensionSelectorButton Part_DataAndMatrices_InsertMatrix_DimensionSelector;
 
     internal DimensionSelectorButton Part_DataAndMatrices_InsertTable_DimensionSelector;

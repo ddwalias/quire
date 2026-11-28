@@ -13,6 +13,4 @@ public partial class HeadersAndFootersRibbonBar : global::Fluent.RibbonGroupBox,
 {
     [global::Quire.Mirror.MirrorStub]
     public HeadersAndFootersRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void FileButtonDropDown_OnPopupOpened(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

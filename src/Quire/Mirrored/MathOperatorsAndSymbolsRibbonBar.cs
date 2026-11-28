@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
 using System;
 using System.Windows;
 using System.Windows.Data;
@@ -12,6 +14,21 @@ namespace Quire;
 
 public partial class MathOperatorsAndSymbolsRibbonBar
 {
+    private void FilterNonProgrammingOperators(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterExcludingCategoryKey(e, "ProgrammingCategory");
+    }
+
+    private void FilterProgrammingOperators(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "ProgrammingCategory");
+    }
+
+    private void FilterSymbolicOperators(object sender, FilterEventArgs e)
+    {
+        SymbolDescriptorFilter.FilterByCategoryKey(e, "SymbolicsCategory");
+    }
+
     internal MathOperatorsAndSymbolsRibbonBar _this;
 
     internal ButtonDropDown operatorsAndSymbolsOperators;

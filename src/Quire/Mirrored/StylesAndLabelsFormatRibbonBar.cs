@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,6 +15,11 @@ namespace Quire;
 
 public partial class StylesAndLabelsFormatRibbonBar
 {
+    private void OnDropDownClosedLabelSelection(object sender, EventArgs e)
+    {
+        Keyboard.Focus(null);
+    }
+
     internal ComboBox LabelSelectionComboBox;
 
     internal ButtonEx Part_StylesAndLabelsFormatRibbonBar_Bold;

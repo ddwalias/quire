@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,6 +14,48 @@ namespace Quire;
 
 public partial class NumberFormatRibbonBar
 {
+    private double ThresholdMaxWidth;
+
+    private void NumberFormatRibbonBarLoaded(object sender, RoutedEventArgs e)
+    {
+        UpdateThresholdSection(Uid);
+    }
+
+    private void UpdateThresholdSection(string uid)
+    {
+        if (uid == "Ribbon.Tab.Plots.FormatTickMarkValues")
+        {
+            ThresholdScrollView.Visibility = Visibility.Collapsed;
+            ThresholdsSeparator.Visibility = Visibility.Collapsed;
+        }
+        else if (ThresholdMaxWidth.Equals(0.0))
+        {
+            AlignThresholdsWidthWithLargestWidth();
+        }
+    }
+
+    private void AlignThresholdsWidthWithLargestWidth()
+    {
+        foreach (object child in ThresholdGrid.Children)
+        {
+            if (child is CustomNumericUpDown customNumericUpDown)
+            {
+                customNumericUpDown.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                if (customNumericUpDown.DesiredSize.Width > ThresholdMaxWidth)
+                {
+                    ThresholdMaxWidth = customNumericUpDown.DesiredSize.Width;
+                }
+            }
+        }
+        foreach (object child2 in ThresholdGrid.Children)
+        {
+            if (child2 is CustomNumericUpDown customNumericUpDown2)
+            {
+                customNumericUpDown2.Width = ThresholdMaxWidth;
+            }
+        }
+    }
+
     internal NumberFormatRibbonBar numberFormatRibbonBar;
 
     internal DropDownSelector numberStyle;

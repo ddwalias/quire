@@ -13,8 +13,4 @@ public partial class DataMatrixDataAndMatricesRibbonBar : global::Fluent.RibbonG
 {
     [global::Quire.Mirror.MirrorStub]
     public DataMatrixDataAndMatricesRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void VectorAndMatrixFunctions(object sender, global::System.Windows.Data.FilterEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void VectorAndMatrixOperators(object sender, global::System.Windows.Data.FilterEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

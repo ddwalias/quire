@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+
 using System;
 using System.Windows;
 using System.Windows.Markup;
@@ -10,6 +12,12 @@ namespace Quire;
 
 public partial class HeadersAndFootersRibbonBar
 {
+    private void FileButtonDropDown_OnPopupOpened(object sender, RoutedEventArgs e)
+    {
+        Part_HeadersAndFootersRibbonBar_FileName.GetBindingExpression(ButtonDropDown.IsCheckedProperty).UpdateTarget();
+        Part_HeadersAndFootersRibbonBar_FilePath.GetBindingExpression(ButtonDropDown.IsCheckedProperty).UpdateTarget();
+    }
+
     internal HeadersAndFootersRibbonBar Part_HeadersAndFootersRibbonBar;
 
     internal ButtonEx Part_HeadersAndFootersRibbonBar_Header;
