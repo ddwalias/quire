@@ -12,10 +12,8 @@ namespace Quire;
 
 public partial class MathFormatWithDebugTab
 {
-    public MathFormatWithDebugTab()
-    {
-        InitializeComponent();
-    }
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Generated base is Fluent.RibbonTabItem; Mathcad derives from DevComponents.WpfRibbon.RibbonTab")]
+    public MathFormatWithDebugTab() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::System.Diagnostics.Conditional("EQUATION_WRAPPING_DEBUG")]
     private void AddDebugBar()
