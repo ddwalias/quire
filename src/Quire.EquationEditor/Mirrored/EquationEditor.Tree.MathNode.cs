@@ -2171,4 +2171,28 @@ public partial class MathNode
         }
         return string.Format("{0}: SExpression = {1}", DescriptorName, expression);
     }
+
+    [MirrorVerified("Release IL")]
+    internal av e() => a(IndexInParent);
+
+    [MirrorVerified("Release IL")]
+    internal av a(int childIndex)
+    {
+        av result = av.a_;
+        int childCount = Children.Count;
+        Panacea panacea;
+        for (int currentIndex = 0; currentIndex < childCount; currentIndex++)
+        {
+            MathNode child = Children[currentIndex];
+            if (child != null)
+            {
+                result = av.a(result, child.a(currentIndex));
+            }
+        }
+        if (!b(out panacea, childIndex))
+        {
+            result = av.a(result, new av(false, new au[] { new au(this, panacea) }));
+        }
+        return result;
+    }
 }

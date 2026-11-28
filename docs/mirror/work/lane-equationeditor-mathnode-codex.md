@@ -9,7 +9,7 @@
 
 - Landed exact groups: initial 174-member batch, RLID traversal, `SplitNode`, constant RLID traversal, subtree membership, automatic identifier labels, and child insertion mediation.
 - `CheckIsMultiline` now matches with an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
-- Latest full project Release report after implementing `ToString`: `.mirror-cache/release-il-ea6fdba638eb/release-il.json` (2,190 checked, pass).
+- `ToString`, `e()`, and `a(int)` are implemented and pass in `.mirror-cache/release-il-c5567364685b/release-il.json` (2,192 checked).
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 
 ## MirrorBlocked members

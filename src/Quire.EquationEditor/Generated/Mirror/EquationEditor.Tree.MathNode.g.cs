@@ -34,10 +34,6 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
     [global::Quire.Mirror.MirrorStub]
     internal int h() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Native.PtcEquationEditor.av e() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Native.PtcEquationEditor.av a(int A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private bool b(out global::Quire.EquationEditor.Tree.Parsing.Panacea A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private bool a(out global::Quire.EquationEditor.Tree.Parsing.Panacea A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
