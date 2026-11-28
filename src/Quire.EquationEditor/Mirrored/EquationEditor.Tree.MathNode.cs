@@ -23,7 +23,8 @@ public partial class MathNode
     private string c__ = string.Empty;
     [MirrorName("e")]
     private string e__ = string.Empty;
-    private AlgorithmOptions g;
+    [MirrorName("g")]
+    private AlgorithmOptions g__;
 
     internal MathNode(MathNodeDescriptor descriptor, INodeInfo nodeInfo, params MathNode[] children)
     {
@@ -37,7 +38,7 @@ public partial class MathNode
         d__ = descriptor;
         f__ = d__.IsEvaluation;
         NodeInfo = CreateNodeInfo(descriptor.InfoType, nodeInfo);
-        g = new AlgorithmOptions();
+        g__ = new AlgorithmOptions();
     }
 
     internal MathNode(MathNodeDescriptor descriptor, INodeInfo nodeInfo, string algorithm, params MathNode[] children)
@@ -116,8 +117,8 @@ public partial class MathNode
 
     public AlgorithmOptions AlgorithmOptions
     {
-        get => g;
-        set => g = value;
+        get => g__;
+        set => g__ = value;
     }
 
     public int IndexInParent
@@ -2195,4 +2196,22 @@ public partial class MathNode
         }
         return result;
     }
+
+    [MirrorVerified("Release IL")]
+    internal int h()
+    {
+        int index = 0;
+        foreach (MathNode node in RootNode.g())
+        {
+            if (node == this)
+            {
+                return index;
+            }
+            index++;
+        }
+        throw new InvalidOperationException("Logic Error: somehow this node was not in the tree list of the root of this node!");
+    }
+
+    [MirrorStub]
+    private IEnumerable<MathNode> g() => throw MirrorStub.NotImplemented();
 }
