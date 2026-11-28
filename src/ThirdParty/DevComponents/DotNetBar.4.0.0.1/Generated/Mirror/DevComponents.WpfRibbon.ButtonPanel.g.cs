@@ -11,38 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ButtonPanel, DevComponents.WpfRibbon")]
 public partial class ButtonPanel : global::System.Windows.Controls.Panel
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_AutoLayoutEnabled;
-    [global::Quire.Mirror.MirrorStub]
-    private const double HeightClosenessFactor = 1.33d;
-    [global::Quire.Mirror.MirrorStub]
-    private int m_ButtonDropDownCount;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Size m_LastCalculatedSize;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Size m_RealCalculatedSize;
-    [global::Quire.Mirror.MirrorStub]
-    private bool IsSecondMeasurePass { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size availableSize) => base.MeasureOverride(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Size MeasureDefault(global::System.Windows.Size availableSize, bool childrenMeasure) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void CreatePropertyBag(global::Quire.DevComponents.WpfRibbon.ButtonDropDown b) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Size MeasureAutoLayout(global::System.Windows.Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Size GetMeasureSize(global::System.Windows.Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    private bool GetResizeGallery(global::System.Windows.UIElement elem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual global::System.Windows.Size ArrangeInternal(global::System.Windows.Rect finalRect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ArrangeSingleLine(global::System.Windows.Point currentLocation, int lineStart, int lineEnd, global::System.Windows.Size lineSize, bool horizontal, bool useLineSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnVisualChildrenChanged(global::System.Windows.DependencyObject visualAdded, global::System.Windows.DependencyObject visualRemoved) => base.OnVisualChildrenChanged(visualAdded, visualRemoved);
-    [global::Quire.Mirror.MirrorStub]
-    public ButtonPanel() { }
 }
