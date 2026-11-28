@@ -11,12 +11,6 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.WinApi, DevComponents.WpfDock")]
 internal partial class WinApi
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal const uint MF_BYCOMMAND = 0u;
-    [global::Quire.Mirror.MirrorStub]
-    internal const uint MF_GRAYED = 1u;
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool KeyValidated;
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.WinApi+WindowLongValues, DevComponents.WpfDock")]
     public enum WindowLongValues

@@ -11,34 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.FloatingWindow, DevComponents.WpfDock")]
 public partial class FloatingWindow : global::System.Windows.Window
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Point m_MouseDownPoint;
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_WindowMove;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _SourceInitialized;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _CanClose;
-    [global::Quire.Mirror.MirrorStub]
-    internal bool CanClose { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnSourceInitialized(global::System.EventArgs e) => base.OnSourceInitialized(e);
-    [global::Quire.Mirror.MirrorStub]
-    private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private nint WmSysCommand(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnLostMouseCapture(global::System.Windows.Input.MouseEventArgs e) => base.OnLostMouseCapture(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnPreviewMouseUp(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnPreviewMouseUp(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnPreviewMouseMove(global::System.Windows.Input.MouseEventArgs e) => base.OnPreviewMouseMove(e);
-    [global::Quire.Mirror.MirrorStub]
-    private nint WmNcLButtonDblClick(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnClosed(global::System.EventArgs e) => base.OnClosed(e);
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateCanClose() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void RemoveMinimizeMaximizeRestoreOptions() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

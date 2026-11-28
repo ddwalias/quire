@@ -11,51 +11,9 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.LayoutHelpers, DevComponents.WpfDock")]
 internal partial class LayoutHelpers
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.Size AddHorizontal(global::System.Windows.Size size1, global::System.Windows.Size size2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.Size AddVertical(global::System.Windows.Size size1, global::System.Windows.Size size2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool GreaterThan(double value1, double value2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsZero(global::System.Windows.Size size) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.Rect DeflateRect(global::System.Windows.Rect r, global::System.Windows.Thickness thick) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.Size GetThicknessSize(global::System.Windows.Thickness t) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.CornerRadius DeflateCornerRadius(global::System.Windows.CornerRadius cr, double d) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static void CreateGeometry(global::System.Windows.Media.StreamGeometryContext ctx, global::System.Windows.Rect rect, global::Quire.DevComponents.WpfDock.LayoutHelpers.RadiusDescription rd) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsThicknessValid(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsEmpty(global::System.Windows.Thickness t) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsEmpty(global::System.Windows.Rect r) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsEmpty(global::System.Windows.Size s) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsEmpty(global::System.Windows.Point p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.Point GetResolution(global::System.Windows.Media.Visual visual) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.Rect GetBounds(global::System.Windows.UIElement elem, global::System.Windows.UIElement referenceParent) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static void NormalizeMeasureBounds(ref global::System.Windows.Size arrangeBounds) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.LayoutHelpers+RadiusDescription, DevComponents.WpfDock")]
     public partial struct RadiusDescription
     {
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Point TopLeft;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Point TopRight;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Point BottomLeft;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Point BottomRight;
-        [global::Quire.Mirror.MirrorStub]
-        public RadiusDescription(global::System.Windows.CornerRadius rad, global::System.Windows.Thickness border, bool isOutterBorder) { }
     }
 }

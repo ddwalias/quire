@@ -11,10 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.AutoHidePanel, DevComponents.WpfDock")]
 public partial class AutoHidePanel : global::System.Windows.Controls.ItemsControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty IsBeginGroupProperty;
-    [global::Quire.Mirror.MirrorStub]
-    public static bool GetIsBeginGroup(global::System.Windows.UIElement element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static void SetIsBeginGroup(global::System.Windows.UIElement element, bool doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,22 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockWindowSelector, DevComponents.WpfDock")]
 public partial class DockWindowSelector : global::System.Windows.Controls.Primitives.Selector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfDock.DockWindowInfo m_SelectedToolWindow;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.DevComponents.WpfDock.DockWindowInfo SelectedToolWindow { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public DockWindowSelector() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void ToolWindows_CollectionChanged(object sender, global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnInitialized(global::System.EventArgs e) => base.OnInitialized(e);
-    [global::Quire.Mirror.MirrorStub]
-    private void OnGeneratorStatusChanged(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateAllSelectedContent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal void NavigateBack() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal void NavigateForward() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

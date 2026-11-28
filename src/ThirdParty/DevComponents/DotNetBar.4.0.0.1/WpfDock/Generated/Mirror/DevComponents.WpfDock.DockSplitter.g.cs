@@ -11,26 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockSplitter, DevComponents.WpfDock")]
 public partial class DockSplitter : global::System.Windows.Controls.Control
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfDock.Primitives.DockSplitterAdorner m_PreviewAdorner;
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_SplitterPreview;
-    [global::Quire.Mirror.MirrorStub]
-    private int m_MinResizeOffset;
-    [global::Quire.Mirror.MirrorStub]
-    private int m_MaxResizeOffset;
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseDown(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseDown(e);
-    [global::Quire.Mirror.MirrorStub]
-    private void StartSplitResize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseMove(global::System.Windows.Input.MouseEventArgs e) => base.OnMouseMove(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnKeyUp(global::System.Windows.Input.KeyEventArgs e) => base.OnKeyUp(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseUp(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseUp(e);
-    [global::Quire.Mirror.MirrorStub]
-    private void ApplyResize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnLostMouseCapture(global::System.Windows.Input.MouseEventArgs e) => base.OnLostMouseCapture(e);
 }

@@ -1,4 +1,5 @@
 #nullable disable
+using System;
 using System.Runtime.InteropServices;
 using Quire.Mirror;
 
@@ -57,4 +58,22 @@ internal partial class WinApi
             KeyValidated = false;
         }
     }
+
+    internal const uint MF_BYCOMMAND = 0u;
+
+    internal const uint MF_GRAYED = 1u;
+
+    internal static bool KeyValidated;
+
+    // NESTED NOT FOUND: SetWindowPosParams
+
+    // NESTED NOT FOUND: SysCommands
+
+    // NESTED NOT FOUND: WindowHitTestRegions
+
+    // NESTED NOT FOUND: WindowLongValues
+
+    // NESTED NOT FOUND: WindowStyles
+
+    // NESTED NOT FOUND: WindowsMessages
 }
