@@ -11,12 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ColorBlendFactory, DevComponents.WpfRibbon")]
 internal partial class ColorBlendFactory : global::Quire.DevComponents.WpfRibbon.ColorFactory
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override global::System.Windows.Media.Color GetColor(int rgb) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public override global::System.Windows.Media.Color GetColor(global::System.Windows.Media.Color c) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static byte SoftLight(int a, int b) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::System.Windows.Media.Color SoftLight(global::System.Windows.Media.Color c, global::System.Windows.Media.Color light) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
