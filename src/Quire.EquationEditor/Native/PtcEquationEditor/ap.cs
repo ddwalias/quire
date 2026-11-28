@@ -170,13 +170,74 @@ internal partial class ap
         a(linearSegment);
         A_0.a(new TypeoverState(linearSegment, A_0.b, includePrimalChildren: true));
     }
-    private static void m(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static void m(ao A_0)
+    {
+        if (A_0.b.Current.DescriptorName != "LIMIT_SIDE")
+        {
+            return;
+        }
+        A_0.f = true;
+        A_0.a(null);
+    }
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private static void l(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private static void k(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void j(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void j(ao A_0)
+    {
+        MathNode stepRange = null;
+        if (A_0.b.Current.DescriptorName == "STEPRANGE")
+        {
+            stepRange = A_0.b.Current;
+        }
+        else
+        {
+            NavigatorState neighbor = new bq(A_0.b).b(A_0.c);
+            if (!neighbor.Equals(NavigatorState.Empty) && neighbor.Current.DescriptorName == "STEPRANGE")
+            {
+                stepRange = neighbor.Current;
+            }
+        }
+        if (stepRange != null)
+        {
+            aw analysis = c().f();
+            A_0.a(new TypeoverState(analysis.b(stepRange[0]).First.Value.Node, analysis.b(stepRange[2]).Last.Value.Node, A_0.b));
+            A_0.f = true;
+        }
+    }
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private static void i(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private static void h(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private static void g(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static void g(ao A_0)
+    {
+        if (A_0.c != DirectionOps.Opposite(A_0.b.CaretSide))
+        {
+            return;
+        }
+        bq navigatorHelper = new bq(A_0.b);
+        MathNode current = A_0.b.Current;
+        MathNode mathNode = navigatorHelper.a(A_0.c);
+        if (mathNode.ContainerRoot == current.ContainerRoot)
+        {
+            return;
+        }
+        A_0.f = true;
+        LinearSegment linearSegment = new LinearSegment(current, current);
+        a(linearSegment);
+        A_0.a(new TypeoverState(linearSegment, A_0.b));
+        if (current.Fixity == Fixity.Special && mathNode.IsDescendentOf(current))
+        {
+            int pathIndex = mathNode.PathFromAncestor(current)[0];
+            if (pathIndex == current.PrimalChildPosition || current[pathIndex].IsInherentChildOfParent)
+            {
+                A_0.a().IncludePrimalChildren = true;
+            }
+        }
+    }
     private void f(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void e(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void d(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
