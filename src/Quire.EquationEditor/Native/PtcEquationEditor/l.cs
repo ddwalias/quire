@@ -1,8 +1,10 @@
 #nullable disable
+using Quire.Controls.Core;
 using Quire.EquationEditor;
 using Quire.EquationEditor.Equation;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Navigation;
+using Quire.EquationEditor.Tree.Parsing;
 using Quire.Mirror;
 
 namespace Quire.Native.PtcEquationEditor;
@@ -89,17 +91,25 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     private static void a(global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool x(global::Quire.EquationEditor.Tree.FormattedString A_0) => base.x(A_0);
+    [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
+    public override bool x(FormattedString A_0) => base.x(A_0);
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool y(global::Quire.Controls.Core.InputControlTypes A_0) => base.y(A_0);
+    [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
+    public override bool y(InputControlTypes A_0) => base.y(A_0);
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
+    [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
     public override bool z(string A_0) => base.z(A_0);
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool aa(global::Quire.EquationEditor.Tree.FormattedString A_0, int A_1, global::System.Nullable<global::Quire.Controls.Core.IdLabels> A_2) => base.aa(A_0, A_1, A_2);
+    [MirrorVerified("Release IL")]
+    public override bool aa(FormattedString A_0, int A_1, IdLabels? A_2)
+    {
+        g_ closure = new g_();
+        closure.a_ = this;
+        closure.b = A_0;
+        closure.c = A_2;
+        closure.d = A_1;
+        return a(new DelegateFunction0<MathNode>(closure.a), Fixity.None);
+    }
     public bool a(global::Quire.EquationEditor.Tree.FormattedString A_0, int A_1, global::System.Nullable<global::Quire.Controls.Core.IdLabels> A_2, string[] A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
@@ -336,14 +346,20 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     {
         [MirrorVerified("Release IL")]
         public d() { }
-            [global::Quire.Mirror.MirrorStub]
-            [global::Quire.Mirror.MirrorName("a")]
-            public global::Quire.Native.PtcEquationEditor.l a_;
-            [global::Quire.Mirror.MirrorStub]
-            [global::Quire.Mirror.MirrorName("b")]
-            public global::Quire.Controls.Core.InputControlTypes b_;
-            internal global::Quire.EquationEditor.Tree.MathNode b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-            internal global::Quire.EquationEditor.Tree.MathNode a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorVerified("Release IL")]
+        [global::Quire.Mirror.MirrorName("a")]
+        public global::Quire.Native.PtcEquationEditor.l a_;
+
+        [MirrorVerified("Release IL")]
+        [global::Quire.Mirror.MirrorName("b")]
+        public global::Quire.Controls.Core.InputControlTypes b_;
+
+        [MirrorVerified("Release IL")]
+        internal global::Quire.EquationEditor.Tree.MathNode b() => a_.a3().a("ScriptableControl", b_);
+
+        [MirrorVerified("Release IL")]
+        internal global::Quire.EquationEditor.Tree.MathNode a() => a_.a3().a(b_);
     }
 
     [global::Quire.Mirror.MirrorOf("l+e, Ptc.EquationEditor")]
