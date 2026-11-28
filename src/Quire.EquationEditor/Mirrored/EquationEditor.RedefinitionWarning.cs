@@ -28,43 +28,19 @@ public partial class RedefinitionWarning
 
     private string h;
 
-    public EngineRedefInfo Original
-    {
-        get => a_;
-        private set => a_ = value;
-    }
+    public EngineRedefInfo Original => a_;
 
-    public string Id
-    {
-        get => b_;
-        private set => b_ = value;
-    }
+    public string Id => b_;
 
-    public IdLabels? Label
-    {
-        get => c;
-        private set => c = value;
-    }
+    public IdLabels? Label => c;
 
-    public EngineDefType OldType
-    {
-        get => d;
-        private set => d = value;
-    }
+    public EngineDefType OldType => d;
 
-    public string MsgCode
-    {
-        get => e;
-        private set => e = value;
-    }
+    public string MsgCode => e;
 
     public string MessageText => h ?? (h = a(MsgCode));
 
-    public bool IsUserDefined
-    {
-        get => f;
-        private set => f = value;
-    }
+    public bool IsUserDefined => f;
 
     public WarningsTypesToShow WarningType
     {
@@ -81,7 +57,7 @@ public partial class RedefinitionWarning
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad's object initializer calls the obfuscated private setters a to f, which Quire's property setters (set_X) do not pair with")]
+    [MirrorBlocked("Mathcad's object initializer calls the obfuscated private setters a to f, which Quire cannot call from an object initializer")]
     public static RedefinitionWarning CreateMathNodeWarning(EngineRedefInfo redefInfo) => throw MirrorStub.NotImplemented();
 
     private static bool a(string A_0, out (string identifierName, IdLabels? label) A_1)
