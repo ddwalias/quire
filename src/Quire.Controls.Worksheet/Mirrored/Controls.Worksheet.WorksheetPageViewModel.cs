@@ -268,13 +268,20 @@ public partial class WorksheetPageViewModel
         IEnumerable<IWhiteboardItem> enumerable = PageBody.WhiteboardItems.Where((IWhiteboardItem item) =>
         {
             ICollapsibleAreaControl area = item as ICollapsibleAreaControl;
-            return (area != null && !area.IsCollapsed)
-                ? area.WhiteboardItems.Any((IWhiteboardItem subItem) =>
+            bool result;
+            if (area != null && !area.IsCollapsed)
+            {
+                result = area.WhiteboardItems.Any((IWhiteboardItem subItem) =>
                 {
                     Point itemLocation3 = area.GetItemLocation(subItem);
                     return itemLocation3.X.IsGreaterThanOrEqual(maxXLocation);
-                })
-                : PageBody.GetItemLocation(item).X.IsGreaterThanOrEqual(maxXLocation);
+                });
+            }
+            else
+            {
+                result = PageBody.GetItemLocation(item).X.IsGreaterThanOrEqual(maxXLocation);
+            }
+            return result;
         });
         ShowNonPrintableSpaceIndicator = !enumerable.IsNullOrEmpty();
         if (!ShowNonPrintableSpaceIndicator)

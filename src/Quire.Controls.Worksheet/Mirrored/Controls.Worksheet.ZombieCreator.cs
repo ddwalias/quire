@@ -146,7 +146,15 @@ public partial class ZombieCreator
             {
                 clipBottom = 0.0;
             }
-            double splitBottom = ((customSplitItem == null) ? clipBottom : customSplitItem.GetValidSplitOffset(clipBottom, PageBodyHeight, ref data.LineNumberHint));
+            double splitBottom;
+            if (customSplitItem != null)
+            {
+                splitBottom = customSplitItem.GetValidSplitOffset(clipBottom, PageBodyHeight, ref data.LineNumberHint);
+            }
+            else
+            {
+                splitBottom = clipBottom;
+            }
             data.CollectiveClipOffset += clipBottom - splitBottom;
             double clipTop = ((zombieTop > 0.0) ? 0.0 : (-zombieTop));
             double zombieSplitBottom = ConvertYcoordFromItemToZombie(splitBottom);
