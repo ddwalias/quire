@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Quire.Controls.Core;
 using Quire.Core;
 using Quire.EquationEditor.Tree.Parsing;
 using Quire.EquationEditor.Tree.Transform;
@@ -2101,5 +2102,23 @@ public partial class MathNode
         d_ closure = new d_();
         closure.a_ = mathNodeName;
         return WalkSubTree().Any(closure.a);
+    }
+
+    [MirrorVerified("Release IL")]
+    public void AutoLabelID()
+    {
+        if (InfoType == typeof(IdentifierNodeInfo))
+        {
+            IdentifierNodeInfo identifierNodeInfo = NodeInfo as IdentifierNodeInfo;
+            if (!identifierNodeInfo.IdLabel.HasValue)
+            {
+                IDictionary<string, IdLabels> idLabelMap = DefaultDescriptorTable.Default.IDLabelMapDictionary;
+                string identifierText = identifierNodeInfo.Value.Text;
+                if (idLabelMap.ContainsKey(identifierText))
+                {
+                    identifierNodeInfo.IdLabel = idLabelMap[identifierText];
+                }
+            }
+        }
     }
 }
