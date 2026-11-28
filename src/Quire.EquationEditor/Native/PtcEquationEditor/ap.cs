@@ -144,9 +144,9 @@ internal partial class ap
     [MirrorVerified("Release IL")]
     private void n(ao A_0)
     {
-        bool flag = a(A_0);
-        bool flag2 = b(A_0);
-        if (!flag && !flag2)
+        bool isLinearTypeover = a(A_0);
+        bool isEvaluationTypeover = b(A_0);
+        if (!isLinearTypeover && !isEvaluationTypeover)
         {
             return;
         }
@@ -160,7 +160,7 @@ internal partial class ap
         else
         {
             mathNode = current.GetNearestEvaluationAncestor();
-            if (flag2 && A_0.c == Direction.Right && mathNode.DescriptorName == "SYMBOLIC_EVALUATION" && current.GetBranchIndexInAncestor(mathNode) == mathNode.ChildCount - 1)
+            if (isEvaluationTypeover && A_0.c == Direction.Right && mathNode.DescriptorName == "SYMBOLIC_EVALUATION" && current.GetBranchIndexInAncestor(mathNode) == mathNode.ChildCount - 1)
             {
                 mathNode = mathNode.GetNearestEvaluationAncestor();
             }
