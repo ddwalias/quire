@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Media;
 using Quire.Controls.Core;
 using Quire.Controls.Core.Whiteboard;
 using Quire.Wpf;
@@ -13,6 +15,24 @@ namespace Quire.Controls.Worksheet;
 
 internal partial class WorksheetPageManager
 {
+    private readonly WorksheetPageLayout _worksheetPageLayout = new WorksheetPageLayout();
+
+    public event Action ContentActivated = () =>
+    {
+    };
+
+    private readonly IWorksheetItemSplitter _worksheetItemSplitter;
+
+    private DisposeStatus _disposeStatus;
+
+    private readonly ObservableRangeCollection<IWorksheetPage> _pages = new ObservableRangeCollection<IWorksheetPage>();
+
+    private readonly IWorksheetVisiblePages _worksheetVisiblePages;
+
+    private ObservableRangeCollection<IWorksheetPageBreak> _pagebreaks;
+
+    private readonly IWorksheetVisualHelper _worksheetVisualHelper = new WorksheetVisualHelper();
+
     private static IControlFactory ControlCreator => WorksheetViewModel.ControlCreator;
 
     private static IWorksheetItemManager ItemManager => WorksheetViewModel.ItemManager;
@@ -49,9 +69,65 @@ internal partial class WorksheetPageManager
         }
     }
 
+    public WorksheetPageManager()
+    {
+        _worksheetVisiblePages = new WorksheetVisiblePages(_pages);
+        _worksheetItemSplitter = new WorksheetItemSplitter(this);
+        Initialize();
+    }
+
     private void Initialize()
     {
         Pages.RangeChanged += HandlePagesCollectionChanged;
+    }
+
+    public void AddItemToAppropriatePage(IWhiteboardItem item)
+    {
+        DebugTools.LogData("Worksheet.AddItemToAppropriatePage: Enter");
+        Point itemWorksheetLocation = ItemManager.GetItemWorksheetLocation(item);
+        double worksheetTop = itemWorksheetLocation.Y;
+        int pageIndex = GetPageIndex(worksheetTop);
+        AppendNewPageIfNeeded(pageIndex);
+        double pageTop = worksheetTop - PageLayout.PageBodyHeight * (double)pageIndex;
+        Point location = new Point(itemWorksheetLocation.X, pageTop);
+        Pages[pageIndex].AddItemAtLocation(item, location);
+        long stamp = ItemManager.GetItemAddMoveRemoveTimestamp(item);
+        ItemManager.SetItemAddMoveRemoveTimestamp(item, ++stamp);
+        ItemManager.ExecuteOnLoad(item, () =>
+        {
+            SplitItemIfNeededAndRemoveEmptyPages(item, itemWorksheetLocation, stamp);
+        });
+    }
+
+    private PageIndexRange? _pageRangeOnPrePrint;
+
+    private void SplitItemIfNeededAndRemoveEmptyPages(IWhiteboardItem item, Point itemWorksheetLocation, long stamp)
+    {
+        if (stamp != ItemManager.GetItemAddMoveRemoveTimestamp(item))
+        {
+            return;
+        }
+        SplitAction splitAct = (CheckIfSplitIsAllowedAndRequireFutureSplitIfNeeded(item, stamp) ? new SplitAction(ValidateAndSplitItemIfNeeded) : null);
+        ItemManager.ExecuteOnLayoutUpdated(item, () =>
+        {
+            if (stamp == ItemManager.GetItemAddMoveRemoveTimestamp(item))
+            {
+                splitAct?.Invoke(item, stamp, null, forceSplitEvenIfNotVisiblePages: false);
+                Point itemWorksheetLocation2 = ItemManager.GetItemWorksheetLocation(item);
+                if (DebugTools.DevAssert(itemWorksheetLocation == itemWorksheetLocation2, null).Passed)
+                {
+                    Point location = itemWorksheetLocation;
+                    Size renderSize = ItemManager.GetRenderSize(item);
+                    location.Y += renderSize.Height + item.VerticalAlignmentOffset;
+                    RemoveEmptyPagesAfterLocation(location);
+                    IWorksheetPage itemPage = GetItemPage(item);
+                    if (DebugTools.AssertNotNull(itemPage, null).Passed)
+                    {
+                        itemPage.UpdateNonPrintableSpaceIndicator(RightEdgeOfPage);
+                    }
+                }
+            }
+        });
     }
 
     private void ValidateAndSplitItemIfNeeded(IWhiteboardItem item, long stamp, IWorksheetPage prevItemContainingPage, bool forceSplitEvenIfNotVisiblePages)
@@ -75,6 +151,27 @@ internal partial class WorksheetPageManager
         Rect itemBounds;
         return ItemSplitIsNeeded(item, out itemPageIndex, out itemBounds);
     }
+
+    private bool ItemSplitIsNeeded(IWhiteboardItem item, out int itemPageIndex, out Rect itemBounds)
+    {
+        double pageBodyHeight = PageLayout.PageBodyHeight;
+        Size renderSize = ItemManager.GetRenderSize(item);
+        itemBounds = ItemManager.GetDescendantBounds(item);
+        itemPageIndex = GetPageIndex(ItemManager.GetItemWorksheetLocation(item).Y);
+        if (renderSize.Width != 0.0 && renderSize.Height != 0.0)
+        {
+            DebugTools.DevAssert(!itemBounds.Equals(default(Rect)), null);
+        }
+        double top = ZombieCreator.GetItemBoundsTopLeftRelativeToItemPage(item, itemBounds, pageBodyHeight, itemPageIndex).Y;
+        double bottom = top + itemBounds.Height;
+        if (ZombieCreator.CompareLocation(top, 0.0) >= 0)
+        {
+            return ZombieCreator.CompareLocation(bottom, pageBodyHeight) > 0;
+        }
+        return true;
+    }
+
+    public event Action<IWhiteboardItem> ItemSplit;
 
     private void FireItemSplit(IWhiteboardItem whiteboardItem)
     {
@@ -346,7 +443,25 @@ internal partial class WorksheetPageManager
         RemoveNonOwnedItemAndZombies(item);
     }
 
-    public bool ExecuteOrScheduleSplitAttempt(global::Quire.Controls.Core.IWhiteboardItem item, global::Quire.Controls.Worksheet.IWorksheetPage prevItemContainingPage = default, bool mustExecuteImmediately = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public bool ExecuteOrScheduleSplitAttempt(IWhiteboardItem item, IWorksheetPage prevItemContainingPage = null, bool mustExecuteImmediately = false)
+    {
+        if (mustExecuteImmediately && DebugTools.DevAssert(ItemManager.IsItemLoaded(item) && ItemManager.IsItemMeasureValid(item) && ItemManager.IsItemArrangeValid(item), null).Failed)
+        {
+            return false;
+        }
+        long stamp = ItemManager.GetItemAddMoveRemoveTimestamp(item);
+        ItemManager.ExecuteOnLoad(item, () =>
+        {
+            if (CheckIfSplitIsAllowedAndRequireFutureSplitIfNeeded(item, stamp))
+            {
+                ItemManager.ExecuteOnLayoutUpdated(item, () =>
+                {
+                    ValidateAndSplitItemIfNeeded(item, stamp, prevItemContainingPage, mustExecuteImmediately);
+                });
+            }
+        });
+        return true;
+    }
 
     private static bool CheckIfSplitIsAllowedAndRequireFutureSplitIfNeeded(IWhiteboardItem item, long stamp)
     {
@@ -367,7 +482,16 @@ internal partial class WorksheetPageManager
         return _worksheetItemSplitter.IsItemSplit(item);
     }
 
-    private global::System.Collections.Generic.IList<int> CalculateItemPageIndices(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Rect itemBoundingRect, out double offsetDiff) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private IList<int> CalculateItemPageIndices(IWhiteboardItem item, Rect itemBoundingRect, out double offsetDiff)
+    {
+        Point itemWorksheetLocation = ItemManager.GetItemWorksheetLocation(item);
+        double top = itemWorksheetLocation.Y + item.VerticalAlignmentOffset + itemBoundingRect.Top;
+        int pageIndex = GetPageIndex(top);
+        offsetDiff = _worksheetItemSplitter.GetCollectiveSplitOffsetDiff(item, itemBoundingRect, top - (double)pageIndex * PageLayout.PageBodyHeight);
+        double yOffset = top + itemBoundingRect.Height + offsetDiff;
+        int lastPageIndex = GetPageIndex(yOffset, roundUpIfNeeded: false);
+        return Math.Max(pageIndex, 0).Range(lastPageIndex).CollectAsList((int result) => result);
+    }
 
     public void ActivateItemPart(IWhiteboardItem itemToActivate, int partIndex, bool replaceOnly)
     {
@@ -462,14 +586,51 @@ internal partial class WorksheetPageManager
         }
     }
 
-    public void ActivateWorksheetItemPartForcingSplitIfNeeded(global::Quire.Controls.Core.IWhiteboardItem topItem, global::Quire.Controls.Core.IWhiteboardItem intoViewItem, global::System.Windows.Rect intoViewItemRect, bool replaceOnly) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void ActivateWorksheetItemPartForcingSplitIfNeeded(IWhiteboardItem topItem, IWhiteboardItem intoViewItem, Rect intoViewItemRect, bool replaceOnly)
+    {
+        if (topItem == intoViewItem && intoViewItemRect.IsEmpty)
+        {
+            return;
+        }
+        if (ItemManager.GetItemSplitCheckIsRequired(topItem) && !ExecuteOrScheduleSplitAttempt(topItem, null, mustExecuteImmediately: true))
+        {
+            return;
+        }
+        if (DebugTools.DevAssert(!ItemManager.GetItemSplitCheckIsRequired(topItem), null).Failed)
+        {
+            return;
+        }
+        if (topItem == intoViewItem)
+        {
+            ActivateMatchingPartIfNeeded(topItem, intoViewItemRect, intoViewItemRect.TopLeft, replaceOnly);
+            return;
+        }
+        DebugTools.DevAssert(topItem is IHasChildArrangeInfoProvider, topItem?.GetType().Name);
+        ActivateDescendantParentIfNeeded(topItem, intoViewItem, intoViewItemRect, replaceOnly);
+    }
 
     public void ActivateDescendantParentIfNeeded(IWhiteboardItem activeItem, IWhiteboardItem activeDescendant)
     {
         ActivateDescendantParentIfNeeded(activeItem, activeDescendant, Rect.Empty, false);
     }
 
-    private void ActivateDescendantParentIfNeeded(global::Quire.Controls.Core.IWhiteboardItem activeItem, global::Quire.Controls.Core.IWhiteboardItem activeDescendant, global::System.Windows.Rect activeDescendantRect, bool replaceOnly) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ActivateDescendantParentIfNeeded(IWhiteboardItem activeItem, IWhiteboardItem activeDescendant, Rect activeDescendantRect, bool replaceOnly)
+    {
+        if (!IsItemSplit(activeItem))
+        {
+            return;
+        }
+        if (!(activeItem is IHasChildArrangeInfoProvider hasChildArrangeInfoProvider))
+        {
+            return;
+        }
+        IWhiteboardItemContainer whiteboardItemContainer = VisualHelper.FindContainerAncestor(activeDescendant);
+        if (activeItem is IWhiteboardItemContainer)
+        {
+            DebugTools.AssertNotNull(whiteboardItemContainer, null);
+        }
+        ActivateSplitItemPartContainingDescendant(activeItem, whiteboardItemContainer ?? hasChildArrangeInfoProvider, activeDescendant, activeDescendantRect, replaceOnly);
+    }
 
     private void ActivateSplitItemPartContainingDescendant(IWhiteboardItem topItemToActivate, IHasChildArrangeInfoProvider parentControl, IWhiteboardItem activeDescendant, Rect activeDescendantRect, bool replaceOnly)
     {
@@ -520,9 +681,42 @@ internal partial class WorksheetPageManager
         }
     }
 
-    private double GetSplitVerticalAdjustment(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemParts, global::System.Windows.Rect itemBounds, global::System.Windows.Size itemRenderSize, double itemVerticalOffsetLim) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad's compiler emits the foreach break as a conditional branch into the try's leave; this Roslyn threads it to a leave and inverts the branch")]
+    private double GetSplitVerticalAdjustment(IEnumerable<IWhiteboardItem> itemParts, Rect itemBounds, Size itemRenderSize, double itemVerticalOffsetLim)
+    {
+        double adjustment = 0.0;
+        double heightDelta = itemBounds.Height - itemRenderSize.Height;
+        foreach (IWhiteboardItem itemPart in itemParts)
+        {
+            Geometry itemClipGeometry = ItemManager.GetItemClipGeometry(itemPart);
+            if (itemClipGeometry != null)
+            {
+                double top = ItemManager.GetItemLocation(itemPart).Y;
+                double pageBottom = PageLayout.PageBodyHeight - top - heightDelta;
+                double clipBottom = itemClipGeometry.Bounds.Bottom - heightDelta;
+                if (!(clipBottom <= itemVerticalOffsetLim))
+                {
+                    break;
+                }
+                adjustment += pageBottom - clipBottom;
+            }
+        }
+        return adjustment;
+    }
 
-    public global::System.Windows.Size GetCustomSplitItemRenderSize(global::Quire.Controls.Core.ICustomSplitItem customSplitItem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public Size GetCustomSplitItemRenderSize(ICustomSplitItem customSplitItem)
+    {
+        IWhiteboardItem[] itemParts = _worksheetItemSplitter.GetItemParts(customSplitItem).ToArray();
+        if (itemParts.IsNullOrEmpty())
+        {
+            return ItemManager.GetRenderSize(customSplitItem);
+        }
+        IWhiteboardItemZombie whiteboardItemZombie = itemParts.OfType<IWhiteboardItemZombie>().First();
+        Rect itemBounds = whiteboardItemZombie.ItemBounds;
+        Size itemSize = whiteboardItemZombie.ItemSize;
+        itemSize.Height += GetSplitVerticalAdjustment(itemParts, itemBounds, itemSize, itemSize.Height);
+        return itemSize;
+    }
 
     public int GetPageIndex(double itemLocation)
     {
@@ -723,7 +917,13 @@ internal partial class WorksheetPageManager
         Pages.EachWithIndex((index, page) => page.PageNumber = index + 1);
     }
 
-    private void RemoveAllItemsFromPage(global::Quire.Controls.Worksheet.IWorksheetPage page) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void RemoveAllItemsFromPage(IWorksheetPage page)
+    {
+        List<IWhiteboardItem> source = page.WhiteboardItems.Reverse().ToList();
+        IEnumerable<IWhiteboardItemZombie> first = source.OfType<IWhiteboardItemZombie>();
+        IEnumerable<IWhiteboardItem> second = source.Where((IWhiteboardItem item) => !(item is IWhiteboardItemZombie));
+        RemoveItemsFromPage(page, first.Concat(second));
+    }
 
     private void RemoveItemFromPage(IWorksheetPage page, IWhiteboardItem item)
     {
@@ -778,5 +978,11 @@ internal partial class WorksheetPageManager
         }
     }
 
-    public WorksheetPageManager(global::Quire.Controls.Worksheet.IWorksheetItemSplitter worksheetItemSplitter) { }
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public WorksheetPageManager(IWorksheetItemSplitter worksheetItemSplitter)
+    {
+        _worksheetVisiblePages = new WorksheetVisiblePages(Pages);
+        _worksheetItemSplitter = worksheetItemSplitter;
+        Initialize();
+    }
 }

@@ -11,28 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetPageControl, Ptc.Controls.Worksheet")]
 public partial class WorksheetPageControl : global::System.Windows.Controls.ContentControl, global::Quire.Controls.Worksheet.IWorksheetPage, global::System.IDisposable, global::Quire.Controls.Core.IMathFormatOwner, global::System.ComponentModel.INotifyPropertyChanged, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty LabeledIdFormatProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.Worksheet.WorksheetPageViewModel _viewModel;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Collections.Generic.IList<global::Quire.Controls.Core.IWhiteboardItem> _nonOwnedWhiteboardItems;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action PageBodyActivated;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::Quire.Controls.Worksheet.IWorksheetPageSection, global::System.Windows.Rect> RequestScrollTo;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-    [global::Quire.Mirror.MirrorStub]
-    public WorksheetPageControl() { }
-    [global::Quire.Mirror.MirrorStub]
-    public WorksheetPageControl(global::System.Nullable<global::System.Windows.Size> gridCellSize, bool isPrinting = false) { }
-    [global::Quire.Mirror.MirrorStub]
-    public void Dispose() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

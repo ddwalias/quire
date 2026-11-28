@@ -1,6 +1,10 @@
 using System;
+using System.CodeDom.Compiler;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
+using System.Windows.Markup;
 using Quire.Controls.Core;
 using Quire.Wpf;
 
@@ -8,6 +12,14 @@ namespace Quire.Controls.Worksheet;
 
 public partial class WorksheetPageControl
 {
+    public static readonly DependencyProperty LabeledIdFormatProperty;
+
+    private readonly WorksheetPageViewModel _viewModel;
+
+    private readonly IList<IWhiteboardItem> _nonOwnedWhiteboardItems = new List<IWhiteboardItem>();
+
+    private bool _contentLoaded;
+
     public ObservableRangeCollection<IWhiteboardItem> WhiteboardItems => PageBody.WhiteboardItems;
 
     public IList<IWhiteboardItem> NonOwnedWhiteboardItems => _nonOwnedWhiteboardItems;
@@ -124,6 +136,54 @@ public partial class WorksheetPageControl
         }
     }
 
+    public event Action PageBodyActivated
+    {
+        add
+        {
+            _viewModel.PageBodyActivated += value;
+        }
+        remove
+        {
+            _viewModel.PageBodyActivated -= value;
+        }
+    }
+
+    public event Action<IWorksheetPageSection, Rect> RequestScrollTo
+    {
+        add
+        {
+            _viewModel.RequestScrollTo += value;
+        }
+        remove
+        {
+            _viewModel.RequestScrollTo -= value;
+        }
+    }
+
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    static WorksheetPageControl()
+    {
+        LabeledIdFormatProperty = AttachedProperties.LabeledIdFormatProperty.AddOwner(typeof(WorksheetPageControl), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.Inherits, HandleLabelIdChanged));
+    }
+
+    public WorksheetPageControl()
+        : this(null)
+    {
+    }
+
+    public WorksheetPageControl(Size? gridCellSize, bool isPrinting = false)
+    {
+        InitializeComponent();
+        _viewModel = new WorksheetPageViewModel(gridCellSize, isPrinting);
+        MathFormatDobjController mathFormatDobjController = new MathFormatDobjController((DependencyObject)PageBody);
+        MathFormatDobjController mathFormat = new MathFormatDobjController(this);
+        mathFormatDobjController.SetPropertiesFrom(mathFormat);
+        ((DependencyObject)PageBody).SetValue(LabeledIdFormatProperty, GetValue(LabeledIdFormatProperty));
+        DataContext = _viewModel;
+        RequestBringIntoView += _viewModel.OnRequestBringIntoView;
+    }
+
     public void AddItemAtLocation(IWhiteboardItem item, Point location)
     {
         _viewModel.AddItemAtLocation(item, location);
@@ -165,5 +225,33 @@ public partial class WorksheetPageControl
         {
             ((DependencyObject)worksheetPageControl.PageBody).SetValue(e.Property, e.NewValue);
         }
+    }
+
+    public void Dispose()
+    {
+        NonOwnedWhiteboardItems.Clear();
+        RequestBringIntoView -= _viewModel.OnRequestBringIntoView;
+        _viewModel.Dispose();
+    }
+
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+        _contentLoaded = true;
+        Uri resourceLocator = new Uri("/Quire.Controls.Worksheet;component/worksheetpagecontrol.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
+    }
+
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    void IComponentConnector.Connect(int connectionId, object target)
+    {
+        _contentLoaded = true;
     }
 }

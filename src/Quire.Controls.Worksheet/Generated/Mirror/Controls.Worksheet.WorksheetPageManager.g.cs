@@ -11,32 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetPageManager, Ptc.Controls.Worksheet")]
 internal partial class WorksheetPageManager : global::Quire.Controls.Worksheet.IWorksheetPageManager, global::System.IDisposable
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.Core.WorksheetPageLayout _worksheetPageLayout;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.Worksheet.IWorksheetItemSplitter _worksheetItemSplitter;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Worksheet.DisposeStatus _disposeStatus;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Wpf.ObservableRangeCollection<global::Quire.Controls.Worksheet.IWorksheetPage> _pages;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.Worksheet.IWorksheetVisiblePages _worksheetVisiblePages;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Wpf.ObservableRangeCollection<global::Quire.Controls.Core.IWorksheetPageBreak> _pagebreaks;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.Controls.Worksheet.IWorksheetVisualHelper _worksheetVisualHelper;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Nullable<global::Quire.Wpf.Printing.PageIndexRange> _pageRangeOnPrePrint;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action ContentActivated;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> ItemSplit;
-    [global::Quire.Mirror.MirrorStub]
-    public WorksheetPageManager() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void AddItemToAppropriatePage(global::Quire.Controls.Core.IWhiteboardItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void SplitItemIfNeededAndRemoveEmptyPages(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point itemWorksheetLocation, long stamp) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private bool ItemSplitIsNeeded(global::Quire.Controls.Core.IWhiteboardItem item, out int itemPageIndex, out global::System.Windows.Rect itemBounds) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
