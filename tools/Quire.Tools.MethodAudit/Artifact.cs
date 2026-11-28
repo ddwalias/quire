@@ -83,6 +83,31 @@ sealed class Artifact
         return keys.Length == 1 ? keys[0] : throw new BadImageFormatException($"Ambiguous method metadata: {raw.Owner}::{raw.Key}");
     }
 
+    /// <summary>The key of a private method that implements exactly one interface member, named by that member through its
+    /// MethodImpl whatever the method itself is called (Mathcad's obfuscated d, g, ...); null for any other method.</summary>
+    public string? ImplementationKey(RawMethod raw, Func<TypeSig, TypeSig>? map = null)
+    {
+        var type = (typesByName ??= Model.Types.ToLookup(t => t.FullName))[raw.Owner].Single();
+        var keys = type.Methods.Concat(type.Properties.SelectMany(p => new[] { p.Getter, p.Setter }))
+            .Concat(type.Events.SelectMany(e => new[] { e.Adder, e.Remover })).OfType<MethodModel>()
+            .Where(m => Signatures.Method(m.Name, m.GenericParams.Length, m.Params.Select(p => p.Type), m.Return, m.Static) == raw.Key)
+            .Where(m => m.Access == Access.Private && m.Implements.Length == 1)
+            .Select(m => Signatures.Method(Canonical.MethodName(m, map, type, byImplementation: true), m.GenericParams.Length,
+                m.Params.Select(p => map == null ? p.Type : map(p.Type)), map == null ? m.Return : map(m.Return), m.Static))
+            .Distinct().ToArray();
+        return keys.Length == 1 ? keys[0] : null;
+    }
+
+    /// <summary>The interface members a method implements through MethodImpl entries, as "Interface.member" (any access).</summary>
+    public string[] Implemented(RawMethod raw, Func<TypeSig, TypeSig>? map = null)
+    {
+        var type = (typesByName ??= Model.Types.ToLookup(t => t.FullName))[raw.Owner].Single();
+        return [.. type.Methods.Concat(type.Properties.SelectMany(p => new[] { p.Getter, p.Setter }))
+            .Concat(type.Events.SelectMany(e => new[] { e.Adder, e.Remover })).OfType<MethodModel>()
+            .Where(m => Signatures.Method(m.Name, m.GenericParams.Length, m.Params.Select(p => p.Type), m.Return, m.Static) == raw.Key)
+            .SelectMany(m => m.Implements).Select(i => $"{Canonical.Write(map == null ? i.Interface : map(i.Interface))}.{i.Method}").Distinct()];
+    }
+
     public AssemblyModel Model { get; }
     public string Name => Model.Name;
     public string Hash { get; }

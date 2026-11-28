@@ -461,6 +461,17 @@ foreach (var artifact in closure.Values)
         fieldRenames[(artifact.Name, type, field)] = mathcadField;
     }
 var originalKeys = new Dictionary<(Artifact Artifact, int Token), string>();
+// An explicit interface implementation pairs with the original's method that implements the same interface member
+// through MethodImpl, whatever that method is called: Mathcad's are obfuscated private methods (d, g, ...). Name pairing
+// comes first; this is only for a Quire explicit implementation that no method of the original matches by name.
+var implementationKeys = new Dictionary<(Artifact Artifact, int Token), string?>();
+string? ImplementationKey(Artifact artifact, RawMethod raw)
+{
+    if (implementationKeys.TryGetValue((artifact, raw.Token), out var key)) return key;
+    try { key = artifact.ImplementationKey(raw, Corlib); }
+    catch (BadImageFormatException) { key = null; }
+    return implementationKeys[(artifact, raw.Token)] = key;
+}
 string OriginalKey(Artifact artifact, RawMethod raw)
 {
     if (originalKeys.TryGetValue((artifact, raw.Token), out var key)) return key;
@@ -571,8 +582,10 @@ foreach (var artifact in quire)
         {
             // The method's key is the same for every original candidate: compute it once, not per candidate.
             var key = ComparisonKey(method, true, type, generatedBindings.ContainsKey(artifact.Name) ? Corlib : null);
-            counterpart = Counterpart(raw, original, [.. Owned(original)[fields[0].Trim()].Where(m => OriginalKey(original, m) == key)],
-                ref problem);
+            var sameKey = Owned(original)[fields[0].Trim()].Where(m => OriginalKey(original, m) == key).ToList();
+            if (sameKey.Count == 0 && method.Access == Access.Private && method.Implements.Length == 1)
+                sameKey = [.. Owned(original)[fields[0].Trim()].Where(m => ImplementationKey(original, m) == key)];
+            counterpart = Counterpart(raw, original, sameKey, ref problem);
         }
         matched.Add((artifact, raw, type, method, original, counterpart, problem));
     }
@@ -681,6 +694,20 @@ string? PairingMiss(Artifact artifact, RawMethod raw, TypeModel? type, MethodMod
         mine = ComparisonKey(method, true, type);
         string name = KeyName(mine);
         sameName = [.. Owned(bound)[owner].Select(m => OriginalKey(bound, m)).Where(k => KeyName(k) == name)];
+    }
+    // An explicit implementation also pairs by the interface member it implements (the original's methods are obfuscated).
+    if (type != null && method is { Access: Access.Private, Implements.Length: 1 })
+    {
+        string member = KeyName(mine);
+        var implementers = Owned(mathcad)[owner].Select(m => (Raw: m, Implemented: mathcad.Implemented(m, Corlib)))
+            .Where(m => m.Implemented.Contains(member)).ToList();
+        if (implementers.Count == 0) return $"{mathcad.Name} {owner} has no method implementing {member}";
+        if (implementers.Any(m => m.Implemented.Length > 1))
+            return $"{mathcad.Name} {owner} implements {member} in a method with several MethodImpls: "
+                + string.Join(", ", implementers.Select(m => $"0x{m.Raw.Token:x8}"));
+        if (implementers.Count > 1)
+            return $"{implementers.Count} methods of {mathcad.Name} {owner} implement {member}: "
+                + string.Join(", ", implementers.Select(m => $"0x{m.Raw.Token:x8}"));
     }
     return sameName.Count == 0 ? $"{mathcad.Name} {owner} has no member named {KeyName(mine)}"
         : $"this member is {mine}; {mathcad.Name} {owner} has {string.Join(" | ", sameName.Take(3))}"
