@@ -273,10 +273,10 @@ public partial class RibbonBorder
 
     protected override Size ArrangeOverride(Size finalSize)
     {
-        Rect val = new Rect(finalSize);
+        Rect bounds = new Rect(finalSize);
         Thickness borderThickness = BorderThickness;
         Thickness lightBorderThickness = LightBorderThickness;
-        Rect r = LayoutHelpers.DeflateRect(val, borderThickness);
+        Rect r = LayoutHelpers.DeflateRect(bounds, borderThickness);
         r = LayoutHelpers.DeflateRect(r, lightBorderThickness);
         UIElement child = Child;
         if (child != null)
@@ -298,7 +298,7 @@ public partial class RibbonBorder
         _ = LightBorderBrush;
         if (!LayoutHelpers.IsZero(r.Width) && !LayoutHelpers.IsZero(r.Height) && !r.IsEmpty)
         {
-            Rect rect = LayoutHelpers.DeflateRect(val, borderThickness);
+            Rect rect = LayoutHelpers.DeflateRect(bounds, borderThickness);
             m_BackgroundGeometry = new StreamGeometry();
             using (StreamGeometryContext ctx = m_BackgroundGeometry.Open())
             {
@@ -310,15 +310,15 @@ public partial class RibbonBorder
         {
             m_BackgroundGeometry = null;
         }
-        if (!LayoutHelpers.IsZero(val.Width) && !LayoutHelpers.IsZero(val.Height) && !val.IsEmpty && !LayoutHelpers.IsEmpty(borderThickness))
+        if (!LayoutHelpers.IsZero(bounds.Width) && !LayoutHelpers.IsZero(bounds.Height) && !bounds.IsEmpty && !LayoutHelpers.IsEmpty(borderThickness))
         {
             m_BorderGeometryMouseOver = new StreamGeometry();
-            Rect val2 = val;
+            Rect borderRect = bounds;
             using (StreamGeometryContext ctx2 = m_BorderGeometryMouseOver.Open())
             {
-                LayoutHelpers.CreateGeometry(ctx2, val2, new LayoutHelpers.RadiusDescription(cornerRadius, borderThickness, isOutterBorder: true));
-                val2 = LayoutHelpers.DeflateRect(val2, borderThickness);
-                LayoutHelpers.CreateGeometry(ctx2, val2, new LayoutHelpers.RadiusDescription(cornerRadius, borderThickness, isOutterBorder: true));
+                LayoutHelpers.CreateGeometry(ctx2, borderRect, new LayoutHelpers.RadiusDescription(cornerRadius, borderThickness, isOutterBorder: true));
+                borderRect = LayoutHelpers.DeflateRect(borderRect, borderThickness);
+                LayoutHelpers.CreateGeometry(ctx2, borderRect, new LayoutHelpers.RadiusDescription(cornerRadius, borderThickness, isOutterBorder: true));
             }
             m_BorderGeometryMouseOver.Freeze();
             if (!LayoutHelpers.IsEmpty(lightBorderThickness))
@@ -326,42 +326,42 @@ public partial class RibbonBorder
                 m_LightBorderGeometryMouseOver = new StreamGeometry();
                 using (StreamGeometryContext ctx3 = m_LightBorderGeometryMouseOver.Open())
                 {
-                    LayoutHelpers.CreateGeometry(ctx3, val2, new LayoutHelpers.RadiusDescription(cornerRadius, lightBorderThickness, isOutterBorder: false));
-                    val2 = LayoutHelpers.DeflateRect(val2, lightBorderThickness);
-                    LayoutHelpers.CreateGeometry(ctx3, val2, new LayoutHelpers.RadiusDescription(cornerRadius, lightBorderThickness, isOutterBorder: true));
+                    LayoutHelpers.CreateGeometry(ctx3, borderRect, new LayoutHelpers.RadiusDescription(cornerRadius, lightBorderThickness, isOutterBorder: false));
+                    borderRect = LayoutHelpers.DeflateRect(borderRect, lightBorderThickness);
+                    LayoutHelpers.CreateGeometry(ctx3, borderRect, new LayoutHelpers.RadiusDescription(cornerRadius, lightBorderThickness, isOutterBorder: true));
                 }
                 m_LightBorderGeometryMouseOver.Freeze();
             }
-            val.Width--;
-            val.Height--;
-            val2 = val;
+            bounds.Width--;
+            bounds.Height--;
+            borderRect = bounds;
             m_BorderGeometry = new StreamGeometry();
             using (StreamGeometryContext ctx4 = m_BorderGeometry.Open())
             {
-                LayoutHelpers.CreateGeometry(ctx4, val2, new LayoutHelpers.RadiusDescription(cornerRadius, borderThickness, isOutterBorder: true));
-                val2 = LayoutHelpers.DeflateRect(val2, borderThickness);
-                LayoutHelpers.CreateGeometry(ctx4, val2, new LayoutHelpers.RadiusDescription(cornerRadius, borderThickness, isOutterBorder: true));
+                LayoutHelpers.CreateGeometry(ctx4, borderRect, new LayoutHelpers.RadiusDescription(cornerRadius, borderThickness, isOutterBorder: true));
+                borderRect = LayoutHelpers.DeflateRect(borderRect, borderThickness);
+                LayoutHelpers.CreateGeometry(ctx4, borderRect, new LayoutHelpers.RadiusDescription(cornerRadius, borderThickness, isOutterBorder: true));
             }
             m_BorderGeometry.Freeze();
             if (!LayoutHelpers.IsEmpty(lightBorderThickness))
             {
-                val2 = val;
+                borderRect = bounds;
                 if (InnerBorder)
                 {
-                    val2.Inflate(-1.0, -1.0);
+                    borderRect.Inflate(-1.0, -1.0);
                 }
                 else
                 {
-                    val2.X++;
-                    val2.Y++;
+                    borderRect.X++;
+                    borderRect.Y++;
                 }
                 m_LightBorderGeometry = new StreamGeometry();
                 cornerRadius = new CornerRadius(cornerRadius.TopLeft, cornerRadius.TopRight + 1.0, cornerRadius.BottomRight, cornerRadius.BottomLeft + 2.0);
                 using (StreamGeometryContext ctx5 = m_LightBorderGeometry.Open())
                 {
-                    LayoutHelpers.CreateGeometry(ctx5, val2, new LayoutHelpers.RadiusDescription(cornerRadius, lightBorderThickness, isOutterBorder: false));
-                    val2 = LayoutHelpers.DeflateRect(val2, lightBorderThickness);
-                    LayoutHelpers.CreateGeometry(ctx5, val2, new LayoutHelpers.RadiusDescription(cornerRadius, lightBorderThickness, isOutterBorder: true));
+                    LayoutHelpers.CreateGeometry(ctx5, borderRect, new LayoutHelpers.RadiusDescription(cornerRadius, lightBorderThickness, isOutterBorder: false));
+                    borderRect = LayoutHelpers.DeflateRect(borderRect, lightBorderThickness);
+                    LayoutHelpers.CreateGeometry(ctx5, borderRect, new LayoutHelpers.RadiusDescription(cornerRadius, lightBorderThickness, isOutterBorder: true));
                 }
                 m_LightBorderGeometry.Freeze();
             }

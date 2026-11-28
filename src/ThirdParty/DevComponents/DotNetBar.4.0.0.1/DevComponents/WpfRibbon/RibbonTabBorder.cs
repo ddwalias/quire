@@ -239,9 +239,9 @@ public partial class RibbonTabBorder
         m_BackgroundGeometry = null;
         m_BorderGeometry = null;
         m_BorderInnerGeometry = null;
-        Rect val = new Rect(finalSize);
-        val.Inflate((double)(-m_CornerSize), 0.0);
-        if (LayoutHelpers.IsZero(finalSize.Width) || LayoutHelpers.IsZero(finalSize.Height) || LayoutHelpers.GreaterThan(0.0, val.Width))
+        Rect bounds = new Rect(finalSize);
+        bounds.Inflate((double)(-m_CornerSize), 0.0);
+        if (LayoutHelpers.IsZero(finalSize.Width) || LayoutHelpers.IsZero(finalSize.Height) || LayoutHelpers.GreaterThan(0.0, bounds.Width))
         {
             return finalSize;
         }
@@ -249,70 +249,70 @@ public partial class RibbonTabBorder
         m_SelectedBackgroundGeometry = new StreamGeometry();
         using (StreamGeometryContext ctx = m_SelectedBackgroundGeometry.Open())
         {
-            Rect innerRect = GetInnerRect(val);
+            Rect innerRect = GetInnerRect(bounds);
             CreateTabGeometry(ctx, innerRect, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: false), isBorder: false);
         }
         m_SelectedBorderGeometry = new StreamGeometry();
         using (StreamGeometryContext ctx2 = m_SelectedBorderGeometry.Open())
         {
-            CreateTabGeometry(ctx2, val, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
-            Rect innerRect2 = GetInnerRect(val);
+            CreateTabGeometry(ctx2, bounds, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
+            Rect innerRect2 = GetInnerRect(bounds);
             CreateTabGeometry(ctx2, innerRect2, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
         }
         m_SelectedBorderInnerGeometry = new StreamGeometry();
         using (StreamGeometryContext ctx3 = m_SelectedBorderInnerGeometry.Open())
         {
-            Rect val2 = val;
-            val2.Inflate(-1.0, -1.0);
-            CreateTabGeometry(ctx3, val2, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
-            Rect innerRect3 = GetInnerRect(val2);
+            Rect borderRect = bounds;
+            borderRect.Inflate(-1.0, -1.0);
+            CreateTabGeometry(ctx3, borderRect, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
+            Rect innerRect3 = GetInnerRect(borderRect);
             CreateTabGeometry(ctx3, innerRect3, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
         }
         rad = new CornerRadius(m_CornerSize, m_CornerSize, 0.0, 0.0);
         m_BackgroundGeometry = new StreamGeometry();
         using (StreamGeometryContext ctx4 = m_BackgroundGeometry.Open())
         {
-            Rect innerRect4 = GetInnerRect(val);
+            Rect innerRect4 = GetInnerRect(bounds);
             CreateTabGeometry(ctx4, innerRect4, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: false), isBorder: false);
         }
         m_BorderGeometry = new StreamGeometry();
         using (StreamGeometryContext ctx5 = m_BorderGeometry.Open())
         {
-            CreateTabGeometry(ctx5, val, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
-            Rect innerRect5 = GetInnerRect(val);
+            CreateTabGeometry(ctx5, bounds, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
+            Rect innerRect5 = GetInnerRect(bounds);
             CreateTabGeometry(ctx5, innerRect5, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
         }
         m_BorderOuterGeometry = new StreamGeometry();
         using (StreamGeometryContext ctx6 = m_BorderOuterGeometry.Open())
         {
-            Rect val3 = val;
-            val3.Inflate(1.0, 0.0);
-            CreateTabGeometry(ctx6, val3, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
-            Rect innerRect6 = GetInnerRect(val3);
+            Rect innerRect = bounds;
+            innerRect.Inflate(1.0, 0.0);
+            CreateTabGeometry(ctx6, innerRect, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
+            Rect innerRect6 = GetInnerRect(innerRect);
             CreateTabGeometry(ctx6, innerRect6, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
         }
         m_BorderInnerGeometry = new StreamGeometry();
         using (StreamGeometryContext ctx7 = m_BorderInnerGeometry.Open())
         {
-            Rect val4 = val;
-            val4.Inflate(-1.0, -1.0);
-            CreateTabGeometry(ctx7, val4, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
-            Rect innerRect7 = GetInnerRect(val4);
+            Rect outerRect = bounds;
+            outerRect.Inflate(-1.0, -1.0);
+            CreateTabGeometry(ctx7, outerRect, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
+            Rect innerRect7 = GetInnerRect(outerRect);
             CreateTabGeometry(ctx7, innerRect7, new LayoutHelpers.RadiusDescription(rad, new Thickness(1.0), isOutterBorder: true), isBorder: false);
         }
         UIElement child = Child;
         if (child != null)
         {
-            val.Inflate(-2.0, (double)(-m_CornerSize));
+            bounds.Inflate(-2.0, (double)(-m_CornerSize));
             _ = Padding;
             Size desiredSize = child.DesiredSize;
-            if (LayoutHelpers.GreaterThan(val.Width, desiredSize.Width))
+            if (LayoutHelpers.GreaterThan(bounds.Width, desiredSize.Width))
             {
-                double num = (val.Width - desiredSize.Width) / 2.0;
-                val.X += num;
-                val.Width = desiredSize.Width;
+                double num = (bounds.Width - desiredSize.Width) / 2.0;
+                bounds.X += num;
+                bounds.Width = desiredSize.Width;
             }
-            child.Arrange(val);
+            child.Arrange(bounds);
         }
         return finalSize;
     }

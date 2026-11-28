@@ -11,26 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.PaneItem, DevComponents.WpfRibbon")]
 public partial class PaneItem : global::System.Windows.Controls.HeaderedContentControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool _ToolTipSet;
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseLeftButtonUp(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseLeftButtonUp(e);
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnIsSelectedChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void VisibilityChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ImageSourceChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.Image LoadImage(string imageSource) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnContentChanged(object oldContent, object newContent) => base.OnContentChanged(oldContent, newContent);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnHeaderChanged(object oldHeader, object newHeader) => base.OnHeaderChanged(oldHeader, newHeader);
-    [global::Quire.Mirror.MirrorStub]
-    public bool FocusContent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnGotKeyboardFocus(global::System.Windows.Input.KeyboardFocusChangedEventArgs e) => base.OnGotKeyboardFocus(e);
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateToolTip() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
