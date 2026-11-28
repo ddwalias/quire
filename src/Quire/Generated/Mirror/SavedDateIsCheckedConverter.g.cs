@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.SavedDateIsCheckedConverter, MathcadPrime")]
 public partial class SavedDateIsCheckedConverter : global::System.Windows.Data.IValueConverter
 {
-    [global::Quire.Mirror.MirrorStub]
-    public SavedDateIsCheckedConverter() { }
 }

@@ -5,6 +5,7 @@ namespace Quire;
 
 public partial class DebugPropertyWindow
 {
+    private bool _contentLoaded;
     public DebugPropertyWindow()
     {
         InitializeComponent();

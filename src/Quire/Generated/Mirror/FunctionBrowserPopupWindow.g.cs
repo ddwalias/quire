@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.FunctionBrowserPopupWindow, MathcadPrime")]
 public partial class FunctionBrowserPopupWindow : global::System.Windows.Controls.Primitives.Popup, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
 }

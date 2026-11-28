@@ -4,6 +4,8 @@ namespace Quire.License;
 
 public partial class LicenseError
 {
+    internal global::System.Windows.Controls.StackPanel buttonPanel;
+    private bool _contentLoaded;
     public LicenseError()
     {
         InitializeComponent();
@@ -45,6 +47,7 @@ public partial class LicenseError
 
 public partial class LicenseMessageDictionary
 {
+    private bool _contentLoaded;
     public LicenseMessageDictionary()
     {
         InitializeComponent();

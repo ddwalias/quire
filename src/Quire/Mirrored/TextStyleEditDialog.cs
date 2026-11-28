@@ -32,19 +32,19 @@ public partial class TextStyleEditDialog
 
     internal global::Quire.Controls.ColorPicker HighlightColorPicker;
 
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_ToggleNumbering;
+    internal global::DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_ToggleNumbering;
 
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_IncreaseIndentation;
+    internal global::DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_IncreaseIndentation;
 
-    internal global::Fluent.Button Part_TextAndRegionFormatRibbonBar_DecreaseIndentation;
+    internal global::DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_DecreaseIndentation;
 
-    internal global::Fluent.Button AlignLeft;
+    internal global::DevComponents.WpfRibbon.ButtonEx AlignLeft;
 
-    internal global::Fluent.Button AlignCenter;
+    internal global::DevComponents.WpfRibbon.ButtonEx AlignCenter;
 
-    internal global::Fluent.Button AlignRight;
+    internal global::DevComponents.WpfRibbon.ButtonEx AlignRight;
 
-    internal global::Fluent.Button AlignJustify;
+    internal global::DevComponents.WpfRibbon.ButtonEx AlignJustify;
 
     internal RichTextBox MyRichTextBox;
 
@@ -119,13 +119,21 @@ public partial class TextStyleEditDialog
         DialogResult = true;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad compares the font size against int constant 999, Quire TextStyleEditDialogViewModel.FontSize is double?")]
-    private void IncreaseFontSize(object sender, RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void IncreaseFontSize(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.FontSize < 999)
+        {
+            ViewModel.FontSize = ViewModel.FontSize.GetValueOrDefault() + 1.0;
+        }
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad uses int constants for the font size, Quire TextStyleEditDialogViewModel.FontSize is double?")]
-    private void DecreaseFontSize(object sender, RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DecreaseFontSize(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.FontSize > 1)
+        {
+            ViewModel.FontSize--;
+        }
+    }
 
     private void IncreaseIndentation(object sender, RoutedEventArgs e)
     {
@@ -175,7 +183,69 @@ public partial class TextStyleEditDialog
         return Delegate.CreateDelegate(delegateType, this, handler);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Quire ribbon buttons are Fluent.Button, Mathcad uses DevComponents ButtonEx/ButtonDropDown")]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                _this = (TextStyleEditDialog)target;
+                return;
+            case 2:
+                _tbName = (TextBox)target;
+                return;
+            case 3:
+                _cbFontFamily = (FontFamilyComboBox)target;
+                return;
+            case 4:
+                fontSizeDropDown = (FontSizeComboBox)target;
+                return;
+            case 5:
+                FontColorPicker = (global::Quire.Controls.ColorPicker)target;
+                return;
+            case 6:
+                HighlightColorPicker = (global::Quire.Controls.ColorPicker)target;
+                return;
+            case 7:
+                ((global::DevComponents.WpfRibbon.ButtonEx)target).Click += IncreaseFontSize;
+                return;
+            case 8:
+                ((global::DevComponents.WpfRibbon.ButtonEx)target).Click += DecreaseFontSize;
+                return;
+            case 9:
+                Part_TextAndRegionFormatRibbonBar_ToggleNumbering = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                return;
+            case 10:
+                Part_TextAndRegionFormatRibbonBar_IncreaseIndentation = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                Part_TextAndRegionFormatRibbonBar_IncreaseIndentation.Click += IncreaseIndentation;
+                return;
+            case 11:
+                Part_TextAndRegionFormatRibbonBar_DecreaseIndentation = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                Part_TextAndRegionFormatRibbonBar_DecreaseIndentation.Click += DecreaseIndentation;
+                return;
+            case 12:
+                AlignLeft = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                return;
+            case 13:
+                AlignCenter = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                return;
+            case 14:
+                AlignRight = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                return;
+            case 15:
+                AlignJustify = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                return;
+            case 16:
+                MyRichTextBox = (RichTextBox)target;
+                return;
+            case 17:
+                OkButton = (Button)target;
+                OkButton.Click += OnOkButtonClick;
+                return;
+        }
+
+        _contentLoaded = true;
+    }
 }

@@ -11,8 +11,4 @@ namespace Quire.License;
 [global::Quire.Mirror.MirrorOf("Spirit.License.LicenseError, MathcadPrime")]
 public partial class LicenseError : global::System.Windows.Controls.UserControl, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.StackPanel buttonPanel;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
 }

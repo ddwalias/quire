@@ -8,6 +8,12 @@ namespace Quire;
 
 public partial class DimensionEditDialogViewModel
 {
+    private global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<global::Quire.Calculation.Core.UnitDescriptor>> _categories;
+    private global::System.Collections.Generic.List<string> _dimensionDataSource;
+    private bool _isCustomDataChanged;
+    private string _dimensionSelectedItem;
+    private global::Quire.Calculation.Core.UnitDescriptor _unitSelectedItem;
+    private global::Quire.Calculation.Core.UnitSystems _unitSystem;
     public DimensionEditDialogViewModel(UnitSystems unitSystem, DialogAction? action, Dictionary<string, List<UnitDescriptor>> categories, List<string> dimensionDataSource, string dimensionSelectedItem, UnitDescriptor unitSelectedItem)
     {
         _categories = categories;

@@ -11,8 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.AboutWindow, MathcadPrime")]
 public partial class AboutWindow : global::System.Windows.Window, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.AboutWindow _this;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
 }

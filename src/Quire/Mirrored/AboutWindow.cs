@@ -7,6 +7,8 @@ namespace Quire;
 
 public partial class AboutWindow
 {
+    internal global::Quire.AboutWindow _this;
+    private bool _contentLoaded;
     private readonly global::Quire.SpiritMainWindow _spiritMainWindow;
 
     public AboutWindow(global::Quire.SpiritMainWindow owner)

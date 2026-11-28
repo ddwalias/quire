@@ -11,8 +11,4 @@ namespace Quire.MessageBoxes;
 [global::Quire.Mirror.MirrorOf("Spirit.MessageBoxes.DialogWithOptions, MathcadPrime")]
 public partial class DialogWithOptions : global::Quire.Controls.Core.Dialogs.MessageDialogBase<int>, global::System.Windows.Markup.IComponentConnector, global::System.Windows.Markup.IStyleConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.ItemsControl _buttons;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
 }

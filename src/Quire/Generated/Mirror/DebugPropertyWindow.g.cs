@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.DebugPropertyWindow, MathcadPrime")]
 public partial class DebugPropertyWindow : global::System.Windows.Window, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
 }

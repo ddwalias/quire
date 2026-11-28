@@ -4,6 +4,8 @@ namespace Quire.License.ViewModel;
 
 public partial class LicenseErrorViewModel
 {
+    private readonly global::Quire.License.ILicenseManager _licenseManager;
+    private global::System.Windows.Input.ICommand _activateLicenseCommand;
     public static string UpgradeLicenseSiteUrl
     {
         get

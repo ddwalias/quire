@@ -15,6 +15,13 @@ namespace Quire.Freemium;
 
 public partial class FreemiumAboutBox
 {
+    private readonly global::System.Windows.ResourceDictionary _aboutCategoryTitleResourceDictionary;
+    private readonly global::System.Windows.ResourceDictionary _premiumBenefitsResourceDictionary;
+    private readonly global::System.Windows.ResourceDictionary _helpLinkResourceDictionary;
+    internal global::System.Windows.Controls.ScrollViewer benefitTextScrollViewer;
+    internal global::System.Windows.Controls.TextBlock benefitTextBlock;
+    internal global::System.Windows.Controls.StackPanel vCardDisplay;
+    private bool _contentLoaded;
     public static readonly DependencyProperty AboutCategoryTitleProperty = DependencyProperty.Register("AboutCategoryTitle", typeof(string), typeof(FreemiumAboutBox), new UIPropertyMetadata((object)null));
     public static readonly DependencyProperty BenefitTextProperty = DependencyProperty.Register("BenefitText", typeof(string), typeof(FreemiumAboutBox), new UIPropertyMetadata(null, OnBenefitTextChanged));
 

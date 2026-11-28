@@ -5,6 +5,7 @@ namespace Quire;
 
 public partial class FunctionBrowserPopupWindow
 {
+    private bool _contentLoaded;
     public FunctionBrowserPopupWindow()
     {
         InitializeComponent();

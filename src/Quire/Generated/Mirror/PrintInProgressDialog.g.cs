@@ -11,16 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.PrintInProgressDialog, MathcadPrime")]
 public partial class PrintInProgressDialog : global::System.Windows.Window, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool _dontBotherMeAgain;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.TextBlock textBox1;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.CheckBox DontBotherCheckBox;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.Button OkButton;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.Button CancelButton;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
 }

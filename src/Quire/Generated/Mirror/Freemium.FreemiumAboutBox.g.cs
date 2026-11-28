@@ -12,19 +12,5 @@ namespace Quire.Freemium;
 public partial class FreemiumAboutBox : global::Quire.Wpf.WindowLocatedRelativelyToPositionProvider, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.ResourceDictionary _aboutCategoryTitleResourceDictionary;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.ResourceDictionary _premiumBenefitsResourceDictionary;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.ResourceDictionary _helpLinkResourceDictionary;
-    [global::Quire.Mirror.MirrorStub]
     private static global::Quire.Freemium.FreemiumAboutBox _instance;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.ScrollViewer benefitTextScrollViewer;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.TextBlock benefitTextBlock;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.StackPanel vCardDisplay;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
 }

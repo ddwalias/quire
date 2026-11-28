@@ -11,6 +11,4 @@ namespace Quire.License;
 [global::Quire.Mirror.MirrorOf("Spirit.License.LicenseMessageDictionary, MathcadPrime")]
 public partial class LicenseMessageDictionary : global::System.Windows.ResourceDictionary, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
 }

@@ -14,6 +14,12 @@ namespace Quire.MessageBoxes;
 
 public partial class MessageDialogWithOptions
 {
+    private global::System.Windows.Controls.Image _image;
+    private global::System.Windows.Controls.TextBlock _message;
+    private global::System.Windows.Controls.StackPanel _checkBoxesPanel;
+    private global::System.Windows.Controls.ItemsControl _checkBoxesItems;
+    private global::System.Windows.Controls.ItemsControl _buttons;
+    private bool _contentLoaded;
     protected override TextBlock Message => _message;
 
     protected override Image Image => _image;

@@ -11,10 +11,6 @@ namespace Quire.License.ViewModel;
 [global::Quire.Mirror.MirrorOf("Spirit.License.ViewModel.LicenseErrorViewModel, MathcadPrime")]
 public partial class LicenseErrorViewModel : global::Quire.Controls.Core.ViewModelBase
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.License.ILicenseManager _licenseManager;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Input.ICommand _activateLicenseCommand;
     [global::Quire.Mirror.MirrorOf("Spirit.License.ViewModel.LicenseErrorViewModel+PropertyNames, MathcadPrime")]
     public static partial class PropertyNames
     {

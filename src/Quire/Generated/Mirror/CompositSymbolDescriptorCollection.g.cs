@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.CompositSymbolDescriptorCollection, MathcadPrime")]
 internal partial class CompositSymbolDescriptorCollection : global::System.Collections.IEnumerable
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Collections.IEnumerator GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

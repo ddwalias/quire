@@ -8,6 +8,12 @@ namespace Quire;
 
 public partial class PrintInProgressDialog
 {
+    private bool _dontBotherMeAgain;
+    internal global::System.Windows.Controls.TextBlock textBox1;
+    internal global::System.Windows.Controls.CheckBox DontBotherCheckBox;
+    internal global::System.Windows.Controls.Button OkButton;
+    internal global::System.Windows.Controls.Button CancelButton;
+    private bool _contentLoaded;
     public bool DontBotherMeAgain
     {
         get => _dontBotherMeAgain;

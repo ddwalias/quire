@@ -12,6 +12,8 @@ namespace Quire.MessageBoxes;
 
 public partial class DialogWithOptions
 {
+    private global::System.Windows.Controls.ItemsControl _buttons;
+    private bool _contentLoaded;
     protected override TextBlock Message => null;
 
     protected override Image Image => null;
