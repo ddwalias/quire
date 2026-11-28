@@ -76,8 +76,81 @@ public partial class ParsedSExpressionToInlineTransform
         return d(parsed);
     }
 
+    public const string ComplexIdentifierAtom = "@ID";
+
+    [MirrorName("a")]
+    private readonly global::System.Collections.Generic.Dictionary<string, global::System.Func<global::System.Windows.Documents.Inline>> a__ = a();
+
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    private static global::System.Collections.Generic.Dictionary<string, global::System.Func<global::System.Windows.Documents.Inline>> a()
+    {
+        return new global::System.Collections.Generic.Dictionary<string, global::System.Func<global::System.Windows.Documents.Inline>>
+        {
+            { "@BOLD", a_.b_ ?? (a_.b_ = new global::System.Func<global::System.Windows.Documents.Inline>(a_.a__.e)) },
+            { "@ITALIC", a_.c_ ?? (a_.c_ = new global::System.Func<global::System.Windows.Documents.Inline>(a_.a__.d)) },
+            { "@UNDERLINE", a_.d_ ?? (a_.d_ = new global::System.Func<global::System.Windows.Documents.Inline>(a_.a__.c)) },
+            { "@SUB", a_.e_ ?? (a_.e_ = new global::System.Func<global::System.Windows.Documents.Inline>(a_.a__.b)) },
+            { "@RUN", a_.f ?? (a_.f = new global::System.Func<global::System.Windows.Documents.Inline>(a_.a__.a)) }
+        };
+    }
+
+    private global::System.Windows.Documents.Inline a(ParsedSExpression parsed)
+    {
+        global::System.Collections.Generic.List<ParsedSExpression> items = parsed.SExpList;
+        if (items.Count == 1)
+        {
+            return c(items[0]);
+        }
+        ParsedSExpression first = items[0];
+        if (first.HasList)
+        {
+            throw new InvalidSExpression(string.Format("MathNode s-expressions must have a value not a list as the 1st atom of a multi-atom list: {0}", SExpressionParser.UnParse(parsed)));
+        }
+        string value = first.Value;
+        if (!a__.ContainsKey(value))
+        {
+            throw new InvalidSExpression(string.Format("Unknown operator name in s-expression: {0}", SExpressionParser.UnParse(parsed)));
+        }
+        global::System.Windows.Documents.Inline inline = a__[value]();
+        if (!(inline is global::System.Windows.Documents.Span span))
+        {
+            if (items.Count > 2 || items[1].HasList)
+            {
+                throw new InvalidSExpression(string.Format("Could not create inline for s-expression, too many children: {0}", SExpressionParser.UnParse(parsed)));
+            }
+            global::System.Windows.Documents.Run run = (global::System.Windows.Documents.Run)inline;
+            run.Text = items[1].Value;
+            return run;
+        }
+        global::System.Collections.Generic.IList<global::System.Windows.Documents.Inline> range = a(items.GetRange(1, items.Count - 1));
+        span.Inlines.AddRange(range);
+        return span;
+    }
+
     partial class a_
     {
+        [MirrorName("a")]
+        public static readonly a_ a__;
+
+        [MirrorName("b")]
+        public static global::System.Func<global::System.Windows.Documents.Inline> b_;
+
+        [MirrorName("c")]
+        public static global::System.Func<global::System.Windows.Documents.Inline> c_;
+
+        [MirrorName("d")]
+        public static global::System.Func<global::System.Windows.Documents.Inline> d_;
+
+        [MirrorName("e")]
+        public static global::System.Func<global::System.Windows.Documents.Inline> e_;
+
+        public static global::System.Func<global::System.Windows.Documents.Inline> f;
+
+        static a_()
+        {
+            a__ = new a_();
+        }
+
         [MirrorVerified("Release IL")]
         public a_() { }
     }
