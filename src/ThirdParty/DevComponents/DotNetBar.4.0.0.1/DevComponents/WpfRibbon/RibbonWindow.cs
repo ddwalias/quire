@@ -332,7 +332,7 @@ public partial class RibbonWindow
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("handle local scheduling differs from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad emits callvirt on new WindowInteropHelper(this).Handle with no helper local slot; Roslyn emits call")]
     private void UpdateWindowStyle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void UpdateRegion(bool redraw)
@@ -370,11 +370,11 @@ public partial class RibbonWindow
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("branch layout differs from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad starts with a discarded ldarg/ldc 533 pop pop; no source form reproduces it")]
     private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("local scheduling differs from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad evaluates the chained rgrc1 = rgrc0 = value right side before the struct address; Roslyn loads the address first")]
     private nint WmNcCalcSize(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual Rect GetGlassClientRectangle(Rect r)

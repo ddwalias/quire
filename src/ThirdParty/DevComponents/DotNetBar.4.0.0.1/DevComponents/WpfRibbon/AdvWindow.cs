@@ -353,9 +353,25 @@ public partial class AdvWindow
         UpdateWindowStyle();
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("handle local scheduling differs from Mathcad")]
-    private void UpdateWindowStyle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void UpdateWindowStyle()
+    {
+        if (!_SourceInitialized)
+        {
+            return;
+        }
+        if (WindowStyle != WindowStyle.None)
+        {
+            WindowStyle = WindowStyle.None;
+        }
+        WindowInteropHelper helper = new WindowInteropHelper(this);
+        nint handle = helper.Handle;
+        HwndSource.FromHwnd(handle).CompositionTarget.BackgroundColor = Colors.Black;
+        int windowLong = WinApi.GetWindowLong(handle, -16);
+        windowLong &= ~(windowLong & 0x40000);
+        WinApi.SetWindowLong(handle, -16, windowLong);
+        WinApi.SetWindowPos(handle, IntPtr.Zero, 0, 0, 0, 0, 39);
+        UpdateRegion(redraw: false);
+    }
 
     private void UpdateRegion(bool redraw)
     {
@@ -392,7 +408,7 @@ public partial class AdvWindow
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("handle kept on stack across branches in Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad body is 4 instructions longer in the rounded-region block; cause not found")]
     private void UpdateRegion(bool redraw, int width, int height) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)

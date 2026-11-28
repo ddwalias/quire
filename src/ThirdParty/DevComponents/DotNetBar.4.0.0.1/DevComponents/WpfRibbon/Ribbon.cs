@@ -1043,7 +1043,7 @@ public partial class Ribbon
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("branch width differs by one byte from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad has one instruction fewer in the early-return paths; source form not found")]
     private int GetRibbonTabIndex(int start, int direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static void WindowBorderThicknessChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -1273,7 +1273,7 @@ public partial class Ribbon
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the unnormalized !AutoExpand conditional")]
+    [global::Quire.Mirror.MirrorBlocked("Roslyn normalizes the !AutoExpand conditional to AutoExpand ? a : b; Mathcad keeps the negated brtrue layout")]
     private void SetupCustomizeContextMenu(ContextMenu cm, FrameworkElement elem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public bool IsElementOnQat(FrameworkElement elem)
@@ -1382,12 +1382,33 @@ public partial class Ribbon
     private string GetQatLayoutDescription() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad emits ?? throw without the pop Roslyn adds")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad has one fewer local slot before the out-var parentTab; cause not found")]
     private void SetQatLayoutDescription(string layoutDesc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad returns through a local")]
-    private FrameworkElement FindControlByName(string name) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private FrameworkElement FindControlByName(string name)
+    {
+        FrameworkElement frameworkElement = null;
+        if (ApplicationMenu is ApplicationMenu)
+        {
+            frameworkElement = Utility.FindByName(((ItemsControl)ApplicationMenu).Items, name);
+            if (frameworkElement != null)
+            {
+                return frameworkElement;
+            }
+            frameworkElement = Utility.FindByName(((ApplicationMenu)ApplicationMenu).AppItems, name);
+            if (frameworkElement != null)
+            {
+                return frameworkElement;
+            }
+            frameworkElement = Utility.FindByName(((ApplicationMenu)ApplicationMenu).MruItems, name);
+            if (frameworkElement != null)
+            {
+                return frameworkElement;
+            }
+        }
+        frameworkElement = Utility.FindByName(Items, name);
+        return frameworkElement;
+    }
 
     private RibbonBar GetRibbonBar(string name, out RibbonTab parentTab)
     {
@@ -1411,7 +1432,7 @@ public partial class Ribbon
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad does not stack-schedule the ItemCopy local")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores and reloads the ItemCopy local where Roslyn emits dup")]
     public object CreateQatItemCopy(object element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void AddToQat(object element)
@@ -1624,9 +1645,53 @@ public partial class Ribbon
         return false;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("branch layout differs from Mathcad")]
-    protected override void OnKeyDown(KeyEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!e.Handled)
+        {
+            if (Keyboard.FocusedElement is RibbonTab)
+            {
+                if (e.Key == Key.Down)
+                {
+                    if (SelectedContent != null && SelectedContent is RibbonBarPanel)
+                    {
+                        RibbonBarPanel ribbonBarPanel = (RibbonBarPanel)SelectedContent;
+                        e.Handled = ribbonBarPanel.FocusFirstRibbonBar();
+                        ShowKeyTips = false;
+                    }
+                }
+                else if (e.Key == Key.Up && QuickAccessToolbar is ItemsControl)
+                {
+                    e.Handled = FocusHelpers.FocusFirstChild(QuickAccessToolbar as ItemsControl);
+                    ShowKeyTips = false;
+                }
+            }
+            if (e.Key == Key.Left || e.Key == Key.Right || e.Key == Key.Up || e.Key == Key.Tab || e.Key == Key.Back)
+            {
+                ShowKeyTips = false;
+            }
+            if (e.Key == Key.Escape)
+            {
+                if (m_KeyTipsAdorner != null && m_KeyTipsAdorner.ContextObject != null && SelectedItem is RibbonTab)
+                {
+                    m_KeyTipsAdorner.ContextObject = null;
+                    m_KeyTipsAdorner.KeyTipsStack = "";
+                    ((RibbonTab)SelectedItem).Focus();
+                    e.Handled = true;
+                }
+                else
+                {
+                    RestorePreviousFocus();
+                    e.Handled = true;
+                }
+                if (IsMinimized && IsRibbonMenuOpen)
+                {
+                    IsRibbonMenuOpen = false;
+                }
+            }
+        }
+    }
 
     protected override void OnTextInput(TextCompositionEventArgs e)
     {
@@ -1679,9 +1744,29 @@ public partial class Ribbon
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("local order differs from Mathcad")]
-    private bool ContainsElement(IInputElement elem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool ContainsElement(IInputElement elem)
+    {
+        if (elem == this)
+        {
+            return true;
+        }
+        DependencyObject parent;
+        MenuItem menuItem = elem as MenuItem;
+        while (menuItem != null)
+        {
+            parent = menuItem.Parent;
+            if (parent == null)
+            {
+                parent = ItemsControl.ItemsControlFromItemContainer(menuItem);
+            }
+            if (parent == this)
+            {
+                return true;
+            }
+            menuItem = parent as MenuItem;
+        }
+        return false;
+    }
 
     protected override void OnIsKeyboardFocusWithinChanged(DependencyPropertyChangedEventArgs e)
     {
@@ -1731,9 +1816,38 @@ public partial class Ribbon
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("branch layout differs from Mathcad")]
-    private void InternalPostProcessInput(object sender, ProcessInputEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void InternalPostProcessInput(object sender, ProcessInputEventArgs e)
+    {
+        if (e.StagingItem.Input.RoutedEvent == TextCompositionManager.TextInputEvent && (Keyboard.Modifiers & ModifierKeys.Alt) != ModifierKeys.None)
+        {
+            TextCompositionEventArgs e2 = e.StagingItem.Input as TextCompositionEventArgs;
+            if (e2.SystemText != "")
+            {
+                if (m_KeyTipsAdorner != null)
+                {
+                    m_KeyTipsAdorner.ProcessTextInput(e2);
+                    return;
+                }
+                UIElement elementWithKeyTip = GetElementWithKeyTip(e2.SystemText);
+                if (elementWithKeyTip != null)
+                {
+                    EnterKeyTipsMode();
+                    if (m_KeyTipsAdorner != null)
+                    {
+                        if (elementWithKeyTip is RibbonTab)
+                        {
+                            ShowKeyTipsForContext(elementWithKeyTip as RibbonTab);
+                        }
+                        else
+                        {
+                            m_KeyTipsAdorner.ExecuteAction(elementWithKeyTip);
+                        }
+                    }
+                    e2.Handled = true;
+                }
+            }
+        }
+    }
 
     private Key GetKey(KeyEventArgs e)
     {
@@ -1765,7 +1879,7 @@ public partial class Ribbon
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("branch width differs from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad has one more instruction in the Resources conditional; source form not found")]
     private void MergeDictionary(ResourceDictionary rd) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public static void SetColorScheme(eRibbonVisualStyle colorTable)
@@ -1806,7 +1920,7 @@ public partial class Ribbon
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the dead null initializer")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the dead null initializer of an unused local")]
     private static ResourceDictionary GetColorTable(eRibbonVisualStyle colorTable) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static ResourceDictionary CreateColorScheme(ResourceDictionary rd, Color baseColor)
@@ -1977,7 +2091,7 @@ public partial class Ribbon
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("branch layout differs from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad has one more instruction than any nesting of the early returns; source form not found")]
     private void InternalPreviewMouseButtonDown(MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void PopupHandlerInternalMenuModeChanged(object sender, EventArgs e)
