@@ -11,50 +11,6 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi, DevComponents.WpfRibbon")]
 internal partial class WinApi
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool KeyValidated;
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsGlassEnabled { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public static int SendMessage(nint hWnd, int Msg, int wParam, int lParam) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static int TrackPopupMenu(nint hMenu, uint uFlags, int x, int y, int nReserved, nint hWnd, nint prcRect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static nint GetSystemMenu(nint hWnd, bool bRevert) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool PostMessage(nint hWnd, int Msg, int wParam, int lParam) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static int SetWindowRgn(nint hWnd, nint hRgn, bool bRedraw) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static nint CreateRoundRectRgn(int x1, int y1, int x2, int y2, int cx, int cy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static nint CreateRectRgn(int nLeftRect, int nTopRect, int nRightRect, int nBottomRect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static int CombineRgn(nint hrgnDest, nint hrgnSrc1, nint hrgnSrc2, int fnCombineMode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static int SetWindowLong(nint hWnd, int nIndex, int dwNewLong) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static int GetWindowLong(nint hWnd, int nIndex) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool SetWindowPos(nint hWnd, nint hWndInsertAfter, int X, int Y, int cx, int cy, int uFlags) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool GetMonitorInfo(nint hMonitor, global::Quire.DevComponents.WpfRibbon.WinApi.MONITORINFO lpmi) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static nint MonitorFromWindow(nint handle, int flags) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static int DwmDefWindowProc(nint hwnd, int msg, nint wParam, nint lParam, out nint plResult) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool GetWindowRect(nint hWnd, ref global::Quire.DevComponents.WpfRibbon.WinApi.RECT r) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool DeleteObject(nint hObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool DwmIsCompositionEnabled() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static int DwmExtendFrameIntoClientArea(nint hWnd, ref global::Quire.DevComponents.WpfRibbon.WinApi.MARGINS pMargins) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static void ExtendGlass(nint handle, int glassHeight) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static void ValidateLicenseKey(string p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+WindowLongValues, DevComponents.WpfRibbon")]
     public enum WindowLongValues
@@ -169,72 +125,26 @@ internal partial class WinApi
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+MARGINS, DevComponents.WpfRibbon")]
     public partial struct MARGINS
     {
-        [global::Quire.Mirror.MirrorStub]
-        public int cxLeftWidth;
-        [global::Quire.Mirror.MirrorStub]
-        public int cxRightWidth;
-        [global::Quire.Mirror.MirrorStub]
-        public int cyTopHeight;
-        [global::Quire.Mirror.MirrorStub]
-        public int cyBottomHeight;
     }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+WINDOWPOS, DevComponents.WpfRibbon")]
     public partial struct WINDOWPOS
     {
-        [global::Quire.Mirror.MirrorStub]
-        public nint hwnd;
-        [global::Quire.Mirror.MirrorStub]
-        public nint hwndInsertAfter;
-        [global::Quire.Mirror.MirrorStub]
-        public int x;
-        [global::Quire.Mirror.MirrorStub]
-        public int y;
-        [global::Quire.Mirror.MirrorStub]
-        public int cx;
-        [global::Quire.Mirror.MirrorStub]
-        public int cy;
-        [global::Quire.Mirror.MirrorStub]
-        public int flags;
     }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+NCCALCSIZE_PARAMS, DevComponents.WpfRibbon")]
     public partial struct NCCALCSIZE_PARAMS
     {
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.RECT rgrc0;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.RECT rgrc1;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.RECT rgrc2;
-        [global::Quire.Mirror.MirrorStub]
-        public nint lppos;
     }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+RECT, DevComponents.WpfRibbon")]
     public partial struct RECT
     {
-        [global::Quire.Mirror.MirrorStub]
-        public RECT(global::System.Windows.Rect r) { }
-        [global::Quire.Mirror.MirrorStub]
-        public static global::Quire.DevComponents.WpfRibbon.WinApi.RECT FromRectangle(global::System.Windows.Rect r) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public static implicit operator global::Quire.DevComponents.WpfRibbon.WinApi.RECT(global::System.Windows.Rect rect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public override string ToString() => base.ToString();
     }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+MONITORINFO, DevComponents.WpfRibbon")]
     public partial class MONITORINFO
     {
-        [global::Quire.Mirror.MirrorStub]
-        public int cbSize;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.RECT rcMonitor;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.RECT rcWork;
-        [global::Quire.Mirror.MirrorStub]
-        public int dwFlags;
         [global::Quire.Mirror.MirrorStub]
         public MONITORINFO() { }
     }
@@ -247,16 +157,6 @@ internal partial class WinApi
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+MINMAXINFO, DevComponents.WpfRibbon")]
     public partial struct MINMAXINFO
     {
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.POINT ptReserved;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.POINT ptMaxSize;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.POINT ptMaxPosition;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.POINT ptMinTrackSize;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.DevComponents.WpfRibbon.WinApi.POINT ptMaxTrackSize;
     }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+CombineRgnStyles, DevComponents.WpfRibbon")]
