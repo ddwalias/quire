@@ -9,6 +9,8 @@ stubs and incomplete types to manual work.
 
 Batch 2 (hand-written): Dock interfaces (IDockWindowGroup, ITabManager, ITabSelector, IDockSiteLayoutSerializer, IDockOperations), WinApi, ColorBlendFactory, three skin InitializeComponent/Connect, DockHint.HitTest, DockWindowInfo.FromDockWindow, DockHintWindow.GetAdornerLayer: 44 members, Release IL PASS (394 checked). Skin XAML resources still to author.
 
+Batch 3 (DockSite): 71 hand-written members exact (Release IL 465 checked). DockSite still stubbed (IL mismatch): MeasureArrange, StartDockWindowDrag, UpdateMouseOverDockHint, SaveCurrentDockInfo(3 args), GetDockPosition, DockWindowInternal, SetAutoHide, ExecuteDockAsDocumentWindow, OpenAutoHidePopup(dw, bool).
+
 Remaining:
 RibbonBackgroundChrome, WinApi, RibbonWindow, ...); XAML InitializeComponent/Connect pending.
 Consumer switch (Quire, Controls*, Plots) from install references to ProjectReference pending.
