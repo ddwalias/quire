@@ -18,6 +18,7 @@
     <Compile Include="../../tools/Quire.Tools.MethodAudit/Structure.cs" Link="Structure.cs" />
     <Compile Include="../../tools/Quire.Tools.MirrorGen/Model.cs" Link="Model.cs" />
     <Compile Include="../../tools/Quire.Tools.MirrorGen/MetadataLoader.cs" Link="MetadataLoader.cs" />
+    <Compile Include="../../tools/Quire.Tools.MirrorGen/EventBacking.cs" Link="EventBacking.cs" />
     <Compile Include="../../tools/Quire.Tools.MethodAudit/Artifact.cs" Link="Artifact.cs" />
     <Compile Include="../../tools/Quire.Tools.MemberGen/Il.cs" Link="MemberGen/Il.cs" />
     <Compile Include="../../tools/Quire.Tools.MemberGen/World.cs" Link="MemberGen/World.cs" />
