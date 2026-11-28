@@ -1,19 +1,126 @@
 #nullable disable
+using Quire.EquationEditor;
+using Quire.EquationEditor.Tree;
+using Quire.EquationEditor.Tree.Navigation;
 using Quire.Mirror;
 
 namespace Quire.Native.PtcEquationEditor;
 
 internal partial class ap
 {
-    partial class c_
+    [global::Quire.Mirror.MirrorName("a")]
+    private readonly global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> a__;
+    [global::Quire.Mirror.MirrorName("b")]
+    private readonly global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> b__;
+    [global::Quire.Mirror.MirrorName("c")]
+    private readonly global::Quire.Native.PtcEquationEditor.a5 c__;
+    public ap(global::Quire.Native.PtcEquationEditor.a5 A_0) { }
+    private global::Quire.Native.PtcEquationEditor.a5 c() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void an(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void am(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void a(global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_> A_0, global::Quire.Native.PtcEquationEditor.ao A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void al(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void ak(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void aj(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ai(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ah(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ag(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.EquationEditor.Tree.Navigation.NavigatorState b(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void af(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ae(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ad(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ac(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ab(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void aa(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void z(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void y(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void x(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void w(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void v(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void u(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void t(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void s(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void r(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void q(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void p(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void o(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void n(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void m(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void l(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void k(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void j(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void i(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void h(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void g(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void f(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void e(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void d(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void c(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void a(global::Quire.EquationEditor.Tree.Scoping.LinearSegment A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1, global::Quire.Native.PtcEquationEditor.ay A_2, ref global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_3, ref bool A_4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Native.PtcEquationEditor.ay A_1, global::Quire.Direction A_2, global::Quire.Direction A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool b(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle> a(global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle> A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool b(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public bool a(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorOf("ap+a, Ptc.EquationEditor")]
+    private delegate void a_(global::Quire.Native.PtcEquationEditor.ao A_0);
+    [global::Quire.Mirror.MirrorOf("ap+b, Ptc.EquationEditor")]
+    private static partial class b_
     {
-        [MirrorVerified("Release IL")]
-        public c_() { }
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ a;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ b;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ c;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ d;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ e;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ f;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ g;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ h;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ i;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ j;
+        public static global::Quire.Native.PtcEquationEditor.ap.a_ k;
     }
 
-    partial class d_
+    [global::Quire.Mirror.MirrorOf("ap+c, Ptc.EquationEditor")]
+    private sealed partial class c_
     {
-        [MirrorVerified("Release IL")]
-        public d_() { }
+        [global::Quire.Mirror.MirrorName("a")]
+        public global::Quire.EquationEditor.Tree.MathNode a_;
+        public global::System.Collections.Generic.List<global::Quire.EquationEditor.Tree.MathNode> b;
+        internal void a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
+
+    [global::Quire.Mirror.MirrorOf("ap+d, Ptc.EquationEditor")]
+    private sealed partial class d_
+    {
+        [global::Quire.Mirror.MirrorName("a")]
+        public int a_;
+        public int b;
+        internal bool a(int A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    }
+
+    [global::Quire.Mirror.MirrorOf("ap+e, Ptc.EquationEditor")]
+    private sealed partial class e_ : global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_>, global::System.Collections.IEnumerable, global::System.Collections.Generic.IEnumerator<global::Quire.Native.PtcEquationEditor.ap.a_>, global::System.Collections.IEnumerator, global::System.IDisposable
+    {
+        [global::Quire.Mirror.MirrorName("a")]
+        private int a_;
+        [global::Quire.Mirror.MirrorName("b")]
+        private global::Quire.Native.PtcEquationEditor.ap.a_ b_;
+        private int c;
+        [global::Quire.Mirror.MirrorName("d")]
+        public global::Quire.Native.PtcEquationEditor.ap d_;
+        public e_(int A_0) { }
+        void global::System.IDisposable.Dispose() { }
+        bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        void global::System.Collections.IEnumerator.Reset() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        global::System.Collections.Generic.IEnumerator<global::Quire.Native.PtcEquationEditor.ap.a_> global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.ap.a_>.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        global::Quire.Native.PtcEquationEditor.ap.a_ global::System.Collections.Generic.IEnumerator<global::Quire.Native.PtcEquationEditor.ap.a_>.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+        object global::System.Collections.IEnumerator.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    }
+
 }
