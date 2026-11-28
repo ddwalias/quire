@@ -2,7 +2,11 @@
 using System;
 using Quire.Controls.Core;
 using Quire.EquationEditor.SpecTable.Model;
+using System.Collections.Generic;
+using System.Windows;
 using Quire.Mirror;
+using Quire.Services;
+using Quire.Wpf;
 
 namespace Quire.EquationEditor.SpecTable;
 
@@ -19,6 +23,21 @@ public partial class SpecTablePresenter
 
     [MirrorName("d")]
     private readonly ISpecTableCellMap d_;
+
+    [MirrorName("e")]
+    private static IFrameworkElementFacade e_;
+
+    protected static IFrameworkElementFacade FrameworkElementFacade => f();
+
+    // Mathcad's FrameworkElementFacade getter is the obfuscated method f.
+    protected static IFrameworkElementFacade f()
+    {
+        if (e_ == null || !e_.IsConnected)
+        {
+            return e_ = AppServiceRegistry.GetService<IFrameworkElementFacade>();
+        }
+        return e_;
+    }
 
     public SpecTablePresenter(ISpecTableModel model, ISpecTableView view, IEquationTriadBuilder triadBuilder, ISpecTableCellMap cellMap)
     {
@@ -191,5 +210,25 @@ public partial class SpecTablePresenter
             return;
         }
         A_1.ShouldHideCell = b_.IsExtraDataCellOrEmptyScale(model);
+    }
+
+    private void a(IEquationModel A_0)
+    {
+        IEquationControl control = c_.BuildEquationControl(A_0);
+        a_.SetDeserializedMathFormatData(control);
+        DependencyObject target = control as DependencyObject;
+        DebugTools.AssertNotNull(target, null);
+        if (a_.MathFormat != null)
+        {
+            new MathFormatDobjController(target).SetPropertiesFrom(a_.MathFormat);
+        }
+        IDictionary<IdLabels, ExtendedFont> labeledIdFormat = f().GetLabeledIdFormatProperty(a_);
+        if (labeledIdFormat != null)
+        {
+            target.SetValue(AttachedProperties.LabeledIdFormatProperty, labeledIdFormat);
+        }
+        target.SetValue(MathFormatAttachedProperties.OverrideLabelColorProperty, f().GetOverrideLabelColor(a_));
+        d_.Map(A_0, control);
+        a_.FireCellAdded(control);
     }
 }

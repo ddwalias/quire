@@ -11,11 +11,4 @@ namespace Quire.EquationEditor.SpecTable;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.SpecTable.SpecTablePresenter, Ptc.EquationEditor")]
 public partial class SpecTablePresenter
 {
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("e")]
-    private static global::Quire.Controls.Core.IFrameworkElementFacade e_;
-    [global::Quire.Mirror.MirrorStub]
-    protected static global::Quire.Controls.Core.IFrameworkElementFacade FrameworkElementFacade { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private void a(global::Quire.EquationEditor.IEquationModel A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
