@@ -20,6 +20,8 @@ public partial class SExpressionParser
     [MirrorName("d")]
     private string d_;
 
+    // Mathcad's static constructor fills this with new char[5] {...} from its obfuscated <PrivateImplementationDetails>
+    // container bs, which the gate cannot pair with Quire's. It stays unset until that array shape is supported.
     [MirrorName("e")]
     private static readonly char[] e_;
 
@@ -284,13 +286,6 @@ public partial class SExpressionParser
         {
             throw new InvalidSExpression("Unexpected closing parenthesis");
         }
-    }
-
-    [MirrorStub]
-    [MirrorBlocked("new char[5] {...} loads its data from Mathcad's obfuscated <PrivateImplementationDetails> container bs, which the gate does not pair with Quire's")]
-    static SExpressionParser()
-    {
-        e_ = new char[5] { '\\', '"', ':', '(', ')' };
     }
 
     partial class a_
