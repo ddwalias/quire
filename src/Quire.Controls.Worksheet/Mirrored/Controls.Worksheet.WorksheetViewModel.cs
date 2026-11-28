@@ -4227,27 +4227,8 @@ private bool CanInsertOperator(object operatorName)
 [global::Quire.Mirror.MirrorStub]
 private void MoveByPage(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-private bool CanSeparateOverlappedItems(global::Quire.Dimension dimension)
-    {
-        if (!IsContentActive || ActiveItem != null)
-        {
-            return false;
-        }
-
-        INotifyCollectionRangeChanged<IWhiteboardItem> selectedItems = SelectedItems.Any() ? SelectedItems : WorksheetItems;
-        IEnumerable<IWhiteboardItem> items = selectedItems;
-        if (items.OfType<IWhiteboardControl>().Any(control => control.CanSeparateOverlappedItems(dimension)))
-        {
-            return true;
-        }
-
-        if (dimension == Dimension.Horizontal)
-        {
-            items = items.Where(item => !IsPageWideSizablePredicate(item));
-        }
-
-        return ItemsOverlapped(items);
-    }
+[global::Quire.Mirror.MirrorStub]
+private bool CanSeparateOverlappedItems(global::Quire.Dimension dimension) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void SeparateOverlappedItems(global::Quire.Dimension dimension)
     {
@@ -4391,88 +4372,16 @@ public void SelectItemsInBounds(IWorksheetControl worksheet, Point start, Point 
 
 [global::Quire.Mirror.MirrorStub]
 private void HandleDragSelection(global::System.Windows.UIElement originalSource, global::System.Windows.Point position)
-    {
-        IWorksheetControl worksheet = VisualHelper.FindWorksheetControlAncestor(originalSource);
-        if (worksheet == null)
-        {
-            return;
-        }
-
-        Point pointInWorksheetCoordinates = VisualHelper.TranslatePoint(position, originalSource, worksheet);
-        ControlCreator.CreateSelectionDragger(worksheet, pointInWorksheetCoordinates).DragDone += endPoint =>
-        {
-            if (VisualHelper.IsSignificantDistance(pointInWorksheetCoordinates - endPoint))
-            {
-                SelectItemsInBounds(worksheet, pointInWorksheetCoordinates, endPoint);
-            }
-        };
-    }
+    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void UpdateNonprintableSpaceIndicator(IWorksheetPage page)
     {
         page.UpdateNonPrintableSpaceIndicator(PageLayout.PageBodyWidth);
     }
 
+[global::Quire.Mirror.MirrorStub]
 private void RecreateDocumentAfterPageSizeChange()
-    {
-        DebugTools.LogData("Worksheet.RecreateDocumentAfterPageSizeChange: Enter");
-        List<IWhiteboardItem> itemsBeforePagebreaks = new List<IWhiteboardItem>();
-        IEnumerable<IWhiteboardItem> sortedItems = WorksheetItems.OrderByDescending(item => WorksheetContent.GetItemLocation(item).Y);
-        PageBreaks.Each(pagebreak =>
-        {
-            Point location = WorksheetContent.GetItemLocation(pagebreak);
-            itemsBeforePagebreaks.Add(sortedItems.FirstOrDefault(item => WorksheetContent.GetItemLocation(item).Y < location.Y));
-        });
-        PageBreaks.ToList().Each(RemovePageBreakForPageResize);
-        IWhiteboardItem activeItem = null;
-        if (ActiveItem != null)
-        {
-            activeItem = ActiveItem;
-            ItemManager.SetIsBringToView(activeItem, value: false);
-        }
-
-        _pageManager.RemoveAllPages();
-        WorksheetItems.Each(AddItemToAppropriatePage);
-        UpdateFirstPageHeaderFooter();
-        Point insertionPoint = WorksheetContent.InsertionPoint;
-        using (new CommandScope(new CompoundCommand()))
-        {
-            itemsBeforePagebreaks.Each(item =>
-            {
-                if (item == null)
-                {
-                    InsertPageBreak(default);
-                }
-                else
-                {
-                    Point itemLocation = WorksheetContent.GetItemLocation(item);
-                    WorksheetViewModel worksheetViewModel = this;
-                    Size gridCellSize = PageLayout.GridCellSize;
-                    worksheetViewModel.InsertPageBreak(new Point(itemLocation.X, itemLocation.Y + Math.Floor(gridCellSize.Height)));
-                }
-            });
-        }
-
-        ItemManager.BlockUntilLoaded();
-        if (WorksheetContent.IsCrosshairVisible)
-        {
-            if (WorksheetPageLayoutMode == PageLayoutMode.PageMode && insertionPoint.X > PageLayout.PageBodyWidth)
-            {
-                insertionPoint = new Point(PageLayout.PageBodyWidth, insertionPoint.Y);
-            }
-
-            WorksheetContent.InsertionPoint = insertionPoint;
-            SetInsertionPointOnAppropriatePage(WorksheetContent.InsertionPoint);
-        }
-        else if (activeItem != null)
-        {
-            ItemManager.ExecuteOnLoad(activeItem, () =>
-            {
-                activeItem.Activate(isActive: true);
-                ItemManager.SetIsBringToView(activeItem, value: true);
-            });
-        }
-    }
+    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void InsertPageBreak(Point location)
     {
@@ -4777,44 +4686,8 @@ private double _nonprintableSpaceButtonHeight;
 
 private bool _displayGrid;
 
-private void HandleItemsOverlapWithPageWideSizables(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items)
-    {
-        ItemManager.BlockUntilLoaded();
-        IEnumerable<IWhiteboardItem> otherItems = WorksheetItems.Except(items);
-        if (!otherItems.Any(IsPageWideSizablePredicate))
-        {
-            return;
-        }
-
-        double itemsTop = items.Min(item => GetItemRect(item).Top);
-        double itemsBottom = items.Max(item => GetItemRect(item).Bottom);
-        IWhiteboardItem firstOverlappedPageWideItem = otherItems
-            .Where(IsPageWideSizablePredicate)
-            .FirstOrDefault(item =>
-            {
-                Rect itemRect = GetItemRect(item);
-                return itemsTop.IsLessThanOrEqual(itemRect.Top) && itemsBottom.IsGreaterThanOrEqual(itemRect.Top);
-            });
-        if (firstOverlappedPageWideItem == null)
-        {
-            return;
-        }
-
-        double firstOverlappedTop = GetItemRect(firstOverlappedPageWideItem).Top;
-        IEnumerable<IWhiteboardItem> itemsAtOrBelowOverlap = otherItems
-            .Where(item => GetWorksheetSectionItemLocation(item).Y.IsGreaterThanOrEqual(firstOverlappedTop));
-        if (!itemsAtOrBelowOverlap.IsNullOrEmpty())
-        {
-            double offset = 0.0;
-            Point nearestIntersection = _worksheetGrid.GetNearestIntersectionPoint(new Point(0.0, itemsBottom));
-            if (nearestIntersection.Y.IsLessThanOrEqual(itemsBottom))
-            {
-                offset = _worksheetGrid.GridCellSize.Height;
-            }
-
-            OffsetItemsVertically(itemsBottom - firstOverlappedTop + offset, itemsAtOrBelowOverlap);
-        }
-    }
+[global::Quire.Mirror.MirrorStub]
+private void HandleItemsOverlapWithPageWideSizables(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 [global::Quire.Mirror.MirrorStub]
 private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, double verticalOffset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -4932,13 +4805,8 @@ private IEnumerable<IIORegion> GetOutputRegions()
         return GetIORegions<IOutputRegion>();
     }
 
-private global::System.Collections.Generic.IEnumerable<T> GetIORegions<T>(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items = default) where T : global::Quire.Controls.Core.IORegions.IIORegion
-    {
-        items ??= ActiveOrSelectedItems;
-        List<T> regions = items.OfType<T>().ToList();
-        items.OfType<IMathboardControl>().Each(mathboard => regions.AddRange(GetIORegions<T>(mathboard.ActiveOrSelectedItems)));
-        return regions;
-    }
+[global::Quire.Mirror.MirrorStub]
+private global::System.Collections.Generic.IEnumerable<T> GetIORegions<T>(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items = default) where T : global::Quire.Controls.Core.IORegions.IIORegion => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void HandleRequestResizeToFitOrClearRestriction(IResizeToFitWhiteboardItem item)
     {
