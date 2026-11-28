@@ -2,6 +2,7 @@
 using Quire.EquationEditor;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Navigation;
+using Quire.EquationEditor.Tree.Parsing;
 using Quire.EquationEditor.Tree.Scoping;
 using System.Collections.Generic;
 using Quire.Mirror;
@@ -52,6 +53,7 @@ internal partial class ap
         }
     }
 
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (initlocals / branch offset)")]
     private static void ak(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void aj(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -70,8 +72,10 @@ internal partial class ap
         }
     }
 
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (initlocals / branch offset)")]
     private void ah(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (initlocals / branch offset)")]
     private void ag(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState b(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -84,13 +88,28 @@ internal partial class ap
     private void aa(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void z(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void y(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void x(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void x(ao A_0)
+    {
+        if (A_0.b.CaretSide != Direction.Indeterminate)
+        {
+            return;
+        }
+        MathNode current = A_0.b.Current;
+        A_0.g = current;
+        a(current, A_0.c, A_0.h, ref A_0.d, ref A_0.f);
+    }
+
     private void w(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void v(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (IL field/branch order)")]
     private static void u(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void t(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void s(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (IL field/branch order)")]
     private void r(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void q(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void p(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void o(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
