@@ -2121,4 +2121,19 @@ public partial class MathNode
             }
         }
     }
+
+    [MirrorVerified("Release IL")]
+    public Panacea MediateChildInsertionDispute(string childName, int childIndex)
+    {
+        MathNodeDescriptor descriptor = d__;
+        int normalizedChildIndex = a(childIndex, ref descriptor);
+        Panacea panacea = descriptor.MediateChildInsertionDispute(childName, normalizedChildIndex);
+        if (panacea is IChildHandlerPanacea childHandler && childHandler.ChildIndex != childIndex)
+        {
+            childHandler = childHandler.Clone();
+            childHandler.ChildIndex = childIndex;
+            panacea = childHandler as Panacea;
+        }
+        return panacea;
+    }
 }
