@@ -39,6 +39,20 @@ public sealed class Planner(Mapper mapper, Externals externals, HandWritten hand
     /// nested types where Mathcad declared them. A hand-bound top-level type (a COM interop declaration whose
     /// attributes the hand-written file orders) needs no shell either.
     /// </summary>
+    /// <summary>The key hand-written code's compiled member would have: a parameter of a type TlbImp generates (an
+    /// embedded COM interop type) is written with the type library's name (`Mathcad.IValue`), not the type map's.</summary>
+    private string Key(MethodModel m) =>
+        HandWritten.MethodKey(m with { Params = [.. m.Params.Select(p => p with { Type = SourceSig(p.Type) })] });
+
+    private TypeSig SourceSig(TypeSig t) => t switch
+    {
+        NamedSig n => n with { Name = mapper.SourceName(n.Assembly, n.Name), Args = [.. n.Args.Select(SourceSig)] },
+        ArraySig a => a with { Element = SourceSig(a.Element) },
+        PointerSig p => p with { Element = SourceSig(p.Element) },
+        ByRefSig r => r with { Element = SourceSig(r.Element) },
+        _ => t,
+    };
+
     public HashSet<TypeModel> HandBound { get; } = [];
     /// <summary>Mathcad methods hand-written code declares (a subset of <see cref="Skip"/>).</summary>
     public HashSet<MethodModel> HandWrittenMembers { get; } = new(ReferenceEqualityComparer.Instance);
@@ -397,7 +411,7 @@ public sealed class Planner(Mapper mapper, Externals externals, HandWritten hand
             var stubNames = hw.Properties.Where(p => p.Stub && !p.HandWrittenStub).Select(p => p.Name).Concat(hw.Events.Where(e => e.Stub && !e.HandWrittenStub).Select(e => e.Name))
                 .Concat(hw.Fields.Where(f => f.Stub && !f.HandWrittenStub).Select(f => f.Name)).ToHashSet();
             void Inherited(object member, string what) { Skip.Add(member); t.Notes.Add($"{what} not generated: inherited from the hand-written base"); }
-            foreach (var m in t.Methods.Where(m => !m.IsConstructor && inheritedMethods.Contains(HandWritten.MethodKey(m)) && !stubKeys.Contains(HandWritten.MethodKey(m)))) Inherited(m, $"method {m.Name}");
+            foreach (var m in t.Methods.Where(m => !m.IsConstructor && inheritedMethods.Contains(Key(m)) && !stubKeys.Contains(Key(m)))) Inherited(m, $"method {m.Name}");
             foreach (var p in t.Properties.Where(p => inherited.Contains(p.Name) && !stubNames.Contains(p.Name))) Inherited(p, $"property {p.Name}");
             foreach (var e in t.Events.Where(e => inherited.Contains(e.Name) && !stubNames.Contains(e.Name))) Inherited(e, $"event {e.Name}");
             foreach (var f in t.Fields.Where(f => inherited.Contains(f.Name) && !stubNames.Contains(f.Name))) Inherited(f, $"field {f.Name}");
@@ -410,7 +424,7 @@ public sealed class Planner(Mapper mapper, Externals externals, HandWritten hand
         {
             // Hand-written code spells a member as the writer does: encoded ("!T" -> "_bangT"), without a C++/CLI arity
             // suffix on a non-generic name ("_bangMessageQueue`3").
-            if (keys.Contains(HandWritten.MethodKey(m)) || keys.Contains(HandWritten.MethodKey(m with { Name = WrittenName(m) })))
+            if (keys.Contains(Key(m)) || keys.Contains(Key(m with { Name = WrittenName(m) })))
             {
                 Skip.Add(m);
                 HandWrittenMembers.Add(m);
@@ -422,7 +436,7 @@ public sealed class Planner(Mapper mapper, Externals externals, HandWritten hand
                 Skip.Add(m);
                 HandWrittenMembers.Add(m);
             }
-            else if (optional.Contains(HandWritten.MethodKey(m)))
+            else if (optional.Contains(Key(m)))
             {
                 // A hand-written overload with optional parameters already accepts these arguments; a generated
                 // overload would take its calls.
@@ -436,7 +450,7 @@ public sealed class Planner(Mapper mapper, Externals externals, HandWritten hand
         // C# has no syntax for some COM members (an indexer named Item, a coclass event), so hand-written interop code
         // declares their accessors as plain methods (get_Item, add_Quit).
         bool AccessorsByHand(params MethodModel?[] accessors) =>
-            accessors.OfType<MethodModel>().ToList() is { Count: > 0 } acc && acc.All(a => keys.Contains(HandWritten.MethodKey(a)));
+            accessors.OfType<MethodModel>().ToList() is { Count: > 0 } acc && acc.All(a => keys.Contains(Key(a)));
         foreach (var p in t.Properties)
         {
             if (nonMethods.Contains(p.Name) || ExplicitByHand(p.Getter, p.Setter) || AccessorsByHand(p.Getter, p.Setter)) Skip.Add(p);
