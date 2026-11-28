@@ -1,7 +1,11 @@
 #nullable disable
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using Quire.Calculation.Core;
 using Quire.EquationEditor.Tree;
 using Quire.Mirror;
+using Quire.Undo;
 
 namespace Quire.EquationEditor.SpecTable.Model;
 
@@ -22,14 +26,19 @@ public partial class SpecTableCalculatableWrapper
     [MirrorVerified("Release IL")]
     public bool CanHideFromCalculationContext => true;
 
+    [MirrorName("a")]
+    private ISpecTableColumn a__;
+
     [MirrorVerified("Release IL")]
-    private SynchronizationStatus f;
+    private SynchronizationStatus f = SynchronizationStatus.Synchronized;
 
     [MirrorVerified("Release IL")]
     public SynchronizationStatus SynchronizationStatus => f;
 
     [MirrorVerified("Release IL")]
-    private CalculatingStatus g;
+    private CalculatingStatus g = CalculatingStatus.Idle;
+
+    private bool h;
 
     [MirrorVerified("Release IL")]
     public CalculatingStatus CalculatingStatus => g;
@@ -52,8 +61,167 @@ public partial class SpecTableCalculatableWrapper
     [MirrorVerified("Release IL")]
     public EngineError CurrentError => Error;
 
+    public ISpecTableColumn Column => a__;
+
+    public string Rl => Column.Rl;
+
+    [MirrorStub]
+    [MirrorBlocked("Mathcad compares the two bools with ceq, ldc.i4.0, ceq and brfalse, which Roslyn does not emit for h != value")]
+    public bool HideFromCalculationContext { get => throw MirrorStub.NotImplemented(); set => throw MirrorStub.NotImplemented(); }
+
+    public int ErrorCount => (Error != null) ? 1 : 0;
+
+    public string ErrorSExpression
+    {
+        get
+        {
+            IEquationModel errorCell = Column.ErrorCell;
+            if (errorCell != null && errorCell.ErrorNode != null)
+            {
+                return errorCell.ErrorNode.SExpression;
+            }
+            return "";
+        }
+    }
+
+    public string ErrorCode
+    {
+        get
+        {
+            EngineError error = Error;
+            if (error != null && !string.IsNullOrEmpty(error.ErrorCode))
+            {
+                return error.ErrorCode;
+            }
+            return "";
+        }
+    }
+
+    public bool IsCommitted => !Column.IsExpressionValueModified;
+
+    public EngineError Error
+    {
+        get
+        {
+            IEquationModel errorCell = Column.ErrorCell;
+            return (errorCell == null) ? null : errorCell.CalculationError;
+        }
+    }
+
+    public event Action<ICalculatable> RequestEvaluation;
+
+    public event Func<ICalculatable, string, IResultNode> GetValueOfIdentifierBefore;
+
+    public event Action<ICalculatable> TreatAsUpToDate;
+
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    public event EventHandler<RequestShowErrorEventArgs> RequestShowError = a_.b ?? (a_.b = new EventHandler<RequestShowErrorEventArgs>(a_.a__.a));
+
+    // Mathcad's private Column setter is the obfuscated method a.
+    private void a(ISpecTableColumn value) => a__ = value;
+
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    public SpecTableCalculatableWrapper(ISpecTableColumn column)
+    {
+        a(column);
+        column.Header.WarningsOccurred += a;
+    }
+
+    private void a()
+    {
+        EngineResult engineResult = EngineResult;
+        EngineResult = new EngineResult(engineResult, Column.Header.Warnings?.CollectAsList(a_.c ?? (a_.c = new Func<(RedefinitionWarning parsedWarning, MathNode warningNode), EngineRedefInfo>(a_.a__.a))));
+    }
+
+    public void Commit()
+    {
+        Column.ClearIsExpressionValueModified();
+        if (RequestEvaluation != null)
+        {
+            RequestEvaluation(this);
+        }
+    }
+
+    public void SetStatusSynchronized()
+    {
+        if (TreatAsUpToDate != null)
+        {
+            TreatAsUpToDate(this);
+        }
+    }
+
+    public void SetSynchronizationStatus(SynchronizationStatus syncStatus)
+    {
+        f = syncStatus;
+        a(SyncStatusChangedEventArgs.GetArgs());
+    }
+
+    public void SetCalculatingStatus(CalculatingStatus computingStatus)
+    {
+        g = computingStatus;
+        a(CalculatingStatusChangedEventArgs.GetArgs());
+    }
+
+    public void SetError(EngineError error)
+    {
+        EngineError previous = Error;
+        Column.HandleError(error);
+        if (error != previous)
+        {
+            a(ErrorChangedEventArgs.GetArgs());
+        }
+    }
+
+    public void SetRedefinitionWarnings(IList<EngineRedefInfo> warnings)
+    {
+        Column.Header.SetRedefinitionWarnings(warnings);
+    }
+
+    private void a(string A_0)
+    {
+        if (PropertyChanged != null)
+        {
+            PropertyChanged(this, new PropertyChangedEventArgs(A_0));
+        }
+    }
+
+    private void a(PropertyChangedEventArgs A_0)
+    {
+        if (PropertyChanged != null)
+        {
+            PropertyChanged(this, A_0);
+        }
+    }
+
+    public bool ContainsError(EngineError error)
+    {
+        if (Equals(error.ErrorSource))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public void ShowError(EngineError error)
+    {
+        RequestShowError(this, new RequestShowErrorEventArgs(error));
+    }
+
     partial class a_
     {
+        [MirrorName("a")]
+        public static readonly a_ a__;
+
+        public static EventHandler<RequestShowErrorEventArgs> b;
+
+        public static Func<(RedefinitionWarning parsedWarning, MathNode warningNode), EngineRedefInfo> c;
+
+        static a_()
+        {
+            a__ = new a_();
+        }
+
         [MirrorVerified("Release IL")]
         public a_() { }
 
@@ -66,13 +234,21 @@ public partial class SpecTableCalculatableWrapper
 
     partial class b_
     {
+        [MirrorName("a")]
+        public SpecTableCalculatableWrapper a_;
+
+        [MirrorName("b")]
+        public bool b__;
+
         [MirrorVerified("Release IL")]
         public b_() { }
-    }
 
-    public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> RequestEvaluation;
-    public event global::System.Func<global::Quire.Calculation.Core.ICalculatable, string, global::Quire.Calculation.Core.IResultNode> GetValueOfIdentifierBefore;
-    public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> TreatAsUpToDate;
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-    public event global::System.EventHandler<global::Quire.Calculation.Core.RequestShowErrorEventArgs> RequestShowError;
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls a(string) with a non-virtual call on a field receiver, which Roslyn does not emit")]
+        internal bool b() => throw MirrorStub.NotImplemented();
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls a(string) with a non-virtual call on a field receiver, which Roslyn does not emit")]
+        internal void a() => throw MirrorStub.NotImplemented();
+    }
 }
