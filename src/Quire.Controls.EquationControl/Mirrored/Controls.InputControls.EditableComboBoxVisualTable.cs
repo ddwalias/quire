@@ -1,3 +1,13 @@
+using Quire.Controls.ControlAdorners;
+using Quire.Wpf;
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
+using System.Windows.Markup;
+using System.Windows.Media;
 using Quire.Controls.Core;
 using Quire.Controls.InputControls;
 using Quire.EquationEditor.View;
@@ -52,9 +62,9 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
         IsVisibleChanged += OnIsVisibleChanged;
         Refresh(cellsFontFormats, operatorFormat);
     }
-    public override int Rows { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    public override int CellCount { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    bool global::Quire.Wpf.ICanBlockUndoRedo.BlockUndoRedo { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+        public override int Rows => _rows;
+        public override int CellCount => Columns * Rows;
+        bool ICanBlockUndoRedo.BlockUndoRedo => true;
     public IEditableComboBoxViewModel ViewModel => _viewModel;
     public bool IsActive => IsVisible;
     public ExtendedFont OperatorFormat
@@ -90,8 +100,15 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
         });
         global::Quire.DebugTools.DevAssert(IsCellCountValid(), null);
     }
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("Mathcad control-flow shape of the measure loop differs; cause not found")]
+        protected override Size MeasureOverride(Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            Size result = base.ArrangeOverride(finalSize);
+            UpdateAdornerLocationToSelectedCells();
+            return result;
+        }
     private bool IsCellCountValid()
     {
         return Rows == _viewModel.Rows && Columns == _viewModel.Columns && Children.Count == Rows * Columns;
@@ -106,28 +123,136 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
     {
         ContentChanged?.Invoke();
     }
-    private void BindCommands() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void BindCommands()
+        {
+            CommandBindings.Add(new CommandBinding(EquationCommands.InsertRow, HandleInsertRow, CanInsertRow));
+            CommandBindings.Add(new CommandBinding(EquationCommands.InsertColumn, HandleInsertColumn, CanInsertColumn));
+            CommandBindings.Add(new CommandBinding(EquationCommands.DeleteRow, HandleDeleteRows, CanDeleteRows));
+            CommandBindings.Add(new CommandBinding(EquationCommands.DeleteColumn, HandleDeleteColumns, CanDeleteColumns));
+            CommandBindings.Add(new CommandBinding(EquationCommands.Delete, HandleOnDeleteSelection, CanDeleteSelection));
+            CommandBindings.Add(new CommandBinding(EquationCommands.ClearCells, HandleOnClearSelectedCells, CanClearSelectedCells));
+            CommandBindings.Add(new CommandBinding(EditingCommands.EnterParagraphBreak, OnCloseEditMode));
+            CommandBindings.Add(new CommandBinding(EditingCommands.TabForward, ForwardTabNavigate, CanTabNavigate));
+            CommandBindings.Add(new CommandBinding(EditingCommands.TabBackward, BackwardTabNavigate, CanTabNavigate));
+            CommandBindings.Add(new CommandBinding(EditableComboBoxCommands.CloseEditingMode, OnCloseEditMode));
+            WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveLeftByCharacter, OnPreviewMoveLeftByCharacter, null, bindingMarksEventAsHandled: false);
+            WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveRightByCharacter, OnPreviewMoveRightByCharacter, null, bindingMarksEventAsHandled: false);
+            WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveUpByLine, OnPreviewMoveUpByLine, null, bindingMarksEventAsHandled: false);
+            WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveDownByLine, OnPreviewMoveDownByLine, null, bindingMarksEventAsHandled: false);
+            AddGivenCommandKeyGesturesToInstanceInputBinding(ApplicationCommands.Undo);
+            AddGivenCommandKeyGesturesToInstanceInputBinding(ApplicationCommands.Redo);
+        }
     private void AddGivenCommandKeyGesturesToInstanceInputBinding(global::System.Windows.Input.RoutedCommand command)
     {
         InputBindings.AddRange(global::Quire.Controls.EquationCommands.GetCommandKeyGestures(command)
             .Select((global::System.Windows.Input.KeyGesture keyGesture) => new global::System.Windows.Input.KeyBinding(command, keyGesture))
             .ToList());
     }
-    private void CanInsertRow(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleInsertRow(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void CanInsertColumn(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleInsertColumn(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void CanDeleteRows(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleDeleteRows(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void CanDeleteColumns(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleDeleteColumns(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void CanInsertRow(object sender, CanExecuteRoutedEventArgs e)
+        {
+            bool canExecute = false;
+            if (!_viewModel.AreThereSelectedCells && IsTextBoxDataContextIsCellData(e.Source, out var cellData, out var _))
+            {
+                canExecute = cellData == null || cellData.Row != 0 || !(e.Parameter is Direction direction) || direction != Direction.Up;
+            }
+            e.CanExecute = canExecute;
+        }
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("conditional branch layout of the direction ternary differs from Mathcad")]
+        private void HandleInsertRow(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void CanInsertColumn(object sender, CanExecuteRoutedEventArgs e)
+        {
+            bool canExecute = false;
+            if (!_viewModel.AreThereSelectedCells && IsTextBoxDataContextIsCellData(e.Source, out var cellData, out var _))
+            {
+                canExecute = cellData == null || cellData.Column != 0 || !(e.Parameter is Direction direction) || direction != Direction.Left;
+            }
+            e.CanExecute = canExecute;
+        }
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("conditional branch layout of the direction ternary differs from Mathcad")]
+        private void HandleInsertColumn(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void CanDeleteRows(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = (_viewModel.AreThereSelectedCells ? _viewModel.CanDeleteRow(Math.Max(GetRowFromTextBoxIndex(SelectedCells.Item1), GetRowFromTextBoxIndex(SelectedCells.Item2))) : (IsTextBoxDataContextIsCellData(e.Source, out var cellData, out var _) && _viewModel.CanDeleteRow(cellData.Row)));
+        }
+        private void HandleDeleteRows(object sender, ExecutedRoutedEventArgs e)
+        {
+            IReadonlyCellData cellData;
+            TextBox textBox;
+            if (_viewModel.AreThereSelectedCells)
+            {
+                _viewModel.DeleteRows(GetRowFromTextBoxIndex(SelectedCells.Item1), GetRowFromTextBoxIndex(SelectedCells.Item2), assertIfCannotDelete: false, isFinishedEditingMode: false);
+            }
+            else if (IsTextBoxDataContextIsCellData(e.Source, out cellData, out textBox))
+            {
+                _viewModel.DeleteRows(cellData.Row, cellData.Row, assertIfCannotDelete: true, isFinishedEditingMode: false);
+            }
+            else
+            {
+                DebugTools.FailAssertion(null, Array.Empty<object>());
+            }
+            DebugTools.DevAssert(IsCellCountValid(), null);
+            e.Handled = true;
+            FireContentChanged();
+        }
+        private void CanDeleteColumns(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = (_viewModel.AreThereSelectedCells ? _viewModel.CanDeleteColumn(Math.Max(GetColumnFromTextBoxIndex(SelectedCells.Item1), GetColumnFromTextBoxIndex(SelectedCells.Item2))) : (IsTextBoxDataContextIsCellData(e.Source, out var cellData, out var _) && _viewModel.CanDeleteColumn(cellData.Column)));
+        }
+        private void HandleDeleteColumns(object sender, ExecutedRoutedEventArgs e)
+        {
+            IReadonlyCellData cellData;
+            TextBox textBox;
+            if (_viewModel.AreThereSelectedCells)
+            {
+                _viewModel.DeleteColumns(GetColumnFromTextBoxIndex(SelectedCells.Item1), GetColumnFromTextBoxIndex(SelectedCells.Item2), assertIfCannotDelete: false, isFinishedEditingMode: false);
+            }
+            else if (IsTextBoxDataContextIsCellData(e.Source, out cellData, out textBox))
+            {
+                _viewModel.DeleteColumns(cellData.Column, cellData.Column, assertIfCannotDelete: true, isFinishedEditingMode: false);
+            }
+            else
+            {
+                DebugTools.FailAssertion(null, Array.Empty<object>());
+            }
+            DebugTools.DevAssert(IsCellCountValid(), null);
+            e.Handled = true;
+            FireContentChanged();
+        }
     private void CanDeleteSelection(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = _viewModel.AreThereSelectedCells;
     }
-    private void HandleOnDeleteSelection(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void CanClearSelectedCells(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleOnClearSelectedCells(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void HandleOnDeleteSelection(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (_viewModel.AreThereSelectedCells)
+            {
+                _viewModel.RemoveOrClearSelectedCells(SelectedCells.Item1, SelectedCells.Item2, onlyClearSelectionContent: false);
+                DebugTools.DevAssert(IsCellCountValid(), null);
+                e.Handled = true;
+                FireContentChanged();
+            }
+        }
+        private void CanClearSelectedCells(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = (_viewModel.AreThereSelectedCells ? (!_viewModel.AreAllSelectedCellsEmpty(SelectedCells.Item1, SelectedCells.Item2)) : (IsTextBoxDataContextIsCellData(this.GetFocusedElementInSameScope(), out var cellData, out var _) && !cellData.IsEmpty()));
+        }
+        private void HandleOnClearSelectedCells(object sender, ExecutedRoutedEventArgs e)
+        {
+            IReadonlyCellData cellData;
+            TextBox textBox;
+            if (_viewModel.AreThereSelectedCells)
+            {
+                _viewModel.RemoveOrClearSelectedCells(SelectedCells.Item1, SelectedCells.Item2, onlyClearSelectionContent: true);
+            }
+            else if (IsTextBoxDataContextIsCellData(this.GetFocusedElementInSameScope(), out cellData, out textBox) && DebugTools.DevAssert(!cellData.IsEmpty(), null).Passed)
+            {
+                _viewModel.ClearCellContent(cellData);
+            }
+            e.Handled = true;
+            FireContentChanged();
+        }
     private void HandleNewCellsAdded(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.InputControls.ICellData> newCells)
     {
         if (global::Quire.DebugTools.DevAssert(newCells.IsNotEmpty(), null).Failed)
@@ -144,12 +269,61 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
                 Children.Insert(item.index, BuildTextBoxControl(item.cell));
             });
     }
-    private void MoveFocusedElementAndUpdateSelectedRowAfterRowsDeleted(int fromRowIndex, int toRowIndex, bool isFinishedEditingMode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleRowsDeleted(int fromRowIndex, int toRowIndex, bool isFinishedEditingMode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleColumnsDeleted(int fromColumnIndex, int toColumnIndex, bool isFinishedEditingMode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void DeleteChildFrameworkElementAtRowColumn(int row, int column, int numOfColumns) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public global::Quire.Controls.Core.IMathFormat GetCellFormatAt(int row, int column) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void SetTextBoxCellFontFormatProperties(global::Quire.EquationEditor.View.IReadonlyCellData cell, global::System.Windows.Controls.TextBox textBox) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("conditional branch layout differs from Mathcad")]
+        private void MoveFocusedElementAndUpdateSelectedRowAfterRowsDeleted(int fromRowIndex, int toRowIndex, bool isFinishedEditingMode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void HandleRowsDeleted(int fromRowIndex, int toRowIndex, bool isFinishedEditingMode)
+        {
+            if (DebugTools.DevAssert(Rows > 1 && toRowIndex < Rows && fromRowIndex <= toRowIndex, null).Failed)
+            {
+                return;
+            }
+            MoveFocusedElementAndUpdateSelectedRowAfterRowsDeleted(fromRowIndex, toRowIndex, isFinishedEditingMode);
+            for (int num = toRowIndex; num >= fromRowIndex; num--)
+            {
+                for (int num2 = Columns - 1; num2 >= 0; num2--)
+                {
+                    DeleteChildFrameworkElementAtRowColumn(num, num2, Columns);
+                }
+            }
+            UpdateRowsColumnsIndex();
+        }
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("conditional branch layout differs from Mathcad")]
+        private void HandleColumnsDeleted(int fromColumnIndex, int toColumnIndex, bool isFinishedEditingMode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("loop structure differs from Mathcad by one branch")]
+        private void DeleteChildFrameworkElementAtRowColumn(int row, int column, int numOfColumns) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        public IMathFormat GetCellFormatAt(int row, int column)
+        {
+            TextBox textBox = GetChildElemAtRowColumn(row, column) as TextBox;
+            if (!DebugTools.AssertNotNull(textBox, null).Passed)
+            {
+                return null;
+            }
+            return new MathFormatValues
+            {
+                FontFamilyName = textBox.FontFamily.Source,
+                FontSize = textBox.FontSize,
+                IsBold = (textBox.FontWeight == FontWeights.Bold),
+                IsItalic = (textBox.FontStyle == FontStyles.Italic),
+                IsUnderline = textBox.TextDecorations?.SequenceEqual(TextDecorations.Underline),
+                FontColor = (textBox.Foreground as SolidColorBrush)?.Color,
+                HighlightColor = (textBox.Background as SolidColorBrush)?.Color
+            };
+        }
+        private void SetTextBoxCellFontFormatProperties(IReadonlyCellData cell, TextBox textBox)
+        {
+            textBox.FontFamily = CellsFontFormats.CellFontFamily;
+            bool flag = EditableComboBoxViewModel.IsUnitCell(cell.Row, cell.Column);
+            textBox.Foreground = CellsFontFormats.GetCellForeground(flag);
+            if (flag)
+            {
+                textBox.FontWeight = CellsFontFormats.UnitCellFontWeight;
+                textBox.FontStyle = CellsFontFormats.UnitCellFontStyle;
+                textBox.TextDecorations = CellsFontFormats.UnitCellTextDecorations;
+            }
+        }
     private ComboBoxCellDataType GetCellDataType(ICellData cell)
     {
         int row = cell.Row;
@@ -191,7 +365,12 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
         return textBox;
     }
     public event global::System.Action<bool> RequestCloseEditingMode;
-    private void FinishEditingAndFireRequestToCloseEditMode(bool shouldKeepFocus) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void FinishEditingAndFireRequestToCloseEditMode(bool shouldKeepFocus)
+        {
+            _viewModel.ClearSelection();
+            _viewModel.FinishEditing();
+            RequestCloseEditingMode?.Invoke(shouldKeepFocus);
+        }
     private void EditModeLostFocus(object sender, RoutedEventArgs e)
     {
         DebugTools.DevAssert(!e.Handled, null);
@@ -219,7 +398,19 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             RemoveHandler(UIElement.LostFocusEvent, new RoutedEventHandler(EditModeLostFocus));
         }
     }
-    private void OnCloseEditMode(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void OnCloseEditMode(object sender, RoutedEventArgs e)
+        {
+            AddOrRemoveLostFocusHandler(add: false);
+            try
+            {
+                FinishEditingAndFireRequestToCloseEditMode(shouldKeepFocus: true);
+            }
+            finally
+            {
+                AddOrRemoveLostFocusHandler(add: true);
+            }
+            e.Handled = true;
+        }
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
@@ -233,8 +424,21 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected(e);
         }
     }
-    private bool IsArrowKeyWhileCellsAreSelected(global::System.Windows.Input.Key key) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected(global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private bool IsArrowKeyWhileCellsAreSelected(Key key)
+        {
+            if (_viewModel.AreThereSelectedCells)
+            {
+                if ((int)key != 23 && (int)key != 25 && (int)key != 24)
+                {
+                    return (int)key == 26;
+                }
+                return true;
+            }
+            return false;
+        }
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("conditional branch layout differs from Mathcad")]
+        private void OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected(RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void CanTabNavigate(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = IsKeyboardFocusWithin && !IsKeyboardFocused;
@@ -260,9 +464,44 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
         MoveFocusedElement(FocusNavigationDirection.Up, GetCellDataFromTextBox(e.Source, out _));
         e.Handled = true;
     }
-    private void OnPreviewMoveDownByLine(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void OnPreviewMoveLeftByCharacter(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void OnPreviewMoveRightByCharacter(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void OnPreviewMoveDownByLine(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (IsArrowKeyWhileCellsAreSelected((Key)26))
+            {
+                OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected(e);
+                return;
+            }
+            MoveFocusedElement((FocusNavigationDirection)7, GetCellDataFromTextBox(e.Source, out var _));
+            e.Handled = true;
+        }
+        private void OnPreviewMoveLeftByCharacter(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (IsArrowKeyWhileCellsAreSelected((Key)23))
+            {
+                OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected(e);
+                return;
+            }
+            IReadonlyCellData cellDataFromTextBox = GetCellDataFromTextBox(e.Source, out var textBox);
+            if (DebugTools.AssertNotNull(textBox, null).Passed && textBox.CaretIndex == 0)
+            {
+                MoveFocusedElement((FocusNavigationDirection)1, cellDataFromTextBox);
+                e.Handled = true;
+            }
+        }
+        private void OnPreviewMoveRightByCharacter(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (IsArrowKeyWhileCellsAreSelected((Key)25))
+            {
+                OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected(e);
+                return;
+            }
+            IReadonlyCellData cellDataFromTextBox = GetCellDataFromTextBox(e.Source, out var textBox);
+            if (DebugTools.AssertNotNull(textBox, null).Passed && textBox.CaretIndex == textBox.Text.Length)
+            {
+                MoveFocusedElement((FocusNavigationDirection)0, cellDataFromTextBox);
+                e.Handled = true;
+            }
+        }
     private void MoveFocusFromElementAfterRowColumnWereInserted(global::System.Windows.Input.FocusNavigationDirection direction, global::Quire.EquationEditor.View.IReadonlyCellData cellData)
     {
         if (global::Quire.DebugTools.DevAssert(!IsMeasureValid, null).Failed)
@@ -276,12 +515,68 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             LayoutUpdated -= MoveFocusInDirection;
         }
     }
-    private void MoveFocusedElement(global::System.Windows.Input.FocusNavigationDirection direction, global::Quire.EquationEditor.View.IReadonlyCellData cellData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("switch-free direction test is compiled differently: enum comparisons differ")]
+        private void MoveFocusedElement(FocusNavigationDirection direction, IReadonlyCellData cellData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public System.Tuple<int, int> SelectedCells => _viewModel.SelectedCells;
-    private void UpdateAdornerLocationToSelectedCells() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private global::Quire.Controls.ControlAdorners.OvertypeAdorner EnsureOvertypeAdornerAndFocus() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected override void OnMouseDown(global::System.Windows.Input.MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected override void OnPreviewMouseDown(global::System.Windows.Input.MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void UpdateAdornerLocationToSelectedCells()
+        {
+            if (SelectedCells == null)
+            {
+                if (_overtypeAdorner != null)
+                {
+                    AdornerLayer.GetAdornerLayer(this)?.Remove(_overtypeAdorner);
+                    _overtypeAdorner = null;
+                }
+                return;
+            }
+            var (num3, num4) = SelectedCells;
+            RowColumnHelper rowColumnHelper = new RowColumnHelper(Columns);
+            double num5 = Math.Max(_layoutManager.GetMaxRightFromColumn(rowColumnHelper.ColIndexFromCellIndex(num3), num3, num4), _layoutManager.GetMaxRightFromColumn(rowColumnHelper.ColIndexFromCellIndex(num4), num3, num4));
+            double num6 = Math.Min(_layoutManager.GetMinLeftFromColumn(rowColumnHelper.ColIndexFromCellIndex(num3), num3, num4), _layoutManager.GetMinLeftFromColumn(rowColumnHelper.ColIndexFromCellIndex(num4), num3, num4));
+            double num7 = Math.Max(_layoutManager.GetMaxBottomFromRow(rowColumnHelper.RowIndexFromCellIndex(num3), num3, num4), _layoutManager.GetMaxBottomFromRow(rowColumnHelper.RowIndexFromCellIndex(num4), num3, num4));
+            double num8 = Math.Min(_layoutManager.GetMinTopFromRow(rowColumnHelper.RowIndexFromCellIndex(num3), num3, num4), _layoutManager.GetMinTopFromRow(rowColumnHelper.RowIndexFromCellIndex(num4), num3, num4));
+            EnsureOvertypeAdornerAndFocus().UpdateAdornerLocation(new Point(num6, num8), new Point(num5, num7));
+            DebugTools.AssertNotNull(SelectedCells, null);
+        }
+        private OvertypeAdorner EnsureOvertypeAdornerAndFocus()
+        {
+            if (_overtypeAdorner == null)
+            {
+                AdornerLayer adornerLayer = AdornerLayer.GetAdornerLayer(this);
+                if (adornerLayer != null)
+                {
+                    _overtypeAdorner = new OvertypeAdorner(this);
+                    adornerLayer.Add(_overtypeAdorner);
+                }
+                else
+                {
+                    DebugTools.FailAssertion(null, Array.Empty<object>());
+                }
+            }
+            Focus();
+            return _overtypeAdorner;
+        }
+        protected override void OnMouseDown(MouseButtonEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (IsKeyboardFocused)
+            {
+                GetChildAt(_layoutManager.CellIndexFromPoint(e.GetPosition(this)))?.Focus();
+            }
+            DebugTools.DevAssert(e.Source is IEditableComboBoxVisualTable, null);
+            e.Handled = true;
+        }
+        protected override void OnPreviewMouseDown(MouseButtonEventArgs e)
+        {
+            base.OnPreviewMouseDown(e);
+            if (e.ChangedButton == MouseButton.Left)
+            {
+                _mouseDownPoint = e.GetPosition(this);
+                _lastPositionCellSelectionWasCreated = null;
+                _viewModel.ClearSelection();
+            }
+        }
     protected override void OnPreviewMouseUp(MouseButtonEventArgs e)
     {
         base.OnPreviewMouseUp(e);
@@ -291,19 +586,35 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             _lastPositionCellSelectionWasCreated = null;
         }
     }
-    protected override void OnPreviewMouseMove(global::System.Windows.Input.MouseEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("conditional branch layout differs from Mathcad")]
+        protected override void OnPreviewMouseMove(MouseEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void GetStartEndCellIndices(Point currentCellIndexPoint, out int mouseDownCellIndex, out int currentCellIndex)
     {
         mouseDownCellIndex = _layoutManager.CellIndexFromPoint(_mouseDownPoint.GetValueOrDefault(currentCellIndexPoint));
         currentCellIndex = _layoutManager.CellIndexFromPoint(currentCellIndexPoint);
     }
-    private void OnIsVisibleChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if ((bool)e.NewValue && _viewModel.PlaceHolderBoxSize == default(Size))
+            {
+                _viewModel.UpdatePlaceHolderBoxSize(VisualTreeHelper.GetDpi(this));
+            }
+        }
     protected override void OnDpiChanged(System.Windows.DpiScale oldDpi, System.Windows.DpiScale newDpi)
     {
         base.OnDpiChanged(oldDpi, newDpi);
         _viewModel.UpdatePlaceHolderBoxSize(newDpi);
     }
-    public static global::Quire.EquationEditor.View.IReadonlyCellData GetCellDataFromTextBox(object element, out global::System.Windows.Controls.TextBox textBox) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        public static IReadonlyCellData GetCellDataFromTextBox(object element, out TextBox textBox)
+        {
+            textBox = element as TextBox;
+            if (!(textBox?.DataContext is IReadonlyCellData result))
+            {
+                return null;
+            }
+            return result;
+        }
     private static bool IsTextBoxDataContextIsCellData(object element, out Quire.EquationEditor.View.IReadonlyCellData cellData, out System.Windows.Controls.TextBox textBox)
     {
         cellData = GetCellDataFromTextBox(element, out textBox);
@@ -334,9 +645,35 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
     {
         return GetChildAt(MatrixHelper.IndexOf(row, column, Columns));
     }
-    private bool IsVisualDataEqualsViewModelTableData() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private bool IsVisualDataEqualsViewModelTableData()
+        {
+            if (Rows != _viewModel.Rows || Columns != _viewModel.Columns)
+            {
+                return false;
+            }
+            if (Children.Count != Rows * Columns)
+            {
+                return false;
+            }
+            int num = 0;
+            foreach (ICellData allCell in _viewModel.AllCells)
+            {
+                if (!IsTextBoxDataContextIsCellData(Children[num], out var cellData, out var _) || allCell != cellData)
+                {
+                    return false;
+                }
+                num++;
+            }
+            return true;
+        }
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("XAML loader connection is blocked: component loads a different resource URI shape")]
+        public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        void IComponentConnector.Connect(int connectionId, object target)
+        {
+            _contentLoaded = true;
+        }
     public const double MinMouseMovementDistanceToCreateCellsSelection = 4d;
+
 }
