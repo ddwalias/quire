@@ -5,6 +5,7 @@ Ptc.OleInterop.dll,PtcOleInterop.OleEventDelegate,delegate,public,Quire.PtcOleIn
 Ptc.OleInterop.dll,PtcOleInterop.POleWrapperEvent,enum,public,Quire.PtcOleInterop.POleWrapperEvent,missing,,managed
 Ptc.OleInterop.dll,PtcOleInterop.PtcOleInteropHelper,class,internal,Quire.PtcOleInterop.PtcOleInteropHelper,missing,,managed
 Ptc.OleInterop.dll,PtcOleInterop.PSiteDestructor,class,public,Quire.PtcOleInterop.PSiteDestructor,missing,,managed
+Ptc.OleInterop.dll,PtcOleInterop.OleSite,class,public,Quire.PtcOleInterop.OleSite,missing,,managed
 MathcadPrime.dll,Spirit.LocBamlHelper,class,public,Quire.LocBamlHelper,missing,8,managed
 MathcadPrime.dll,Spirit.AboutWindow,class,public,Quire.AboutWindow,missing,8,managed
 MathcadPrime.dll,Spirit.Addon,class,public,Quire.Addon,missing,8,managed

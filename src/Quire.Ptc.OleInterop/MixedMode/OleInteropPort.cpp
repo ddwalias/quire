@@ -160,7 +160,6 @@ namespace Quire::PtcOleInterop
         [Quire::Mirror::MirrorStubAttribute]
         ~OleSite()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Dispose"));
         }
     };
 }

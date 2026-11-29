@@ -8,6 +8,11 @@ namespace Quire.Controls.ExcelComponent.Model;
 
 public partial class OleObjectModel
 {
+    public OleObjectModel(bool autoResize)
+        : base(new global::Quire.PtcOleInterop.OleSite(), autoResize)
+    {
+    }
+
     protected override EnumFunctionalityKey ToggleActivateStateFunctionalityKey => EnumFunctionalityKey.OleToggleActiveStateCommand;
 
     public override IList<IRegionPersistentData> SetRegionPersistentData(IDeS11NProvider d11NProvider, oleObjectRegionType ole)

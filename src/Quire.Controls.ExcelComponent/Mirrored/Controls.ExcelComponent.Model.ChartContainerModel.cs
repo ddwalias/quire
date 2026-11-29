@@ -19,6 +19,12 @@ namespace Quire.Controls.ExcelComponent.Model;
 
 public partial class ChartContainerModel
 {
+    public ChartContainerModel()
+        : base(new global::Quire.PtcOleInterop.OleSite(), false)
+    {
+        _converter = new global::Quire.Calculation.Core.Trace2DResults.Trace2DResultConverter(new ChartResultConverterHelper(this));
+    }
+
     protected override bool CheckOleActiveState => false;
 
     public bool IsImageFrozen => ImageFreezeSources != ImageFreezeSources.None;

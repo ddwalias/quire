@@ -11,6 +11,4 @@ namespace Quire.Controls.ExcelComponent.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.OleObjectModel, Ptc.Controls.ExcelComponent")]
 public partial class OleObjectModel : global::Quire.Controls.Core.Ole.OleContainerModel<global::Quire.PersistentData.oleObjectRegionType>, global::Quire.Controls.ExcelComponent.Model.IOleObjectModel, global::Quire.Controls.Core.Ole.IPublicOleContainerModel<global::Quire.PersistentData.oleObjectRegionType>
 {
-    [global::Quire.Mirror.MirrorStub]
-    public OleObjectModel(bool autoResize) : base(default(global::Quire.OLE.IOleSiteManager), default(bool)) { }
 }

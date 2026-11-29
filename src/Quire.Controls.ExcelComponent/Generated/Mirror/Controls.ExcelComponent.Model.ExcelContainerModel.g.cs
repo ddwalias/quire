@@ -11,6 +11,4 @@ namespace Quire.Controls.ExcelComponent.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ExcelContainerModel, Ptc.Controls.ExcelComponent")]
 public partial class ExcelContainerModel : global::Quire.Controls.ExcelComponent.Model.OleDataExchangeContainerModel<global::Quire.PersistentData.excelContainerType>, global::Quire.Controls.ExcelComponent.Model.IPublicExcelContainerModel, global::Quire.Controls.ExcelComponent.Model.IPublicOleDataExchangeContainerModel<global::Quire.PersistentData.excelContainerType>, global::Quire.Controls.Core.Ole.IPublicOleContainerModel<global::Quire.PersistentData.excelContainerType>, global::Quire.Calculation.ICalculationComponent, global::Quire.Calculation.IDataExchangeIValueModel, global::Quire.Calculation.Core.IDataExchangeModel
 {
-    [global::Quire.Mirror.MirrorStub]
-    public ExcelContainerModel() : base(default(global::Quire.OLE.IOleSiteManager), default(bool)) { }
 }

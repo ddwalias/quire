@@ -20,6 +20,16 @@ namespace Quire.Controls.ExcelComponent.Model;
 
 public partial class ExcelContainerModel
 {
+    public ExcelContainerModel()
+        : base(new global::Quire.PtcOleInterop.OleSite(), false)
+    {
+        OleShownSync += OnOleShownSync;
+        OleClosedSync += () => AppEvents = null;
+        _appBehaviorOptions = AppServiceRegistry.GetService<global::Quire.Services.IApplicationBehaviorOptions>();
+        _postOleClosedTimer = new System.Windows.Threading.DispatcherTimer((System.Windows.Threading.DispatcherPriority)10, Dispatcher);
+        _postOleClosedTimer.Tick += PostOleClosed;
+    }
+
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ExcelContainerModel+DisconnectedHResult, Ptc.Controls.ExcelComponent")]
     private enum DisconnectedHResult : uint
     {

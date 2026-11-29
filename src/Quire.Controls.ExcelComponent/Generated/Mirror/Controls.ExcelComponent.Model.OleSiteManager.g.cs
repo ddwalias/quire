@@ -11,6 +11,4 @@ namespace Quire.Controls.ExcelComponent.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.OleSiteManager, Ptc.Controls.ExcelComponent")]
 public static partial class OleSiteManager
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static void DisposeOleSiteInstances() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

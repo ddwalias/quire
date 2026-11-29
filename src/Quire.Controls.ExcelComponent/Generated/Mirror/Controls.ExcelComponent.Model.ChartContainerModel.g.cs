@@ -12,8 +12,6 @@ namespace Quire.Controls.ExcelComponent.Model;
 public partial class ChartContainerModel : global::Quire.Controls.ExcelComponent.Model.OleDataExchangeContainerModel<global::Quire.PersistentData.chartContainerType>, global::Quire.Controls.ExcelComponent.Model.IPublicChartContainerModel, global::Quire.Controls.Core.Ole.IPublicOleContainerModel<global::Quire.PersistentData.chartContainerType>, global::Quire.Calculation.ICalculationComponent, global::Quire.Calculation.IDataExchangeIValueModel, global::Quire.Calculation.Core.IDataExchangeModel, global::Quire.Calculation.Core.Trace2DResults.ITrace2DResultOwner
 {
     [global::Quire.Mirror.MirrorStub]
-    public ChartContainerModel() : base(default(global::Quire.OLE.IOleSiteManager), default(bool)) { }
-    [global::Quire.Mirror.MirrorStub]
     private void SetTrace(uint traceId, global::Mathcad.IMatrixValue value, global::Quire.Calculation.IValueToIResultNodeTransform resultsTransform) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public void ClearTracesAndLimits() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
