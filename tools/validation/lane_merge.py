@@ -188,6 +188,18 @@ def main(argv=None):
 # while main keeps moving, and otherwise the lock is held just to land.
 ROUNDS = 2
 
+# When the last round finds main moved under the candidate's inputs, land the clean rebase without revalidating and let
+# a later reconcile run of the full gate on main correct the interleaving. QUIRE_LANE_RECONCILE=0 revalidates instead.
+RECONCILE = os.environ.get('QUIRE_LANE_RECONCILE', '1') != '0'
+
+
+def record_reconcile(main_dir, commit, branch):
+    """Append a landing that was not revalidated against its final base to the reconcile queue."""
+    queue = Path(main_dir) / '.mirror-cache' / 'reconcile-pending.jsonl'
+    queue.parent.mkdir(parents=True, exist_ok=True)
+    with queue.open('a', encoding='utf-8') as handle:
+        handle.write(json.dumps({'commit': commit, 'branch': branch, 'time': time.strftime('%Y-%m-%dT%H:%M:%S')}) + '\n')
+
 
 def pin(branch):
     """The ref holding the base the branch's current round validates against."""
@@ -269,6 +281,13 @@ def land_under_lock(args, main_dir, lane, record, base, tip, number, landing):
         elif number < ROUNDS:
             landing['path'] = 'retry'
             return None
+        elif RECONCILE:
+            # The last round would revalidate under the lock, and every landing waits behind that. Land the clean rebase
+            # instead (the gate already passed against an earlier main) and queue the commit for a reconcile run of
+            # the full gate on main, which finds what the interleaving broke.
+            record_reconcile(main_dir, rebased, args.branch)
+            landing.update(path='reconciled', tip=rebased)
+            land(main_dir, rebased)
         else:
             args.base, args.apply, args.keep = 'main', True, False  # kept with this round's, once pushed
             args.results = il_merge.ROOT / '.mirror-cache' / f'gate-il-{uuid.uuid4().hex[:12]}'

@@ -49,6 +49,9 @@ class LaneMergeTests(unittest.TestCase):
             patch.start()
             self.addCleanup(patch.stop)
         self.checks, self.bases, self.locked = [], [], []
+        patch = mock.patch.object(lane_merge, 'RECONCILE', False)  # the revalidating path; reconcile has its own test
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def write(self, root, path, text):
         (root / path).parent.mkdir(parents=True, exist_ok=True)
@@ -187,6 +190,15 @@ class LaneMergeTests(unittest.TestCase):
         self.assertTrue(landing['pushed'])
         self.assertEqual(git(self.origin, 'rev-parse', 'main'), git(self.lane, 'rev-parse', 'work'))
         self.assertEqual(git(self.origin, 'show', 'main:src/P/Other.cs'), f'upstream {lane_merge.ROUNDS}')
+
+    def test_with_reconcile_the_last_round_lands_the_clean_rebase_and_queues_it(self):
+        with mock.patch.object(lane_merge, 'RECONCILE', True):
+            code, landing = self.land(during=['src/P/Other.cs'] * lane_merge.ROUNDS)
+        self.assertEqual((code, landing['path']), (0, 'reconciled'))
+        self.assertEqual(len(self.checks), lane_merge.ROUNDS)
+        self.assertEqual(git(self.origin, 'rev-parse', 'main'), git(self.lane, 'rev-parse', 'work'))
+        queued = (self.main / '.mirror-cache' / 'reconcile-pending.jsonl').read_text().splitlines()
+        self.assertEqual(json.loads(queued[-1])['commit'], landing['tip'])
 
     def test_a_retried_round_can_land_without_building_again(self):
         code, landing = self.land(during=['src/P/Other.cs', 'README.md'])
