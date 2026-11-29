@@ -1,3 +1,6 @@
+using Quire.Calculation.Core;
+using Quire.Core;
+
 namespace Quire.Controls;
 
 internal partial class SolveBlockChildManager
@@ -23,6 +26,17 @@ internal partial class SolveBlockChildManager
             notifyHiddenStateChanged,
             notifyContainerChildrenChanged)
     {
+    }
+
+    public void Rewrap(params ISolveBlockCalculatable[] wrappersToRewrap)
+    {
+        var wrappers = wrappersToRewrap.Collect(wrapper => new { Calc = wrapper.WrappedCalculatable, WasHideable = wrapper is ICalculationHideableChild });
+        wrappers.Each(wrapped => ChildRemoved(wrapped.Calc));
+        wrappers.Each(wrapped =>
+        {
+            ICalculatable wrapper = _createCalculatableWrapper(wrapped.Calc, !wrapped.WasHideable);
+            ChildAddedCore(wrapper);
+        });
     }
 
     public new void ChildAddedCore(object child)
