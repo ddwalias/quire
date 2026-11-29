@@ -10,6 +10,24 @@ namespace Quire.Calculation;
 
 public partial class EngineBuilder
 {
+    public static string ImportRequestFormat;
+
+    private static string unitRL;
+
+    private static string unitSystemRL;
+
+    private static string unitSystemDerivedRL;
+
+    private static string unitSystemEmptyDerivedRL;
+
+    public static string RL_NIL;
+
+    public const string IndexOriginVarName = "mc_ORIGIN";
+
+    private const int _workerStackSize = 20000000;
+
+    private readonly IFactory _factory;
+
     [MirrorVerified("PtcCalculationEngineBuilderCctorMechanicalDifferentialTests")]
     static EngineBuilder()
     {
