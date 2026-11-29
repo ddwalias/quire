@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.UniqueTextStyleNameHelper, MathcadPrime")]
 public partial class UniqueTextStyleNameHelper : global::System.Windows.Freezable
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty TextStyleNamesProperty;
 }

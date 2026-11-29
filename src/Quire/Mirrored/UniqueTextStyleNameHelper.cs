@@ -31,4 +31,6 @@ public partial class UniqueTextStyleNameHelper
     }
 
     public UniqueTextStyleNameHelper() { }
+    public static readonly DependencyProperty TextStyleNamesProperty = DependencyProperty.Register("TextStyleNames", typeof(string), typeof(UniqueTextStyleNameHelper));
+
 }

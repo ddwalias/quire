@@ -32,3 +32,7 @@ OptOutQualityAgentHandler.UpdateIsReportSendingEnabled (Mathcad materializes the
 branching), FlexingStackPanel.MeasureOverride (Where result kept on the eval stack across statements),
 FunctionBrowser.GetNotFocusedChildLabel (call vs callvirt), FunctionBrowser.DoMoveFocus (synthesized Control temp for the
 pattern switch), FunctionLabel Execute shape matches via a switch on Command.
+
+Batch 4 landed on main (4946284b8, fb48dbeb9). Follow-up: UniqueTextStyleNameHelper.TextStyleNamesProperty.
+Parked: LocalizedFontNameConverter and SaveAndSyncErrorWarningDialog.Show need the whole class in one partial in Mathcad
+order (local-function / closure ordinals); remaining base-dependent members wait for the DevComponents consumer switch.
