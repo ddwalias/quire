@@ -18,7 +18,7 @@ AUDIT_OUT = CACHE / "method-audit"
 MODULES = ["EfiAffine", "EfiFourier", "EfiSpecial", "EfiFinance", "EfiBessel",
            "EfiSixsigma", "EfiData", "EfiIO", "EfiWavelets", "EfiSignal", "EfiImage", "EfiStatistics", "McdEfi",
            "Mpl"]
-PROJECTS = {"Mpl": "Quire.Mpl.Modules"}
+PROJECTS = {"Mpl": "Quire.MplModule"}
 TYPE_NAMESPACES = {"Mpl": "Quire.Mpl"}
 MPL_TYPE_NAMES = {"Mpl.values": "Quire.Mpl.values", "Mpl.True": "Quire.Mpl.True",
                   "Mpl.:": "Quire.Mpl._colon", "Mpl.Str": "Quire.Mpl.Str", "Mpl.Range": "Quire.Mpl.Range"}

@@ -62,6 +62,33 @@ def production_projects(root=ROOT):
     return layout_projects(root, '.csproj')
 
 
+def base_projects_for_split(original_root, candidate_root, projects):
+    """Use the old D2 host to inventory members of projects that this change split out of it."""
+    candidate_map = Path(candidate_root) / 'docs/mirror/assembly-map.json'
+    base_map = Path(original_root) / 'docs/mirror/assembly-map.json'
+    if not candidate_map.is_file() or not base_map.is_file():
+        return sorted(p for p in projects if (project_dir(original_root, p) / f'{p}.csproj').is_file())
+    candidate_units = json.loads(candidate_map.read_text(encoding='utf-8')).get('units', [])
+    base_units = json.loads(base_map.read_text(encoding='utf-8')).get('units', [])
+    old_by_assembly = {u.get('original', {}).get('name', '').lower(): u for u in base_units}
+    candidate_by_project = {u.get('name'): u for u in candidate_units}
+    result = set()
+    for project in projects:
+        if (project_dir(original_root, project) / f'{project}.csproj').is_file():
+            result.add(project)
+            continue
+        unit = candidate_by_project.get(project)
+        if not unit:
+            continue
+        old = old_by_assembly.get(unit.get('original', {}).get('name', '').lower())
+        if not old:
+            continue
+        prior = old.get('name') if old.get('split') else old.get('host')
+        if prior and (project_dir(original_root, prior) / f'{prior}.csproj').is_file():
+            result.add(prior)
+    return sorted(result)
+
+
 # MethodAudit pairs every production type through the type map, so a change to it can change any verdict.
 TYPE_MAP = 'docs/mirror/type-map.csv'
 SOURCE_LAYOUT = 'docs/mirror/source-layout.json'
@@ -1221,8 +1248,10 @@ def check(base, projects, results, types=(), methods=(), dotnet='dotnet', timeou
                 tool = build_judge(original, base, cache, dotnet, log, timeout)
                 proposed = candidate_judge(root, work, cache, dotnet, log, timeout) if judge == 'candidate' else tool
             report['judge'].update(base=tool.parent.parent.name, candidate=proposed.parent.parent.name)
-            # A project the candidate adds has no base build; its members start as new (or moved) rows.
-            existing = [p for p in projects if (project_dir(original, p) / f'{p}.csproj').is_file()]
+            # A project split from a D2 host has no base project under its new name; inventory the host so exact
+            # members keep their Release IL obligations across the move.
+            existing = base_projects_for_split(original, root, projects)
+            report['base_projects'] = existing
             judged = tool.parent.parent.name  # build_judge's key: entries judged by another judge never hit
             keys = slice_keys(original, base, judged, existing, install) if existing else {}
             before = cached_slices(cache, keys) if keys else {'methods': []}
