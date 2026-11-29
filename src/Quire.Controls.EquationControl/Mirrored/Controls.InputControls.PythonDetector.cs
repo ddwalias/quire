@@ -205,18 +205,18 @@ public static partial class PythonDetector
                 using RegistryKey registryKey2 = registryKey.OpenSubKey(text);
                 if (registryKey2 != null && IsVersionInRange(text))
                 {
-                    string text2 = null;
+                    string installPath = null;
                     using (RegistryKey registryKey3 = registryKey2.OpenSubKey("InstallPath"))
                     {
-                        text2 = registryKey3?.GetValue(null) as string;
+                        installPath = registryKey3?.GetValue(null) as string;
                     }
-                    if (text2 == null)
+                    if (installPath == null)
                     {
-                        text2 = registryKey2.GetValue("InstallLocation") as string;
+                        installPath = registryKey2.GetValue("InstallLocation") as string;
                     }
-                    if (!string.IsNullOrEmpty(text2) && IsValidPythonDirectory(text2))
+                    if (!string.IsNullOrEmpty(installPath) && IsValidPythonDirectory(installPath))
                     {
-                        return text2;
+                        return installPath;
                     }
                 }
             }

@@ -212,21 +212,21 @@ public partial class InputScriptableControlModelWithInputs
             {
                 return 0.0;
             }
-            int num = int.Parse(matchCollection5[0].Groups[1].Value);
+            int columnCount = int.Parse(matchCollection5[0].Groups[1].Value);
             MatchCollection matchCollection6 = Regex.Matches(matchCollection4[1].Value, "\\(unboxed (.*?)\\)", RegexOptions.IgnoreCase);
             if (matchCollection6.Count == 0 || matchCollection6[0].Groups.Count < 2)
             {
                 return 0.0;
             }
-            int num2 = int.Parse(matchCollection6[0].Groups[1].Value);
-            object[,] array = new object[num, num2];
-            for (int num3 = 0; num3 < num2; num3++)
+            int rowCount = int.Parse(matchCollection6[0].Groups[1].Value);
+            object[,] array = new object[columnCount, rowCount];
+            for (int row = 0; row < rowCount; row++)
             {
-                for (int num4 = 0; num4 < num; num4++)
+                for (int column = 0; column < columnCount; column++)
                 {
-                    if (matchCollection4.Count > num3 * num + num4 + 2)
+                    if (matchCollection4.Count > row * columnCount + column + 2)
                     {
-                        array[num4, num3] = ParsePrimeEngineResult(matchCollection4[num3 * num + num4 + 2].Value);
+                        array[column, row] = ParsePrimeEngineResult(matchCollection4[row * columnCount + column + 2].Value);
                     }
                 }
             }
