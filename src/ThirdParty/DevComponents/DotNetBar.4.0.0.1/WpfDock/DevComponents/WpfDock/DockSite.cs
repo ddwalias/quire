@@ -3021,52 +3021,54 @@ public partial class DockSite
                 storyboard.Completed += snapshotImage.RemoveOnAnimationCompleted;
                 storyboard.Begin(snapshotImage);
             }
-            return;
-        }
-        if (dw.AutoHideOpen)
-        {
-            dw.AutoHideOpen = false;
-        }
-        autoHidePanel.Items.Remove(dw);
-        dw.LastAutoHideSize = default;
-        if (dw.LastDockWindowGroup == null && GetDockElementFromId(dw.LastDockWindowGroupId) == null)
-        {
-            foreach (object item in (IEnumerable)autoHidePanel.Items)
-            {
-                if (item is DockWindow dockWindow2 && dockWindow2.LastDockWindowGroupId == dw.LastDockWindowGroupId && dockWindow2.LastDockWindowGroup != null)
-                {
-                    dw.LastDockWindowGroup = dockWindow2.LastDockWindowGroup;
-                    dockWindow2.LastDockWindowGroup = null;
-                    break;
-                }
-            }
-        }
-        if (dw.LastDockWindowGroup != null)
-        {
-            DockWindowGroup lastDockWindowGroup = dw.LastDockWindowGroup;
-            lastDockWindowGroup.Items.Add(dw);
-            lastDockWindowGroup.UpdateVisibility();
-            lastDockWindowGroup.SelectedItem = dw;
-            RestoreLastDockPosition(lastDockWindowGroup);
         }
         else
         {
-            DockWindowGroup dockWindowGroup2 = GetDockElementFromId(dw.LastDockWindowGroupId) as DockWindowGroup;
-            if (dockWindowGroup2 != null && GetDockFromDockWindowGroup(dockWindowGroup2) == dockFromDockWindow)
+            if (dw.AutoHideOpen)
             {
-                dockWindowGroup2.Items.Add(dw);
+                dw.AutoHideOpen = false;
+            }
+            autoHidePanel.Items.Remove(dw);
+            dw.LastAutoHideSize = default;
+            if (dw.LastDockWindowGroup == null && GetDockElementFromId(dw.LastDockWindowGroupId) == null)
+            {
+                foreach (object item in (IEnumerable)autoHidePanel.Items)
+                {
+                    if (item is DockWindow dockWindow2 && dockWindow2.LastDockWindowGroupId == dw.LastDockWindowGroupId && dockWindow2.LastDockWindowGroup != null)
+                    {
+                        dw.LastDockWindowGroup = dockWindow2.LastDockWindowGroup;
+                        dockWindow2.LastDockWindowGroup = null;
+                        break;
+                    }
+                }
+            }
+            if (dw.LastDockWindowGroup != null)
+            {
+                DockWindowGroup lastDockWindowGroup = dw.LastDockWindowGroup;
+                lastDockWindowGroup.Items.Add(dw);
+                lastDockWindowGroup.UpdateVisibility();
+                lastDockWindowGroup.SelectedItem = dw;
+                RestoreLastDockPosition(lastDockWindowGroup);
             }
             else
             {
-                dockWindowGroup2 = new DockWindowGroup();
-                dockWindowGroup2.Items.Add(dw);
-                DockWindow(dockWindowGroup2, GetDockSideFromDock(dockFromDockWindow), fullSize: false, actionSource, raiseEvents: true);
+                DockWindowGroup dockWindowGroup2 = GetDockElementFromId(dw.LastDockWindowGroupId) as DockWindowGroup;
+                if (dockWindowGroup2 != null && GetDockFromDockWindowGroup(dockWindowGroup2) == dockFromDockWindow)
+                {
+                    dockWindowGroup2.Items.Add(dw);
+                }
+                else
+                {
+                    dockWindowGroup2 = new DockWindowGroup();
+                    dockWindowGroup2.Items.Add(dw);
+                    DockWindow(dockWindowGroup2, GetDockSideFromDock(dockFromDockWindow), fullSize: false, actionSource, raiseEvents: true);
+                }
+                dockWindowGroup2.SelectedItem = dw;
+                dockWindowGroup2.UpdateVisibility();
             }
-            dockWindowGroup2.SelectedItem = dw;
-            dockWindowGroup2.UpdateVisibility();
+            dw.LastDockWindowGroup = null;
+            dw.LastDockWindowGroupId = "";
         }
-        dw.LastDockWindowGroup = null;
-        dw.LastDockWindowGroupId = "";
     }
 
     [MirrorVerified("Release IL")]
