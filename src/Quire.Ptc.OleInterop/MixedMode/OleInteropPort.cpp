@@ -148,23 +148,26 @@ namespace Quire::PtcOleInterop
         [Quire::Mirror::MirrorStubAttribute] HBITMAP__* CreateHBitmapForDC(System::Windows::Int32Rect newRect, HDC__* hdc) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmapForDC")); }
         Quire::OLE::OleResult ConvertOleResult(long hr)
         {
-            switch (hr)
-            {
-            case -2147221014: return Quire::OLE::OleResult::CantOpenFile;
-            case -2147287038: return Quire::OLE::OleResult::MissingData;
-            case -2147221164: return Quire::OLE::OleResult::AppNotRegistered;
-            default: return hr < 0 ? Quire::OLE::OleResult::UnknownFailure : Quire::OLE::OleResult::Success;
-            }
+            if (hr == -2147221014) return Quire::OLE::OleResult::CantOpenFile;
+            if (hr == -2147287038) return Quire::OLE::OleResult::MissingData;
+            if (hr == -2147221164) return Quire::OLE::OleResult::AppNotRegistered;
+            return hr < 0 ? Quire::OLE::OleResult::UnknownFailure : Quire::OLE::OleResult::Success;
         }
         void PrepareArrayOfStrings(array<String^>^ values, int count, wchar_t**% strings, array<IntPtr>^% pointers)
         {
             strings = new wchar_t*[count];
             pointers = gcnew array<IntPtr>(count);
-            for (int i = 0; i < count; ++i)
+            int i = 0;
+            if (0 < count)
             {
-                IntPtr value = Marshal::StringToHGlobalUni(values[i]);
-                pointers[i] = value;
-                strings[i] = static_cast<wchar_t*>(value.ToPointer());
+                do
+                {
+                    IntPtr value = Marshal::StringToHGlobalUni(values[i]);
+                    pointers[i] = value;
+                    strings[i] = static_cast<wchar_t*>(value.ToPointer());
+                    i++;
+                }
+                while (i < count);
             }
             GC::KeepAlive(this);
         }
@@ -179,12 +182,18 @@ namespace Quire::PtcOleInterop
             if (_id % 100 == 0)
             {
                 List<WeakReference^>^ aliveInstances = gcnew List<WeakReference^>();
-                for each (WeakReference^ instance in _instances)
+                List<WeakReference^>::Enumerator enumerator = _instances->GetEnumerator();
+                if (enumerator.MoveNext())
                 {
-                    if (instance->IsAlive)
+                    do
                     {
-                        aliveInstances->Add(instance);
+                        WeakReference^ instance = enumerator.Current;
+                        if (instance->IsAlive)
+                        {
+                            aliveInstances->Add(instance);
+                        }
                     }
+                    while (enumerator.MoveNext());
                 }
                 _instances->Clear();
                 _instances = aliveInstances;
@@ -199,7 +208,7 @@ namespace Quire::PtcOleInterop
             int index = 0;
             while (index < _instances->Count)
             {
-                OleSite^ instance = static_cast<OleSite^>(_instances[index]->Target);
+                OleSite^ instance = safe_cast<OleSite^>(_instances[index]->Target);
                 if (instance != nullptr)
                 {
                     delete instance;
@@ -263,48 +272,48 @@ namespace Quire::PtcOleInterop
 
         virtual event Action^ EditingEnded
         {
-            void add(Action^ value) { _editingEnded = static_cast<Action^>(Delegate::Combine(_editingEnded, value)); GC::KeepAlive(this); }
-            void remove(Action^ value) { _editingEnded = static_cast<Action^>(Delegate::Remove(_editingEnded, value)); GC::KeepAlive(this); }
+            void add(Action^ value) { _editingEnded = safe_cast<Action^>(Delegate::Combine(_editingEnded, value)); GC::KeepAlive(this); }
+            void remove(Action^ value) { _editingEnded = safe_cast<Action^>(Delegate::Remove(_editingEnded, value)); GC::KeepAlive(this); }
         }
         virtual event Action^ EditingStarted
         {
-            void add(Action^ value) { _editingStarted = static_cast<Action^>(Delegate::Combine(_editingStarted, value)); GC::KeepAlive(this); }
-            void remove(Action^ value) { _editingStarted = static_cast<Action^>(Delegate::Remove(_editingStarted, value)); GC::KeepAlive(this); }
+            void add(Action^ value) { _editingStarted = safe_cast<Action^>(Delegate::Combine(_editingStarted, value)); GC::KeepAlive(this); }
+            void remove(Action^ value) { _editingStarted = safe_cast<Action^>(Delegate::Remove(_editingStarted, value)); GC::KeepAlive(this); }
         }
         virtual event Action^ DataChanged
         {
-            void add(Action^ value) { _dataChanged = static_cast<Action^>(Delegate::Combine(_dataChanged, value)); GC::KeepAlive(this); }
-            void remove(Action^ value) { _dataChanged = static_cast<Action^>(Delegate::Remove(_dataChanged, value)); GC::KeepAlive(this); }
+            void add(Action^ value) { _dataChanged = safe_cast<Action^>(Delegate::Combine(_dataChanged, value)); GC::KeepAlive(this); }
+            void remove(Action^ value) { _dataChanged = safe_cast<Action^>(Delegate::Remove(_dataChanged, value)); GC::KeepAlive(this); }
         }
         virtual event Action^ Closed
         {
-            void add(Action^ value) { _closed = static_cast<Action^>(Delegate::Combine(_closed, value)); GC::KeepAlive(this); }
-            void remove(Action^ value) { _closed = static_cast<Action^>(Delegate::Remove(_closed, value)); GC::KeepAlive(this); }
+            void add(Action^ value) { _closed = safe_cast<Action^>(Delegate::Combine(_closed, value)); GC::KeepAlive(this); }
+            void remove(Action^ value) { _closed = safe_cast<Action^>(Delegate::Remove(_closed, value)); GC::KeepAlive(this); }
         }
         virtual event Action^ ViewChanged
         {
-            void add(Action^ value) { _viewChanged = static_cast<Action^>(Delegate::Combine(_viewChanged, value)); GC::KeepAlive(this); }
-            void remove(Action^ value) { _viewChanged = static_cast<Action^>(Delegate::Remove(_viewChanged, value)); GC::KeepAlive(this); }
+            void add(Action^ value) { _viewChanged = safe_cast<Action^>(Delegate::Combine(_viewChanged, value)); GC::KeepAlive(this); }
+            void remove(Action^ value) { _viewChanged = safe_cast<Action^>(Delegate::Remove(_viewChanged, value)); GC::KeepAlive(this); }
         }
         virtual event Action^ Saved
         {
-            void add(Action^ value) { _saved = static_cast<Action^>(Delegate::Combine(_saved, value)); GC::KeepAlive(this); }
-            void remove(Action^ value) { _saved = static_cast<Action^>(Delegate::Remove(_saved, value)); GC::KeepAlive(this); }
+            void add(Action^ value) { _saved = safe_cast<Action^>(Delegate::Combine(_saved, value)); GC::KeepAlive(this); }
+            void remove(Action^ value) { _saved = safe_cast<Action^>(Delegate::Remove(_saved, value)); GC::KeepAlive(this); }
         }
         virtual event Action^ Hidden
         {
-            void add(Action^ value) { _hidden = static_cast<Action^>(Delegate::Combine(_hidden, value)); GC::KeepAlive(this); }
-            void remove(Action^ value) { _hidden = static_cast<Action^>(Delegate::Remove(_hidden, value)); GC::KeepAlive(this); }
+            void add(Action^ value) { _hidden = safe_cast<Action^>(Delegate::Combine(_hidden, value)); GC::KeepAlive(this); }
+            void remove(Action^ value) { _hidden = safe_cast<Action^>(Delegate::Remove(_hidden, value)); GC::KeepAlive(this); }
         }
         virtual event Action^ Shown
         {
-            void add(Action^ value) { _shown = static_cast<Action^>(Delegate::Combine(_shown, value)); GC::KeepAlive(this); }
-            void remove(Action^ value) { _shown = static_cast<Action^>(Delegate::Remove(_shown, value)); GC::KeepAlive(this); }
+            void add(Action^ value) { _shown = safe_cast<Action^>(Delegate::Combine(_shown, value)); GC::KeepAlive(this); }
+            void remove(Action^ value) { _shown = safe_cast<Action^>(Delegate::Remove(_shown, value)); GC::KeepAlive(this); }
         }
         event OleEventDelegate^ OleEvent
         {
-            void add(OleEventDelegate^ value) { _onOleEvent = static_cast<OleEventDelegate^>(Delegate::Combine(_onOleEvent, value)); GC::KeepAlive(this); }
-            void remove(OleEventDelegate^ value) { _onOleEvent = static_cast<OleEventDelegate^>(Delegate::Remove(_onOleEvent, value)); GC::KeepAlive(this); }
+            void add(OleEventDelegate^ value) { _onOleEvent = safe_cast<OleEventDelegate^>(Delegate::Combine(_onOleEvent, value)); GC::KeepAlive(this); }
+            void remove(OleEventDelegate^ value) { _onOleEvent = safe_cast<OleEventDelegate^>(Delegate::Remove(_onOleEvent, value)); GC::KeepAlive(this); }
         }
 
         [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteWithDialog(IntPtr hwndPtr, String^ dlgTitle, String^ oleContainerPath, [Runtime::InteropServices::Out] bool% isNew, [Runtime::InteropServices::Out] bool% isLink, [Runtime::InteropServices::Out] bool% isCancelled) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteWithDialog")); }
@@ -332,9 +341,10 @@ namespace Quire::PtcOleInterop
         virtual void SetOleContainerPath(String^ containerPath)
         {
             IntPtr path = Marshal::StringToHGlobalUni(containerPath);
-            if (_pSite != nullptr)
+            POleSite* site = _pSite;
+            if (site != nullptr)
             {
-                reinterpret_cast<void(__cdecl*)(POleSite*, wchar_t*)>(_pSite->vtable[50])(_pSite, static_cast<wchar_t*>(path.ToPointer()));
+                reinterpret_cast<void(__cdecl*)(POleSite*, wchar_t*)>(site->vtable[50])(site, static_cast<wchar_t*>(path.ToPointer()));
             }
             Marshal::FreeHGlobal(path);
             GC::KeepAlive(this);
