@@ -10,6 +10,14 @@ namespace Quire;
 
 public partial class CalculationWarningRibbonBar
 {
+    public static readonly DependencyProperty WarningsTypesFilterProperty = DependencyProperty.Register(
+        "WarningsTypesFilter",
+        typeof(WarningsTypesToShow),
+        typeof(CalculationWarningRibbonBar),
+        new PropertyMetadata((object)WarningsTypesToShow.None));
+
+    public CalculationWarningRibbonBar() => InitializeComponent();
+
     public WarningsTypesToShow WarningsTypesFilter
     {
         get

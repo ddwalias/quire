@@ -5,6 +5,9 @@ namespace Quire;
 
 public partial class CalculationControlRibbonTab
 {
+    private bool _contentLoaded;
+
+    public CalculationControlRibbonTab() => InitializeComponent();
 
     [global::System.Diagnostics.DebuggerNonUserCode]
     public void InitializeComponent()

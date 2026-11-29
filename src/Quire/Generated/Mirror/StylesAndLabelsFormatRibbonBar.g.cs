@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.StylesAndLabelsFormatRibbonBar, MathcadPrime")]
 public partial class StylesAndLabelsFormatRibbonBar : global::Quire.DevComponents.WpfRibbon.RibbonBar, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public StylesAndLabelsFormatRibbonBar() { }
 }

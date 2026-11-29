@@ -17,6 +17,46 @@ namespace Quire;
 
 public partial class DropDownSelector
 {
+    public DropDownSelector()
+    {
+        InitializeComponent();
+        ItemContainerGenerator.StatusChanged += OnItemContainerGeneratorOnStatusChanged;
+        UpdateHeader = true;
+    }
+
+    private void SubscribeElementToClickEvent(DropDownSelectorItem element)
+    {
+        if (element != null)
+        {
+            element.Click -= SelectionChanged;
+            element.Click += SelectionChanged;
+        }
+    }
+
+    protected virtual void UpdateHeaderFromChildItem(IDropDownSelectorItem item)
+    {
+        if (_headerDict != null && DebugTools.DevAssert(_headerDict.TryGetValue(item, out object value), null).Passed)
+        {
+            DebugTools.DevAssert(UpdateHeader, null);
+            Header = value;
+        }
+    }
+
+    protected virtual void SelectionChanged(object sender, RoutedEventArgs e)
+    {
+        if (sender is IDropDownSelectorItem item)
+        {
+            CheckedValue = item.Value;
+            Binding binding = BindingOperations.GetBinding(this, CurrentValueProperty);
+            if (binding != null && binding.Mode == BindingMode.TwoWay)
+            {
+                CurrentValue = CheckedValue;
+            }
+
+            Command?.Execute(CommandParameter);
+        }
+    }
+
     public static readonly DependencyProperty CurrentValueProperty = DependencyProperty.Register(
         "CurrentValue",
         typeof(object),
