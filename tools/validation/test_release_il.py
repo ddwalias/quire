@@ -266,6 +266,13 @@ class ReleaseIlAcceptanceTests(unittest.TestCase):
         result = compare(inventory(), inventory(startup, gcroot, cctor))
         self.assertTrue(result['passed'])
         self.assertEqual(result['toolset_support'], 3)
+        # The module's global functions carry the owner in the signature, and a native pair is startup code too.
+        glob = method('<CrtImplementationDetails>.LanguageSupport.Initialize`0()->Void|True', exact=False, mixed_mode=True)
+        glob.update(type='<Module>')
+        cookie = method('__security_init_cookie`0()->Void|True', exact=False, mixed_mode=True, native_exact=False,
+                        native_reason='length 191 != original 172')
+        cookie.update(type='<Module>')
+        self.assertTrue(compare(inventory(), inventory(glob, cookie))['passed'])
         # Managed, IL-only startup-named types and other module globals are not startup code.
         managed = method('Initialize`0()->Void|True', exact=False, mixed_mode=False)
         managed.update(type='LanguageSupport')

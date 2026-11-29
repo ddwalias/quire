@@ -155,15 +155,16 @@ TOOLSET_GLOBALS = re.compile(r'(std\.|__std_|_CRT|__security_|___Cxx|__eh|__Exce
 # The C++/CLI startup code of a mixed-mode module (vtable and AppDomain initialisation, the at-exit lock, gcroot
 # wrappers, the module constructor): both builds have it, but the pinned toolset (D19) emits other IL than Mathcad's
 # older one, so a paired row of these types can never match and is toolset support whether or not it is paired.
-STARTUP_TYPES = ('LanguageSupport', '_CPPCLI_IMPL_DETAILS', 'gcroot<', '?A0x')
+STARTUP_TYPES = ('LanguageSupport', '_CPPCLI_IMPL_DETAILS', '<CrtImplementationDetails>', 'gcroot<', '?A0x')
 STARTUP_GLOBALS = re.compile(r'(\.cctor|_app_exit_callback|__security_init_cookie)')
 
 
 def startup_support(row):
+    """The member is startup code of the module: the module's global functions carry their owner in the signature."""
     if not row.get('mixed_mode'):
         return False
     if row['type'] == '<Module>':
-        return bool(STARTUP_GLOBALS.match(row['signature']))
+        return bool(STARTUP_GLOBALS.match(row['signature'])) or row['signature'].startswith(STARTUP_TYPES)
     return row['type'].startswith(STARTUP_TYPES)
 
 
@@ -369,6 +370,10 @@ def compare(before, after, types=(), methods=(), everything=False):
             skip(key, row)
             continue
         checked.append(key)
+        # Startup code of a mixed-mode module is the toolset's, paired or not; only one that was exact keeps its obligation.
+        if startup_support(row) and not (previous and previous.get('exact_match') is True):
+            skip(key, row)
+            continue
         # A native pair's machine code follows the rule for IL: an unchanged body that never matched stays out.
         if native_pair(row) and row.get('native_exact') is False and (
                 changed or chosen(row) or previous.get('native_exact') is True):
