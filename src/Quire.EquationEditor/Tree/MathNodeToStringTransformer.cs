@@ -9,18 +9,18 @@ namespace Quire.EquationEditor.Tree;
 public static partial class MathNodeToStringTransformer
 {
     [MirrorName("a")]
-    private const string NaN = "NaN";
+    private const string a_ = "NaN";
 
     [MirrorName("b")]
-    private const string ImaginaryUnitI = "i";
+    private const string b_ = "i";
 
-    private const string ImaginaryUnitJ = "j";
+    private const string c = "j";
 
     private static bool b(MathNode node)
     {
         if (node != null && node.DescriptorName == "IDENTIFIER" && node.NodeInfo is IdentifierNodeInfo identifier)
         {
-            return identifier.ValueSExpression == NaN;
+            return identifier.ValueSExpression == a_;
         }
         return false;
     }
@@ -29,9 +29,9 @@ public static partial class MathNodeToStringTransformer
     {
         if (text.IsNotEmpty())
         {
-            if (!text.EndsWith(ImaginaryUnitI))
+            if (!text.EndsWith(b_))
             {
-                return text.EndsWith(ImaginaryUnitJ);
+                return text.EndsWith(c);
             }
             return true;
         }
