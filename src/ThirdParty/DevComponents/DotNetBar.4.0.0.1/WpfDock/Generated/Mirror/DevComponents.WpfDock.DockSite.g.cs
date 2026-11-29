@@ -99,24 +99,6 @@ public partial class DockSite : global::System.Windows.Controls.ContentControl
     protected override void OnPropertyChanged(global::System.Windows.DependencyPropertyChangedEventArgs e) => base.OnPropertyChanged(e);
     protected override void OnRender(global::System.Windows.Media.DrawingContext dc) => base.OnRender(dc);
 
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Size MeasureArrange(global::System.Windows.Size arrangeBounds, bool isArrange) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal bool StartDockWindowDrag(global::Quire.DevComponents.WpfDock.DockWindowGroup dockWindowGroup, bool dragSelectedTabOnly, global::Quire.DevComponents.WpfDock.eEventActionSource actionSource) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateMouseOverDockHint(global::System.Windows.Point mp) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void SaveCurrentDockInfo(global::Quire.DevComponents.WpfDock.DockWindowGroup source, global::Quire.DevComponents.WpfDock.DockWindowGroup target, bool saveAsTab) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfDock.DockSite.DockPositionInfo GetDockPosition(global::System.Windows.Point mousePos) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private bool DockWindowInternal(global::Quire.DevComponents.WpfDock.DockWindowGroup group, global::System.Windows.UIElement referenceElem, global::Quire.DevComponents.WpfDock.eDockSide dockSide, global::Quire.DevComponents.WpfDock.eEventActionSource actionSource, bool raiseEvents) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal void SetAutoHide(global::Quire.DevComponents.WpfDock.DockWindow dw, bool autoHide, global::Quire.DevComponents.WpfDock.eEventActionSource actionSource, bool enableAnimation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ExecuteDockAsDocumentWindow(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal void OpenAutoHidePopup(global::Quire.DevComponents.WpfDock.DockWindow dw, bool disableAnimation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockSite+DockPositionInfo, DevComponents.WpfDock")]
     private partial class DockPositionInfo

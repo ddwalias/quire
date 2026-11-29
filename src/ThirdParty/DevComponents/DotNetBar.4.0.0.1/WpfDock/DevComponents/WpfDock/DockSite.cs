@@ -2236,4 +2236,1107 @@ public partial class DockSite
         }
         return rd;
     }
+
+    [MirrorVerified("Release IL")]
+    private Size MeasureArrange(Size arrangeBounds, bool isArrange)
+    {
+        Rect val = new Rect(arrangeBounds);
+        Size desiredSize;
+        if (m_TopAutoHidePanel != null)
+        {
+            if (isArrange)
+            {
+                AutoHidePanel topAutoHidePanel = m_TopAutoHidePanel;
+                double x = val.X;
+                double y = val.Y;
+                double width = val.Width;
+                desiredSize = m_TopAutoHidePanel.DesiredSize;
+                topAutoHidePanel.Arrange(new Rect(x, y, width, desiredSize.Height));
+            }
+            else
+            {
+                m_TopAutoHidePanel.Measure(val.Size);
+            }
+            double height = val.Height;
+            desiredSize = m_TopAutoHidePanel.DesiredSize;
+            val.Height = height - desiredSize.Height;
+            double y2 = val.Y;
+            desiredSize = m_TopAutoHidePanel.DesiredSize;
+            val.Y = y2 + desiredSize.Height;
+        }
+        if (m_BottomAutoHidePanel != null)
+        {
+            if (isArrange)
+            {
+                AutoHidePanel bottomAutoHidePanel = m_BottomAutoHidePanel;
+                double x2 = val.X;
+                double bottom = val.Bottom;
+                desiredSize = m_BottomAutoHidePanel.DesiredSize;
+                double num = bottom - desiredSize.Height;
+                double width2 = val.Width;
+                desiredSize = m_BottomAutoHidePanel.DesiredSize;
+                bottomAutoHidePanel.Arrange(new Rect(x2, num, width2, desiredSize.Height));
+            }
+            else
+            {
+                m_BottomAutoHidePanel.Measure(val.Size);
+            }
+            double height2 = val.Height;
+            desiredSize = m_BottomAutoHidePanel.DesiredSize;
+            val.Height = height2 - desiredSize.Height;
+        }
+        if (m_LeftAutoHidePanel != null)
+        {
+            if (isArrange)
+            {
+                AutoHidePanel leftAutoHidePanel = m_LeftAutoHidePanel;
+                double x3 = val.X;
+                double y3 = val.Y;
+                desiredSize = m_LeftAutoHidePanel.DesiredSize;
+                leftAutoHidePanel.Arrange(new Rect(x3, y3, desiredSize.Width, val.Height));
+            }
+            else
+            {
+                m_LeftAutoHidePanel.Measure(val.Size);
+            }
+            double x4 = val.X;
+            desiredSize = m_LeftAutoHidePanel.DesiredSize;
+            val.X = x4 + desiredSize.Width;
+            double width3 = val.Width;
+            desiredSize = m_LeftAutoHidePanel.DesiredSize;
+            val.Width = width3 - desiredSize.Width;
+        }
+        if (m_RightAutoHidePanel != null)
+        {
+            if (isArrange)
+            {
+                AutoHidePanel rightAutoHidePanel = m_RightAutoHidePanel;
+                double right = val.Right;
+                desiredSize = m_RightAutoHidePanel.DesiredSize;
+                double num2 = right - desiredSize.Width;
+                double y4 = val.Y;
+                desiredSize = m_RightAutoHidePanel.DesiredSize;
+                rightAutoHidePanel.Arrange(new Rect(num2, y4, desiredSize.Width, val.Height));
+            }
+            else
+            {
+                m_RightAutoHidePanel.Measure(val.Size);
+            }
+            double width4 = val.Width;
+            desiredSize = m_RightAutoHidePanel.DesiredSize;
+            val.Width = width4 - desiredSize.Width;
+        }
+        foreach (SplitPanel splitPanel in SplitPanels)
+        {
+            if (splitPanel.Visibility == Visibility.Collapsed)
+            {
+                continue;
+            }
+            Dock dock = GetDock(splitPanel);
+            Rect finalRect = Rect.Empty;
+            Size desiredSize2 = splitPanel.DesiredSize;
+            if (!isArrange)
+            {
+                if (dock == Dock.Left || dock == Dock.Right)
+                {
+                    desiredSize2.Width = GetDockSize(splitPanel);
+                    desiredSize2.Height = val.Height;
+                    if (desiredSize2.Width > val.Width && val.Width > 0.0)
+                    {
+                        desiredSize2.Width = val.Width;
+                    }
+                }
+                else
+                {
+                    desiredSize2.Height = GetDockSize(splitPanel);
+                    desiredSize2.Width = val.Width;
+                    if (desiredSize2.Height > val.Height && val.Height > 0.0)
+                    {
+                        desiredSize2.Height = val.Height;
+                    }
+                }
+            }
+            switch (dock)
+            {
+            case Dock.Left:
+                finalRect = new Rect(val.X, val.Y, desiredSize2.Width, val.Height);
+                val.Width = Math.Max(0.0, val.Width - desiredSize2.Width);
+                val.X += desiredSize2.Width;
+                break;
+            case Dock.Right:
+                finalRect = new Rect(val.Right - desiredSize2.Width, val.Y, desiredSize2.Width, val.Height);
+                val.Width = Math.Max(0.0, val.Width - desiredSize2.Width);
+                break;
+            case Dock.Top:
+                finalRect = new Rect(val.X, val.Y, val.Width, desiredSize2.Height);
+                val.Height = Math.Max(0.0, val.Height - desiredSize2.Height);
+                val.Y += desiredSize2.Height;
+                break;
+            case Dock.Bottom:
+                finalRect = new Rect(val.X, val.Bottom - desiredSize2.Height, val.Width, desiredSize2.Height);
+                val.Height = Math.Max(0.0, val.Height - desiredSize2.Height);
+                break;
+            }
+            if (isArrange)
+            {
+                splitPanel.Arrange(finalRect);
+            }
+            else
+            {
+                splitPanel.Measure(finalRect.Size);
+            }
+        }
+        m_DocumentRect = val;
+        if (HasContent && Content is UIElement)
+        {
+            if (isArrange)
+            {
+                ((UIElement)Content).Arrange(val);
+            }
+            else
+            {
+                ((UIElement)Content).Measure(val.Size);
+            }
+        }
+        if (!isArrange)
+        {
+            LayoutHelpers.NormalizeMeasureBounds(ref arrangeBounds);
+        }
+        return arrangeBounds;
+    }
+
+    [MirrorVerified("Release IL")]
+    internal bool StartDockWindowDrag(DockWindowGroup dockWindowGroup, bool dragSelectedTabOnly, eEventActionSource actionSource)
+    {
+        if (m_IsDockingInProgress || (!dockWindowGroup.CanDockAsDocument && !dockWindowGroup.CanDockBottom && !dockWindowGroup.CanDockLeft && !dockWindowGroup.CanDockRight && !dockWindowGroup.CanDockTop) || dockWindowGroup == null)
+        {
+            return false;
+        }
+        DockRoutedEventArgs e = new DockRoutedEventArgs(BeforeDockingStartsEvent, this, dragSelectedTabOnly ? ((object)dockWindowGroup.SelectedDockWindow) : ((object)dockWindowGroup), actionSource);
+        OnBeforeDockingStarts(e);
+        if (e.Cancel)
+        {
+            return false;
+        }
+        m_IsDockingInProgress = true;
+        ActivateParentWindow();
+        if (!CaptureMouse())
+        {
+            m_IsDockingInProgress = false;
+            return false;
+        }
+        Rect val = new Rect(0.0, 0.0, 150.0, 200.0);
+        if (dockWindowGroup.IsFloating && !dragSelectedTabOnly)
+        {
+            FloatingWindow floatingWindow = GetFloatingWindow(dockWindowGroup);
+            val = new Rect(floatingWindow.Left, floatingWindow.Top, floatingWindow.Width, floatingWindow.Height);
+            floatingWindow.Hide();
+        }
+        else if (dockWindowGroup.SelectedItem is DockWindow)
+        {
+            Rect floatingRect = ((DockWindow)dockWindowGroup.SelectedItem).FloatingRect;
+            if (floatingRect.Width > 0.0 && floatingRect.Height > 0.0)
+            {
+                val = floatingRect;
+            }
+        }
+        else
+        {
+            Size renderSize = dockWindowGroup.RenderSize;
+            if (renderSize.Width > 0.0)
+            {
+                renderSize = dockWindowGroup.RenderSize;
+                if (renderSize.Height > 0.0)
+                {
+                    val.Size = dockWindowGroup.RenderSize;
+                }
+            }
+        }
+        AdornerLayer dockHintAdornerLayer = GetDockHintAdornerLayer();
+        CreateNewDockHintAdorner(dockHintAdornerLayer, this, dockWindowGroup);
+        int num;
+        if (AnimationEnabled)
+        {
+            num = ((!DockHintOverlay) ? 1 : 0);
+            if (num != 0)
+            {
+                m_DockHintAdorner.Opacity = 0.0;
+            }
+        }
+        else
+        {
+            num = 0;
+        }
+        if (num != 0)
+        {
+            DoubleAnimation animation = new DoubleAnimation(1.0, new Duration(TimeSpan.FromMilliseconds(200L)));
+            m_DockHintAdorner.BeginAnimation(UIElement.OpacityProperty, animation);
+        }
+        if (m_DragWindow == null)
+        {
+            m_DragWindow = new DragWindow();
+            m_DragWindow.KeyDown += DragWindowKeyDown;
+        }
+        m_DragWindow.FloatingSize = val.Size;
+        m_DragWindow.Width = val.Width;
+        m_DragWindow.Height = val.Height;
+        Point val2 = default;
+        bool flag = false;
+        if (dockWindowGroup.IsFloating)
+        {
+            FloatingWindow floatingWindow2 = GetFloatingWindow(dockWindowGroup);
+            val2 = Mouse.GetPosition(floatingWindow2);
+            if (val2.X > floatingWindow2.Width - 8.0)
+            {
+                val2.X = Math.Round(floatingWindow2.Width / 2.0);
+            }
+            if (dragSelectedTabOnly)
+            {
+                val2.Y = -8.0;
+                val2.X = Math.Round(floatingWindow2.Width / 2.0);
+            }
+            flag = true;
+        }
+        else
+        {
+            val2 = Mouse.GetPosition(dockWindowGroup);
+            if (val2.X > m_DragWindow.FloatingSize.Width)
+            {
+                val2.X = Math.Round(m_DragWindow.FloatingSize.Width / 2.0);
+            }
+            if (dragSelectedTabOnly)
+            {
+                val2.Y = 8.0;
+            }
+        }
+        Point val3 = dockWindowGroup.PointToScreen(val2);
+        if (flag)
+        {
+            val3.Offset(0.0 - val2.X, val2.Y);
+            m_DragWindow.DisplayOffset = new Point(val2.X, 0.0 - val2.Y);
+        }
+        else
+        {
+            val3.Offset(0.0 - val2.X, 0.0 - val2.Y);
+            m_DragWindow.DisplayOffset = val2;
+        }
+        m_DragWindow.Left = val3.X;
+        m_DragWindow.Top = val3.Y;
+        m_DragWindow.Show();
+        m_DragDockWindowGroup = dockWindowGroup;
+        m_DragSelectedTabOnly = dragSelectedTabOnly;
+        return true;
+    }
+
+    [MirrorVerified("Release IL")]
+    private void UpdateMouseOverDockHint(Point mp)
+    {
+        DockWindowGroup dragDockWindowGroup = m_DragDockWindowGroup;
+        UIElement dockedElementAt = GetDockedElementAt(mp, GetIsDocument(dragDockWindowGroup) || IsDockableAsDocumentOnly(dragDockWindowGroup), enumFloating: false, IsDockableAsDocumentOnly(dragDockWindowGroup));
+        bool flag = false;
+        if (dockedElementAt != null)
+        {
+            flag = GetIsDocumentElement(dockedElementAt);
+        }
+        FloatingWindow floatingWindow = null;
+        if (dockedElementAt is DockWindowGroup && ((DockWindowGroup)dockedElementAt).IsFloating && dockedElementAt != m_DragDockWindowGroup)
+        {
+            AdornerLayer dockHintAdornerLayer = GetDockHintAdornerLayer();
+            if ((object)m_DockHintAdorner.Parent != dockHintAdornerLayer)
+            {
+                CreateNewDockHintAdorner(dockHintAdornerLayer, dockedElementAt, dragDockWindowGroup);
+                if (m_DockHintAdorner.DockHintBottom != null)
+                {
+                    m_DockHintAdorner.DockHintBottom.Visibility = Visibility.Collapsed;
+                }
+                if (m_DockHintAdorner.DockHintTop != null)
+                {
+                    m_DockHintAdorner.DockHintTop.Visibility = Visibility.Collapsed;
+                }
+                if (m_DockHintAdorner.DockHintLeft != null)
+                {
+                    m_DockHintAdorner.DockHintLeft.Visibility = Visibility.Collapsed;
+                }
+                if (m_DockHintAdorner.DockHintRight != null)
+                {
+                    m_DockHintAdorner.DockHintRight.Visibility = Visibility.Collapsed;
+                }
+            }
+            floatingWindow = GetFloatingWindow(dockedElementAt);
+        }
+        else if ((object)m_DockHintAdorner.Parent != GetDockHintAdornerLayer())
+        {
+            CreateNewDockHintAdorner(GetDockHintAdornerLayer(), this, dragDockWindowGroup);
+        }
+        if (dockedElementAt != null && (dockedElementAt != m_DragDockWindowGroup || (m_DragSelectedTabOnly && m_DragDockWindowGroup.Items.Count > 1)) && (!flag || (flag && dragDockWindowGroup.CanDockAsDocument)))
+        {
+            Point val = PointFromScreen(dockedElementAt.PointToScreen(new Point(0.0, 0.0)));
+            if (floatingWindow != null)
+            {
+                val = floatingWindow.PointFromScreen(dockedElementAt.PointToScreen(new Point(0.0, 0.0)));
+            }
+            if (_DockHintWindow != null)
+            {
+                val = _DockHintWindow.PointFromScreen(dockedElementAt.PointToScreen(new Point(0.0, 0.0)));
+            }
+            Rect allSidesRect = new Rect(val, dockedElementAt.RenderSize);
+            m_DockHintAdorner.AllSidesRect = allSidesRect;
+            UIElement uIElement = null;
+            if (dockedElementAt is DockWindowGroup && (dockedElementAt != m_DragDockWindowGroup || !m_DragSelectedTabOnly))
+            {
+                uIElement = GetDockHint(eDockHintSide.AllSidesAndCenter);
+            }
+            else
+            {
+                uIElement = GetDockHint(eDockHintSide.AllSides);
+            }
+            if (m_DockHintAdorner.DockHintAllSides != uIElement)
+            {
+                m_DockHintAdorner.DockHintAllSides = uIElement;
+                m_DockHintAdorner.UpdateLayout();
+            }
+        }
+        else
+        {
+            Rect val2 = m_DockHintAdorner.AllSidesRect;
+            if (val2.Width > 0.0)
+            {
+                if (dragDockWindowGroup.CanDockAsDocument)
+                {
+                    m_DockHintAdorner.DockHintAllSides = GetDockHint(eDockHintSide.AllSidesAndCenter);
+                }
+                else
+                {
+                    m_DockHintAdorner.DockHintAllSides = GetDockHint(eDockHintSide.AllSides);
+                }
+                m_DockHintAdorner.AllSidesRect = val2 = default;
+            }
+        }
+        m_DockMouseOverElement = dockedElementAt;
+    }
+
+    [MirrorVerified("Release IL")]
+    private void SaveCurrentDockInfo(DockWindowGroup source, DockWindowGroup target, bool saveAsTab)
+    {
+        SplitPanel splitPanel = source.Parent as SplitPanel;
+        target.LastDockReferenceId = "";
+        if (saveAsTab)
+        {
+            target.LastDockReferenceId = source.Id;
+            if (splitPanel != null)
+            {
+                target.LastDockSide = GetDockSideFromDock(GetDock(splitPanel));
+            }
+            else
+            {
+                target.LastDockSide = source.LastDockSide;
+            }
+
+            target.LastDockReference = eDockSide.Tab;
+            return;
+        }
+
+        if (splitPanel != null)
+        {
+            if ((splitPanel.Parent is DockSite && splitPanel.Children.Count == 1) || splitPanel.Children.Count == 1)
+            {
+                if (GetIsDocument(source))
+                {
+                    target.LastDockSide = eDockSide.Tab;
+                    return;
+                }
+
+                target.LastDockSide = GetDockSideFromDock(GetDock(splitPanel));
+                target.LastDockIsFullSizeDock = splitPanel.ActualWidth == ActualWidth || splitPanel.ActualHeight == ActualHeight;
+                SetDockSize(target, GetDockSize(splitPanel));
+                return;
+            }
+
+            int index = splitPanel.Children.IndexOf(source);
+            string referenceId = GetPreviousReferenceId(index, splitPanel);
+            if (referenceId != "")
+            {
+                target.LastDockReference = ((splitPanel.Orientation == Orientation.Horizontal) ? eDockSide.Right : eDockSide.Bottom);
+                target.LastDockReferenceId = referenceId;
+                return;
+            }
+
+            referenceId = GetNextReferenceId(index, splitPanel);
+            if (referenceId != "")
+            {
+                target.LastDockReferenceId = referenceId;
+                target.LastDockReference = ((splitPanel.Orientation == Orientation.Horizontal) ? eDockSide.Left : eDockSide.Top);
+            }
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    private DockPositionInfo GetDockPosition(Point mousePos)
+    {
+        double num = 0.0;
+        DockWindowGroup dragDockWindowGroup = m_DragDockWindowGroup;
+        if (dragDockWindowGroup.Parent is SplitPanel)
+        {
+            num = GetDockSize(dragDockWindowGroup.Parent as UIElement);
+        }
+        else
+        {
+            num = GetDockSize(dragDockWindowGroup);
+        }
+        if (m_DockHintAdorner.DockHintAllSides != null)
+        {
+            Rect layoutSlot = LayoutInformation.GetLayoutSlot(m_DockHintAdorner.DockHintAllSides as FrameworkElement);
+            if (layoutSlot.Contains(mousePos) && m_DockHintAdorner.DockHintAllSides is DockHint dockHint)
+            {
+                Point p = dockHint.PointFromScreen(PointToScreen(mousePos));
+                if (m_DockMouseOverElement is DockWindowGroup && ((DockWindowGroup)m_DockMouseOverElement).IsFloating)
+                {
+                    FloatingWindow floatingWindow = GetFloatingWindow(m_DockMouseOverElement);
+                    if (floatingWindow != null)
+                    {
+                        p = dockHint.PointFromScreen(floatingWindow.PointToScreen(mousePos));
+                    }
+                }
+                eDockHintHitTest eDockHintHitTest2 = dockHint.HitTest(p);
+                if (eDockHintHitTest2 != eDockHintHitTest.None)
+                {
+                    DockPositionInfo dockPositionInfo = new DockPositionInfo();
+                    dockPositionInfo.MouseOverGroup = m_DockMouseOverElement as DockWindowGroup;
+                    Rect allSidesRect = m_DockHintAdorner.AllSidesRect;
+                    bool flag = m_DockMouseOverElement != null;
+                    if (eDockHintHitTest2 == eDockHintHitTest.Bottom && (dragDockWindowGroup.CanDockBottom || dockPositionInfo.MouseOverGroup != null))
+                    {
+                        dockPositionInfo.PositionInfo = eDockInfo.Bottom;
+                        if (flag)
+                        {
+                            dockPositionInfo.DockRect = new Rect(allSidesRect.X, allSidesRect.Bottom - allSidesRect.Height / 2.0, allSidesRect.Width, allSidesRect.Height / 2.0);
+                        }
+                        else
+                        {
+                            dockPositionInfo.DockRect = new Rect(m_DocumentRect.X, m_DocumentRect.Bottom - num, m_DocumentRect.Width, num);
+                        }
+                    }
+                    else if (eDockHintHitTest2 == eDockHintHitTest.Left && (dragDockWindowGroup.CanDockLeft || dockPositionInfo.MouseOverGroup != null))
+                    {
+                        if (flag)
+                        {
+                            dockPositionInfo.DockRect = new Rect(allSidesRect.X, allSidesRect.Y, allSidesRect.Width / 2.0, allSidesRect.Height);
+                        }
+                        else
+                        {
+                            dockPositionInfo.DockRect = new Rect(m_DocumentRect.X, m_DocumentRect.Y, num, m_DocumentRect.Height);
+                        }
+                        dockPositionInfo.PositionInfo = eDockInfo.Left;
+                    }
+                    else if (eDockHintHitTest2 == eDockHintHitTest.Right && (dragDockWindowGroup.CanDockRight || dockPositionInfo.MouseOverGroup != null))
+                    {
+                        dockPositionInfo.PositionInfo = eDockInfo.Right;
+                        if (flag)
+                        {
+                            dockPositionInfo.DockRect = new Rect(allSidesRect.Right - allSidesRect.Width / 2.0, allSidesRect.Y, allSidesRect.Width / 2.0, allSidesRect.Height);
+                        }
+                        else
+                        {
+                            dockPositionInfo.DockRect = new Rect(m_DocumentRect.Right - num, m_DocumentRect.Y, num, m_DocumentRect.Height);
+                        }
+                    }
+                    else if (eDockHintHitTest2 == eDockHintHitTest.Top && (dragDockWindowGroup.CanDockTop || dockPositionInfo.MouseOverGroup != null))
+                    {
+                        dockPositionInfo.PositionInfo = eDockInfo.Top;
+                        if (flag)
+                        {
+                            dockPositionInfo.DockRect = new Rect(allSidesRect.X, allSidesRect.Y, allSidesRect.Width, allSidesRect.Height / 2.0);
+                        }
+                        else
+                        {
+                            dockPositionInfo.DockRect = new Rect(m_DocumentRect.X, m_DocumentRect.Y, m_DocumentRect.Width, num);
+                        }
+                    }
+                    else if (eDockHintHitTest2 == eDockHintHitTest.Tab)
+                    {
+                        if (m_DockMouseOverElement != null)
+                        {
+                            dockPositionInfo.DockRect = allSidesRect;
+                        }
+                        else
+                        {
+                            dockPositionInfo.DockRect = m_DocumentRect;
+                        }
+                        dockPositionInfo.PositionInfo = eDockInfo.Tab;
+                    }
+                    return dockPositionInfo;
+                }
+            }
+        }
+        if (m_DockHintAdorner.DockHintBottom != null)
+        {
+            Rect layoutSlot = LayoutInformation.GetLayoutSlot(m_DockHintAdorner.DockHintBottom as FrameworkElement);
+            if (layoutSlot.Contains(mousePos))
+            {
+                return new DockPositionInfo
+                {
+                    PositionInfo = (eDockInfo.Outer | eDockInfo.Bottom),
+                    SplitPanel = null,
+                    DockRect = new Rect(0.0, RenderSize.Height - num, RenderSize.Width, num)
+                };
+            }
+        }
+        if (m_DockHintAdorner.DockHintRight != null)
+        {
+            Rect layoutSlot = LayoutInformation.GetLayoutSlot(m_DockHintAdorner.DockHintRight as FrameworkElement);
+            if (layoutSlot.Contains(mousePos))
+            {
+                return new DockPositionInfo
+                {
+                    PositionInfo = (eDockInfo.Outer | eDockInfo.Right),
+                    SplitPanel = null,
+                    DockRect = new Rect(RenderSize.Width - num, 0.0, num, RenderSize.Height)
+                };
+            }
+        }
+        if (m_DockHintAdorner.DockHintLeft != null)
+        {
+            Rect layoutSlot = LayoutInformation.GetLayoutSlot(m_DockHintAdorner.DockHintLeft as FrameworkElement);
+            if (layoutSlot.Contains(mousePos))
+            {
+                return new DockPositionInfo
+                {
+                    PositionInfo = (eDockInfo.Outer | eDockInfo.Left),
+                    SplitPanel = null,
+                    DockRect = new Rect(0.0, 0.0, num, RenderSize.Height)
+                };
+            }
+        }
+        if (m_DockHintAdorner.DockHintTop != null)
+        {
+            Rect layoutSlot = LayoutInformation.GetLayoutSlot(m_DockHintAdorner.DockHintTop as FrameworkElement);
+            if (layoutSlot.Contains(mousePos))
+            {
+                return new DockPositionInfo
+                {
+                    PositionInfo = (eDockInfo.Outer | eDockInfo.Top),
+                    SplitPanel = null,
+                    DockRect = new Rect(0.0, 0.0, RenderSize.Width, num)
+                };
+            }
+        }
+        return new DockPositionInfo();
+    }
+
+    [MirrorVerified("Release IL")]
+    private bool DockWindowInternal(DockWindowGroup group, UIElement referenceElem, eDockSide dockSide, eEventActionSource actionSource, bool raiseEvents)
+    {
+        SplitPanel splitPanel = null;
+        if (referenceElem is FrameworkElement)
+        {
+            splitPanel = ((FrameworkElement)referenceElem).Parent as SplitPanel;
+        }
+        if (splitPanel == null)
+        {
+            throw new NullReferenceException("The referenceElem.Parent is not SplitPanel. The referenceElem must be already docked to be used as reference");
+        }
+        if (raiseEvents)
+        {
+            BeforeDockedRoutedEventArgs e = new BeforeDockedRoutedEventArgs(BeforeDockedEvent, this, group, actionSource, isFloating: false, dockSide, referenceElem as DockWindowGroup);
+            OnBeforeDocked(e);
+            if (e.Cancel)
+            {
+                return false;
+            }
+        }
+        int num = -1;
+        Detach(group);
+        if (!(((FrameworkElement)referenceElem).Parent is SplitPanel splitPanel2))
+        {
+            throw new NullReferenceException("The referenceElem.Parent SplitPanel parent lost due to cleanup");
+        }
+        group.IsFloating = false;
+        if (dockSide == eDockSide.Tab)
+        {
+            if (!(referenceElem is DockWindowGroup))
+            {
+                throw new InvalidOperationException("referenceElem is not DockWindowGroup type. Only DockWindowGroup type can be reference for Tab docking");
+            }
+            DockWindowGroup dockWindowGroup = referenceElem as DockWindowGroup;
+            object[] array = new UIElement[group.Items.Count];
+            object[] array2 = array;
+            group.Items.CopyTo(array2, 0);
+            group.Items.Clear();
+            array = array2;
+            foreach (object newItem in array)
+            {
+                dockWindowGroup.Items.Add(newItem);
+            }
+            UpdateIsDocument(group);
+            UpdateIsDocument(dockWindowGroup);
+            OnAfterDocked(new DockRoutedEventArgs(AfterDockedEvent, this, group, actionSource));
+            return true;
+        }
+        if ((splitPanel2.Orientation == Orientation.Horizontal && (dockSide == eDockSide.Left || dockSide == eDockSide.Right)) || (splitPanel2.Orientation == Orientation.Vertical && (dockSide == eDockSide.Top || dockSide == eDockSide.Bottom)))
+        {
+            num = splitPanel2.Children.IndexOf(referenceElem);
+            if (dockSide == eDockSide.Right || dockSide == eDockSide.Bottom)
+            {
+                num++;
+            }
+            splitPanel2.Children.Insert(num, group);
+            UpdateIsDocument(group);
+            if (AnimationEnabled)
+            {
+                DoubleAnimation animation = new DoubleAnimation(0.0, 1.0, new Duration(TimeSpan.FromMilliseconds(350L)), FillBehavior.Stop);
+                group.BeginAnimation(UIElement.OpacityProperty, animation);
+            }
+            OnAfterDocked(new DockRoutedEventArgs(AfterDockedEvent, this, group, actionSource));
+            return true;
+        }
+        if (splitPanel2.Children.Count == 1)
+        {
+            if (splitPanel2.Orientation == Orientation.Vertical)
+            {
+                splitPanel2.Orientation = Orientation.Horizontal;
+            }
+            else
+            {
+                splitPanel2.Orientation = Orientation.Vertical;
+            }
+            num = splitPanel2.Children.IndexOf(referenceElem);
+            if (dockSide == eDockSide.Bottom || dockSide == eDockSide.Right)
+            {
+                num++;
+            }
+            splitPanel2.Children.Insert(num, group);
+        }
+        else
+        {
+            int index = splitPanel2.Children.IndexOf(referenceElem);
+            SplitPanel splitPanel3 = null;
+            if (referenceElem is DockWindowGroup)
+            {
+                Detach(referenceElem as DockWindowGroup, pruneRedundantPanels: false);
+                splitPanel3 = CreateSplitPanel(referenceElem as DockWindowGroup);
+            }
+            else if (referenceElem is SplitPanel)
+            {
+                Detach(referenceElem as SplitPanel);
+                splitPanel3 = CreateSplitPanel(referenceElem as SplitPanel);
+            }
+            if (splitPanel2.Orientation == Orientation.Vertical)
+            {
+                splitPanel3.Orientation = Orientation.Horizontal;
+            }
+            else
+            {
+                splitPanel3.Orientation = Orientation.Vertical;
+            }
+            num = splitPanel3.Children.IndexOf(referenceElem);
+            if (dockSide == eDockSide.Bottom || dockSide == eDockSide.Right)
+            {
+                num++;
+            }
+            splitPanel3.Children.Insert(num, group);
+            splitPanel2.Children.Insert(index, splitPanel3);
+        }
+        UpdateIsDocument(group);
+        if (GetIsDocument(group))
+        {
+            UpdateIsDocument();
+        }
+        if (AnimationEnabled)
+        {
+            DoubleAnimation animation2 = new DoubleAnimation(0.0, 1.0, new Duration(TimeSpan.FromMilliseconds(350L)), FillBehavior.Stop);
+            group.BeginAnimation(UIElement.OpacityProperty, animation2);
+        }
+        OnAfterDocked(new DockRoutedEventArgs(AfterDockedEvent, this, group, actionSource));
+        return true;
+    }
+
+    [MirrorVerified("Release IL")]
+    internal void SetAutoHide(DockWindow dw, bool autoHide, eEventActionSource actionSource, bool enableAnimation)
+    {
+        Dock dockFromDockWindow = GetDockFromDockWindow(dw);
+        AutoHidePanel autoHidePanel = GetAutoHidePanel(dockFromDockWindow);
+        bool flag = AnimationEnabled & enableAnimation;
+        if (autoHide)
+        {
+            SetDock(dw, dockFromDockWindow);
+            DockWindowGroup dockWindowGroup = dw.Parent as DockWindowGroup;
+            dw.LastDock = dockFromDockWindow;
+            Rect val = default;
+            SnapshotImage snapshotImage = null;
+            if (((dockWindowGroup != null) & flag) && (dockWindowGroup.InnerContent != null || dockWindowGroup.SelectedContent is UIElement))
+            {
+                val = LayoutHelpers.GetBounds(dockWindowGroup, this);
+                snapshotImage = new SnapshotImage();
+                if (dockWindowGroup.InnerContent != null)
+                {
+                    snapshotImage.TakeSnapshot(dockWindowGroup.InnerContent);
+                }
+                else
+                {
+                    snapshotImage.TakeSnapshot(dockWindowGroup.SelectedContent as UIElement);
+                }
+            }
+            if (dockWindowGroup != null)
+            {
+                dw.LastDockWindowGroupId = dockWindowGroup.Id;
+                dw.LastDockedSize = dockWindowGroup.RenderSize;
+                if (dockWindowGroup.SelectedItem == dw)
+                {
+                    SelectDifferentTab(dockWindowGroup);
+                }
+                dockWindowGroup.Items.Remove(dw);
+                if (dockWindowGroup.Items.Count == 0)
+                {
+                    SaveCurrentDockInfo(dockWindowGroup);
+                    Detach(dockWindowGroup);
+                    dw.LastDockWindowGroup = dockWindowGroup;
+                }
+                else if (dockWindowGroup.VisibleItemsCount == 0)
+                {
+                    dockWindowGroup.UpdateVisibility();
+                }
+            }
+            int num = autoHidePanel.Items.Count;
+            bool doc = num != 0;
+            for (int i = 0; i < autoHidePanel.Items.Count; i++)
+            {
+                if (autoHidePanel.Items[i] is DockWindow dockWindow && dockWindow.LastDockWindowGroupId == dw.LastDockWindowGroupId)
+                {
+                    num = i;
+                    doc = false;
+                    break;
+                }
+            }
+            AutoHidePanel.SetIsBeginGroup(dw, doc);
+            autoHidePanel.Items.Insert(num, dw);
+            if (flag && snapshotImage != null)
+            {
+                UpdateLayout();
+                new VisualBrush(dw.Content as Visual);
+                GetAutoHideAdorner().Children.Add(snapshotImage);
+                AutoHideAdorner.SetLeft(snapshotImage, val.Left);
+                AutoHideAdorner.SetTop(snapshotImage, val.Top);
+                AutoHideAdorner.SetRight(snapshotImage, val.Right);
+                AutoHideAdorner.SetBottom(snapshotImage, val.Bottom);
+                Rect bounds = LayoutHelpers.GetBounds(dw, this);
+                double accelerationRatio = 0.3;
+                double value = 300.0;
+                Storyboard storyboard = new Storyboard();
+                storyboard.AccelerationRatio = accelerationRatio;
+                DoubleAnimation doubleAnimation = null;
+                if (!LayoutHelpers.IsClose(bounds.Top, val.Top))
+                {
+                    doubleAnimation = new DoubleAnimation(bounds.Top, new Duration(TimeSpan.FromMilliseconds(value)));
+                    Storyboard.SetTargetProperty(doubleAnimation, new PropertyPath(AutoHideAdorner.TopProperty));
+                    storyboard.Children.Add(doubleAnimation);
+                }
+                if (!LayoutHelpers.IsClose(bounds.Bottom, val.Bottom))
+                {
+                    doubleAnimation = new DoubleAnimation(bounds.Bottom, new Duration(TimeSpan.FromMilliseconds(value)));
+                    Storyboard.SetTargetProperty(doubleAnimation, new PropertyPath(AutoHideAdorner.BottomProperty));
+                    storyboard.Children.Add(doubleAnimation);
+                }
+                if (!LayoutHelpers.IsClose(bounds.Left, val.Left))
+                {
+                    doubleAnimation = new DoubleAnimation(bounds.Left, new Duration(TimeSpan.FromMilliseconds(value)));
+                    Storyboard.SetTargetProperty(doubleAnimation, new PropertyPath(AutoHideAdorner.LeftProperty));
+                    storyboard.Children.Add(doubleAnimation);
+                }
+                if (!LayoutHelpers.IsClose(bounds.Right, val.Right))
+                {
+                    doubleAnimation = new DoubleAnimation(bounds.Left, new Duration(TimeSpan.FromMilliseconds(value)));
+                    Storyboard.SetTargetProperty(doubleAnimation, new PropertyPath(AutoHideAdorner.RightProperty));
+                    storyboard.Children.Add(doubleAnimation);
+                }
+                doubleAnimation = new DoubleAnimation(0.0, new Duration(TimeSpan.FromMilliseconds(value)));
+                Storyboard.SetTargetProperty(doubleAnimation, new PropertyPath(UIElement.OpacityProperty));
+                storyboard.Children.Add(doubleAnimation);
+                storyboard.Completed += snapshotImage.RemoveOnAnimationCompleted;
+                storyboard.Begin(snapshotImage);
+            }
+            return;
+        }
+        if (dw.AutoHideOpen)
+        {
+            dw.AutoHideOpen = false;
+        }
+        autoHidePanel.Items.Remove(dw);
+        dw.LastAutoHideSize = default;
+        if (dw.LastDockWindowGroup == null && GetDockElementFromId(dw.LastDockWindowGroupId) == null)
+        {
+            foreach (object item in (IEnumerable)autoHidePanel.Items)
+            {
+                if (item is DockWindow dockWindow2 && dockWindow2.LastDockWindowGroupId == dw.LastDockWindowGroupId && dockWindow2.LastDockWindowGroup != null)
+                {
+                    dw.LastDockWindowGroup = dockWindow2.LastDockWindowGroup;
+                    dockWindow2.LastDockWindowGroup = null;
+                    break;
+                }
+            }
+        }
+        if (dw.LastDockWindowGroup != null)
+        {
+            DockWindowGroup lastDockWindowGroup = dw.LastDockWindowGroup;
+            lastDockWindowGroup.Items.Add(dw);
+            lastDockWindowGroup.UpdateVisibility();
+            lastDockWindowGroup.SelectedItem = dw;
+            RestoreLastDockPosition(lastDockWindowGroup);
+        }
+        else
+        {
+            DockWindowGroup dockWindowGroup2 = GetDockElementFromId(dw.LastDockWindowGroupId) as DockWindowGroup;
+            if (dockWindowGroup2 != null && GetDockFromDockWindowGroup(dockWindowGroup2) == dockFromDockWindow)
+            {
+                dockWindowGroup2.Items.Add(dw);
+            }
+            else
+            {
+                dockWindowGroup2 = new DockWindowGroup();
+                dockWindowGroup2.Items.Add(dw);
+                DockWindow(dockWindowGroup2, GetDockSideFromDock(dockFromDockWindow), fullSize: false, actionSource, raiseEvents: true);
+            }
+            dockWindowGroup2.SelectedItem = dw;
+            dockWindowGroup2.UpdateVisibility();
+        }
+        dw.LastDockWindowGroup = null;
+        dw.LastDockWindowGroupId = "";
+    }
+
+    [MirrorVerified("Release IL")]
+    private void ExecuteDockAsDocumentWindow(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (e.Source is DockWindow)
+        {
+            DockWindow dockWindow = e.Source as DockWindow;
+            if (!dockWindow.IsAutoHide && dockWindow.CanDockAsDocument && !GetIsDocument(dockWindow))
+            {
+                SaveCurrentDockInfo(dockWindow);
+                DockWindowGroup dockWindowGroup = null;
+                DockWindowGroup dockWindowGroup2 = null;
+                int insertIndex = -1;
+                if (dockWindow.ParentGroup.Items.Count == 1)
+                {
+                    dockWindowGroup = dockWindow.ParentGroup;
+                }
+                else
+                {
+                    dockWindowGroup2 = dockWindow.ParentGroup;
+                    if (dockWindowGroup2 != null)
+                    {
+                        insertIndex = dockWindowGroup2.Items.IndexOf(dockWindow);
+                    }
+                    dockWindowGroup = new DockWindowGroup();
+                    Detach(dockWindow);
+                    dockWindowGroup.Items.Add(dockWindow);
+                }
+                DockWindowGroup dockWindowGroup3 = FindTargetDockDocumentGroup();
+                bool flag = false;
+                if (dockWindowGroup3 != null)
+                {
+                    flag = DockWindow(dockWindowGroup, dockWindowGroup3, eDockSide.Tab);
+                }
+                else
+                {
+                    flag = DockWindow(dockWindowGroup, eDockSide.Tab);
+                }
+                if (!flag && dockWindowGroup2 != null)
+                {
+                    Detach(dockWindow);
+                    dockWindowGroup2.Items.Insert(insertIndex, dockWindow);
+                }
+            }
+        }
+        e.Handled = true;
+    }
+
+    [MirrorVerified("Release IL")]
+    internal void OpenAutoHidePopup(DockWindow dw, bool disableAnimation)
+    {
+        AutoHidePopup autoHidePopup = new AutoHidePopup();
+        autoHidePopup.DockWindow = dw;
+        autoHidePopup.Opacity = 0.0;
+        SplitPanel splitPanel = new SplitPanel();
+        DockWindowGroup dockWindowGroup = new DockWindowGroup();
+        dockWindowGroup.AutoHideGroup = true;
+        Dock dockFromDockWindow = GetDockFromDockWindow(dw);
+        AutoHidePanel autoHidePanel = GetAutoHidePanel(dockFromDockWindow);
+        dockWindowGroup.TabVisibility = Visibility.Collapsed;
+        dockWindowGroup.SelectedContent = dw.Content;
+        dockWindowGroup.SelectedContentHeader = dockWindowGroup.GetHeaderCopy(dw.Header);
+        dockWindowGroup.SelectedDockWindow = dw;
+        dockWindowGroup.CanAutoHide = dw.CanAutoHide;
+        dockWindowGroup.CanClose = dw.CanClose;
+        dockWindowGroup.IsAutoHide = true;
+        splitPanel.Children.Add(dockWindowGroup);
+        SetDock(splitPanel, dockFromDockWindow);
+        autoHidePopup.Children.Add(splitPanel);
+        Canvas.SetLeft(splitPanel, 0.0);
+        Canvas.SetTop(splitPanel, 0.0);
+        GetAutoHideAdorner().Children.Add(autoHidePopup);
+        bool flag = AnimationEnabled && !disableAnimation;
+        DoubleAnimation doubleAnimation = null;
+        if (flag)
+        {
+            doubleAnimation = new DoubleAnimation();
+            doubleAnimation.Duration = TimeSpan.FromMilliseconds(200L);
+            doubleAnimation.DecelerationRatio = 0.2;
+        }
+        AutoHidePanel autoHidePanel2 = GetAutoHidePanel(dockFromDockWindow);
+        Size val;
+        if (dockFromDockWindow == Dock.Bottom)
+        {
+            autoHidePopup.Width = ActualWidth;
+            Binding binding2 = new Binding("ActualWidth");
+            binding2.Source = this;
+            BindingOperations.SetBinding(autoHidePopup, FrameworkElement.WidthProperty, binding2);
+            BindingOperations.SetBinding(splitPanel, FrameworkElement.WidthProperty, binding2);
+            val = dw.LastAutoHideSize;
+            double height2;
+            if (!(val.Height > 0.0))
+            {
+                val = dw.LastDockedSize;
+                height2 = val.Height;
+            }
+            else
+            {
+                val = dw.LastAutoHideSize;
+                height2 = val.Height;
+            }
+            splitPanel.Height = height2;
+            AutoHideAdorner.SetBottom(autoHidePopup, ActualHeight - autoHidePanel2.ActualHeight);
+            double num2 = ActualHeight - autoHidePanel2.ActualHeight - splitPanel.Height;
+            if (flag)
+            {
+                AutoHideAdorner.SetTop(autoHidePopup, ActualHeight - autoHidePanel2.ActualHeight);
+                doubleAnimation.To = num2;
+                autoHidePopup.BeginAnimation(AutoHideAdorner.TopProperty, doubleAnimation);
+            }
+            else
+            {
+                AutoHideAdorner.SetTop(autoHidePopup, num2);
+            }
+        }
+        else if (dockFromDockWindow == Dock.Right)
+        {
+            autoHidePopup.Height = autoHidePanel.ActualWidth;
+            splitPanel.Height = autoHidePanel.ActualWidth;
+            Binding binding4 = new Binding("ActualWidth");
+            binding4.Source = autoHidePanel;
+            BindingOperations.SetBinding(autoHidePopup, FrameworkElement.HeightProperty, binding4);
+            BindingOperations.SetBinding(splitPanel, FrameworkElement.HeightProperty, binding4);
+            val = dw.LastAutoHideSize;
+            double width2;
+            if (!(val.Width > 0.0))
+            {
+                val = dw.LastDockedSize;
+                width2 = val.Width;
+            }
+            else
+            {
+                val = dw.LastAutoHideSize;
+                width2 = val.Width;
+            }
+            splitPanel.Width = width2;
+            AutoHideAdorner.SetRight(autoHidePopup, ActualWidth - autoHidePanel2.ActualHeight);
+            double num4 = ActualWidth - autoHidePanel2.ActualHeight - splitPanel.Width;
+            if (flag)
+            {
+                AutoHideAdorner.SetLeft(autoHidePopup, ActualWidth - autoHidePanel2.ActualHeight);
+                doubleAnimation.To = num4;
+                autoHidePopup.BeginAnimation(AutoHideAdorner.LeftProperty, doubleAnimation);
+            }
+            else
+            {
+                AutoHideAdorner.SetLeft(autoHidePopup, num4);
+            }
+        }
+        else if (dockFromDockWindow == Dock.Left)
+        {
+            Rect layoutSlot = LayoutInformation.GetLayoutSlot(autoHidePanel);
+            AutoHideAdorner.SetTop(autoHidePopup, layoutSlot.Y);
+            autoHidePopup.Height = autoHidePanel.ActualWidth;
+            splitPanel.Height = autoHidePanel.ActualWidth;
+            Binding binding3 = new Binding("ActualWidth");
+            binding3.Source = autoHidePanel;
+            BindingOperations.SetBinding(autoHidePopup, FrameworkElement.HeightProperty, binding3);
+            BindingOperations.SetBinding(splitPanel, FrameworkElement.HeightProperty, binding3);
+            val = dw.LastAutoHideSize;
+            double width;
+            if (!(val.Width > 0.0))
+            {
+                val = dw.LastDockedSize;
+                width = val.Width;
+            }
+            else
+            {
+                val = dw.LastAutoHideSize;
+                width = val.Width;
+            }
+            splitPanel.Width = width;
+            AutoHideAdorner.SetLeft(autoHidePopup, autoHidePanel2.ActualHeight);
+            double num3 = autoHidePanel2.ActualHeight + splitPanel.Width;
+            if (flag)
+            {
+                AutoHideAdorner.SetRight(autoHidePopup, autoHidePanel2.ActualHeight);
+                doubleAnimation.To = num3;
+                autoHidePopup.BeginAnimation(AutoHideAdorner.RightProperty, doubleAnimation);
+            }
+            else
+            {
+                AutoHideAdorner.SetRight(autoHidePopup, num3);
+            }
+        }
+        else if (dockFromDockWindow == Dock.Top)
+        {
+            autoHidePopup.Width = ActualWidth;
+            splitPanel.Width = ActualWidth;
+            Binding binding = new Binding("ActualWidth");
+            binding.Source = this;
+            BindingOperations.SetBinding(autoHidePopup, FrameworkElement.WidthProperty, binding);
+            BindingOperations.SetBinding(splitPanel, FrameworkElement.WidthProperty, binding);
+            val = dw.LastAutoHideSize;
+            double height;
+            if (!(val.Height > 0.0))
+            {
+                val = dw.LastDockedSize;
+                height = val.Height;
+            }
+            else
+            {
+                val = dw.LastAutoHideSize;
+                height = val.Height;
+            }
+            splitPanel.Height = height;
+            AutoHideAdorner.SetTop(autoHidePopup, autoHidePanel2.ActualHeight);
+            double num = autoHidePanel2.ActualHeight + splitPanel.Height;
+            if (flag)
+            {
+                AutoHideAdorner.SetBottom(autoHidePopup, autoHidePanel2.ActualHeight);
+                doubleAnimation.To = num;
+                autoHidePopup.BeginAnimation(AutoHideAdorner.BottomProperty, doubleAnimation);
+            }
+            else
+            {
+                AutoHideAdorner.SetBottom(autoHidePopup, num);
+            }
+        }
+        if (flag)
+        {
+            doubleAnimation = new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(120L));
+            autoHidePopup.BeginAnimation(UIElement.OpacityProperty, doubleAnimation);
+        }
+        else
+        {
+            autoHidePopup.Opacity = 1.0;
+        }
+        bool flag2 = false;
+        if (dw.Content is IInputElement)
+        {
+            flag2 = ((IInputElement)dw.Content).Focus();
+        }
+        if (!flag2)
+        {
+            flag2 = autoHidePopup.Focus();
+        }
+    }
 }
