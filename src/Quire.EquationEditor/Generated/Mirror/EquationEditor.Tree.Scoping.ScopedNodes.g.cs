@@ -11,12 +11,6 @@ namespace Quire.EquationEditor.Tree.Scoping;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Scoping.ScopedNodes, Ptc.EquationEditor")]
 public partial class ScopedNodes
 {
-    [global::Quire.Mirror.MirrorStub]
-    public bool All(global::System.Func<global::Quire.EquationEditor.Tree.MathNode, bool> predicate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool Any(global::System.Func<global::Quire.EquationEditor.Tree.MathNode, bool> predicate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.MathNode FirstOrDefault(global::System.Func<global::Quire.EquationEditor.Tree.MathNode, bool> predicate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Scoping.ScopedNodes+a, Ptc.EquationEditor")]
     private sealed partial class a_
@@ -24,8 +18,6 @@ public partial class ScopedNodes
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("a")]
         public global::System.Func<global::Quire.EquationEditor.Tree.MathNode, bool> a__;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a(global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Scoping.ScopedNodes+b, Ptc.EquationEditor")]

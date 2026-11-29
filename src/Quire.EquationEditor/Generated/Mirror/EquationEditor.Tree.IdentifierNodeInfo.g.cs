@@ -11,25 +11,9 @@ namespace Quire.EquationEditor.Tree;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.IdentifierNodeInfo, Ptc.EquationEditor")]
 public partial class IdentifierNodeInfo : global::Quire.EquationEditor.Tree.ValueNodeInfo
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Nullable<global::Quire.Controls.Core.IdLabels> b;
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Nullable<global::Quire.Controls.Core.IdLabels> IdLabel { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.IdentifierNodeInfo+a, Ptc.EquationEditor")]
     private sealed partial class a
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Tree.IdentifierNodeInfo a_;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("b")]
-        public global::System.Nullable<global::Quire.Controls.Core.IdLabels> b_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Nullable<global::Quire.Controls.Core.IdLabels> c;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        internal void a__() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

@@ -14,8 +14,4 @@ public abstract partial class InputScriptableControlData : global::Quire.Equatio
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("a")]
     protected string a_;
-    [global::Quire.Mirror.MirrorStub]
-    public string Script { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    protected static byte[] a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

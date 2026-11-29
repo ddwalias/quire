@@ -1,6 +1,8 @@
+using System;
 using Quire.Controls.Core;
 using Quire.EquationEditor.Tree.Transform;
 using Quire.Mirror;
+using Quire.Undo;
 
 namespace Quire.EquationEditor.Tree;
 
@@ -8,7 +10,17 @@ public partial class IdentifierNodeInfo
 {
     public string algorithm = string.Empty;
 
+    private IdLabels? b;
+
     private IdLabels c;
+
+    public IdLabels? IdLabel
+    {
+        get => b;
+        [MirrorStub]
+        [MirrorBlocked("Mathcad's undo closure method is named a and the nested class is a, so Quire's a__ ldftn does not match")]
+        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    }
 
     public new FormattedString Value
     {
@@ -105,7 +117,28 @@ public partial class IdentifierNodeInfo
 
     partial class a
     {
+        [MirrorName("a")]
+        public IdentifierNodeInfo a_;
+
+        [MirrorName("b")]
+        public IdLabels? b_;
+
+        public IdLabels? c;
+
         [MirrorVerified("Release IL")]
         public a() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool b()
+        {
+            a_.b = b_;
+            return true;
+        }
+
+        [MirrorVerified("Release IL")]
+        internal void a__()
+        {
+            a_.b = c;
+        }
     }
 }

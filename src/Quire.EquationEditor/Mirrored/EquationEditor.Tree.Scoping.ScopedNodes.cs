@@ -1,8 +1,6 @@
+using System;
 using System.Collections.Generic;
-
-using System.Collections.Generic;
-
-using Quire.Mirror;
+using System.Linq;
 using Quire.Mirror;
 
 namespace Quire.EquationEditor.Tree.Scoping;
@@ -63,20 +61,45 @@ public partial class ScopedNodes
         }
     }
 
+    public bool All(Func<MathNode, bool> predicate)
+    {
+        a_ closure = new a_();
+        closure.a__ = predicate;
+        return ScopedLines.All(closure.a);
+    }
+
+    public bool Any(Func<MathNode, bool> predicate)
+    {
+        b_ closure = new b_();
+        closure.a_ = predicate;
+        return ScopedLines.Any(closure.a);
+    }
+
+    public MathNode FirstOrDefault(Func<MathNode, bool> predicate)
+    {
+        MathNode result = null;
+        for (int i = 0; i < ScopedLines.Count && result == null; i++)
+        {
+            result = ScopedLines[i].FirstOrDefault(predicate);
+        }
+
+        return result;
+    }
+
     partial class a_
     {
         [MirrorVerified("Release IL")]
         public a_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a(IList<MathNode> list) => list.All(a__);
     }
 
     partial class b_
     {
         [MirrorVerified("Release IL")]
         public b_() { }
-    }
 
-    partial class b_
-    {
         [MirrorVerified("Release IL")]
         internal bool a(IList<MathNode> iList) => Enumerable.Any<MathNode>(iList, a_);
     }

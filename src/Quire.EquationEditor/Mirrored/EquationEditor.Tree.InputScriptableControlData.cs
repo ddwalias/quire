@@ -1,4 +1,7 @@
+using System.Text;
 using Quire.Controls.Core;
+using Quire.Mirror;
+using Quire.Services;
 using Quire.EquationEditor.Tree.Transform;
 
 namespace Quire.EquationEditor.Tree;
@@ -6,6 +9,28 @@ namespace Quire.EquationEditor.Tree;
 public abstract partial class InputScriptableControlData
 {
     protected byte[] b;
+
+    [MirrorVerified("Release IL")]
+    public string Script
+    {
+        get => a_;
+        set
+        {
+            a_ = value;
+            b = a(value);
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    protected static byte[] a(string script)
+    {
+        if (script == null)
+        {
+            return null;
+        }
+
+        return AppServiceRegistry.GetService<IHashAlgorithmProvider>().ComputeHash(Encoding.ASCII.GetBytes(script));
+    }
     private string c;
     private System.Collections.ObjectModel.Collection<string> d;
 

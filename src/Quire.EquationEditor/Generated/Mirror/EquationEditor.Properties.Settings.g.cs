@@ -11,8 +11,4 @@ namespace Quire.EquationEditor.Properties;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Properties.Settings, Ptc.EquationEditor")]
 internal sealed partial class Settings : global::Quire.ApplicationSettingsSafe
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.EquationEditor.Properties.Settings Default { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public bool AutoLabelIds { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }

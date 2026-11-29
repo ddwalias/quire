@@ -14,12 +14,4 @@ public partial class MathNodeToVisualNodeMap : global::Quire.EquationEditor.IMat
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("a")]
     private readonly global::Quire.Native.PtcEquationEditor.j a_;
-    [global::Quire.Mirror.MirrorStub]
-    public MathNodeToVisualNodeMap(global::Quire.EquationEditor.View.IVisualFactory factory, global::Quire.EquationEditor.IEquationEditorSettings settings) { }
-    [global::Quire.Mirror.MirrorStub]
-    public void Regenerate(global::Quire.EquationEditor.Tree.MathNode equationRootNode, global::Quire.Controls.Core.IMathFormat MathFormatToApply, bool overideLabelColor, object LabelIdFormatDictionary) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Collections.Generic.List<global::System.Collections.Generic.List<global::Quire.EquationEditor.View.IVisualMathNode>> AssociateNodesCollection(global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode>> nodesToMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.List<global::Quire.EquationEditor.View.IVisualMathNode> a(global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
