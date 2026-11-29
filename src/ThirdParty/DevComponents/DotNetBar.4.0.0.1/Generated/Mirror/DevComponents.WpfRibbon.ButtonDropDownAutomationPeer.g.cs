@@ -11,18 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ButtonDropDownAutomationPeer, DevComponents.WpfRibbon")]
 public partial class ButtonDropDownAutomationPeer : global::System.Windows.Automation.Peers.FrameworkElementAutomationPeer, global::System.Windows.Automation.Provider.IExpandCollapseProvider, global::System.Windows.Automation.Provider.IInvokeProvider, global::System.Windows.Automation.Provider.IToggleProvider
 {
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Windows.Automation.ExpandCollapseState global::System.Windows.Automation.Provider.IExpandCollapseProvider.ExpandCollapseState { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Windows.Automation.ToggleState global::System.Windows.Automation.Provider.IToggleProvider.ToggleState { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Automation.Provider.IExpandCollapseProvider.Collapse() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Automation.Provider.IExpandCollapseProvider.Expand() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Automation.Provider.IInvokeProvider.Invoke() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Automation.Provider.IToggleProvider.Toggle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal void RaiseExpandCollapseAutomationEvent(bool oldValue, bool newValue) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

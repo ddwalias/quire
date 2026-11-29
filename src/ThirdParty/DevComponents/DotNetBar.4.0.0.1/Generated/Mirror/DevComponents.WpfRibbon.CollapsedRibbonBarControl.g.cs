@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.CollapsedRibbonBarControl, DevComponents.WpfRibbon")]
 public partial class CollapsedRibbonBarControl : global::Quire.DevComponents.WpfRibbon.HeaderedPopupControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.DevComponents.WpfRibbon.CollapsedRibbonBarButton CreateButton() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

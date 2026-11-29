@@ -11,18 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.SuperToolTip, DevComponents.WpfRibbon")]
 public partial class SuperToolTip : global::System.Windows.Controls.ToolTip
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal static readonly global::System.Windows.DependencyPropertyKey HasHeaderPropertyKey;
-    [global::Quire.Mirror.MirrorStub]
-    internal static readonly global::System.Windows.DependencyPropertyKey HasFooterPropertyKey;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty FooterTemplateSelectorProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnHeaderChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void OnHeaderChanged(object oldHeader, object newHeader) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnFooterChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void OnFooterChanged(object oldFooter, object newFooter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,28 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ButtonDropDownCommand, DevComponents.WpfRibbon")]
 public partial class ButtonDropDownCommand : global::System.Windows.Input.RoutedCommand, global::Quire.DevComponents.WpfRibbon.IButtonDropDownCommandExtender
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string m_Header;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource m_ImageSource;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource m_ImageSmallSource;
-    [global::Quire.Mirror.MirrorStub]
-    private string m_ImageSourceString;
-    [global::Quire.Mirror.MirrorStub]
-    private string m_ImageSmallSourceString;
-    [global::Quire.Mirror.MirrorStub]
-    public string Header { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Windows.Media.ImageSource ImageSource { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Windows.Media.ImageSource ImageSmallSource { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ButtonDropDownCommand() { }
-    [global::Quire.Mirror.MirrorStub]
-    public ButtonDropDownCommand(string header, string name, string image, string imageSmall, global::System.Type ownerType, global::System.Windows.Input.InputGestureCollection inputGestures) { }
-    [global::Quire.Mirror.MirrorStub]
-    public ButtonDropDownCommand(string header, string name, global::System.Windows.Media.ImageSource image, global::System.Windows.Media.ImageSource imageSmall, global::System.Type ownerType, global::System.Windows.Input.InputGestureCollection inputGestures) { }
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource LoadImage(string source) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,24 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ButtonDropDownCommandExtender, DevComponents.WpfRibbon")]
 public partial class ButtonDropDownCommandExtender : global::Quire.DevComponents.WpfRibbon.IButtonDropDownCommandExtender
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string m_Header;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource m_ImageSource;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.ImageSource m_ImageSmallSource;
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_IsChecked;
-    [global::Quire.Mirror.MirrorStub]
-    public string Header { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Windows.Media.ImageSource ImageSource { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Windows.Media.ImageSource ImageSmallSource { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsChecked { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ButtonDropDownCommandExtender() { }
-    [global::Quire.Mirror.MirrorStub]
-    public ButtonDropDownCommandExtender(string header, string image, string imageSmall) { }
 }

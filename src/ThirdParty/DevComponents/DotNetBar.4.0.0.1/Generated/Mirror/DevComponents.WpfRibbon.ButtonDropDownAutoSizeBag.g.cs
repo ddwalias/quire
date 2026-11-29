@@ -11,18 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ButtonDropDownAutoSizeBag, DevComponents.WpfRibbon")]
 internal partial class ButtonDropDownAutoSizeBag : global::Quire.DevComponents.WpfRibbon.ElementAutoSizeBag
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.eButtonPartVisibility m_PartVisibility;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.eButtonImagePosition m_ImagePosition;
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_UseSmallImage;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.eExpandPosition m_ExpandPosition;
-    [global::Quire.Mirror.MirrorStub]
-    public override void RecordSetting(global::System.Windows.UIElement item) => base.RecordSetting(item);
-    [global::Quire.Mirror.MirrorStub]
-    public override void RestoreSettings() => base.RestoreSettings();
-    [global::Quire.Mirror.MirrorStub]
-    public ButtonDropDownAutoSizeBag() { }
 }

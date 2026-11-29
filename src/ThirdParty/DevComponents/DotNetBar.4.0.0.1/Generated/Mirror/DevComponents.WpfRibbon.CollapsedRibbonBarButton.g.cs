@@ -11,10 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.CollapsedRibbonBarButton, DevComponents.WpfRibbon")]
 public partial class CollapsedRibbonBarButton : global::Quire.DevComponents.WpfRibbon.ButtonDropDown
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.RibbonBar m_AttachedRibbonBar;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.DevComponents.WpfRibbon.RibbonBar AttachedRibbonBar { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    protected override void HandleMouseDown(global::System.Windows.Input.MouseButtonEventArgs e) => base.HandleMouseDown(e);
 }

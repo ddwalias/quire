@@ -11,16 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.QatCustomizeButton, DevComponents.WpfRibbon")]
 public partial class QatCustomizeButton : global::Quire.DevComponents.WpfRibbon.ButtonDropDown
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override void OnApplyTemplate() => base.OnApplyTemplate();
-    [global::Quire.Mirror.MirrorStub]
-    private void QatChangePlacement(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void MoreCommandsClick(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void QatMinMaxRibbon(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnPopupOpened(global::System.Windows.RoutedEventArgs e) => base.OnPopupOpened(e);
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.Ribbon GetRibbon() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
