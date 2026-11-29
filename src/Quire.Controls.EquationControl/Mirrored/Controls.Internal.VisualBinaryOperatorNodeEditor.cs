@@ -94,8 +94,7 @@ internal partial class VisualBinaryOperatorNodeEditor
 
     public virtual void ShowOperatorHighlight(bool show)
     {
-        var customVisibility = EditNode is IVisualBinaryOperatorNodeWithCustomVisibility visualBinaryOperatorNodeWithCustomVisibility ? visualBinaryOperatorNodeWithCustomVisibility.CustomOperatorVisibility : Visibility.Visible;
-        EditNode.OperatorElement.Visibility = show ? Visibility.Hidden : customVisibility;
+        EditNode.OperatorElement.Visibility = show ? Visibility.Hidden : (EditNode is IVisualBinaryOperatorNodeWithCustomVisibility visualBinaryOperatorNodeWithCustomVisibility ? visualBinaryOperatorNodeWithCustomVisibility.CustomOperatorVisibility : Visibility.Visible);
         _showOperatorHighlight = show;
         InvalidateVisual();
     }
