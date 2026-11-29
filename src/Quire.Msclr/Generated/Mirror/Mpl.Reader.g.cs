@@ -13,6 +13,4 @@ internal partial class Reader : global::System.MarshalByRefObject
 {
     [global::Quire.Mirror.MirrorStub]
     public string ReadAttribute(string A_0, global::Quire.Mpl.module_attribute A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public Reader() { }
 }
