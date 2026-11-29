@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Markup;
 using System.Windows.Media;
 using Quire.Controls.Core;
 using Quire.Core;
@@ -16,6 +17,8 @@ public partial class HeaderFooterZombie
     private readonly IHeaderFooterZombieViewModel _viewModel;
 
     private SnappableZombieItemHelper _snappableHelper;
+
+    private bool _contentLoaded;
 
     public HeaderFooterZombie(IHeaderFooterControl headerFooter)
     {
@@ -104,5 +107,21 @@ public partial class HeaderFooterZombie
         {
             _viewModel.zombieIsInitialized -= handler;
         }
+    }
+
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+        _contentLoaded = true;
+        Uri resourceLocator = new Uri("/Quire.Controls.Worksheet;component/headerfooterzombie.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
+    }
+
+    void IComponentConnector.Connect(int connectionId, object target)
+    {
+        _contentLoaded = true;
     }
 }
