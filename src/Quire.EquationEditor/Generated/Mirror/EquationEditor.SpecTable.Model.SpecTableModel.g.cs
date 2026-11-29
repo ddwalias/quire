@@ -17,12 +17,6 @@ public partial class SpecTableModel : global::Quire.EquationEditor.SpecTable.ISp
     public SpecTableModel(string[,] data) { }
     [global::Quire.Mirror.MirrorStub]
     public SpecTableModel(int dataRows, int columns) { }
-    [global::Quire.Mirror.MirrorStub]
-    private void c(int A_0, int A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void b(int A_0, int A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void a(int A_0, int A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.SpecTable.Model.SpecTableModel+a, Ptc.EquationEditor")]
     internal partial class a_ : global::Quire.Undo.IUndoableCommand

@@ -324,6 +324,48 @@ public partial class SpecTableModel
         }
     }
 
+    private void c(int requestedColumn, int cellRow)
+    {
+        int columnIndex = requestedColumn;
+        if (columnIndex < 0)
+        {
+            columnIndex = 0;
+        }
+
+        if (columnIndex >= ColumnCount)
+        {
+            columnIndex = ColumnCount - 1;
+        }
+
+        IEquationModel equationModel = e(cellRow, columnIndex);
+        f(equationModel);
+        equationModel.MoveToRegionStart();
+    }
+
+    private void b(int columnIndex, int cellRow)
+    {
+        c(e(cellRow, columnIndex));
+        this[columnIndex].RemoveDataCell(cellRow - 2);
+    }
+
+    private void a(int columnIndex, int cellRow)
+    {
+        int dataCellIndex = cellRow - 2;
+        if (dataCellIndex < 0)
+        {
+            dataCellIndex = 0;
+        }
+
+        if (dataCellIndex >= e())
+        {
+            dataCellIndex = e() - 1;
+        }
+
+        IEquationModel dataCell = this[columnIndex].GetDataCell(dataCellIndex);
+        f(dataCell);
+        dataCell.MoveToRegionStart();
+    }
+
     public void HandleOnDelete(global::Quire.EquationEditor.IEquationModel equationModel)
         => equationModel?.Delete(global::Quire.Direction.Right);
 
@@ -1496,11 +1538,11 @@ public partial class SpecTableModel
             a_ = -2;
         }
 
-        [global::Quire.Mirror.MirrorBlocked("Mathcad emits a direct call to get_Columns and a fault-handler call to the explicit Dispose implementation; Roslyn emits callvirt forms")]
+        [global::Quire.Mirror.MirrorBlocked("Mathcad calls get_Columns directly on a field receiver and uses a fault handler; Roslyn emits callvirt and C# catch for a hand-written MoveNext")]
         bool global::System.Collections.IEnumerator.MoveNext()
             => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-        [global::Quire.Mirror.MirrorBlocked("constrained. callvirt IDisposable.Dispose on a struct enumerator; Roslyn emits a direct call")]
+        [global::Quire.Mirror.MirrorBlocked("constrained. callvirt IDisposable.Dispose on a struct enumerator; Roslyn emits a direct call or a finally for using")]
         private void a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         void global::System.Collections.IEnumerator.Reset()
