@@ -4,11 +4,18 @@ using System.Windows;
 using System.Windows.Media;
 using Quire.Controls.Core;
 using Quire.EquationEditor.Tree;
+using Quire;
 
 namespace Quire.Controls.Internal;
 
 internal partial class VisualStringNode
 {
+    public static readonly DependencyProperty TextProperty;
+
+    private const char _leftQuote = '“';
+
+    private const char _rightQuote = '”';
+
     private double _baseline;
     private double _exponentBaseline;
     protected FormattedText _formattedText;
@@ -128,5 +135,44 @@ internal partial class VisualStringNode
 
     public VisualStringNode()
     {
+    }
+
+    public override Rect ScreenInkBounds
+    {
+        get
+        {
+            var inkRect = new Rect(_formattedText.OverhangLeading, _formattedText.Height + _formattedText.OverhangAfter - _formattedText.Extent, _formattedText.WidthIncludingTrailingWhitespace - _formattedText.OverhangLeading - _formattedText.OverhangTrailing, _formattedText.Extent);
+            return new Rect(PointToScreen(inkRect.TopLeft), PointToScreen(inkRect.BottomRight));
+        }
+    }
+
+    public override event Delegate1<string> TextChanged;
+
+    static VisualStringNode()
+    {
+        var metadata = new FrameworkPropertyMetadata();
+        metadata.DefaultValue = string.Empty;
+        metadata.AffectsMeasure = true;
+        metadata.AffectsRender = true;
+        metadata.PropertyChangedCallback = TextPropertyChanged;
+        TextProperty = DependencyProperty.Register("Text", typeof(string), typeof(VisualStringNode), metadata);
+    }
+
+    private void UpdateText()
+    {
+        var text = _leftQuote + Text + _rightQuote;
+        var currentUICulture = CultureInfo.CurrentUICulture;
+        var flowDirection = FlowDirection.LeftToRight;
+        var fontTypeface = Font.FontTypeface;
+        var fontSize = Font.FontSize;
+        var foreground = Font.Foreground;
+        _formattedText = new FormattedText(text, currentUICulture, flowDirection, fontTypeface, fontSize, foreground);
+        _baseline = _formattedText.Baseline;
+        _exponentBaseline = _baseline - ExtendedFont.SafeComputeInkBoundingBox(Font.n_Run).Height;
+        _characterWidths = new List<double>(text.Length);
+        for (var i = 0; i < text.Length; i++)
+        {
+            _characterWidths.Add(new FormattedText(text.Substring(i, 1), currentUICulture, flowDirection, fontTypeface, fontSize, foreground).WidthIncludingTrailingWhitespace);
+        }
     }
 }

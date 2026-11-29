@@ -249,4 +249,15 @@ internal partial class VisualTextNodeEditor
     {
         _highlightBrush.Opacity = opacity;
     }
+
+    protected override Size MeasureOverride(Size constraint)
+    {
+        UpdateCaretPosition();
+        _caret.Line.Measure(constraint);
+        var highlightBox = _highlightBox;
+        highlightBox.Height = _caret.Line.DesiredSize.Height;
+        var rect = new Rect(_idAlignmentBox.Size);
+        rect.Inflate(Math.Max(_caret.Line.DesiredSize.Width, _highlightBox.Width), 2.0);
+        return rect.Size;
+    }
 }

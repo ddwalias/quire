@@ -11,16 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualStringNode, Ptc.Controls.EquationControl")]
 internal partial class VisualStringNode : global::Quire.Controls.Internal.VisualTextNodeForEditor, global::Quire.Controls.Internal.IGeometryProvider, global::Quire.EquationEditor.View.IHighlightRectProvider
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty TextProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private const char _leftQuote = '\u201C';
-    [global::Quire.Mirror.MirrorStub]
-    private const char _rightQuote = '\u201D';
-    [global::Quire.Mirror.MirrorStub]
-    public override global::System.Windows.Rect ScreenInkBounds { get => base.ScreenInkBounds; }
-    [global::Quire.Mirror.MirrorStub]
-    public override event global::Quire.Delegate1<string> TextChanged;
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateText() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,6 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualTextNodeEditor, Ptc.Controls.EquationControl")]
 internal partial class VisualTextNodeEditor : global::Quire.Controls.Internal.VisualMathNodeEditor<global::Quire.Controls.Internal.VisualTextNodeForEditor>, global::Quire.EquationEditor.View.IVisualTextNodeEditor, global::Quire.EquationEditor.View.IVisualMathNodeEditor, global::Quire.Controls.Internal.IGeometryProvider
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
 }

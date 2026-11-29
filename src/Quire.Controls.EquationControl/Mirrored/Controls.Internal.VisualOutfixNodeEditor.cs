@@ -3,6 +3,7 @@ using System.Windows.Data;
 using System.Windows.Media;
 using Quire.Controls.Core;
 using Quire.EquationEditor;
+using Quire.Mirror;
 using Quire.Wpf;
 
 namespace Quire.Controls.Internal;
@@ -216,5 +217,74 @@ internal partial class VisualOutfixNodeEditor
     private void OnScopeColorChanged(System.Drawing.Color color)
     {
         UpdateParens((Direction)GetValue(NodeSideProperty));
+    }
+
+    protected override Size MeasureOverride(Size constraint)
+    {
+        var size = new Size(10.0, 10.0);
+        var visualOutfixNode = AdornedElement as VisualOutfixNode;
+        if (AdornedElement != null)
+        {
+            size = visualOutfixNode?.DesiredSizeWithoutFences ?? AdornedElement.DesiredSize;
+        }
+
+        _leftFence.ContentSize = size;
+        _leftFence.Measure(WpfUtils.SizeInfinity);
+        _rightFence.ContentSize = size;
+        _rightFence.Measure(WpfUtils.SizeInfinity);
+        if (visualOutfixNode != null && !visualOutfixNode.Horizontal)
+        {
+            size.Width = _leftFence.DesiredSize.Width;
+            size.Height += _leftFence.DesiredSize.Height + _rightFence.DesiredSize.Height;
+        }
+        else
+        {
+            size.Height = _leftFence.DesiredSize.Height;
+            size.Width += _leftFence.DesiredSize.Width + _rightFence.DesiredSize.Width;
+        }
+
+        return size;
+    }
+
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        var outfixNode = AdornedElement as VisualOutfixNode;
+        if (outfixNode != null && !outfixNode.Horizontal)
+        {
+            var y = 0.0;
+            _rightFence.Arrange(new Rect(new Point(_firstFenceOffset.X, y), _rightFence.DesiredSize));
+            y += DesiredSize.Height;
+            y -= _leftFence.DesiredSize.Height;
+            _leftFence.Arrange(new Rect(new Point(_firstFenceOffset.X, y), _leftFence.DesiredSize));
+            return DesiredSize;
+        }
+        else
+        {
+            // Mathcad scopes the horizontal locals in an else block, which fixes the local numbering.
+            var x = 0.0;
+            _leftFence.Arrange(new Rect(new Point(x, _firstFenceOffset.Y), _leftFence.DesiredSize));
+            x += DesiredSize.Width;
+            x -= _rightFence.DesiredSize.Width;
+            _rightFence.Arrange(new Rect(new Point(x, _firstFenceOffset.Y), _rightFence.DesiredSize));
+            return DesiredSize;
+        }
+    }
+
+    [MirrorStub]
+    [MirrorBlocked("Mathcad stores NodeChildren to a local in the middle of the constructor call, after pushing this and Region.RootNode; Roslyn evaluates a declared local before the statement")]
+    protected virtual void UpdateParens(Direction direction) => throw MirrorStub.NotImplemented();
+
+    protected void BindHighlighterProperties(RubberBandHighlighter highlighter, EquationEditModeEnum mode)
+    {
+        if (mode == EquationEditModeEnum.Scope)
+        {
+            BindingOperations.ClearBinding(highlighter, RubberBandHighlighter.ColorProperty);
+            highlighter.SetValue(RubberBandHighlighter.ColorProperty, System.Drawing.Color.Transparent);
+        }
+        else if (mode == EquationEditModeEnum.Typeover)
+        {
+            WpfUtils.BindToSetting(MathcadSettings.Instance, highlighter, RubberBandHighlighter.ColorProperty, "TypeoverColor");
+            highlighter.Opacity = CaretOpacity;
+        }
     }
 }

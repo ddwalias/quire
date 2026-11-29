@@ -11,12 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualOutfixNodeEditor, Ptc.Controls.EquationControl")]
 internal partial class VisualOutfixNodeEditor : global::Quire.Controls.Internal.VisualMathNodeEditor<global::Quire.Controls.Internal.VisualOutfixNode>, global::Quire.EquationEditor.View.IVisualOutfixNodeEditor, global::Quire.EquationEditor.View.IVisualMathNodeEditor
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void UpdateParens(global::Quire.Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected void BindHighlighterProperties(global::Quire.Controls.Internal.RubberBandHighlighter highlighter, global::Quire.EquationEditor.EquationEditModeEnum mode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

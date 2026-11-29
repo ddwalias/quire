@@ -58,3 +58,5 @@ Rule learned: Mathcad's struct property reads (Size, Rect, Point) go through one
 - `RubberBandHighlighter.GetChildRect`: Mathcad keeps the TransformToVisual result on the evaluation stack across the next statements instead of in a local
 - `RubberBandHighlighter.OnRender`: Mathcad lowers the two-case switch on CornerStyle as a switch opcode with three targets; Roslyn emits an if chain
 - Lambda ordinals: Roslyn numbers `<>c` lambdas by the member's position in the type, so the four constructors had to precede the LinesElements property to reproduce `b__26_0`.
+- `VisualOutfixNodeEditor.UpdateParens` (Controls.Internal.VisualOutfixNodeEditor.cs): Mathcad stores NodeChildren to a local in the middle of the RubberBandHighlighter constructor call, after pushing `this` and `Region.RootNode`; Roslyn evaluates a declared local before the statement
+- Iterator ordinals: the `d__N` suffix of an iterator getter follows the property's position in the file (two getters later adds four to N), so `VisualLinearBinaryOperatorNode.CoreElements` sits after `Operator` and `VisualSubscriptOperatorNode.CoreElements` after `TextBaselineY`.
