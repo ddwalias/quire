@@ -11,11 +11,48 @@ namespace Quire;
 
 public partial class LabelDropDown
 {
+    public static readonly DependencyProperty CurrentDisplayLabelProperty = DependencyProperty.Register(
+        "CurrentDisplayLabel",
+        typeof(object),
+        typeof(LabelDropDown),
+        new FrameworkPropertyMetadata(HandleCurrentValueChange));
+
+    public static readonly DependencyProperty CurrentLabelProperty = DependencyProperty.Register(
+        "CurrentLabel",
+        typeof(object),
+        typeof(LabelDropDown),
+        new FrameworkPropertyMetadata(HandleCurrentValueChange));
+
+    public object CurrentDisplayLabel
+    {
+        get => GetValue(CurrentDisplayLabelProperty);
+        set => SetValue(CurrentDisplayLabelProperty, value);
+    }
+
+    public object CurrentLabel
+    {
+        get => GetValue(CurrentLabelProperty);
+        set => SetValue(CurrentLabelProperty, value);
+    }
+
     internal LabelDropDown labelsDropDown;
 
     internal ButtonEx autoMenuItem;
 
     private bool _contentLoaded;
+
+    private void HandleButtonExChecked(object sender, RoutedEventArgs e)
+    {
+        UpdateDropdownHeader();
+    }
+
+    protected static void HandleCurrentValueChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is LabelDropDown labelDropDown)
+        {
+            labelDropDown.UpdateDropdownHeader();
+        }
+    }
 
     [global::System.Diagnostics.DebuggerNonUserCode]
     public void InitializeComponent()

@@ -11,6 +11,13 @@ namespace Quire;
 
 public partial class AddonsCollection
 {
+    private readonly ICollection<Addon> _addonsCollection;
+    private global::Quire.Automation.IMathcadPrimeApplication _mathcadPrimeApplicationPtr;
+    private DispatcherTimer _idleTimer;
+    private static SpiritMainWindow _spiritMainWindow;
+    private readonly IDictionary<string, bool> _documentsOpenedInSession;
+    private static bool _isPtcPlacesForced;
+
     public void CallAddonsAtQuit()
     {
         if (_idleTimer != null)

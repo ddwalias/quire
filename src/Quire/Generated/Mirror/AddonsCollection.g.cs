@@ -11,16 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.AddonsCollection, MathcadPrime")]
 public partial class AddonsCollection
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Collections.Generic.ICollection<global::Quire.Addon> _addonsCollection;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Automation.IMathcadPrimeApplication _mathcadPrimeApplicationPtr;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Threading.DispatcherTimer _idleTimer;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.SpiritMainWindow _spiritMainWindow;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Collections.Generic.IDictionary<string, bool> _documentsOpenedInSession;
-    [global::Quire.Mirror.MirrorStub]
-    private static bool _isPtcPlacesForced;
 }
