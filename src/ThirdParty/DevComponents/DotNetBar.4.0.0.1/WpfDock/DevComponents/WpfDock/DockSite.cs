@@ -3175,7 +3175,6 @@ public partial class DockSite
             doubleAnimation.DecelerationRatio = 0.2;
         }
         AutoHidePanel autoHidePanel2 = GetAutoHidePanel(dockFromDockWindow);
-        Size val;
         if (dockFromDockWindow == Dock.Bottom)
         {
             autoHidePopup.Width = ActualWidth;
@@ -3183,19 +3182,7 @@ public partial class DockSite
             binding2.Source = this;
             BindingOperations.SetBinding(autoHidePopup, FrameworkElement.WidthProperty, binding2);
             BindingOperations.SetBinding(splitPanel, FrameworkElement.WidthProperty, binding2);
-            val = dw.LastAutoHideSize;
-            double height2;
-            if (!(val.Height > 0.0))
-            {
-                val = dw.LastDockedSize;
-                height2 = val.Height;
-            }
-            else
-            {
-                val = dw.LastAutoHideSize;
-                height2 = val.Height;
-            }
-            splitPanel.Height = height2;
+            splitPanel.Height = ((dw.LastAutoHideSize.Height > 0.0) ? dw.LastAutoHideSize.Height : dw.LastDockedSize.Height);
             AutoHideAdorner.SetBottom(autoHidePopup, ActualHeight - autoHidePanel2.ActualHeight);
             double num2 = ActualHeight - autoHidePanel2.ActualHeight - splitPanel.Height;
             if (flag)
@@ -3217,19 +3204,7 @@ public partial class DockSite
             binding4.Source = autoHidePanel;
             BindingOperations.SetBinding(autoHidePopup, FrameworkElement.HeightProperty, binding4);
             BindingOperations.SetBinding(splitPanel, FrameworkElement.HeightProperty, binding4);
-            val = dw.LastAutoHideSize;
-            double width2;
-            if (!(val.Width > 0.0))
-            {
-                val = dw.LastDockedSize;
-                width2 = val.Width;
-            }
-            else
-            {
-                val = dw.LastAutoHideSize;
-                width2 = val.Width;
-            }
-            splitPanel.Width = width2;
+            splitPanel.Width = ((dw.LastAutoHideSize.Width > 0.0) ? dw.LastAutoHideSize.Width : dw.LastDockedSize.Width);
             AutoHideAdorner.SetRight(autoHidePopup, ActualWidth - autoHidePanel2.ActualHeight);
             double num4 = ActualWidth - autoHidePanel2.ActualHeight - splitPanel.Width;
             if (flag)
@@ -3253,19 +3228,7 @@ public partial class DockSite
             binding3.Source = autoHidePanel;
             BindingOperations.SetBinding(autoHidePopup, FrameworkElement.HeightProperty, binding3);
             BindingOperations.SetBinding(splitPanel, FrameworkElement.HeightProperty, binding3);
-            val = dw.LastAutoHideSize;
-            double width;
-            if (!(val.Width > 0.0))
-            {
-                val = dw.LastDockedSize;
-                width = val.Width;
-            }
-            else
-            {
-                val = dw.LastAutoHideSize;
-                width = val.Width;
-            }
-            splitPanel.Width = width;
+            splitPanel.Width = ((dw.LastAutoHideSize.Width > 0.0) ? dw.LastAutoHideSize.Width : dw.LastDockedSize.Width);
             AutoHideAdorner.SetLeft(autoHidePopup, autoHidePanel2.ActualHeight);
             double num3 = autoHidePanel2.ActualHeight + splitPanel.Width;
             if (flag)
@@ -3287,19 +3250,7 @@ public partial class DockSite
             binding.Source = this;
             BindingOperations.SetBinding(autoHidePopup, FrameworkElement.WidthProperty, binding);
             BindingOperations.SetBinding(splitPanel, FrameworkElement.WidthProperty, binding);
-            val = dw.LastAutoHideSize;
-            double height;
-            if (!(val.Height > 0.0))
-            {
-                val = dw.LastDockedSize;
-                height = val.Height;
-            }
-            else
-            {
-                val = dw.LastAutoHideSize;
-                height = val.Height;
-            }
-            splitPanel.Height = height;
+            splitPanel.Height = ((dw.LastAutoHideSize.Height > 0.0) ? dw.LastAutoHideSize.Height : dw.LastDockedSize.Height);
             AutoHideAdorner.SetTop(autoHidePopup, autoHidePanel2.ActualHeight);
             double num = autoHidePanel2.ActualHeight + splitPanel.Height;
             if (flag)
