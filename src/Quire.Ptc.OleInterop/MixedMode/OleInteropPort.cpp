@@ -190,9 +190,23 @@ namespace Quire::PtcOleInterop
         [Quire::Mirror::MirrorStubAttribute] virtual void Deactivate() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Deactivate")); }
         [Quire::Mirror::MirrorStubAttribute] virtual Quire::OLE::OleResult Run() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Run")); }
         [Quire::Mirror::MirrorStubAttribute] virtual IntPtr CreateHBitmap(System::Windows::Int32Rect newRect, IntPtr hwndPtr) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmap")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual Object^ GetOleObject(bool forceRun) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetOleObject")); }
+        virtual Object^ GetOleObject(bool forceRun)
+        {
+            Object^ oleObject = PtcOleInteropHelper::GetOleObject(_pSite, forceRun, false);
+            GC::KeepAlive(this);
+            return oleObject;
+        }
         [Quire::Mirror::MirrorStubAttribute] virtual Quire::OLE::OleResult UpdateLink() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"UpdateLink")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual void SetOleContainerPath(String^ containerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetOleContainerPath")); }
+        virtual void SetOleContainerPath(String^ containerPath)
+        {
+            IntPtr path = Marshal::StringToHGlobalUni(containerPath);
+            if (_pSite != nullptr)
+            {
+                reinterpret_cast<void(__cdecl*)(POleSite*, wchar_t*)>(_pSite->vtable[50])(_pSite, static_cast<wchar_t*>(path.ToPointer()));
+            }
+            Marshal::FreeHGlobal(path);
+            GC::KeepAlive(this);
+        }
 
         [Quire::Mirror::MirrorStubAttribute]
         !OleSite()
