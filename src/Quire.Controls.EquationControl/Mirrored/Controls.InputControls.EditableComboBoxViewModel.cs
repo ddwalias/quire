@@ -1,4 +1,3 @@
-using System.ComponentModel;
 #nullable disable
 using Quire.Matrices;
 using Quire.EquationEditor.View;
@@ -500,13 +499,4 @@ public partial class EditableComboBoxViewModel
         });
     }
 
-    private Size _placeHolderBoxSize;
-
-    private Size _tableSize;
-
-    private double _midPointBetweenFirstAndSecondRow;
-
-    private double _midPointBetweenFirstAndSecondColumn;
-
-    private Tuple<int, int> _selectedCells;
 }

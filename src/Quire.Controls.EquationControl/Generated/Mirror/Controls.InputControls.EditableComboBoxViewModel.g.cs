@@ -11,4 +11,14 @@ namespace Quire.Controls.InputControls;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.InputControls.EditableComboBoxViewModel, Ptc.Controls.EquationControl")]
 public partial class EditableComboBoxViewModel : global::Quire.Controls.InputControls.ComboBoxViewModelBase, global::Quire.EquationEditor.View.IEditableComboBoxViewModel, global::Quire.EquationEditor.View.IComboBoxViewModelBase, global::Quire.EquationEditor.View.IInputControlViewModelBase, global::System.ComponentModel.INotifyPropertyChanged
 {
+    [global::Quire.Mirror.MirrorStub]
+    private global::System.Windows.Size _placeHolderBoxSize;
+    [global::Quire.Mirror.MirrorStub]
+    private global::System.Windows.Size _tableSize;
+    [global::Quire.Mirror.MirrorStub]
+    private double _midPointBetweenFirstAndSecondRow;
+    [global::Quire.Mirror.MirrorStub]
+    private double _midPointBetweenFirstAndSecondColumn;
+    [global::Quire.Mirror.MirrorStub]
+    private global::System.Tuple<int, int> _selectedCells;
 }

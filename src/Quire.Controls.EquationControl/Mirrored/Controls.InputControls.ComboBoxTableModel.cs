@@ -397,11 +397,4 @@ public partial class ComboBoxTableModel
         });
     }
 
-    private int _columns;
-
-    private int _selectedRowIndex;
-
-    private readonly ComboBoxTopRow _topRow;
-
-    private readonly List<NameValuesRow> _nameValuesRows;
 }
