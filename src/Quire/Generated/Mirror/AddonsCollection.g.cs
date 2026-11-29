@@ -23,6 +23,4 @@ public partial class AddonsCollection
     private readonly global::System.Collections.Generic.IDictionary<string, bool> _documentsOpenedInSession;
     [global::Quire.Mirror.MirrorStub]
     private static bool _isPtcPlacesForced;
-    [global::Quire.Mirror.MirrorStub]
-    public string GetDisplayTitle(string filePath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

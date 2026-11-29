@@ -15,6 +15,18 @@ namespace Quire;
 
 public partial class DropDownSelector
 {
+    public static readonly DependencyProperty CurrentValueProperty = DependencyProperty.Register(
+        "CurrentValue",
+        typeof(object),
+        typeof(DropDownSelector),
+        new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, HandleCurrentValueChange));
+
+    public static readonly DependencyProperty CheckedValueProperty = DependencyProperty.Register(
+        "CheckedValue",
+        typeof(object),
+        typeof(DropDownSelector),
+        new FrameworkPropertyMetadata(null));
+
     protected Dictionary<IDropDownSelectorItem, object> _headerDict;
 
     public EmptyDropDownSelectorItem[] EmptyItems { get; set; } = new EmptyDropDownSelectorItem[1]
@@ -134,6 +146,26 @@ public partial class DropDownSelector
             foreach (FrameworkElement item in _headerDict.Values.OfType<FrameworkElement>())
             {
                 item.MinWidth = maxWidth;
+            }
+        }
+    }
+
+    protected void AddMeasuredDuplicateElemToHeaderDict(IDropDownSelectorItem item, ref double maxWidth)
+    {
+        if (DebugTools.AssertNotNull(_headerDict, null).Failed)
+        {
+            return;
+        }
+
+        object duplicate = Duplicate(item.Header);
+        _headerDict.Add(item, duplicate);
+        if (duplicate is FrameworkElement frameworkElement)
+        {
+            frameworkElement.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            double width = frameworkElement.DesiredSize.Width;
+            if (width > maxWidth)
+            {
+                maxWidth = width;
             }
         }
     }

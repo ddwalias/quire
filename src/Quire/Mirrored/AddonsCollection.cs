@@ -368,6 +368,25 @@ public partial class AddonsCollection
         return string.Empty;
     }
 
+    public string GetDisplayTitle(string filePath)
+    {
+        if (string.IsNullOrEmpty(filePath))
+        {
+            return null;
+        }
+
+        foreach (global::Quire.Controls.Core.IEngineeringDocument openDocument in _spiritMainWindow.OpenDocumentsList)
+        {
+            if (filePath.Equals(openDocument.FilePath, StringComparison.InvariantCultureIgnoreCase))
+            {
+                string displayName = CallAddonsToGetDisplayName(filePath);
+                return string.IsNullOrEmpty(displayName) ? null : displayName;
+            }
+        }
+
+        return null;
+    }
+
     private void CopyViewable(object tempPdfFile)
     {
         if (tempPdfFile != null)

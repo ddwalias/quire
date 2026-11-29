@@ -12,15 +12,9 @@ namespace Quire;
 public partial class DropDownSelector : global::Fluent.DropDownButton, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty CurrentValueProperty;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty CheckedValueProperty;
-    [global::Quire.Mirror.MirrorStub]
     public DropDownSelector() { }
     [global::Quire.Mirror.MirrorStub]
     private void SubscribeElementToClickEvent(global::Quire.DropDownSelectorItem element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected void AddMeasuredDuplicateElemToHeaderDict(global::Quire.IDropDownSelectorItem item, ref double maxWidth) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     protected virtual void UpdateHeaderFromChildItem(global::Quire.IDropDownSelectorItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
