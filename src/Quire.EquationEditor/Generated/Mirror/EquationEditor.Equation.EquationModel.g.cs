@@ -575,15 +575,7 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         [global::Quire.Mirror.MirrorStub]
         private global::Quire.Controls.Core.NumberFormat m;
         [global::Quire.Mirror.MirrorStub]
-        public c_(global::Quire.EquationEditor.Equation.EquationModel A_0) { }
-        [global::Quire.Mirror.MirrorStub]
-        public void a(global::Quire.EquationEditor.Equation.EquationModel A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
         public void a(global::Quire.EquationEditor.Equation.EquationModel A_0, global::Quire.Native.PtcEquationEditor.s A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private static void a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.EquationEditor.Equation.EquationModel A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private void a(global::System.ValueTuple<global::Quire.EquationEditor.RedefinitionWarning, global::Quire.EquationEditor.Tree.MathNode> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+c+a, Ptc.EquationEditor")]
         private sealed partial class a_
@@ -593,8 +585,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
             public global::Quire.EquationEditor.Equation.EquationModel.c_ a__;
             [global::Quire.Mirror.MirrorStub]
             public global::Quire.EquationEditor.Equation.EquationModel b;
-            [global::Quire.Mirror.MirrorStub]
-            internal void a(global::System.ValueTuple<global::Quire.EquationEditor.RedefinitionWarning, global::Quire.EquationEditor.Tree.MathNode> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         }
     }
 

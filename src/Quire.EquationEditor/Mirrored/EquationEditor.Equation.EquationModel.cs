@@ -39,6 +39,8 @@ public partial class EquationModel
     private readonly SExpressionToMathNodeTransform b__;
     [MirrorName("aa")]
     private List<string> aa__;
+    [MirrorName("x")]
+    private MathNode x__;
     [MirrorName("ad")]
     private bool ad__;
 
@@ -651,6 +653,81 @@ public partial class EquationModel
     {
         [MirrorVerified("Release IL")]
         internal bool a() => a_.o.y(b);
+    }
+
+    internal partial class c_
+    {
+        public c_(EquationModel model)
+        {
+            using (new CommandScope(new CompoundCommand()))
+            {
+                g = model.g__.d();
+                if (model.u__ != null)
+                {
+                    a__ = model.u__.bp();
+                }
+
+                if (model.v__ != null)
+                {
+                    b = model.v__.Clone();
+                }
+
+                d = new global::Quire.Native.PtcEquationEditor.s(model.x__);
+                if (model.Warnings.IsNotEmpty())
+                {
+                    e = new Dictionary<RedefinitionWarning, global::Quire.Native.PtcEquationEditor.s>();
+                    model.Warnings.Each(a);
+                }
+
+                h = new List<string>(model.aa__);
+                k = new br(model.q);
+                l = new global::Quire.EquationEditor.Tree.Scoping.DetachedTypeoverState(model.p);
+                j = model.o;
+                i = model.EquationRoot.Clone();
+                m = model.ResultNumberFormat;
+            }
+        }
+
+        private void a((RedefinitionWarning parsedWarning, MathNode warningNode) item)
+        {
+            e.Add(item.parsedWarning, new global::Quire.Native.PtcEquationEditor.s(item.warningNode));
+        }
+
+        public void a(EquationModel model) => a(model, global::Quire.Native.PtcEquationEditor.s.a_);
+
+        [SkipLocalsInit]
+        private static void a(MathNode evaluationNode, EquationModel model)
+        {
+            if (model.EquationRoot.DescriptorName != "EVALUATION")
+            {
+                model.ab__ = global::Quire.Native.PtcEquationEditor.r.a_.a("RESULT", Array.Empty<MathNode>());
+            }
+
+            if (evaluationNode.DescriptorName == "EVALUATION")
+            {
+                if (model.CalculationError == null || model.CalculationError.ErrorCode != string.Empty)
+                {
+                    model.ab__ = model.EquationRoot[1][0];
+                }
+
+                if (model.ab__ != null)
+                {
+                    evaluationNode[1][0] = model.ab__;
+                }
+            }
+            else
+            {
+                model.ab__ = global::Quire.Native.PtcEquationEditor.r.a_.a("RESULT", Array.Empty<MathNode>());
+            }
+        }
+
+        private sealed partial class a_
+        {
+            internal void a((RedefinitionWarning parsedWarning, MathNode warningNode) item)
+            {
+                item.warningNode = a__.e[item.parsedWarning].b(b.Root);
+            }
+        }
     }
 
     private partial class e_
