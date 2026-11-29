@@ -194,17 +194,43 @@ namespace Quire::PtcOleInterop
             _pole_img_hnd = nullptr;
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         static void DisposeInstances()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"DisposeInstances"));
+            int index = 0;
+            while (index < _instances->Count)
+            {
+                OleSite^ instance = static_cast<OleSite^>(_instances[index]->Target);
+                if (instance != nullptr)
+                {
+                    delete instance;
+                }
+                index++;
+            }
+            _instances->Clear();
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         virtual property bool IsEditing
         {
-            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsEditing.get")); }
-            void set(bool value) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsEditing.set")); }
+            bool get() { return _isEditing; }
+            void set(bool value)
+            {
+                if (_isEditing != value)
+                {
+                    _isEditing = value;
+                    if (value)
+                    {
+                        if (_editingStarted != nullptr)
+                        {
+                            _editingStarted();
+                        }
+                    }
+                    else if (_editingEnded != nullptr)
+                    {
+                        _editingEnded();
+                    }
+                    GC::KeepAlive(this);
+                }
+            }
         }
 
         [Quire::Mirror::MirrorStubAttribute]
