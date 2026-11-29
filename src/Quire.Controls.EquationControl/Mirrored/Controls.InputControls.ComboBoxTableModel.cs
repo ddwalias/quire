@@ -97,6 +97,8 @@ public partial class ComboBoxTableModel
 
     public IEnumerable<INameValuesRow> NameValuesRows => _nameValuesRows;
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL matches except the early-exit branch is two bytes shorter; branch width only")]
     public IEnumerable<IReadonlyCellData> GetColumnCells(int columnIndex) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     IReadonlyCellData IComboBoxTableModel.GetCellAt(int rowIdx, int colIdx)
