@@ -11,6 +11,4 @@ namespace Quire.Behaviors;
 [global::Quire.Mirror.MirrorOf("Spirit.Behaviors.AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior, MathcadPrime")]
 public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior : global::Quire.Behaviors.BaseUIFunctionalityAttachedBehavior
 {
-    [global::Quire.Mirror.MirrorStub]
-    public AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior() { }
 }

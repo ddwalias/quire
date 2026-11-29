@@ -23,8 +23,18 @@ public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("base type Behavior<T>: AssociatedObject comes from Microsoft.Xaml.Behaviors, Mathcad uses System.Windows.Interactivity")]
     protected override void OnLoaded() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal is one higher than Mathcad (b__3_0 vs b__2_0); the extra ordinal source is not in this class")]
-    private void FunctionBrowserFunctionViewByCategoryViewRefreshed(object sender, NotifyCollectionChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void FunctionBrowserFunctionViewByCategoryViewRefreshed(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        Action<TreeViewItem> action = (TreeViewItem treeViewCategoryItem) =>
+        {
+            if (TryGetTreeViewCategoryFunctionalityKeyFromDictionary(treeViewCategoryItem, out var categoryFunctionalityKey))
+            {
+                InitilizeTreeViewCategoryItemBehavior(treeViewCategoryItem, categoryFunctionalityKey);
+            }
+        };
+        PerformActionForEachTreeViewCategoryItem(action);
+    }
+
 
     private void InitilizeTreeViewCategoryItemBehavior(TreeViewItem treeViewCategoryItem, EnumFunctionalityKey categoryFunctionalityKey)
     {
@@ -68,8 +78,18 @@ public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior
         CollapseAllLockedCategories();
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal is one higher than Mathcad (b__8_0 vs b__7_0)")]
-    private void UpdateElementBehavior() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void UpdateElementBehavior()
+    {
+        Action<TreeViewItem> action = (TreeViewItem treeViewCategoryItem) =>
+        {
+            if (TryGetTreeViewCategoryFunctionalityKeyFromDictionary(treeViewCategoryItem, out var categoryFunctionalityKey))
+            {
+                BaseUIFunctionalityAttachedBehavior.SetUIFunctionalityBehaviorKey((DependencyObject)treeViewCategoryItem, FunctionalityServiceWrapper.Instance.GetFunctionalityBehaviorKey(categoryFunctionalityKey));
+            }
+        };
+        PerformActionForEachTreeViewCategoryItem(action);
+    }
+
 
     private void OnTreeViewItemExpanded(object sender, RoutedEventArgs e)
     {
@@ -90,8 +110,18 @@ public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior
         treeViewItem.IsExpanded = value;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal is one higher than Mathcad (b__11_0 vs b__10_0)")]
-    private void CollapseAllLockedCategories() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void CollapseAllLockedCategories()
+    {
+        Action<TreeViewItem> action = (TreeViewItem treeViewCategoryItem) =>
+        {
+            if (BaseUIFunctionalityAttachedBehavior.GetUIFunctionalityBehaviorKey((DependencyObject)treeViewCategoryItem) == EnumFunctionalityBehaviorKey.FreemiumBehavior)
+            {
+                treeViewCategoryItem.IsExpanded = false;
+            }
+        };
+        PerformActionForEachTreeViewCategoryItem(action);
+    }
+
 
     private static bool TryGetTreeViewCategoryItemName(TreeViewItem treeViewCategoryItem, out string categoryName)
     {
@@ -130,4 +160,6 @@ public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("base type Behavior<T>: AssociatedObject comes from Microsoft.Xaml.Behaviors, Mathcad uses System.Windows.Interactivity")]
     private void PerformActionForEachTreeViewCategoryItem(Action<TreeViewItem> action) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("ctor: base type Behavior<T> from Microsoft.Xaml.Behaviors; kept last so closure ordinals match Mathcad")]
+    public AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior() { }
 }
