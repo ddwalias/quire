@@ -1186,6 +1186,53 @@ public partial class SpecTableModel
 
     partial class i_
     {
+        public string Name => "Delete Selected Spec Table Columns";
+
+        public i_(SpecTableModel model, int firstColumn, int lastColumn, int firstRow, int lastRow, int activeRow, int activeColumn)
+        {
+            a = model;
+            b = firstColumn;
+            c = lastColumn;
+            d = firstRow;
+            e = lastRow;
+            f = activeRow;
+            g = activeColumn;
+        }
+
+        public bool Do()
+        {
+            h = new List<ISpecTableColumn>();
+            for (int columnIndex = b; columnIndex <= c; columnIndex++)
+            {
+                if (a.ColumnCount != 1)
+                {
+                    h.Add(a.GetColumn(b));
+                    a.a(b);
+                }
+            }
+
+            a.a();
+            a.c(g, f);
+            return true;
+        }
+
+        public void Undo()
+        {
+            for (int columnIndex = h.Count - 1; columnIndex >= 0; columnIndex--)
+            {
+                a.b__.Insert(b, h[columnIndex]);
+                a.f(h[columnIndex]);
+                a.c(h[columnIndex]);
+                foreach (IEquationModel equationModel in h[columnIndex])
+                {
+                    a.d(equationModel);
+                }
+            }
+
+            a.b();
+            a.d(d, e);
+        }
+
         [MirrorVerified("Release IL")]
         public void Redo() => Do();
     }
