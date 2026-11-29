@@ -10,6 +10,11 @@ namespace Quire.Controls.InputControls;
 public partial class ComboBoxTableModel
 {
 
+    private int _columns;
+    private int _selectedRowIndex;
+    private readonly global::Quire.Controls.InputControls.ComboBoxTopRow _topRow;
+    private readonly global::System.Collections.Generic.List<global::Quire.Controls.InputControls.NameValuesRow> _nameValuesRows;
+
     public ComboBoxTableModel()
         : this(2, 2)
     {

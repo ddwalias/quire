@@ -18,6 +18,12 @@ namespace Quire.Controls.InputControls;
 public partial class EditableComboBoxViewModel
 {
 
+    private global::System.Windows.Size _placeHolderBoxSize;
+    private global::System.Windows.Size _tableSize;
+    private double _midPointBetweenFirstAndSecondRow;
+    private double _midPointBetweenFirstAndSecondColumn;
+    private global::System.Tuple<int, int> _selectedCells;
+
     public EditableComboBoxViewModel(ComboBoxTableModel tableModel)
         : base(tableModel)
     {
