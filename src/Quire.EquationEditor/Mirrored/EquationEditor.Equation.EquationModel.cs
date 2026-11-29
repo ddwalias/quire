@@ -716,4 +716,61 @@ public partial class EquationModel
             return true;
         }
     }
+
+    private sealed partial class aa_
+    {
+        internal bool a() => a_.o.@as(b);
+    }
+
+    private sealed partial class ab_
+    {
+        internal bool b()
+        {
+            a_.k__.DisplayNumberFormat = b_;
+            a_.o.ad();
+            return true;
+        }
+
+        internal void a()
+        {
+            a_.k__.DisplayNumberFormat = c;
+            a_.o.ad();
+        }
+    }
+
+    private sealed partial class ac_
+    {
+        internal bool b()
+        {
+            a_.k__.ResultMatrixFormat = b_;
+            a_.o.ad();
+            return true;
+        }
+
+        internal void a()
+        {
+            a_.k__.ResultMatrixFormat = c;
+            a_.o.ad();
+        }
+    }
+
+    private sealed partial class ad_
+    {
+        internal LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle> a(
+            LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle> node)
+        {
+            if (a_ != global::System.Windows.Documents.LogicalDirection.Forward)
+            {
+                return node.Previous;
+            }
+
+            return node.Next;
+        }
+    }
+
+    private sealed partial class ae_
+    {
+        internal bool a() => a_.o.b(b);
+    }
+
 }
