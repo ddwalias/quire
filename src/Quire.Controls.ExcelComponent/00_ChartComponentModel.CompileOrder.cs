@@ -12,16 +12,39 @@ namespace Quire.Controls.ExcelComponent.Model;
 // closure is numbered as in Release IL (lambda ordinals count the members before its owner).
 public partial class ChartComponentModel
 {
-    private readonly Dictionary<ChartWrapperType, SimpleChartCalculatable> _defaultLimits;
+    private readonly Dictionary<ChartWrapperType, SimpleChartCalculatable> _defaultLimits = new Dictionary<ChartWrapperType, SimpleChartCalculatable>();
 
-    private readonly ChartMinMaxCalculatable _chartMinMaxCalc;
+    private readonly ChartMinMaxCalculatable _chartMinMaxCalc = new ChartMinMaxCalculatable();
 
-    private readonly ChartMinMaxPreCalculatable _chartMinMaxPreCalc;
+    private readonly ChartMinMaxPreCalculatable _chartMinMaxPreCalc = new ChartMinMaxPreCalculatable();
 
-    private readonly SortedDictionary<uint, ChartTraceCalculatable> _traceCalculatables;
+    private readonly SortedDictionary<uint, ChartTraceCalculatable> _traceCalculatables = new SortedDictionary<uint, ChartTraceCalculatable>();
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("ChartComponentModel constructor order")]
-    public ChartComponentModel() { }
+    public ChartComponentModel()
+    {
+        var defaultLimits = new[]
+        {
+            new
+            {
+                limitType = ChartWrapperType.XMin,
+                rhsRl = "(op_negate (number 10))"
+            },
+            new
+            {
+                limitType = ChartWrapperType.XMax,
+                rhsRl = "(number 10)"
+            }
+        };
+        foreach (var defaultLimit in defaultLimits)
+        {
+            _defaultLimits.Add(defaultLimit.limitType, new SimpleChartCalculatable(isFragment: false)
+            {
+                Rl = ChartMinMaxCalculatable.ConstructDefaultLimitRl(defaultLimit.limitType, defaultLimit.rhsRl),
+                IsConnectedToTheEngine = true
+            });
+        }
+        _chartMinMaxPreCalc.SetChartMinMaxCalculatable(_chartMinMaxCalc);
+    }
 
     internal void CommitPre()
     {
@@ -93,7 +116,13 @@ public partial class ChartComponentModel
             base.FireCalculatableMoved(calculatable);
         }
 
-    protected override IEnumerable<string> ComponentErrors { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    protected override IEnumerable<string> ComponentErrors
+    {
+        get
+        {
+            yield return "chart_com_exception";
+        }
+    }
 
         protected override void SetErrorByNodeHandle(EngineError error)
         {
