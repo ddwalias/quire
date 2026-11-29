@@ -1437,6 +1437,7 @@ public partial class SpiritMainWindow
     [global::System.Runtime.InteropServices.DllImport("user32.dll")]
 
     private static extern bool SetForegroundWindow(nint hWnd);
+    private bool _isShowWarningsEnabled;
     [global::Quire.Mirror.MirrorStub]
     private void HandleLaunchConverter(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void CanLaunchConverter(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
@@ -1463,7 +1464,22 @@ public partial class SpiritMainWindow
         HandleCloseEngineeringDocument(engineeringDocument);
 
     }
-    private void HandleCloseTabs(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleCloseTabs(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        if (!(e.Parameter is global::Quire.CloseTabCommandEnum commandEnum))
+        {
+            return;
+        }
+        global::System.Predicate<global::Quire.Controls.Core.IEngineeringDocument> closeTabsFilter = GetFilterForCloseTabsEnum(commandEnum);
+        global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IEngineeringDocument> enumerable = MainDockWindowGroup.WindowItems.Select((global::Quire.DevComponents.WpfDock.DockWindow window) => window.DataContext).OfType<global::Quire.Controls.Core.IEngineeringDocument>();
+        if (enumerable.IsNotEmpty() && closeTabsFilter != null)
+        {
+            enumerable.Where((global::Quire.Controls.Core.IEngineeringDocument doc) => closeTabsFilter(doc)).ToList().Each((global::Quire.Controls.Core.IEngineeringDocument doc) =>
+            {
+                HandleCloseEngineeringDocument(doc);
+            });
+        }
+    }
     [global::Quire.Mirror.MirrorStub]
     private global::System.Predicate<global::Quire.Controls.Core.IEngineeringDocument> GetFilterForCloseTabsEnum(global::Quire.CloseTabCommandEnum commandEnum) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleMoveTab(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -1654,7 +1670,6 @@ public partial class SpiritMainWindow
     private void RemoveTabAndDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
-    private void RemoveTabAndDocument(global::AvalonDock.Layout.LayoutAnchorable dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleNewDocument(
 
         object sender,
@@ -3708,25 +3723,6 @@ public partial class SpiritMainWindow
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(global::Quire.DevComponents.WpfDock.DockWindow dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(
-
-        global::AvalonDock.Layout.LayoutAnchorable dockWindow)
-
-    {
-
-        if (dockWindow != null && dockWindow.Content is global::Quire.Controls.ScrollViewerGrid scrollViewerGrid)
-
-        {
-
-            return scrollViewerGrid.EngineeringDocumentInstance;
-
-        }
-
-
-
-        return null;
-
-    }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
     public static string GetApplicationFullWindowTitle(global::Quire.License.LicenseType licenseType, global::System.Windows.FrameworkElement resourcesElement, string titleText)
     {
@@ -3797,7 +3793,6 @@ public partial class SpiritMainWindow
     private void SetTabHeaderBindingForNewDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
-    private void SetTabHeaderBindingForNewDocument(global::AvalonDock.Layout.LayoutAnchorable dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private string GetUntitledHeader(bool incrementIndex)
 
     {
@@ -3831,7 +3826,6 @@ public partial class SpiritMainWindow
         return string.Format((string)TryFindResource("Application.UntitledWithIndex"), index);
 
     }
-    private bool _isShowWarningsEnabled;
     private global::Quire.Controls.Core.WarningsTypesToShow _displayWarningsFilter;
     private void InitializeDocument(global::Quire.Controls.EngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void OnDocumentLoaded(global::Quire.Controls.Core.IEngineeringDocument document)
@@ -4026,6 +4020,9 @@ public partial class SpiritMainWindow
         }
 
     }
+    private global::Quire.Zoom _zoomControl;
+    private readonly global::Quire.FindUserProperties _findProperties;
+    internal global::System.Windows.Shapes.Ellipse CalcIndicator;
     private void ShowFailedToOpenUrlMessage(string url)
     {
         ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowError(window, string.Format((string)TryFindResource(global::Quire.IO.NavigateUrlErrorWarningKeys.FailedToOpenUrl), url), title));
@@ -4100,7 +4097,6 @@ public partial class SpiritMainWindow
     }
     protected override void OnClosing(global::System.ComponentModel.CancelEventArgs e) => base.OnClosing(e);
     private void SaveWindowState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private readonly global::Quire.FindUserProperties _findProperties;
     private bool AskToSaveDocument(global::Quire.Controls.Core.IEngineeringDocument doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public global::Quire.FindUserProperties FindProperties => _findProperties;
     private bool HandleFindNext()
@@ -4364,6 +4360,7 @@ public partial class SpiritMainWindow
             .Execute(null, (global::Quire.Controls.Worksheet.WorksheetControl)spiritMainWindow.ActiveDocument.Worksheet);
 
     }
+    internal global::Quire.SpiritMainWindow _this;
     [global::Quire.Mirror.MirrorStub]
     private void OnDictionaryUpdated()
     {
@@ -4574,13 +4571,10 @@ public partial class SpiritMainWindow
 
     }
     void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    internal global::Quire.SpiritMainWindow _this;
-    internal global::System.Windows.Shapes.Ellipse CalcIndicator;
     internal global::System.Windows.Controls.TextBlock AutoCalcIndicator;
     internal global::Quire.FindControl FindBar;
     internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown _pageModeCheckButton;
     internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown _draftModeCheckButton;
-    private global::Quire.Zoom _zoomControl;
     internal global::System.Windows.Controls.DockPanel EngineNotificationBar;
     internal global::Quire.DevComponents.WpfDock.DockSite appDock;
     private global::Quire.DevComponents.WpfDock.IDockWindowGroup _mainDockWindowGroup;
