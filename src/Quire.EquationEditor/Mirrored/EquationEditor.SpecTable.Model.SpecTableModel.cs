@@ -290,6 +290,40 @@ public partial class SpecTableModel
         i(coordinate.First, coordinate.Second);
     }
 
+    public void HandleRemoveOrClearSelection(
+        global::Quire.EquationEditor.IEquationModel equationModel,
+        int cellIndexA,
+        int cellIndexB,
+        Direction direction)
+    {
+        global::Quire.DiscreteRect selection = global::Quire.Matrices.MatrixHelper.RectFromCornerIndices(
+            cellIndexA,
+            cellIndexB,
+            ColumnCount);
+        global::Quire.Discrete2DCoordinate coordinate = b(equationModel);
+
+        if (selection.Top == 0 && selection.Bottom == d() - 1 && direction != Direction.Indeterminate)
+        {
+            if (ColumnCount != 1)
+            {
+                CommandBuffer.Execute(new i_(this, selection.Left, selection.Right, cellIndexA, cellIndexB, coordinate.First, direction == Direction.Left ? coordinate.Second - 1 : coordinate.Second));
+            }
+        }
+        else if (selection.Left == 0
+            && selection.Right == ColumnCount - 1
+            && direction != Direction.Indeterminate)
+        {
+            if (e() > 1 && selection.Top > 1)
+            {
+                CommandBuffer.Execute(new j_(this, selection.Top, selection.Bottom, selection.Left, selection.Right, cellIndexA, cellIndexB, direction == Direction.Left ? coordinate.First - 1 : coordinate.First, coordinate.Second));
+            }
+        }
+        else
+        {
+            CommandBuffer.Execute(new h_(this, selection.Top, selection.Bottom, selection.Left, selection.Right, cellIndexA, cellIndexB, equationModel));
+        }
+    }
+
     public void HandleOnDelete(global::Quire.EquationEditor.IEquationModel equationModel)
         => equationModel?.Delete(global::Quire.Direction.Right);
 
