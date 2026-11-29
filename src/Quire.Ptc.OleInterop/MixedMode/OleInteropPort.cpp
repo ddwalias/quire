@@ -51,29 +51,13 @@ namespace Quire::PtcOleInterop
     ref class PtcOleInteropHelper abstract sealed
     {
     public:
+        [Quire::Mirror::MirrorStubAttribute]
         static Object^ GetOleObject(POleSite* site, bool forceRun, bool finalReleaseComObject)
         {
-            Object^ oleObject = nullptr;
-            if (site != nullptr)
-            {
-                if (forceRun)
-                {
-                    reinterpret_cast<int(__cdecl*)(POleSite*)>(site->vtable[48])(site);
-                }
-
-                IOleObject* oleObjectPointer = nullptr;
-                if (reinterpret_cast<unsigned char(__cdecl*)(POleSite*, IOleObject**)>(site->vtable[8])(site, &oleObjectPointer) != 0)
-                {
-                    oleObject = Marshal::GetObjectForIUnknown(IntPtr(oleObjectPointer));
-                    reinterpret_cast<unsigned int(__cdecl*)(void*)>((*reinterpret_cast<void***>(oleObjectPointer))[2])(oleObjectPointer);
-                    if (finalReleaseComObject && oleObject != nullptr)
-                    {
-                        Marshal::FinalReleaseComObject(oleObject);
-                        oleObject = nullptr;
-                    }
-                }
-            }
-            return oleObject;
+            (void)site;
+            (void)forceRun;
+            (void)finalReleaseComObject;
+            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetOleObject"));
         }
     };
 
@@ -89,26 +73,10 @@ namespace Quire::PtcOleInterop
             _pSite = site;
         }
 
+        [Quire::Mirror::MirrorStubAttribute]
         void Release()
         {
-            if (_pSite == nullptr)
-            {
-                return;
-            }
-
-            try
-            {
-                PtcOleInteropHelper::GetOleObject(_pSite, false, true);
-                POleSite* site = _pSite;
-                _pSite = nullptr;
-                reinterpret_cast<void(__cdecl*)(POleSite*)>(site->vtable[1])(site);
-            }
-            catch (Exception^)
-            {
-            }
-            catch (...)
-            {
-            }
+            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Release"));
         }
     };
 }
