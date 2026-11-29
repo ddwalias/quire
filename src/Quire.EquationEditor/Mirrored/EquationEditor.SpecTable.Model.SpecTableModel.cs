@@ -260,6 +260,91 @@ public partial class SpecTableModel
         }
     }
 
+    internal void a(global::Quire.Direction direction, int activeRow, int activeColumn, int columnCount)
+        => CommandBuffer.Execute(new c_(this, direction, activeRow, activeColumn, columnCount));
+
+    private void i(int rowIndex, int activeColumn)
+    {
+        int dataRowIndex = rowIndex - 2;
+        int dataCellCount = e();
+        if (dataRowIndex < 0 || dataRowIndex >= dataCellCount)
+        {
+            return;
+        }
+
+        if (dataCellCount == 1)
+        {
+            if (IsRowEmpty(rowIndex))
+            {
+                return;
+            }
+
+            CommandBuffer.Execute(new f_(this, rowIndex, activeColumn));
+            return;
+        }
+
+        CommandBuffer.Execute(new e_(this, rowIndex, activeColumn));
+    }
+
+    // Mathcad emits .initlocals False for this command dispatcher.
+    [global::System.Runtime.CompilerServices.SkipLocalsInit]
+    private void h(int rowIndex, int columnIndex)
+    {
+        if (columnIndex < 0 || columnIndex >= ColumnCount)
+        {
+            return;
+        }
+
+        if (rowIndex < 0 || rowIndex >= e() + 2)
+        {
+            rowIndex = 0;
+        }
+
+        if (ColumnCount == 1)
+        {
+            if (IsColumnEmpty(columnIndex))
+            {
+                return;
+            }
+
+            CommandBuffer.Execute(new g_(this, rowIndex, columnIndex));
+            return;
+        }
+
+        CommandBuffer.Execute(new d_(this, rowIndex, columnIndex));
+    }
+
+    private void c()
+    {
+        for (int columnIndex = ColumnCount - 1; columnIndex >= 0; columnIndex--)
+        {
+            a(columnIndex);
+        }
+    }
+
+    private void a(int columnIndex)
+    {
+        if (columnIndex < 0 || columnIndex >= ColumnCount)
+        {
+            return;
+        }
+
+        foreach (IEquationModel equationModel in GetColumn(columnIndex))
+        {
+            c(equationModel);
+        }
+
+        ISpecTableColumn column = b__[columnIndex];
+        b__.RemoveAt(columnIndex);
+        b();
+        b(column);
+        e(column);
+    }
+
+    private void g(int rowIndex, int columnIndex) => f(rowIndex + 2, columnIndex);
+
+    private void f(int rowIndex, int columnIndex) => f(b__[columnIndex].GetCell(rowIndex));
+
     private global::Quire.EquationEditor.IEquationModel a(
         global::Quire.Discrete2DCoordinate coordinate,
         global::Quire.Direction direction)
@@ -1235,6 +1320,11 @@ public partial class SpecTableModel
 
         [MirrorVerified("Release IL")]
         public void Redo() => Do();
+    }
+
+    private static partial class k_
+    {
+        public static global::System.Func<ISpecTableColumn, string> a;
     }
 
     partial class l_
