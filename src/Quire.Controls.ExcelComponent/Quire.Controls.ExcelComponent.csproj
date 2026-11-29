@@ -5,6 +5,7 @@
   <Import Project="Generated\Mirror.props" />
   <ItemGroup>
     <PackageReference Include="Microsoft.Office.Interop.Excel" Version="15.0.4795.1001" />
+    <ProjectReference Include="..\Quire.Ptc.OleInterop\Quire.Ptc.OleInterop.csproj" />
   </ItemGroup>
   <!-- Mathcad embeds the Excel interop types the way it embeds interop.mathcad (D22). -->
   <Target Name="EmbedExcelInteropTypes" AfterTargets="FindReferenceAssembliesForReferences" BeforeTargets="CoreCompile">

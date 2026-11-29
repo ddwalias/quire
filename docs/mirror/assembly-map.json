@@ -12323,6 +12323,62 @@
         "Quire.Native.Msprolog"
       ],
       "satellites": []
+    },
+    {
+      "name": "Quire.Ptc.OleInterop",
+      "original": {
+        "name": "Ptc.OleInterop",
+        "file": "Ptc.OleInterop.dll",
+        "mvid": "d01ed4c8-d935-4275-8c9d-e69b96103dd7",
+        "references": [
+          "Ptc.Core",
+          "System.AppContext",
+          "System.Buffers",
+          "System.Collections",
+          "System.ComponentModel.Primitives",
+          "System.Runtime",
+          "System.Runtime.Extensions",
+          "System.Runtime.InteropServices",
+          "System.Runtime.CompilerServices.VisualC"
+        ],
+        "native_imports": []
+      },
+      "language": "CppCli",
+      "host": "Quire.Ptc.OleInterop",
+      "split": true,
+      "project_references": [
+        "Quire.Core",
+        "Quire.Mirror"
+      ],
+      "dependencies": [
+        "Quire.Core",
+        "Quire.Mirror"
+      ],
+      "tiers": {
+        "A": 0,
+        "A2": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1,
+        "abstract": 0
+      },
+      "scope": "in scope",
+      "stub_bodies": 0,
+      "status": "incomplete",
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 1,
+        "report": null,
+        "missing_original_methods": 0,
+        "current_revision": false
+      },
+      "dependents": [
+        "Quire.Controls.ExcelComponent"
+      ],
+      "satellites": []
     }
   ],
   "not_mirrored": [

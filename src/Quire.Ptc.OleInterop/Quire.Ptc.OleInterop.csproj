@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <UseIJWHost>true</UseIJWHost>
+    <QuireMsvcInstallDir Condition="'$(QuireMsvcInstallDir)' == ''">C:\BuildTools\VS18.6-msvc\</QuireMsvcInstallDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quire.Mirror\Quire.Mirror.csproj" />
+    <ProjectReference Include="..\Quire.Core\Quire.Core.csproj" />
+  </ItemGroup>
+
+  <Target Name="RequirePinnedMsvcForMixedModeRelease" BeforeTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Error Condition="'$(QuireMsvcInstallDir)' == ''" Text="Quire.Ptc.OleInterop Release needs MSVC 19.51.36246 (D19)." />
+  </Target>
+
+  <Target Name="BuildMixedModeRelease" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <_QuireMirrorReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Mirror'" />
+      <_QuireCoreReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Core'" />
+    </ItemGroup>
+    <Error Condition="'@(_QuireMirrorReference)' == ''" Text="Quire.Mirror.dll is not among this project's references." />
+    <Error Condition="'@(_QuireCoreReference)' == ''" Text="Quire.Core.dll is not among this project's references." />
+    <Exec Command="&quot;$(QuireMsvcInstallDir)MSBuild\Current\Bin\amd64\MSBuild.exe&quot; &quot;$(MSBuildProjectDirectory)\MixedMode\Quire.Ptc.OleInterop.vcxproj&quot; /t:Rebuild /m /p:Configuration=Release /p:Platform=x64 /p:AssemblyOutDir=&quot;$(TargetDir.TrimEnd('\'))&quot; /p:QuireMirrorPath=&quot;@(_QuireMirrorReference-&gt;'%(FullPath)')&quot; /p:QuireCorePath=&quot;@(_QuireCoreReference-&gt;'%(FullPath)')&quot; /v:minimal" />
+    <Delete Files="$(TargetDir)Quire.Ptc.OleInterop.pdb" />
+  </Target>
+</Project>

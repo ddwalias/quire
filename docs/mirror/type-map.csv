@@ -1,5 +1,6 @@
 mathcad_assembly,mathcad_type,kind,visibility,quire_type,status,phase,group
 MathcadPrime.dll,Ptc.Controls.VisualCGSUnitDescriptorTable,class,public,Quire.Controls.VisualCGSUnitDescriptorTable,missing,8,managed
+Ptc.OleInterop.dll,PtcOleInterop.OleEventArgs,class,public,Quire.PtcOleInterop.OleEventArgs,missing,,managed
 MathcadPrime.dll,Spirit.LocBamlHelper,class,public,Quire.LocBamlHelper,missing,8,managed
 MathcadPrime.dll,Spirit.AboutWindow,class,public,Quire.AboutWindow,missing,8,managed
 MathcadPrime.dll,Spirit.Addon,class,public,Quire.Addon,missing,8,managed

@@ -56,6 +56,7 @@
     <Project Path="src/Quire.MplUnitSystemSI/Quire.MplUnitSystemSI.csproj" />
     <Project Path="src/Quire.Mpl.Runtime/Quire.Mpl.Runtime.csproj" />
     <Project Path="src/Quire.Mpl/Quire.Mpl.csproj" />
+    <Project Path="src/Quire.Ptc.OleInterop/Quire.Ptc.OleInterop.csproj" />
     <Project Path="src/Quire.Msclr/Quire.Msclr.csproj" />
     <Project Path="src/Quire.Msgen/Quire.Msgen.csproj" />
     <Project Path="src/Quire.Mslisp/Quire.Mslisp.csproj" />
