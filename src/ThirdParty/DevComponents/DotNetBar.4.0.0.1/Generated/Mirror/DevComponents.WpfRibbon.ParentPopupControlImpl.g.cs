@@ -12,47 +12,5 @@ namespace Quire.DevComponents.WpfRibbon;
 internal partial class ParentPopupControlImpl
 {
     [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.ButtonDropDown m_CurrentSelection;
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_IsPopupMode;
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.DevComponents.WpfRibbon.ButtonDropDown CurrentSelection { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsPopupMode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private bool IsKeyboardFocusWithin { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public static void OnButtonDropDownPreviewClick(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void ClosePopupOnMouseEvent(global::System.Windows.Input.MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static void OnLostMouseCapture(object sender, global::System.Windows.Input.MouseEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool IsIgnoredCaptureType(global::System.Windows.IInputElement o) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.DevComponents.WpfRibbon.BasePopupControl GetBasePopupControl(global::System.Windows.FrameworkElement elem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.DevComponents.WpfRibbon.ButtonDropDown FindButtonDropDown(global::System.Windows.FrameworkElement elem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void OnIsSelectedChanged(object sender, global::System.Windows.RoutedPropertyChangedEventArgs<bool> e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void RestorePreviousFocus() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private bool ContainsElement(global::System.Windows.IInputElement element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static void SetSuspendPopupAnimation(global::System.Windows.Controls.ItemsControl itemsCont, global::Quire.DevComponents.WpfRibbon.ButtonDropDown ignore, bool suspend) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool IsLogicalDescendant(global::System.Windows.DependencyObject reference, global::System.Windows.DependencyObject node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool IsVisualDescendant(global::System.Windows.DependencyObject reference, global::System.Windows.DependencyObject node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Windows.DependencyObject FindParent(global::System.Windows.DependencyObject dpo) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool IsChildOf(global::System.Windows.UIElement parent, global::System.Windows.UIElement pc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool IsOnPopup(global::System.Windows.UIElement pc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void OnInternalMenuModeChanged(global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal void OnTooltipOpening(global::System.Windows.Controls.ToolTipEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
