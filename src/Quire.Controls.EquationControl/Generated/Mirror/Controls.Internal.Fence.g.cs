@@ -11,65 +11,9 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.Fence, Ptc.Controls.EquationControl")]
 internal abstract partial class Fence : global::Quire.Controls.Internal.VisualMathNode, global::Quire.Controls.Internal.IGeometryProvider, global::System.ICloneable
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty ContentSizeProperty;
-    [global::Quire.Mirror.MirrorStub]
-    protected bool _stretchable;
-    [global::Quire.Mirror.MirrorStub]
-    protected bool _reverseCoordinates;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::System.Windows.Media.FormattedText[] _components;
-    [global::Quire.Mirror.MirrorStub]
-    protected bool _isFormatValid;
-    [global::Quire.Mirror.MirrorStub]
-    protected int _nSegmentsToUse;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::Quire.Controls.Internal.Fence.GlyphGap _sgap;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::Quire.Controls.Internal.Fence.GlyphGap _fgap;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::Quire.Controls.Internal.Fence.GlyphGap _mgap;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::Quire.Controls.Internal.Fence.GlyphGap _lgap;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::System.Windows.Media.Geometry _geometry;
-    [global::Quire.Mirror.MirrorStub]
-    private char[] _componentChars;
-    [global::Quire.Mirror.MirrorStub]
-    protected Fence(char[] componentChars) { }
-    [global::Quire.Mirror.MirrorStub]
-    protected Fence() { }
-    [global::Quire.Mirror.MirrorStub]
-    public override void HandleMathFormatChanged(global::System.Windows.DependencyPropertyChangedEventArgs e) => base.HandleMathFormatChanged(e);
-    [global::Quire.Mirror.MirrorStub]
-    private void GenerateFenceComponents(global::Quire.Controls.Core.ExtendedFont font) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateGlyphGaps(global::Quire.Controls.Core.ExtendedFont font) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void ReformatComponents() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected void Clone(global::Quire.Controls.Internal.Fence clone) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected global::System.Windows.Point CalculateGlyphGap(global::Quire.Controls.Core.ExtendedFont font) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Internal.Fence.GlyphGap CalculateGlyphGap(char c, global::Quire.Controls.Core.ExtendedFont font) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void DrawAndIncrementY(global::System.Windows.Media.DrawingContext dc, global::System.Windows.Media.FormattedText text, ref global::System.Windows.Point loc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void DrawAndIncrementX(global::System.Windows.Media.DrawingContext dc, global::System.Windows.Media.FormattedText text, ref global::System.Windows.Point loc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnShowOperatorOnlyWhenActiveChanged(bool value) => base.OnShowOperatorOnlyWhenActiveChanged(value);
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.Fence+GlyphGap, Ptc.Controls.EquationControl")]
     protected partial struct GlyphGap
     {
-        [global::Quire.Mirror.MirrorStub]
-        public double Top { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public double Bottom { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public double Left { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public double Right { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     }
 }
