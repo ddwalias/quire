@@ -897,6 +897,75 @@ public partial class SpecTableModel
         }
     }
 
+    partial class c_
+    {
+        public string Name => "Insert Spec Table Row";
+
+        public c_(SpecTableModel model, Direction direction, int activeRow, int activeColumn, int columnCount)
+        {
+            a = model;
+            b = direction;
+            c = activeRow;
+            d = activeColumn < 0 ? 0 : activeColumn;
+            e = columnCount;
+        }
+
+        public bool Do()
+        {
+            int rowIndex = c - 2;
+            if (rowIndex < 0)
+            {
+                rowIndex = 0;
+            }
+
+            int rowToInsert = a.b__[0].CellCount - 2;
+            if (rowIndex >= 0)
+            {
+                switch (b)
+                {
+                    case Direction.Up:
+                        rowToInsert = rowIndex;
+                        break;
+                    case Direction.Down:
+                    case Direction.Indeterminate:
+                        rowToInsert = rowIndex + 1;
+                        break;
+                    default:
+                        DebugTools.FailAssertion(null, global::System.Array.Empty<object>());
+                        break;
+                }
+            }
+
+            f = new CompoundCommand();
+            using (new CommandScope(f))
+            {
+                foreach (ISpecTableColumn column in a.b__)
+                {
+                    column.InsertDataCell(rowToInsert);
+                }
+            }
+
+            a.b();
+            g = rowToInsert;
+            a.g(g, e);
+            return true;
+        }
+
+        public void Undo()
+        {
+            f.Undo();
+            a.b();
+            a.f(c, d);
+        }
+
+        public void Redo()
+        {
+            f.Redo();
+            a.b();
+            a.g(g, e);
+        }
+    }
+
     partial class d_
     {
         [MirrorVerified("Release IL")]
