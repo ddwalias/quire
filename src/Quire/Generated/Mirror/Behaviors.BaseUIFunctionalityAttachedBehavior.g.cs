@@ -9,7 +9,7 @@
 namespace Quire.Behaviors;
 
 [global::Quire.Mirror.MirrorOf("Spirit.Behaviors.BaseUIFunctionalityAttachedBehavior, MathcadPrime")]
-public partial class BaseUIFunctionalityAttachedBehavior : global::Microsoft.Xaml.Behaviors.Behavior<global::System.Windows.FrameworkElement>
+public partial class BaseUIFunctionalityAttachedBehavior : global::System.Windows.Interactivity.Behavior<global::System.Windows.FrameworkElement>
 {
     protected virtual void OnLoaded() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 

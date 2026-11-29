@@ -1,5 +1,12 @@
 # Current project decisions
 
+## D36: interim System.Windows.Interactivity package (2026-11-30)
+
+Interim: System.Windows.Interactivity 4.0.0.0 package stands in for 4.5.0.0; replace by a mirrored project if the version ever matters.
+Quire uses NuGet `System.Windows.Interactivity.WPF` 2.0.20525.0. The original MathcadPrime reference has public key token
+`31bf3856ad364e35`; the package carries the same token, and the Release IL gate compares method IL and referenced names,
+not AssemblyRef versions.
+
 ## D33: mirror PTC's in-house DevComponents assemblies (2026-11-27)
 
 PTC builds `DevComponents.WpfDock.dll` and `DevComponents.WpfRibbon.dll` from its in-house
