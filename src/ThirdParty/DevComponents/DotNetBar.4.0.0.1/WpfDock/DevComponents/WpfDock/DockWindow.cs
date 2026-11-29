@@ -503,8 +503,66 @@ public partial class DockWindow
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad initializes the Rect local with newobj+stloc where Roslyn emits an in-place ctor call")]
-    protected override void OnMouseLeave(MouseEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    protected override void OnMouseLeave(MouseEventArgs e)
+    {
+        if (IsAutoHide)
+        {
+            StopTimer(ref m_DelayOpenTimer);
+        }
+        else if (e.LeftButton == MouseButtonState.Pressed && !LayoutHelpers.IsEmpty(m_MouseDownPoint) && m_TabBorder != null)
+        {
+            Rect tabBounds;
+            // Release IL builds the Rect with newobj and stloc; an assignment inside the condition is the shape that emits it.
+            if ((tabBounds = new Rect(m_TabBorder.RenderSize)).Contains(m_MouseDownPoint))
+            {
+                DockSite dockSite = GetDockSite();
+                if (!dockSite.IsDockingInProgress)
+                {
+                    DockWindowGroup dockWindowGroup = Parent as DockWindowGroup;
+                    Point position = e.GetPosition(this);
+                    Rect layoutSlot = LayoutInformation.GetLayoutSlot(this);
+                    double tabOffset = (DockSite.GetIsDocument(this) ? ActualHeight : 0.0);
+                    if (dockWindowGroup != null && dockWindowGroup.IsMouseInsideTabPanel && dockWindowGroup.VisibleItemsCount > 1 && position.Y > layoutSlot.Y && position.Y < layoutSlot.Bottom && ((dockWindowGroup.Items.IndexOf(this) > 0 && position.X < tabOffset) || (dockWindowGroup.Items.IndexOf(this) < dockWindowGroup.Items.Count - 1 && position.X > tabOffset)))
+                    {
+                        int index = dockWindowGroup.Items.IndexOf(this);
+                        dockWindowGroup.Items.Remove(this);
+                        if (position.X < tabOffset)
+                        {
+                            index--;
+                        }
+                        else
+                        {
+                            index++;
+                        }
+
+                        dockWindowGroup.Items.Insert(index, this);
+                        dockWindowGroup.SelectedItem = this;
+                    }
+                    else
+                    {
+                        m_MouseDownPoint = default;
+                        bool dragSelectedTabOnly = true;
+                        if (DockSite.GetIsDocument(this) && dockWindowGroup != null && dockWindowGroup.VisibleItemsCount == 1)
+                        {
+                            dragSelectedTabOnly = false;
+                        }
+
+                        if (dockSite.DockHintOverlay)
+                        {
+                            Dispatcher.BeginInvoke(DispatcherPriority.Render, new DispatcherOperationCallback(StartDockAfterRender), new DockInfoStart(dockWindowGroup, dragSelectedTabOnly, eEventActionSource.Mouse));
+                        }
+                        else
+                        {
+                            dockSite.StartDockWindowDrag(dockWindowGroup, dragSelectedTabOnly, eEventActionSource.Mouse);
+                        }
+                    }
+                }
+            }
+        }
+
+        base.OnMouseLeave(e);
+    }
 
     [SecurityCritical]
     private object StartDockAfterRender(object arg)
@@ -630,7 +688,7 @@ public partial class DockWindow
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad evaluates the discarded field value and constant 2 with a different instruction order; no source form reproduces it")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the dead reads as ldfld i; ldc.i4.2; pop; pop; Roslyn Release drops the constant in every discard, tuple and deconstruction form tried")]
     private void OnAutoHideOpenChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void UpdateParentGroupState()

@@ -11,18 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.NavigationPaneSplitter, DevComponents.WpfRibbon")]
 public partial class NavigationPaneSplitter : global::System.Windows.Controls.Control
 {
-    [global::Quire.Mirror.MirrorStub]
-    private int _VisibleItemsCount;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Size _FirstElementSize;
-    [global::Quire.Mirror.MirrorStub]
-    private double _MinContentHeight;
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseLeftButtonDown(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseLeftButtonDown(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseMove(global::System.Windows.Input.MouseEventArgs e) => base.OnMouseMove(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseLeftButtonUp(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseLeftButtonUp(e);
-    [global::Quire.Mirror.MirrorStub]
-    public NavigationPaneSplitter() { }
 }

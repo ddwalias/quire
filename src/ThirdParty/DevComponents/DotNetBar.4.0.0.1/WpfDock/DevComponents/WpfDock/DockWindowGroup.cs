@@ -401,8 +401,8 @@ public partial class DockWindowGroup
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad emits one more instruction in the this-branch of the property conditional; source form not found")]
-    private ITabSelector ItemsTabSelector => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private ITabSelector ItemsTabSelector => m_TabManager != null ? m_TabManager : this;
 
     static DockWindowGroup()
     {
@@ -919,11 +919,71 @@ public partial class DockWindowGroup
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the unthreaded branch to the join of the cycle if; Roslyn threads it")]
-    internal bool SelectPreviousTab(bool cycle) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    internal bool SelectPreviousTab(bool cycle)
+    {
+        int index = -1;
+        if (ItemsTabSelector.SelectedViewIndex <= 0)
+        {
+            if (cycle)
+            {
+                index = GetTabIndex(ItemsTabSelector.ViewItems.Count, -1);
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            index = GetTabIndex(ItemsTabSelector.SelectedViewIndex, -1);
+            if ((index < 0) & cycle)
+            {
+                index = GetTabIndex(ItemsTabSelector.ViewItems.Count, -1);
+            }
+        }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the unthreaded branch to the join of the cycle if; Roslyn threads it")]
-    internal bool SelectNextTab(bool cycle) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        if (index < 0)
+        {
+            return false;
+        }
+
+        ItemsTabSelector.SelectedViewIndex = index;
+        return true;
+    }
+
+    [MirrorVerified("Release IL")]
+    internal bool SelectNextTab(bool cycle)
+    {
+        int index = -1;
+        if (ItemsTabSelector.SelectedViewIndex >= ItemsTabSelector.ViewItems.Count - 1)
+        {
+            if (cycle)
+            {
+                index = GetTabIndex(-1, 1);
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            index = GetTabIndex(ItemsTabSelector.SelectedViewIndex, 1);
+            if ((index < 0) & cycle)
+            {
+                index = GetTabIndex(-1, 1);
+            }
+        }
+
+        if (index < 0)
+        {
+            return false;
+        }
+
+        ItemsTabSelector.SelectedViewIndex = index;
+        return true;
+    }
 
     private int GetTabIndex(int start, int direction)
     {

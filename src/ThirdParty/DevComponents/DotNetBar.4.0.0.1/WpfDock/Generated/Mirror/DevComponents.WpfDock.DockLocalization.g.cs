@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockLocalization, DevComponents.WpfDock")]
 public partial class DockLocalization
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.ResourceDictionary _stringResources;
-    [global::Quire.Mirror.MirrorStub]
-    public DockLocalization() { }
 }

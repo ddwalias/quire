@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:System="clr-namespace:System;assembly=mscorlib">
+    <System:String x:Key="OptionsMenuAutoHideText">Auto Hide</System:String>
+    <System:String x:Key="OptionsMenuHideText">Hide</System:String>
+    <System:String x:Key="OptionsMenuFloatingText">Floating</System:String>
+    <System:String x:Key="OptionsMenuTabbedDocumentText">Tabbed Document</System:String>
+    <System:String x:Key="OptionsMenuDockableText">Dockable</System:String>
+    <System:String x:Key="DockSelectorActiveToolWindowsText">Active Tool Windows</System:String>
+    <System:String x:Key="DockSelectorActiveFilesText">Active Files</System:String>
+</ResourceDictionary>

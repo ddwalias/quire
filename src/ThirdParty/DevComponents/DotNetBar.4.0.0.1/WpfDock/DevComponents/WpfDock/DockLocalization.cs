@@ -1,10 +1,14 @@
 #nullable disable
+using System;
+using System.Windows;
 using Quire.Mirror;
 
 namespace Quire.DevComponents.WpfDock;
 
 public partial class DockLocalization
 {
+    [MirrorVerified("Release IL")]
+    private readonly ResourceDictionary _stringResources = new ResourceDictionary();
 
     [MirrorVerified("Release IL")]
     public string OptionsMenuAutoHideText => (string)_stringResources["OptionsMenuAutoHideText"];
@@ -26,4 +30,10 @@ public partial class DockLocalization
 
     [MirrorVerified("Release IL")]
     public string DockSelectorActiveFilesText => (string)_stringResources["DockSelectorActiveFilesText"];
+
+    [MirrorVerified("Release IL")]
+    public DockLocalization()
+    {
+        _stringResources.Source = new Uri("/Quire.DevComponents.WpfDock;component/DockLocalization.xaml", UriKind.RelativeOrAbsolute);
+    }
 }

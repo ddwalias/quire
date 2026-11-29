@@ -14,6 +14,7 @@
   <ItemGroup>
     <Compile Remove="WpfDock\**\*.cs" />
     <None Remove="WpfDock\**\*" />
+    <Page Remove="WpfDock\**\*" />
     <EmbeddedResource Remove="WpfDock\**\*" />
     <ProjectReference Include="..\..\..\Quire.Core\Quire.Core.csproj" />
   </ItemGroup>
