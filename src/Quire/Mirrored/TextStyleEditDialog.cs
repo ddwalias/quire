@@ -32,19 +32,19 @@ public partial class TextStyleEditDialog
 
     internal global::Quire.Controls.ColorPicker HighlightColorPicker;
 
-    internal global::DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_ToggleNumbering;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_ToggleNumbering;
 
-    internal global::DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_IncreaseIndentation;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_IncreaseIndentation;
 
-    internal global::DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_DecreaseIndentation;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx Part_TextAndRegionFormatRibbonBar_DecreaseIndentation;
 
-    internal global::DevComponents.WpfRibbon.ButtonEx AlignLeft;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx AlignLeft;
 
-    internal global::DevComponents.WpfRibbon.ButtonEx AlignCenter;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx AlignCenter;
 
-    internal global::DevComponents.WpfRibbon.ButtonEx AlignRight;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx AlignRight;
 
-    internal global::DevComponents.WpfRibbon.ButtonEx AlignJustify;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx AlignJustify;
 
     internal RichTextBox MyRichTextBox;
 
@@ -209,33 +209,33 @@ public partial class TextStyleEditDialog
                 HighlightColorPicker = (global::Quire.Controls.ColorPicker)target;
                 return;
             case 7:
-                ((global::DevComponents.WpfRibbon.ButtonEx)target).Click += IncreaseFontSize;
+                ((global::Quire.DevComponents.WpfRibbon.ButtonEx)target).Click += IncreaseFontSize;
                 return;
             case 8:
-                ((global::DevComponents.WpfRibbon.ButtonEx)target).Click += DecreaseFontSize;
+                ((global::Quire.DevComponents.WpfRibbon.ButtonEx)target).Click += DecreaseFontSize;
                 return;
             case 9:
-                Part_TextAndRegionFormatRibbonBar_ToggleNumbering = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                Part_TextAndRegionFormatRibbonBar_ToggleNumbering = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
                 return;
             case 10:
-                Part_TextAndRegionFormatRibbonBar_IncreaseIndentation = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                Part_TextAndRegionFormatRibbonBar_IncreaseIndentation = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
                 Part_TextAndRegionFormatRibbonBar_IncreaseIndentation.Click += IncreaseIndentation;
                 return;
             case 11:
-                Part_TextAndRegionFormatRibbonBar_DecreaseIndentation = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                Part_TextAndRegionFormatRibbonBar_DecreaseIndentation = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
                 Part_TextAndRegionFormatRibbonBar_DecreaseIndentation.Click += DecreaseIndentation;
                 return;
             case 12:
-                AlignLeft = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                AlignLeft = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
                 return;
             case 13:
-                AlignCenter = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                AlignCenter = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
                 return;
             case 14:
-                AlignRight = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                AlignRight = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
                 return;
             case 15:
-                AlignJustify = (global::DevComponents.WpfRibbon.ButtonEx)target;
+                AlignJustify = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
                 return;
             case 16:
                 MyRichTextBox = (RichTextBox)target;

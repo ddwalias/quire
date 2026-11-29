@@ -2,7 +2,7 @@
 
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using DevComponents.WpfDock;
+using Quire.DevComponents.WpfDock;
 
 namespace Quire;
 

@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 using Quire.Controls.Core;
 using Quire.Controls.Worksheet;
 

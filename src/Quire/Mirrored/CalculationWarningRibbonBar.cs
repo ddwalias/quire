@@ -1,7 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Markup;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 
 using System.Windows.Controls;
 using Quire.Controls.Core;

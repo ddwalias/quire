@@ -4,7 +4,7 @@
 using System.ComponentModel;
 
 using System.Linq;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 
 using System;
 using System.Collections;

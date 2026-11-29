@@ -10,7 +10,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
-using DevComponents.WpfDock;
+using Quire.DevComponents.WpfDock;
 using Quire.Controls.Core;
 using Quire.Wpf;
 

@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System;
 using System.Windows.Markup;
 using System.Windows.Shapes;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 
 using System.Collections.Generic;
 using System.Windows;

@@ -6,7 +6,7 @@ using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Markup;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 
 namespace Quire;
 

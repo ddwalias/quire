@@ -7,7 +7,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 using Quire.Controls.CustomNumericUpDown;
 
 namespace Quire;

@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 
 namespace Quire.Controls;
 

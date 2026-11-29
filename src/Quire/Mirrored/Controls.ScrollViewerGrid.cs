@@ -3,7 +3,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Shapes;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 using Quire.Controls;
 using Quire.Controls.Worksheet;
 using System.Windows;

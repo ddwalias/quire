@@ -445,9 +445,9 @@ public partial class CustomNumericUpDown
 
     internal global::System.Windows.Controls.TextBox ValueTextBox;
 
-    internal global::DevComponents.WpfRibbon.ButtonDropDown UpButton;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown UpButton;
 
-    internal global::DevComponents.WpfRibbon.ButtonDropDown DownButton;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown DownButton;
 
     private bool _contentLoaded;
 
@@ -493,11 +493,11 @@ public partial class CustomNumericUpDown
                 ValueTextBox.AddHandler(DataObject.PastingEvent, new DataObjectPastingEventHandler(ValueTextBox_Pasting));
                 break;
             case 5:
-                UpButton = (global::DevComponents.WpfRibbon.ButtonDropDown)target;
+                UpButton = (global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target;
                 UpButton.Click += UpButton_Click;
                 break;
             case 6:
-                DownButton = (global::DevComponents.WpfRibbon.ButtonDropDown)target;
+                DownButton = (global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target;
                 DownButton.Click += DownButton_Click;
                 break;
             default:

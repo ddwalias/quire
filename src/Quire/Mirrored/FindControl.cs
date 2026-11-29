@@ -18,10 +18,10 @@ public partial class FindControl
 {
     internal FindControl _this;
     internal FindReplaceRichTextBox FindRichBox;
-    internal global::DevComponents.WpfRibbon.ButtonDropDown FindPreviousButton;
-    internal global::DevComponents.WpfRibbon.ButtonDropDown FindNextButton;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown FindPreviousButton;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown FindNextButton;
     internal FindReplaceRichTextBox ReplaceWithRichText;
-    internal global::DevComponents.WpfRibbon.ButtonDropDown ReplaceButton;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown ReplaceButton;
     internal TextBlock ReplaceButtonTooltipTextBlock;
     private bool _contentLoaded;
 
@@ -136,10 +136,10 @@ public partial class FindControl
                 FindRichBox.PreviewKeyDown += FindReplaceRichText_PreviewKeyDown;
                 return;
             case 3:
-                FindPreviousButton = (global::DevComponents.WpfRibbon.ButtonDropDown)target;
+                FindPreviousButton = (global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target;
                 return;
             case 4:
-                FindNextButton = (global::DevComponents.WpfRibbon.ButtonDropDown)target;
+                FindNextButton = (global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target;
                 return;
             case 5:
                 ReplaceWithRichText = (FindReplaceRichTextBox)target;
@@ -150,7 +150,7 @@ public partial class FindControl
                 ReplaceWithRichText.PreviewKeyDown += FindReplaceRichText_PreviewKeyDown;
                 return;
             case 6:
-                ReplaceButton = (global::DevComponents.WpfRibbon.ButtonDropDown)target;
+                ReplaceButton = (global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target;
                 return;
             case 7:
                 ReplaceButtonTooltipTextBlock = (TextBlock)target;

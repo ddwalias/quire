@@ -1,5 +1,5 @@
 using System.Windows.Markup;
-using DevComponents.WpfRibbon;
+using Quire.DevComponents.WpfRibbon;
 
 using System;
 using System.Collections.Generic;
