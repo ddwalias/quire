@@ -536,6 +536,46 @@ public partial class SpecTableModel
 
     private void c(IEquationModel equationModel) => equationModel.RequestRemoveEquation -= a;
 
+    private void a(IEquationModel equationModel)
+    {
+        if (CellAdded != null)
+        {
+            CellAdded(equationModel);
+        }
+    }
+
+    private void b()
+    {
+        if (TableChanged != null)
+        {
+            TableChanged();
+        }
+    }
+
+    private void b(ISpecTableColumn column)
+    {
+        if (ColumnRemoved != null)
+        {
+            ColumnRemoved(column);
+        }
+    }
+
+    private void a()
+    {
+        if (RequestClearSelection != null)
+        {
+            RequestClearSelection();
+        }
+    }
+
+    private void d(int firstCellIndex, int secondCellIndex)
+    {
+        if (RequestAddSelection != null)
+        {
+            RequestAddSelection(firstCellIndex, secondCellIndex);
+        }
+    }
+
     public void FireRequestUpdateCellsVisibility()
     {
         if (RequestUpdateCellsVisibility != null)
