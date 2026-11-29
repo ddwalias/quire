@@ -2920,12 +2920,44 @@ private void HandlePageWideSizableDeletion(global::System.Collections.Generic.IE
         });
     }
 
-private global::Quire.Core.TextFormat _contentTextFormat;
-
 private void UpdateItemPositionsAfterPageWideSizableRemoved(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point location, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> companionItems)
+{
+    IEnumerable<IWhiteboardItem> items = WorksheetItems.SkipWhile(candidate =>
     {
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        Point candidateLocation = GetWorksheetSectionItemLocation(candidate);
+        return candidateLocation.Y.IsLessThanOrEqual(location.Y);
+    });
+    IWorksheetPageBreak firstPageBreakBelow = PageBreaks.FirstOrDefault(pageBreak =>
+    {
+        Point pageBreakLocation = WorksheetContent.GetItemLocation(pageBreak);
+        return pageBreakLocation.Y.IsGreaterThanOrEqual(location.Y);
+    });
+    if (firstPageBreakBelow != null)
+    {
+        items = items.Where(candidate =>
+        {
+            Point candidateLocation = GetWorksheetSectionItemLocation(candidate);
+            double candidateY = candidateLocation.Y;
+            candidateLocation = WorksheetContent.GetItemLocation(firstPageBreakBelow);
+            return candidateY.IsLessThan(candidateLocation.Y);
+        });
     }
+    if (companionItems != null)
+    {
+        items = items.Contains(item) ? items.Union(companionItems) : items.Except(companionItems);
+    }
+    if (!items.Any())
+    {
+        return;
+    }
+
+    double verticalOffset;
+    Rect itemRect = GetItemRect(item);
+    verticalOffset = -itemRect.Height;
+    OffsetItemsVertically(verticalOffset, items);
+}
+
+private global::Quire.Core.TextFormat _contentTextFormat;
 
 private void SetInsertionPointOnAppropriatePage(Point insertionPoint)
     {
