@@ -1,0 +1,208 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mwt="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero" xmlns:dc="clr-namespace:Quire.DevComponents.WpfRibbon">
+  <StreamGeometry x:Key="MenuItemCheckBoxGlyph">
+    M0,5.1L1.7,5.2 3.4,7.1 8,0.4 9.2,0 3.3,10.8z
+  </StreamGeometry>
+  <Style x:Key="{ComponentResourceKey {x:Type dc:Ribbon}, FlatMenuItem}" TargetType="{x:Type MenuItem}">
+    <Style.Triggers>
+      <Trigger Property="MenuItem.Role" Value="SubmenuHeader">
+        <Trigger.Setters>
+          <Setter Property="Control.Template" Value="{DynamicResource {ComponentResourceKey ResourceId=FlatSubmenuHeaderTemplateKey, TypeInTargetAssembly=dc:Ribbon}}" />
+        </Trigger.Setters>
+      </Trigger>
+    </Style.Triggers>
+    <Style.Setters>
+      <Setter Property="Control.HorizontalContentAlignment" Value="{Binding Path=HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" />
+      <Setter Property="Control.VerticalContentAlignment" Value="{Binding Path=VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" />
+      <Setter Property="Panel.Background" Value="#00FFFFFF" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuPopupForeground}}}" />
+      <Setter Property="Control.Template" Value="{DynamicResource {ComponentResourceKey ResourceId=FlatSubmenuItemTemplateKey, TypeInTargetAssembly=dc:Ribbon}}" />
+    </Style.Setters>
+  </Style>
+  <ControlTemplate x:Key="{ComponentResourceKey {x:Type dc:Ribbon}, FlatSubmenuItemTemplateKey}" TargetType="{x:Type MenuItem}">
+    <Grid SnapsToDevicePixels="true">
+      <Grid.Children>
+        <Rectangle Name="Bg" Fill="{TemplateBinding Panel.Background}" Stroke="{TemplateBinding Border.BorderBrush}" StrokeThickness="1" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition MinWidth="24" Width="Auto" SharedSizeGroup="MenuItemIconColumnGroup" />
+            <ColumnDefinition Width="4" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="37" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="MenuItemIGTColumnGroup" />
+            <ColumnDefinition Width="17" />
+          </Grid.ColumnDefinitions>
+          <Grid.Children>
+            <Border Name="IconBorder" Margin="1" VerticalAlignment="Center" Padding="0,2,0,2">
+              <Border.Child>
+                <ContentPresenter Name="Icon" ContentSource="Icon" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              </Border.Child>
+            </Border>
+            <Border Name="GlyphPanel" BorderThickness="1" Margin="1" Visibility="Hidden" Width="20" Height="20" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemCheckedBackground}}}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemCheckedBorder}}}">
+              <Border.Child>
+                <Path Name="Glyph" Width="9" Height="11" Fill="#FF0C12A1" FlowDirection="LeftToRight" Data="{StaticResource MenuItemCheckBoxGlyph}" />
+              </Border.Child>
+            </Border>
+            <ContentPresenter Grid.Column="2" ContentSource="Header" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="true" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            <TextBlock Grid.Column="4" Text="{TemplateBinding MenuItem.InputGestureText}" Margin="{TemplateBinding Control.Padding}" />
+          </Grid.Children>
+        </Grid>
+      </Grid.Children>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger Value="{x:Null}" Property="MenuItem.Icon">
+        <Trigger.Setters>
+          <Setter TargetName="IconBorder" Property="UIElement.Visibility" Value="Collapsed" />
+          <Setter TargetName="IconBorder" Property="Border.Padding" Value="0" />
+        </Trigger.Setters>
+      </Trigger>
+      <Trigger Property="MenuItem.IsChecked" Value="true">
+        <Trigger.Setters>
+          <Setter TargetName="GlyphPanel" Property="UIElement.Visibility" Value="Collapsed" />
+          <Setter TargetName="IconBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemCheckedBackground}}}" Property="Panel.Background" />
+          <Setter TargetName="IconBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemCheckedBorder}}}" Property="Border.BorderBrush" />
+          <Setter TargetName="IconBorder" Property="Border.BorderThickness" Value="1" />
+        </Trigger.Setters>
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="MenuItem.IsChecked" Value="true" />
+          <Condition Value="{x:Null}" Property="MenuItem.Icon" />
+        </MultiTrigger.Conditions>
+        <MultiTrigger.Setters>
+          <Setter TargetName="GlyphPanel" Property="UIElement.Visibility" Value="Visible" />
+          <Setter TargetName="IconBorder" Property="UIElement.Visibility" Value="Collapsed" />
+        </MultiTrigger.Setters>
+      </MultiTrigger>
+      <Trigger Property="MenuItem.IsHighlighted" Value="true">
+        <Trigger.Setters>
+          <Setter TargetName="Bg" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemMouseOverBackground}}}" Property="Shape.Fill" />
+          <Setter TargetName="Bg" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemMouseOverBorder}}}" Property="Shape.Stroke" />
+        </Trigger.Setters>
+      </Trigger>
+      <Trigger Property="UIElement.IsEnabled" Value="false">
+        <Trigger.Setters>
+          <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemDisabledForeground}}}" Property="TextElement.Foreground" />
+          <Setter TargetName="GlyphPanel" Property="Panel.Background" Value="#00FFFFFF" />
+          <Setter TargetName="GlyphPanel" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemDisabledForeground}}}" Property="Border.BorderBrush" />
+          <Setter TargetName="Glyph" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemDisabledForeground}}}" Property="Shape.Fill" />
+        </Trigger.Setters>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="{ComponentResourceKey {x:Type dc:Ribbon}, FlatSubmenuHeaderTemplateKey}" TargetType="{x:Type MenuItem}">
+    <Grid SnapsToDevicePixels="true">
+      <Grid.Children>
+        <Rectangle Name="Bg" Fill="{TemplateBinding Panel.Background}" Stroke="{TemplateBinding Border.BorderBrush}" StrokeThickness="1" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition MinWidth="24" Width="Auto" SharedSizeGroup="MenuItemIconColumnGroup" />
+            <ColumnDefinition Width="4" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="37" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="MenuItemIGTColumnGroup" />
+            <ColumnDefinition Width="17" />
+          </Grid.ColumnDefinitions>
+          <Grid.Children>
+            <Border Name="IconBorder" Margin="1" VerticalAlignment="Center">
+              <Border.Child>
+                <ContentPresenter Name="Icon" ContentSource="Icon" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              </Border.Child>
+            </Border>
+            <Border Name="GlyphPanel" BorderThickness="1" Margin="1" Visibility="Hidden" Width="20" Height="20" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemCheckedBackground}}}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemCheckedBorder}}}">
+              <Border.Child>
+                <Path Name="Glyph" Width="9" Height="11" Fill="#FF0C12A1" FlowDirection="LeftToRight" Data="{StaticResource MenuItemCheckBoxGlyph}" />
+              </Border.Child>
+            </Border>
+            <ContentPresenter Grid.Column="2" ContentSource="Header" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="true" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            <TextBlock Grid.Column="4" Text="{TemplateBinding MenuItem.InputGestureText}" Margin="{TemplateBinding Control.Padding}" />
+            <Path Grid.Column="5" VerticalAlignment="Center" Margin="4,0,0,0" Fill="{TemplateBinding TextElement.Foreground}" Data="M0,0L4,3.5 0,7z" />
+          </Grid.Children>
+        </Grid>
+        <Popup Name="PART_Popup" AllowsTransparency="true" Placement="Right" VerticalOffset="-3" HorizontalOffset="-2" Focusable="false" PopupAnimation="{DynamicResource {x:Static SystemParameters.MenuPopupAnimation}}" IsOpen="{Binding Path=IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+          <Popup.Child>
+            <mwt:SystemDropShadowChrome Name="Shdw" Color="Transparent">
+              <mwt:SystemDropShadowChrome.Child>
+                <ContentControl Name="SubMenuBorder" IsTabStop="false" Template="{DynamicResource {ComponentResourceKey ResourceId=FlatSubmenuContent, TypeInTargetAssembly=dc:Ribbon}}">
+                  <ContentControl.Content>
+                    <ScrollViewer CanContentScroll="true" Style="{DynamicResource {ComponentResourceKey ResourceId=MenuScrollViewer, TypeInTargetAssembly=FrameworkElement}}">
+                      <ScrollViewer.Content>
+                        <ItemsPresenter Margin="2" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Grid.IsSharedSizeScope="true" />
+                      </ScrollViewer.Content>
+                    </ScrollViewer>
+                  </ContentControl.Content>
+                </ContentControl>
+              </mwt:SystemDropShadowChrome.Child>
+            </mwt:SystemDropShadowChrome>
+          </Popup.Child>
+        </Popup>
+      </Grid.Children>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger Value="{x:Null}" Property="MenuItem.Icon">
+        <Trigger.Setters>
+          <Setter TargetName="IconBorder" Property="UIElement.Visibility" Value="Collapsed" />
+        </Trigger.Setters>
+      </Trigger>
+      <Trigger Property="MenuItem.IsChecked" Value="true">
+        <Trigger.Setters>
+          <Setter TargetName="GlyphPanel" Property="UIElement.Visibility" Value="Collapsed" />
+          <Setter TargetName="IconBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemCheckedBackground}}}" Property="Panel.Background" />
+          <Setter TargetName="IconBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemCheckedBorder}}}" Property="Border.BorderBrush" />
+        </Trigger.Setters>
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="MenuItem.IsChecked" Value="true" />
+          <Condition Value="{x:Null}" Property="MenuItem.Icon" />
+        </MultiTrigger.Conditions>
+        <MultiTrigger.Setters>
+          <Setter TargetName="GlyphPanel" Property="UIElement.Visibility" Value="Visible" />
+          <Setter TargetName="IconBorder" Property="UIElement.Visibility" Value="Collapsed" />
+        </MultiTrigger.Setters>
+      </MultiTrigger>
+      <Trigger Property="MenuItem.IsHighlighted" Value="true">
+        <Trigger.Setters>
+          <Setter TargetName="Bg" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemMouseOverBackground}}}" Property="Shape.Fill" />
+          <Setter TargetName="Bg" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemMouseOverBorder}}}" Property="Shape.Stroke" />
+        </Trigger.Setters>
+      </Trigger>
+      <Trigger Property="UIElement.IsEnabled" Value="false">
+        <Trigger.Setters>
+          <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemDisabledForeground}}}" Property="TextElement.Foreground" />
+          <Setter TargetName="GlyphPanel" Property="Panel.Background" Value="#00FFFFFF" />
+          <Setter TargetName="GlyphPanel" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemDisabledForeground}}}" Property="Border.BorderBrush" />
+          <Setter TargetName="Glyph" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuItemDisabledForeground}}}" Property="Shape.Fill" />
+        </Trigger.Setters>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="{ComponentResourceKey {x:Type dc:Ribbon}, FlatSubmenuContent}" TargetType="{x:Type ContentControl}">
+    <Border BorderThickness="1" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuPopupBackground}}}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuPopupBorder}}}">
+      <Border.Child>
+        <Grid>
+          <Grid.Children>
+            <Rectangle HorizontalAlignment="Left" Width="28" Margin="2" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.MenuPopupIconBackground}}}" />
+            <ContentPresenter Grid.ColumnSpan="2" Margin="1,0" />
+          </Grid.Children>
+        </Grid>
+      </Border.Child>
+    </Border>
+  </ControlTemplate>
+  <Style x:Key="{ComponentResourceKey {x:Type dc:Ribbon}, FlatSeparator}" TargetType="{x:Type Separator}">
+    <Style.Setters>
+      <Setter Property="Panel.Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:Ribbon, ResourceId={x:Static dc:MenuItemColors.SeparatorBorder}}}" />
+      <Setter Property="Border.BorderThickness" Value="0" />
+      <Setter Property="FrameworkElement.MinHeight" Value="1" />
+      <Setter Property="UIElement.SnapsToDevicePixels" Value="true" />
+      <Setter Property="Control.Padding" Value="30,0,1,0" />
+      <Setter Property="FrameworkElement.Margin" Value="0,1,0,1" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Separator}">
+            <Border Margin="{TemplateBinding Control.Padding}" Background="{TemplateBinding Panel.Background}" BorderBrush="{TemplateBinding Border.BorderBrush}" BorderThickness="{TemplateBinding Border.BorderThickness}" SnapsToDevicePixels="True" />
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,149 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:DevCo="clr-namespace:Quire.DevComponents.WpfRibbon" xmlns:WinTheme="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Luna">
+  <Style x:Key="{x:Type DevCo:Ribbon}" TargetType="{x:Type DevCo:Ribbon}">
+    <Style.Setters>
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonTabForeground}}}" />
+      <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+      <Setter Property="FrameworkElement.UseLayoutRounding" Value="False" />
+      <Setter Property="UIElement.Focusable" Value="False" />
+      <Setter Property="TextElement.FontSize" Value="8.25pt" />
+      <Setter Property="DevCo:Ribbon.IsCustomizable" Value="True" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <StackPanel Orientation="Vertical" ClipToBounds="True" KeyboardNavigation.TabNavigation="None" FocusManager.IsFocusScope="False" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}">
+              <StackPanel.Children>
+                <DevCo:RibbonContentPanel Name="PART_RCP" WindowBorderThickness="{TemplateBinding DevCo:Ribbon.WindowBorderThickness}" IsGlassEnabled="{Binding Path=IsUsingGlass, RelativeSource={RelativeSource TemplatedParent}}">
+                  <DevCo:RibbonContentPanel.Children>
+                    <ContentPresenter Name="PART_ApplicationMenu" ContentSource="ApplicationMenu" Margin="1,1,1,1" VerticalAlignment="Top" Content="{TemplateBinding DevCo:Ribbon.ApplicationMenu}" DevCo:RibbonContentPanel.ContentPart="ApplicationMenu" />
+                    <ContentPresenter Name="PART_QAT" ContentSource="QuickAccessToolbar" Margin="1,1,1,1" VerticalAlignment="Top" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Content="{TemplateBinding DevCo:Ribbon.QuickAccessToolbar}" DevCo:RibbonContentPanel.ContentPart="QuickAccessToolbar" />
+                    <DevCo:RibbonTabPanel Name="PART_RibbonTabPanel" DevCo:RibbonContentPanel.ContentPart="Tabs" IsItemsHost="True" KeyboardNavigation.TabIndex="1" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                  </DevCo:RibbonContentPanel.Children>
+                </DevCo:RibbonContentPanel>
+                <DevCo:RibbonBorder Name="PART_RibbonPanelBorder" BorderThickness="1" LightBorderThickness="1" AutoAnimation="False" InnerBorder="True" IsRibbonPanel="True" SnapsToDevicePixels="True" CornerRadius="3" Padding="1,1,1,1" Margin="{TemplateBinding DevCo:Ribbon.HorizontalWindowBorderThickness}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelBorder}}}" LightBorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelBorderLight}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelBackground}}}" TopHighlight="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelTopHighlight}}}">
+                  <DevCo:RibbonBorder.Child>
+                    <ContentPresenter Name="PART_TabContentHost" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" ContentTemplate="{TemplateBinding DevCo:Ribbon.SelectedContentTemplate}" Content="{TemplateBinding DevCo:Ribbon.SelectedContent}" />
+                  </DevCo:RibbonBorder.Child>
+                </DevCo:RibbonBorder>
+                <Separator Name="PART_Separator" Margin="0" Padding="0" Height="2" Visibility="Collapsed" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonSeparatorBackground}}}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonSeparatorBorder}}}" />
+                <Popup Name="PART_Popup" Placement="Bottom" VerticalOffset="-3" HorizontalOffset="2" Focusable="False" AllowsTransparency="True" PopupAnimation="Fade" Width="{Binding Path=ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" PlacementTarget="{Binding ElementName=PART_Separator}" IsOpen="{Binding Path=IsRibbonMenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                  <Popup.Child>
+                    <WinTheme:SystemDropShadowChrome Name="Shdw" Color="#00FFFFFF">
+                      <WinTheme:SystemDropShadowChrome.Child>
+                        <DevCo:RibbonBorder Name="PART_RibbonPopupBorder" BorderThickness="1" LightBorderThickness="1" AutoAnimation="False" InnerBorder="True" IsRibbonPanel="True" SnapsToDevicePixels="True" CornerRadius="3" Padding="1,1,1,1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelBorder}}}" LightBorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelBorderLight}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelBackground}}}" TopHighlight="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelTopHighlight}}}" />
+                      </WinTheme:SystemDropShadowChrome.Child>
+                    </WinTheme:SystemDropShadowChrome>
+                  </Popup.Child>
+                </Popup>
+                <DevCo:RibbonBorder Name="PART_RibbonQatBelowBorder" BorderThickness="1" LightBorderThickness="1" AutoAnimation="False" SnapsToDevicePixels="True" CornerRadius="2" Visibility="Visible" Margin="{TemplateBinding DevCo:Ribbon.HorizontalWindowBorderThickness}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.QatBelowBorder}}}" LightBorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.QatBelowBorderLight}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.QatBelowBackground}}}" />
+              </StackPanel.Children>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger SourceName="PART_Popup" Property="Popup.HasDropShadow" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="Shdw" Property="FrameworkElement.Margin" Value="0,0,5,5" />
+                  <Setter TargetName="Shdw" Property="WinTheme:SystemDropShadowChrome.Color">
+                    <Setter.Value>
+                      <Color>
+                        #71000000
+                      </Color>
+                    </Setter.Value>
+                  </Setter>
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Value="{x:Null}" Property="DevCo:Ribbon.ApplicationMenu">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_ApplicationMenu" Property="UIElement.Visibility" Value="Collapsed" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Value="{x:Null}" Property="DevCo:Ribbon.QuickAccessToolbar">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_QAT" Property="UIElement.Visibility" Value="Collapsed" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="DevCo:RibbonTab.TabColor" Value="Green">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelGreenBackground}}}" Property="DevCo:RibbonBorder.Background" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelGreenBorder}}}" Property="DevCo:RibbonBorder.BorderBrush" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelGreenBorderLight}}}" Property="DevCo:RibbonBorder.LightBorderBrush" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelGreenTopHighlight}}}" Property="DevCo:RibbonBorder.TopHighlight" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelGreenBackground}}}" Property="DevCo:RibbonBorder.Background" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelGreenBorder}}}" Property="DevCo:RibbonBorder.BorderBrush" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelGreenBorderLight}}}" Property="DevCo:RibbonBorder.LightBorderBrush" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelGreenTopHighlight}}}" Property="DevCo:RibbonBorder.TopHighlight" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="DevCo:RibbonTab.TabColor" Value="Orange">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelOrangeBackground}}}" Property="DevCo:RibbonBorder.Background" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelOrangeBorder}}}" Property="DevCo:RibbonBorder.BorderBrush" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelOrangeBorderLight}}}" Property="DevCo:RibbonBorder.LightBorderBrush" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelOrangeTopHighlight}}}" Property="DevCo:RibbonBorder.TopHighlight" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelOrangeBackground}}}" Property="DevCo:RibbonBorder.Background" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelOrangeBorder}}}" Property="DevCo:RibbonBorder.BorderBrush" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelOrangeBorderLight}}}" Property="DevCo:RibbonBorder.LightBorderBrush" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelOrangeTopHighlight}}}" Property="DevCo:RibbonBorder.TopHighlight" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="DevCo:RibbonTab.TabColor" Value="Red">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelRedBackground}}}" Property="DevCo:RibbonBorder.Background" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelRedBorder}}}" Property="DevCo:RibbonBorder.BorderBrush" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelRedBorderLight}}}" Property="DevCo:RibbonBorder.LightBorderBrush" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelRedTopHighlight}}}" Property="DevCo:RibbonBorder.TopHighlight" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelRedBackground}}}" Property="DevCo:RibbonBorder.Background" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelRedBorder}}}" Property="DevCo:RibbonBorder.BorderBrush" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelRedBorderLight}}}" Property="DevCo:RibbonBorder.LightBorderBrush" />
+                  <Setter TargetName="PART_RibbonPopupBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonPanelRedTopHighlight}}}" Property="DevCo:RibbonBorder.TopHighlight" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="DevCo:Ribbon.IsMinimized" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_Separator" Property="UIElement.Visibility" Value="Visible" />
+                  <Setter TargetName="PART_RibbonPanelBorder" Property="UIElement.Visibility" Value="Collapsed" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="ItemsControl.HasItems" Value="False">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_RibbonPanelBorder" Property="UIElement.Visibility" Value="Collapsed" />
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+  <Style x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, RibbonScrollButton}" TargetType="{x:Type RepeatButton}">
+    <Style.Setters>
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ScrollButtonNormalForeground}}}" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <DevCo:ButtonBorder Name="PART_ScrollButtonBorder" BorderThickness="1,1,1,1" SnapsToDevicePixels="True" CornerRadius="0,2,2,0" Padding="{TemplateBinding Control.Padding}" ColorClass="{x:Static DevCo:RibbonColors.ScrollButtonClass}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ScrollButtonNormalBorder}}}" LightBorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ScrollButtonNormalBorderLight}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ScrollButtonNormalBackground}}}" TopHighlight="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ScrollButtonNormalTopHighlight}}}" BottomHighlight="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ScrollButtonNormalBottomHighlight}}}">
+              <DevCo:ButtonBorder.Child>
+                <Path Name="PART_ScrollButtonSign" Data="M0,0L4,3.5 0,7z" Fill="{TemplateBinding TextElement.Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+              </DevCo:ButtonBorder.Child>
+            </DevCo:ButtonBorder>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_ScrollButtonBorder" Property="DevCo:ButtonBorder.ButtonState" Value="Hover" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="FrameworkElement.Tag" Value="LeftScroll">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_ScrollButtonBorder" Property="DevCo:ButtonBorder.CornerRadius" Value="2,0,0,2" />
+                  <Setter TargetName="PART_ScrollButtonSign" Property="FrameworkElement.LayoutTransform">
+                    <Setter.Value>
+                      <RotateTransform Angle="180" />
+                    </Setter.Value>
+                  </Setter>
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+</ResourceDictionary>

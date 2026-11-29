@@ -1,0 +1,1850 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:DevCo="clr-namespace:Quire.DevComponents.WpfRibbon">
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.CaptionBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF0000FF" Offset="0" />
+      <GradientStop Color="#FF0000CC" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonSeparatorBackground}}" Color="#FF808080" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonSeparatorBorder}}" Color="#FFDCE1EB" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonOutterBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF828385" Offset="0" />
+      <GradientStop Color="#FF75787D" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonOutterBorderFill}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE3E3E3" Offset="0" />
+      <GradientStop Color="#FFE3E3E4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonInnerBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFFFF" Offset="0" />
+      <GradientStop Color="#00FFFFFF" Offset="0.5" />
+      <GradientStop Color="#FFFFFFFF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonInnerBorderFill}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF7F7F7" Offset="0" />
+      <GradientStop Color="#FFC9C9C9" Offset=".48" />
+      <GradientStop Color="#FF989898" Offset=".5" />
+      <GradientStop Color="#FFF3F3F3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#60E7E7E7" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonBottomHighlight}}" Center="0.5,1" GradientOrigin=".5,1" RadiusX=".4" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFFFF" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonHoverOutterBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD9B42E" Offset="0" />
+      <GradientStop Color="#FF818389" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonHoverOutterBorderFill}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFF7AD" Offset="0" />
+      <GradientStop Color="#FFFFF527" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonHoverInnerBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFFFD" Offset="0" />
+      <GradientStop Color="#FFF0D89A" Offset="0.5" />
+      <GradientStop Color="#FFF7D732" Offset="0.5" />
+      <GradientStop Color="#FFFFF72B" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonHoverInnerBorderFill}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFBE6" Offset="0" />
+      <GradientStop Color="#FFEFD376" Offset=".49" />
+      <GradientStop Color="#FFDEAD18" Offset=".5" />
+      <GradientStop Color="#FFFDEF30" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonHoverTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#50FFFFFE" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonHoverBottomHighlight}}" Center="0.5,1" GradientOrigin=".5,.95" RadiusX=".6" RadiusY=".8">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFDFABE" Offset="0" />
+      <GradientStop Color="#FFFEE42F" Offset="0.4" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonExpandedOutterBorder}}" StartPoint="0,0" EndPoint="1,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFAF772F" Offset="0" />
+      <GradientStop Color="#FF85888B" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonExpandedOutterBorderFill}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF3DEAC" Offset="0" />
+      <GradientStop Color="#FFE97923" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonExpandedInnerBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFEFF" Offset="0" />
+      <GradientStop Color="#FFD7BB96" Offset="0.5" />
+      <GradientStop Color="#FFCB8A0D" Offset="0.5" />
+      <GradientStop Color="#FFE97922" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonExpandedInnerBorderFill}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF9F1E7" Offset="0" />
+      <GradientStop Color="#FFCFA76A" Offset=".49" />
+      <GradientStop Color="#FFA66107" Offset=".5" />
+      <GradientStop Color="#FFF77706" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonExpandedTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#10E5BE75" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StartButtonExpandedBottomHighlight}}" Center="0.5,1" GradientOrigin=".5,1" RadiusX=".4" RadiusY=".4">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFF2CF94" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatCustomizeMenuLabelBackground}}" Color="#FFEBEBEB" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatActiveBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD5DADF" Offset="0" />
+      <GradientStop Color="#FFD4D8DD" Offset=".33" />
+      <GradientStop Color="#FFE2E4E8" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatActiveBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB8BCC0" Offset="0" />
+      <GradientStop Color="#FFAEAFB1" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatActiveLightBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFCFD3D8" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatInactiveBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE2E4E7" Offset="0" />
+      <GradientStop Color="#FFEAECEF" Offset="0.05" />
+      <GradientStop Color="#FFEBEDEE" Offset=".9" />
+      <GradientStop Color="#FFD9DADC" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatInactiveBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC9CBCD" Offset="0" />
+      <GradientStop Color="#FFC9CBCD" Offset=".95" />
+      <GradientStop Color="#FFB1B2B3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatInactiveLightBorder}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatBelowBackground}}" Color="#FFD7DDE5" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatBelowBorder}}" Color="#FFC2C9D4" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.QatBelowBorderLight}}" Color="#FFE7E9ED" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonNormalBackground}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonNormalForeground}}" Color="#FF4C535C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDBCE99" Offset="0" />
+      <GradientStop Color="#FFB59C73" Offset=".5" />
+      <GradientStop Color="#FFC1B297" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonHoverBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFFFB" Offset="0" />
+      <GradientStop Color="#FFFFF9E3" Offset="0.5" />
+      <GradientStop Color="#FFFFF6B9" Offset=".9" />
+      <GradientStop Color="#FFFFFFFA" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFCE4" Offset="0" />
+      <GradientStop Color="#FFFFECA1" Offset=".4" />
+      <GradientStop Color="#FFFFD842" Offset=".4" />
+      <GradientStop Color="#FFFFE47B" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonHoverTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFDEC" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonHoverBottomHighlight}}" Center=".5,1" GradientOrigin=".5,1" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#F0FFE9A6" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonPressedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF7B6645" Offset="0" />
+      <GradientStop Color="#FF7B6645" Offset=".99" />
+      <GradientStop Color="#FFFFAE03" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonPressedBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB2855C" Offset="0" />
+      <GradientStop Color="#FFF1963B" Offset="0.6" />
+      <GradientStop Color="#FFED7804" Offset="0.6" />
+      <GradientStop Color="#FFF58D3F" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonPressedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDCA36F" Offset="0" />
+      <GradientStop Color="#FFF2B077" Offset=".1" />
+      <GradientStop Color="#FFE57840" Offset=".6" />
+      <GradientStop Color="#FFDE550A" Offset=".6" />
+      <GradientStop Color="#FFEF7D31" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonPressedTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEB674" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonPressedBottomHighlight}}" Center=".5,1" GradientOrigin=".5,1" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFE9E47" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonExpandedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF8E8165" Offset="0" />
+      <GradientStop Color="#FFC6C0B2" Offset=".95" />
+      <GradientStop Color="#FFFFCF2D" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonExpandedBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB69A78" Offset="0" />
+      <GradientStop Color="#FFE6AF56" Offset=".1" />
+      <GradientStop Color="#FFFAC35D" Offset=".4" />
+      <GradientStop Color="#FFF8BE51" Offset=".4" />
+      <GradientStop Color="#FFF8BE51" Offset=".95" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonExpandedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDDB989" Offset="0" />
+      <GradientStop Color="#FFFCD3A7" Offset=".1" />
+      <GradientStop Color="#FFFAAA5D" Offset=".4" />
+      <GradientStop Color="#FFF8912C" Offset=".4" />
+      <GradientStop Color="#FFFDE499" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonExpandedTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFED8AB" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonExpandedBottomHighlight}}" Center=".5,1" GradientOrigin=".5,1" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEF1B0" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFA78E66" Offset="0" />
+      <GradientStop Color="#FF9E8255" Offset=".99" />
+      <GradientStop Color="#FFC1B296" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFCBB499" Offset="0" />
+      <GradientStop Color="#FFEFD3B0" Offset=".1" />
+      <GradientStop Color="#FFF1B25A" Offset="0.6" />
+      <GradientStop Color="#FFEFAB47" Offset="0.6" />
+      <GradientStop Color="#FFFDC044" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEBD1B2" Offset="0" />
+      <GradientStop Color="#FFF6D8B5" Offset=".1" />
+      <GradientStop Color="#FFFBC380" Offset=".6" />
+      <GradientStop Color="#FFF9AB48" Offset=".6" />
+      <GradientStop Color="#FFFDE294" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEDCB2" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedBottomHighlight}}" Center=".5,1" GradientOrigin=".5,1" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEEA9C" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF7B6645" Offset="0" />
+      <GradientStop Color="#FF7B6645" Offset=".99" />
+      <GradientStop Color="#FFFFAE03" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedHoverBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB2855C" Offset="0" />
+      <GradientStop Color="#FFF1B072" Offset=".1" />
+      <GradientStop Color="#FFF1963B" Offset="0.6" />
+      <GradientStop Color="#FFED7804" Offset="0.6" />
+      <GradientStop Color="#FFFDAA06" Offset="0.95" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDCA36F" Offset="0" />
+      <GradientStop Color="#FFF3A570" Offset=".1" />
+      <GradientStop Color="#FFE57840" Offset=".6" />
+      <GradientStop Color="#FFDE550A" Offset=".6" />
+      <GradientStop Color="#FFEF7D31" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedHoverTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEB674" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonCheckedHoverBottomHighlight}}" Center=".5,1" GradientOrigin=".5,1" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEA250" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonDisabledForeground}}" Color="#FF8D8D8D" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonWithBackgroundBorder}}" Color="#FF8D949D" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ButtonWithBackgroundBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEBF0F5" Offset="0" />
+      <GradientStop Color="#FFECF0F5" Offset=".4" />
+      <GradientStop Color="#FFCBD2DB" Offset=".4" />
+      <GradientStop Color="#FFF0F4F9" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuHeaderLabelBackground}}" Color="#FFEBEBEB" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuHeaderLabelForeground}}" Color="#FF4C535C" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuHeaderLabelBorder}}" Color="#FFC5C5C5" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuItemHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDBCE99" Offset="0" />
+      <GradientStop Color="#FFC1A877" Offset=".5" />
+      <GradientStop Color="#FFCAB88A" Offset=".8" />
+      <GradientStop Color="#FFD7D0B3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuItemHoverBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFFFB" Offset="0" />
+      <GradientStop Color="#FFFFF9E3" Offset="0.5" />
+      <GradientStop Color="#FFFFF2C9" Offset="0.5" />
+      <GradientStop Color="#FFFFF8B5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuItemHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFCE5" Offset="0" />
+      <GradientStop Color="#FFFFEB9D" Offset=".5" />
+      <GradientStop Color="#FFFFD639" Offset=".5" />
+      <GradientStop Color="#FFFFE289" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuItemHoverBottomHighlight}}" Center=".5,1" GradientOrigin=".5,1" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFE7A2" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuBorder}}" Color="#FF868686" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuBackground}}" Color="#FFFAFAFA" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuSideBackground}}" Color="#FFEFEFEF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuSideLineDark}}" Color="#FFC5C5C5" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuSideLineLight}}" Color="#FFF5F5F5" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuCheckedBorder}}" Color="#FFF29536" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuCheckedBackground}}" Color="#FFFFE395" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.MenuCheckedForeground}}" Color="#FF283376" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.PopupBorder}}" Color="#FF868686" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.PopupBackground}}" Color="#FFFAFAFA" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarTitleNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDFE3EF" Offset="0" />
+      <GradientStop Color="#FFC3C7D1" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarTitleNormalForeground}}" Color="#FF535459" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarTitleHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDEE2EE" Offset="0" />
+      <GradientStop Color="#FFB3B9C7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarTitleHoverForeground}}" Color="#FF535459" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD5DBE7" Offset="0" />
+      <GradientStop Color="#FFD5DBE7" Offset=".15" />
+      <GradientStop Color="#FFEEF4F4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarNormalTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEEF1F6" Offset="0" />
+      <GradientStop Color="#FFE1E6EE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarNormalBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFBDBFC1" Offset="0" />
+      <GradientStop Color="#FF858585" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarNormalBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF6F7F9" Offset="0" />
+      <GradientStop Color="#70F6F7F9" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEEF0F5" Offset="0" />
+      <GradientStop Color="#FFEEF0F5" Offset=".15" />
+      <GradientStop Color="#FFF7F9F9" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarHoverTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF7F8FA" Offset="0" />
+      <GradientStop Color="#FFF3F4F7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFBDBFC1" Offset="0" />
+      <GradientStop Color="#FF858585" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarHoverBorderLight}}" Color="#FFFAFBFC" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarDialogLauncherForeground}}" Color="#FF656870" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarDialogLauncherForegroundLight}}" Color="#FFEBEBEB" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDFE3EF" Offset="0" />
+      <GradientStop Color="#FFC3C7D1" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleNormalForeground}}" Color="#FF535459" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleNormalBorder}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleNormalBorderLight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleNormalTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDEE2EE" Offset="0" />
+      <GradientStop Color="#FFB3B9C7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleHoverForeground}}" Color="#FF535459" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleHoverBorder}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleHoverBorderLight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenTitleHoverTopHighlight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenNormalBackground}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenNormalTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenNormalBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB7C0B6" Offset="0" />
+      <GradientStop Color="#FF838383" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenNormalBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF3FBF3" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenHoverBackground}}" Color="#80F7F7F7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenHoverTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB7C0B6" Offset="0" />
+      <GradientStop Color="#FF838383" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarGreenHoverBorderLight}}" Color="White" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelGreenBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD7EFD3" Offset="0" />
+      <GradientStop Color="#FFF0F6F0" Offset="0.1" />
+      <GradientStop Color="#FFFBFBFB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelGreenTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD7EFD3" Offset="0" />
+      <GradientStop Color="#FFF0F9F0" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelGreenBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC2C2C2" Offset="0" />
+      <GradientStop Color="#FFC5C6C7" Offset=".9" />
+      <GradientStop Color="#FFB4B8BD" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelGreenBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#A0FEFEFE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDFE3EF" Offset="0" />
+      <GradientStop Color="#FFC3C7D1" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleNormalForeground}}" Color="#FF535459" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleNormalBorder}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleNormalBorderLight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleNormalTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDEE2EE" Offset="0" />
+      <GradientStop Color="#FFB3B9C7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleHoverForeground}}" Color="#FF535459" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleHoverBorder}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleHoverBorderLight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeTitleHoverTopHighlight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeNormalBackground}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeNormalTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeNormalBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB7C0B6" Offset="0" />
+      <GradientStop Color="#FF838383" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeNormalBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF3FBF3" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeHoverBackground}}" Color="#80F7F7F7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeHoverTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB7C0B6" Offset="0" />
+      <GradientStop Color="#FF838383" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarOrangeHoverBorderLight}}" Color="White" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelOrangeBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEF0D0" Offset="0" />
+      <GradientStop Color="#FFFDF4DF" Offset="0.1" />
+      <GradientStop Color="#FFFBFBFB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelOrangeTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEF0D0" Offset="0" />
+      <GradientStop Color="#FFFCF8EE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelOrangeBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC2C2C2" Offset="0" />
+      <GradientStop Color="#FFC5C6C7" Offset=".9" />
+      <GradientStop Color="#FFB4B8BD" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelOrangeBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#A0FEFEFE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDFE3EF" Offset="0" />
+      <GradientStop Color="#FFC3C7D1" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleNormalForeground}}" Color="#FF535459" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleNormalBorder}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleNormalBorderLight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleNormalTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDEE2EE" Offset="0" />
+      <GradientStop Color="#FFB3B9C7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleHoverForeground}}" Color="#FF535459" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleHoverBorder}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleHoverBorderLight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedTitleHoverTopHighlight}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedNormalBackground}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedNormalTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedNormalBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB7C0B6" Offset="0" />
+      <GradientStop Color="#FF838383" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedNormalBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF3FBF3" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedHoverBackground}}" Color="#80F7F7F7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedHoverTopHighlight}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB7C0B6" Offset="0" />
+      <GradientStop Color="#FF838383" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarRedHoverBorderLight}}" Color="White" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelRedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEDCDCD" Offset="0" />
+      <GradientStop Color="#FFF4DFDF" Offset="0.1" />
+      <GradientStop Color="#FFFBFBFB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelRedTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEDCDCD" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelRedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC2C2C2" Offset="0" />
+      <GradientStop Color="#FFC5C6C7" Offset=".9" />
+      <GradientStop Color="#FFB4B8BD" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelRedBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#A0FEFEFE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabBackground}}" Color="#FFD0D4DD" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabsBorder}}" Color="#FFD0D4DD" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabSeparator}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#10AFB0B3" Offset="0" />
+      <GradientStop Color="#F0AFB0B3" Offset="0.4" />
+      <GradientStop Color="#FFAFB0B3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabSelectedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabSelectedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFBEBEBE" Offset="0" />
+      <GradientStop Color="#FFC0C0C0" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF7F8FA" Offset="0" />
+      <GradientStop Color="#FFF1F6F9" Offset="0.1" />
+      <GradientStop Color="#FFF2F2F4" Offset="0.1" />
+      <GradientStop Color="#FFE1E6EF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabSelectedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF0F8F9" Offset="0" />
+      <GradientStop Color="#FFCFF8FC" Offset="0.1" />
+      <GradientStop Color="#FFB5F9FF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabSelectedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20C3C7CF" Offset="0.2" />
+      <GradientStop Color="#A0C3C7CF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverSelectedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverSelectedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE8BB72" Offset="0" />
+      <GradientStop Color="#FFD8B287" Offset="0.2" />
+      <GradientStop Color="#FFFED15E" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFAECC2" Offset="0" />
+      <GradientStop Color="#FFF1F6F9" Offset="0.1" />
+      <GradientStop Color="#FFE3E7EF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverSelectedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFAEAC0" Offset="0" />
+      <GradientStop Color="#FFE6E4B9" Offset="0.1" />
+      <GradientStop Color="#FFFFFFBD" Offset="0.1" />
+      <GradientStop Color="#FFFFFFBD" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverSelectedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20DDCF9C" Offset="0.2" />
+      <GradientStop Color="#E0DDCF9C" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverBorder}}" Color="#FFBDBEC1" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE8EAEE" Offset="0" />
+      <GradientStop Color="#FFE4E6EB" Offset="0.8" />
+      <GradientStop Color="#FFD6D9E1" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#A0D7DBE2" Offset="0.2" />
+      <GradientStop Color="#FFD7DBE2" Offset="0.5" />
+      <GradientStop Color="#50D7DBE2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabHoverBackground}}" Center=".5,.5" GradientOrigin=".5,0" RadiusX=".9" RadiusY=".9">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFD3D7DF" Offset="0" />
+      <GradientStop Color="#FFD3D7DF" Offset="0.2" />
+      <GradientStop Color="#FFE0D8C2" Offset="0.5" />
+      <GradientStop Color="#FFE9CE8D" Offset=".9" />
+      <GradientStop Color="#FFE9CE8D" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabFocusedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabFocusedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD7BB79" Offset="0" />
+      <GradientStop Color="#FFD6CCA8" Offset="0.1" />
+      <GradientStop Color="#FFC3C3C1" Offset="0.1" />
+      <GradientStop Color="#FFC2C2C2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabFocusedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFAD57E" Offset="0" />
+      <GradientStop Color="#FFFAD57E" Offset="0.1" />
+      <GradientStop Color="#FFFBDE9A" Offset="0.1" />
+      <GradientStop Color="#FFFDF1D4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabFocusedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF8D06F" Offset="0" />
+      <GradientStop Color="#FFF7E8C4" Offset="0.1" />
+      <GradientStop Color="#FFF8D88A" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabFocusedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20DDD3B6" Offset="0.2" />
+      <GradientStop Color="#E0DDD3B6" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenBackground}}" Color="#FFD0D4DD" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenSelectedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenSelectedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFBCC1BA" Offset="0" />
+      <GradientStop Color="#FFC2C2C2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD4EBCE" Offset="0" />
+      <GradientStop Color="#FFE4F3E0" Offset="0.1" />
+      <GradientStop Color="#FFC1E2B8" Offset="0.1" />
+      <GradientStop Color="#FFE4F2DF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenSelectedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC8E5C0" Offset="0" />
+      <GradientStop Color="#FFD5EAD3" Offset="0.1" />
+      <GradientStop Color="#FFB3DBA9" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenSelectedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#1092ACCC" Offset="0.2" />
+      <GradientStop Color="#2092ACCC" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverSelectedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverSelectedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC7C1B2" Offset="0" />
+      <GradientStop Color="#FFC2C0BB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFDE9BC" Offset="0" />
+      <GradientStop Color="#FFFDF2D5" Offset="0.1" />
+      <GradientStop Color="#FFFBDF9E" Offset="0.1" />
+      <GradientStop Color="#FFFDF1D4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverSelectedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFBE3A8" Offset="0" />
+      <GradientStop Color="#FFF7E8C4" Offset="0.1" />
+      <GradientStop Color="#FFF8D88A" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverSelectedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20C5C7A5" Offset="0.2" />
+      <GradientStop Color="#E0C5C7A5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverBorder}}" Color="#FFBDBEC1" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverBorderInner}}" Color="#109AC892" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverBorderOuter}}" Color="Transparent" />
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenHoverBackground}}" Center=".5,.5" GradientOrigin=".5,0" RadiusX=".9" RadiusY=".9">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#109AC892" Offset="0" />
+      <GradientStop Color="#FF9AC892" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenFocusedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenFocusedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC5C1B8" Offset="0" />
+      <GradientStop Color="#FFC2C2C2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenFocusedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFDE9BC" Offset="0" />
+      <GradientStop Color="#FFFDF2D5" Offset="0.1" />
+      <GradientStop Color="#FFFBDF9E" Offset="0.1" />
+      <GradientStop Color="#FFFDF1D4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenFocusedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC9C0AA" Offset="0" />
+      <GradientStop Color="#FFFBE3A8" Offset="0.05" />
+      <GradientStop Color="#FFF8DC94" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabGreenFocusedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20C5C7A5" Offset="0.2" />
+      <GradientStop Color="#E0C5C7A5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedBackground}}" Color="#FFD0D4DD" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedSelectedForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedSelectedBorder}}" Color="#FFC2C2C2" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEBC4C4" Offset="0" />
+      <GradientStop Color="#FFF3DADA" Offset="0.1" />
+      <GradientStop Color="#FFE2AAAA" Offset="0.1" />
+      <GradientStop Color="#FFF2D9D9" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedSelectedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE5B3B3" Offset="0" />
+      <GradientStop Color="#FFE5B3B3" Offset="0.1" />
+      <GradientStop Color="#FFDA9898" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedSelectedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#10C2C2C2" Offset="0.2" />
+      <GradientStop Color="#20C2C2C2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverSelectedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverSelectedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC7C1B2" Offset="0" />
+      <GradientStop Color="#FFC2C0BB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFDE9BC" Offset="0" />
+      <GradientStop Color="#FFFDF2D5" Offset="0.1" />
+      <GradientStop Color="#FFFBDF9E" Offset="0.1" />
+      <GradientStop Color="#FFFDF1D4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverSelectedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFBE3A8" Offset="0" />
+      <GradientStop Color="#FFF7E8C4" Offset="0.1" />
+      <GradientStop Color="#FFF8D88A" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverSelectedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20C5C7A5" Offset="0.2" />
+      <GradientStop Color="#E0C5C7A5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverBorder}}" Color="#FFB7B6BA" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverBorderInner}}" Color="#10E78885" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverBorderOuter}}" Color="Transparent" />
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedHoverBackground}}" Center=".5,.5" GradientOrigin=".5,0" RadiusX=".9" RadiusY=".9">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#FFE78885" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedFocusedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedFocusedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC5C1B8" Offset="0" />
+      <GradientStop Color="#FFC2C2C2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedFocusedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFDE9BC" Offset="0" />
+      <GradientStop Color="#FFFDF2D5" Offset="0.1" />
+      <GradientStop Color="#FFFBDF9E" Offset="0.1" />
+      <GradientStop Color="#FFFDF1D4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedFocusedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC9C0AA" Offset="0" />
+      <GradientStop Color="#FFFBE3A8" Offset="0.05" />
+      <GradientStop Color="#FFF8DC94" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabRedFocusedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20C5C7A5" Offset="0.2" />
+      <GradientStop Color="#E0C5C7A5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeBackground}}" Color="#FFD0D4DD" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeSelectedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeSelectedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC9C0AC" Offset="0" />
+      <GradientStop Color="#FFC2C2C2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFDE9BC" Offset="0" />
+      <GradientStop Color="#FFFDF2D5" Offset="0.1" />
+      <GradientStop Color="#FFFBDF9E" Offset="0.1" />
+      <GradientStop Color="#FFFEF0D0" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeSelectedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFBE3A8" Offset="0" />
+      <GradientStop Color="#FFFBE3A8" Offset="0.1" />
+      <GradientStop Color="#FFF8D98A" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeSelectedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#10C2C2C2" Offset="0.2" />
+      <GradientStop Color="#20C2C2C2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverSelectedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverSelectedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC7C1B2" Offset="0" />
+      <GradientStop Color="#FFC2C0BB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFAD57E" Offset="0" />
+      <GradientStop Color="#FFFBDE9A" Offset="0.1" />
+      <GradientStop Color="#FFFDF1D4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverSelectedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFBE3A8" Offset="0" />
+      <GradientStop Color="#FFF7E8C4" Offset="0.1" />
+      <GradientStop Color="#FFF8D88A" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverSelectedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20C5C7A5" Offset="0.2" />
+      <GradientStop Color="#E0C5C7A5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverForeground}}" Color="#FF43484F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverBorder}}" Color="#FFBDBEC1" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverBorderInner}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverBorderOuter}}" Color="Transparent" />
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeHoverBackground}}" Center=".5,0" GradientOrigin=".5,0" RadiusX=".9" RadiusY=".9">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#FFE5C56B" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeFocusedForeground}}" Color="#FF43484F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeFocusedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC5C1B8" Offset="0" />
+      <GradientStop Color="#FFC2C2C2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeFocusedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFDE9BC" Offset="0" />
+      <GradientStop Color="#FFFDF2D5" Offset="0.1" />
+      <GradientStop Color="#FFFBDF9E" Offset="0.1" />
+      <GradientStop Color="#FFFDF1D4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeFocusedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC9C0AA" Offset="0" />
+      <GradientStop Color="#FFFBE3A8" Offset="0.05" />
+      <GradientStop Color="#FFF8DC94" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonTabOrangeFocusedBorderOuter}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#20C5C7A5" Offset="0.2" />
+      <GradientStop Color="#E0C5C7A5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD5DBE7" Offset="0" />
+      <GradientStop Color="#FFD5DBE7" Offset="0.15" />
+      <GradientStop Color="#FFF0F8F7" Offset="0.8" />
+      <GradientStop Color="#FFF0FAFB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF3F5F9" Offset="0" />
+      <GradientStop Color="#FFE1E6EE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelBorder}}" Color="#FFBEBEBE" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonPanelBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="Transparent" Offset="0.9" />
+      <GradientStop Color="#FFF9F9F9" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonNormalForeground}}" StartPoint="0,0" EndPoint="1,0">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF5F6773" Offset="0" />
+      <GradientStop Color="#FF393E45" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonNormalBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF7E8894" Offset="0" />
+      <GradientStop Color="#FF8B98A5" Offset=".9" />
+      <GradientStop Color="#FF767B82" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonNormalBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFECECEE" Offset="0" />
+      <GradientStop Color="#FFBCF2FB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDCDFE3" Offset="0" />
+      <GradientStop Color="#FFC8CDD3" Offset=".4" />
+      <GradientStop Color="#FFBCC2C8" Offset=".4" />
+      <GradientStop Color="#FFD8E5EF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF9BA3AD" Offset="0" />
+      <GradientStop Color="#FFA3AAB4" Offset=".5" />
+      <GradientStop Color="#FF94989E" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonHoverBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEBECEE" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFDFDE4" Offset="0" />
+      <GradientStop Color="#FFFFE7A2" Offset=".4" />
+      <GradientStop Color="#FFFFD866" Offset=".4" />
+      <GradientStop Color="#FFFFEBAE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonHoverTopHighlight}}" Center="0.5,0" GradientOrigin=".5,0" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFEE1" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ScrollButtonHoverBottomHighlight}}" Center=".5,1" GradientOrigin=".5,1" RadiusX=".7" RadiusY=".6">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#60FFEBAE" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedNormalBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB7B7B7" Offset="0" />
+      <GradientStop Color="#FF919191" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedNormalBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF6F9F9" Offset="0" />
+      <GradientStop Color="#FFCCCCCC" Offset=".9" />
+      <GradientStop Color="#FFE1E3E3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC4CBD6" Offset="0" />
+      <GradientStop Color="#FFC4CBD6" Offset="0.15" />
+      <GradientStop Color="#FFEAEBEB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedNormalTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF2F6F6" Offset="0" />
+      <GradientStop Color="#FFCFD4DC" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedNormalImageBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEDF0F2" Offset="0" />
+      <GradientStop Color="#FFEDF0F2" Offset="0.15" />
+      <GradientStop Color="#FFDEE2E7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedNormalImageBorder}}" Color="#FFA0A0A0" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedNormalImageBottomBackground}}" Color="#FFD1D1D1" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFBCC1D5" Offset="0" />
+      <GradientStop Color="#FF8EB2B3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedHoverBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF9FBFB" Offset="0" />
+      <GradientStop Color="#FFFFFFFF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF2F4F7" Offset="0" />
+      <GradientStop Color="#FFF2F4F7" Offset="0.15" />
+      <GradientStop Color="#FFEAEBEB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedHoverTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF5F8F8" Offset="0" />
+      <GradientStop Color="#FFF5F7F9" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedHoverImageBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF8FBFB" Offset="0" />
+      <GradientStop Color="#FFF9FAFB" Offset="0.2" />
+      <GradientStop Color="#FFF5F7F9" Offset="0.2" />
+      <GradientStop Color="#FFF6F7F9" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedHoverImageBorder}}" Color="#FFA0A0A0" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedHoverImageBottomBackground}}" Color="#FFD1D1D1" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedExpandedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF7D7D7D" Offset="0" />
+      <GradientStop Color="#FF949494" Offset=".95" />
+      <GradientStop Color="#FFBABABA" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedExpandedBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF989899" Offset="0" />
+      <GradientStop Color="#FF989899" Offset=".01" />
+      <GradientStop Color="Transparent" Offset=".01" />
+      <GradientStop Color="#FFE8EAEA" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedExpandedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFB0B7C1" Offset="0" />
+      <GradientStop Color="#FFB0B7C1" Offset="0.15" />
+      <GradientStop Color="#FFDEE4E4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedExpandedTopHighlight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC1C1C2" Offset="0" />
+      <GradientStop Color="#FFE5E5E6" Offset="0.1" />
+      <GradientStop Color="#FFBFC3CC" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedExpandedImageBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE9EBEC" Offset="0" />
+      <GradientStop Color="#FFDADCE2" Offset="0.2" />
+      <GradientStop Color="#FFD4D8DD" Offset="0.2" />
+      <GradientStop Color="#FFDFE1E5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedExpandedImageBorder}}" Color="#FFA0A0A0" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.RibbonBarCollapsedExpandedImageBottomBackground}}" Color="#FFD1D1D1" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveTitleBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE7E8EB" Offset="0" />
+      <GradientStop Color="#FFDADCDF" Offset="0.15" />
+      <GradientStop Color="#FFCACDD1" Offset="0.3" />
+      <GradientStop Color="#FFBAC1CA" Offset="0.3" />
+      <GradientStop Color="#FFE9EEF7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveTitleBottomBorder}}" Color="#FFACAFB7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveTitleText}}" Color="#FF5C626A" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveBorder}}" Color="#FF727880" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveInnerBorder}}" Color="#FFD0CFCF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveTitleDiv1}}" Color="#FFE9EEF7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveTitleDiv2}}" Color="#FFACAFB7" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowInactiveTitleBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF3F4F5" Offset="0" />
+      <GradientStop Color="#FFE5E6E8" Offset="0.3" />
+      <GradientStop Color="#FFDDE0E5" Offset="0.3" />
+      <GradientStop Color="#FFF4F7FB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowInactiveTitleBottomBorder}}" Color="#FFB6B5B5" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowInactiveTitleText}}" Color="#FF8A8A8A" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowInactiveBorder}}" Color="#FFB4B9C0" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowInactiveInnerBorder}}" Color="#FFDDDDDD" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFCCCFD8" Offset="0" />
+      <GradientStop Color="#FFB6B9C1" Offset="0.8" />
+      <GradientStop Color="#FF9B9FA6" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AdvWindowBackground}}" Color="#FFDEDDDE" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF7F9FB" Offset="0" />
+      <GradientStop Color="#FFF1F5FA" Offset="0.5" />
+      <GradientStop Color="#FFE3EAF4" Offset="0.5" />
+      <GradientStop Color="#FFE5EBF3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFBFC5CC" Offset="0" />
+      <GradientStop Color="#FFB2BDCC" Offset="0.1" />
+      <GradientStop Color="#FFB9C2D0" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonHoverBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEFEFF" Offset="0" />
+      <GradientStop Color="#90EDF1F4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonHoverInnerLight}}" Center=".5,.5" GradientOrigin=".5,.5" RadiusX=".8" RadiusY=".8">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#E0FCFDFE" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonPressedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD2D5D9" Offset="0" />
+      <GradientStop Color="#FFAAAFB6" Offset="0.55" />
+      <GradientStop Color="#FF899097" Offset="0.55" />
+      <GradientStop Color="#FFD3E0E7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonPressedBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF92979C" Offset="0" />
+      <GradientStop Color="#FFADB2B8" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonPressedBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEEF1F5" Offset="0" />
+      <GradientStop Color="#FFC5C8CC" Offset="0.55" />
+      <GradientStop Color="#FFA7AAAE" Offset="0.55" />
+      <GradientStop Color="#FFFBFDFF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonPressedInnerLight}}" Center=".5,.5" GradientOrigin=".5,1" RadiusX=".8" RadiusY=".7">
+    <RadialGradientBrush.GradientStops>
+      <GradientStop Color="#FFC2CCD2" Offset="0" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </RadialGradientBrush.GradientStops>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground1}}" Color="#FF454545" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground2}}" Color="#FF7B8A9D" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}" Color="#FFFDFDFF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupOrangeForeground}}" Color="#FF4C535C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupOrangeBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#E0B3BDCE" Offset="0.25" />
+      <GradientStop Color="#E0B3BDCE" Offset="0.80" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupOrangeBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#50F3B317" Offset=".8" />
+      <GradientStop Color="#A0F3B317" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupMagentaForeground}}" Color="#FF4C535C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupMagentaBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#E09B9DB1" Offset="0.25" />
+      <GradientStop Color="#E09B9DB1" Offset="0.70" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupMagentaBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#50B16CAE" Offset=".8" />
+      <GradientStop Color="#A0B16CAE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupGreenForeground}}" Color="#FF4C535C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupGreenBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#E081ADA3" Offset="0.25" />
+      <GradientStop Color="#E081ADA3" Offset="0.70" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupGreenBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#506BB854" Offset=".8" />
+      <GradientStop Color="#A06BB854" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupYellowForeground}}" Color="#FF4C535C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupYellowBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#E0B6B753" Offset="0.25" />
+      <GradientStop Color="#E0B6B753" Offset="0.70" />
+      <GradientStop Color="Transparent" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ContextGroupYellowBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="Transparent" Offset="0" />
+      <GradientStop Color="#50D2D434" Offset=".8" />
+      <GradientStop Color="#A0D2D434" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuBorder}}" Color="#FFA9AEB4" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFAFAFA" Offset="0" />
+      <GradientStop Color="#FFF4F6F6" Offset=".85" />
+      <GradientStop Color="#FFD9E2E6" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD0D5DA" Offset="0" />
+      <GradientStop Color="#FFCCD1D8" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuBackgroundTop}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDEE2E5" Offset="0" />
+      <GradientStop Color="#FFE0E4E7" Offset=".45" />
+      <GradientStop Color="#FFD8DCE1" Offset=".45" />
+      <GradientStop Color="#FFD2D7DC" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuBackgroundBottom}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC2C8D0" Offset="0" />
+      <GradientStop Color="#FFD9DDE2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuContentBorder}}" Color="#FFFAFAFA" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuContentBorderInner}}" Color="#FFA9AEB4" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuContentBackground}}" Color="#FFFAFAFA" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuMruBackground}}" Color="#FFF1F2F5" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuMruBorder}}" Color="#FFC5C5C5" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.AppMenuMruBorderLight}}" Color="#FFF5F5F5" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GroupPanelBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF1F3F3" Offset="0" />
+      <GradientStop Color="#FFF0F2F2" Offset="0.4" />
+      <GradientStop Color="#FFE7EAEE" Offset="0.4" />
+      <GradientStop Color="#FFF6F7F8" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GroupPanelBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC5C6C7" Offset="0" />
+      <GradientStop Color="#FF98A2A6" Offset="0.5" />
+      <GradientStop Color="#FFC4C6C6" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GroupPanelBorderLight}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF9F9F9" Offset="0" />
+      <GradientStop Color="#FFF6F6F6" Offset="0.5" />
+      <GradientStop Color="#FFFFFFFF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxNormalBackground}}" Color="#FFE8EAEC" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxNormalBorder}}" Color="#FFA9B1B8" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxNormalForeground}}" Color="#FF000000" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxNormalExpandForeground}}" Color="#FF7C7C7C" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxHoverBackground}}" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxHoverBorder}}" Color="#FFA4A4A4" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxHoverForeground}}" Color="#FF000000" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxHoverExpandBorder}}" Color="#FFB7B7B7" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxHoverExpandBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFECF0F5" Offset="0" />
+      <GradientStop Color="#FFDFE4EB" Offset="0.5" />
+      <GradientStop Color="#FFDAE0E7" Offset="0.5" />
+      <GradientStop Color="#FFEFF2F6" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxHoverExpandForeground}}" Color="#FF7C7C7C" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxExpandHoverBorder}}" Color="#FFDBCE99" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxExpandHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFCE2" Offset="0" />
+      <GradientStop Color="#FFFFE896" Offset="0.5" />
+      <GradientStop Color="#FFFFD975" Offset="0.5" />
+      <GradientStop Color="#FFFFE7A5" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxExpandHoverForeground}}" Color="#FF567DB1" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxExpandHoverBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFFFB" Offset="0" />
+      <GradientStop Color="#FFFFFCF3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBorder}}" Color="#FF9A8F63" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxExpandedExpandForeground}}" Color="#FF567DB1" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEAE0BF" Offset="0" />
+      <GradientStop Color="#FFEFBD77" Offset="0.5" />
+      <GradientStop Color="#FFFFA838" Offset="0.5" />
+      <GradientStop Color="#FFFFD456" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBorderInner}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFC0B9A5" Offset="0" />
+      <GradientStop Color="#FFE5DCC6" Offset="0.05" />
+      <GradientStop Color="#FFF5D4A6" Offset=".5" />
+      <GradientStop Color="#FFFFC67D" Offset=".5" />
+      <GradientStop Color="#FFFFE694" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.SeparatorBorder}}" Color="#FFC5C5C5" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.SeparatorBackground}}" Color="#FFF5F5F5" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ToolTipBorder}}" Color="#FF767676" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ToolTipBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFFFF" Offset="0" />
+      <GradientStop Color="#FFE4E4F0" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ToolTipForeground}}" Color="#FF4C4C4C" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ToolTipSeparatorBackground}}" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ToolTipSeparatorBorder}}" Color="#FF9199A4" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.KeyTipsEnabledBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFBFCFE" Offset="0" />
+      <GradientStop Color="#FFCFDDF0" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.KeyTipsEnabledBorder}}" Color="#FF767676" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.KeyTipsEnabledForeground}}" Color="#FF4C4C4C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.KeyTipsDisabledBackground}}" StartPoint="0,0" EndPoint="0,1" Opacity=".5">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFBFCFE" Offset="0" />
+      <GradientStop Color="#FFCFDDF0" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.KeyTipsDisabledBorder}}" Color="#FF767676" Opacity=".7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.KeyTipsDisabledForeground}}" Color="#FF4C4C4C" Opacity=".7" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StatusBarBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE7E8EB" Offset="0" />
+      <GradientStop Color="#FFB5BBC7" Offset="0.33" />
+      <GradientStop Color="#FFA9AFB6" Offset="0.33" />
+      <GradientStop Color="#FFC7C9CE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StatusBarBackground2}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE7E8EB" Offset="0" />
+      <GradientStop Color="#FFB6BBC7" Offset="0.33" />
+      <GradientStop Color="#FFA5ABAF" Offset="0.33" />
+      <GradientStop Color="#FFAEB4BA" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StatusBarForeground}}" Color="#FF000000" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.StatusBarBorder}}" Color="#FFACAFB7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ResizeGripThumbForeground}}" Color="#FF70767E" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.ResizeGripThumbBackground}}" Color="#FFCDD0D9" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryNormalBackground}}" Color="#FFE8EAEC" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryNormalBorder}}" Color="#FFA9B1B8" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryHoverBackground}}" Color="#FFF0F1F2" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryHoverBorder}}" Color="#FFA4A4A4" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDBDFE4" Offset="0" />
+      <GradientStop Color="#FFD8DDE2" Offset="0.5" />
+      <GradientStop Color="#FFC2C8CF" Offset="0.55" />
+      <GradientStop Color="#FFB4B9C2" Offset="0.55" />
+      <GradientStop Color="#FFCDD2D8" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonNormalBorder}}" Color="#FFA9B1B8" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonNormalBorderInner}}" Color="#FFE6E8EB" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonNormalForeground}}" Color="#FF707070" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonHoverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFEFBE6" Offset="0" />
+      <GradientStop Color="#FFFFF0B8" Offset="0.5" />
+      <GradientStop Color="#FFFFD950" Offset="0.5" />
+      <GradientStop Color="#FFFFE8A4" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonHoverBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFDBCF9E" Offset="0" />
+      <GradientStop Color="#FFB69C73" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonHoverBorderInner}}" Color="#FFFFFFFA" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonHoverForeground}}" Color="#FF707070" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonPressedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFB671" Offset="0" />
+      <GradientStop Color="#FFEF8840" Offset="0.5" />
+      <GradientStop Color="#FFE36C28" Offset="0.5" />
+      <GradientStop Color="#FFFEA24F" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonPressedBorder}}" Color="#FF7B6645" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonPressedBorderInner}}" Color="#FFF3B070" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonPressedForeground}}" Color="#FF707070" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonDisabledBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF0F3F6" Offset="0" />
+      <GradientStop Color="#FFF0F3F6" Offset="0.5" />
+      <GradientStop Color="#FFEAEDF1" Offset="0.55" />
+      <GradientStop Color="#FFE0E4E8" Offset="0.55" />
+      <GradientStop Color="#FFE8EBEF" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonDisabledBorder}}" Color="#FFC5D1DE" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonDisabledBorderInner}}" Color="#FFE8EAED" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollButtonDisabledForeground}}" Color="#FFB7B7B7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryCategoryBackground}}" Color="#FFEBEBEB" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryCategoryForeground}}" Color="#FF4C535C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryResizeBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFFFF" Offset="0" />
+      <GradientStop Color="#FFC6C6C6" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryResizeBorder}}" Color="#FFDDE7EE" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryResizeThumbDark}}" Color="#FF7C7C7C" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryResizeThumbLight}}" Color="#FFFFFFFF" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarNormalBackground}}" StartPoint="0,0" EndPoint="1,0">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFCFCFC" Offset="0" />
+      <GradientStop Color="#FFF7F7F7" Offset="0.05" />
+      <GradientStop Color="#FFF0F0F0" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarNormalBorder}}" Color="#FFEBEDEF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarNormalButtonBackground}}" Color="Transparent" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarNormalButtonBorder}}" Color="Transparent" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarNormalButtonForeground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF6E7EA6" Offset="0" />
+      <GradientStop Color="#FF424B63" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarNormalThumbBackground}}" StartPoint="0,0" EndPoint="1,0">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE8E9E9" Offset="0" />
+      <GradientStop Color="#FFE7E8E9" Offset="0.15" />
+      <GradientStop Color="#FFEBEEF0" Offset="0.15" />
+      <GradientStop Color="#FFE6E9F0" Offset="0.5" />
+      <GradientStop Color="#FFD1DAE4" Offset="0.5" />
+      <GradientStop Color="#FFBECADB" Offset="0.8" />
+      <GradientStop Color="#FFD1DBE6" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarNormalThumbBorder}}" Color="#FF5F6E93" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarNormalThumbForeground}}" Color="#F0666666" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarHoverButtonBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF4F9FF" Offset="0" />
+      <GradientStop Color="#FFF4F9FF" Offset="0.5" />
+      <GradientStop Color="#FFCFE1F8" Offset="0.5" />
+      <GradientStop Color="#FFDFECFC" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarHoverButtonBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF8C97A5" Offset="0" />
+      <GradientStop Color="#FF66717F" Offset="0.5" />
+      <GradientStop Color="#FF86919F" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarButtonHoverButtonBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF1F6FE" Offset="0" />
+      <GradientStop Color="#FFDFEAF7" Offset="0.5" />
+      <GradientStop Color="#FFBAD0EB" Offset="0.5" />
+      <GradientStop Color="#FFCDDEF3" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarButtonHoverButtonBorder}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF8C97A5" Offset="0" />
+      <GradientStop Color="#FF66717F" Offset="0.5" />
+      <GradientStop Color="#FF86919F" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarHoverThumbBackground}}" StartPoint="0,0" EndPoint="1,0">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFBFD1EA" Offset="0" />
+      <GradientStop Color="#FFCADFFA" Offset="0.5" />
+      <GradientStop Color="#FFAACBF6" Offset="0.5" />
+      <GradientStop Color="#FFAACBF6" Offset="0.75" />
+      <GradientStop Color="#FFD7E7FB" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarHoverThumbBorder}}" Color="#FF3C6EB0" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarPressedThumbBackground}}" StartPoint="0,0" EndPoint="1,0">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FF9CBBE5" Offset="0" />
+      <GradientStop Color="#FFA4C7F6" Offset="0.5" />
+      <GradientStop Color="#FF6EA6F0" Offset="0.5" />
+      <GradientStop Color="#FF6EA6F0" Offset="0.75" />
+      <GradientStop Color="#FFB5D1F7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarPressedThumbBorder}}" Color="#FF17498A" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarPressedButtonBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE6E9EC" Offset="0" />
+      <GradientStop Color="#FFE2E4E6" Offset="0.5" />
+      <GradientStop Color="#FFC3CAD2" Offset="0.5" />
+      <GradientStop Color="#FFB5D1F7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:RibbonColors.GalleryScrollBarPressedButtonBorder}}" Color="#FF66717F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneBackground}}" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneBorder}}" Color="#FF6F7074" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneTitleBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFF6F7F8" Offset="0" />
+      <GradientStop Color="#FFDADFE6" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneTitleBorder}}" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneTitleForeground}}" Color="#FF15428B" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemCustomizeForegroundHighlight}}" Color="#FFFFFFFF" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemNormalBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFEBEEFA" Offset="0" />
+      <GradientStop Color="#FFD6DAE4" Offset="0.38" />
+      <GradientStop Color="#FFC5C7D1" Offset="0.38" />
+      <GradientStop Color="#FFD4D8E2" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemNormalBorder}}" Color="#FF6F7074" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemNormalForeground}}" Color="#FF4C535C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemSelectedBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFD9AA" Offset="0" />
+      <GradientStop Color="#FFFFBB6E" Offset="0.38" />
+      <GradientStop Color="#FFFFAB3F" Offset="0.38" />
+      <GradientStop Color="#FFFEE17A" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemSelectedBorder}}" Color="#FF6F7074" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemSelectedForeground}}" Color="#FF000000" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemSelectedMouseOverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFBD69" Offset="0" />
+      <GradientStop Color="#FFFFAC42" Offset="0.38" />
+      <GradientStop Color="#FFFB8C3C" Offset="0.38" />
+      <GradientStop Color="#FFFED364" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemSelectedMouseOverBorder}}" Color="#FF6F7074" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemSelectedMouseOverForeground}}" Color="#FF000000" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemMouseOverBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFFEE4" Offset="0" />
+      <GradientStop Color="#FFFFE8A7" Offset="0.38" />
+      <GradientStop Color="#FFFFD767" Offset="0.38" />
+      <GradientStop Color="#FFFFE69E" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemMouseOverBorder}}" Color="#FF6F7074" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemMouseOverForeground}}" Color="#FF4C535C" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemMouseDownBackground}}" StartPoint="0,0" EndPoint="0,1">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFFFBD69" Offset="0" />
+      <GradientStop Color="#FFFFAC42" Offset="0.38" />
+      <GradientStop Color="#FFFB8C3C" Offset="0.38" />
+      <GradientStop Color="#FFFEBA66" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemMouseDownBorder}}" Color="#FF6F7074" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.PaneItemMouseDownForeground}}" Color="#FF4C535C" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneCollapsedBackground}}" Color="#FFEEEEF4" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneCollapsedBorder}}" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneCollapsedMouseOverBackground}}" Color="#FFFFE7A2" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneCollapsedMouseOverBorder}}" Color="#FFFFE7A2" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneCollapsedPopupOpenBackground}}" Color="#FFFFBD69" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneCollapsedPopupOpenBorder}}" Color="#FFFFBD69" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneCollapsedMouseDownBackground}}" Color="#FFFB8C3C" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPaneCollapsedMouseDownBorder}}" Color="#FFFB8C3C" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPanePopupBackground}}" Color="#FFF0F1F2" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.NavPanePopupBorder}}" Color="#FF6F7074" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuPopupBackground}}" Color="#FFFDFAFF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuPopupBorder}}" Color="#FF7C7C94" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuPopupIconBackground}}" Color="#FFEFEFEF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuPopupForeground}}" Color="#FF000000" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuItemMouseOverBorder}}" Color="#FFFFBD69" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuItemMouseOverBackground}}" Color="#FFFFEEC2" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuItemCheckedBorder}}" Color="#FFFFAB3F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuItemCheckedBackground}}" Color="#FFFFC06F" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.MenuItemDisabledForeground}}" Color="#FF8D8D8D" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:Ribbon}, {x:Static DevCo:MenuItemColors.SeparatorBorder}}" Color="#FF6E6D8F" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.ExpanderNormalBackground}}" StartPoint="0,0" EndPoint="1,0">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFD5DBE7" Offset="0" />
+      <GradientStop Color="#FFF2F4F4" Offset="0.5" />
+      <GradientStop Color="#FFD5DBE7" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.ExpanderNormalBorder}}" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.ExpanderNormalForeground}}" Color="#FF15428B" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.ExpanderNormalBorderContent}}" Color="#FFC5C7C7" />
+  <SolidColorBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.ExpanderNormalExpandForeground}}" Color="#FF656870" />
+  <LinearGradientBrush x:Key="{ComponentResourceKey {x:Type DevCo:NavigationPane}, {x:Static DevCo:NavigationPaneColors.ExpanderMouseOverBackground}}" StartPoint="0,0" EndPoint="1,0">
+    <LinearGradientBrush.GradientStops>
+      <GradientStop Color="#FFE7EAEE" Offset="0" />
+      <GradientStop Color="#FFFDFDFD" Offset="0.5" />
+      <GradientStop Color="#FFE7EAEE" Offset="1" />
+    </LinearGradientBrush.GradientStops>
+  </LinearGradientBrush>
+</ResourceDictionary>

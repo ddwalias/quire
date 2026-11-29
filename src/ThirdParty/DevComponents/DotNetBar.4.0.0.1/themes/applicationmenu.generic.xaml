@@ -1,0 +1,210 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:DevCo="clr-namespace:Quire.DevComponents.WpfRibbon" xmlns:WinTheme="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Luna" xmlns:dcc="clr-namespace:Quire.DevComponents.WpfRibbon.Converters">
+  <dcc:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+  <Style x:Key="{x:Type DevCo:ApplicationMenu}" TargetType="{x:Type DevCo:ApplicationMenu}">
+    <Style.Setters>
+      <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+      <Setter Property="DevCo:ButtonDropDown.Role" Value="DropDown" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ButtonNormalForeground}}}" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border Background="#00FFFFFF" Padding="4">
+              <Border.Child>
+                <Grid Name="AppButton" Width="38" Height="38" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}">
+                  <Grid.Children>
+                    <Ellipse Name="OB" StrokeThickness="1" Width="37" Height="37" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonOutterBorder}}}" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonOutterBorderFill}}}" />
+                    <Ellipse StrokeThickness="1" Opacity=".6" Width="37" Height="37" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonOutterBorder}}}">
+                      <Ellipse.RenderTransform>
+                        <TranslateTransform X="1" Y=".5" />
+                      </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <Ellipse Name="IB" Width="35" Height="35" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonInnerBorder}}}" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonInnerBorderFill}}}" />
+                    <Ellipse Name="TH" Width="33" Height="33" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonTopHighlight}}}" />
+                    <Ellipse Name="BH" Width="33" Height="33" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonBottomHighlight}}}" />
+                    <ContentPresenter Name="PART_ButtonImage" ContentSource="Image" Margin="1,1,1,1" VerticalAlignment="Center" HorizontalAlignment="Center" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Content="{TemplateBinding DevCo:ButtonDropDown.Image}" />
+                    <Popup Name="PART_Popup" Placement="Bottom" VerticalOffset="-16" Focusable="False" AllowsTransparency="True" PopupAnimation="{DynamicResource {x:Static SystemParameters.MenuPopupAnimationKey}}" IsOpen="{Binding Path=IsPopupOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                      <Popup.Child>
+                        <WinTheme:SystemDropShadowChrome Name="Shdw">
+                          <WinTheme:SystemDropShadowChrome.Child>
+                            <Grid>
+                              <Grid.Children>
+                                <Border BorderThickness="1,1,1,1" CornerRadius="3" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBorder}}}">
+                                  <Border.Child>
+                                    <Border BorderThickness="1,1,1,1" CornerRadius="2" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBorderInner}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBackground}}}">
+                                      <Border.Child>
+                                        <Grid>
+                                          <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                          </Grid.ColumnDefinitions>
+                                          <Grid.RowDefinitions>
+                                            <RowDefinition MinHeight="14" />
+                                            <RowDefinition Height="*" />
+                                          </Grid.RowDefinitions>
+                                          <Grid.Children>
+                                            <Border Height="14" CornerRadius="2" Grid.Row="0" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBackgroundTop}}}" />
+                                            <Border CornerRadius="0,0,2,2" Grid.Row="2" VerticalAlignment="Bottom" Height="24" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBackgroundBottom}}}" />
+                                            <DockPanel LastChildFill="True" Grid.Row="1">
+                                              <DockPanel.Children>
+                                                <ItemsControl Margin="0,0,2,0" Padding="1,1,1,1" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle" DockPanel.Dock="Bottom" HorizontalAlignment="Right" ItemsSource="{Binding Path=AppItems, RelativeSource={RelativeSource TemplatedParent}}" ItemTemplate="{Binding Path=AppItemTemplate, RelativeSource={RelativeSource TemplatedParent}}" ItemTemplateSelector="{Binding Path=AppItemTemplateSelector, RelativeSource={RelativeSource TemplatedParent}}" Visibility="{Binding Path=HasAppItems, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource TemplatedParent}}">
+                                                  <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                      <StackPanel Orientation="Horizontal" />
+                                                    </ItemsPanelTemplate>
+                                                  </ItemsControl.ItemsPanel>
+                                                </ItemsControl>
+                                                <Border Grid.Row="1" Margin="2,0,2,2" BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuContentBorder}}}">
+                                                  <Border.Child>
+                                                    <Border BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuContentBorderInner}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuContentBackground}}}">
+                                                      <Border.Child>
+                                                        <DockPanel LastChildFill="True">
+                                                          <DockPanel.Children>
+                                                            <Border Name="MruBorder" BorderThickness="1,0,0,0" DockPanel.Dock="Right" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuMruBackground}}}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuMruBorder}}}" Visibility="{Binding Path=HasMruItems, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource TemplatedParent}}">
+                                                              <Border.Child>
+                                                                <Border Padding="2" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuMruBorderLight}}}">
+                                                                  <Border.Child>
+                                                                    <ItemsControl KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ButtonNormalForeground}}}" ItemsSource="{Binding Path=MruItems, RelativeSource={RelativeSource TemplatedParent}}" ItemTemplate="{Binding Path=MruItemTemplate, RelativeSource={RelativeSource TemplatedParent}}" ItemTemplateSelector="{Binding Path=MruItemTemplateSelector, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                                  </Border.Child>
+                                                                </Border>
+                                                              </Border.Child>
+                                                            </Border>
+                                                            <ItemsPresenter Margin="2,2,2,2" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                                                          </DockPanel.Children>
+                                                        </DockPanel>
+                                                      </Border.Child>
+                                                    </Border>
+                                                  </Border.Child>
+                                                </Border>
+                                              </DockPanel.Children>
+                                            </DockPanel>
+                                          </Grid.Children>
+                                        </Grid>
+                                      </Border.Child>
+                                    </Border>
+                                  </Border.Child>
+                                </Border>
+                                <Rectangle HorizontalAlignment="Left" VerticalAlignment="Top" Height="{Binding Path=ActualHeight, ElementName=AppButton}" Width="{Binding Path=ActualWidth, ElementName=AppButton}">
+                                  <Rectangle.Fill>
+                                    <VisualBrush Stretch="None" AlignmentY="Bottom" Visual="{Binding ElementName=AppButton}" />
+                                  </Rectangle.Fill>
+                                  <Rectangle.RenderTransform>
+                                    <TranslateTransform Y="-26" X="5" />
+                                  </Rectangle.RenderTransform>
+                                </Rectangle>
+                              </Grid.Children>
+                            </Grid>
+                          </WinTheme:SystemDropShadowChrome.Child>
+                        </WinTheme:SystemDropShadowChrome>
+                      </Popup.Child>
+                    </Popup>
+                  </Grid.Children>
+                </Grid>
+              </Border.Child>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="OB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverOutterBorder}}}" Property="Shape.Stroke" />
+                  <Setter TargetName="OB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverOutterBorderFill}}}" Property="Shape.Fill" />
+                  <Setter TargetName="IB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverInnerBorder}}}" Property="Shape.Stroke" />
+                  <Setter TargetName="IB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverInnerBorderFill}}}" Property="Shape.Fill" />
+                  <Setter TargetName="TH" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverTopHighlight}}}" Property="Shape.Fill" />
+                  <Setter TargetName="BH" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverBottomHighlight}}}" Property="Shape.Fill" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="OB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverOutterBorder}}}" Property="Shape.Stroke" />
+                  <Setter TargetName="OB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverOutterBorderFill}}}" Property="Shape.Fill" />
+                  <Setter TargetName="IB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverInnerBorder}}}" Property="Shape.Stroke" />
+                  <Setter TargetName="IB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverInnerBorderFill}}}" Property="Shape.Fill" />
+                  <Setter TargetName="TH" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverTopHighlight}}}" Property="Shape.Fill" />
+                  <Setter TargetName="BH" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonHoverBottomHighlight}}}" Property="Shape.Fill" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="DevCo:ButtonDropDown.IsPopupOpen" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="OB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonExpandedOutterBorder}}}" Property="Shape.Stroke" />
+                  <Setter TargetName="OB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonExpandedOutterBorderFill}}}" Property="Shape.Fill" />
+                  <Setter TargetName="IB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonExpandedInnerBorder}}}" Property="Shape.Stroke" />
+                  <Setter TargetName="IB" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonExpandedInnerBorderFill}}}" Property="Shape.Fill" />
+                  <Setter TargetName="TH" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonExpandedTopHighlight}}}" Property="Shape.Fill" />
+                  <Setter TargetName="BH" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.StartButtonExpandedBottomHighlight}}}" Property="Shape.Fill" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger SourceName="PART_Popup" Property="Popup.HasDropShadow" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="Shdw" Property="FrameworkElement.Margin" Value="0,0,5,5" />
+                  <Setter TargetName="Shdw" Property="WinTheme:SystemDropShadowChrome.Color">
+                    <Setter.Value>
+                      <Color>
+                        #71000000
+                      </Color>
+                    </Setter.Value>
+                  </Setter>
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+  <ControlTemplate x:Key="{ComponentResourceKey {x:Type DevCo:ApplicationMenu}, AppMenuContent}" TargetType="{x:Type ContentControl}">
+    <Grid>
+      <Grid.Children>
+        <Border BorderThickness="1,1,1,1" CornerRadius="3" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBorder}}}">
+          <Border.Child>
+            <Border BorderThickness="1,1,1,1" CornerRadius="2" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBorderInner}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBackground}}}">
+              <Border.Child>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition MinHeight="14" />
+                    <RowDefinition Height="*" />
+                  </Grid.RowDefinitions>
+                  <Grid.Children>
+                    <Border Height="14" CornerRadius="2" Grid.Row="0" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBackgroundTop}}}" />
+                    <Border CornerRadius="0,0,2,2" Grid.Row="2" VerticalAlignment="Bottom" Height="24" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuBackgroundBottom}}}" />
+                    <DockPanel LastChildFill="True" Grid.Row="1">
+                      <DockPanel.Children>
+                        <ItemsControl DockPanel.Dock="Bottom" HorizontalAlignment="Right" ItemsSource="{Binding Path=AppItems, RelativeSource={RelativeSource AncestorType={x:Type DevCo:ApplicationMenu}}}" Visibility="{Binding Path=DevCo:ApplicationMenu.HasAppItems, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <Border Grid.Row="1" Margin="2,0,2,2" BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuContentBorder}}}">
+                          <Border.Child>
+                            <Border BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuContentBorderInner}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuContentBackground}}}">
+                              <Border.Child>
+                                <DockPanel LastChildFill="True">
+                                  <DockPanel.Children>
+                                    <Border DockPanel.Dock="Right" Padding="2" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.AppMenuMruBackground}}}" Visibility="{Binding Path=DevCo:ApplicationMenu.HasMruItems, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource TemplatedParent}}">
+                                      <Border.Child>
+                                        <ItemsControl ItemsSource="{Binding Path=MruItems, RelativeSource={RelativeSource AncestorType={x:Type DevCo:ApplicationMenu}}}" />
+                                      </Border.Child>
+                                    </Border>
+                                    <ContentPresenter Margin="0,0,0,0" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" Content="{TemplateBinding ContentControl.Content}" />
+                                  </DockPanel.Children>
+                                </DockPanel>
+                              </Border.Child>
+                            </Border>
+                          </Border.Child>
+                        </Border>
+                      </DockPanel.Children>
+                    </DockPanel>
+                  </Grid.Children>
+                </Grid>
+              </Border.Child>
+            </Border>
+          </Border.Child>
+        </Border>
+        <Rectangle HorizontalAlignment="Left" VerticalAlignment="Top" Height="{Binding Path=ActualHeight, ElementName=AppButton}" Width="{Binding Path=ActualWidth, ElementName=AppButton}">
+          <Rectangle.Fill>
+            <VisualBrush Stretch="None" AlignmentY="Bottom" Visual="{Binding ElementName=AppButton}" />
+          </Rectangle.Fill>
+          <Rectangle.RenderTransform>
+            <TranslateTransform Y="-26" X="4" />
+          </Rectangle.RenderTransform>
+        </Rectangle>
+      </Grid.Children>
+    </Grid>
+  </ControlTemplate>
+</ResourceDictionary>

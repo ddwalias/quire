@@ -38,9 +38,6 @@ public partial class NavigationPaneCustomizeDialog
     }
 
     [MirrorVerified("Release IL")]
-    internal ListBox PaneItems;
-
-    [MirrorVerified("Release IL")]
     private PaneItemDescriptionList GetPaneItemDescriptionList() => PaneItems.ItemsSource as PaneItemDescriptionList;
 
     [MirrorVerified("Release IL")]
@@ -48,15 +45,6 @@ public partial class NavigationPaneCustomizeDialog
 
     [MirrorVerified("Release IL")]
     public NavigationPane NavigationPane { get => (NavigationPane)base.GetValue(NavigationPaneProperty); set => base.SetValue(NavigationPaneProperty, value); }
-
-    [MirrorVerified("Release IL")]
-    internal Button ButtonMoveUp;
-
-    [MirrorVerified("Release IL")]
-    internal Button ButtonMoveDown;
-
-    [MirrorVerified("Release IL")]
-    private bool _contentLoaded;
 
     [MirrorVerified("Release IL")]
     protected override void OnSourceInitialized(EventArgs e)
@@ -147,53 +135,5 @@ public partial class NavigationPaneCustomizeDialog
         PaneItems.SelectedIndex = selectedIndex;
         _Reordered = true;
         _DataChanged = true;
-    }
-
-    [MirrorVerified("Release IL")]
-    [DebuggerNonUserCode]
-    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
-    public void InitializeComponent()
-    {
-        if (_contentLoaded)
-        {
-            return;
-        }
-
-        _contentLoaded = true;
-        Uri resourceLocator = new Uri("/Quire.DevComponents.WpfRibbon;component/navigationpane/navigationpanecustomizedialog.xaml", UriKind.Relative);
-        Application.LoadComponent(this, resourceLocator);
-    }
-
-    [MirrorVerified("Release IL")]
-    [DebuggerNonUserCode]
-    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
-    [EditorBrowsable(EditorBrowsableState.Never)]
-    void IComponentConnector.Connect(int connectionId, object target)
-    {
-        switch (connectionId)
-        {
-        case 1:
-            ((Button)target).Click += OkButtonClick;
-            break;
-        case 2:
-            ButtonMoveUp = (Button)target;
-            ButtonMoveUp.Click += MoveItemUp;
-            break;
-        case 3:
-            ButtonMoveDown = (Button)target;
-            ButtonMoveDown.Click += MoveItemDown;
-            break;
-        case 4:
-            ((Button)target).Click += ResetItems;
-            break;
-        case 5:
-            PaneItems = (ListBox)target;
-            PaneItems.AddHandler(ToggleButton.CheckedEvent, new RoutedEventHandler(CheckedChanged));
-            PaneItems.AddHandler(ToggleButton.UncheckedEvent, new RoutedEventHandler(CheckedChanged));
-            break;
-        default:
-            _contentLoaded = true;
-            break;
-        }
     }
 }

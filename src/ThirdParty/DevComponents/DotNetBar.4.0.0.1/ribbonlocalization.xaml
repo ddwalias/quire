@@ -1,0 +1,53 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:System="clr-namespace:System;assembly=mscorlib">
+  <System:String x:Key="QatRemoveItemText" x:Uid="QatRemoveItemText">
+    _Remove from Quick Access Toolbar
+  </System:String>
+  <System:String x:Key="QatAddItemText" x:Uid="QatAddItemText">
+    _Add to Quick Access Toolbar
+  </System:String>
+  <System:String x:Key="QatAddMenuText" x:Uid="QatAddMenuText">
+    _Add Menu to Quick Access Toolbar
+  </System:String>
+  <System:String x:Key="QatCustomizeText" x:Uid="QatCustomizeText">
+    _Customize Quick Access Toolbar...
+  </System:String>
+  <System:String x:Key="QatPlaceBelowRibbonText" x:Uid="QatPlaceBelowRibbonText">
+    _Show Quick Access Toolbar Below the Ribbon
+  </System:String>
+  <System:String x:Key="QatPlaceAboveRibbonText" x:Uid="QatPlaceAboveRibbonText">
+    _Show Quick Access Toolbar Above the Ribbon
+  </System:String>
+  <System:String x:Key="QatMoreCommandsText" x:Uid="QatMoreCommandsText">
+    _More Commands...
+  </System:String>
+  <System:String x:Key="QatDialogOkButton" x:Uid="QatDialogOkButton">
+    OK
+  </System:String>
+  <System:String x:Key="QatDialogCancelButton" x:Uid="QatDialogCancelButton">
+    Cancel
+  </System:String>
+  <System:String x:Key="QatDialogAddButton" x:Uid="QatDialogAddButton">
+    _Add &gt;&gt;
+  </System:String>
+  <System:String x:Key="QatDialogRemoveButton" x:Uid="QatDialogRemoveButton">
+    _Remove
+  </System:String>
+  <System:String x:Key="QatDialogCategoriesLabel" x:Uid="QatDialogCategoriesLabel">
+    _Choose commands from:
+  </System:String>
+  <System:String x:Key="QatDialogPlacementCheckbox" x:Uid="QatDialogPlacementCheckbox">
+    _Place Quick Access Toolbar below the Ribbon
+  </System:String>
+  <System:String x:Key="QatDialogCaption" x:Uid="QatDialogCaption">
+    Customize Quick Access Toolbar
+  </System:String>
+  <System:String x:Key="MinimizeRibbonText" x:Uid="MinimizeRibbonText">
+    Mi_nimize the Ribbon
+  </System:String>
+  <System:String x:Key="MaximizeRibbonText" x:Uid="MaximizeRibbonText">
+    _Maximize the Ribbon
+  </System:String>
+  <System:String x:Key="QatCustomizeMenuLabel" x:Uid="QatCustomizeMenuLabel">
+    Customize Quick Access Toolbar
+  </System:String>
+</ResourceDictionary>

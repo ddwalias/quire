@@ -1,0 +1,215 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dcc="clr-namespace:Quire.DevComponents.WpfRibbon.Converters" xmlns:WinTheme="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Luna" xmlns:dc="clr-namespace:Quire.DevComponents.WpfRibbon">
+  <dcc:IsStringTypeConverter x:Key="IsStringTypeConverter" />
+  <Style x:Key="{x:Type dc:NavigationPane}" TargetType="{x:Type dc:NavigationPane}">
+    <Style.Triggers>
+      <Trigger Property="dc:NavigationPane.IsExpanded" Value="false">
+        <Trigger.Setters>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Border Background="{TemplateBinding Panel.Background}" BorderBrush="{TemplateBinding Border.BorderBrush}" BorderThickness="{TemplateBinding Border.BorderThickness}">
+                  <Border.Child>
+                    <DockPanel Name="PART_DockPanel" LastChildFill="true">
+                      <DockPanel.Children>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="{TemplateBinding Border.BorderBrush}" DockPanel.Dock="Top">
+                          <Border.Child>
+                            <Border BorderThickness="1,1,0,0" Padding="4" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleBorder}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleBackground}}}">
+                              <Border.Child>
+                                <Button Name="ExpandButton" DockPanel.Dock="Right" Command="dc:NavigationPane.Expand" Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId=NavPaneExpandButton}}">
+                                  <Button.Content>
+                                    <Canvas Width="8" Height="7">
+                                      <Canvas.Children>
+                                        <Path Data="M0,0L4,3.5 0,7" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleForeground}}}" />
+                                        <Path Data="M4,0L8,3.5 4,7" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleForeground}}}" />
+                                      </Canvas.Children>
+                                      <Canvas.BitmapEffect>
+                                        <OuterGlowBitmapEffect GlowColor="White" GlowSize="3" Opacity="0.5" />
+                                      </Canvas.BitmapEffect>
+                                    </Canvas>
+                                  </Button.Content>
+                                </Button>
+                              </Border.Child>
+                            </Border>
+                          </Border.Child>
+                        </Border>
+                        <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="{TemplateBinding Border.BorderBrush}">
+                          <Border.Child>
+                            <dc:NavigationPanePanel Name="PART_ItemPanel" IsItemsHost="True" LargeItemsCount="{TemplateBinding dc:NavigationPane.LargeItemsCount}" PaneExpanded="{TemplateBinding dc:NavigationPane.IsExpanded}" ClipToBounds="True" SmallItemsBackground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemNormalBackground}}}" />
+                          </Border.Child>
+                        </Border>
+                        <dc:NavigationPaneSplitter Name="npsplitter" DockPanel.Dock="Bottom" PanePanel="{Binding ElementName=PART_ItemPanel}" />
+                        <Popup Name="PART_Popup" Placement="Bottom" Focusable="False" AllowsTransparency="True" PopupAnimation="{DynamicResource {x:Static SystemParameters.MenuPopupAnimationKey}}" IsOpen="{Binding Path=IsPopupOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                          <Popup.Child>
+                            <WinTheme:SystemDropShadowChrome Name="PopupShadow">
+                              <WinTheme:SystemDropShadowChrome.Child>
+                                <Border Name="PopupBorder" BorderThickness="1" Padding="4" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPanePopupBorder}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPanePopupBackground}}}">
+                                  <Border.Child>
+                                    <ContentPresenter Name="PART_NavPaneContentPresenter" VerticalAlignment="Stretch" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" ContentTemplate="{TemplateBinding dc:NavigationPane.SelectedContentTemplate}" Content="{TemplateBinding dc:NavigationPane.SelectedContent}" />
+                                  </Border.Child>
+                                </Border>
+                              </WinTheme:SystemDropShadowChrome.Child>
+                            </WinTheme:SystemDropShadowChrome>
+                          </Popup.Child>
+                        </Popup>
+                        <ToggleButton Name="PART_PopupToggle" Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId=NavPanePopupButton}}">
+                          <ToggleButton.Content>
+                            <TextBlock FontWeight="Bold" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleForeground}}}" Text="{Binding Path=SystemText.CollapsedPaneText, RelativeSource={RelativeSource TemplatedParent}}">
+                              <TextBlock.LayoutTransform>
+                                <RotateTransform Angle="-90" />
+                              </TextBlock.LayoutTransform>
+                            </TextBlock>
+                          </ToggleButton.Content>
+                        </ToggleButton>
+                      </DockPanel.Children>
+                    </DockPanel>
+                  </Border.Child>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger SourceName="PART_Popup" Property="Popup.HasDropShadow" Value="True">
+                    <Trigger.Setters>
+                      <Setter TargetName="PopupShadow" Property="FrameworkElement.Margin" Value="0,0,5,5" />
+                      <Setter TargetName="PopupShadow" Property="WinTheme:SystemDropShadowChrome.Color" Value="#71000000" />
+                    </Trigger.Setters>
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Trigger.Setters>
+      </Trigger>
+    </Style.Triggers>
+    <Style.Setters>
+      <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+      <Setter Property="UIElement.Focusable" Value="False" />
+      <Setter Property="Panel.Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneBackground}}}" />
+      <Setter Property="Border.BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneBorder}}}" />
+      <Setter Property="Border.BorderThickness" Value="1" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border Background="{TemplateBinding Panel.Background}" BorderBrush="{TemplateBinding Border.BorderBrush}" BorderThickness="{TemplateBinding Border.BorderThickness}">
+              <Border.Child>
+                <DockPanel Name="PART_DockPanel" LastChildFill="true">
+                  <DockPanel.Children>
+                    <Border BorderThickness="0,0,0,1" BorderBrush="{TemplateBinding Border.BorderBrush}" DockPanel.Dock="Top">
+                      <Border.Child>
+                        <Border BorderThickness="1,1,0,0" Padding="4" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleBorder}}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleBackground}}}">
+                          <Border.Child>
+                            <DockPanel LastChildFill="True">
+                              <DockPanel.Children>
+                                <Button Name="ExpandButton" DockPanel.Dock="Right" Command="dc:NavigationPane.Collapse" Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId=NavPaneExpandButton}}">
+                                  <Button.Content>
+                                    <Canvas Width="8" Height="7">
+                                      <Canvas.Children>
+                                        <Path Data="M4,0L0,3.5 4,7" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleForeground}}}" />
+                                        <Path Data="M8,0L4,3.5 8,7" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleForeground}}}" />
+                                      </Canvas.Children>
+                                      <Canvas.BitmapEffect>
+                                        <OuterGlowBitmapEffect GlowColor="White" GlowSize="3" Opacity="0.5" />
+                                      </Canvas.BitmapEffect>
+                                    </Canvas>
+                                  </Button.Content>
+                                </Button>
+                                <ContentPresenter Name="PART_NavPaneTitlePresenter" VerticalAlignment="Center" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Content="{TemplateBinding dc:NavigationPane.SelectedContentHeader}" TextElement.Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneTitleForeground}}}" />
+                              </DockPanel.Children>
+                            </DockPanel>
+                          </Border.Child>
+                        </Border>
+                      </Border.Child>
+                    </Border>
+                    <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="{TemplateBinding Border.BorderBrush}">
+                      <Border.Child>
+                        <dc:NavigationPanePanel Name="PART_ItemPanel" IsItemsHost="True" LargeItemsCount="{TemplateBinding dc:NavigationPane.LargeItemsCount}" ClipToBounds="True" SmallItemsBackground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemNormalBackground}}}" />
+                      </Border.Child>
+                    </Border>
+                    <dc:NavigationPaneSplitter DockPanel.Dock="Bottom" PanePanel="{Binding ElementName=PART_ItemPanel}" />
+                    <ContentPresenter Name="PART_NavPaneContentPresenter" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" ContentTemplate="{TemplateBinding dc:NavigationPane.SelectedContentTemplate}" Content="{TemplateBinding dc:NavigationPane.SelectedContent}" />
+                  </DockPanel.Children>
+                </DockPanel>
+              </Border.Child>
+            </Border>
+            <ControlTemplate.Triggers>
+              <DataTrigger Value="true" Binding="{Binding RelativeSource={RelativeSource self}, Path=(dc:NavigationPane.SelectedContentHeader), Converter={StaticResource IsStringTypeConverter}}">
+                <DataTrigger.Setters>
+                  <Setter TargetName="PART_NavPaneTitlePresenter" Property="ContentControl.ContentTemplate">
+                    <Setter.Value>
+                      <DataTemplate>
+                        <TextBlock TextTrimming="CharacterEllipsis" FontWeight="Bold" FontSize="14" Text="{Binding}" />
+                      </DataTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </DataTrigger.Setters>
+              </DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+  <Style x:Key="{ComponentResourceKey {x:Type dc:NavigationPane}, NavPaneExpandButton}" TargetType="{x:Type Button}">
+    <Style.Setters>
+      <Setter Property="Control.Padding" Value="6" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border Name="ItemBorder" Background="#00FFFFFF" Cursor="Hand" Padding="{TemplateBinding Control.Padding}">
+              <Border.Child>
+                <ContentPresenter ContentSource="Content" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" Content="{TemplateBinding ContentControl.Content}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              </Border.Child>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="ItemBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemMouseOverBackground}}}" Property="Panel.Background" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="ButtonBase.IsPressed" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="ItemBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemMouseDownBackground}}}" Property="Panel.Background" />
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+  <Style x:Key="{ComponentResourceKey {x:Type dc:NavigationPane}, NavPanePopupButton}" TargetType="{x:Type ToggleButton}">
+    <Style.Setters>
+      <Setter Property="Panel.Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneCollapsedBackground}}}" />
+      <Setter Property="Border.BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneCollapsedBorder}}}" />
+      <Setter Property="Border.BorderThickness" Value="1,1,0,0" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border Name="ItemBorder" BorderThickness="{TemplateBinding Border.BorderThickness}" BorderBrush="{TemplateBinding Border.BorderBrush}" Background="{TemplateBinding Panel.Background}" Padding="{TemplateBinding Control.Padding}">
+              <Border.Child>
+                <ContentPresenter ContentSource="Content" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" Content="{TemplateBinding ContentControl.Content}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              </Border.Child>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Trigger.Setters>
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneCollapsedMouseOverBackground}}}" Property="Panel.Background" />
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneCollapsedMouseOverBorder}}}" Property="Border.BorderBrush" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="ButtonBase.IsPressed" Value="True">
+                <Trigger.Setters>
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneCollapsedMouseDownBackground}}}" Property="Panel.Background" />
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneCollapsedMouseDownBorder}}}" Property="Border.BorderBrush" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="ToggleButton.IsChecked" Value="True">
+                <Trigger.Setters>
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneCollapsedPopupOpenBackground}}}" Property="Panel.Background" />
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.NavPaneCollapsedPopupOpenBorder}}}" Property="Border.BorderBrush" />
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+</ResourceDictionary>

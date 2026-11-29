@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:DevCo="clr-namespace:Quire.DevComponents.WpfRibbon">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/BlueSkin.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/ButtonDropDown.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/RibbonBar.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/CollapsedRibbonBarButton.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/RibbonTab.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/Ribbon.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/RibbonBackgroundChrome.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/ContextGroup.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/RibbonWindow.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/Qat.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/ApplicationMenu.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/GroupPanel.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/GalleryScrollBar.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/Gallery.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/ToolTip.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/SuperToolTip.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/ContextMenu.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/MenuItem.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/AdvWindow.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/NavigationPane.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/PaneItem.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/NavigationPaneCustomizeButton.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/NavigationPaneSplitter.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/FlatMenuItem.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/FlatContextMenu.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/NavigationPaneExpander.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfRibbon;component/Themes/HeaderLabel.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

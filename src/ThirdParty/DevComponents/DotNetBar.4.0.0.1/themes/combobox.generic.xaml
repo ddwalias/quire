@@ -1,0 +1,368 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mwt="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:DevCo="clr-namespace:Quire.DevComponents.WpfRibbon">
+  <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}">
+    <Style.Triggers>
+      <Trigger Property="ComboBox.IsEditable" Value="True">
+        <Trigger.Setters>
+          <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Grid Name="Placement" SnapsToDevicePixels="True">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.Children>
+                    <Popup Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" Grid.ColumnSpan="2" IsOpen="{Binding Path=IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" MinWidth="{Binding Path=ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                      <Popup.Child>
+                        <mwt:SystemDropShadowChrome Name="Shdw" MinWidth="0" MaxHeight="{TemplateBinding ComboBox.MaxDropDownHeight}" Color="#00FFFFFF">
+                          <mwt:SystemDropShadowChrome.Child>
+                            <Border Name="DropDownBorder" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1,1,1,1" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+                              <Border.Child>
+                                <ScrollViewer>
+                                  <ScrollViewer.Content>
+                                    <ItemsPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                  </ScrollViewer.Content>
+                                </ScrollViewer>
+                              </Border.Child>
+                            </Border>
+                          </mwt:SystemDropShadowChrome.Child>
+                        </mwt:SystemDropShadowChrome>
+                      </Popup.Child>
+                    </Popup>
+                    <Border Name="Chrome" Background="{TemplateBinding Panel.Background}" BorderBrush="{TemplateBinding Border.BorderBrush}" BorderThickness="{TemplateBinding Border.BorderThickness}" SnapsToDevicePixels="True" Grid.ColumnSpan="2" />
+                    <TextBox x:XmlAttributeProperties.XmlSpace="preserve" Name="PART_EditableTextBox" Margin="{TemplateBinding Control.Padding}" HorizontalContentAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding Control.VerticalContentAlignment}" IsReadOnly="False" Grid.Column="0" Text="&#10;                ">
+                      <TextBox.Style>
+                        <Style TargetType="{x:Type TextBox}">
+                          <Style.Setters>
+                            <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+                            <Setter Property="UIElement.AllowDrop" Value="True" />
+                            <Setter Property="FrameworkElement.MinWidth" Value="0" />
+                            <Setter Property="FrameworkElement.MinHeight" Value="0" />
+                            <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+                            <Setter Property="Control.Template">
+                              <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type TextBox}">
+                                  <ScrollViewer Name="PART_ContentHost" Background="#00FFFFFF" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" Focusable="False" />
+                                </ControlTemplate>
+                              </Setter.Value>
+                            </Setter>
+                          </Style.Setters>
+                        </Style>
+                      </TextBox.Style>
+                    </TextBox>
+                    <ToggleButton Name="ComboToggleButton" MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" Grid.Column="1" IsChecked="{Binding Path=IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                      <ToggleButton.Style>
+                        <Style TargetType="{x:Type ToggleButton}">
+                          <Style.Setters>
+                            <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+                            <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+                            <Setter Property="UIElement.Focusable" Value="False" />
+                            <Setter Property="ButtonBase.ClickMode" Value="{x:Static Member=ClickMode.Press}" />
+                            <Setter Property="Control.Template">
+                              <Setter.Value>
+                                <ControlTemplate>
+                                  <Border Name="PART_ComboThumb" BorderBrush="{TemplateBinding Border.BorderBrush}" Background="{TemplateBinding Panel.Background}" BorderThickness="{TemplateBinding Border.BorderThickness}">
+                                    <Border.Child>
+                                      <Border Name="PART_ComboThumbInner">
+                                        <Border.Child>
+                                          <Path Name="Arrow" Data="M0,0L3.5,4 7,0z" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxNormalExpandForeground}}}" />
+                                        </Border.Child>
+                                      </Border>
+                                    </Border.Child>
+                                  </Border>
+                                  <ControlTemplate.Triggers>
+                                    <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                      <Trigger.Setters>
+                                        <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBorder}}}" Property="Border.BorderBrush" />
+                                        <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBackground}}}" Property="Panel.Background" />
+                                        <Setter TargetName="PART_ComboThumb" Property="Border.BorderThickness" Value="1" />
+                                      </Trigger.Setters>
+                                    </Trigger>
+                                    <Trigger SourceName="PART_ComboThumb" Property="UIElement.IsMouseOver" Value="True">
+                                      <Trigger.Setters>
+                                        <Setter TargetName="PART_ComboThumb" Property="Border.BorderThickness" Value="1" />
+                                        <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandHoverBorder}}}" Property="Border.BorderBrush" />
+                                        <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandHoverBackground}}}" Property="Panel.Background" />
+                                        <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandHoverForeground}}}" Property="TextElement.Foreground" />
+                                        <Setter TargetName="PART_ComboThumbInner" Property="Border.BorderThickness" Value="1" />
+                                        <Setter TargetName="PART_ComboThumbInner" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandHoverBorderInner}}}" Property="Border.BorderBrush" />
+                                      </Trigger.Setters>
+                                    </Trigger>
+                                    <Trigger Property="ToggleButton.IsChecked" Value="True">
+                                      <Trigger.Setters>
+                                        <Setter TargetName="PART_ComboThumb" Property="Border.BorderThickness" Value="1" />
+                                        <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBorder}}}" Property="Border.BorderBrush" />
+                                        <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBackground}}}" Property="Panel.Background" />
+                                        <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandedExpandForeground}}}" Property="TextElement.Foreground" />
+                                        <Setter TargetName="PART_ComboThumbInner" Property="Border.BorderThickness" Value="1" />
+                                        <Setter TargetName="PART_ComboThumbInner" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBorderInner}}}" Property="Border.BorderBrush" />
+                                      </Trigger.Setters>
+                                    </Trigger>
+                                    <Trigger Property="UIElement.IsEnabled" Value="False">
+                                      <Trigger.Setters>
+                                        <Setter TargetName="Arrow" Property="Shape.Fill">
+                                          <Setter.Value>
+                                            <SolidColorBrush>
+                                              #FFAFAFAF
+                                            </SolidColorBrush>
+                                          </Setter.Value>
+                                        </Setter>
+                                      </Trigger.Setters>
+                                    </Trigger>
+                                  </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                              </Setter.Value>
+                            </Setter>
+                          </Style.Setters>
+                        </Style>
+                      </ToggleButton.Style>
+                    </ToggleButton>
+                  </Grid.Children>
+                </Grid>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Trigger.Setters>
+                      <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverBackground}}}" Property="Panel.Background" />
+                      <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverForeground}}}" Property="TextElement.Foreground" />
+                      <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverBorder}}}" Property="Border.BorderBrush" />
+                      <Setter TargetName="ComboToggleButton" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBorder}}}" Property="Border.BorderBrush" />
+                      <Setter TargetName="ComboToggleButton" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBackground}}}" Property="Panel.Background" />
+                      <Setter TargetName="ComboToggleButton" Property="Border.BorderThickness" Value="1" />
+                    </Trigger.Setters>
+                  </Trigger>
+                  <Trigger Property="UIElement.IsKeyboardFocusWithin" Value="True">
+                    <Trigger.Setters>
+                      <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverBackground}}}" Property="Panel.Background" />
+                      <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverForeground}}}" Property="TextElement.Foreground" />
+                      <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverBorder}}}" Property="Border.BorderBrush" />
+                      <Setter TargetName="ComboToggleButton" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBorder}}}" Property="Border.BorderBrush" />
+                      <Setter TargetName="ComboToggleButton" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBackground}}}" Property="Panel.Background" />
+                      <Setter TargetName="ComboToggleButton" Property="Border.BorderThickness" Value="1" />
+                    </Trigger.Setters>
+                  </Trigger>
+                  <Trigger Property="ItemsControl.HasItems" Value="False">
+                    <Trigger.Setters>
+                      <Setter TargetName="DropDownBorder" Property="FrameworkElement.Height" Value="95" />
+                    </Trigger.Setters>
+                  </Trigger>
+                  <Trigger Property="UIElement.IsEnabled" Value="False">
+                    <Trigger.Setters>
+                      <Setter Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" Property="TextElement.Foreground" />
+                      <Setter Property="Panel.Background" Value="#FFF4F4F4" />
+                    </Trigger.Setters>
+                  </Trigger>
+                  <Trigger Property="ItemsControl.IsGrouping" Value="True">
+                    <Trigger.Setters>
+                      <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+                    </Trigger.Setters>
+                  </Trigger>
+                  <Trigger SourceName="PART_Popup" Property="Popup.HasDropShadow" Value="True">
+                    <Trigger.Setters>
+                      <Setter TargetName="Shdw" Property="FrameworkElement.Margin" Value="0,0,5,5" />
+                      <Setter TargetName="Shdw" Property="mwt:SystemDropShadowChrome.Color">
+                        <Setter.Value>
+                          <Color>
+                            #71000000
+                          </Color>
+                        </Setter.Value>
+                      </Setter>
+                    </Trigger.Setters>
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Trigger.Setters>
+      </Trigger>
+    </Style.Triggers>
+    <Style.Setters>
+      <Setter Property="FrameworkElement.FocusVisualStyle">
+        <Setter.Value>
+          <Style TargetType="{x:Type IFrameworkInputElement}">
+            <Style.Resources>
+              <ResourceDictionary />
+            </Style.Resources>
+            <Style.Setters>
+              <Setter Property="Control.Template">
+                <Setter.Value>
+                  <ControlTemplate>
+                    <Rectangle Margin="4,4,21,4" SnapsToDevicePixels="True" Stroke="#FF000000" StrokeDashArray="1 2" StrokeThickness="1" />
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style.Setters>
+          </Style>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxNormalForeground}}}" />
+      <Setter Property="Panel.Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxNormalBackground}}}" />
+      <Setter Property="Border.BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxNormalBorder}}}" />
+      <Setter Property="Border.BorderThickness" Value="1" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="{x:Static Member=ScrollBarVisibility.Auto}" />
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="{x:Static Member=ScrollBarVisibility.Auto}" />
+      <Setter Property="Control.Padding">
+        <Setter.Value>
+          <Thickness>
+            2,2,2,2
+          </Thickness>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ComboBox}">
+            <Grid Name="MainGrid" SnapsToDevicePixels="True">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="0" MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" />
+              </Grid.ColumnDefinitions>
+              <Grid.Children>
+                <Popup Name="PART_Popup" Margin="1,1,1,1" Placement="Bottom" AllowsTransparency="True" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" Grid.ColumnSpan="2" IsOpen="{Binding Path=IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" MinWidth="{Binding Path=ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                  <Popup.Child>
+                    <mwt:SystemDropShadowChrome Name="Shdw" MinWidth="0" MaxHeight="{TemplateBinding ComboBox.MaxDropDownHeight}" Color="#00FFFFFF">
+                      <mwt:SystemDropShadowChrome.Child>
+                        <Border Name="DropDownBorder" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1,1,1,1" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+                          <Border.Child>
+                            <ScrollViewer CanContentScroll="True">
+                              <ScrollViewer.Content>
+                                <ItemsPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" KeyboardNavigation.DirectionalNavigation="Contained" />
+                              </ScrollViewer.Content>
+                            </ScrollViewer>
+                          </Border.Child>
+                        </Border>
+                      </mwt:SystemDropShadowChrome.Child>
+                    </mwt:SystemDropShadowChrome>
+                  </Popup.Child>
+                </Popup>
+                <Border Name="Chrome" BorderBrush="{TemplateBinding Border.BorderBrush}" BorderThickness="{TemplateBinding Border.BorderThickness}" Background="{TemplateBinding Panel.Background}" SnapsToDevicePixels="True" Grid.ColumnSpan="2" />
+                <ToggleButton Name="ComboToggleButton" Grid.ColumnSpan="2" IsChecked="{Binding Path=IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                  <ToggleButton.Style>
+                    <Style TargetType="{x:Type ToggleButton}">
+                      <Style.Setters>
+                        <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+                        <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+                        <Setter Property="UIElement.Focusable" Value="False" />
+                        <Setter Property="ButtonBase.ClickMode" Value="{x:Static Member=ClickMode.Press}" />
+                        <Setter Property="Control.Template">
+                          <Setter.Value>
+                            <ControlTemplate>
+                              <Grid>
+                                <Grid.ColumnDefinitions>
+                                  <ColumnDefinition Width="*" />
+                                  <ColumnDefinition Width="0" MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                  <Border Background="#00FFFFFF" Grid.Column="0" />
+                                  <Border Name="PART_ComboThumb" BorderBrush="{TemplateBinding Border.BorderBrush}" Background="{TemplateBinding Panel.Background}" BorderThickness="{TemplateBinding Border.BorderThickness}" Grid.Column="1">
+                                    <Border.Child>
+                                      <Border Name="PART_ComboThumbInner">
+                                        <Border.Child>
+                                          <Path Name="Arrow" Data="M0,0L3.5,4 7,0z" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxNormalExpandForeground}}}" />
+                                        </Border.Child>
+                                      </Border>
+                                    </Border.Child>
+                                  </Border>
+                                </Grid.Children>
+                              </Grid>
+                              <ControlTemplate.Triggers>
+                                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                  <Trigger.Setters>
+                                    <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBorder}}}" Property="Border.BorderBrush" />
+                                    <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBackground}}}" Property="Panel.Background" />
+                                    <Setter TargetName="PART_ComboThumb" Property="Border.BorderThickness" Value="1" />
+                                  </Trigger.Setters>
+                                </Trigger>
+                                <Trigger SourceName="PART_ComboThumb" Property="UIElement.IsMouseOver" Value="True">
+                                  <Trigger.Setters>
+                                    <Setter TargetName="PART_ComboThumb" Property="Border.BorderThickness" Value="1" />
+                                    <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandHoverBorder}}}" Property="Border.BorderBrush" />
+                                    <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandHoverBackground}}}" Property="Panel.Background" />
+                                    <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandHoverForeground}}}" Property="TextElement.Foreground" />
+                                    <Setter TargetName="PART_ComboThumbInner" Property="Border.BorderThickness" Value="1" />
+                                    <Setter TargetName="PART_ComboThumbInner" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandHoverBorderInner}}}" Property="Border.BorderBrush" />
+                                  </Trigger.Setters>
+                                </Trigger>
+                                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                                  <Trigger.Setters>
+                                    <Setter TargetName="PART_ComboThumb" Property="Border.BorderThickness" Value="1" />
+                                    <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBorder}}}" Property="Border.BorderBrush" />
+                                    <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBackground}}}" Property="Panel.Background" />
+                                    <Setter TargetName="PART_ComboThumb" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandedExpandForeground}}}" Property="TextElement.Foreground" />
+                                    <Setter TargetName="PART_ComboThumbInner" Property="Border.BorderThickness" Value="1" />
+                                    <Setter TargetName="PART_ComboThumbInner" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxExpandedExpandBorderInner}}}" Property="Border.BorderBrush" />
+                                  </Trigger.Setters>
+                                </Trigger>
+                                <Trigger Property="UIElement.IsEnabled" Value="False">
+                                  <Trigger.Setters>
+                                    <Setter TargetName="Arrow" Property="Shape.Fill">
+                                      <Setter.Value>
+                                        <SolidColorBrush>
+                                          #FFAFAFAF
+                                        </SolidColorBrush>
+                                      </Setter.Value>
+                                    </Setter>
+                                  </Trigger.Setters>
+                                </Trigger>
+                              </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                          </Setter.Value>
+                        </Setter>
+                      </Style.Setters>
+                    </Style>
+                  </ToggleButton.Style>
+                </ToggleButton>
+                <ContentPresenter Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" ContentTemplateSelector="{TemplateBinding ItemsControl.ItemTemplateSelector}" ContentTemplate="{TemplateBinding ComboBox.SelectionBoxItemTemplate}" Content="{TemplateBinding ComboBox.SelectionBoxItem}" IsHitTestVisible="False" Grid.Column="0" />
+              </Grid.Children>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Trigger.Setters>
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverBackground}}}" Property="Panel.Background" />
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverForeground}}}" Property="TextElement.Foreground" />
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverBorder}}}" Property="Border.BorderBrush" />
+                  <Setter TargetName="ComboToggleButton" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBorder}}}" Property="Border.BorderBrush" />
+                  <Setter TargetName="ComboToggleButton" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.ComboBoxHoverExpandBackground}}}" Property="Panel.Background" />
+                  <Setter TargetName="ComboToggleButton" Property="Border.BorderThickness" Value="1" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger SourceName="PART_Popup" Property="Popup.HasDropShadow" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="Shdw" Property="FrameworkElement.Margin">
+                    <Setter.Value>
+                      <Thickness>
+                        0,0,5,5
+                      </Thickness>
+                    </Setter.Value>
+                  </Setter>
+                  <Setter TargetName="Shdw" Property="mwt:SystemDropShadowChrome.Color" Value="#71000000" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="ItemsControl.HasItems" Value="False">
+                <Trigger.Setters>
+                  <Setter TargetName="DropDownBorder" Property="FrameworkElement.Height" Value="95" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Trigger.Setters>
+                  <Setter Property="TextElement.Foreground" Value="{DynamicResource ResourceKey={x:Static SystemColors.GrayTextBrushKey}}" />
+                  <Setter Property="Panel.Background">
+                    <Setter.Value>
+                      <SolidColorBrush>
+                        #FFF4F4F4
+                      </SolidColorBrush>
+                    </Setter.Value>
+                  </Setter>
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="ItemsControl.IsGrouping" Value="True">
+                <Trigger.Setters>
+                  <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+</ResourceDictionary>

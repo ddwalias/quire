@@ -1,0 +1,141 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:DevCo="clr-namespace:Quire.DevComponents.WpfRibbon">
+  <Style x:Key="{x:Type DevCo:RibbonBackgroundChrome}" TargetType="{x:Type DevCo:RibbonBackgroundChrome}">
+    <Style.Setters>
+      <Setter Property="UIElement.Focusable" Value="False" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Grid SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{TemplateBinding DevCo:RibbonBackgroundChrome.QatRightPosition}" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition />
+              </Grid.RowDefinitions>
+              <Grid.Children>
+                <DockPanel LastChildFill="True" Grid.ColumnSpan="3" Grid.Row="0">
+                  <DockPanel.Children>
+                    <Border Name="TitleBar" Height="{TemplateBinding DevCo:RibbonBackgroundChrome.TotalTitleChromeHeight}" VerticalAlignment="Top" BorderThickness="0,0,0,1" CornerRadius="5,5,0,0" DockPanel.Dock="Top" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveTitleBackground}}}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveTitleBottomBorder}}}" />
+                    <Border Name="TabBackground" BorderThickness="0,1,0,0" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonTabBackground}}}" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.RibbonTabsBorder}}}" />
+                  </DockPanel.Children>
+                </DockPanel>
+                <Image Name="WinIcon" Width="16" Height="16" Visibility="Collapsed" Grid.Column="0" Grid.Row="0" />
+                <DevCo:TitlePanel Name="PART_TitleContent" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Stretch" />
+                <StackPanel Orientation="Horizontal" Grid.Column="2" Grid.Row="0" Margin="0,2,0,0">
+                  <StackPanel.Children>
+                    <Button Name="PART_SysMinimizeButton" VerticalAlignment="Top" Visibility="{TemplateBinding DevCo:RibbonBackgroundChrome.MinimizeButtonVisibility}" Focusable="False" Style="{DynamicResource {ComponentResourceKey ResourceId=TitleButton, TypeInTargetAssembly=DevCo:RibbonBackgroundChrome}}">
+                      <Button.Content>
+                        <Canvas Width="9" Height="9">
+                          <Canvas.Children>
+                            <Line X1="0" Y1="6" X2="8" Y2="6" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground1}}}" />
+                            <Line X1="0" Y1="7" X2="8" Y2="7" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground2}}}" />
+                            <Line X1="0" Y1="8" X2="8" Y2="8" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}}" />
+                          </Canvas.Children>
+                        </Canvas>
+                      </Button.Content>
+                    </Button>
+                    <Button Name="PART_SysMaximizeButton" VerticalAlignment="Top" Visibility="{TemplateBinding DevCo:RibbonBackgroundChrome.MaximizeButtonVisibility}" Focusable="False" Style="{DynamicResource {ComponentResourceKey ResourceId=TitleButton, TypeInTargetAssembly=DevCo:RibbonBackgroundChrome}}">
+                      <Button.Content>
+                        <Canvas Width="9" Height="9">
+                          <Canvas.Children>
+                            <Line X1="0" Y1="1.5" X2="9" Y2="1.5" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground1}}}" />
+                            <Rectangle Canvas.Top="2" Canvas.Left="0" StrokeThickness="1" Width="9" Height="6" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground2}}}" />
+                            <Line X1="1" Y1="3" X2="8" Y2="3" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground2}}}" />
+                            <Line X1="1" Y1="4" X2="8" Y2="4" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}}" />
+                            <Line X1="0" Y1="8" X2="9" Y2="8" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}}" />
+                          </Canvas.Children>
+                        </Canvas>
+                      </Button.Content>
+                    </Button>
+                    <Button Name="PART_SysRestoreButton" VerticalAlignment="Top" Visibility="{TemplateBinding DevCo:RibbonBackgroundChrome.RestoreButtonVisibility}" Focusable="False" Style="{DynamicResource {ComponentResourceKey ResourceId=TitleButton, TypeInTargetAssembly=DevCo:RibbonBackgroundChrome}}">
+                      <Button.Content>
+                        <Canvas Width="9" Height="8">
+                          <Canvas.Children>
+                            <Line X1="2" Y1="1.5" X2="9" Y2="1.5" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground1}}}" />
+                            <Rectangle Canvas.Top="2" Canvas.Left="6" StrokeThickness="1" Width="3" Height="5" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground2}}}" />
+                            <Line X1="3" Y1="3" X2="8" Y2="3" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}}" />
+                            <Line X1="2" Y1="7" X2="8" Y2="7" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}}" />
+                            <Line X1="0" Y1="2.5" X2="7" Y2="2.5" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground1}}}" />
+                            <Rectangle Canvas.Top="3" Canvas.Left="0" StrokeThickness="1" Width="7" Height="5" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground2}}}" />
+                            <Line X1="1" Y1="4" X2="6" Y2="4" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}}" />
+                            <Line X1="0" Y1="8" X2="6" Y2="8" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}}" />
+                          </Canvas.Children>
+                        </Canvas>
+                      </Button.Content>
+                    </Button>
+                    <Button Name="PART_SysCloseButton" VerticalAlignment="Top" Visibility="{TemplateBinding DevCo:RibbonBackgroundChrome.CloseButtonVisibility}" Focusable="False" Style="{DynamicResource {ComponentResourceKey ResourceId=TitleButton, TypeInTargetAssembly=DevCo:RibbonBackgroundChrome}}">
+                      <Button.Content>
+                        <Canvas Width="11" Height="9" SnapsToDevicePixels="True">
+                          <Canvas.Children>
+                            <Path StrokeThickness="1" Data="M0,8L4,8 5,6 7,8 11,8" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground3}}}" />
+                            <Path Data="M1,0L4,0 5,2 7,0 10,0 7,4 7,5 10,8 7,8 5,6 4,8 1,8 4,5 4,4z" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground2}}}" />
+                            <Path StrokeThickness="1" Data="M1,0.5L4,0.5 5,2.5 7,0.5 10,0.5" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonForeground1}}}" />
+                          </Canvas.Children>
+                        </Canvas>
+                      </Button.Content>
+                    </Button>
+                  </StackPanel.Children>
+                </StackPanel>
+              </Grid.Children>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="DevCo:RibbonBackgroundChrome.IsActive" Value="False">
+                <Trigger.Setters>
+                  <Setter TargetName="TitleBar" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowInactiveTitleBottomBorder}}}" Property="Border.BorderBrush" />
+                  <Setter TargetName="TitleBar" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowInactiveTitleBackground}}}" Property="Panel.Background" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="DevCo:RibbonBackgroundChrome.IsGlassEnabled" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="TitleBar" Property="Panel.Background" Value="#00FFFFFF" />
+                  <Setter TargetName="TitleBar" Property="Border.BorderThickness" Value="0" />
+                  <Setter TargetName="TabBackground" Property="Border.BorderThickness" Value="0" />
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+  <Style x:Key="{ComponentResourceKey {x:Type DevCo:RibbonBackgroundChrome}, TitleButton}" TargetType="{x:Type Button}">
+    <Style.Setters>
+      <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border Name="PART_SysButtonBorder" BorderThickness="1" Background="#00FFFFFF" BorderBrush="#00FFFFFF" CornerRadius="3" IsHitTestVisible="True">
+              <Border.Child>
+                <Border Name="PART_SysButtonBorderInner" CornerRadius="3" BorderThickness="1" Padding="6,5,6,5">
+                  <Border.Child>
+                    <ContentPresenter HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" RecognizesAccessKey="False" Content="{TemplateBinding ContentControl.Content}" />
+                  </Border.Child>
+                </Border>
+              </Border.Child>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_SysButtonBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonHoverBackground}}}" Property="Panel.Background" />
+                  <Setter TargetName="PART_SysButtonBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonHoverBorder}}}" Property="Border.BorderBrush" />
+                  <Setter TargetName="PART_SysButtonBorderInner" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonHoverBorderInner}}}" Property="Border.BorderBrush" />
+                  <Setter TargetName="PART_SysButtonBorderInner" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonHoverInnerLight}}}" Property="Panel.Background" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="ButtonBase.IsPressed" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="PART_SysButtonBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonPressedBackground}}}" Property="Panel.Background" />
+                  <Setter TargetName="PART_SysButtonBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonPressedBorder}}}" Property="Border.BorderBrush" />
+                  <Setter TargetName="PART_SysButtonBorderInner" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonPressedBorderInner}}}" Property="Border.BorderBrush" />
+                  <Setter TargetName="PART_SysButtonBorderInner" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=DevCo:Ribbon, ResourceId={x:Static DevCo:RibbonColors.WindowActiveSystemButtonPressedInnerLight}}}" Property="Panel.Background" />
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+</ResourceDictionary>

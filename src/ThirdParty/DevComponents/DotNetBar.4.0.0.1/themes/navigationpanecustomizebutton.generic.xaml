@@ -1,0 +1,59 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dc="clr-namespace:Quire.DevComponents.WpfRibbon">
+  <Style x:Key="{x:Type dc:NavigationPaneCustomizeButton}" TargetType="{x:Type dc:NavigationPaneCustomizeButton}">
+    <Style.Setters>
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemNormalForeground}}}" />
+      <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+      <Setter Property="UIElement.Focusable" Value="False" />
+      <Setter Property="Control.Padding" Value="7" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border Name="ItemBorder" Background="#00FFFFFF" Cursor="Hand" Padding="{TemplateBinding Control.Padding}">
+              <Border.Child>
+                <Canvas Width="5" Height="5">
+                  <Canvas.Children>
+                    <Path Data="M0,1L5,1 2.5,4z" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemCustomizeForegroundHighlight}}}" />
+                    <Path Data="M0,0L5,0 2.5,3z" Fill="{TemplateBinding TextElement.Foreground}" />
+                  </Canvas.Children>
+                </Canvas>
+              </Border.Child>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="ItemBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemMouseOverBackground}}}" Property="Panel.Background" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="ButtonBase.IsPressed" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="ItemBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemMouseDownBackground}}}" Property="Panel.Background" />
+                </Trigger.Setters>
+              </Trigger>
+              <Trigger Property="dc:NavigationPaneCustomizeButton.IsCustomizeMenuOpen" Value="True">
+                <Trigger.Setters>
+                  <Setter TargetName="ItemBorder" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:NavigationPane, ResourceId={x:Static dc:NavigationPaneColors.PaneItemSelectedBackground}}}" Property="Panel.Background" />
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+  <ContextMenu x:Key="{ComponentResourceKey {x:Type dc:NavigationPane}, NavPaneCustomizeContextMenu}" Style="{DynamicResource {ComponentResourceKey ResourceId=FlatContextMenu, TypeInTargetAssembly=dc:Ribbon}}">
+    <ContextMenu.Items>
+      <MenuItem Header="{x:Static dc:NavigationPane.SystemShowMoreButtonsMenuItem}" Style="{DynamicResource {ComponentResourceKey ResourceId=FlatMenuItem, TypeInTargetAssembly=dc:Ribbon}}">
+        <MenuItem.Icon>
+          <Image Source="images/NavPaneShowMore.png" Stretch="None" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Header="{x:Static dc:NavigationPane.SystemShowFewerButtonsMenuItem}" Style="{DynamicResource {ComponentResourceKey ResourceId=FlatMenuItem, TypeInTargetAssembly=dc:Ribbon}}">
+        <MenuItem.Icon>
+          <Image Source="images/NavPaneShowLess.png" Stretch="None" />
+        </MenuItem.Icon>
+      </MenuItem>
+      <MenuItem Header="{x:Static dc:NavigationPane.SystemNavPaneOptionMenuItem}" Style="{DynamicResource {ComponentResourceKey ResourceId=FlatMenuItem, TypeInTargetAssembly=dc:Ribbon}}" />
+      <MenuItem Header="{x:Static dc:NavigationPane.SystemAddRemoveMenuItem}" Style="{DynamicResource {ComponentResourceKey ResourceId=FlatMenuItem, TypeInTargetAssembly=dc:Ribbon}}" />
+    </ContextMenu.Items>
+  </ContextMenu>
+</ResourceDictionary>
