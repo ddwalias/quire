@@ -2241,91 +2241,64 @@ public partial class DockSite
     private Size MeasureArrange(Size arrangeBounds, bool isArrange)
     {
         Rect val = new Rect(arrangeBounds);
-        Size desiredSize;
         if (m_TopAutoHidePanel != null)
         {
             if (isArrange)
             {
-                AutoHidePanel topAutoHidePanel = m_TopAutoHidePanel;
-                double x = val.X;
-                double y = val.Y;
-                double width = val.Width;
-                desiredSize = m_TopAutoHidePanel.DesiredSize;
-                topAutoHidePanel.Arrange(new Rect(x, y, width, desiredSize.Height));
+                m_TopAutoHidePanel.Arrange(new Rect(val.X, val.Y, val.Width, m_TopAutoHidePanel.DesiredSize.Height));
             }
             else
             {
                 m_TopAutoHidePanel.Measure(val.Size);
             }
-            double height = val.Height;
-            desiredSize = m_TopAutoHidePanel.DesiredSize;
-            val.Height = height - desiredSize.Height;
-            double y2 = val.Y;
-            desiredSize = m_TopAutoHidePanel.DesiredSize;
-            val.Y = y2 + desiredSize.Height;
+
+            val.Height -= m_TopAutoHidePanel.DesiredSize.Height;
+            val.Y += m_TopAutoHidePanel.DesiredSize.Height;
         }
+
         if (m_BottomAutoHidePanel != null)
         {
             if (isArrange)
             {
-                AutoHidePanel bottomAutoHidePanel = m_BottomAutoHidePanel;
-                double x2 = val.X;
-                double bottom = val.Bottom;
-                desiredSize = m_BottomAutoHidePanel.DesiredSize;
-                double num = bottom - desiredSize.Height;
-                double width2 = val.Width;
-                desiredSize = m_BottomAutoHidePanel.DesiredSize;
-                bottomAutoHidePanel.Arrange(new Rect(x2, num, width2, desiredSize.Height));
+                m_BottomAutoHidePanel.Arrange(new Rect(val.X, val.Bottom - m_BottomAutoHidePanel.DesiredSize.Height, val.Width, m_BottomAutoHidePanel.DesiredSize.Height));
             }
             else
             {
                 m_BottomAutoHidePanel.Measure(val.Size);
             }
-            double height2 = val.Height;
-            desiredSize = m_BottomAutoHidePanel.DesiredSize;
-            val.Height = height2 - desiredSize.Height;
+
+            val.Height -= m_BottomAutoHidePanel.DesiredSize.Height;
         }
+
         if (m_LeftAutoHidePanel != null)
         {
             if (isArrange)
             {
-                AutoHidePanel leftAutoHidePanel = m_LeftAutoHidePanel;
-                double x3 = val.X;
-                double y3 = val.Y;
-                desiredSize = m_LeftAutoHidePanel.DesiredSize;
-                leftAutoHidePanel.Arrange(new Rect(x3, y3, desiredSize.Width, val.Height));
+                m_LeftAutoHidePanel.Arrange(new Rect(val.X, val.Y, m_LeftAutoHidePanel.DesiredSize.Width, val.Height));
             }
             else
             {
                 m_LeftAutoHidePanel.Measure(val.Size);
             }
-            double x4 = val.X;
-            desiredSize = m_LeftAutoHidePanel.DesiredSize;
-            val.X = x4 + desiredSize.Width;
-            double width3 = val.Width;
-            desiredSize = m_LeftAutoHidePanel.DesiredSize;
-            val.Width = width3 - desiredSize.Width;
+
+            val.X += m_LeftAutoHidePanel.DesiredSize.Width;
+            val.Width -= m_LeftAutoHidePanel.DesiredSize.Width;
         }
+
         if (m_RightAutoHidePanel != null)
         {
             if (isArrange)
             {
-                AutoHidePanel rightAutoHidePanel = m_RightAutoHidePanel;
-                double right = val.Right;
-                desiredSize = m_RightAutoHidePanel.DesiredSize;
-                double num2 = right - desiredSize.Width;
-                double y4 = val.Y;
-                desiredSize = m_RightAutoHidePanel.DesiredSize;
-                rightAutoHidePanel.Arrange(new Rect(num2, y4, desiredSize.Width, val.Height));
+                m_RightAutoHidePanel.Arrange(new Rect(val.Right - m_RightAutoHidePanel.DesiredSize.Width, val.Y, m_RightAutoHidePanel.DesiredSize.Width, val.Height));
             }
             else
             {
                 m_RightAutoHidePanel.Measure(val.Size);
             }
-            double width4 = val.Width;
-            desiredSize = m_RightAutoHidePanel.DesiredSize;
-            val.Width = width4 - desiredSize.Width;
+
+            val.Width -= m_RightAutoHidePanel.DesiredSize.Width;
         }
+
         foreach (SplitPanel splitPanel in SplitPanels)
         {
             if (splitPanel.Visibility == Visibility.Collapsed)
@@ -2356,26 +2329,27 @@ public partial class DockSite
                     }
                 }
             }
-            switch (dock)
+            if (dock == Dock.Left)
             {
-            case Dock.Left:
                 finalRect = new Rect(val.X, val.Y, desiredSize2.Width, val.Height);
                 val.Width = Math.Max(0.0, val.Width - desiredSize2.Width);
                 val.X += desiredSize2.Width;
-                break;
-            case Dock.Right:
+            }
+            else if (dock == Dock.Right)
+            {
                 finalRect = new Rect(val.Right - desiredSize2.Width, val.Y, desiredSize2.Width, val.Height);
                 val.Width = Math.Max(0.0, val.Width - desiredSize2.Width);
-                break;
-            case Dock.Top:
+            }
+            else if (dock == Dock.Top)
+            {
                 finalRect = new Rect(val.X, val.Y, val.Width, desiredSize2.Height);
                 val.Height = Math.Max(0.0, val.Height - desiredSize2.Height);
                 val.Y += desiredSize2.Height;
-                break;
-            case Dock.Bottom:
+            }
+            else if (dock == Dock.Bottom)
+            {
                 finalRect = new Rect(val.X, val.Bottom - desiredSize2.Height, val.Width, desiredSize2.Height);
                 val.Height = Math.Max(0.0, val.Height - desiredSize2.Height);
-                break;
             }
             if (isArrange)
             {
