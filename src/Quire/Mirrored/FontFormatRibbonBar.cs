@@ -14,6 +14,8 @@ namespace Quire;
 
 public partial class FontFormatRibbonBar
 {
+    public FontFormatRibbonBar() => InitializeComponent();
+
     private void ChangeFontSize(DelegateFunction1<double, double> impl)
     {
         if (fontSizeDropDown.Text != null && FontSizeValidationRule.ValidateFontSizeStringInput(fontSizeDropDown.Text, CultureInfo.InvariantCulture, out var fontSize))
