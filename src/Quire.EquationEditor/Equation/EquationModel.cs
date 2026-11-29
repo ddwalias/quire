@@ -1,3 +1,4 @@
+using System;
 #nullable disable
 using Quire.Calculation.Core;
 using Quire.Controls.Core;
@@ -382,11 +383,37 @@ public partial class EquationModel
 
     partial class f_
     {
+        [MirrorName("a")]
+        public static readonly f_ a_;
+
+        [MirrorName("b")]
+        public static Func<MathNode, bool> b_;
+
+        public static Func<MathNode, bool> c;
+
+        public static Func<(RedefinitionWarning parsedWarning, MathNode warningNode), bool> d;
+
+        public static Func<IdLabels?, bool> e;
+
+        static f_()
+        {
+            a_ = new f_();
+        }
+
         [MirrorVerified("Release IL")]
         public f_() { }
 
         [MirrorVerified("Release IL")]
+        internal bool b(MathNode mathNode) => !mathNode.IsReadonly;
+
+        [MirrorVerified("Release IL")]
         internal bool a(MathNode mathNode) => mathNode.IsReadonly;
+
+        [MirrorVerified("Release IL")]
+        internal bool a((RedefinitionWarning parsedWarning, MathNode warningNode) args) => args.warningNode != null;
+
+        [MirrorVerified("Release IL")]
+        internal bool a(IdLabels? label) => label.HasValue;
     }
 
     partial class g_
@@ -397,14 +424,37 @@ public partial class EquationModel
 
     partial class h_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public MathNode b;
+
         [MirrorVerified("Release IL")]
         public h_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a()
+        {
+            a_.s__[0] = b;
+            return true;
+        }
     }
 
     partial class i_
     {
+        [MirrorName("a")]
+        public MathNode a_;
+
+        public h_ b;
+
         [MirrorVerified("Release IL")]
         public i_() { }
+
+        [MirrorVerified("Release IL")]
+        internal void a()
+        {
+            b.a_.s__[0] = a_;
+        }
     }
 
     partial class j_
@@ -415,8 +465,16 @@ public partial class EquationModel
 
     partial class k_
     {
+        [MirrorName("a")]
+        public IdLabelToStringConverter a_;
+
+        public Func<string, IdLabels?> b;
+
         [MirrorVerified("Release IL")]
         public k_() { }
+
+        [MirrorVerified("Release IL")]
+        internal IdLabels? a(string value) => (IdLabels?)a_.ConvertBack(value, typeof(IdLabels), null, null);
     }
 
     partial class l_
@@ -427,8 +485,22 @@ public partial class EquationModel
 
     partial class m_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        [MirrorName("b")]
+        public System.Windows.Visibility b_;
+
         [MirrorVerified("Release IL")]
         public m_() { }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls the private setter a(Visibility) with call; a property set on a field receiver is emitted as callvirt set_VisibleLhsOfDefinition")]
+        internal void b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls the private setter a(Visibility) with call; a property set on a field receiver is emitted as callvirt set_VisibleLhsOfDefinition")]
+        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     partial class n_
@@ -439,8 +511,16 @@ public partial class EquationModel
 
     partial class o_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public FindReplaceQuery b;
+
         [MirrorVerified("Release IL")]
         public o_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.a4(b);
     }
 
     partial class p_
