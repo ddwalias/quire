@@ -52,3 +52,4 @@ Rule learned: Mathcad's struct property reads (Size, Rect, Point) go through one
 - `Fence.CalculateGlyphGap(ExtendedFont)` (Controls.Internal.Fence.cs): Mathcad stores the second ink box into the same Rect local it reads Top from while the first Top waits on the stack; Roslyn uses a fresh temporary
 - `HorizontalFence.MeasureOverride` (Controls.Internal.HorizontalFence.cs): Mathcad branches on Geometry.IsEmpty() with brfalse into the Bounds arm and falls through to the 0.0 arm; this compiler emits the opposite polarity or an extra br
 - `HorizontalFence.OnRender` (Controls.Internal.HorizontalFence.cs): same Geometry.IsEmpty() branch shape as MeasureOverride
+- `VisualNthRootOperatorNode.MeasureStaticLayout` (Controls.Internal.VisualNthRootOperatorNode.cs): Mathcad's foreach over the array keeps no element local (the element is consumed straight off the stack); Roslyn always declares one
