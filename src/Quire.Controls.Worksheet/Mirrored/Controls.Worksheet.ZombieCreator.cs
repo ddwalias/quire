@@ -81,10 +81,15 @@ public partial class ZombieCreator
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the created-zombie count delta on the evaluation stack across the DevAssert call and branches; C# cannot emit that")]
     public ICollection<IWhiteboardItemZombie> CreateZombies(out IWhiteboardItemZombie activeZombie)
     {
+        CreateZombiesData data;
+        ICustomSplitItem customSplitItem;
+        int numZombiesAbove;
+        ICollection<IWhiteboardItemZombie> zombies;
+        double extraHeight;
         DebugTools.DevAssert(ItemBounds.Left <= 0.0 && ItemBounds.Right >= ItemSize.Width && ItemBounds.Top <= 0.0 && ItemBounds.Bottom >= ItemSize.Height, null);
         _zombiePageIndexMap.Clear();
         ItemManager.SetItemClipGeometry(Item, null);
-        CreateZombiesData data = new CreateZombiesData
+        data = new CreateZombiesData
         {
             ItemBoundsTopLeft = GetItemBoundsTopLeftRelativeToItemPage(ItemBounds)
         };
@@ -93,15 +98,15 @@ public partial class ZombieCreator
         data.ItemClipWidth = ItemBounds.Right - data.ItemClipLeft + _pageLayout.PageWidth;
         data.ZombieClipWidth = ConvertXcoordFromItemToZombie(ItemBounds.Right) - data.ZombieClipLeft + _pageLayout.PageWidth;
         data.ZombieXLocation = RoundLocation(data.ItemBoundsLeft);
-        ICustomSplitItem customSplitItem = Item as ICustomSplitItem;
+        customSplitItem = Item as ICustomSplitItem;
         CreateZombiesAboveItemPage(data, customSplitItem);
-        int numZombiesAbove = _zombiePageIndexMap.Keys.Count;
+        numZombiesAbove = _zombiePageIndexMap.Keys.Count;
         UpdateItemClipAndOffset(data, customSplitItem);
         activeZombie = CreateZombiesBelowItemPage(data, customSplitItem);
-        ICollection<IWhiteboardItemZombie> zombies = _zombiePageIndexMap.Keys;
+        zombies = _zombiePageIndexMap.Keys;
         int numZombiesBelow = zombies.Count - numZombiesAbove;
         DebugTools.DevAssert(numZombiesBelow + numZombiesAbove > 0 || (PageIndex == 0 && data.ItemBoundsTop < 0.0 && data.ItemBoundsTop + ItemBounds.Height <= PageBodyHeight), null);
-        double extraHeight = _pageLayout.PageHeight * 2.0;
+        extraHeight = _pageLayout.PageHeight * 2.0;
         bool firstItemAboveWorksheet;
         if (numZombiesAbove != 0)
         {
