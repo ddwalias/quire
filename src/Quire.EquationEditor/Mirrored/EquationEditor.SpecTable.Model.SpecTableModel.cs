@@ -1004,6 +1004,48 @@ public partial class SpecTableModel
         public void Redo() => Do();
     }
 
+    partial class e_
+    {
+        public string Name => "Delete Spec Table Row";
+
+        public e_(SpecTableModel model, int rowIndex, int activeColumn)
+        {
+            a = model;
+            b = rowIndex;
+            c = activeColumn < 0 ? 0 : activeColumn;
+        }
+
+        public bool Do()
+        {
+            d = new CompoundCommand();
+            using (new CommandScope(d))
+            {
+                for (int columnIndex = 0; columnIndex < a.ColumnCount; columnIndex++)
+                {
+                    a.b(columnIndex, b);
+                }
+            }
+
+            a.b();
+            a.a(c, b);
+            return true;
+        }
+
+        public void Undo()
+        {
+            d.Undo();
+            a.b();
+            a.f(b, c);
+        }
+
+        public void Redo()
+        {
+            d.Redo();
+            a.b();
+            a.a(c, b);
+        }
+    }
+
     partial class i_
     {
         [MirrorVerified("Release IL")]
