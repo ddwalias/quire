@@ -35,23 +35,23 @@ public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior
     private static EnumFunctionalityKey GetCategoryFunctionalityKeyForTreeViewItem(ItemCollection treeViewCategoryItems)
     {
         IEnumerable<EnumFunctionalityKey> enumerable = new List<EnumFunctionalityKey>();
-        int num = 0;
+        int intersectionCount = 0;
         if (DebugTools.DevAssert(treeViewCategoryItems.Count > 0, "No function elements inside category.").Passed)
         {
             ((List<EnumFunctionalityKey>)enumerable).AddRange(GetItemCategoriesFunctionalityKeys(treeViewCategoryItems[0]));
-            num = enumerable.Count();
-            for (int num2 = 1; num2 < treeViewCategoryItems.Count; num2++)
+            intersectionCount = enumerable.Count();
+            for (int index = 1; index < treeViewCategoryItems.Count; index++)
             {
-                IList<EnumFunctionalityKey> itemCategoriesFunctionalityKeys = GetItemCategoriesFunctionalityKeys(treeViewCategoryItems[num2]);
+                IList<EnumFunctionalityKey> itemCategoriesFunctionalityKeys = GetItemCategoriesFunctionalityKeys(treeViewCategoryItems[index]);
                 enumerable = enumerable.Intersect(itemCategoriesFunctionalityKeys);
-                num = enumerable.Count();
-                if (num == 0 || num == 1)
+                intersectionCount = enumerable.Count();
+                if (intersectionCount == 0 || intersectionCount == 1)
                 {
                     break;
                 }
             }
         }
-        DebugTools.DevAssert(num == 0 || num == 1, "More than one functionality key was found for category.");
+        DebugTools.DevAssert(intersectionCount == 0 || intersectionCount == 1, "More than one functionality key was found for category.");
         if (enumerable.Count() != 0)
         {
             return enumerable.ElementAt(0);
