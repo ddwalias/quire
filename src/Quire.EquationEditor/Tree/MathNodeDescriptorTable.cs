@@ -11,9 +11,33 @@ public partial class MathNodeDescriptorTable
 
     public IDictionary<string, IdLabels> IDLabelMapDictionary;
 
-    public IEnumerable<IMathNodeDescriptor> ValueDescriptors => new c(-2) { d = this };
+    public IEnumerable<IMathNodeDescriptor> ValueDescriptors
+    {
+        get
+        {
+            foreach (MathNodeDescriptor value in Values)
+            {
+                if (value.CarriesValue && !value.ExplicitValue)
+                {
+                    yield return value;
+                }
+            }
+        }
+    }
 
-    public IEnumerable<IMathNodeDescriptor> FormattedStringValueDescriptors => new b(-2) { d = this };
+    public IEnumerable<IMathNodeDescriptor> FormattedStringValueDescriptors
+    {
+        get
+        {
+            foreach (MathNodeDescriptor valueDescriptor in ValueDescriptors)
+            {
+                if (valueDescriptor.InfoType == typeof(IdentifierNodeInfo))
+                {
+                    yield return valueDescriptor;
+                }
+            }
+        }
+    }
 
     public void Add(MathNodeDescriptor descriptor)
     {
