@@ -53,3 +53,8 @@ Rule learned: Mathcad's struct property reads (Size, Rect, Point) go through one
 - `HorizontalFence.MeasureOverride` (Controls.Internal.HorizontalFence.cs): Mathcad branches on Geometry.IsEmpty() with brfalse into the Bounds arm and falls through to the 0.0 arm; this compiler emits the opposite polarity or an extra br
 - `HorizontalFence.OnRender` (Controls.Internal.HorizontalFence.cs): same Geometry.IsEmpty() branch shape as MeasureOverride
 - `VisualNthRootOperatorNode.MeasureStaticLayout` (Controls.Internal.VisualNthRootOperatorNode.cs): Mathcad's foreach over the array keeps no element local (the element is consumed straight off the stack); Roslyn always declares one
+- `RubberBandHighlighter.IsParentVisibilitySensitive` and `ResizableParentNode` (Controls.Internal.RubberBandHighlighter.cs): Mathcad's property-pattern locals are numbered in a different order from Roslyn's, which changes local encodings and branch sizes
+- `RubberBandHighlighter.AreLinesRectanglesNotIntersect_DEBUG`: Mathcad materializes the ContainsStepRange || test as a bool (ldc.i4.1 join) before brtrue, which Roslyn never emits
+- `RubberBandHighlighter.GetChildRect`: Mathcad keeps the TransformToVisual result on the evaluation stack across the next statements instead of in a local
+- `RubberBandHighlighter.OnRender`: Mathcad lowers the two-case switch on CornerStyle as a switch opcode with three targets; Roslyn emits an if chain
+- Lambda ordinals: Roslyn numbers `<>c` lambdas by the member's position in the type, so the four constructors had to precede the LinesElements property to reproduce `b__26_0`.
