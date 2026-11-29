@@ -140,6 +140,16 @@ install has a recorded reason in `Rules.NotMirrored`, and the [assembly map](ass
   `MixedMode/Quire.Engine.Utl.vcxproj` behind a `.csproj` wrapper ([mapping](mapping.md)). A C++/CLI target that
   still hosts other assemblies (`Quire.Engine` hosts `engutils-mgd`) splits after them; MirrorGen refuses otherwise.
 
+## D-interim-split: preserve one project per assembly during language migration (2026-11-29)
+
+While the Mpl build and C++/CLI migrations are pending, each such original assembly may use an interim C# project
+named for its D20 target. Move the generated stubs, hand-written members, and any Mpl compiler outputs into that
+project now, keeping namespaces, type names, and file layout stable so the later original-language project can replace
+the C# build without another source move. Mark each interim unit in `assembly-map.json`; `Rules.IsSplit` may route to
+its target while the marker is present. Release IL validation remains active and keeps previously exact members exact.
+Only support code with no Mathcad assembly counterpart may stay in a shared support project. The interim marker and
+C# project are removed when the corresponding Mpl MSBuild or C++/CLI `.vcxproj` build takes over.
+
 ## D21: own-assembly resource URIs and product-only members (2026-10-23)
 
 The XAML compiler writes the building assembly's name into `InitializeComponent`'s pack URI
