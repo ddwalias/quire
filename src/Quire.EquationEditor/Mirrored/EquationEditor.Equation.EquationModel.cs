@@ -1,5 +1,7 @@
 #nullable disable
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Quire.Calculation.Core;
@@ -9,6 +11,7 @@ using Quire.EquationEditor.Tree.Navigation;
 using Quire.Mirror;
 using Quire.Wpf;
 using System.Windows;
+using System.Windows.Input;
 using Quire.EquationEditor.Tree.Transform;
 using Quire.Native.PtcEquationEditor;
 using Quire.Undo;
@@ -551,6 +554,103 @@ public partial class EquationModel
         {
             ScopeNode(EvaluationRoot[1]);
         }
+    }
+
+    [MirrorVerified("Release IL")]
+    public void Copy()
+    {
+        if (CanCopy())
+        {
+            o.a6();
+        }
+    }
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public void Cut() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public bool Paste() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public void CloseParen() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public void ToggleGreek() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public void ConvertToOperator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorVerified("Release IL")]
+    public void ScopeIdentifier(string idSexpr)
+    {
+        j_ closure = new j_();
+        closure.a_ = idSexpr;
+        MathNode nodeToScope = null;
+        a(out MathNode node, out MathNode _);
+        switch (node.DescriptorName)
+        {
+            case "FUNCTION_DEFINITION":
+            case "IDENTIFIER":
+                if (node.SExpression == closure.a_)
+                {
+                    nodeToScope = node;
+                }
+
+                break;
+            case "MATRIX":
+                nodeToScope = node.Children.LastOrDefault(closure.a);
+                break;
+            default:
+                DebugTools.FailAssertion(node.DescriptorName, Array.Empty<object>());
+                break;
+        }
+
+        ScopeNode(nodeToScope);
+    }
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public void InsertString(string str) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public void InsertInputControl(InputControlTypes inputControlType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public void Delete(Direction deleteDirection) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
+    public void InsertOperator(string mathNodeName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    partial class j_
+    {
+        [MirrorVerified("Release IL")]
+        internal bool a(MathNode mathNode) => mathNode.SExpression == a_;
+    }
+
+    partial class n_
+    {
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.j(b);
+    }
+
+    partial class p_
+    {
+        [MirrorVerified("Release IL")]
+        internal bool a(KeyValuePair<string, MathNodeDescriptor> pair) => pair.Value.OperatorSExpName == a_;
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => b.o.u(a_);
+    }
+
+    partial class q_
+    {
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.z(b);
+    }
+
+    partial class r_
+    {
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.y(b);
     }
 
     private partial class e_
