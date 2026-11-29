@@ -50,8 +50,16 @@ public partial class FloatingWindow
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad emits callvirt on new WindowInteropHelper(this).Handle with no helper local slot; Roslyn emits call")]
-    protected override void OnSourceInitialized(EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        WindowInteropHelper interopHelper = new WindowInteropHelper(this);
+        HwndSource.FromHwnd(interopHelper.Handle).AddHook(WindowMessageHandler);
+        _SourceInitialized = true;
+        UpdateCanClose();
+        RemoveMinimizeMaximizeRestoreOptions();
+    }
 
     private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
     {
@@ -183,8 +191,29 @@ public partial class FloatingWindow
         base.OnClosed(e);
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad emits callvirt on new WindowInteropHelper(this).Handle with no helper local slot; Roslyn emits call")]
-    private void UpdateCanClose() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void UpdateCanClose()
+    {
+        WindowInteropHelper interopHelper = new WindowInteropHelper(this);
+        nint handle = interopHelper.Handle;
+        if (handle == IntPtr.Zero)
+        {
+            return;
+        }
+
+        nint systemMenu = WinApi.GetSystemMenu(handle, bRevert: false);
+        uint enableFlag = 0u;
+        if (_CanClose)
+        {
+            enableFlag = 0u;
+        }
+        else
+        {
+            enableFlag = 1u;
+        }
+
+        WinApi.EnableMenuItem(systemMenu, 61536u, enableFlag);
+    }
 
     private void RemoveMinimizeMaximizeRestoreOptions()
     {
