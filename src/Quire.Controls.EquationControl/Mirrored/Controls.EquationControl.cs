@@ -739,11 +739,18 @@ public partial class EquationControl
     }
     public EquationControl() : this((Quire.EquationEditor.IEquationModel)null) { }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Constructor body not mirrored yet; the this() chain keeps the field initializers out of this constructor.")]
-    public EquationControl(string sExpression) : this() { }
+    public EquationControl(string sExpression) : this()
+    {
+        if (sExpression.IsNotEmpty())
+        {
+            EquationSExpression = sExpression;
+        }
+    }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Constructor body not mirrored yet; the this() chain keeps the field initializers out of this constructor.")]
-    public EquationControl(string sExpression, bool isForEngineCalculation) : this(sExpression) { }
+    public EquationControl(string sExpression, bool isForEngineCalculation) : this(sExpression)
+    {
+        _isForEngineCalculation = isForEngineCalculation;
+    }
 
     public static global::Quire.Controls.EquationControl CreateWithTextInput(string s)
     {
@@ -1998,7 +2005,23 @@ public partial class EquationControl
         IncreaseEquationWidthIfNessessary(arg.NavigatorState);
     }
 
-    private void HandleSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e)
+    {
+        if (sender != this)
+        {
+            return;
+        }
+
+        VisualMathRegionNode view = _view;
+        view.Clip = IsShrunk ? new global::System.Windows.Media.RectangleGeometry(new Rect(0.0, 0.0, ViewClippedWidth, _view.DesiredSize.Height)) : null;
+        if (!double.IsNaN(Width) && e.WidthChanged)
+        {
+            if (e.NewSize.Width < e.PreviousSize.Width)
+            {
+                NavigateLeftIfNeccessary();
+            }
+        }
+    }
     protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
     private void FixCaretToRightMostPositionAfterClipping()
     {
@@ -2045,7 +2068,36 @@ public partial class EquationControl
         };
         ExecuteOnRootLoaded(action);
     }
-    private double XFromNavigatorState(global::Quire.EquationEditor.Tree.Navigation.NavigatorState navigatorState) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private double XFromNavigatorState(global::Quire.EquationEditor.Tree.Navigation.NavigatorState navigatorState)
+    {
+        MathNode current = navigatorState.Current;
+        VisualMathNode visualMathNode = _map.AssociateNode(current) as VisualMathNode;
+        if (navigatorState.CaretPosition.HasValue)
+        {
+            IList<double> characterWidths = visualMathNode is global::Quire.EquationEditor.View.IVisualIdNode ? (visualMathNode as global::Quire.EquationEditor.View.IVisualIdNode).CharacterWidths : (visualMathNode as global::Quire.EquationEditor.View.IVisualTextNode).CharacterWidths;
+            double x = !(visualMathNode is VisualStringNode) ? 0.0 : characterWidths[0];
+            int offset = visualMathNode is VisualStringNode ? 1 : 0;
+            for (int i = 0; i < navigatorState.CaretPosition.Value; i++)
+            {
+                x += characterWidths[i + offset];
+            }
+
+            return visualMathNode.TranslatePoint(new Point(x, 0.0), _view).X;
+        }
+
+        if (navigatorState.OperatorPartIndex.HasValue)
+        {
+            VisualMathNode operatorPart = visualMathNode.NavigatableParts[navigatorState.OperatorPartIndex.Value] as VisualMathNode;
+            return operatorPart.TranslatePoint(new Point(operatorPart.ActualWidth, 0.0), _view).X;
+        }
+
+        if (navigatorState.CaretSide == Direction.Left)
+        {
+            return visualMathNode.TranslatePoint(new Point(0.0, 0.0), _view).X;
+        }
+
+        return visualMathNode.TranslatePoint(new Point(visualMathNode.ActualWidth, 0.0), _view).X;
+    }
     private global::System.Nullable<double> MidYFromCurrentMathNode(global::Quire.EquationEditor.Tree.Navigation.NavigatorState navigatorState)
     {
         global::Quire.EquationEditor.Tree.MathNode current = navigatorState.Current;
