@@ -770,87 +770,36 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+t, Ptc.EquationEditor")]
     private sealed partial class t_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Equation.EquationModel a_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.MathNode b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+u, Ptc.EquationEditor")]
     private sealed partial class u_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Equation.EquationModel a_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.MathNode b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+v, Ptc.EquationEditor")]
     private sealed partial class v_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Equation.EquationModel a_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.Direction b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+w, Ptc.EquationEditor")]
     private sealed partial class w_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Equation.EquationModel a_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.Direction b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+x, Ptc.EquationEditor")]
     private sealed partial class x_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Equation.EquationModel a_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.FormattedString b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+y, Ptc.EquationEditor")]
     private sealed partial class y_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Equation.EquationModel a_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.FormattedString b;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Nullable<global::Quire.Controls.Core.IdLabels> c;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+z, Ptc.EquationEditor")]
     private sealed partial class z_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Equation.EquationModel a_;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.MathNode b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+aa, Ptc.EquationEditor")]

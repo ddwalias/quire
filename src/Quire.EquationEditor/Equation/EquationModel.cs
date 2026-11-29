@@ -549,44 +549,102 @@ public partial class EquationModel
 
     partial class t_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public MathNode b;
+
         [MirrorVerified("Release IL")]
         public t_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.ac(b);
     }
 
     partial class u_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public MathNode b;
+
         [MirrorVerified("Release IL")]
         public u_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.w(b);
     }
 
     partial class v_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public Direction b;
+
         [MirrorVerified("Release IL")]
         public v_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.a(b);
     }
 
     partial class w_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public Direction b;
+
         [MirrorVerified("Release IL")]
         public w_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.bg(b);
     }
 
     partial class x_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public FormattedString b;
+
         [MirrorVerified("Release IL")]
         public x_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.x(b);
     }
 
     partial class y_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public FormattedString b;
+
+        public IdLabels? c;
+
         [MirrorVerified("Release IL")]
         public y_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.a(b, c);
     }
 
     partial class z_
     {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public MathNode b;
+
         [MirrorVerified("Release IL")]
         public z_() { }
+
+        [MirrorVerified("Release IL")]
+        internal bool a() => a_.o.ab(b);
     }
 
     partial class aa_
