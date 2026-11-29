@@ -11,6 +11,4 @@ namespace Quire.AutomationServiceEngNotePlus;
 [global::Quire.Mirror.MirrorOf("Spirit.AutomationServiceEngNotePlus.CMathcadPrimeApplication, MathcadPrime")]
 public partial class CMathcadPrimeApplication : global::Quire.EngNotebookPlus.Automation.IReleasableRealSubject, global::Quire.EngNotebookPlus.Automation.IMathcadPrimeApplication, global::Quire.EngNotebookPlus.Automation.IMathcadPrimeApplication2, global::Quire.EngNotebookPlus.Automation.IMathcadPrimeApplication3
 {
-    [global::Quire.Mirror.MirrorStub]
-    public bool Visible { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }
