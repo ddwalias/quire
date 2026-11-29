@@ -11,11 +11,6 @@ namespace Quire.MessageBoxes;
 
 public partial class SaveAndSyncErrorWarningDialog
 {
-    private Image _image;
-    private TabControl _tabControl;
-    private ItemsControl _buttons;
-    private bool _contentLoaded;
-
     private SaveAndSyncErrorWarningDialog(Window ownerWindow, string caption, IEnumerable<ErrorWarningTabData> tabs)
         : base(ownerWindow, caption)
     {
@@ -30,15 +25,30 @@ public partial class SaveAndSyncErrorWarningDialog
         ((DependencyObject)this).ClearValue(FrameworkElement.MaxHeightProperty);
     }
 
+    public static SaveAndSyncDialogResult Show(Window ownerWindow, string title, IEnumerable<ErrorWarningTabData> tabs)
+    {
+        SaveAndSyncErrorWarningDialog dialog = new SaveAndSyncErrorWarningDialog(ownerWindow, title, tabs);
+        bool hasErrors = tabs.Any((ErrorWarningTabData item) => item.IsError);
+        if (!hasErrors)
+        {
+            dialog.AddButton("SaveAndSync", SaveAndSyncDialogResult.SaveAndSync);
+        }
+
+        dialog.AddButton("SaveWithoutSync", SaveAndSyncDialogResult.SaveWithoutSync);
+        dialog.AddButton("Cancel", SaveAndSyncDialogResult.Cancel);
+        dialog.SetMessageImageAndButtons(null, hasErrors ? MessageBoxImage.Hand : MessageBoxImage.Exclamation, hasErrors ? "SaveWithoutSync" : "SaveAndSync", "Cancel");
+        dialog.ShowDialog();
+        if (!DebugTools.AssertNotNull(dialog.Result, null).Failed)
+        {
+            return dialog.Result.Value;
+        }
+
+        return SaveAndSyncDialogResult.None;
+    }
+
     protected override TextBlock Message => null;
 
     protected override Image Image => _image;
 
     protected override ItemsControl Buttons => _buttons;
-
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    void global::System.Windows.Markup.IStyleConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

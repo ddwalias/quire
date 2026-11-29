@@ -11,6 +11,4 @@ namespace Quire.MessageBoxes;
 [global::Quire.Mirror.MirrorOf("Spirit.MessageBoxes.SaveAndSyncErrorWarningDialog, MathcadPrime")]
 public partial class SaveAndSyncErrorWarningDialog : global::Quire.Controls.Core.Dialogs.MessageDialogBase<global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult>, global::System.Windows.Markup.IComponentConnector, global::System.Windows.Markup.IStyleConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult Show(global::System.Windows.Window ownerWindow, string title, global::System.Collections.Generic.IEnumerable<global::Quire.MessageBoxes.ErrorWarningTabData> tabs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
