@@ -5,5 +5,8 @@
     <AssemblyName>Quire.DevComponents.WpfDock</AssemblyName>
     <RootNamespace>Quire.DevComponents.WpfDock</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="images\*.png;themes\sysimages\*.png" />
+  </ItemGroup>
   <Import Project="Generated\Mirror.props" />
 </Project>

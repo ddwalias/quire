@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:dc="clr-namespace:Quire.DevComponents.WpfDock" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/Office2007BlueSkin.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DockButtons.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DockSplitter.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DockWindowGroup.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DockWindow.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DragWindow.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DockHint.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/AutoHidePanel.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DockWindowInfo.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DockWindowSelector.generic.xaml" />
+    <ResourceDictionary Source="/Quire.DevComponents.WpfDock;component/themes/DockHintWindow.generic.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
