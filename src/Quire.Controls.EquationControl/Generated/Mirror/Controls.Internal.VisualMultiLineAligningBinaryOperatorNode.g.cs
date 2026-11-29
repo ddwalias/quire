@@ -11,22 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualMultiLineAligningBinaryOperatorNode, Ptc.Controls.EquationControl")]
 internal partial class VisualMultiLineAligningBinaryOperatorNode : global::Quire.Controls.Internal.VisualVariantLineBinaryOperatorNode
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Nullable<bool> _isMultiline;
-    [global::Quire.Mirror.MirrorStub]
-    public override bool IsMultiline { get => base.IsMultiline; }
-    [global::Quire.Mirror.MirrorStub]
-    protected void ComputeCurrentValues(bool recreateZeroCache) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureStaticLayout(global::System.Windows.Size availableSize) => base.MeasureStaticLayout(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeStaticLayout(global::System.Windows.Size finalSize) => base.ArrangeStaticLayout(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual global::System.Windows.Rect GetSymbolRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Rect ComputeOperatorRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Media.Geometry GetFirstChildRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Media.Geometry GetSecondChildRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

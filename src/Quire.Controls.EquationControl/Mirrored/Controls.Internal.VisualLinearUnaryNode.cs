@@ -1,9 +1,53 @@
 using Quire.EquationEditor.View;
+using System;
+using System.Collections.Generic;
+using System.Windows;
+using System.Windows.Media;
+using Quire.Core;
+using Quire.Mirror;
+using Quire.Wpf;
 
 namespace Quire.Controls.Internal;
 
 internal partial class VisualLinearUnaryNode
 {
+    public static readonly DependencyProperty ChildProperty;
+
+    private readonly VisualSymbolNode _operator;
+
+    private readonly bool _isPrefix;
+
+    private static readonly double SymbolEdge;
+
+    static VisualLinearUnaryNode()
+    {
+        SymbolEdge = 1.0;
+        var metadata = new FrameworkPropertyMetadata();
+        metadata.DefaultValue = null;
+        metadata.AffectsRender = true;
+        metadata.AffectsArrange = true;
+        metadata.AffectsMeasure = true;
+        metadata.PropertyChangedCallback = OperandChanged;
+        ChildProperty = DependencyProperty.Register("Child", typeof(VisualMathNode), typeof(VisualLinearUnaryNode), metadata);
+    }
+
+    public VisualLinearUnaryNode(VisualSymbolNode operatorSymbol, bool isPrefix)
+    {
+        _operator = operatorSymbol;
+        Children.Add(_operator);
+        _isPrefix = isPrefix;
+    }
+
+    public override IEnumerable<UIElement> CoreElements
+    {
+        get
+        {
+            yield return OperatorElement;
+        }
+    }
+
+    public override Rect ScreenInkBounds => _operator.ScreenInkBounds;
+
     public override double EffectiveBaselineY => ((VisualUnaryOperatorNodeForEditor)this).Child.EffectiveBaselineY;
 
     public override double EffectiveScriptBaselineY => ((VisualUnaryOperatorNodeForEditor)this).Child.EffectiveScriptBaselineY;
@@ -39,4 +83,56 @@ internal partial class VisualLinearUnaryNode
             base[index] = value;
         }
     }
+
+    public override VisualMathNode Child
+    {
+        get => (VisualMathNode)GetValue(ChildProperty);
+        set => SetValue(ChildProperty, value);
+    }
+
+    IVisualMathNode IVisualUnaryOperatorNode.Child
+    {
+        get => Child;
+        set => Child = (VisualMathNode)value;
+    }
+
+    public override IVisualMathNode[] NavigatableParts => new IVisualMathNode[1] { OperatorElement };
+
+    protected override Size MeasureStaticLayout(Size availableSize)
+    {
+        var depth = 0.0;
+        var width = 0.0;
+        foreach (VisualMathNode child in Children)
+        {
+            child.Measure(WpfUtils.SizeInfinity);
+            width += child.DesiredSize.Width;
+            depth = Math.Max(depth, child.DepthBelowBaseline);
+        }
+
+        var height = TextBaselineY + depth;
+        return new Size(width, height);
+    }
+
+    protected override Size ArrangeStaticLayout(Size finalSize)
+    {
+        var child = Child;
+        var x = 0.0;
+        if (_isPrefix)
+        {
+            x += ArrangeChild(_operator, x);
+            x += ArrangeChild(child, x);
+        }
+        else
+        {
+            x += ArrangeChild(child, x);
+            x += ArrangeChild(_operator, x);
+        }
+
+        var width = x;
+        return new Size(width, DesiredSize.Height);
+    }
+
+    [MirrorStub]
+    [MirrorBlocked("Mathcad numbers the property-pattern locals (visualSymbolNode, symbolBounds) ahead of the left/right doubles; Roslyn numbers declared locals first, which changes every later local encoding")]
+    internal override HitTestResult GetNodeAtPoint(Point hitPoint) => throw MirrorStub.NotImplemented();
 }

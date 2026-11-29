@@ -2,11 +2,35 @@ using System;
 using System.Windows;
 using System.Windows.Media;
 using Quire.EquationEditor.View;
+using System.Collections.Generic;
+using Quire.Core;
+using Quire.EquationEditor.Tree;
 
 namespace Quire.Controls.Internal;
 
 internal partial class VisualSymbolicEvaluationNode
 {
+    private static readonly MathNodeDescriptor _symEvalDescriptor = DefaultDescriptorTable.Default["SYMBOLIC_EVALUATION"];
+
+    private readonly VisualMathNode[] _nodeChildren = new VisualMathNode[_symEvalDescriptor.ChildCount];
+
+    private readonly Fence _symEvalSymbol = HorizontalFence.CreateRightwardsArrow();
+
+    private const double KEYWORD_HORIZONTAL_PADDING = 4.0;
+
+    private SymbolicEvaluationLayoutManager _layout;
+
+    private const int _expressionOperandIndex = 0;
+
+    private const int _keywordsOperandIndex = 1;
+
+    private const int _resultOperandIndex = 2;
+
+    public VisualSymbolicEvaluationNode()
+    {
+        Children.Add(_symEvalSymbol);
+    }
+
     public override bool IsMonoLine
     {
         get => VisualSymbolNode.GetIsMonoLine(SymEvalSymbol);
@@ -53,6 +77,15 @@ internal partial class VisualSymbolicEvaluationNode
             return _layout;
         }
         set => _layout = value;
+    }
+
+    public override IEnumerable<UIElement> CoreElements
+    {
+        get
+        {
+            yield return SymEvalSymbol;
+            yield return (UIElement)this[1];
+        }
     }
 
     public VisualMathNode[] NodeChildren => _nodeChildren;
@@ -103,5 +136,39 @@ internal partial class VisualSymbolicEvaluationNode
         }
 
         return new VisualMathNodeHitTestResult(this, Direction.Indeterminate, childIndex, hitPoint);
+    }
+
+    protected override Size MeasureStaticLayout(Size availableSize)
+    {
+        NodeChildren.Each(child =>
+        {
+            child.Measure(availableSize);
+        });
+        var keywordsSize = NodeChildren[1].DesiredSize;
+        SymEvalSymbol.ContentSize = new Size(keywordsSize.Width + 4.0, keywordsSize.Height);
+        SymEvalSymbol.Measure(availableSize);
+        var childItems = new LayoutItem[3]
+        {
+            new LayoutItem(_nodeChildren[0].DesiredSize, _nodeChildren[0].TextBaselineY),
+            new LayoutItem(_nodeChildren[1].DesiredSize, _nodeChildren[1].TextBaselineY),
+            new LayoutItem(_nodeChildren[2].DesiredSize, _nodeChildren[2].TextBaselineY)
+        };
+        var operatorPartItems = new LayoutItem[1]
+        {
+            new LayoutItem(SymEvalSymbol.DesiredSize, _symEvalSymbol.TextBaselineY)
+        };
+        Layout = new SymbolicEvaluationLayoutManager(childItems, operatorPartItems);
+        Layout.Arrange();
+        return Layout.DesiredSize;
+    }
+
+    protected override Size ArrangeStaticLayout(Size finalSize)
+    {
+        NodeChildren.EachWithIndex((index, child) =>
+        {
+            child.ArrangeMathNode(Layout.ChildItems[index].Rect);
+        });
+        SymEvalSymbol.ArrangeMathNode(_layout.SymEvalSymbolRect);
+        return DesiredSize;
     }
 }

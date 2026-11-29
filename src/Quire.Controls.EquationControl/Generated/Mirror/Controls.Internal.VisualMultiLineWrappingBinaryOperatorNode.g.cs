@@ -11,22 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualMultiLineWrappingBinaryOperatorNode, Ptc.Controls.EquationControl")]
 internal partial class VisualMultiLineWrappingBinaryOperatorNode : global::Quire.Controls.Internal.VisualVariantLineBinaryOperatorNode
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override global::System.Collections.Generic.IEnumerable<global::System.Windows.UIElement> CoreElementsTopLine { get => base.CoreElementsTopLine; }
-    [global::Quire.Mirror.MirrorStub]
-    public VisualMultiLineWrappingBinaryOperatorNode(global::Quire.Controls.Internal.VisualSymbolNode opSymbol) { }
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureStaticLayout(global::System.Windows.Size availableSize) => base.MeasureStaticLayout(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected void ComputeCurrentValues(bool recreateZeroCache) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeStaticLayout(global::System.Windows.Size finalSize) => base.ArrangeStaticLayout(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Rect ComputeWrappingSignRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::Quire.Controls.Internal.VisualMathNode GetVisualMathNodeAtPoint(global::System.Windows.Point hitPoint) => base.GetVisualMathNodeAtPoint(hitPoint);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Media.Geometry GetFirstChildRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Media.Geometry GetSecondChildRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
