@@ -11,14 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.LocalizedFontNameConverter, MathcadPrime")]
 public partial class LocalizedFontNameConverter : global::System.Windows.Data.IValueConverter
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.LocalizedFontNameConverter _instance;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Collections.Generic.List<global::Quire.FontDataObject> _collectedFonts;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.Markup.XmlLanguage _lang;
-    [global::Quire.Mirror.MirrorStub]
-    private LocalizedFontNameConverter() { }
-    [global::Quire.Mirror.MirrorStub]
-    public object Convert(object value, global::System.Type targetType, object parameter, global::System.Globalization.CultureInfo culture) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
