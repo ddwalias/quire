@@ -949,6 +949,13 @@ public partial class EquationModel
         internal bool a() => a_.o.b(b);
     }
 
+    private sealed partial class g_
+    {
+        [MirrorStub]
+        [MirrorBlocked("Roslyn emits callvirt for AllowExpressionsOnly; Mathcad requires call.")]
+        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    }
+
     private sealed partial class ag_
     {
         internal bool a() => a_.o.aa(b, c, d);

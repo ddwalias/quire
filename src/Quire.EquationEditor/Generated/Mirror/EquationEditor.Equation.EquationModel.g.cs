@@ -642,8 +642,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         public string b;
         [global::Quire.Mirror.MirrorStub]
         public bool c;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+h, Ptc.EquationEditor")]
