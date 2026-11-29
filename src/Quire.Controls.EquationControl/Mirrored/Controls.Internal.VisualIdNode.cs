@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using Quire.Controls.Core;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.View;
+using System.Linq;
+using System.Windows;
+using System.Windows.Media;
 
 namespace Quire.Controls.Internal;
 
@@ -122,5 +125,96 @@ internal partial class VisualIdNode
             double num = subscriptFont.FontSize * subscriptFont.GlyphTypeface.Baseline;
             return visualTextSpan.SubscriptBaseline - num;
         }
+    }
+
+    public override Rect ScreenInkBounds
+    {
+        get
+        {
+            var size = MeasureStaticLayout(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            if (size == new Size(0.0, 0.0))
+            {
+                return new Rect(0.0, 0.0, 0.0, 0.0);
+            }
+
+            var topLeft = PointToScreen(new Point(0.0, 0.0));
+            var bottomRight = PointToScreen(new Point(size.Width, size.Height));
+            return new Rect(topLeft, bottomRight);
+        }
+    }
+
+    private void SetMathFormatPropertiesFromLabelFormat()
+    {
+        if (NodeInfo == null)
+        {
+            return;
+        }
+
+        var idLabel = IdLabel;
+        if (!idLabel.HasValue || idLabel.Value == IdLabels.None)
+        {
+            MathFormat.IsItalic = true;
+            return;
+        }
+
+        var dictionary = (IDictionary<IdLabels, ExtendedFont>)GetValue(AttachedProperties.LabeledIdFormatProperty);
+        if (dictionary == null || !dictionary.TryGetValue(idLabel.Value, out var value))
+        {
+            return;
+        }
+
+        MathFormat.IsBold = value.FontWeight == FontWeights.Bold;
+        MathFormat.IsItalic = value.FontStyle == FontStyles.Italic;
+        MathFormat.IsUnderline = value.TextDecorations.SequenceEqual(TextDecorations.Underline);
+        if (!EquationControl.GetOverrideLabelColor(this))
+        {
+            MathFormat.FontColor = ((SolidColorBrush)value.Foreground).Color;
+        }
+    }
+
+    internal override HitTestResult GetNodeAtPoint(Point hitPoint)
+    {
+        return new VisualMathNodeHitTestResult(this, Direction.Indeterminate, Direction.Indeterminate, hitPoint);
+    }
+
+    protected override Size MeasureStaticLayout(Size availableSize)
+    {
+        if (Children.Count == 0)
+        {
+            return new Size(0.0, 0.0);
+        }
+
+        Children[0].Measure(availableSize);
+        return Children[0].DesiredSize;
+    }
+
+    protected override Size ArrangeStaticLayout(Size finalSize)
+    {
+        if (Children.Count == 0)
+        {
+            return new Size(0.0, 0.0);
+        }
+
+        Children[0].Arrange(new Rect(finalSize));
+        return DesiredSize;
+    }
+
+    private void CreateVisualChildren()
+    {
+        if (NodeInfo == null)
+        {
+            return;
+        }
+
+        Children.Clear();
+        SetMathFormatPropertiesFromLabelFormat();
+        var visualTextSpan = new VisualTextSpan();
+        Children.Add(visualTextSpan);
+        visualTextSpan.Inlines = Identifier.WpfTextBlock.Inlines;
+    }
+
+    protected ExtendedFont GetDisplayFont()
+    {
+        return Font;
     }
 }

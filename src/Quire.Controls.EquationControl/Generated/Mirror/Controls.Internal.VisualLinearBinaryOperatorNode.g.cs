@@ -11,16 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualLinearBinaryOperatorNode, Ptc.Controls.EquationControl")]
 internal partial class VisualLinearBinaryOperatorNode : global::Quire.Controls.Internal.VisualBinaryOperatorNode
 {
-    [global::Quire.Mirror.MirrorStub]
-    private double _effectiveBaseline;
-    [global::Quire.Mirror.MirrorStub]
-    private double _effectiveScriptBaseline;
-    [global::Quire.Mirror.MirrorStub]
-    private double _currentSeparation;
-    [global::Quire.Mirror.MirrorStub]
-    public override global::System.Collections.Generic.IEnumerable<global::System.Windows.UIElement> CoreElements { get => base.CoreElements; }
-    [global::Quire.Mirror.MirrorStub]
-    public override double TextBaselineY { get => base.TextBaselineY; }
-    [global::Quire.Mirror.MirrorStub]
-    internal override global::System.Windows.Media.HitTestResult GetNodeAtPoint(global::System.Windows.Point hitPoint) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

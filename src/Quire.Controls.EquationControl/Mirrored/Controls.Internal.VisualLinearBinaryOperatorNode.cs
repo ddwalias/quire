@@ -1,12 +1,21 @@
 using System;
 using System.Windows;
+using Quire.Controls.Core;
 using Quire.Wpf;
 using Quire.EquationEditor.View;
+using System.Collections.Generic;
+using System.Windows.Media;
 
 namespace Quire.Controls.Internal;
 
 internal partial class VisualLinearBinaryOperatorNode
 {
+    private double _effectiveBaseline;
+
+    private double _effectiveScriptBaseline;
+
+    private double _currentSeparation;
+
     protected readonly VisualSymbolNode _operator;
     protected double _topLineBaseline;
 
@@ -17,6 +26,14 @@ internal partial class VisualLinearBinaryOperatorNode
     }
 
     public override IVisualMathNode Operator => _operator;
+
+    public override IEnumerable<UIElement> CoreElements
+    {
+        get
+        {
+            yield return OperatorElement;
+        }
+    }
 
     public override VisualMathNode OperatorElement => _operator;
 
@@ -75,5 +92,63 @@ internal partial class VisualLinearBinaryOperatorNode
 
         double height = _topLineBaseline + maxDepth;
         return new Size(totalWidth, height);
+    }
+
+    public override double TextBaselineY => _topLineBaseline;
+
+    internal override HitTestResult GetNodeAtPoint(Point hitPoint)
+    {
+        var visualSymbolNode = OperatorElement as VisualSymbolNode;
+        double left;
+        double right;
+        if (visualSymbolNode != null)
+        {
+            left = visualSymbolNode.SymbolBounds.Left;
+            right = visualSymbolNode.SymbolBounds.Right;
+        }
+        else
+        {
+            left = 0.0;
+            right = OperatorElement.ActualWidth;
+        }
+
+        var point = TransformToDescendant(OperatorElement).Transform(hitPoint);
+        if (point.X >= left && point.X < right)
+        {
+            // Mathcad tests the pattern first and returns from the else branch after the visibility check.
+            if (DataContext is IEquationControl { IsScriptableControl: not false })
+            {
+                if (visualSymbolNode.Visibility == Visibility.Visible)
+                {
+                    return new VisualMathNodeHitTestResult(this, Direction.Indeterminate, Direction.Indeterminate, hitPoint);
+                }
+            }
+            else
+            {
+                return new VisualMathNodeHitTestResult(this, Direction.Indeterminate, Direction.Indeterminate, hitPoint);
+            }
+        }
+
+        if (FirstMathNode.Visibility == Visibility.Visible && point.X < right)
+        {
+            if (FirstMathNode.HideSubTreeFromClicks)
+            {
+                return new VisualMathNodeHitTestResult(this, Direction.Indeterminate, Direction.Indeterminate, hitPoint);
+            }
+
+            var firstTransform = TransformToDescendant(FirstMathNode);
+            return FirstMathNode.GetNodeAtPoint(firstTransform.Transform(hitPoint));
+        }
+
+        if (SecondMathNode.HideSubTreeFromClicks)
+        {
+            return new VisualMathNodeHitTestResult(this, Direction.Indeterminate, Direction.Indeterminate, hitPoint);
+        }
+        else
+        {
+            // Mathcad scopes the second transform inside a block, which fixes the local numbering.
+            var secondTransform = TransformToDescendant(SecondMathNode);
+            return SecondMathNode.GetNodeAtPoint(secondTransform.Transform(hitPoint));
+        }
     }
 }
