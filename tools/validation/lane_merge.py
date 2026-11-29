@@ -186,7 +186,7 @@ def main(argv=None):
 # Rounds of validation outside the lock. A round whose base main has since moved in a way that touches the candidate's
 # inputs releases the lock and validates again; only the last round revalidates under the lock, so a lane lands even
 # while main keeps moving, and otherwise the lock is held just to land.
-ROUNDS = 3
+ROUNDS = 2
 
 
 def pin(branch):
