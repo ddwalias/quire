@@ -11,40 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualBinaryOperatorNodeEditor, Ptc.Controls.EquationControl")]
 internal partial class VisualBinaryOperatorNodeEditor : global::Quire.Controls.Internal.VisualMathNodeEditor<global::Quire.Controls.Internal.VisualBinaryOperatorNode>, global::Quire.EquationEditor.View.IVisualVariantLineBinaryOperatorNodeEditor, global::Quire.EquationEditor.View.IVisualBinaryOperatorNodeEditor, global::Quire.EquationEditor.View.IVisualMathNodeEditor
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.DependencyProperty OperatorSelectedProperty;
-    [global::Quire.Mirror.MirrorStub]
-    protected bool _showOperatorHighlight;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::System.Windows.Media.Brush _caretBrush;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Collections.Generic.List<global::Quire.Controls.Internal.RubberBandHighlighter> _highlighters;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::System.Windows.Media.Geometry _operatorGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private bool OperatorSelected { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnOperatorSelectedPropertyChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public VisualBinaryOperatorNodeEditor(global::Quire.Controls.Internal.VisualBinaryOperatorNode editNode, global::Quire.Controls.Internal.VisualMathRegionNode region, bool isReadonly, bool addornOperator = false) : base(default(global::Quire.Controls.Internal.VisualMathNode), default(global::Quire.Controls.Internal.VisualMathRegionNode)) { }
-    [global::Quire.Mirror.MirrorStub]
-    public VisualBinaryOperatorNodeEditor(global::Quire.Controls.Internal.VisualBinaryOperatorNode editNode, global::Quire.Controls.Internal.VisualMathRegionNode region) : base(default(global::Quire.Controls.Internal.VisualMathNode), default(global::Quire.Controls.Internal.VisualMathRegionNode)) { }
-    [global::Quire.Mirror.MirrorStub]
-    public void SelectOperator(bool selected) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void SetNodeHighlights(params global::Quire.EquationEditor.View.IVisualMathNode[] nodes) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void AddNodesHighlight(params global::Quire.EquationEditor.View.IVisualMathNode[] nodes) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void AddNodesHighlightOnlyCoreElements(global::System.Collections.Generic.List<global::System.Collections.Generic.List<global::Quire.EquationEditor.View.IVisualMathNode>> linesOfnodes) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public virtual void ShowOperatorHighlight(bool show) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected void BindToSettings(bool isReadonly) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnRender(global::System.Windows.Media.DrawingContext drawingContext) => base.OnRender(drawingContext);
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void OnOperatorSelectedChanged(bool selected) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
