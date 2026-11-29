@@ -204,9 +204,9 @@ public partial class DockTabPanel
     protected override Size ArrangeOverride(Size finalSize)
     {
         double num = m_Padding.Left;
-        double num2 = finalSize.Width - (m_Padding.Left + m_Padding.Right);
+        double contentWidth = finalSize.Width - (m_Padding.Left + m_Padding.Right);
         double top = m_Padding.Top;
-        double num3 = finalSize.Height - (m_Padding.Top + m_Padding.Bottom);
+        double contentHeight = finalSize.Height - (m_Padding.Top + m_Padding.Bottom);
         foreach (UIElement internalChild in InternalChildren)
         {
             if (internalChild.Visibility != Visibility.Collapsed)
@@ -215,13 +215,13 @@ public partial class DockTabPanel
                 Size desiredSize = internalChild.DesiredSize;
                 if (panelAlignment == eDockTabElementAlignment.Left)
                 {
-                    internalChild.Arrange(new Rect(num, top, desiredSize.Width, num3));
+                    internalChild.Arrange(new Rect(num, top, desiredSize.Width, contentHeight));
                     num += desiredSize.Width;
                 }
                 else
                 {
-                    num2 -= desiredSize.Width;
-                    internalChild.Arrange(new Rect(num2, top, desiredSize.Width, num3));
+                    contentWidth -= desiredSize.Width;
+                    internalChild.Arrange(new Rect(contentWidth, top, desiredSize.Width, contentHeight));
                 }
             }
         }
