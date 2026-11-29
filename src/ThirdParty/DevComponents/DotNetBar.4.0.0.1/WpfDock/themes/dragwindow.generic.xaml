@@ -1,13 +1,15 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:dc="clr-namespace:Quire.DevComponents.WpfDock" xmlns:dcp="clr-namespace:Quire.DevComponents.WpfDock.Primitives" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dc="clr-namespace:Quire.DevComponents.WpfDock" xmlns:dcp="clr-namespace:Quire.DevComponents.WpfDock.Primitives">
   <Style x:Key="{x:Type dc:DragWindow}" TargetType="{x:Type dc:DragWindow}">
-    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
-    <Setter Property="Panel.Background" Value="#00FFFFFF" />
-    <Setter Property="Control.Template">
-      <Setter.Value>
-        <ControlTemplate>
-          <Border BorderBrush="{TemplateBinding Border.BorderBrush}" BorderThickness="{TemplateBinding Border.BorderThickness}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:DockSite, ResourceId={x:Static dc:DockColors.DockPreviewWindowBackground}}}" />
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
+    <Style.Setters>
+      <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+      <Setter Property="Panel.Background" Value="#00FFFFFF" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border BorderBrush="{TemplateBinding Border.BorderBrush}" BorderThickness="{TemplateBinding Border.BorderThickness}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:DockSite, ResourceId={x:Static dc:DockColors.DockPreviewWindowBackground}}}" />
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
   </Style>
 </ResourceDictionary>
