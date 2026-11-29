@@ -1647,10 +1647,9 @@ public partial class SpiritMainWindow
     private void HandleShowSaveAsError(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool CloseDocument(global::Quire.Controls.Core.IEngineeringDocument doc, bool forceClose = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void RemoveTabAndDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    // compile-order placeholder; slot counted by the gate ordinals
+    // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal slot; no distinct DevComponents.WpfDock overload")]
-    private void RemoveTabAndDocument(global::System.Object dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void RemoveTabAndDocument(global::AvalonDock.Layout.LayoutAnchorable dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleNewDocument(
 
         object sender,
@@ -3701,13 +3700,12 @@ public partial class SpiritMainWindow
                 : null));
 
     }
-    // compile-order placeholder; slot counted by the gate ordinals
+    // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal slot; no distinct DevComponents.WpfDock overload")]
-    public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(global::System.Object dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(global::Quire.DevComponents.WpfDock.DockWindow dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(
 
-        global::Quire.DevComponents.WpfDock.DockWindow dockWindow)
+        global::AvalonDock.Layout.LayoutAnchorable dockWindow)
 
     {
 
@@ -3780,10 +3778,9 @@ public partial class SpiritMainWindow
 
     }
     private void SetTabHeaderBindingForNewDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    // compile-order placeholder; slot counted by the gate ordinals
+    // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal slot; no distinct DevComponents.WpfDock overload")]
-    private void SetTabHeaderBindingForNewDocument(global::System.Object dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void SetTabHeaderBindingForNewDocument(global::AvalonDock.Layout.LayoutAnchorable dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private string GetUntitledHeader(bool incrementIndex)
 
     {
