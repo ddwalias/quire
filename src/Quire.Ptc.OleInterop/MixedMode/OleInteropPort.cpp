@@ -2,14 +2,66 @@ using namespace System;
 using namespace System::Collections::Generic;
 using namespace System::Runtime::InteropServices;
 
-struct POleSite
-{
-    void** vtable;
-};
-
 struct IOleObject
 {
-    void** vtable;
+    virtual void slot0() = 0;
+    virtual void slot1() = 0;
+    virtual unsigned long Release() = 0;
+};
+
+struct POleSite
+{
+    virtual void slot0() = 0;
+    virtual void Destroy() = 0;
+    virtual void slot2() = 0;
+    virtual void slot3() = 0;
+    virtual void slot4() = 0;
+    virtual void slot5() = 0;
+    virtual void slot6() = 0;
+    virtual void slot7() = 0;
+    virtual bool GetOleObject(IOleObject** oleObject) = 0;
+    virtual void slot9() = 0;
+    virtual void slot10() = 0;
+    virtual void slot11() = 0;
+    virtual void slot12() = 0;
+    virtual void slot13() = 0;
+    virtual void slot14() = 0;
+    virtual void slot15() = 0;
+    virtual void slot16() = 0;
+    virtual void slot17() = 0;
+    virtual void slot18() = 0;
+    virtual void slot19() = 0;
+    virtual void slot20() = 0;
+    virtual void slot21() = 0;
+    virtual void slot22() = 0;
+    virtual void slot23() = 0;
+    virtual void slot24() = 0;
+    virtual void slot25() = 0;
+    virtual void slot26() = 0;
+    virtual void slot27() = 0;
+    virtual void slot28() = 0;
+    virtual void slot29() = 0;
+    virtual void slot30() = 0;
+    virtual void slot31() = 0;
+    virtual void slot32() = 0;
+    virtual void slot33() = 0;
+    virtual void slot34() = 0;
+    virtual void slot35() = 0;
+    virtual void slot36() = 0;
+    virtual void slot37() = 0;
+    virtual void slot38() = 0;
+    virtual void slot39() = 0;
+    virtual void slot40() = 0;
+    virtual void slot41() = 0;
+    virtual void slot42() = 0;
+    virtual void slot43() = 0;
+    virtual void slot44() = 0;
+    virtual void slot45() = 0;
+    virtual void slot46() = 0;
+    virtual void slot47() = 0;
+    virtual long Run() = 0;
+    virtual void slot49() = 0;
+    virtual void SetOleContainerPath(wchar_t const* containerPath) = 0;
 };
 struct pole_event_data;
 struct POleBitmapHND_st;
@@ -67,13 +119,13 @@ namespace Quire::PtcOleInterop
             {
                 if (forceRun)
                 {
-                    reinterpret_cast<long(__cdecl*)(POleSite*)>(site->vtable[48])(site);
+                    site->Run();
                 }
                 IOleObject* oleObjectPointer = nullptr;
-                if (reinterpret_cast<bool(__cdecl*)(POleSite*, IOleObject**)>(site->vtable[8])(site, &oleObjectPointer))
+                if (site->GetOleObject(&oleObjectPointer))
                 {
                     oleObject = Marshal::GetObjectForIUnknown(IntPtr(oleObjectPointer));
-                    reinterpret_cast<unsigned long(__cdecl*)(IOleObject*)>(oleObjectPointer->vtable[2])(oleObjectPointer);
+                    oleObjectPointer->Release();
                     if (finalReleaseComObject && oleObject != nullptr)
                     {
                         Marshal::FinalReleaseComObject(oleObject);
@@ -104,10 +156,10 @@ namespace Quire::PtcOleInterop
                 try
                 {
                     PtcOleInteropHelper::GetOleObject(_pSite, false, true);
-                    reinterpret_cast<void(__cdecl*)(POleSite*)>(_pSite->vtable[1])(_pSite);
+                    _pSite->Destroy();
                     _pSite = nullptr;
                 }
-                catch (...)
+                catch (Exception^)
                 {
                 }
             }
@@ -344,20 +396,20 @@ namespace Quire::PtcOleInterop
             POleSite* site = _pSite;
             if (site != nullptr)
             {
-                reinterpret_cast<void(__cdecl*)(POleSite*, wchar_t*)>(site->vtable[50])(site, static_cast<wchar_t*>(path.ToPointer()));
+                site->SetOleContainerPath(static_cast<wchar_t*>(path.ToPointer()));
             }
             Marshal::FreeHGlobal(path);
             GC::KeepAlive(this);
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         !OleSite()
         {
+            ReleaseResources();
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         ~OleSite()
         {
+            ReleaseResources();
         }
     };
 }
