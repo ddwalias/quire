@@ -112,7 +112,7 @@ public sealed class Rules
     }
 
     /// <summary>Mathcad assemblies that are deferred wholesale and so not listed type by type in the type map (D5).</summary>
-    public static bool IsDeferredAssembly(string asm) => asm is "LicenseWizard" or "Ptc.License.Plpf" or "Ptc.OleInterop";
+    public static bool IsDeferredAssembly(string asm) => asm is "LicenseWizard" or "Ptc.License.Plpf";
 
     /// <summary>
     /// Why an installed binary has no Quire project, for every DLL and EXE in the install that is neither in the type
@@ -130,7 +130,6 @@ public sealed class Rules
         return stem switch
         {
             "licensewizard" or "ptc.license.plpf" => "deferred: licensing (D5)",
-            "ptc.oleinterop" => "deferred (D5)",
             "mathcadprime" when path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) => "app host: built with the Quire project",
             "ijwhost" => "toolchain: .NET host shim the C++/CLI build ships",
             "documentformat.openxml" => "dependency: DocumentFormat.OpenXml",
