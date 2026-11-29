@@ -1438,8 +1438,42 @@ public partial class SpiritMainWindow
 
     private static extern bool SetForegroundWindow(nint hWnd);
     private bool _isShowWarningsEnabled;
-    [global::Quire.Mirror.MirrorStub]
-    private void HandleLaunchConverter(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleLaunchConverter(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        global::System.Windows.Input.Cursor cursor = Cursor;
+        try
+        {
+            Cursor = global::System.Windows.Input.Cursors.Wait;
+            if (_converterProcess == null)
+            {
+                _converterProcess = new global::System.Diagnostics.Process();
+                _converterProcess.StartInfo.FileName = global::System.IO.Path.Combine(GetMathcadPrimeInstallDirectoryLocalPath() ?? string.Empty, "WorksheetConverter.exe");
+                // Release IL formats this argument with String.Format; String.Concat differs.
+                _converterProcess.StartInfo.Arguments = string.Format("/culture:{0}", global::System.Globalization.CultureInfo.CurrentUICulture.Name);
+                _converterProcess.Start();
+                _converterProcess.WaitForInputIdle();
+            }
+            else if (_converterProcess.HasExited)
+            {
+                _converterProcess.Start();
+                _converterProcess.WaitForInputIdle();
+            }
+            else
+            {
+                SetForegroundWindow(_converterProcess.MainWindowHandle);
+            }
+        }
+        catch (global::System.Exception)
+        {
+            Cursor = cursor;
+            ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowError(window, TryFindResource("Application.Error.CannotStartConverterApp") as string, title));
+            _converterProcess = null;
+        }
+        finally
+        {
+            Cursor = cursor;
+        }
+    }
     private static void CanLaunchConverter(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
 
     {
@@ -1480,8 +1514,32 @@ public partial class SpiritMainWindow
             });
         }
     }
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Predicate<global::Quire.Controls.Core.IEngineeringDocument> GetFilterForCloseTabsEnum(global::Quire.CloseTabCommandEnum commandEnum) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Predicate<global::Quire.Controls.Core.IEngineeringDocument> GetFilterForCloseTabsEnum(global::Quire.CloseTabCommandEnum commandEnum)
+    {
+        global::System.Predicate<global::Quire.Controls.Core.IEngineeringDocument> result = null;
+        switch (commandEnum)
+        {
+            case global::Quire.CloseTabCommandEnum.CloseAll:
+                result = (global::Quire.Controls.Core.IEngineeringDocument doc) => true;
+                break;
+            case global::Quire.CloseTabCommandEnum.CloseOther:
+                result = (global::Quire.Controls.Core.IEngineeringDocument doc) => doc != ActiveDocument;
+                break;
+            case global::Quire.CloseTabCommandEnum.CloseToTheRight:
+                result = (global::Quire.Controls.Core.IEngineeringDocument doc) => GetIndexOfTabForDocument(doc) > GetIndexOfTabForDocument(ActiveDocument);
+                break;
+            case global::Quire.CloseTabCommandEnum.CloseToTheLeft:
+                result = (global::Quire.Controls.Core.IEngineeringDocument doc) => GetIndexOfTabForDocument(doc) < GetIndexOfTabForDocument(ActiveDocument);
+                break;
+            case global::Quire.CloseTabCommandEnum.CloseUnchanged:
+                result = (global::Quire.Controls.Core.IEngineeringDocument doc) => !doc.IsDirty;
+                break;
+            default:
+                global::Quire.DebugTools.FailAssertion(null, global::System.Array.Empty<object>());
+                break;
+        }
+        return result;
+    }
     private void HandleMoveTab(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         global::Quire.Direction direction;
@@ -1729,8 +1787,10 @@ public partial class SpiritMainWindow
 
     }
     private static void HandleShowPropertyGrid(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void HandleShowSaveAsError(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleShowSaveAsError(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowError(window, string.Format((string)TryFindResource(global::Quire.IO.NavigateUrlErrorWarningKeys.DontOpenWhileSaveAs), default(global::System.ReadOnlySpan<object>)), title));
+    }
     private bool CloseDocument(global::Quire.Controls.Core.IEngineeringDocument doc, bool forceClose = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void RemoveTabAndDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWindow)
     {
