@@ -574,8 +574,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         private global::Quire.EquationEditor.Tree.Scoping.DetachedTypeoverState l;
         [global::Quire.Mirror.MirrorStub]
         private global::Quire.Controls.Core.NumberFormat m;
-        [global::Quire.Mirror.MirrorStub]
-        public void a(global::Quire.EquationEditor.Equation.EquationModel A_0, global::Quire.Native.PtcEquationEditor.s A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+c+a, Ptc.EquationEditor")]
         private sealed partial class a_

@@ -9,6 +9,7 @@ using Quire.Controls.Core;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Navigation;
 using Quire.Mirror;
+using Quire.Services;
 using Quire.Wpf;
 using System.Windows;
 using System.Windows.Input;
@@ -695,6 +696,96 @@ public partial class EquationModel
 
         public void a(EquationModel model) => a(model, global::Quire.Native.PtcEquationEditor.s.a_);
 
+        public void a(EquationModel model, global::Quire.Native.PtcEquationEditor.s insertionPoint)
+        {
+            a_ closure = new a_();
+            closure.a__ = this;
+            closure.b = model;
+            using (new CommandScope(new CompoundCommand()))
+            {
+                MathNode root = i.Clone();
+                root.CopyAlgorithm(closure.b.EquationRoot);
+                bool isDefinition = root.DescriptorName == "DEFINITION" || root.DescriptorName == "GLOBAL_DEFINITION";
+                bool hasEvaluation = closure.b.EvaluationRoot != null && closure.b.EvaluationRoot.DescriptorName == "EVALUATION";
+                bool restoresEvaluation = root.DescriptorName == "EVALUATION"
+                    || isDefinition && root[1].DescriptorName == "EVALUATION";
+                if (!hasEvaluation & restoresEvaluation)
+                {
+                    closure.b.u__ = new global::Quire.Native.PtcEquationEditor.u();
+                }
+
+                if (closure.b.EvaluationRoot == null)
+                {
+                    MathNode symbolicEvaluation = null;
+                    if (root.DescriptorName == "SYMBOLIC_EVALUATION")
+                    {
+                        symbolicEvaluation = root;
+                    }
+                    else if (isDefinition && root[1].DescriptorName == "SYMBOLIC_EVALUATION")
+                    {
+                        symbolicEvaluation = root[1];
+                    }
+
+                    if (symbolicEvaluation != null)
+                    {
+                        symbolicEvaluation[2] = global::Quire.Native.PtcEquationEditor.r.a_.a(
+                            "RESULT",
+                            Array.Empty<MathNode>());
+                    }
+                }
+
+                closure.b.EquationRoot = root;
+                if (e?.Count == closure.b.Warnings?.Count)
+                {
+                    try
+                    {
+                        closure.b.Warnings?.Each(closure.a);
+                    }
+                    catch (KeyNotFoundException)
+                    {
+                        closure.b.a((List<(RedefinitionWarning parsedWarning, MathNode warningNode)>)null);
+                    }
+                }
+                else
+                {
+                    closure.b.a((List<(RedefinitionWarning parsedWarning, MathNode warningNode)>)null);
+                }
+
+                closure.b.x__ = d.b(closure.b.Root);
+                closure.b.aa__.Clear();
+                closure.b.aa__.AddRange(h);
+                closure.b.a(true);
+                closure.b.ResultNumberFormat = m;
+                closure.b.a(false);
+                closure.b.g__.a(g);
+                closure.b.q = k.a();
+                if (!insertionPoint.Equals(global::Quire.Native.PtcEquationEditor.s.a_))
+                {
+                    MathNode insertionNode = insertionPoint.b(closure.b.Root);
+                    if (DebugTools.AssertNotNull(insertionNode, null).Passed)
+                    {
+                        closure.b.q = closure.b.q.ChangeCurrent(insertionNode);
+                    }
+                }
+
+                closure.b.p = l.GetClosestTypeoverState();
+                closure.b.o = j;
+                closure.b.o.t();
+                closure.b.a(closure.b.CurrentModeNavigatorState);
+
+                global::Quire.Controls.Core.IFrameworkElementFacade service =
+                    AppServiceRegistry.GetService<global::Quire.Controls.Core.IFrameworkElementFacade>();
+                if (service != null)
+                {
+                    service.ExecuteInBackground(closure.b.FireRequestFocus, asynch: true);
+                }
+                else
+                {
+                    closure.b.FireRequestFocus();
+                }
+            }
+        }
+
         [SkipLocalsInit]
         private static void a(MathNode evaluationNode, EquationModel model)
         {
@@ -729,6 +820,14 @@ public partial class EquationModel
             }
         }
     }
+
+    internal void a(List<(RedefinitionWarning parsedWarning, MathNode warningNode)> warnings)
+    {
+        bd = warnings;
+        WarningsOccurred?.Invoke();
+    }
+
+    private void a(bool preserveExistingScaling) => bg = preserveExistingScaling;
 
     private partial class e_
     {
