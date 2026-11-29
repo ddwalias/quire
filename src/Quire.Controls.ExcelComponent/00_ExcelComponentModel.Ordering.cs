@@ -27,7 +27,19 @@ public partial class ExcelComponentModel
         }
     }
 
-    public override string Rl { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public override string Rl
+    {
+        get
+        {
+            _nodeHandleMapper.Clear();
+            ComponentNodeHandle = _nodeHandleMapper.Map(this, 1u);
+            if (OutputsConnectedToTheEngine.Any())
+            {
+                return string.Format("(define (op_matrix {3} 1 (list {4})) (named-component:0x{0:x8} {1} {2} %@ (op_matrix {3} 1 (list {5}))))", ComponentNodeHandle, "mc_excel{VARIABLE}", ComponentId, OutputsConnectedToTheEngine.Count(), GetOutputList(), GetOutputList());
+            }
+            return string.Format("(eval (named-component:0x{0:x8} {1} {2} %@ 0))", ComponentNodeHandle, "mc_excel{VARIABLE}", ComponentId);
+        }
+    }
 
     public override object Clone()
     {
