@@ -11,6 +11,8 @@ namespace Quire;
 
 public partial class PlotAxesRibbonBar
 {
+    public PlotAxesRibbonBar() => InitializeComponent();
+
     internal PlotAxesRibbonBar Part_PlotAxesRibbonBar;
 
     internal ButtonEx Part_PlotAxesRibbonBar_ToggleLogScaling;

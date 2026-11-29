@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class PlotCreationRibbonBar
 {
+    public PlotCreationRibbonBar() => InitializeComponent();
+
     internal PlotCreationRibbonBar Part_PlotCreationRibbonBar;
 
     internal ButtonEx Part_PlotCreationRibbonBar_XYPlot;

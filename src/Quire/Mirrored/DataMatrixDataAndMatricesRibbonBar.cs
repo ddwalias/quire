@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class DataMatrixDataAndMatricesRibbonBar
 {
+    public DataMatrixDataAndMatricesRibbonBar() => InitializeComponent();
+
     private void VectorAndMatrixFunctions(object sender, FilterEventArgs e)
     {
         SymbolDescriptorFilter.FilterByCategoryKey(e, "VectorAndMatrixCategory");

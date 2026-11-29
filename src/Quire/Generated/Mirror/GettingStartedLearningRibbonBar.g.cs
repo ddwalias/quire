@@ -13,6 +13,4 @@ public partial class GettingStartedLearningRibbonBar : global::Quire.DevComponen
 {
     [global::Quire.Mirror.MirrorStub]
     private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    public GettingStartedLearningRibbonBar() { }
 }

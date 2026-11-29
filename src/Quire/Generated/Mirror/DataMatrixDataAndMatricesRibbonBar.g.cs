@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.DataMatrixDataAndMatricesRibbonBar, MathcadPrime")]
 public partial class DataMatrixDataAndMatricesRibbonBar : global::Quire.DevComponents.WpfRibbon.RibbonBar, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public DataMatrixDataAndMatricesRibbonBar() { }
 }

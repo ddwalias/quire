@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class MatricesAndTablesFormatRibbonBar
 {
+    public MatricesAndTablesFormatRibbonBar() => InitializeComponent();
+
     internal MatricesAndTablesFormatRibbonBar matricesAndTablesFormatRibbonBar;
 
     internal ButtonEx showHideHeadings;

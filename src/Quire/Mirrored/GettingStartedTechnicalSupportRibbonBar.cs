@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class GettingStartedTechnicalSupportRibbonBar
 {
+    public GettingStartedTechnicalSupportRibbonBar() => InitializeComponent();
+
     internal ButtonEx Part_GettingStartedTechnicalSupportRibbonBar_SupportCenter;
 
     private bool _contentLoaded;

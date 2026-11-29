@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class MathStyleRibbonBar
 {
+    public MathStyleRibbonBar() => InitializeComponent();
+
     internal MathStyleRibbonBar _this;
 
     internal ButtonEx Ribbon_Tab_Math_Equation_EquationBreak;

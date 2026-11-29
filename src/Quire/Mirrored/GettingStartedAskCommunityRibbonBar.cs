@@ -5,6 +5,8 @@ namespace Quire;
 
 public partial class GettingStartedAskCommunityRibbonBar
 {
+    public GettingStartedAskCommunityRibbonBar() => InitializeComponent();
+
 
     [global::System.Diagnostics.DebuggerNonUserCode]
     public void InitializeComponent()

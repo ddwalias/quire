@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class MathUnitsSettingsRibbonBar
 {
+    public MathUnitsSettingsRibbonBar() => InitializeComponent();
+
     internal MathUnitsSettingsRibbonBar _this;
 
     internal ButtonDropDown operatorsAndSymbolsUnits;

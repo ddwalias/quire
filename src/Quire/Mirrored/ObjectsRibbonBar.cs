@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class ObjectsRibbonBar
 {
+    public ObjectsRibbonBar() => InitializeComponent();
+
     internal ObjectsRibbonBar Part_ObjectsRibbonBar;
 
     internal ButtonEx Part_ObjectsRibbonBar_OleObject_New;

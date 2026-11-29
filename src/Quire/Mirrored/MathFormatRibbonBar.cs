@@ -11,6 +11,8 @@ namespace Quire;
 
 public partial class MathFormatRibbonBar
 {
+    public MathFormatRibbonBar() => InitializeComponent();
+
     internal FontSizeComboBox fontSizeDropDown;
 
     internal ColorPicker FontColorPicker;

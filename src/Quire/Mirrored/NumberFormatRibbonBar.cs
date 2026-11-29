@@ -14,6 +14,12 @@ namespace Quire;
 
 public partial class NumberFormatRibbonBar
 {
+    public NumberFormatRibbonBar()
+    {
+        InitializeComponent();
+        Loaded += NumberFormatRibbonBarLoaded;
+    }
+
     private double ThresholdMaxWidth;
 
     private void NumberFormatRibbonBarLoaded(object sender, RoutedEventArgs e)

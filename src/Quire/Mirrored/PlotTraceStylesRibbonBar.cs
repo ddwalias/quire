@@ -11,6 +11,8 @@ namespace Quire;
 
 public partial class PlotTraceStylesRibbonBar
 {
+    public PlotTraceStylesRibbonBar() => InitializeComponent();
+
     internal ColorPicker TraceColorPicker;
 
     internal ColorPicker SurfaceColorPicker;

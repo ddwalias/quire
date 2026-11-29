@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class MathcadWorksheetsRibbonBar
 {
+    public MathcadWorksheetsRibbonBar() => InitializeComponent();
+
     internal ButtonEx Part_MathcadWorksheets_IncludeReference;
 
     internal ButtonEx Part_MathcadWorksheets_CacheWorksheet;
