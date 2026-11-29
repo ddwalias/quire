@@ -63,26 +63,6 @@ public partial class SpecTableModel : global::Quire.EquationEditor.SpecTable.ISp
         private string f;
         [global::Quire.Mirror.MirrorStub]
         private bool g;
-        [global::Quire.Mirror.MirrorStub]
-        public string Name { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        internal a_(global::Quire.EquationEditor.SpecTable.Model.SpecTableModel A_0, string A_1, string A_2, string A_3, bool A_4) { }
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Collections.Generic.List<global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn> b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Undo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private static string[][] a(global::System.Collections.Generic.IList<global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private void a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private bool a(global::System.Collections.Generic.IList<global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn> A_0, out bool A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private bool b(global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private bool a(global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.SpecTable.Model.SpecTableModel+b, Ptc.EquationEditor")]

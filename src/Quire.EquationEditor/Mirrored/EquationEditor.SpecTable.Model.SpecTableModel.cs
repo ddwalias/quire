@@ -701,8 +701,139 @@ public partial class SpecTableModel
 
     partial class a_
     {
+        public string Name => "CommitSpecTableColumnValue";
+
+        internal a_(SpecTableModel model, string columnIdentifier, string valueExpression, string scalingExpression, bool shouldMoveFocus)
+        {
+            c = columnIdentifier;
+            e = valueExpression;
+            f = scalingExpression;
+            g = shouldMoveFocus;
+            d = model;
+            a__ = null;
+
+            List<ISpecTableColumn> columns = b();
+            DebugTools.DevAssert(SpecTableModel.a((IEnumerable<ISpecTableColumn>)columns), null);
+            b_ = a(columns);
+        }
+
+        private List<ISpecTableColumn> b()
+            => d.Columns.Where(b).ToList();
+
+        public bool Do()
+        {
+            List<ISpecTableColumn> columns = b();
+            bool hadPartialFailure;
+            bool success = a(columns, out hadPartialFailure);
+            if (success)
+            {
+                a__ = d.f();
+                foreach (ISpecTableColumn column in columns)
+                {
+                    d.GetColumnWrapper(column).Commit();
+                }
+
+                d.FireRequestUpdateCellsVisibility();
+                if (g)
+                {
+                    d.HandleNavigateToFirstCell();
+                }
+            }
+            else if (hadPartialFailure)
+            {
+                a();
+            }
+
+            return success;
+        }
+
+        public void Undo()
+        {
+            if (a__ != null)
+            {
+                a__.Undo();
+            }
+
+            a();
+            d.FireRequestUpdateCellsVisibility();
+        }
+
         [MirrorVerified("Release IL")]
         public void Redo() => Do();
+
+        private static string[][] a(IList<ISpecTableColumn> columns)
+        {
+            string[][] expressions = new string[columns.Count][];
+            for (int columnIndex = 0; columnIndex < columns.Count; columnIndex++)
+            {
+                ISpecTableColumn column = columns[columnIndex];
+                string[] cellExpressions = new string[column.CellCount];
+                for (int cellIndex = 0; cellIndex < cellExpressions.Length; cellIndex++)
+                {
+                    cellExpressions[cellIndex] = column.GetCell(cellIndex).EquationSExpression;
+                }
+
+                expressions[columnIndex] = cellExpressions;
+            }
+
+            return expressions;
+        }
+
+        private void a()
+        {
+            DebugTools.DevAssert(d.Columns.First().CellCount == b_.First().Length, null);
+            List<ISpecTableColumn> columns = d.Columns.Where(a).ToList();
+            DebugTools.DevAssert(columns.Count == b_.Length, null);
+            for (int columnIndex = 0; columnIndex < b_.Length; columnIndex++)
+            {
+                ISpecTableColumn column = columns[columnIndex];
+                string[] cellExpressions = b_[columnIndex];
+                for (int cellIndex = 1; cellIndex < cellExpressions.Length; cellIndex++)
+                {
+                    column.GetCell(cellIndex).SetEquationSExpression(cellExpressions[cellIndex], isUserOperation: false);
+                }
+
+                d.GetColumnWrapper(column).Commit();
+            }
+        }
+
+        private bool a(IList<ISpecTableColumn> columns, out bool hadPartialFailure)
+        {
+            bool success = true;
+            bool changedAnyColumn = false;
+            foreach (ISpecTableColumn column in columns)
+            {
+                if (!success)
+                {
+                    break;
+                }
+
+                int cellIndex = 0;
+                success = column.GetDataCell(cellIndex).SetEquationSExpression(e, isUserOperation: false);
+                if (success)
+                {
+                    changedAnyColumn = true;
+                    success = column.ScalingFactor.SetEquationSExpressionWithAutoLabeling(
+                        f.IsNullOrEmpty() ? SpecTableModel.n : f);
+                    for (cellIndex++; (cellIndex < column.DataCellCount) & success; cellIndex++)
+                    {
+                        success = column.GetDataCell(cellIndex).SetEquationSExpression(
+                            SpecTableModel.n,
+                            isUserOperation: false);
+                    }
+                }
+            }
+
+            hadPartialFailure = !success & changedAnyColumn;
+            DebugTools.DevAssert(!hadPartialFailure, null);
+            return success;
+        }
+
+        private bool b(ISpecTableColumn column)
+            => column.Header.GetDefinedIdentifierSExpressions().SingleOrDefault() == c;
+
+        private bool a(ISpecTableColumn column)
+            => column.Header.GetDefinedIdentifierSExpressions().SingleOrDefault() == c;
     }
 
     partial class b_
