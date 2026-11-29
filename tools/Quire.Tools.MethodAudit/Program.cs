@@ -337,6 +337,44 @@ TypeSig Corlib(TypeSig sig) => sig switch
     PointerSig p => p with { Element = Corlib(p.Element) },
     _ => sig
 };
+// Compiler anonymous types (<>f__AnonymousTypeN) carry no source MirrorOf and are named in the namespace of the code that
+// uses them: Quire's in Quire's namespace, Mathcad's in Mathcad's. A Quire one binds to the anonymous type of an original
+// the assembly mirrors that has the same shape: generic arity, and the same properties (name and mapped type) in the same
+// order, which is also the order of its constructor. Among several of that shape, the original in the namespace the
+// Quire namespace maps to (read from the assembly's other bindings), then the one of the same name. A type with no single
+// match stays unbound and has no counterpart. Bindings read so far are rebuilt afterwards, as the types they named are
+// now bound.
+static bool IsAnonymousType(TypeModel t) => t.CompilerGenerated && t.DeclaringType == null && t.Name.StartsWith("<>f__AnonymousType", StringComparison.Ordinal);
+string AnonymousShape(TypeModel t, Func<TypeSig, TypeSig> map) => $"{t.GenericParams.Length}|" + string.Join(";", t.Properties
+    .Select(p => $"{p.Name}:{Canonical.Write(Corlib(map(p.Type)))}"));
+foreach (var artifact in quire)
+{
+    var anonymous = artifact.Model.Types.Where(IsAnonymousType).ToList();
+    if (anonymous.Count == 0) continue;
+    var mirrored = typeNames.Where(t => t.Key.Assembly == artifact.Name).Select(t => t.Value[1]).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var spaces = typeNames.Where(t => t.Key.Assembly == artifact.Name)
+        .Select(t => (Quire: artifact.Model.Types.FirstOrDefault(q => q.FullName == t.Key.Name)?.Namespace, Mathcad: t.Value[0]))
+        .Where(t => t.Quire != null)
+        .Select(t => (t.Quire!, Mathcad: t.Mathcad[..Math.Max(0, t.Mathcad.LastIndexOf('.'))]))
+        .Distinct().ToList();
+    foreach (var type in anonymous)
+    {
+        if (typeNames.ContainsKey((artifact.Name, type.FullName))) continue;
+        string shape = AnonymousShape(type, Map);
+        var found = originals.Values.Where(o => mirrored.Contains(o.Name))
+            .SelectMany(o => o.Model.Types.Where(t => IsAnonymousType(t) && AnonymousShape(t, Corlib) == shape).Select(t => (Original: o, Type: t)))
+            .ToList();
+        if (found.Count > 1)
+        {
+            var mapped = spaces.Where(s => s.Item1 == type.Namespace).Select(s => s.Mathcad).Distinct().ToList();
+            var inSpace = mapped.Count == 1 ? found.Where(f => f.Type.Namespace == mapped[0]).ToList() : [];
+            found = inSpace.Count > 0 ? inSpace : found;
+        }
+        if (found.Count > 1) found = [.. found.Where(f => f.Type.Name == type.Name)];
+        if (found.Count == 1) typeNames[(artifact.Name, type.FullName)] = [found[0].Type.FullName, found[0].Original.Name];
+    }
+}
+bindings.Clear();
 // Renamed fields: the MirrorName provenance MirrorGen emitted on each Quire field (FieldProvenance). Each claim is checked
 // against the owner (bound as the type map or the declaring assembly's [MirrorOf] says), the Mathcad field (static-ness,
 // access and type), and the shape of a rename (the Quire name is the Mathcad name plus underscores). A Mathcad field two

@@ -607,7 +607,14 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
     {
         if (bind == null && products == null) return type;
         // A module's own compiler types (<Module>, <PrivateImplementationDetails>...) are its own on either side.
-        if (type.StartsWith('<') && assembly == self) return "[<self>]" + type;
+        // An anonymous type is the exception: it binds to the original's, which names it differently (its number, and the
+        // namespace it sits in) and is named the same way here as on the Mathcad side.
+        if (type.StartsWith('<') && assembly == self)
+        {
+            if (!type.StartsWith("<>f__AnonymousType", StringComparison.Ordinal) || bind?.Invoke(assembly, type) is not [var own, var ownAssembly])
+                return "[<self>]" + type;
+            return own.StartsWith('<') ? "[<self>]" + own : $"[{ownAssembly.ToLowerInvariant()}]{own}";
+        }
         int nest = type.IndexOf('+');
         var bound = bind?.Invoke(assembly, type)
             ?? (nest > 0 && bind?.Invoke(assembly, type[..nest]) is [var outer, var at] ? [outer + type[nest..], at] : null);
