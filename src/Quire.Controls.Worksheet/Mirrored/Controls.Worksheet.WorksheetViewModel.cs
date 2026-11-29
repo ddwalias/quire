@@ -2750,9 +2750,11 @@ private IPlotControl<XyzEquation> Create3DPlotControl(XyzEquation xyzEquation)
     }
 
 private bool OverlapsVerticallyWithRegionOfType<T>(global::System.Windows.Point point) where T : global::Quire.Controls.Core.IWhiteboardItem
+    => WorksheetItems.OfType<T>().Any(item =>
     {
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    }
+        Rect itemRect = GetItemRect(item);
+        return itemRect.Top <= point.Y && itemRect.Bottom >= point.Y;
+    });
 
 private Rect GetItemRect(IWhiteboardItem item)
     {
