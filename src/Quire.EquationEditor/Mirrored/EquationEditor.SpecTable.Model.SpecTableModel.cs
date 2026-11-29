@@ -1088,6 +1088,48 @@ public partial class SpecTableModel
         }
     }
 
+    partial class g_
+    {
+        public string Name => "Clear Spec Table Column";
+
+        public g_(SpecTableModel model, int selectedRow, int columnIndex)
+        {
+            a = model;
+            b = selectedRow < 0 ? 0 : selectedRow;
+            c = columnIndex;
+        }
+
+        public bool Do()
+        {
+            d = new CompoundCommand();
+            using (new CommandScope(d))
+            {
+                for (int rowIndex = 0; rowIndex < a.GetColumn(c).CellCount; rowIndex++)
+                {
+                    a.e(rowIndex, c).ClearContent();
+                }
+            }
+
+            a.b();
+            a.f(b, c);
+            return true;
+        }
+
+        public void Undo()
+        {
+            d.Undo();
+            a.b();
+            a.f(b, c);
+        }
+
+        public void Redo()
+        {
+            d.Redo();
+            a.b();
+            a.f(b, c);
+        }
+    }
+
     partial class i_
     {
         [MirrorVerified("Release IL")]
