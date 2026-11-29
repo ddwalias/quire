@@ -46,13 +46,13 @@ public partial class LocalizedFontNameConverter
         {
             text = "Mathcad UniMath Prime";
         }
-        if (_collectedFontsDict.TryGetValue(text, out var value3) || _missingFontsDict.TryGetValue(text, out value3))
+        if (_collectedFontsDict.TryGetValue(text, out var fontData) || _missingFontsDict.TryGetValue(text, out fontData))
         {
-            return value3;
+            return fontData;
         }
-        value3 = new FontDataObject((value as FontFamily) ?? new FontFamily(text), _lang);
-        _missingFontsDict.Add(text, value3);
-        return value3;
+        fontData = new FontDataObject((value as FontFamily) ?? new FontFamily(text), _lang);
+        _missingFontsDict.Add(text, fontData);
+        return fontData;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
