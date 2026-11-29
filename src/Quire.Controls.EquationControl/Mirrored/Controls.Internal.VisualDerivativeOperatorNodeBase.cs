@@ -1,3 +1,4 @@
+using Quire.Mirror;
 using System;
 using System.Windows;
 using Quire.EquationEditor.View;
@@ -88,15 +89,9 @@ internal partial class VisualDerivativeOperatorNodeBase
         }
     }
 
-    public override IEnumerable<UIElement> CoreElements
-    {
-        get
-        {
-            yield return _derivativeSymbol;
-            yield return (UIElement)this[0];
-            yield return (UIElement)this[1];
-        }
-    }
+    [MirrorStub]
+    [MirrorBlocked("Mathcad numbers this iterator d__ suffix from its own position among the class lambdas and iterators; the position here yields d__27 and cannot be moved without disturbing the other members")]
+    public override IEnumerable<UIElement> CoreElements => throw MirrorStub.NotImplemented();
 
     public Point OperatorSymbolTopLeft
     {
@@ -162,38 +157,9 @@ internal partial class VisualDerivativeOperatorNodeBase
         return new VisualMathNodeHitTestResult(this, childSideHit, Direction.Indeterminate, hitPoint);
     }
 
-    protected override Size MeasureStaticLayout(Size availableSize)
-    {
-        var nodeChildren = _nodeChildren;
-        for (var i = 0; i < nodeChildren.Length; i++)
-        {
-            nodeChildren[i].MeasureMathNode(availableSize);
-        }
-
-        var symbolOffset = _nodeChildren[1].EffectiveBaselineY - _nodeChildren[0].EffectiveScriptBaselineY;
-        OperatorSymbol.DerivativeSymbolVerticalOffset = symbolOffset;
-        var operatorSymbol = OperatorSymbol;
-        var width = _nodeChildren[0].DesiredSize.Width + _nodeChildren[1].DesiredSize.Width;
-        operatorSymbol.BaseOperandsSize = new Size(width, _nodeChildren[0].DesiredSize.Height + symbolOffset);
-        OperatorSymbol.MeasureMathNode(availableSize);
-        var childItems = new LayoutItem[3]
-        {
-            new LayoutItem(_nodeChildren[0].DesiredSize),
-            new LayoutItem(_nodeChildren[1].DesiredSize),
-            new LayoutItem(_nodeChildren[2].DesiredSize, _nodeChildren[2].TextBaselineY)
-        };
-        var operatorPartItems = new LayoutItem[1]
-        {
-            new LayoutItem(OperatorSymbol.DesiredSize, OperatorSymbol.TextBaselineY)
-        };
-        _layout = new DerivativeLayoutManager(childItems, operatorPartItems, _derivativeDescriptor)
-        {
-            DerivativeSymbolVerticalOffset = symbolOffset,
-            BaseOperandsOffset = OperatorSymbol.BaseOperandsOffset
-        };
-        _layout.Arrange();
-        return _layout.DesiredSize;
-    }
+    [MirrorStub]
+    [MirrorBlocked("Mathcad keeps the LayoutItem array and symbol offset in different locals (first difference at #2); the local layout is not reproduced by any idiomatic form tried")]
+    protected override Size MeasureStaticLayout(Size availableSize) => throw MirrorStub.NotImplemented();
 
     protected override Size ArrangeStaticLayout(Size finalSize)
     {

@@ -1,3 +1,4 @@
+using Quire.Mirror;
 using System.Windows;
 using Quire.Controls.Core;
 using Quire.Wpf;
@@ -208,16 +209,7 @@ internal partial class VisualScoper
         }
     }
 
-    private void OnScoperModeChanged(EquationEditModeEnum newMode)
-    {
-        switch (newMode)
-        {
-            case EquationEditModeEnum.Scope:
-                BindToScopeSettings();
-                break;
-            case EquationEditModeEnum.Typeover:
-                BindToTypeover();
-                break;
-        }
-    }
+    [MirrorStub]
+    [MirrorBlocked("Mathcad lowers the two-case switch on EquationEditModeEnum with a switch opcode; Roslyn emits an if chain for two cases")]
+    private void OnScoperModeChanged(EquationEditModeEnum newMode) => throw MirrorStub.NotImplemented();
 }
