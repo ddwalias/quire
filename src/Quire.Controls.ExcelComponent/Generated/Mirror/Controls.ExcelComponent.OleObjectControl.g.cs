@@ -11,14 +11,4 @@ namespace Quire.Controls.ExcelComponent;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.OleObjectControl, Ptc.Controls.ExcelComponent")]
 public partial class OleObjectControl : global::System.Windows.Controls.ContentControl, global::Quire.Controls.ExcelComponent.IOleObjectControl, global::Quire.Controls.Core.IOleBaseObjectControl, global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Controls.Core.IHelpContext, global::System.ComponentModel.INotifyPropertyChanged, global::Quire.Core.IMaybeHasPointThatSnapsToPixel, global::Quire.Serialization.IPersistentDataProvider, global::Quire.Controls.Core.IResizableElementInfo, global::Quire.Controls.Core.IResizeToFitWhiteboardItem, global::Quire.Controls.Core.IResizableElementWithDataStore, global::Quire.Controls.Core.IIndirectMessageAdornerOwner, global::System.IDisposable
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Type _typeOfThis;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.Input.RoutedUICommand ToggleOleObjectAutoResizeCommand;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.Input.RoutedUICommand OleObjectResetSizeCommand;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.Input.RoutedUICommand UpdateOleObjectLinkCommand;
-    [global::Quire.Mirror.MirrorStub]
-    private OleObjectControl(global::Quire.Controls.ExcelComponent.View.OleObject content) { }
 }
