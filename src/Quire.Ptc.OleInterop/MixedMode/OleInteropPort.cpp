@@ -62,13 +62,10 @@ namespace Quire::PtcOleInterop
                 }
 
                 IOleObject* oleObjectPointer = nullptr;
-                auto getOleObject = reinterpret_cast<unsigned char(__cdecl*)(POleSite*, IOleObject**)>(site->vtable[8]);
-                if (getOleObject(site, &oleObjectPointer) != 0)
+                if (reinterpret_cast<unsigned char(__cdecl*)(POleSite*, IOleObject**)>(site->vtable[8])(site, &oleObjectPointer) != 0)
                 {
                     oleObject = Marshal::GetObjectForIUnknown(IntPtr(oleObjectPointer));
-                    void** oleObjectVtable = *reinterpret_cast<void***>(oleObjectPointer);
-                    auto release = reinterpret_cast<unsigned int(__cdecl*)(void*)>(oleObjectVtable[2]);
-                    release(oleObjectPointer);
+                    reinterpret_cast<unsigned int(__cdecl*)(void*)>((*reinterpret_cast<void***>(oleObjectPointer))[2])(oleObjectPointer);
                     if (finalReleaseComObject && oleObject != nullptr)
                     {
                         Marshal::FinalReleaseComObject(oleObject);
@@ -99,9 +96,9 @@ namespace Quire::PtcOleInterop
             try
             {
                 PtcOleInteropHelper::GetOleObject(_pSite, false, true);
-                auto release = reinterpret_cast<void(__cdecl*)(POleSite*)>(_pSite->vtable[1]);
-                release(_pSite);
+                POleSite* site = _pSite;
                 _pSite = nullptr;
+                reinterpret_cast<void(__cdecl*)(POleSite*)>(site->vtable[1])(site);
             }
             catch (Exception^)
             {
