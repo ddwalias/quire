@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.RoutedEventHandlerCloner, DevComponents.WpfRibbon")]
 internal static partial class RoutedEventHandlerCloner
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool CopyHandlers(global::System.Windows.UIElement source, global::System.Windows.UIElement target, global::System.Windows.RoutedEvent eventToCopy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

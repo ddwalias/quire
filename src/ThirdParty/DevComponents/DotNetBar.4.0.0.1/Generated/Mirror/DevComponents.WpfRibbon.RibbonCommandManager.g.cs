@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.RibbonCommandManager, DevComponents.WpfRibbon")]
 public static partial class RibbonCommandManager
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.DevComponents.WpfRibbon.IButtonDropDownCommandExtender GetExender(global::System.Windows.Input.ICommand command) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,14 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.BasePopupControl, DevComponents.WpfRibbon")]
 public partial class BasePopupControl : global::System.Windows.Controls.ItemsControl, global::Quire.DevComponents.WpfRibbon.IPopupParentControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal static readonly global::System.Windows.RoutedEvent IsSelectedChangedEvent;
-    [global::Quire.Mirror.MirrorStub]
-    bool global::Quire.DevComponents.WpfRibbon.IPopupParentControl.IsPopupMode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public BasePopupControl() { }
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnIsSelectedChanged(object sender, global::System.Windows.RoutedPropertyChangedEventArgs<bool> e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    bool global::Quire.DevComponents.WpfRibbon.IPopupParentControl.QueryMouseCapturePopupClose(global::System.Windows.DependencyObject sourceObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,19 +11,9 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.TitlePanel, DevComponents.WpfRibbon")]
 public partial class TitlePanel : global::System.Windows.Controls.Panel
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size availableSize) => base.MeasureOverride(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    private bool IsTabVisible(global::Quire.DevComponents.WpfRibbon.RibbonTab tab) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    private void ExcludeArea(global::System.Collections.Generic.List<global::System.Windows.Rect> availableArea, global::System.Windows.Rect tabsArea) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.TitlePanel+RectWidthComparer, DevComponents.WpfRibbon")]
     private partial class RectWidthComparer : global::System.Collections.Generic.IComparer<global::System.Windows.Rect>
     {
-        [global::Quire.Mirror.MirrorStub]
-        public int Compare(global::System.Windows.Rect x, global::System.Windows.Rect y) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

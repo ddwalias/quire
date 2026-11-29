@@ -11,24 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.CloningMachine, DevComponents.WpfRibbon")]
 internal static partial class CloningMachine
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::Quire.DevComponents.WpfRibbon.ButtonDropDown Clone(global::Quire.DevComponents.WpfRibbon.ButtonDropDown source, bool deepCopy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void CopyBindingOrValue(global::System.Windows.DependencyObject source, global::System.Windows.DependencyObject target, global::System.Windows.DependencyProperty property) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::Quire.DevComponents.WpfRibbon.ButtonPanel Clone(global::Quire.DevComponents.WpfRibbon.ButtonPanel source, bool deepCopy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::Quire.DevComponents.WpfRibbon.GroupPanel Clone(global::Quire.DevComponents.WpfRibbon.GroupPanel source, bool deepCopy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::System.Windows.Controls.StackPanel Clone(global::System.Windows.Controls.StackPanel source, bool deepCopy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static object GetObjectCopy(object o, bool deepCopy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static void CloneCollection(global::System.Windows.Controls.UIElementCollection source, global::System.Windows.Controls.UIElementCollection target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static void CloneCollection(global::System.Windows.Controls.ItemCollection source, global::System.Windows.Controls.ItemCollection target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static object XamlClone(object source) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::Quire.DevComponents.WpfRibbon.RibbonBar Clone(global::Quire.DevComponents.WpfRibbon.RibbonBar source, bool deepCopy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
