@@ -84,7 +84,10 @@ namespace Quire::PtcOleInterop
         POleSite* _pSite;
 
     public:
-        PSiteDestructor(POleSite* site) : Object(), _pSite(site) {}
+        PSiteDestructor(POleSite* site)
+        {
+            _pSite = site;
+        }
 
         void Release()
         {
