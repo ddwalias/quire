@@ -83,4 +83,11 @@ public partial class NavigationPaneSplitter
         }
         base.OnMouseLeftButtonUp(e);
     }
+
+    [MirrorVerified("Release IL")]
+    static NavigationPaneSplitter()
+    {
+        PanePanelProperty = DependencyProperty.Register("PanePanel", typeof(NavigationPanePanel), typeof(NavigationPaneSplitter), new UIPropertyMetadata(null));
+        FrameworkElement.DefaultStyleKeyProperty.OverrideMetadata(typeof(NavigationPaneSplitter), new FrameworkPropertyMetadata(typeof(NavigationPaneSplitter)));
+    }
 }
