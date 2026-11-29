@@ -43,12 +43,20 @@ Exact: MathcadPrimeClassFactory, MathcadPrimeClassFactoryObsolete, MathcadPrimeE
 MathcadPrimeEngNotePlusClassFactory (18 members), AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior (8 members),
 AutomationServiceEngNote/EngNotePlus CMathcadPrimeApplication (91 members in total across both).
 
-Blocked stubs: AllFunctionsBrowser OnLoaded and PerformActionForEachTreeViewCategoryItem (Behavior<T> base:
-AssociatedObject comes from Microsoft.Xaml.Behaviors), its FunctionBrowserFunctionViewByCategoryViewRefreshed,
-UpdateElementBehavior and CollapseAllLockedCategories (closure ordinal one higher than Mathcad), GetItemCategoriesFunctionalityKeys
-(Mathcad reuses the pattern local for the second unbox); CMathcadPrimeApplication Subscribes/Unsubscribes, OnPingClient, Quit,
-DoTryToCloseMathcadPrime, Open, CloseAll (closure ordinals).
+Closure ordinals (the second pass): a closure's ordinal is the count of members declared before its method, across partial
+parts in file-name compile order (methods +1, fields +1, property +1 with its accessors, auto-property +4). The generated
+constructor and stubs compile first, so each type is now one hand-written partial in Mathcad metadata order.
 
-Open question for the maintainer: the closure ordinal of b__N_M equals the member's index in the class's member list (field and
-method order), so the explicit constructor in the generated partial shifts every later ordinal by one. Moving the constructor
-to the end of the hand-written file was not tested.
+Remaining mismatches:
+- AllFunctionsBrowser OnLoaded and PerformActionForEachTreeViewCategoryItem: base Behavior<T>. Quire calls
+  Microsoft.Xaml.Behaviors.Behavior`1<FrameworkElement>::get_AssociatedObject; Mathcad calls
+  System.Windows.Interactivity.Behavior`1<FrameworkElement>::get_AssociatedObject. GetItemCategoriesFunctionalityKeys
+  reuses the pattern local for the second unbox in Mathcad.
+- CMathcadPrimeApplication (EngNote, EngNotePlus) OnPingClient closure b__25_0: structure matches; the leave target
+  inside the inner try differs (Quire leave.s 5, Mathcad leave.s 9).
+- SaveAndSyncErrorWarningDialog InitializeComponent and the two Connect methods stay blocked stubs (XAML markup code).
+  Show is exact via a xaml-named partial that compiles after the main file.
+- LocalizedFontNameConverter constructor: Mathcad emits one AppendLiteral per literal piece; Roslyn merges them.
+
+Closure-ordinal calibrated: LocalizedFontNameConverter, CMathcadPrimeApplication (EngNote, EngNotePlus), SaveAndSync Show,
+and AllFunctionsBrowser (constructor moved after the members).
