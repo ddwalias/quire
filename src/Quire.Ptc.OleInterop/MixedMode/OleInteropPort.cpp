@@ -9,6 +9,9 @@ struct IOleObject
     virtual unsigned long Release() = 0;
 };
 
+struct pole_event_data;
+using POleEventCallback = int(__cdecl*)(pole_event_data*, void*, void*);
+
 struct POleSite
 {
     virtual void slot0() = 0;
@@ -22,8 +25,8 @@ struct POleSite
     virtual bool GetOleObject(IOleObject** oleObject) = 0;
     virtual void slot9() = 0;
     virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
+    virtual long GetActivationState() = 0;
+    virtual long IsRunning() = 0;
     virtual void slot13() = 0;
     virtual void slot14() = 0;
     virtual void slot15() = 0;
@@ -53,7 +56,7 @@ struct POleSite
     virtual void slot39() = 0;
     virtual void slot40() = 0;
     virtual void slot41() = 0;
-    virtual void slot42() = 0;
+    virtual void SetEventCallback(POleEventCallback callback, void* data1, void* data2) = 0;
     virtual void slot43() = 0;
     virtual void slot44() = 0;
     virtual void slot45() = 0;
@@ -63,7 +66,6 @@ struct POleSite
     virtual void slot49() = 0;
     virtual void SetOleContainerPath(wchar_t const* containerPath) = 0;
 };
-struct pole_event_data;
 struct POleBitmapHND_st;
 struct HDC__;
 struct HBITMAP__;
@@ -195,8 +197,58 @@ namespace Quire::PtcOleInterop
         Action^ _editingEnded;
 
         [Quire::Mirror::MirrorStubAttribute] void ReleaseResources() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ReleaseResources")); }
-        [Quire::Mirror::MirrorStubAttribute] int OnPOleEvent(pole_event_data* eventData, void* data1, void* data2) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"OnPOleEvent")); }
-        [Quire::Mirror::MirrorStubAttribute] void Initialize() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Initialize")); }
+        int OnPOleEvent(pole_event_data* eventData, void* data1, void* data2)
+        {
+            POleWrapperEvent eventId = static_cast<POleWrapperEvent>(*reinterpret_cast<int*>(eventData));
+            OleEventArgs^ eventArgs = gcnew OleEventArgs();
+            if (_onOleEvent != nullptr)
+            {
+                _onOleEvent(eventId, eventArgs);
+            }
+            if (eventArgs->Handled)
+            {
+                GC::KeepAlive(this);
+                return 0;
+            }
+            switch (eventId)
+            {
+            case POleWrapperEvent::POLE_EVENT_SAVE:
+                if (_saved != nullptr) _saved();
+                break;
+            case POleWrapperEvent::POLE_EVENT_SHOW:
+                IsEditing = true;
+                if (_shown != nullptr) _shown();
+                break;
+            case POleWrapperEvent::POLE_EVENT_HIDE:
+                IsEditing = false;
+                if (_hidden != nullptr) _hidden();
+                break;
+            case POleWrapperEvent::POLE_EVENT_VIEW_CHANGED:
+                if (_viewChanged != nullptr) _viewChanged();
+                break;
+            case POleWrapperEvent::POLE_EVENT_CLOSE:
+                IsEditing = false;
+                if (_closed != nullptr) _closed();
+                break;
+            case POleWrapperEvent::POLE_EVENT_DATA_CHANGE:
+                if (_dataChanged != nullptr) _dataChanged();
+                break;
+            }
+            GC::KeepAlive(this);
+            return 0;
+        }
+        void Initialize()
+        {
+            if (_pSite != nullptr)
+            {
+                _OnPOleEventCB = gcnew POleEventDelegate(this, &OleSite::OnPOleEvent);
+                IntPtr callback = Marshal::GetFunctionPointerForDelegate(_OnPOleEventCB);
+                _pSite->SetEventCallback(static_cast<POleEventCallback>(callback.ToPointer()), nullptr, nullptr);
+                _pSiteDestructor = gcnew PSiteDestructor(_pSite);
+                _dispatcher = System::Windows::Threading::Dispatcher::CurrentDispatcher;
+            }
+            GC::KeepAlive(this);
+        }
         [Quire::Mirror::MirrorStubAttribute] HBITMAP__* CreateHBitmapForDC(System::Windows::Int32Rect newRect, HDC__* hdc) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmapForDC")); }
         Quire::OLE::OleResult ConvertOleResult(long hr)
         {
@@ -294,22 +346,45 @@ namespace Quire::PtcOleInterop
             }
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         virtual property bool IsOutOfPlaceActive
         {
-            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsOutOfPlaceActive.get")); }
+            bool get()
+            {
+                Run();
+                bool active;
+                if (IsRunning)
+                {
+                    active = _pSite->GetActivationState() > 0;
+                    if (!active) active = IsEditing;
+                }
+                else
+                {
+                    active = IsEditing;
+                }
+                return active;
+            }
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         virtual property bool IsInPlaceActive
         {
-            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsInPlaceActive.get")); }
+            bool get()
+            {
+                Run();
+                bool active = IsRunning && _pSite->GetActivationState() == -1;
+                GC::KeepAlive(this);
+                return active;
+            }
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         virtual property bool IsRunning
         {
-            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsRunning.get")); }
+            bool get()
+            {
+                POleSite* site = _pSite;
+                bool running = site != nullptr && site->IsRunning() != 0;
+                GC::KeepAlive(this);
+                return running;
+            }
         }
 
         virtual property bool SiteCreated
