@@ -14,6 +14,8 @@ namespace Quire;
 
 public partial class MathFunctionsRibbonBar
 {
+    public MathFunctionsRibbonBar() => InitializeComponent();
+
     private void BesselFunctions(object sender, FilterEventArgs e)
     {
         SymbolDescriptorFilter.FilterByCategoryKey(e, "BesselCategoryForFunctions");

@@ -14,6 +14,8 @@ namespace Quire;
 
 public partial class MathOperatorsAndSymbolsRibbonBar
 {
+    public MathOperatorsAndSymbolsRibbonBar() => InitializeComponent();
+
     private void FilterNonProgrammingOperators(object sender, FilterEventArgs e)
     {
         SymbolDescriptorFilter.FilterExcludingCategoryKey(e, "ProgrammingCategory");

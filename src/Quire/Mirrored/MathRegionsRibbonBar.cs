@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class MathRegionsRibbonBar
 {
+    public MathRegionsRibbonBar() => InitializeComponent();
+
     internal MathRegionsRibbonBar Part_MathRegionsRibbonBar;
 
     internal ButtonEx Part_MathRegionsRibbonBar_AddMath;

@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class InputControlsRibbonBar
 {
+    public InputControlsRibbonBar() => InitializeComponent();
+
     internal ButtonDropDown Part_InputControlsRibbonBar_BasicControls;
 
     internal ButtonEx Part_InputControlsRibbonBar_BasicControls_ComboBox;

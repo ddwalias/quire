@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class MathGroupingRibbonBar
 {
+    public MathGroupingRibbonBar() => InitializeComponent();
+
     internal MathGroupingRibbonBar Part_MathGroupingRibbonBar;
 
     internal ButtonDropDown mathGrouping;

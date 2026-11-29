@@ -12,6 +12,8 @@ namespace Quire;
 
 public partial class HeadersAndFootersRibbonBar
 {
+    public HeadersAndFootersRibbonBar() => InitializeComponent();
+
     private void FileButtonDropDown_OnPopupOpened(object sender, RoutedEventArgs e)
     {
         Part_HeadersAndFootersRibbonBar_FileName.GetBindingExpression(ButtonDropDown.IsCheckedProperty).UpdateTarget();

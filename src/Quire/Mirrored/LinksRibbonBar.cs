@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class LinksRibbonBar
 {
+    public LinksRibbonBar() => InitializeComponent();
+
     internal LinksRibbonBar Part_LinksRibbonBar;
 
     internal ButtonEx Part_LinksRibbonBar_LinkButton;

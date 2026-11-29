@@ -7,6 +7,8 @@ namespace Quire;
 
 public partial class DataMatrixFileAccessRibbonBar
 {
+    public DataMatrixFileAccessRibbonBar() => InitializeComponent();
+
     internal DataMatrixFileAccessRibbonBar Part_DataMatrixFileAccessRibbonBar;
 
     internal ButtonEx Part_DataMatrixFileAccessRibbonBar_DataFileName;

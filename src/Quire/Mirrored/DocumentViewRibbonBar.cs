@@ -7,6 +7,8 @@ namespace Quire;
 
 public partial class DocumentViewRibbonBar
 {
+    public DocumentViewRibbonBar() => InitializeComponent();
+
     internal ButtonEx _pageModeCheckButton;
 
     internal ButtonEx _draftModeCheckButton;

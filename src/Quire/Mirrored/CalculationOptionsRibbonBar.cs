@@ -7,6 +7,8 @@ namespace Quire;
 
 public partial class CalculationOptionsRibbonBar
 {
+    public CalculationOptionsRibbonBar() => InitializeComponent();
+
     internal CalculationOptionsRibbonBar Part_CalculationOptionsRibbonBar;
 
     internal ButtonEx Part_CalculationOptionsRibbonBar_ApproximateEquality;

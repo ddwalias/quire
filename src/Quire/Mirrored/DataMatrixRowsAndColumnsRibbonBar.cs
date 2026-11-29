@@ -7,6 +7,8 @@ namespace Quire;
 
 public partial class DataMatrixRowsAndColumnsRibbonBar
 {
+    public DataMatrixRowsAndColumnsRibbonBar() => InitializeComponent();
+
     internal ButtonEx Part_DataMatrixRowsAndColumnsRibbonBar_DeleteRow;
 
     internal ButtonEx Part_DataMatrixRowsAndColumnsRibbonBar_DeleteColumn;

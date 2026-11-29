@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class MathClipboardRibbonBar
 {
+    public MathClipboardRibbonBar() => InitializeComponent();
+
     internal MathClipboardRibbonBar Part_MathClipboardRibbonBar;
 
     internal ButtonEx Part_MathClipboardRibbonBar_Cut;

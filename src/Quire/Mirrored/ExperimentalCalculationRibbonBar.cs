@@ -10,6 +10,8 @@ namespace Quire;
 
 public partial class ExperimentalCalculationRibbonBar
 {
+    public ExperimentalCalculationRibbonBar() => InitializeComponent();
+
     internal ExperimentalCalculationRibbonBar Part_ExperimentalCalculationRibbonBar;
 
     private bool _contentLoaded;

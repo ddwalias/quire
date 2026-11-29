@@ -7,6 +7,8 @@ namespace Quire;
 
 public partial class CalculationErrorTracingRibbonBar
 {
+    public CalculationErrorTracingRibbonBar() => InitializeComponent();
+
     internal CalculationErrorTracingRibbonBar Part_CalculationErrorTracingRibbonBar;
 
     internal ButtonEx Part_CalculationErrorTracingRibbonBar_First;

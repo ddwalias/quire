@@ -7,6 +7,8 @@ namespace Quire;
 
 public partial class DocumentInsertRibbonBar
 {
+    public DocumentInsertRibbonBar() => InitializeComponent();
+
     internal DocumentInsertRibbonBar Part_DocumentInsertRibbonBar;
 
     internal ButtonEx Part_DocumentInsertRibbonBar_SeparateRegions_Vertically;
