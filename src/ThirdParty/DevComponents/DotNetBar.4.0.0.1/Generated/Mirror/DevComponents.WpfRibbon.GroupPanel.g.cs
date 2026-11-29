@@ -11,32 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.GroupPanel, DevComponents.WpfRibbon")]
 public partial class GroupPanel : global::Quire.DevComponents.WpfRibbon.ButtonPanel
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_BackgroundGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_BorderGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.StreamGeometry m_LightBorderGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.Pen m_DividerPen;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.Pen m_DividerPenLight;
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnRender(global::System.Windows.Media.DrawingContext dc) => base.OnRender(dc);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    private static bool IsCornerRadiusValid(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnBorderBrushChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void OnBorderBrushChanged(global::System.Windows.Media.Brush oldBrush, global::System.Windows.Media.Brush newBrush) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnLightBorderBrushChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void OnLightBorderBrushChanged(global::System.Windows.Media.Brush oldBrush, global::System.Windows.Media.Brush newBrush) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnVisualChildrenChanged(global::System.Windows.DependencyObject visualAdded, global::System.Windows.DependencyObject visualRemoved) => base.OnVisualChildrenChanged(visualAdded, visualRemoved);
 }
