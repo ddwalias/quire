@@ -1,14 +1,57 @@
+using Quire.DevComponents.WpfRibbon;
+using System.ComponentModel;
 using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Markup;
-using Quire.DevComponents.WpfRibbon;
 
 namespace Quire;
 
 public partial class ApplicationMenuControl
 {
+    public ApplicationMenuControl()
+    {
+        InitializeComponent();
+        AddHandler(ButtonDropDown.PopupOpenedEvent, new RoutedEventHandler(KeepTooltipOnTopWhenButtonPopupOpened));
+    }
+
+    private void KeepTooltipOnTopWhenButtonPopupOpened(object sender, RoutedEventArgs args)
+    {
+        ButtonDropDown buttonDropDown = args.Source as ButtonDropDown;
+        if (DebugTools.AssertNotNull(buttonDropDown, null).Failed)
+        {
+            return;
+        }
+
+        if (buttonDropDown == this)
+        {
+            return;
+        }
+        ToolTip tooltip = buttonDropDown.ToolTip as ToolTip;
+        if (DebugTools.AssertNotNull(tooltip, null).Failed)
+        {
+            return;
+        }
+        Popup popup = buttonDropDown.Popup;
+        if (DebugTools.AssertNotNull(popup, null).Failed)
+        {
+            return;
+        }
+        EventHandler openedHandler = null;
+        openedHandler = delegate
+        {
+            if (tooltip.IsOpen)
+            {
+                tooltip.IsOpen = false;
+                tooltip.IsOpen = true;
+            }
+            popup.Opened -= openedHandler;
+        };
+        DebugTools.DevAssert(!popup.IsOpen, null);
+        popup.Opened += openedHandler;
+    }
+
     internal ButtonDropDown Part_ApplicationMenu_NewDocument;
 
     internal ButtonDropDown Part_ApplicationMenu_NewDocumentFromMyTemplates;

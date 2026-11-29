@@ -11,8 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.PageRibbonBar, MathcadPrime")]
 public partial class PageRibbonBar : global::Quire.DevComponents.WpfRibbon.RibbonBar, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public PageRibbonBar() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void A1A2PageSize_OnPreviewMouseLeftButtonDown(object sender, global::System.Windows.Input.MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

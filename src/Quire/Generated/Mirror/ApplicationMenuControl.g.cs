@@ -11,8 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.ApplicationMenuControl, MathcadPrime")]
 public partial class ApplicationMenuControl : global::Quire.DevComponents.WpfRibbon.ApplicationMenu, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public ApplicationMenuControl() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void KeepTooltipOnTopWhenButtonPopupOpened(object sender, global::System.Windows.RoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

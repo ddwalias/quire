@@ -1,6 +1,9 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+using Quire.DevComponents.WpfRibbon;
+
 using System;
 using System.Windows;
 using System.Windows.Markup;
@@ -10,6 +13,11 @@ namespace Quire;
 
 public partial class MultiLineBinaryLinearNodeDebugFormat
 {
+    public MultiLineBinaryLinearNodeDebugFormat()
+    {
+        InitializeComponent();
+    }
+
     private bool _contentLoaded;
 
     [global::System.Diagnostics.DebuggerNonUserCode]

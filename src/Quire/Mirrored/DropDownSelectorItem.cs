@@ -1,6 +1,9 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+using Quire.DevComponents.WpfRibbon;
+
 using System;
 using System.Windows;
 using System.Windows.Markup;
@@ -10,6 +13,13 @@ namespace Quire;
 
 public partial class DropDownSelectorItem
 {
+    public static readonly DependencyProperty ValueProperty = DependencyProperty.Register("Value", typeof(object), typeof(DropDownSelectorItem));
+
+    public DropDownSelectorItem()
+    {
+        InitializeComponent();
+    }
+
     private bool _contentLoaded;
 
     [global::System.Diagnostics.DebuggerNonUserCode]

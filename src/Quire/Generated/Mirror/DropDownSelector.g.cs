@@ -11,12 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.DropDownSelector, MathcadPrime")]
 public partial class DropDownSelector : global::Quire.DevComponents.WpfRibbon.ButtonDropDown, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public DropDownSelector() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void SubscribeElementToClickEvent(global::Quire.DropDownSelectorItem element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void UpdateHeaderFromChildItem(global::Quire.IDropDownSelectorItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void SelectionChanged(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

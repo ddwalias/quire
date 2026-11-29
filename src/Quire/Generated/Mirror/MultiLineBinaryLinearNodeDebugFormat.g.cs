@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.MultiLineBinaryLinearNodeDebugFormat, MathcadPrime")]
 public partial class MultiLineBinaryLinearNodeDebugFormat : global::Quire.DevComponents.WpfRibbon.RibbonBar, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public MultiLineBinaryLinearNodeDebugFormat() { }
 }

@@ -11,10 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.StickyDropDownSelector, MathcadPrime")]
 internal partial class StickyDropDownSelector : global::Quire.DropDownSelector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty StickyValueProperty;
-    [global::Quire.Mirror.MirrorStub]
-    public override void EndInit() => base.EndInit();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void OnClick() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

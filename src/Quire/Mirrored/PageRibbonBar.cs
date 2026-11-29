@@ -1,6 +1,8 @@
 #nullable disable
 #pragma warning disable
 
+using Quire.DevComponents.WpfRibbon;
+
 using System.ComponentModel;
 
 using System;
@@ -15,6 +17,21 @@ namespace Quire;
 
 public partial class PageRibbonBar
 {
+    public PageRibbonBar()
+    {
+        InitializeComponent();
+    }
+
+    private void A1A2PageSize_OnPreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        bool flag = !FunctionalityService.Instance.IsFunctionalityEnabled(EnumFunctionalityKey.SetPageSizeCommand);
+        if (sender is DropDownSelectorItem dropDownSelectorItem)
+        {
+            dropDownSelectorItem.OptionGroup = (flag ? string.Empty : "AllTheSame");
+            dropDownSelectorItem.IsCheckable = !flag;
+        }
+    }
+
     internal PageRibbonBar _this;
 
     internal ButtonEx Part_Document_Page_Background_Paper;

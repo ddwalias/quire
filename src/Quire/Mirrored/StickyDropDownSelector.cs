@@ -1,3 +1,5 @@
+using System.Collections;
+using Quire.DevComponents.WpfRibbon;
 #nullable disable
 
 using System.Windows;
@@ -41,4 +43,35 @@ internal partial class StickyDropDownSelector
     }
 
     public StickyDropDownSelector() { }
+    public static readonly DependencyProperty StickyValueProperty = DependencyProperty.Register("StickyValue", typeof(object), typeof(StickyDropDownSelector));
+
+    public override void EndInit()
+    {
+        base.EndInit();
+        Role = eButtonRole.SplitButton;
+        foreach (DropDownSelectorItem item in (IEnumerable)Items)
+        {
+            if (StickyValue != null && StickyValue.Equals(item.Value))
+            {
+                base.UpdateHeaderFromChildItem(item);
+                break;
+            }
+        }
+    }
+
+    protected override void OnClick()
+    {
+        if (Command == null)
+        {
+            foreach (IDropDownSelectorItem dropDownItem in DropDownItems)
+            {
+                if (DropDownSelector.MatchValueToItem(dropDownItem, StickyValue))
+                {
+                    SelectionChanged(dropDownItem, null);
+                    break;
+                }
+            }
+        }
+    }
+
 }

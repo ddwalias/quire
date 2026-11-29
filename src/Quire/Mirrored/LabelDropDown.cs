@@ -1,6 +1,9 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+using Quire.DevComponents.WpfRibbon;
+
 using System;
 using System.Collections;
 using System.Windows;
@@ -33,6 +36,55 @@ public partial class LabelDropDown
     {
         get => GetValue(CurrentLabelProperty);
         set => SetValue(CurrentLabelProperty, value);
+    }
+
+    public LabelDropDown()
+    {
+        InitializeComponent();
+        double num = -1.0;
+        Size availableSize = new Size(double.PositiveInfinity, double.PositiveInfinity);
+        foreach (object item in (IEnumerable)labelsDropDown.Items)
+        {
+            if (item is ButtonEx buttonEx)
+            {
+                buttonEx.Checked += HandleButtonExChecked;
+                buttonEx.Measure(availableSize);
+                double width = buttonEx.DesiredSize.Width;
+                if (width > num)
+                {
+                    num = width;
+                }
+            }
+        }
+        labelsDropDown.MinWidth = num;
+        UpdateDropdownHeader();
+    }
+
+    static LabelDropDown()
+    {
+    }
+
+    private void UpdateDropdownHeader()
+    {
+        ButtonEx buttonEx = FindCheckedMenuItem();
+        object obj = ((buttonEx != null && CurrentDisplayLabel != null) ? buttonEx.Header : " - ");
+        if (CurrentLabel == null)
+        {
+            obj = string.Format("({0})", obj);
+        }
+        labelsDropDown.Header = obj;
+    }
+
+    private ButtonEx FindCheckedMenuItem()
+    {
+        foreach (UIElement item in (IEnumerable)labelsDropDown.Items)
+        {
+            if (item is ButtonEx buttonEx && "autoMenuItem" != buttonEx.Name && buttonEx.IsChecked)
+            {
+                return buttonEx;
+            }
+        }
+        return null;
     }
 
     internal LabelDropDown labelsDropDown;

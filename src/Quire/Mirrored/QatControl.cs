@@ -1,6 +1,9 @@
 #nullable disable
 #pragma warning disable
 
+using System.ComponentModel;
+using Quire.DevComponents.WpfRibbon;
+
 using System;
 using System.Windows;
 using System.Windows.Markup;
@@ -10,6 +13,11 @@ namespace Quire;
 
 public partial class QatControl
 {
+    public QatControl()
+    {
+        InitializeComponent();
+    }
+
     internal ButtonDropDown Part_Qat_NewDocument;
 
     internal ButtonDropDown Part_Qat_OpenDocument;
