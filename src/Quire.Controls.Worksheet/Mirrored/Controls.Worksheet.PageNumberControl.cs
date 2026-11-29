@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,6 +13,37 @@ namespace Quire.Controls.Worksheet;
 
 public partial class PageNumberControl
 {
+    private static readonly Type _typeOfThis;
+
+    static PageNumberControl()
+    {
+        _typeOfThis = typeof(PageNumberControl);
+        FrameworkElement.TagProperty.OverrideMetadata(_typeOfThis, new FrameworkPropertyMetadata(null, HandleTagChanged));
+    }
+
+    private static void HandleTagChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
+    {
+        if (args.NewValue == null || DebugTools.DevAssert(args.NewValue is string, null).Failed)
+        {
+            return;
+        }
+        string text = (string)args.NewValue;
+        PageNumberControl pageNumberControl = (PageNumberControl)obj;
+        if (text != pageNumberControl.Text)
+        {
+            pageNumberControl.InvalidateMeasure();
+        }
+    }
+
+    protected override Size MeasureOverride(Size constraint)
+    {
+        if (Tag is string text)
+        {
+            Text = text;
+        }
+        return base.MeasureOverride(constraint);
+    }
+
     public bool ClearTextForXamlSerialization
     {
         get
@@ -44,29 +76,21 @@ public partial class PageNumberControl
         }
     }
 
-    public string TemplateKey { get; private set; }
-
-    private static void HandleTagChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
+    public override object GetRegionPersistentData(IS11NProvider s11NProvider)
     {
-        if (args.NewValue == null || DebugTools.DevAssert(args.NewValue is string, null).Failed)
+        HeaderAndFooterResources hfResources = ResourceProvider<HeaderAndFooterResources>.Instance;
+        string template = hfResources.Keys.OfType<string>().FirstOrDefault((string key) => (string)hfResources[key] == TemplateKey);
+        DebugTools.DevAssert(Enum.TryParse<pageNumberTemplate>(fieldTypePageNumber.EnumSerializationValues.Keys.FirstOrDefault((string key) => fieldTypePageNumber.EnumSerializationValues[key] == template), ignoreCase: true, out var result), "failed to parse page number template");
+        return new fieldType
         {
-            return;
-        }
-        string text = (string)args.NewValue;
-        PageNumberControl pageNumberControl = (PageNumberControl)obj;
-        if (text != pageNumberControl.Text)
-        {
-            pageNumberControl.InvalidateMeasure();
-        }
-    }
-
-    protected override Size MeasureOverride(Size constraint)
-    {
-        if (Tag is string text)
-        {
-            Text = text;
-        }
-        return base.MeasureOverride(constraint);
+            Item = new fieldTypePageNumber
+            {
+                template = result,
+                templateSpecified = true
+            },
+            ItemElementName = ItemChoiceType1.pageNumber,
+            text = GetRegionTextPersistentData(s11NProvider)
+        };
     }
 
     public override IList<IRegionPersistentData> SetRegionPersistentData(IDeS11NProvider d11NProvider, object data)
@@ -81,6 +105,8 @@ public partial class PageNumberControl
         }
         throw new ArgumentException("should be of fieldType");
     }
+
+    public string TemplateKey { get; private set; }
 
     private static string GetPageNumberFormat(string template)
     {
@@ -98,6 +124,12 @@ public partial class PageNumberControl
             }
         }
         return stringBuilder.ToString();
+    }
+
+    private bool IsValidTemplateKey(string template)
+    {
+        HeaderAndFooterResources hfResources = ResourceProvider<HeaderAndFooterResources>.Instance;
+        return hfResources.Keys.OfType<string>().FirstOrDefault((string key) => (string)hfResources[key] == template) != null;
     }
 
     private string GetTemplateKeyFromGivenFormat(string format)
