@@ -50,7 +50,7 @@ internal partial class ax
 
     private bool a(ref MathNode node, aq options = null)
     {
-        return a().c().a(ref node, new ay(), options, A_3: true);
+        return a().c().a(ref node, new ay(), options, true);
     }
 
     private void b(MathNode node)
