@@ -157,5 +157,6 @@ namespace Quire::PtcOleInterop
         [Quire::Mirror::MirrorStubAttribute] virtual Object^ GetOleObject(bool forceRun) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetOleObject")); }
         [Quire::Mirror::MirrorStubAttribute] virtual Quire::OLE::OleResult UpdateLink() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"UpdateLink")); }
         [Quire::Mirror::MirrorStubAttribute] virtual void SetOleContainerPath(String^ containerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetOleContainerPath")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual void Dispose() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Dispose")); }
     };
 }

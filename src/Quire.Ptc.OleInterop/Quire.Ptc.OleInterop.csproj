@@ -19,10 +19,12 @@
     <ItemGroup>
       <_QuireMirrorReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Mirror'" />
       <_QuireCoreReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Core'" />
+      <_WindowsBaseReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'WindowsBase'" />
     </ItemGroup>
     <Error Condition="'@(_QuireMirrorReference)' == ''" Text="Quire.Mirror.dll is not among this project's references." />
     <Error Condition="'@(_QuireCoreReference)' == ''" Text="Quire.Core.dll is not among this project's references." />
-    <Exec Command="&quot;$(QuireMsvcInstallDir)MSBuild\Current\Bin\amd64\MSBuild.exe&quot; &quot;$(MSBuildProjectDirectory)\MixedMode\Quire.Ptc.OleInterop.vcxproj&quot; /t:Rebuild /m /p:Configuration=Release /p:Platform=x64 /p:AssemblyOutDir=&quot;$(TargetDir.TrimEnd('\'))&quot; /p:QuireMirrorPath=&quot;@(_QuireMirrorReference-&gt;'%(FullPath)')&quot; /p:QuireCorePath=&quot;@(_QuireCoreReference-&gt;'%(FullPath)')&quot; /v:minimal" />
+    <Error Condition="'@(_WindowsBaseReference)' == ''" Text="WindowsBase.dll is not among this project's references." />
+    <Exec Command="&quot;$(QuireMsvcInstallDir)MSBuild\Current\Bin\amd64\MSBuild.exe&quot; &quot;$(MSBuildProjectDirectory)\MixedMode\Quire.Ptc.OleInterop.vcxproj&quot; /t:Rebuild /m /p:Configuration=Release /p:Platform=x64 /p:AssemblyOutDir=&quot;$(TargetDir.TrimEnd('\'))&quot; /p:QuireMirrorPath=&quot;@(_QuireMirrorReference-&gt;'%(FullPath)')&quot; /p:QuireCorePath=&quot;@(_QuireCoreReference-&gt;'%(FullPath)')&quot; /p:WindowsBasePath=&quot;@(_WindowsBaseReference-&gt;'%(FullPath)')&quot; /v:minimal" />
     <Delete Files="$(TargetDir)Quire.Ptc.OleInterop.pdb" />
   </Target>
 </Project>
