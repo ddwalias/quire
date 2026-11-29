@@ -7,6 +7,7 @@ namespace Quire.Controls.ExcelComponent.Model;
 
 internal partial class ChartTraceCalculatable
 {
+    // Compile-order device: Roslyn numbers closures by member position, so the members sit in Mathcad's declaration order.
     public ChartTraceCalculatable(IChartMinMaxCalculatable minMax)
     {
         _minMax = minMax;
@@ -87,6 +88,58 @@ internal partial class ChartTraceCalculatable
         }
     }
 
+    public const uint FirstTraceId = 1u;
+
+    private readonly IChartMinMaxCalculatable _minMax;
+
+    private readonly NodeHandleMapper _nodeHandleMapper = new NodeHandleMapper();
+
+    private uint _componentHandle;
+
+    private uint _subscriptHandle;
+
+    private uint _traceHandle;
+
+    private uint _xyplotHandle;
+
+    private uint _xMinScaleHandle;
+
+    private uint _xMaxScaleHandle;
+
+    private uint _xMinHandle;
+
+    private uint _xMaxHandle;
+
+    public static readonly string ChartVariableWithLabel = "mc_chart" + IdLabelsExtensions.GetRl(IdLabels.Variable, null);
+
+    private IChartComponentCalculatableWrapper _xCalculatable;
+
+    private IChartComponentCalculatableWrapper _yCalculatable;
+
+    private SynchronizationStatus _syncStatus = (SynchronizationStatus)3;
+
+    private CalculatingStatus _calcStatus = (CalculatingStatus)2;
+
+    public IEnumerable<IChartComponentCalculatableWrapper> ErrorOwners
+    {
+        get
+        {
+            if (CurrentError == null)
+            {
+                yield break;
+            }
+            if (CurrentError.ErrorSource == this && CurrentError.NodeHandle == 0)
+            {
+                yield return XCalculatable;
+                yield return YCalculatable;
+            }
+            if (CurrentError.ErrorSource is IChartComponentCalculatableWrapper chartComponentCalculatableWrapper)
+            {
+                yield return chartComponentCalculatableWrapper;
+            }
+        }
+    }
+
     public uint TraceId
     {
         get
@@ -110,6 +163,54 @@ internal partial class ChartTraceCalculatable
                 traceId = 1u;
             }
             return traceId.Value;
+        }
+    }
+
+    public event Action<ICalculatable> RequestEvaluation;
+
+    public event Func<ICalculatable, string, IResultNode> GetValueOfIdentifierBefore;
+
+    public event Action<ICalculatable> TreatAsUpToDate;
+
+    public string Rl
+    {
+        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("InlineArray temp slots: Mathcad puts the xmin buffer in local 2 and xmax in local 1")]
+        get
+        {
+            if (DebugTools.DevAssert(XCalculatable != null && YCalculatable != null, null).Failed)
+            {
+                return null;
+            }
+            _nodeHandleMapper.Clear();
+            uint handle = 1u;
+            _componentHandle = _nodeHandleMapper.Map(this, handle++);
+            _subscriptHandle = _nodeHandleMapper.Map(this, handle++);
+            _traceHandle = _nodeHandleMapper.Map(this, handle++);
+            _xyplotHandle = _nodeHandleMapper.Map(this, handle++);
+            _xMinScaleHandle = _nodeHandleMapper.Map(this, handle++);
+            _xMaxScaleHandle = _nodeHandleMapper.Map(this, handle++);
+            _xMinHandle = _nodeHandleMapper.Map(this, handle++);
+            _xMaxHandle = _nodeHandleMapper.Map(this, handle++);
+            return string.Format("(fragment {0})", string.Format("(define:0x{0:x8} {1} {2})", _componentHandle, string.Concat(new string[6]
+            {
+                string.Format("(subscript:0x{0:x8}", _subscriptHandle),
+                " ",
+                ChartVariableWithLabel,
+                " ",
+                string.Format("(string \"{0}\"{1}:0x{2:x8})", TraceId, IdLabelsExtensions.EmptyLabelRl, _traceHandle),
+                ")"
+            }), string.Concat(new string[9]
+            {
+                string.Format("(eval (numeric (xyplot2:0x{0:x8} ", _xyplotHandle),
+                _nodeHandleMapper.GetReplacedRl(XCalculatable, XCalculatable.RhsExpression),
+                " ",
+                _nodeHandleMapper.GetReplacedRl(YCalculatable, YCalculatable.RhsExpression),
+                " (number 1) (number 1) ",
+                string.Format("(op_scale:0x{0:x8} {1}xmin{2}:0x{3:x8} {4})", _xMinScaleHandle, "ui_chart_", IdLabelsExtensions.EmptyLabelRl, _xMinHandle, "(number 1)"),
+                " ",
+                string.Format("(op_scale:0x{0:x8} {1}xmax{2}:0x{3:x8} {4})", _xMaxScaleHandle, "ui_chart_", IdLabelsExtensions.EmptyLabelRl, _xMaxHandle, "(number 1)"),
+                " 499)))"
+            })));
         }
     }
 
@@ -192,6 +293,56 @@ internal partial class ChartTraceCalculatable
         CurrentError = error;
     }
 
+    public void SetIdentifierLabels(IDictionary<ResolvedId, string[]> idLabelMap)
+    {
+        Dictionary<ICalculatable, IDictionary<ResolvedId, string[]>> labelsByCalculatable = new Dictionary<ICalculatable, IDictionary<ResolvedId, string[]>>();
+        foreach (KeyValuePair<ResolvedId, string[]> item in idLabelMap)
+        {
+            ResolvedId key = item.Key;
+            string[] value = item.Value;
+            if (DebugTools.DevAssert(key.Calculatable == this, null).Failed)
+            {
+                continue;
+            }
+            ICalculatable mappedEquation = _nodeHandleMapper.GetMappedEquation((uint)key.Tag);
+            if (mappedEquation == this)
+            {
+                if (key.Tag == _subscriptHandle)
+                {
+                    DebugTools.DevAssert(value.Length == 1 && IdLabelToStringConverter.ConvertBack(value[0], null) == IdLabels.Variable, null);
+                }
+                else
+                {
+                    DebugTools.DevAssert(value.Length == 0, null);
+                }
+                continue;
+            }
+            IChartComponentCalculatableWrapper chartComponentCalculatableWrapper = mappedEquation as IChartComponentCalculatableWrapper;
+            if (DebugTools.AssertNotNull(chartComponentCalculatableWrapper, null).Passed)
+            {
+                IDictionary<ResolvedId, string[]> labels;
+                if (labelsByCalculatable.ContainsKey(chartComponentCalculatableWrapper))
+                {
+                    labels = labelsByCalculatable[chartComponentCalculatableWrapper];
+                }
+                else
+                {
+                    labelsByCalculatable[chartComponentCalculatableWrapper] = labels = new Dictionary<ResolvedId, string[]>();
+                }
+                labels.Add(new ResolvedId
+                {
+                    Calculatable = chartComponentCalculatableWrapper,
+                    Name = key.Name,
+                    Tag = (int)_nodeHandleMapper.GetMappedNodeNandle((uint)key.Tag)
+                }, value);
+            }
+        }
+        labelsByCalculatable.Each(calcToLabelsPair =>
+        {
+            calcToLabelsPair.Key.SetIdentifierLabels(calcToLabelsPair.Value);
+        });
+    }
+
     public void SetAutoSelectAlgorithm(IDictionary<int, string> autoAlgorithmMap)
     {
     }
@@ -245,6 +396,20 @@ internal partial class ChartTraceCalculatable
     public bool ContainsError(EngineError error)
     {
         return CurrentError == error;
+    }
+
+    private bool _isConnectedToTheEngine;
+
+    public void ShowError(EngineError error)
+    {
+        if (DebugTools.DevAssert(error == CurrentError, null).Failed)
+        {
+            return;
+        }
+        ErrorOwners.Each(owner =>
+        {
+            owner.ShowError(error);
+        });
     }
 
     public EngineError CurrentError
@@ -337,45 +502,5 @@ internal partial class ChartTraceCalculatable
         }
     }
 
-    private readonly NodeHandleMapper _nodeHandleMapper = new NodeHandleMapper();
-
-    public static readonly string ChartVariableWithLabel = "mc_chart" + IdLabelsExtensions.GetRl(IdLabels.Variable, null);
-
-    public const uint FirstTraceId = 1u;
-
-    private readonly IChartMinMaxCalculatable _minMax;
-
-    private uint _componentHandle;
-
-    private uint _subscriptHandle;
-
-    private uint _traceHandle;
-
-    private uint _xyplotHandle;
-
-    private uint _xMinScaleHandle;
-
-    private uint _xMaxScaleHandle;
-
-    private uint _xMinHandle;
-
-    private uint _xMaxHandle;
-
-    private IChartComponentCalculatableWrapper _xCalculatable;
-
-    private IChartComponentCalculatableWrapper _yCalculatable;
-
-    private SynchronizationStatus _syncStatus = (SynchronizationStatus)3;
-
-    private CalculatingStatus _calcStatus = (CalculatingStatus)2;
-
-    private bool _isConnectedToTheEngine;
-
     private EngineError _currentError;
-
-    public event Action<ICalculatable> RequestEvaluation;
-
-    public event Func<ICalculatable, string, IResultNode> GetValueOfIdentifierBefore;
-
-    public event Action<ICalculatable> TreatAsUpToDate;
 }
