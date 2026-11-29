@@ -516,7 +516,11 @@ public partial class EquationControl
     public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnLostFocusEvent;
     public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
     public event global::System.Action<object, global::System.Windows.RoutedEventArgs> OnAdornedElementReady;
-    public event global::System.Windows.RoutedEventHandler Changed;
+    public event global::System.Windows.RoutedEventHandler Changed
+    {
+        add => AddHandler(ChangedEvent, value);
+        remove => RemoveHandler(ChangedEvent, value);
+    }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+EquationControlChildCalculatable, Ptc.Controls.EquationControl")]
     private partial class EquationControlChildCalculatable : global::Quire.Calculation.Core.Support.SimpleCalculatable
