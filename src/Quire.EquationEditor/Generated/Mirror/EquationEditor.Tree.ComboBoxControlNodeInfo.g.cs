@@ -11,38 +11,9 @@ namespace Quire.EquationEditor.Tree;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.ComboBoxControlNodeInfo, Ptc.EquationEditor")]
 public partial class ComboBoxControlNodeInfo : global::Quire.EquationEditor.Tree.ValueNodeInfo, global::Quire.EquationEditor.Tree.IComboBoxControlNodeInfo, global::Quire.EquationEditor.Tree.INodeInfoNotifyModel, global::Quire.EquationEditor.Tree.INodeInfo, global::System.ICloneable, global::Quire.EquationEditor.Tree.IReadOnlyAbstract
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.EquationEditor.Tree.ComboBoxInputControlData Data { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public override string ValueSExpression { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    global::Quire.EquationEditor.Tree.ComboBoxInputControlData global::Quire.EquationEditor.Tree.IComboBoxControlNodeInfo.Value { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ComboBoxControlNodeInfo() { }
-    [global::Quire.Mirror.MirrorStub]
-    public ComboBoxControlNodeInfo(global::Quire.EquationEditor.Tree.IComboBoxControlNodeInfo other) { }
-    [global::Quire.Mirror.MirrorStub]
-    public ComboBoxControlNodeInfo(global::Quire.EquationEditor.Tree.IInputControlData data) { }
-    [global::Quire.Mirror.MirrorStub]
-    public override bool IsEquivalentTo(global::Quire.EquationEditor.Tree.INodeInfo other) => base.IsEquivalentTo(other);
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsEquivalentTo(global::Quire.EquationEditor.Tree.IComboBoxControlNodeInfo other) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void NotifyValueChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void DelegateRequestRestoreInsertionPoint(global::Quire.EquationEditor.Tree.RequestRestoreInsertionPointEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.ComboBoxControlNodeInfo+a, Ptc.EquationEditor")]
     private sealed partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.EquationEditor.Tree.ComboBoxControlNodeInfo a__;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.ComboBoxInputControlData b;
-        [global::Quire.Mirror.MirrorStub]
-        public bool c;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }
