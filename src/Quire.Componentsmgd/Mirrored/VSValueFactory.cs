@@ -23,6 +23,22 @@ public partial class VSValueFactory : ValueFactory
         return new VSDataValue(matVal);
     }
 
+    public override object VSDataToAutomation(object val)
+    {
+        VSDataValue vsDataValue = val as VSDataValue;
+        if (vsDataValue == null)
+        {
+            return null;
+        }
+
+        if (vsDataValue.IsScalar)
+        {
+            return ((global::Mathcad.IMatrixValue)vsDataValue).GetElement(0, 0);
+        }
+
+        return vsDataValue;
+    }
+
     public VSValueFactory()
     {
     }

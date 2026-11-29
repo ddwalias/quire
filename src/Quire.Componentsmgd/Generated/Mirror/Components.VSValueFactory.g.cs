@@ -11,6 +11,4 @@ namespace Quire.Components;
 [global::Quire.Mirror.MirrorOf("Mathcad.Components.VSValueFactory, componentsmgd")]
 public partial class VSValueFactory : global::Quire.Automation.ValueFactory
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override object VSDataToAutomation(object val) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
