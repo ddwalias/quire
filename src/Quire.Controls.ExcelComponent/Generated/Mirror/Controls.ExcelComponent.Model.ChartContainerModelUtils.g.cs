@@ -11,6 +11,4 @@ namespace Quire.Controls.ExcelComponent.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ChartContainerModelUtils, Ptc.Controls.ExcelComponent")]
 internal static partial class ChartContainerModelUtils
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static void WaitForChartImagesReady(global::System.Collections.Generic.ICollection<global::Quire.Controls.ExcelComponent.Model.IPublicChartContainerModel> charts, global::System.Diagnostics.Stopwatch sw) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
