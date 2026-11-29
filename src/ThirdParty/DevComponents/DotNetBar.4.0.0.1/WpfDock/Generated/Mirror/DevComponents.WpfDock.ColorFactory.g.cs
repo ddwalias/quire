@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.ColorFactory, DevComponents.WpfDock")]
 internal abstract partial class ColorFactory
 {
-    [global::Quire.Mirror.MirrorStub]
-    public abstract global::System.Windows.Media.Color GetColor(int color);
-    [global::Quire.Mirror.MirrorStub]
-    public abstract global::System.Windows.Media.Color GetColor(global::System.Windows.Media.Color color);
 }

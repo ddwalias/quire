@@ -11,12 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockTabPartKeys, DevComponents.WpfDock")]
 public static partial class DockTabPartKeys
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static string Background;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Border;
-    [global::Quire.Mirror.MirrorStub]
-    public static string BorderInner;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Foreground;
 }

@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.CancelSourceRoutedEventArgs, DevComponents.WpfDock")]
 public partial class CancelSourceRoutedEventArgs : global::Quire.DevComponents.WpfDock.SourceRoutedEventArgs
 {
-    [global::Quire.Mirror.MirrorStub]
-    public bool Cancel;
 }

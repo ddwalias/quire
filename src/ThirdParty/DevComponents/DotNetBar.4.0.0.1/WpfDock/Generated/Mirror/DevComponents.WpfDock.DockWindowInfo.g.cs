@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockWindowInfo, DevComponents.WpfDock")]
 public partial class DockWindowInfo : global::System.Windows.Controls.Control
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseLeftButtonUp(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseLeftButtonUp(e);
 }

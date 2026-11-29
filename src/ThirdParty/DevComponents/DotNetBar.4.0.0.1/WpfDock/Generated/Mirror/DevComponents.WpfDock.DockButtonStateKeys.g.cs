@@ -11,12 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockButtonStateKeys, DevComponents.WpfDock")]
 public static partial class DockButtonStateKeys
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static string Normal;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Hover;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Disabled;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Pressed;
 }

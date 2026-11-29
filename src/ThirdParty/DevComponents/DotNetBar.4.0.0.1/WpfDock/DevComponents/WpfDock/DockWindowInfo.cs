@@ -1,4 +1,8 @@
 #nullable disable
+using System.ComponentModel;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using Quire.DevComponents.WpfDock.Primitives;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -70,5 +74,36 @@ public partial class DockWindowInfo
         info.Description = dw.Description;
         info.DockWindow = dw;
         return info;
+    }
+
+    static DockWindowInfo()
+    {
+        FrameworkElement.DefaultStyleKeyProperty.OverrideMetadata(typeof(DockWindowInfo), new FrameworkPropertyMetadata(typeof(DockWindowInfo)));
+        IsSelectedProperty = Selector.IsSelectedProperty.AddOwner(typeof(DockWindowInfo), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsParentMeasure | FrameworkPropertyMetadataOptions.BindsTwoWayByDefault | FrameworkPropertyMetadataOptions.Journal));
+        ImageProperty = DependencyProperty.Register("Image", typeof(object), typeof(DockWindowInfo), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsMeasure));
+        HeaderProperty = DependencyProperty.Register("Header", typeof(object), typeof(DockWindowInfo), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsMeasure));
+        DescriptionProperty = DependencyProperty.Register("Description", typeof(string), typeof(DockWindowInfo), new FrameworkPropertyMetadata((object)""));
+        DockWindowProperty = DependencyProperty.Register("DockWindow", typeof(DockWindow), typeof(DockWindowInfo), new FrameworkPropertyMetadata(null));
+    }
+
+    protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+    {
+        if (Parent is DockWindowSelector dockWindowSelector)
+        {
+            if (DockSite.GetIsDocument(DockWindow))
+            {
+                IsSelected = true;
+            }
+            else
+            {
+                dockWindowSelector.SelectedToolWindow = this;
+            }
+            DockSelectorAdorner adorner = dockWindowSelector.Parent as DockSelectorAdorner;
+            if (adorner != null && adorner.AdornedElement is DockSite dockSite)
+            {
+                dockSite.ReleaseDockSelectorAdorner(applySelection: true);
+            }
+        }
+        base.OnMouseLeftButtonUp(e);
     }
 }

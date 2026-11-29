@@ -11,16 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.BeforeDockedRoutedEventArgs, DevComponents.WpfDock")]
 public partial class BeforeDockedRoutedEventArgs : global::Quire.DevComponents.WpfDock.DockRoutedEventArgs
 {
-    [global::Quire.Mirror.MirrorStub]
-    public readonly bool IsFloating;
-    [global::Quire.Mirror.MirrorStub]
-    public readonly global::Quire.DevComponents.WpfDock.eDockSide DockSide;
-    [global::Quire.Mirror.MirrorStub]
-    public readonly global::Quire.DevComponents.WpfDock.DockWindowGroup ReferenceDockGroup;
-    [global::Quire.Mirror.MirrorStub]
-    public BeforeDockedRoutedEventArgs(global::System.Windows.RoutedEvent e) : base(default(global::System.Windows.RoutedEvent)) { }
-    [global::Quire.Mirror.MirrorStub]
-    public BeforeDockedRoutedEventArgs(global::System.Windows.RoutedEvent e, object source) : base(default(global::System.Windows.RoutedEvent)) { }
-    [global::Quire.Mirror.MirrorStub]
-    public BeforeDockedRoutedEventArgs(global::System.Windows.RoutedEvent e, object source, object dockControl, global::Quire.DevComponents.WpfDock.eEventActionSource actionSource, bool isFloating, global::Quire.DevComponents.WpfDock.eDockSide dockSide, global::Quire.DevComponents.WpfDock.DockWindowGroup refGroup) : base(default(global::System.Windows.RoutedEvent)) { }
 }

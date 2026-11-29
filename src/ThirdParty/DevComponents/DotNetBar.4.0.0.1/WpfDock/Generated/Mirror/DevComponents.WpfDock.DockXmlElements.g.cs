@@ -11,36 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockXmlElements, DevComponents.WpfDock")]
 internal static partial class DockXmlElements
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string DockSite;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string SplitPanel;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string DockWindowGroup;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string DockWindow;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string DockedControl;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string FloatingWindow;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string Version;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string Dock;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string IsFloating;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string FloatRect;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string DockSize;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string RelativeSize;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string IsDocument;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string Orientation;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string ControlName;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string Visibility;
 }

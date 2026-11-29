@@ -11,12 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.SourceRoutedEventArgs, DevComponents.WpfDock")]
 public partial class SourceRoutedEventArgs : global::System.Windows.RoutedEventArgs
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.DevComponents.WpfDock.eEventActionSource EventActionSource;
-    [global::Quire.Mirror.MirrorStub]
-    public SourceRoutedEventArgs() { }
-    [global::Quire.Mirror.MirrorStub]
-    public SourceRoutedEventArgs(global::System.Windows.RoutedEvent e) { }
-    [global::Quire.Mirror.MirrorStub]
-    public SourceRoutedEventArgs(global::System.Windows.RoutedEvent e, object source) { }
 }

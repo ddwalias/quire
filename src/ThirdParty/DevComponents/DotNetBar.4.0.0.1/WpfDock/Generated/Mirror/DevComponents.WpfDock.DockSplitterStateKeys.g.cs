@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockSplitterStateKeys, DevComponents.WpfDock")]
 public static partial class DockSplitterStateKeys
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static string Normal;
 }

@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.AutoHidePanelPartKeys, DevComponents.WpfDock")]
 public static partial class AutoHidePanelPartKeys
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static string Background;
 }

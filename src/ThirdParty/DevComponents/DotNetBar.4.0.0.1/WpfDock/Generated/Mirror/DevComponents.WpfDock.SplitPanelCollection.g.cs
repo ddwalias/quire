@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.SplitPanelCollection, DevComponents.WpfDock")]
 public partial class SplitPanelCollection : global::System.Collections.ObjectModel.ObservableCollection<global::Quire.DevComponents.WpfDock.SplitPanel>
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnCollectionChanged(global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => base.OnCollectionChanged(e);
 }

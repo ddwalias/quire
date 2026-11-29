@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockCaptionStateKeys, DevComponents.WpfDock")]
 public static partial class DockCaptionStateKeys
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static string Inactive;
-    [global::Quire.Mirror.MirrorStub]
-    public static string Active;
 }
