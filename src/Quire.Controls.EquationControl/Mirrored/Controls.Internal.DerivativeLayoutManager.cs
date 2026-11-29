@@ -60,4 +60,126 @@ public partial class DerivativeLayoutManager
         _childItems[2].Rect.Location = location4;
         _baseline = ExpressionOperandRect.Top + _childItems[2].TextBaselineOffset;
     }
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("maxstack")]
+    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
+    {
+        for (int i = 0; i < _childItems.Length; i++)
+        {
+            if (_childItems[i].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.Child;
+                childIndex = i;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        for (int j = 0; j < _operatorPartItems.Length; j++)
+        {
+            if (_operatorPartItems[j].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.OperatorPart;
+                childIndex = j;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        if (hitPoint.X < OperatorSymbolRect.Left)
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 0;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        Rect operandUnion = Rect.Union(VariableOperandRect, OrderOperandRect);
+        if (hitPoint.X <= OperatorSymbolRect.Right)
+        {
+            if (operandUnion.Contains(hitPoint))
+            {
+                if (hitPoint.Y > OrderOperandRect.Bottom)
+                {
+                    childType = LayoutChildType.Child;
+                    childIndex = 0;
+                    if (hitPoint.X < VariableOperandRect.Left)
+                    {
+                        childSideHit = Direction.Left;
+                        return;
+                    }
+
+                    if (hitPoint.X > VariableOperandRect.Right)
+                    {
+                        childSideHit = Direction.Right;
+                        return;
+                    }
+
+                    if (hitPoint.Y < VariableOperandRect.Top)
+                    {
+                        childSideHit = Direction.Up;
+                    }
+                    else
+                    {
+                        childSideHit = Direction.Down;
+                    }
+                    return;
+                }
+
+                childType = LayoutChildType.Child;
+                childIndex = 1;
+                if (hitPoint.X < OrderOperandRect.Left)
+                {
+                    childSideHit = Direction.Left;
+                    return;
+                }
+
+                if (hitPoint.X > OrderOperandRect.Right)
+                {
+                    childSideHit = Direction.Right;
+                    return;
+                }
+
+                if (hitPoint.Y < OrderOperandRect.Top)
+                {
+                    childSideHit = Direction.Up;
+                }
+                else
+                {
+                    childSideHit = Direction.Down;
+                }
+            }
+            else
+            {
+                childType = LayoutChildType.OperatorPart;
+                childIndex = 0;
+                childSideHit = Direction.Indeterminate;
+            }
+
+            return;
+        }
+
+        childType = LayoutChildType.Child;
+        childIndex = 2;
+        if (hitPoint.X < ExpressionOperandRect.Left)
+        {
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X > ExpressionOperandRect.Right)
+        {
+            childSideHit = Direction.Right;
+            return;
+        }
+
+        if (hitPoint.Y < ExpressionOperandRect.Top)
+        {
+            childSideHit = Direction.Up;
+        }
+        else
+        {
+            childSideHit = Direction.Down;
+        }
+    }
 }

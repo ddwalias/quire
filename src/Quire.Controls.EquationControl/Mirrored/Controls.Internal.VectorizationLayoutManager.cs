@@ -33,4 +33,50 @@ public partial class VectorizationLayoutManager
         _childItems[0].Rect.Location = new Point((_operatorPartItems[0].Rect.Width - _childItems[0].Rect.Width) / 2.0, OPERATOR_SYMBOL_BOTTOM_PADDING);
         _baseline = VectorizedExprRect.Top + _childItems[0].TextBaselineOffset;
     }
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("maxstack")]
+    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
+    {
+        for (int i = 0; i < _childItems.Length; i++)
+        {
+            if (_childItems[i].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.Child;
+                childIndex = i;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        for (int j = 0; j < _operatorPartItems.Length; j++)
+        {
+            if (_operatorPartItems[j].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.OperatorPart;
+                childIndex = j;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        if (hitPoint.X < 0.0 || hitPoint.X < OperatorSymbolRect.Left)
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 0;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X > OperatorSymbolRect.Width)
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 0;
+            childSideHit = Direction.Right;
+            return;
+        }
+
+        childType = LayoutChildType.OperatorPart;
+        childIndex = 0;
+        childSideHit = Direction.Indeterminate;
+    }
 }

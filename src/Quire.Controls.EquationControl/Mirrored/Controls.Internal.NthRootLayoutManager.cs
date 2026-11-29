@@ -40,4 +40,50 @@ public partial class NthRootLayoutManager
         _childItems[1].Rect.Location = new Point(RootSymbolRect.Right, OverbarRect.Bottom + VisualNthRootOperatorNode.ROOT_EXPR_TOP_PADDING);
         _baseline = RootExprRect.Top + _childItems[1].TextBaselineOffset;
     }
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("maxstack")]
+    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
+    {
+        for (int i = 0; i < _childItems.Length; i++)
+        {
+            if (_childItems[i].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.Child;
+                childIndex = i;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        for (int j = 0; j < _operatorPartItems.Length; j++)
+        {
+            if (_operatorPartItems[j].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.OperatorPart;
+                childIndex = j;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        if (hitPoint.X < 0.0 || hitPoint.X < NthExprRect.Left)
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 0;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X > OverbarRect.Right)
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 1;
+            childSideHit = Direction.Right;
+            return;
+        }
+
+        childType = LayoutChildType.OperatorPart;
+        childIndex = 0;
+        childSideHit = Direction.Indeterminate;
+    }
 }

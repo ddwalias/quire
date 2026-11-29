@@ -83,4 +83,137 @@ public partial class IntegralLayoutManager
         AlignItemAdjacentTo(ref _childItems[3], _operatorPartItems[1], 0.0);
         _baseline = IntegrandRect.Top + _childItems[2].TextBaselineOffset;
     }
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("maxstack")]
+    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
+    {
+        for (int i = 0; i < _childItems.Length; i++)
+        {
+            if (_childItems[i].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.Child;
+                childIndex = i;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        for (int j = 0; j < _operatorPartItems.Length; j++)
+        {
+            if (_operatorPartItems[j].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.OperatorPart;
+                childIndex = j;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        new Rect(new Point(0.0, 0.0), DesiredSize);
+        if (hitPoint.X < 0.0 || (hitPoint.X < IntegralSymbolRect.Left && hitPoint.Y > UpperLimitRect.Bottom && hitPoint.Y < LowerLimitRect.Top))
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 0;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X < UpperLimitRect.Left && hitPoint.Y >= UpperLimitRect.Top && hitPoint.Y <= UpperLimitRect.Bottom)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 1;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X < LowerLimitRect.Left && hitPoint.Y >= LowerLimitRect.Top && hitPoint.Y <= LowerLimitRect.Bottom)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 0;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.Y < UpperLimitRect.Top && hitPoint.X >= UpperLimitRect.Left && hitPoint.X <= UpperLimitRect.Right)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 1;
+            childSideHit = Direction.Up;
+            return;
+        }
+
+        if (hitPoint.Y > LowerLimitRect.Bottom && hitPoint.X >= LowerLimitRect.Left && hitPoint.X <= LowerLimitRect.Right)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 0;
+            childSideHit = Direction.Down;
+            return;
+        }
+
+        if (hitPoint.X < VariablePrefixRect.Left)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 2;
+            if (hitPoint.X < IntegrandRect.Left)
+            {
+                childSideHit = Direction.Left;
+                return;
+            }
+
+            if (hitPoint.X > IntegrandRect.Right)
+            {
+                childSideHit = Direction.Right;
+                return;
+            }
+
+            if (hitPoint.Y < IntegrandRect.Top)
+            {
+                childSideHit = Direction.Up;
+            }
+            else
+            {
+                childSideHit = Direction.Down;
+            }
+            return;
+        }
+
+        if (hitPoint.X < VariablePrefixRect.Right)
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 1;
+            if (hitPoint.Y < VariablePrefixRect.Top)
+            {
+                childSideHit = Direction.Up;
+            }
+            else
+            {
+                childSideHit = Direction.Down;
+            }
+
+            return;
+        }
+
+        childType = LayoutChildType.Child;
+        childIndex = 3;
+        if (hitPoint.X < VariableRect.Left)
+        {
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X > VariableRect.Right)
+        {
+            childSideHit = Direction.Right;
+            return;
+        }
+
+        if (hitPoint.Y < VariableRect.Top)
+        {
+            childSideHit = Direction.Up;
+        }
+        else
+        {
+            childSideHit = Direction.Down;
+        }
+    }
 }
