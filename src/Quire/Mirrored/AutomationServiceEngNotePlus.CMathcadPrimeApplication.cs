@@ -178,12 +178,10 @@ public partial class CMathcadPrimeApplication
                             try
                             {
                                 Quit(SaveOption.spDiscardChanges);
-                                return;
                             }
                             catch
                             {
                                 MathcadPrimeComServerManager.Instance.ClosePrimeWindow();
-                                return;
                             }
                         }
                     }
