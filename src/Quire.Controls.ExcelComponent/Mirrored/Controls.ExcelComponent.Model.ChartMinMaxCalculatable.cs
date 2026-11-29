@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -93,7 +94,92 @@ internal partial class ChartMinMaxCalculatable
         }
     }
 
-    internal double[,] ProcessResult(IResultNode result, double[,] dataLimits, StringBuilder errorBuilder) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    internal double[,] ProcessResult(IResultNode result, double[,] dataLimits, StringBuilder errorBuilder)
+    {
+        DebugTools.LogData(string.Format("ChartMinMaxCalculatable.SetValueAux: dataLimits passed: {0}: Start", dataLimits != null));
+        try
+        {
+            IResultNode resultNode = ((result is IUnitedValueResultNode) ? (result as IUnitedValueResultNode).Value : result);
+            IMatrixResultNode matrixResultNode = resultNode as IMatrixResultNode;
+            if (DebugTools.AssertNotNull(matrixResultNode, null).Failed || DebugTools.DevAssert(matrixResultNode.Rows == 4 && matrixResultNode.Columns == 2, null).Failed)
+            {
+                return null;
+            }
+            bool hasUnits = result != resultNode;
+            double[,] limits = new double[4, 2];
+            double[,] effectiveLimits = new double[4, 2];
+            for (int i = 0; i < 4; i++)
+            {
+                for (int j = 0; j < 2; j++)
+                {
+                    limits[i, j] = double.NaN;
+                }
+            }
+            List<IChartComponentCalculatableWrapper> failed = new List<IChartComponentCalculatableWrapper>();
+            for (int row = 0; row < matrixResultNode.Rows; row++)
+            {
+                for (int column = 0; column < matrixResultNode.Columns; column++)
+                {
+                    IChartComponentCalculatableWrapper wrapper = GetWrapper(row, column);
+                    IResultNode cell = matrixResultNode[row, column];
+                    IRealResultNode realCell = cell as IRealResultNode;
+                    if (realCell != null && realCell.Value.IsValid() && !hasUnits)
+                    {
+                        limits[row, column] = realCell.Value;
+                        if (wrapper != null)
+                        {
+                            SetLimitCalculationError(wrapper, null);
+                        }
+                    }
+                    else if (wrapper != null)
+                    {
+                        failed.Add(wrapper);
+                        SetLimitCalculationError(wrapper, ((cell is IUnitedValueResultNode) | hasUnits) ? "chart_limit_has_units" : "chart_limit_result_not_real_number");
+                    }
+                    else
+                    {
+                        DebugTools.DevAssert(((realCell != null && double.IsNaN(realCell.Value)) | hasUnits) || (cell is IUnitedValueResultNode && (cell as IUnitedValueResultNode).Value is IRealResultNode && double.IsNaN(((cell as IUnitedValueResultNode).Value as IRealResultNode).Value)), null);
+                    }
+                    double limit = limits[row, column];
+                    effectiveLimits[row, column] = ((double.IsNaN(limit) && dataLimits != null) ? dataLimits[row, column] : limit);
+                }
+                double min = effectiveLimits[row, 0];
+                double max = effectiveLimits[row, 1];
+                IChartComponentCalculatableWrapper maxWrapper = GetWrapper(row, 1);
+                IChartComponentCalculatableWrapper minWrapper = GetWrapper(row, 0);
+                IChartComponentCalculatableWrapper errorWrapper = maxWrapper ?? minWrapper;
+                string errorCode = null;
+                if (errorWrapper != null && min.IsValid() && max.IsValid() && min.IsGreaterThanOrEqual(max, 1E-15))
+                {
+                    bool hasBothWrappers = minWrapper != null && maxWrapper != null;
+                    if (min.IsEqualTo(max, 1E-15) & hasBothWrappers)
+                    {
+                        errorCode = "chart_limits_too_close";
+                    }
+                    else if (dataLimits != null && !hasBothWrappers)
+                    {
+                        errorCode = ((maxWrapper == errorWrapper) ? "chart_max_limit_to_be_larger_than_min" : "chart_min_limit_to_be_smaller_than_max") + "	" + ChartComponentCalculatableWrapper.ChartTypeToIdentifier(GetLimitType(row, 0)) + "	" + ChartComponentCalculatableWrapper.ChartTypeToIdentifier(GetLimitType(row, 1));
+                    }
+                    if (errorCode != null && DebugTools.DevAssert(errorWrapper.Error == null, null).Passed)
+                    {
+                        failed.Add(errorWrapper);
+                        SetLimitCalculationError(errorWrapper, errorCode);
+                    }
+                }
+            }
+            if (failed.IsNotEmpty())
+            {
+                errorBuilder.Append(OleDataExchangeContainerModel<chartContainerType>.ConvertToEngineError(failed[0].Error.Message, 0));
+                limits = null;
+            }
+            return limits;
+        }
+        finally
+        {
+            // Release IL keeps the handler and drops the DEBUG-only call; the empty handler is what the IL requires.
+            Debug.WriteLine("ChartMinMaxCalculatable.SetValueAux: End");
+        }
+    }
 
     internal void ProcessComponentError(EngineError error)
     {
