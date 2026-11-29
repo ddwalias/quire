@@ -11,6 +11,18 @@ namespace Quire.MessageBoxes;
 
 public partial class SaveAndSyncErrorWarningDialog
 {
+    private Image _image;
+    private TabControl _tabControl;
+    private ItemsControl _buttons;
+    private bool _contentLoaded;
+
+    private SaveAndSyncErrorWarningDialog(Window ownerWindow, string caption, IEnumerable<ErrorWarningTabData> tabs)
+        : base(ownerWindow, caption)
+    {
+        InitializeComponent();
+        _tabControl.ItemsSource = tabs;
+    }
+
     protected override void OnContentRendered(EventArgs e)
     {
         base.OnContentRendered(e);

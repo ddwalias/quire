@@ -12,15 +12,5 @@ namespace Quire.MessageBoxes;
 public partial class SaveAndSyncErrorWarningDialog : global::Quire.Controls.Core.Dialogs.MessageDialogBase<global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult>, global::System.Windows.Markup.IComponentConnector, global::System.Windows.Markup.IStyleConnector
 {
     [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.Image _image;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.TabControl _tabControl;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.ItemsControl _buttons;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    private SaveAndSyncErrorWarningDialog(global::System.Windows.Window ownerWindow, string caption, global::System.Collections.Generic.IEnumerable<global::Quire.MessageBoxes.ErrorWarningTabData> tabs) : base(default(global::System.Windows.Window), default(string)) { }
-    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult Show(global::System.Windows.Window ownerWindow, string title, global::System.Collections.Generic.IEnumerable<global::Quire.MessageBoxes.ErrorWarningTabData> tabs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
