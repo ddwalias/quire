@@ -36,7 +36,7 @@ public partial class InputOutputDesignationWindow
 
     private bool IsThisDockWindowSelected(object dockControl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    public void HandleAfterDockedEvent(object sender, RoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void HandleAfterDockedEvent(object sender, global::Quire.DevComponents.WpfDock.DockRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public bool SetFocus()
     {
