@@ -18,8 +18,10 @@ public partial class McxComponent
 
     private static readonly bool MultiThreaded = ThreadsPerDocument > 0;
 
+    private bool running;
     private IVSObjectExec2 executive;
     private Exception lastError;
+    private int key;
 
     private static int ThreadsPerDocument
     {

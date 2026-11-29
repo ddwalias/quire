@@ -11,8 +11,4 @@ namespace Quire.Components;
 [global::Quire.Mirror.MirrorOf("Mathcad.Components.McxComponent, componentsmgd")]
 public partial class McxComponent : global::Quire.Components.IMcxComponent, global::Quire.VSINTERFACESLib.IVSItemContainerExec
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool running;
-    [global::Quire.Mirror.MirrorStub]
-    private int key;
 }
