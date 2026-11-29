@@ -215,6 +215,58 @@ public partial class SpecTableModel
     public void AddColumn(Direction direction, int activeRow, int activeColumn)
         => CommandBuffer.Execute(new b_(this, direction, activeRow, activeColumn));
 
+    public void AddColumn(global::Quire.EquationEditor.IEquationModel cell, Direction direction)
+    {
+        if (cell.Mode == global::Quire.EquationEditor.EquationEditModeEnum.Typeover)
+        {
+            cell.CancelTypeover();
+            return;
+        }
+
+        if (direction == Direction.Indeterminate)
+        {
+            if (cell.AtLeftEdge())
+            {
+                direction = Direction.Left;
+            }
+            else if (cell.AtRightEdge())
+            {
+                direction = Direction.Right;
+            }
+        }
+
+        global::Quire.Discrete2DCoordinate coordinate = b(cell);
+        AddColumn(direction, coordinate.First, coordinate.Second);
+    }
+
+    public void AddRow(global::Quire.EquationEditor.IEquationModel cell, Direction direction)
+    {
+        if (cell.Mode == global::Quire.EquationEditor.EquationEditModeEnum.Typeover)
+        {
+            cell.CancelTypeover();
+            return;
+        }
+
+        if (direction == Direction.Indeterminate)
+        {
+            if (cell.AtLeftEdge())
+            {
+                direction = Direction.Up;
+            }
+            else if (cell.AtRightEdge())
+            {
+                direction = Direction.Down;
+            }
+        }
+
+        global::Quire.Discrete2DCoordinate coordinate = b(cell);
+        int rowIndex = coordinate.First;
+        if (rowIndex >= 2)
+        {
+            a(direction, rowIndex, coordinate.Second, coordinate.Second);
+        }
+    }
+
     public ISpecTableMemento CreateMemento() => new SpecTableMemento(Columns);
 
     public SpecTableCalculatableWrapper GetColumnWrapper(ISpecTableColumn column)
