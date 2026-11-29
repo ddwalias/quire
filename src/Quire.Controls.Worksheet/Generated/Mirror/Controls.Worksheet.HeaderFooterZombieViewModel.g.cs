@@ -11,16 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.HeaderFooterZombieViewModel, Ptc.Controls.Worksheet")]
 public partial class HeaderFooterZombieViewModel : global::Quire.Controls.Core.ViewModelBase, global::Quire.Controls.Worksheet.IHeaderFooterZombieViewModel, global::System.IDisposable
 {
-    [global::Quire.Mirror.MirrorStub]
-    public HeaderFooterZombieViewModel(global::Quire.Controls.Worksheet.IHeaderFooterControl control) { }
-    [global::Quire.Mirror.MirrorStub]
-    private void HandleHeaderFooterItemsChanged(object sender, global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void AddPageNumberControl(global::Quire.Controls.Worksheet.IPageNumberControl item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void HandlePageNumberControlPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void RemovePageNumberControlFromZombies(global::Quire.Controls.Worksheet.IPageNumberControl item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.VisualBrush GetVisualBrush(global::Quire.Controls.Worksheet.IHeaderFooterControl headerFooter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

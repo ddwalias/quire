@@ -11,36 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.HeaderFooterControl, Ptc.Controls.Worksheet")]
 public partial class HeaderFooterControl : global::Quire.Controls.Whiteboard.WhiteboardControl, global::Quire.Controls.Worksheet.IHeaderFooterControl, global::Quire.Controls.Worksheet.IHeaderFooter, global::Quire.Controls.Worksheet.IWorksheetPageSection, global::System.IDisposable, global::Quire.Controls.Worksheet.IWorksheetSection, global::Quire.Controls.Core.Whiteboard.IWhiteboardControl, global::Quire.Controls.Core.Whiteboard.IWhiteboardItemContainer, global::Quire.Controls.Core.Serialization.IHasRegionsWithConverterAnnotations, global::Quire.Controls.Core.IMathFormatDeserializationProvider, global::Quire.Core.IMaybeHasPointThatSnapsToPixel, global::Quire.Controls.Core.IHasChildArrangeInfoProvider, global::System.ComponentModel.INotifyPropertyChanged, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Type _typeOfThis;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty PageNumberProperty;
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty TextFormatProperty;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.Worksheet.HeaderFooterCanvas HeaderFooterContainer;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Controls.Worksheet.HeaderFooterRole Role { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::Quire.Controls.Worksheet.IPageNumberControl> PageNumberControlMoved;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<global::Quire.Direction, bool> NavigateOutOfHeaderFooter;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.Action<bool> PageNumberControlActivated;
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-    [global::Quire.Mirror.MirrorStub]
-    public HeaderFooterControl(bool handleUserInput = true, global::Quire.Controls.Worksheet.HeaderFooterRole role = (global::Quire.Controls.Worksheet.HeaderFooterRole)(0)) : base(default(global::Quire.Controls.Whiteboard.IWhiteboardViewModel)) { }
-    [global::Quire.Mirror.MirrorStub]
-    public HeaderFooterControl(global::System.Nullable<global::System.Windows.Size> gridCellSize, global::Quire.Controls.Worksheet.HeaderFooterRole role) : base(default(global::Quire.Controls.Whiteboard.IWhiteboardViewModel)) { }
-    [global::Quire.Mirror.MirrorStub]
-    private HeaderFooterControl(global::Quire.Controls.Whiteboard.IWhiteboardModel model, bool handleUserInput, global::System.Nullable<global::System.Windows.Size> gridCellSize, global::Quire.Controls.Worksheet.HeaderFooterRole role) : base(default(global::Quire.Controls.Whiteboard.IWhiteboardViewModel)) { }
-    [global::Quire.Mirror.MirrorStub]
-    private void OnRequestBringIntoView(object sender, global::System.Windows.RequestBringIntoViewEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

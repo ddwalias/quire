@@ -4,6 +4,8 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Collections.Specialized;
+using System.Windows.Data;
 using System.Windows.Media;
 using Quire.Controls.Core;
 using Quire.Controls.Core.Whiteboard;
@@ -19,7 +21,7 @@ public partial class HeaderFooterZombieViewModel
 
     private readonly IHeaderFooterControl _headerFooter;
 
-    private readonly IDictionary<IWhiteboardItem, WhiteboardItemSizeChangedEventHandler> _itemResizeHandlerMap;
+    private readonly IDictionary<IWhiteboardItem, WhiteboardItemSizeChangedEventHandler> _itemResizeHandlerMap = new Dictionary<IWhiteboardItem, WhiteboardItemSizeChangedEventHandler>();
 
     private Visual _visual;
 
@@ -152,5 +154,109 @@ public partial class HeaderFooterZombieViewModel
         Point itemLocation = ItemManager.GetItemLocation(originalItem);
         itemLocation.Offset(_headerFooter.Margin.Left, _headerFooter.Margin.Top + originalItem.VerticalAlignmentOffset);
         ItemManager.SetItemLocation(zombieControl, itemLocation);
+    }
+
+    public HeaderFooterZombieViewModel(IHeaderFooterControl control)
+    {
+        _headerFooter = control;
+        HookupHeaderFooterEvents();
+        if (!InitZombieBackground())
+        {
+            _headerFooter.PropertyChanged += OnHeaderFooterBodySizeChanged;
+        }
+        ZombieItems = new ObservableCollection<IWhiteboardItem>();
+        _headerFooter.WhiteboardItems.OfType<IPageNumberControl>().Each(AddPageNumberControl);
+    }
+
+    private void HandleHeaderFooterItemsChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        switch (e.Action)
+        {
+        case NotifyCollectionChangedAction.Add:
+            e.NewItems.OfType<IPageNumberControl>().Each(AddPageNumberControl);
+            break;
+        case NotifyCollectionChangedAction.Remove:
+            e.OldItems.OfType<IPageNumberControl>().Each(RemovePageNumberControlFromZombies);
+            break;
+        default:
+            DebugTools.FailAssertion("Unsupported action: {0}", e.Action);
+            break;
+        case NotifyCollectionChangedAction.Move:
+            break;
+        }
+    }
+
+    private void AddPageNumberControl(IPageNumberControl item)
+    {
+        IPageNumberControl pageNumberControl = ControlCreator.CreatePageNumberControl(item.TemplateFormat, item.CurrentTextFormat);
+        pageNumberControl.CurrentTextFormat = item.CurrentTextFormat;
+        pageNumberControl.IsUnregisterWithCommand = true;
+        SetZombieLocationAccordingToOriginalControl(pageNumberControl, item);
+        if (item is FrameworkElement frameworkElement && !double.IsNaN(frameworkElement.Width))
+        {
+            Size size = new Size(ItemManager.GetRenderSize(item).Width, double.NaN);
+            ItemManager.SetSize(pageNumberControl, size);
+        }
+        WhiteboardItemSizeChangedEventHandler value = ItemManager.HookupSizeChanged((IWhiteboardItem)item, (Action<IWhiteboardItem, Size>)HandlePageNumberControlResized);
+        _itemResizeHandlerMap.Add(item, value);
+        item.PropertyChanged += HandlePageNumberControlPropertyChanged;
+        DependencyObject dependencyObject = pageNumberControl as DependencyObject;
+        if (dependencyObject != null)
+        {
+            BindingOperations.SetBinding(dependencyObject, WhiteboardDependencyProperties.IsRegionBorderVisibleProperty, new Binding
+            {
+                Source = item,
+                Path = new PropertyPath(WhiteboardDependencyProperties.IsRegionBorderVisibleProperty),
+                Mode = BindingMode.TwoWay
+            });
+        }
+        ZombieItems.Add(pageNumberControl);
+    }
+
+    private void HandlePageNumberControlPropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+        if (sender is PageNumberControl pageNumberControl)
+        {
+            switch (e.PropertyName)
+            {
+            case "CurrentTextFormat":
+            {
+                IPageNumberControl zombiePageNumberControl = ZombiePageNumberControl;
+                if (pageNumberControl.CurrentTextFormat != null)
+                {
+                    pageNumberControl.CurrentTextFormat.ApplyAllTextFormatValuesToControl(zombiePageNumberControl);
+                }
+                zombiePageNumberControl.CurrentTextFormat = pageNumberControl.CurrentTextFormat;
+                break;
+            }
+            case "VerticalAlignmentOffset":
+                SetZombieLocationAccordingToOriginalControl(ZombiePageNumberControl, pageNumberControl);
+                break;
+            case "TemplateFormat":
+                if (ZombiePageNumberControl != null && pageNumberControl.TemplateFormat != null)
+                {
+                    ZombiePageNumberControl.TemplateFormat = pageNumberControl.TemplateFormat;
+                }
+                break;
+            }
+        }
+    }
+
+    private void RemovePageNumberControlFromZombies(IPageNumberControl item)
+    {
+        item.PropertyChanged -= HandlePageNumberControlPropertyChanged;
+        ItemManager.UnhookSizeChanged(item, _itemResizeHandlerMap[item]);
+        _itemResizeHandlerMap.Remove(item);
+        ZombieItems.Clear();
+    }
+
+    private VisualBrush GetVisualBrush(IHeaderFooterControl headerFooter)
+    {
+        if (DebugTools.AssertNotNull(headerFooter.BodySize, null).Failed)
+        {
+            return null;
+        }
+        Size size = new Size(headerFooter.BodySize.Width + headerFooter.Margin.Left + headerFooter.Margin.Right, headerFooter.BodySize.Height + headerFooter.Margin.Top + headerFooter.Margin.Bottom);
+        return ImageUtils.CreateVisualBrush(headerFooter.CommonContents as FrameworkElement, new Rect(ItemToZombieTransform.Inverse.Transform(new Point(0.0, 0.0)), size));
     }
 }

@@ -11,30 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.HeaderFooterOptionsDialog, Ptc.Controls.Worksheet")]
 public partial class HeaderFooterOptionsDialog : global::Quire.Controls.Core.ControlsWindow, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.Label StartingPageNumberLabel;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.Core.NumericUpDown PageNumberNumericUpDown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.Label TotalPagesNumberLabel;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.Controls.Core.NumericUpDownWatermark TotalPagesNumericUpDown;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.CheckBox DifferentFirstPageCheckBox;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.Button OkButton;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    private void BindNumericUpDownActions() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool ShowHeaderFooterOptionsDialog(global::System.Windows.Window owner, global::Quire.Controls.Worksheet.IWorksheetViewModel worksheetViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected void OnOkButtonClick(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void TotalPagesNumericUpDown_OnLostFocus(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
