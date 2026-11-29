@@ -11,26 +11,6 @@ namespace Quire.EquationEditor.Tree;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.DefaultDescriptorTable, Ptc.EquationEditor")]
 public partial class DefaultDescriptorTable : global::Quire.EquationEditor.Tree.MathNodeDescriptorTable
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::Quire.EquationEditor.Tree.DefaultDescriptorTable Default;
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.EquationEditor.Tree.FormattedString ClearSymbolicFunctionOperator;
-    [global::Quire.Mirror.MirrorStub]
-    private void f() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void e() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void d() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private DefaultDescriptorTable() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void c() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Delegate0 a(params string[] A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.DefaultDescriptorTable+a, Ptc.EquationEditor")]
     private static partial class a_
