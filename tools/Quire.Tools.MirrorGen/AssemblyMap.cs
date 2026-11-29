@@ -35,6 +35,11 @@ public static class AssemblyMap
                 assemblies.Add(new
                 {
                     name = md.GetString(definition.Name), file = Path.GetFileName(path), project, host, language,
+                    interim = rules.InterimCSharpAssemblies.Contains(group.Key)
+                        ? language == nameof(Language.Mpl) ? "interim C# host; Mpl MSBuild/original-language project pending"
+                        : language == nameof(Language.CppCli) ? "interim C# host; C++/CLI vcxproj migration pending"
+                        : null
+                        : null,
                     target_exists = exists, deferred = Rules.IsDeferredAssembly(group.Key),
                     mvid = md.GetGuid(md.GetModuleDefinition().Mvid).ToString(),
                     references = md.AssemblyReferences.Select(h => md.GetString(md.GetAssemblyReference(h).Name)).Order().ToArray(),

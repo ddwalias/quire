@@ -45,6 +45,9 @@ public sealed class Rules
     /// </summary>
     public Dictionary<string, string> GeneratedProjects { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>Assemblies temporarily built as C# stand-ins until their original-language project is ready.</summary>
+    public HashSet<string> InterimCSharpAssemblies { get; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>The COM interop assemblies PTC generated from type libraries (D22): interop.mathcad and its siblings.</summary>
     public static bool IsInteropAssembly(string asm) => asm.StartsWith("interop.", StringComparison.OrdinalIgnoreCase);
 
@@ -98,6 +101,13 @@ public sealed class Rules
             using (var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(registry)))
                 foreach (var project in json.RootElement.EnumerateObject())
                     rules.GeneratedProjects[project.Name] = project.Value.GetProperty("assembly").GetString()!;
+        string assemblyMap = Path.Combine(repo, "docs", "mirror", "assembly-map.json");
+        if (File.Exists(assemblyMap))
+            using (var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(assemblyMap)))
+                if (json.RootElement.TryGetProperty("units", out var units))
+                    foreach (var unit in units.EnumerateArray())
+                        if (unit.TryGetProperty("interim", out var interim) && interim.ValueKind == System.Text.Json.JsonValueKind.String)
+                            rules.InterimCSharpAssemblies.Add(unit.GetProperty("original").GetProperty("name").GetString()!);
         return rules;
     }
 
@@ -278,8 +288,8 @@ public sealed class Rules
     public string HostFor(string asm) => IsSplit(asm) ? ProjectFor(asm) : D2Host(asm);
 
     /// <summary>
-    /// D20: the assembly's target project exists in the original's language. A C++/CLI target counts once its
-    /// .vcxproj exists anywhere in the project folder, including behind a .csproj wrapper (Quire.Engine.Utl).
+    /// D20: the assembly's target project exists in the original's language. An explicitly marked interim C# project
+    /// also counts while a Mpl or C++/CLI language port is pending.
     /// </summary>
     public bool IsSplit(string asm)
     {
@@ -287,7 +297,9 @@ public sealed class Rules
         return LanguageOf(asm) switch
         {
             Language.CSharp => File.Exists(ProjectFile(target, ".csproj")),
-            Language.CppCli => VcxProject(target) != null,
+            Language.CppCli => VcxProject(target) != null || InterimCSharpAssemblies.Contains(asm)
+                && File.Exists(ProjectFile(target, ".csproj")),
+            Language.Mpl => File.Exists(ProjectFile(target, ".csproj")),
             _ => false,
         };
     }

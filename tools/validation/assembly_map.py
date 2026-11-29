@@ -146,7 +146,8 @@ def render(data):
              'Generated from installed Mathcad assembly metadata, PE imports and evaluated Release project references.',
              f"Snapshot: {data['generated_at']}; revision `{data['revision'][:12]}`.", '',
              'This is a planning aid for step 1 of the [five-step workflow](PLAN.md). It adds no validation step.', '',
-             'Each Mathcad assembly has one Quire target project in its original language ([D20](decisions.md)).',
+             'Each Mathcad assembly has one Quire target project; interim C# hosts are explicitly marked until the',
+             'Mpl or C++/CLI source build is ready ([D20](decisions.md)).',
              'An arrow **A → B** means B depends on A: complete A before starting B. Frameworks and packages are',
              'treated as available. Native DLLs are mirrored as native projects and share the completion order: a',
              'stopgap import library does not make one available. They are outside the IL gate (D10). Mpl modules',
@@ -303,7 +304,7 @@ def main(argv=None):
             project_references = [r for r in projects[name]['dependencies'] if r in targets]
         dependencies = sorted((dependencies | set(project_references)) - {name})
         unit = {'name': name, 'original': {k: a.get(k) for k in ('name', 'file', 'mvid', 'references', 'native_imports')},
-                'language': a['language'], 'host': a.get('host'), 'split': split,
+                'language': a['language'], 'host': a.get('host'), 'split': split, 'interim': a.get('interim'),
                 'project_references': project_references, 'dependencies': dependencies,
                 'tiers': dict(tiers[name])}
         counts = unit['tiers']
