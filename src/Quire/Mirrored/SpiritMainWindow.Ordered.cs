@@ -1286,7 +1286,72 @@ public partial class SpiritMainWindow
     internal global::Quire.Zoom ZoomControl => _zoomControl;
     private global::Quire.FunctionBrowserWindow _functionBrowserWindow;
     [global::Quire.Mirror.MirrorStub]
-    private void BindCommands() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void BindCommands()
+    {
+        CommandBindings.Add(HelpCommandBinding);
+        CommandBindings.Add(new CommandBinding(AppCommands.DisplayTutorial, DisplayTutorial));
+        CommandBindings.Add(new CommandBinding(AppCommands.DisplayAbout, DisplayAboutDialog));
+        CommandBindings.Add(new CommandBinding(AppCommands.DisplayOptions, DisplayOptionsDialog));
+        CommandBindings.Add(new CommandBinding(AppCommands.DisplayHyperlink, DisplayHyperlink));
+        CommandBindings.Add(new CommandBinding(AppCommands.NewEngineeringDocument, HandleNewDocument));
+        CommandBindings.Add(new CommandBinding(AppCommands.OpenEngineeringDocument, HandleOpenDocument));
+        CommandBindings.Add(new CommandBinding(global::Quire.Controls.Text.RichTextWithEmbeddedItem.OpenFileCommand, HandleOpenDocument));
+        CommandBindings.Add(new CommandBinding(global::Quire.Controls.Include.IncludeWorksheetControl.OpenFileCommand, HandleOpenDocument));
+        CommandBindings.Add(new CommandBinding(ControlsWindow.DisplayHelpCommand, DisplayHelp));
+        CommandBindings.Add(new CommandBinding(AppCommands.Exit, ExitApplication));
+        CommandBindings.Add(new CommandBinding(AppCommands.DisplayFreemiumAboutBox, DisplayFreemiumAboutBox));
+        CommandBindings.Add(new CommandBinding(AppCommands.NewEngineeringDocumentFromExisting, HandleNewDocumentFromExisting));
+        CommandBindings.Add(new CommandBinding(AppCommands.OpenTemplateDocument, HandleOpenTemplateDocument));
+        CommandBindings.Add(new CommandBinding(AppCommands.MruOpenEngineeringDocWithoutCommandExtender, HandleOpenDocument));
+        CommandBindings.Add(new CommandBinding(AppCommands.MruNewEngineeringDocWithoutCommandExtender, HandleNewDocumentFromExisting));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentWithoutInputsOutputs, HandleSaveDocumentWithoutInputsOutputsStates));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentWithInputsOutputs, HandleSaveDocumentWithInputsOutputsStates));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentAs, HandleSaveDocumentAs));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentCopy, HandleSaveDocumentCopy));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentAsXPS, (object obj, global::System.Windows.Input.ExecutedRoutedEventArgs e2) =>
+        {
+            HandleSaveDocumentWithExtension(".xps");
+        }));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentAsRtf, (object obj, global::System.Windows.Input.ExecutedRoutedEventArgs e2) =>
+        {
+            HandleSaveDocumentWithExtension(".rtf");
+        }));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentAsMCDX, (object obj, global::System.Windows.Input.ExecutedRoutedEventArgs e2) =>
+        {
+            HandleSaveDocumentWithExtension(".mcdx");
+        }));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentAsMCTX, (object obj, global::System.Windows.Input.ExecutedRoutedEventArgs e2) =>
+        {
+            HandleSaveDocumentWithExtension(".mctx");
+        }));
+        CommandBindings.Add(new CommandBinding(AppCommands.SaveEngineeringDocumentAsPdf, (object obj, global::System.Windows.Input.ExecutedRoutedEventArgs e2) =>
+        {
+            HandleSaveDocumentWithExtension(".pdf");
+        }));
+        CommandBindings.Add(new CommandBinding(AppCommands.PrintEngineeringDocument, HandlePrintDocument));
+        CommandBindings.Add(new CommandBinding(EquationCommands.ShowDebugPropertyWindow, HandleShowPropertyGrid));
+        CommandBindings.Add(new CommandBinding(AppCommands.FindNext, HandleFindNext, CanFind));
+        CommandBindings.Add(new CommandBinding(AppCommands.FindPrevious, HandleFindPrev, CanFind));
+        CommandBindings.Add(new CommandBinding(AppCommands.ReplaceAndFindNext, HandleReplaceAndFindNext, CanReplaceAndFindNext));
+        CommandBindings.Add(new CommandBinding(AppCommands.GoToFind, HandleGoToFind));
+        CommandBindings.Add(new CommandBinding(AppCommands.GoToPage, HandleGoToPage));
+        CommandBindings.Add(new CommandBinding(AppCommands.ImportExcel, LaunchImportExcel, CanImportExcel));
+        CommandBindings.Add(new CommandBinding(AppCommands.OpenInputOutputDesignationWindow, HandleOpenInputOutputDesignationWindow));
+        CommandBindings.Add(new CommandBinding(AppCommands.CloseEngineeringDocument, HandleCloseEngineeringDocument));
+        CommandBindings.Add(new CommandBinding(AppCommands.CloseTabsCommand, HandleCloseTabs));
+        CommandBindings.Add(new CommandBinding(AppCommands.MoveTabCommand, HandleMoveTab, CanExecuteMoveTabCommand));
+        CommandBindings.Add(new CommandBinding(EngineeringDocCommands.ZoomIn, HandleDocumentZoomIn));
+        CommandBindings.Add(new CommandBinding(AppCommands.ShowSaveAsError, HandleShowSaveAsError));
+        CommandBindings.Add(new CommandBinding(AppCommands.OpenFunctionBrowser, HandleOpenFuncitonBrowser));
+        CommandBindings.Add(new CommandBinding(IntegrationCommands.OpenFromWC, HandleOpenDocument));
+        CommandBindings.Add(new CommandBinding(AppCommands.LaunchConverter, HandleLaunchConverter, CanLaunchConverter));
+        CommandBindings.Add(new CommandBinding(global::Quire.Controls.Worksheet.WorksheetCommands.ToggleMultithreadingCalculationOptionCommand, HandleToggleMultithreadingCalculationOption));
+        CommandBindings.Add(new CommandBinding(global::Quire.Controls.Worksheet.WorksheetCommands.UpdateWarningsDisplayFilterCommand, UpdateWarningsDisplayFilterHandler));
+        CommandBindings.Add(new CommandBinding(global::Quire.Controls.Worksheet.WorksheetCommands.ToggleRedefinitionWarningsCommand, ToggleShowWarningsHandler));
+        CommandBindings.Add(new CommandBinding(global::Quire.Controls.Core.IORegions.IORegionCommands.UpdateInputs, UpdateInputs, CanUpdateInputs));
+        CommandBindings.Add(new CommandBinding(global::Quire.Controls.Worksheet.WorksheetCommands.LaunchCustomMarginsDialogCommand, LaunchCustomMarginsDialog));
+        CommandBindings.Add(new CommandBinding(global::Quire.Controls.Worksheet.WorksheetCommands.LaunchSystemUnitDialogCommand, LaunchSystemUnitDialog));
+    }
     private void HandleDocumentZoomIn(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
 
     {
