@@ -11,42 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualAtomicTextLeafNode, Ptc.Controls.EquationControl")]
 internal partial class VisualAtomicTextLeafNode : global::Quire.Controls.Internal.VisualMathNode, global::Quire.EquationEditor.View.IVisualAtomicTextLeafNode, global::Quire.EquationEditor.View.IVisualMathNode, global::Quire.EquationEditor.View.IVisualNode, global::Quire.Controls.Internal.IGeometryProvider, global::Quire.EquationEditor.View.IVisualSymbolNode, global::System.ICloneable
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.FormattedText _formattedText;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.Geometry _geometry;
-    [global::Quire.Mirror.MirrorStub]
-    private double _baseline;
-    [global::Quire.Mirror.MirrorStub]
-    protected global::System.Windows.Rect _inkBounds;
-    [global::Quire.Mirror.MirrorStub]
-    public override global::Quire.EquationEditor.Tree.INodeInfo NodeInfo { get => base.NodeInfo; set => base.NodeInfo = value; }
-    [global::Quire.Mirror.MirrorStub]
-    protected double LeftMargin { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    protected double RightMargin { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public override global::System.Windows.Rect ScreenInkBounds { get => base.ScreenInkBounds; }
-    [global::Quire.Mirror.MirrorStub]
-    public virtual global::System.Windows.Media.Geometry Geometry { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public VisualAtomicTextLeafNode() { }
-    [global::Quire.Mirror.MirrorStub]
-    protected void SetHorizontalMargins(double newMargin) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private double GetXCoordinate() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateText() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureStaticLayout(global::System.Windows.Size availableSize) => base.MeasureStaticLayout(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeStaticLayout(global::System.Windows.Size finalSize) => base.ArrangeStaticLayout(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnRender(global::System.Windows.Media.DrawingContext dc) => base.OnRender(dc);
-    [global::Quire.Mirror.MirrorStub]
-    internal override global::System.Windows.Media.HitTestResult GetNodeAtPoint(global::System.Windows.Point hitPoint) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    object global::System.ICloneable.Clone() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Controls.Internal.VisualAtomicTextLeafNode Clone() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

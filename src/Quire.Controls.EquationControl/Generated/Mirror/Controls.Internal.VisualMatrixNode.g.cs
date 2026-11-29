@@ -11,36 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualMatrixNode, Ptc.Controls.EquationControl")]
 internal partial class VisualMatrixNode : global::Quire.Controls.Internal.VisualOutfixNode, global::Quire.EquationEditor.View.IVisualMatrixNode, global::Quire.EquationEditor.View.IVisualMathNode, global::Quire.EquationEditor.View.IVisualNode
 {
-    [global::Quire.Mirror.MirrorStub]
-    private const double headingFontSizeSmallerBy = 2d;
-    [global::Quire.Mirror.MirrorStub]
-    private const double headingFontOpacity = 0.6d;
-    [global::Quire.Mirror.MirrorStub]
-    private const double headingCellHorizontalPadding = 2d;
-    [global::Quire.Mirror.MirrorStub]
-    private const string rowHeadingName = "RowHeading";
-    [global::Quire.Mirror.MirrorStub]
-    private const string columnHeadingName = "ColumnHeading";
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly string VISUAL_MATRIX_NAME;
-    [global::Quire.Mirror.MirrorStub]
-    public override global::Quire.Controls.Internal.VisualMathNode[] NodeChildren { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public void TryDragIntoHiddenPart(global::Quire.EquationEditor.View.IVisualMathNode nodeHit, out int rowShift, out int columnShift) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void SetupResizeIndicatorBehaviour(global::Quire.Controls.Internal.VisualTextNode resizeIndicator) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size availableSize) => base.MeasureOverride(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    private void PopulateMatrixHeadings() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ConstructMatrixGrid() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ResizeIndicatorOnLoaded(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ArrangeHeadingContent(global::System.Windows.Controls.StackPanel heading) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.EquationEditor.View.IVisualMathNode CreateTextNode(string value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

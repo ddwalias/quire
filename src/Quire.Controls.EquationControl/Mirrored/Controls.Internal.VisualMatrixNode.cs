@@ -13,11 +13,25 @@ using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.View;
 using Quire.Matrices;
 using Quire.Wpf;
+using Quire.Core;
+using Quire.Mirror;
 
 namespace Quire.Controls.Internal;
 
 internal partial class VisualMatrixNode
 {
+    private const double headingFontSizeSmallerBy = 2.0;
+
+    private const double headingFontOpacity = 0.6;
+
+    private const double headingCellHorizontalPadding = 2.0;
+
+    private const string rowHeadingName = "RowHeading";
+
+    private const string columnHeadingName = "ColumnHeading";
+
+    public static readonly string VISUAL_MATRIX_NAME = "VisualMatrix";
+
     internal MatrixResizeAdorner ResizeAdorner { get; set; }
 
     public System.Nullable<TableCoordinate> ErrorCell { get; set; }
@@ -319,6 +333,10 @@ internal partial class VisualMatrixNode
         return false;
     }
 
+    [MirrorStub]
+    [MirrorBlocked("Mathcad's closure ordinal (<>9__75_0) counts the lambdas in the matrix class, which the member order here does not reproduce")]
+    private void SetupResizeIndicatorBehaviour(VisualTextNode resizeIndicator) => throw MirrorStub.NotImplemented();
+
     internal override HitTestResult GetNodeAtPoint(Point hitPoint)
     {
         Point val = TransformToDescendant(_matrixGrid).Transform(hitPoint);
@@ -392,5 +410,134 @@ internal partial class VisualMatrixNode
         CreateBrackets();
         HeadingsVisibility = Visibility.Hidden;
         Loaded += LoadedHandler;
+    }
+
+    [MirrorStub]
+    [MirrorBlocked("Mathcad stores the array through a second UIElement[] local with a different slot order (stloc.1 vs stloc.0 at #5); Roslyn declares the copy target first")]
+    public override VisualMathNode[] NodeChildren => throw MirrorStub.NotImplemented();
+
+    public void TryDragIntoHiddenPart(IVisualMathNode nodeHit, out int rowShift, out int columnShift)
+    {
+        rowShift = 0;
+        columnShift = 0;
+        if (_matrixInfo.ViewportSize == _matrixInfo.FullSize)
+        {
+            return;
+        }
+
+        if (_matrixInfo.IsInResult)
+        {
+            return;
+        }
+
+        var indexOfNode = GetIndexOfNode(nodeHit);
+        if (indexOfNode == -1)
+        {
+            return;
+        }
+
+        var row = MatrixHelper.RowOf(indexOfNode, ColumnCount);
+        var column = MatrixHelper.ColumnOf(indexOfNode, ColumnCount);
+        if (row == 0 && _matrixInfo.RowsBeforeViewport > 0)
+        {
+            rowShift = -1;
+        }
+        else if (row == RowCount - 1 && _matrixInfo.RowsAfterViewport > 0)
+        {
+            rowShift = 1;
+        }
+
+        if (column == 0 && _matrixInfo.ColsBeforeViewport > 0)
+        {
+            columnShift = -1;
+        }
+        else if (column == ColumnCount - 1 && _matrixInfo.ColsAfterViewport > 0)
+        {
+            columnShift = 1;
+        }
+    }
+
+    private void ResizeIndicatorOnLoaded(object sender, RoutedEventArgs e)
+    {
+        if (!(sender is VisualTextNode visualTextNode) || !IsResizeIndicator(visualTextNode))
+        {
+            return;
+        }
+
+        visualTextNode.ToolTip = ResourceProvider<GenericResources>.Instance["MatrixResizeWidgetToolTip"];
+    }
+
+    [MirrorStub]
+    [MirrorBlocked("Mathcad reads Font.n_Run through a different temporary, so the local slots after it shift (stloc.s 12 vs 14 at #4)")]
+    protected override Size MeasureOverride(Size availableSize) => throw MirrorStub.NotImplemented();
+
+    [MirrorStub]
+    [MirrorBlocked("Mathcad tests the _matrixGrid guard with brfalse and a different branch layout (brtrue.s vs brfalse.s at #5)")]
+    protected override Size ArrangeOverride(Size finalSize) => throw MirrorStub.NotImplemented();
+
+    private void ArrangeHeadingContent(StackPanel heading)
+    {
+        heading.Width = 0.0;
+        heading.Height = 0.0;
+        var fontSize = TextElement.GetFontSize(heading);
+        for (var i = 0; i < heading.Children.Count; i++)
+        {
+            if (heading.Children[i] is Label label)
+            {
+                label.FontSize = fontSize;
+                var minHeight = 0.0;
+                var text = label.Content.ToString();
+                if (text != null && text.IndexOf('⋮') >= 0)
+                {
+                    minHeight = 2.0 * ExtendedFont.SafeComputeInkBoundingBox(Font.j_Run).Height + 2.0 * _matrixGrid.RowSpacing;
+                }
+
+                if (heading.Name == "RowHeading")
+                {
+                    label.Height = Math.Max(minHeight, _matrixGrid.GetRowHeight(i) + _matrixGrid.RowSpacing);
+                    label.HorizontalContentAlignment = HorizontalAlignment.Right;
+                    label.Padding = new Thickness(2.0, 0.0, 2.0, 0.0);
+                }
+                else
+                {
+                    label.Height = Math.Max(minHeight, _matrixGrid.GetColumnWidth(i) + _matrixGrid.ColumnSpacing);
+                    label.HorizontalContentAlignment = HorizontalAlignment.Left;
+                    label.Padding = new Thickness(2.0, 0.0, 0.0, 0.0);
+                }
+
+                label.VerticalContentAlignment = VerticalAlignment.Center;
+                label.Visibility = HeadingsVisibility;
+                label.Measure(WpfUtils.SizeInfinity);
+                if (heading.Width < label.DesiredSize.Width)
+                {
+                    heading.Width = label.DesiredSize.Width;
+                }
+
+                heading.Height += label.DesiredSize.Height;
+            }
+        }
+    }
+
+    [MirrorStub]
+    [MirrorBlocked("Mathcad pushes the origin before the vertical-ellipsis heading literal in the trailing label (ldarg.0 at #90); Roslyn emits the literal first")]
+    private void PopulateMatrixHeadings() => throw MirrorStub.NotImplemented();
+
+    [MirrorStub]
+    [MirrorBlocked("Mathcad's loop-exit branch targets a later block (br 91 vs br 95 at #26) because of how it lays out the continue path")]
+    private void ConstructMatrixGrid() => throw MirrorStub.NotImplemented();
+
+    private IVisualMathNode CreateTextNode(string value)
+    {
+        IVisualTextNode visualTextNode = new VisualTextNode();
+        visualTextNode.MathFormat.SetPropertiesFrom(MathFormat);
+        var dependencyObject = visualTextNode as DependencyObject;
+        if (dependencyObject != null)
+        {
+            EquationControl.SetOverrideLabelColor(dependencyObject, val: true);
+            dependencyObject.SetValue(AttachedProperties.LabeledIdFormatProperty, null);
+        }
+
+        visualTextNode.Text = value;
+        return visualTextNode;
     }
 }
