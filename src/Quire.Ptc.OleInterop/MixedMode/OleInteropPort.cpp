@@ -7,7 +7,10 @@ struct POleSite
     void** vtable;
 };
 
-struct IOleObject;
+struct IOleObject
+{
+    void** vtable;
+};
 struct pole_event_data;
 struct POleBitmapHND_st;
 struct HDC__;
@@ -57,13 +60,28 @@ namespace Quire::PtcOleInterop
     ref class PtcOleInteropHelper abstract sealed
     {
     public:
-        [Quire::Mirror::MirrorStubAttribute]
         static Object^ GetOleObject(POleSite* site, bool forceRun, bool finalReleaseComObject)
         {
-            (void)site;
-            (void)forceRun;
-            (void)finalReleaseComObject;
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetOleObject"));
+            Object^ oleObject = nullptr;
+            if (site != nullptr)
+            {
+                if (forceRun)
+                {
+                    reinterpret_cast<long(__cdecl*)(POleSite*)>(site->vtable[48])(site);
+                }
+                IOleObject* oleObjectPointer = nullptr;
+                if (reinterpret_cast<bool(__cdecl*)(POleSite*, IOleObject**)>(site->vtable[8])(site, &oleObjectPointer))
+                {
+                    oleObject = Marshal::GetObjectForIUnknown(IntPtr(oleObjectPointer));
+                    reinterpret_cast<unsigned long(__cdecl*)(IOleObject*)>(oleObjectPointer->vtable[2])(oleObjectPointer);
+                    if (finalReleaseComObject && oleObject != nullptr)
+                    {
+                        Marshal::FinalReleaseComObject(oleObject);
+                        oleObject = nullptr;
+                    }
+                }
+            }
+            return oleObject;
         }
     };
 
@@ -79,10 +97,20 @@ namespace Quire::PtcOleInterop
             _pSite = site;
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         void Release()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Release"));
+            if (_pSite != nullptr)
+            {
+                try
+                {
+                    PtcOleInteropHelper::GetOleObject(_pSite, false, true);
+                    reinterpret_cast<void(__cdecl*)(POleSite*)>(_pSite->vtable[1])(_pSite);
+                    _pSite = nullptr;
+                }
+                catch (...)
+                {
+                }
+            }
         }
     };
 
