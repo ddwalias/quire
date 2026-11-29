@@ -84,8 +84,11 @@ namespace Quire::PtcOleInterop
     [Quire::Mirror::MirrorOfAttribute("PtcOleInterop.OleSite, Ptc.OleInterop")]
     public ref class OleSite : Quire::OLE::IOleSiteManager
     {
+    private:
+        POleSite* _pSite;
+
     public:
-        OleSite() {}
+        OleSite() : _pSite(nullptr) {}
 
         [Quire::Mirror::MirrorStubAttribute]
         static void DisposeInstances()
@@ -118,10 +121,9 @@ namespace Quire::PtcOleInterop
             bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsRunning.get")); }
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         virtual property bool SiteCreated
         {
-            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SiteCreated.get")); }
+            bool get() { return _pSite != nullptr; }
         }
 
         [Quire::Mirror::MirrorStubAttribute] virtual property String^ ProgId
