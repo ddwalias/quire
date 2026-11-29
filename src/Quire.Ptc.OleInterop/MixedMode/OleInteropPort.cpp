@@ -1,4 +1,5 @@
 using namespace System;
+using namespace System::Collections::Generic;
 using namespace System::Runtime::InteropServices;
 
 struct POleSite
@@ -78,5 +79,83 @@ namespace Quire::PtcOleInterop
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Release"));
         }
+    };
+
+    [Quire::Mirror::MirrorOfAttribute("PtcOleInterop.OleSite, Ptc.OleInterop")]
+    public ref class OleSite : Quire::OLE::IOleSiteManager
+    {
+    public:
+        OleSite() {}
+
+        [Quire::Mirror::MirrorStubAttribute]
+        static void DisposeInstances()
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"DisposeInstances"));
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        virtual property bool IsEditing
+        {
+            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsEditing.get")); }
+            void set(bool value) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsEditing.set")); }
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        virtual property bool IsOutOfPlaceActive
+        {
+            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsOutOfPlaceActive.get")); }
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        virtual property bool IsInPlaceActive
+        {
+            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsInPlaceActive.get")); }
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        virtual property bool IsRunning
+        {
+            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsRunning.get")); }
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        virtual property bool SiteCreated
+        {
+            bool get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SiteCreated.get")); }
+        }
+
+        [Quire::Mirror::MirrorStubAttribute] virtual property String^ ProgId
+        {
+            String^ get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ProgId.get")); }
+        }
+
+        [Quire::Mirror::MirrorStubAttribute] virtual event Action^ EditingEnded;
+        [Quire::Mirror::MirrorStubAttribute] virtual event Action^ EditingStarted;
+        [Quire::Mirror::MirrorStubAttribute] virtual event Action^ DataChanged;
+        [Quire::Mirror::MirrorStubAttribute] virtual event Action^ Closed;
+        [Quire::Mirror::MirrorStubAttribute] virtual event Action^ ViewChanged;
+        [Quire::Mirror::MirrorStubAttribute] virtual event Action^ Saved;
+        [Quire::Mirror::MirrorStubAttribute] virtual event Action^ Hidden;
+        [Quire::Mirror::MirrorStubAttribute] virtual event Action^ Shown;
+        [Quire::Mirror::MirrorStubAttribute] event OleEventDelegate^ OleEvent;
+
+        [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteWithDialog(IntPtr hwndPtr, String^ dlgTitle, String^ oleContainerPath, [Runtime::InteropServices::Out] bool% isNew, [Runtime::InteropServices::Out] bool% isLink, [Runtime::InteropServices::Out] bool% isCancelled) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteWithDialog")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteFromFile(String^ filePath, bool link, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromFile")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteFromProgID(String^ progID, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromProgID")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool Save(String^ filename, array<String^>^ excludeElementsNames) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Save")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool UpdateStorage() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"UpdateStorage")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual void SetHostNames(String^ appName, String^ objName) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool SetExtent(int width, int height) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetExtent")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual void GetExtent([Runtime::InteropServices::Out] int% width, [Runtime::InteropServices::Out] int% height) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetExtent")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool ActivateInPlace() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivateInPlace")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool ActivateOutOfPlace() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivateOutOfPlace")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual bool ActivatePrimary() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivatePrimary")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual void Deactivate() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Deactivate")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual Quire::OLE::OleResult Run() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Run")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual IntPtr CreateHBitmap(System::Windows::Int32Rect newRect, IntPtr hwndPtr) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmap")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual Object^ GetOleObject(bool forceRun) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetOleObject")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual Quire::OLE::OleResult UpdateLink() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"UpdateLink")); }
+        [Quire::Mirror::MirrorStubAttribute] virtual void SetOleContainerPath(String^ containerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetOleContainerPath")); }
     };
 }
