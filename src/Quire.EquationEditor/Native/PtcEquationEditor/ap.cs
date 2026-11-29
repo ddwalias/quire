@@ -238,9 +238,45 @@ internal partial class ap
             }
         }
     }
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void f(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private static void e(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static void e(ao A_0)
+    {
+        bq navigatorHelper = new bq(A_0.b);
+        MathNode current = A_0.b.Current;
+        MathNode mathNode = navigatorHelper.a(A_0.c);
+        if (mathNode == null || mathNode.ContainerRoot == current.ContainerRoot)
+        {
+            return;
+        }
+        MathNode parent = mathNode.ContainerRoot.Parent;
+        MathNode containerRoot = current.ContainerRoot;
+        if (containerRoot.Parent.IsPrimalChild(containerRoot.IndexInParent))
+        {
+            containerRoot = containerRoot.Parent.ContainerRoot;
+        }
+        if (parent.ContainerRoot != containerRoot)
+        {
+            return;
+        }
+        A_0.f = true;
+        if (parent.IsPairNary)
+        {
+            int num = mathNode.GetBranchIndexInAncestor(parent) / 2;
+            if (num > 0)
+            {
+                A_0.a(new TypeoverState(new NavigatorState(parent, Direction.Indeterminate, num), bq.c(Direction.Right, mathNode).f(), A_0.b));
+                return;
+            }
+        }
+        LinearSegment linearSegment = new LinearSegment(parent, parent);
+        a(linearSegment);
+        A_0.a(new TypeoverState(linearSegment, A_0.b));
+    }
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void d(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void c(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [MirrorVerified("Release IL")]
     private static void a(LinearSegment A_0)
