@@ -9,6 +9,13 @@ namespace Quire.Behaviors;
 
 public partial class BaseUIFunctionalityAttachedBehavior
 {
+    public BaseUIFunctionalityAttachedBehavior()
+    {
+    }
+
+    [global::Quire.Mirror.MirrorBlocked("base type Behavior<T>: AssociatedObject comes from Microsoft.Xaml.Behaviors, Mathcad uses System.Windows.Interactivity")]
+    protected override void OnAttached() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private ImageSource _originalImageSource;
 
     private ImageSource _originalImageSmallSource;
@@ -175,6 +182,9 @@ public partial class BaseUIFunctionalityAttachedBehavior
             stackPanel.Children.Add(new TextBlock());
         }
     }
+
+    [global::Quire.Mirror.MirrorBlocked("base type Behavior<T>: AssociatedObject comes from Microsoft.Xaml.Behaviors, Mathcad uses System.Windows.Interactivity")]
+    private void AddTrialAndFreemiumToolTip(object toolTipObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected void UpdateUIToolTip(FrameworkElement element, EnumFunctionalityBehaviorKey functionalityBehaviorKey)
     {

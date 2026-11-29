@@ -1,9 +1,6 @@
 #nullable disable
 #pragma warning disable
 
-using System.ComponentModel;
-using Quire.DevComponents.WpfRibbon;
-
 using System;
 using System.Windows;
 using System.Windows.Markup;
@@ -18,6 +15,18 @@ public partial class DropDownSelectorItem
     public DropDownSelectorItem()
     {
         InitializeComponent();
+    }
+
+    public object Value
+    {
+        get => GetValue(ValueProperty);
+        set => SetValue(ValueProperty, value);
+    }
+
+    bool IDropDownSelectorItem.IsChecked
+    {
+        get => base.IsChecked;
+        set => base.IsChecked = value;
     }
 
     private bool _contentLoaded;

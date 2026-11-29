@@ -11,13 +11,7 @@ namespace Quire.Behaviors;
 [global::Quire.Mirror.MirrorOf("Spirit.Behaviors.BaseUIFunctionalityAttachedBehavior, MathcadPrime")]
 public partial class BaseUIFunctionalityAttachedBehavior : global::Microsoft.Xaml.Behaviors.Behavior<global::System.Windows.FrameworkElement>
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnAttached() => base.OnAttached();
     protected virtual void OnLoaded() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void AddTrialAndFreemiumToolTip(object toolTipObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public BaseUIFunctionalityAttachedBehavior() { }
 
     [global::Quire.Mirror.MirrorOf("Spirit.Behaviors.BaseUIFunctionalityAttachedBehavior+StackPanelToolTipEnum, MathcadPrime")]
     internal enum StackPanelToolTipEnum

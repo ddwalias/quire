@@ -93,6 +93,30 @@ public partial class LabelDropDown
 
     private bool _contentLoaded;
 
+    public LabelDropDown()
+    {
+        InitializeComponent();
+        double maxWidth = -1.0;
+        Size availableSize = new Size(double.PositiveInfinity, double.PositiveInfinity);
+
+        foreach (object item in (IEnumerable)labelsDropDown.Items)
+        {
+            if (item is ButtonEx buttonEx)
+            {
+                buttonEx.Checked += HandleButtonExChecked;
+                buttonEx.Measure(availableSize);
+                double width = buttonEx.DesiredSize.Width;
+                if (width > maxWidth)
+                {
+                    maxWidth = width;
+                }
+            }
+        }
+
+        labelsDropDown.MinWidth = maxWidth;
+        UpdateDropdownHeader();
+    }
+
     private void HandleButtonExChecked(object sender, RoutedEventArgs e)
     {
         UpdateDropdownHeader();
@@ -104,6 +128,34 @@ public partial class LabelDropDown
         {
             labelDropDown.UpdateDropdownHeader();
         }
+    }
+
+    private void UpdateDropdownHeader()
+    {
+        ButtonEx checkedMenuItem = FindCheckedMenuItem();
+        object header = checkedMenuItem != null && CurrentDisplayLabel != null
+            ? checkedMenuItem.Header
+            : " - ";
+
+        if (CurrentLabel == null)
+        {
+            header = string.Format("({0})", header);
+        }
+
+        labelsDropDown.Header = header;
+    }
+
+    private ButtonEx FindCheckedMenuItem()
+    {
+        foreach (UIElement item in (IEnumerable)labelsDropDown.Items)
+        {
+            if (item is ButtonEx buttonEx && "autoMenuItem" != buttonEx.Name && buttonEx.IsChecked)
+            {
+                return buttonEx;
+            }
+        }
+
+        return null;
     }
 
     [global::System.Diagnostics.DebuggerNonUserCode]
