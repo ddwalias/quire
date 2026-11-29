@@ -11,16 +11,4 @@ namespace Quire.Controls.ExcelComponent.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ChartComponentCalculatableWrapper, Ptc.Controls.ExcelComponent")]
 internal partial class ChartComponentCalculatableWrapper : global::Quire.Controls.ExcelComponent.Model.OleBaseComponentCalculatableWrapper, global::Quire.Controls.ExcelComponent.Model.IChartComponentCalculatableWrapper, global::Quire.Controls.ExcelComponent.Model.IOleBaseComponentCalculatableWrapper, global::Quire.Controls.ExcelComponent.Model.IOleBaseComponentCalculatableChild, global::Quire.Calculation.Core.ICalculatable, global::Quire.Calculation.Core.Support.ICalculatableWrapper, global::Quire.Calculation.Core.ICanContainSymbolicCalculation, global::Quire.Calculation.Core.IResultOwnerWithSerializableEngineResult, global::Quire.Calculation.Core.ICalculatableResultOwner, global::Quire.Calculation.Core.ICalculationErrorOwner, global::Quire.Calculation.Core.ICalculationHideableChild, global::System.ComponentModel.INotifyPropertyChanged, global::System.IDisposable
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override global::Quire.Calculation.Core.EngineResult EngineResultForSerialization { get => base.EngineResultForSerialization; }
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.ExcelComponent.Model.IChartTraceCalculatable> AllTracesWithError { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public void UpdateAssociatedTraceData(global::Quire.Controls.ExcelComponent.Model.ChartTraceDataToUpdate dataToUpdate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public override void SetIdentifierLabels(global::System.Collections.Generic.IDictionary<global::Quire.Calculation.Core.ResolvedId, string[]> idLabelMap) => base.SetIdentifierLabels(idLabelMap);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void HandleRequestEvaluation(global::Quire.Calculation.Core.ICalculatable calc) => base.HandleRequestEvaluation(calc);
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::Quire.Controls.ExcelComponent.Model.ChartWrapperType IdentifierToChartType(string identifier, global::System.Nullable<uint> index) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
