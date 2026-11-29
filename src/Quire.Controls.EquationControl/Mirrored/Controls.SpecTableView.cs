@@ -52,18 +52,6 @@ internal partial class SpecTableView
 
     public Pair<int, int>? SelectedCells => _selectedCells;
 
-    public override int CellCount => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    public double VerticalAlignmentOffset { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-
-    public bool IsSelected => IsFocused;
-
-    public MathFormatDobjController MathFormat { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-
-    public IDictionary<IdLabels, ExtendedFont> DeserializeLabeledIdFormat { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-
-    public IMathFormat DeserializeMathFormat { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-
     public event Delegate2<IEquationControl, Direction> AddColumn;
 
     public event Delegate2<IEquationControl, Direction> AddRow;
@@ -93,8 +81,6 @@ internal partial class SpecTableView
     public event Delegate1<IEquationControl> CellAdded;
 
     public event Action<bool> InputTagChanged;
-
-    public event PropertyChangedEventHandler PropertyChanged;
 
     public SpecTableView(bool isRestrictedReadOnly)
     {
@@ -372,9 +358,56 @@ internal partial class SpecTableView
         Children.Add(element);
     }
 
-    public override IEnumerable<UIElement> GetChildrenInRowMajorOrder() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public override IEnumerable<UIElement> GetChildrenInRowMajorOrder()
+    {
+        UIElement[] cells = new UIElement[CellCount];
+        foreach (UIElement child in Children)
+        {
+            cells[MatrixHelper.IndexOf(Grid.GetRow(child), Grid.GetColumn(child), Columns)] = child;
+        }
 
-    protected override void OnRender(DrawingContext dc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        foreach (UIElement cell in cells)
+        {
+            yield return cell ?? new VisualPlaceholderNode();
+        }
+    }
+
+    public override int CellCount => Columns * _rows;
+
+    public double VerticalAlignmentOffset
+    {
+        get
+        {
+            if (CellCount == 0)
+            {
+                return 0.0;
+            }
+
+            if (_layoutManager.CellArrangements.Count != CellCount)
+            {
+                return 0.0;
+            }
+
+            double maxBottomFromRow = _layoutManager.GetMaxBottomFromRow(1, 0, Columns - 1);
+            double minTopFromRow = _layoutManager.GetMinTopFromRow(2, 0, Columns - 1);
+            return -(maxBottomFromRow + (minTopFromRow - maxBottomFromRow) / 2.0);
+        }
+    }
+
+    public bool IsSelected => IsFocused;
+
+    protected override void OnRender(DrawingContext dc)
+    {
+        base.OnRender(dc);
+        double rowBottom = _layoutManager.GetRowBottom(1);
+        double width = DesiredSize.Width;
+        double thickness = 0.5;
+        Pen pen = new Pen(new SolidColorBrush(Colors.Black), thickness);
+        dc.DrawLine(pen, new Point(0.0, rowBottom), new Point(width, rowBottom));
+        double secondLineY = rowBottom + thickness * 2.0;
+        dc.DrawLine(pen, new Point(0.0, secondLineY), new Point(width, secondLineY));
+        UpdateAdornerLocationToSelectedCells();
+    }
 
     private void HandleInsertColumnCommand(object sender, ExecutedRoutedEventArgs e)
     {
@@ -396,13 +429,68 @@ internal partial class SpecTableView
         HandleDeleteCommand(e, FireDeleteRow);
     }
 
-    private void HandleDeleteCommand(ExecutedRoutedEventArgs e, Delegate1<IEquationControl> eventFirer) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleDeleteCommand(ExecutedRoutedEventArgs e, Delegate1<IEquationControl> eventFirer)
+    {
+        EquationControl cell = FindCellFromDecendent(e.Source as FrameworkElement);
+        if (cell == null && !SelectedCells.HasValue)
+        {
+            return;
+        }
 
-    private static void HandleCellCommandWithDirectionParameter(ExecutedRoutedEventArgs e, Delegate2<IEquationControl, Direction> eventFirer) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        if (!SelectedCells.HasValue)
+        {
+            eventFirer(cell);
+        }
+        else
+        {
+            HandleDeleteSelection(Direction.Right);
+        }
+    }
 
-    private void HandleTraverseForward(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void HandleCellCommandWithDirectionParameter(ExecutedRoutedEventArgs e, Delegate2<IEquationControl, Direction> eventFirer)
+    {
+        EquationControl cell = FindCellFromDecendent(e.Source as FrameworkElement);
+        if (cell == null)
+        {
+            return;
+        }
 
-    private void HandleBackwardsTraverse(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        Direction direction = Direction.Indeterminate;
+        if (e.Parameter is Direction)
+        {
+            direction = (Direction)e.Parameter;
+        }
+
+        eventFirer(cell, direction);
+    }
+
+    private void HandleTraverseForward(object sender, ExecutedRoutedEventArgs e)
+    {
+        EquationControl cell = FindCellFromDecendent(e.Source as FrameworkElement);
+        if (cell == null)
+        {
+            return;
+        }
+
+        if (OnTraverseForward != null)
+        {
+            OnTraverseForward(cell);
+        }
+    }
+
+    private void HandleBackwardsTraverse(object sender, ExecutedRoutedEventArgs e)
+    {
+        EquationControl cell = FindCellFromDecendent(e.Source as FrameworkElement);
+        if (cell == null)
+        {
+            return;
+        }
+
+        if (OnTraverseBackward != null)
+        {
+            OnTraverseBackward(cell);
+        }
+    }
 
     private void BackwardsTraverseCanExecute(object sender, CanExecuteRoutedEventArgs e)
     {
@@ -540,7 +628,27 @@ internal partial class SpecTableView
         cell.SetValue(IsSpecTableCellVisibleProperty, true);
     }
 
-    private void UpdateAdornerLocationToSelectedCells() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void UpdateAdornerLocationToSelectedCells()
+    {
+        if (!SelectedCells.HasValue)
+        {
+            return;
+        }
+
+        int first = SelectedCells.Value.First;
+        int second = SelectedCells.Value.Second;
+        RowColumnHelper rowColumnHelper = new RowColumnHelper(Columns);
+        double right = Math.Max(_layoutManager.GetMaxRightFromColumn(rowColumnHelper.ColIndexFromCellIndex(first), first, second), _layoutManager.GetMaxRightFromColumn(rowColumnHelper.ColIndexFromCellIndex(second), first, second));
+        double left = Math.Min(_layoutManager.GetMinLeftFromColumn(rowColumnHelper.ColIndexFromCellIndex(first), first, second), _layoutManager.GetMinLeftFromColumn(rowColumnHelper.ColIndexFromCellIndex(second), first, second));
+        double bottom = Math.Max(_layoutManager.GetMaxBottomFromRow(rowColumnHelper.RowIndexFromCellIndex(first), first, second), _layoutManager.GetMaxBottomFromRow(rowColumnHelper.RowIndexFromCellIndex(second), first, second));
+        double top = Math.Min(_layoutManager.GetMinTopFromRow(rowColumnHelper.RowIndexFromCellIndex(first), first, second), _layoutManager.GetMinTopFromRow(rowColumnHelper.RowIndexFromCellIndex(second), first, second));
+        if (_overtypeAdorner == null)
+        {
+            CreateOvertypeAdorner();
+        }
+
+        _overtypeAdorner.UpdateAdornerLocation(new Point(left, top), new Point(right, bottom));
+    }
 
     private void CreateOvertypeAdorner()
     {
@@ -561,7 +669,22 @@ internal partial class SpecTableView
         LostFocus += SpecTableViewLostFocus;
     }
 
-    public void ClearOvertypeAdorner() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void ClearOvertypeAdorner()
+    {
+        _selectedCells = null;
+        if (_overtypeAdorner != null)
+        {
+            LostFocus -= SpecTableViewLostFocus;
+            AdornerLayer adornerLayer = AdornerLayer.GetAdornerLayer(this);
+            if (adornerLayer != null)
+            {
+                adornerLayer.Remove(_overtypeAdorner);
+            }
+
+            _overtypeAdorner = null;
+            Focusable = false;
+        }
+    }
 
     public void ClearSelection()
     {
@@ -646,7 +769,31 @@ internal partial class SpecTableView
         currentCellIndex = _layoutManager.CellIndexFromPoint(currentCellIndexPoint);
     }
 
-    public void SetDeserializedMathFormatData(IEquationControl equation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetDeserializedMathFormatData(IEquationControl equation)
+    {
+        if (equation == null)
+        {
+            return;
+        }
+
+        if (DeserializeLabeledIdFormat != null)
+        {
+            equation.DeserializeLabeledIdFormat = DeserializeLabeledIdFormat;
+        }
+
+        if (DeserializeMathFormat != null)
+        {
+            equation.DeserializeMathFormat = DeserializeMathFormat;
+        }
+    }
+
+    public MathFormatDobjController MathFormat { get; private set; }
+
+    public IDictionary<IdLabels, ExtendedFont> DeserializeLabeledIdFormat { get; set; }
+
+    public IMathFormat DeserializeMathFormat { get; set; }
+
+    public event PropertyChangedEventHandler PropertyChanged;
 
     internal EquationControl GetCellAt(int row, int column)
     {

@@ -68,4 +68,109 @@ public partial class RangedPrefixLayoutManager
         _childItems[2].Rect.Location = p8;
         _baseline = OperatorSymbolRect.Top + _operatorPartItems[0].TextBaselineOffset;
     }
+
+    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
+    {
+        for (int i = 0; i < _childItems.Length; i++)
+        {
+            if (_childItems[i].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.Child;
+                childIndex = i;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        for (int j = 0; j < _operatorPartItems.Length; j++)
+        {
+            if (_operatorPartItems[j].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.OperatorPart;
+                childIndex = j;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        Rect bounds = new Rect(new Point(0.0, 0.0), DesiredSize);
+        if (hitPoint.X < bounds.Left || (hitPoint.X < OperatorSymbolRect.Left && hitPoint.Y > UpperRangeBoundRect.Bottom && hitPoint.Y < LowerRangeBoundRect.Top))
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 0;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X < UpperRangeBoundRect.Left && hitPoint.Y >= UpperRangeBoundRect.Top && hitPoint.Y <= UpperRangeBoundRect.Bottom)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 1;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X < LowerRangeBoundRect.Left && hitPoint.Y >= LowerRangeBoundRect.Top && hitPoint.Y <= LowerRangeBoundRect.Bottom)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 0;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.Y < UpperRangeBoundRect.Top && hitPoint.X >= UpperRangeBoundRect.Left && hitPoint.X <= UpperRangeBoundRect.Right)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 1;
+            childSideHit = Direction.Up;
+            return;
+        }
+
+        if (hitPoint.Y > LowerRangeBoundRect.Bottom && hitPoint.X >= LowerRangeBoundRect.Left && hitPoint.X <= LowerRangeBoundRect.Right)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 0;
+            childSideHit = Direction.Down;
+            return;
+        }
+
+        if (hitPoint.X > OperatorSymbolRect.Right && hitPoint.X <= PrincipalOperandRect.Left && hitPoint.Y > UpperRangeBoundRect.Bottom && hitPoint.Y < LowerRangeBoundRect.Top)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 2;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X > PrincipalOperandRect.Right && hitPoint.Y > UpperRangeBoundRect.Bottom && hitPoint.Y < LowerRangeBoundRect.Top)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 2;
+            childSideHit = Direction.Right;
+            return;
+        }
+
+        childType = LayoutChildType.Child;
+        childIndex = 2;
+        if (hitPoint.X < PrincipalOperandRect.Left)
+        {
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X > PrincipalOperandRect.Right)
+        {
+            childSideHit = Direction.Right;
+            return;
+        }
+
+        if (hitPoint.Y < PrincipalOperandRect.Top)
+        {
+            childSideHit = Direction.Up;
+        }
+        else
+        {
+            childSideHit = Direction.Down;
+        }
+    }
 }

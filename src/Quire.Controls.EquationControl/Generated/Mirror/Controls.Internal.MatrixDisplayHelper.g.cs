@@ -11,16 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.MatrixDisplayHelper, Ptc.Controls.EquationControl")]
 internal partial class MatrixDisplayHelper
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.EquationEditor.Tree.MatrixNodeInfo _matrixNodeInfo;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.TableSize _displaySize;
-    [global::Quire.Mirror.MirrorStub]
-    public MatrixDisplayHelper(global::Quire.EquationEditor.Tree.MatrixNodeInfo matrixNodeInfo) { }
-    [global::Quire.Mirror.MirrorStub]
-    public bool ShowDownRightEllipsis(global::Quire.TableCoordinate cellPosition) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool ShowVerticalEllipsis(global::Quire.TableCoordinate cellPosition) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool ShowHorizontalEllipsis(global::Quire.TableCoordinate cellPosition) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

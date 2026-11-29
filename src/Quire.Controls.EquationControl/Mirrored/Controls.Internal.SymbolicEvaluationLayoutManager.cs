@@ -66,4 +66,101 @@ public partial class SymbolicEvaluationLayoutManager
         OperatorPartItems[0].Rect.Location = p2;
         _baseline = SymEvalSymbolRect.Top + OperatorPartItems[0].TextBaselineOffset;
     }
+
+    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
+    {
+        for (int i = 0; i < _childItems.Length; i++)
+        {
+            if (_childItems[i].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.Child;
+                childIndex = i;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        for (int j = 0; j < _operatorPartItems.Length; j++)
+        {
+            if (_operatorPartItems[j].Rect.Contains(hitPoint))
+            {
+                childType = LayoutChildType.OperatorPart;
+                childIndex = j;
+                childSideHit = Direction.Indeterminate;
+                return;
+            }
+        }
+
+        Rect bounds = new Rect(new Point(0.0, 0.0), DesiredSize);
+        if (hitPoint.X < bounds.Left)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 0;
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X > bounds.Right)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 2;
+            childSideHit = Direction.Right;
+            return;
+        }
+
+        if (hitPoint.X >= ExpressionRect.Left && hitPoint.X <= ExpressionRect.Right)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 0;
+            childSideHit = hitPoint.Y < ExpressionRect.Top ? Direction.Up : Direction.Down;
+            return;
+        }
+
+        if (hitPoint.X >= ResultRect.Left && hitPoint.X <= ResultRect.Right)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 2;
+            childSideHit = hitPoint.Y < ResultRect.Top ? Direction.Up : Direction.Down;
+            return;
+        }
+
+        if (hitPoint.Y < KeywordsRect.Top && hitPoint.X >= KeywordsRect.Left && hitPoint.X <= KeywordsRect.Right)
+        {
+            childType = LayoutChildType.Child;
+            childIndex = 1;
+            childSideHit = Direction.Up;
+            return;
+        }
+
+        if (hitPoint.Y > SymEvalSymbolRect.Bottom && hitPoint.X >= SymEvalSymbolRect.Left && hitPoint.X <= SymEvalSymbolRect.Right)
+        {
+            childType = LayoutChildType.OperatorPart;
+            childIndex = 0;
+            childSideHit = Direction.Down;
+            return;
+        }
+
+        childType = LayoutChildType.OperatorPart;
+        childIndex = 0;
+        if (hitPoint.X < SymEvalSymbolRect.Left)
+        {
+            childSideHit = Direction.Left;
+            return;
+        }
+
+        if (hitPoint.X > SymEvalSymbolRect.Right)
+        {
+            childSideHit = Direction.Right;
+            return;
+        }
+
+        if (hitPoint.Y < SymEvalSymbolRect.Top)
+        {
+            childSideHit = Direction.Up;
+        }
+        else
+        {
+            childSideHit = Direction.Down;
+        }
+    }
 }
