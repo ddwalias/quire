@@ -2448,48 +2448,48 @@ public partial class DockSite
         m_DragWindow.FloatingSize = val.Size;
         m_DragWindow.Width = val.Width;
         m_DragWindow.Height = val.Height;
-        Point val2 = default;
+        Point grabPoint = default;
         bool flag = false;
         if (dockWindowGroup.IsFloating)
         {
             FloatingWindow floatingWindow2 = GetFloatingWindow(dockWindowGroup);
-            val2 = Mouse.GetPosition(floatingWindow2);
-            if (val2.X > floatingWindow2.Width - 8.0)
+            grabPoint = Mouse.GetPosition(floatingWindow2);
+            if (grabPoint.X > floatingWindow2.Width - 8.0)
             {
-                val2.X = Math.Round(floatingWindow2.Width / 2.0);
+                grabPoint.X = Math.Round(floatingWindow2.Width / 2.0);
             }
             if (dragSelectedTabOnly)
             {
-                val2.Y = -8.0;
-                val2.X = Math.Round(floatingWindow2.Width / 2.0);
+                grabPoint.Y = -8.0;
+                grabPoint.X = Math.Round(floatingWindow2.Width / 2.0);
             }
             flag = true;
         }
         else
         {
-            val2 = Mouse.GetPosition(dockWindowGroup);
-            if (val2.X > m_DragWindow.FloatingSize.Width)
+            grabPoint = Mouse.GetPosition(dockWindowGroup);
+            if (grabPoint.X > m_DragWindow.FloatingSize.Width)
             {
-                val2.X = Math.Round(m_DragWindow.FloatingSize.Width / 2.0);
+                grabPoint.X = Math.Round(m_DragWindow.FloatingSize.Width / 2.0);
             }
             if (dragSelectedTabOnly)
             {
-                val2.Y = 8.0;
+                grabPoint.Y = 8.0;
             }
         }
-        Point val3 = dockWindowGroup.PointToScreen(val2);
+        Point screenPoint = dockWindowGroup.PointToScreen(grabPoint);
         if (flag)
         {
-            val3.Offset(-val2.X, val2.Y);
-            m_DragWindow.DisplayOffset = new Point(val2.X, -val2.Y);
+            screenPoint.Offset(-grabPoint.X, grabPoint.Y);
+            m_DragWindow.DisplayOffset = new Point(grabPoint.X, -grabPoint.Y);
         }
         else
         {
-            val3.Offset(-val2.X, -val2.Y);
-            m_DragWindow.DisplayOffset = val2;
+            screenPoint.Offset(-grabPoint.X, -grabPoint.Y);
+            m_DragWindow.DisplayOffset = grabPoint;
         }
-        m_DragWindow.Left = val3.X;
-        m_DragWindow.Top = val3.Y;
+        m_DragWindow.Left = screenPoint.X;
+        m_DragWindow.Top = screenPoint.Y;
         m_DragWindow.Show();
         m_DragDockWindowGroup = dockWindowGroup;
         m_DragSelectedTabOnly = dragSelectedTabOnly;
@@ -2566,8 +2566,8 @@ public partial class DockSite
         }
         else
         {
-            Rect val2 = m_DockHintAdorner.AllSidesRect;
-            if (val2.Width > 0.0)
+            Rect previousRect = m_DockHintAdorner.AllSidesRect;
+            if (previousRect.Width > 0.0)
             {
                 if (dragDockWindowGroup.CanDockAsDocument)
                 {
@@ -2577,7 +2577,7 @@ public partial class DockSite
                 {
                     m_DockHintAdorner.DockHintAllSides = GetDockHint(eDockHintSide.AllSides);
                 }
-                m_DockHintAdorner.AllSidesRect = val2 = default;
+                m_DockHintAdorner.AllSidesRect = previousRect = default;
             }
         }
         m_DockMouseOverElement = dockedElementAt;
@@ -3160,16 +3160,16 @@ public partial class DockSite
             BindingOperations.SetBinding(splitPanel, FrameworkElement.WidthProperty, binding2);
             splitPanel.Height = ((dw.LastAutoHideSize.Height > 0.0) ? dw.LastAutoHideSize.Height : dw.LastDockedSize.Height);
             AutoHideAdorner.SetBottom(autoHidePopup, ActualHeight - autoHidePanel2.ActualHeight);
-            double num2 = ActualHeight - autoHidePanel2.ActualHeight - splitPanel.Height;
+            double popupTop = ActualHeight - autoHidePanel2.ActualHeight - splitPanel.Height;
             if (flag)
             {
                 AutoHideAdorner.SetTop(autoHidePopup, ActualHeight - autoHidePanel2.ActualHeight);
-                doubleAnimation.To = num2;
+                doubleAnimation.To = popupTop;
                 autoHidePopup.BeginAnimation(AutoHideAdorner.TopProperty, doubleAnimation);
             }
             else
             {
-                AutoHideAdorner.SetTop(autoHidePopup, num2);
+                AutoHideAdorner.SetTop(autoHidePopup, popupTop);
             }
         }
         else if (dockFromDockWindow == Dock.Right)
@@ -3182,16 +3182,16 @@ public partial class DockSite
             BindingOperations.SetBinding(splitPanel, FrameworkElement.HeightProperty, binding4);
             splitPanel.Width = ((dw.LastAutoHideSize.Width > 0.0) ? dw.LastAutoHideSize.Width : dw.LastDockedSize.Width);
             AutoHideAdorner.SetRight(autoHidePopup, ActualWidth - autoHidePanel2.ActualHeight);
-            double num4 = ActualWidth - autoHidePanel2.ActualHeight - splitPanel.Width;
+            double popupLeft = ActualWidth - autoHidePanel2.ActualHeight - splitPanel.Width;
             if (flag)
             {
                 AutoHideAdorner.SetLeft(autoHidePopup, ActualWidth - autoHidePanel2.ActualHeight);
-                doubleAnimation.To = num4;
+                doubleAnimation.To = popupLeft;
                 autoHidePopup.BeginAnimation(AutoHideAdorner.LeftProperty, doubleAnimation);
             }
             else
             {
-                AutoHideAdorner.SetLeft(autoHidePopup, num4);
+                AutoHideAdorner.SetLeft(autoHidePopup, popupLeft);
             }
         }
         else if (dockFromDockWindow == Dock.Left)
@@ -3206,16 +3206,16 @@ public partial class DockSite
             BindingOperations.SetBinding(splitPanel, FrameworkElement.HeightProperty, binding3);
             splitPanel.Width = ((dw.LastAutoHideSize.Width > 0.0) ? dw.LastAutoHideSize.Width : dw.LastDockedSize.Width);
             AutoHideAdorner.SetLeft(autoHidePopup, autoHidePanel2.ActualHeight);
-            double num3 = autoHidePanel2.ActualHeight + splitPanel.Width;
+            double popupRight = autoHidePanel2.ActualHeight + splitPanel.Width;
             if (flag)
             {
                 AutoHideAdorner.SetRight(autoHidePopup, autoHidePanel2.ActualHeight);
-                doubleAnimation.To = num3;
+                doubleAnimation.To = popupRight;
                 autoHidePopup.BeginAnimation(AutoHideAdorner.RightProperty, doubleAnimation);
             }
             else
             {
-                AutoHideAdorner.SetRight(autoHidePopup, num3);
+                AutoHideAdorner.SetRight(autoHidePopup, popupRight);
             }
         }
         else if (dockFromDockWindow == Dock.Top)
@@ -3249,14 +3249,14 @@ public partial class DockSite
         {
             autoHidePopup.Opacity = 1.0;
         }
-        bool flag2 = false;
+        bool focused = false;
         if (dw.Content is IInputElement)
         {
-            flag2 = ((IInputElement)dw.Content).Focus();
+            focused = ((IInputElement)dw.Content).Focus();
         }
-        if (!flag2)
+        if (!focused)
         {
-            flag2 = autoHidePopup.Focus();
+            focused = autoHidePopup.Focus();
         }
     }
 }
