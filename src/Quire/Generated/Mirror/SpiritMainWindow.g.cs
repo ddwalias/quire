@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.SpiritMainWindow, MathcadPrime")]
-public partial class SpiritMainWindow : global::Fluent.RibbonWindow, global::System.ComponentModel.INotifyPropertyChanged, global::System.Windows.Markup.IComponentConnector
+public partial class SpiritMainWindow : global::Quire.DevComponents.WpfRibbon.RibbonWindow, global::System.ComponentModel.INotifyPropertyChanged, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     public SpiritMainWindow(bool isEmbedding = false, bool handleExceptions = false) { }

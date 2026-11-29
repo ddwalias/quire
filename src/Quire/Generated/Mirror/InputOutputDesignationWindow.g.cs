@@ -9,6 +9,6 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.InputOutputDesignationWindow, MathcadPrime")]
-public partial class InputOutputDesignationWindow : global::AvalonDock.Layout.LayoutAnchorable, global::System.Windows.Markup.IComponentConnector, global::System.Windows.Markup.IStyleConnector
+public partial class InputOutputDesignationWindow : global::Quire.DevComponents.WpfDock.DockWindow, global::System.Windows.Markup.IComponentConnector, global::System.Windows.Markup.IStyleConnector
 {
 }

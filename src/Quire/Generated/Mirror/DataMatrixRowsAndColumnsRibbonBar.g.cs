@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.DataMatrixRowsAndColumnsRibbonBar, MathcadPrime")]
-public partial class DataMatrixRowsAndColumnsRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
+public partial class DataMatrixRowsAndColumnsRibbonBar : global::Quire.DevComponents.WpfRibbon.RibbonBar, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     public DataMatrixRowsAndColumnsRibbonBar() { }

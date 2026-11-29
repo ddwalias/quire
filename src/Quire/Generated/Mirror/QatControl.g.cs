@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.QatControl, MathcadPrime")]
-public partial class QatControl : global::Fluent.QuickAccessToolBar, global::System.Windows.Markup.IComponentConnector
+public partial class QatControl : global::Quire.DevComponents.WpfRibbon.Qat, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     public QatControl() { }

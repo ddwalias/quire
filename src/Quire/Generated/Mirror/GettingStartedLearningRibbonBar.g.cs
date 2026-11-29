@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.GettingStartedLearningRibbonBar, MathcadPrime")]
-public partial class GettingStartedLearningRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
+public partial class GettingStartedLearningRibbonBar : global::Quire.DevComponents.WpfRibbon.RibbonBar, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     private bool _contentLoaded;

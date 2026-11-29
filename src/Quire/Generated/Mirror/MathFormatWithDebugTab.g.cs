@@ -9,6 +9,6 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.MathFormatWithDebugTab, MathcadPrime")]
-public partial class MathFormatWithDebugTab : global::Fluent.RibbonTabItem, global::System.Windows.Markup.IComponentConnector
+public partial class MathFormatWithDebugTab : global::Quire.DevComponents.WpfRibbon.RibbonTab, global::System.Windows.Markup.IComponentConnector
 {
 }

@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.ApplicationMenuControl, MathcadPrime")]
-public partial class ApplicationMenuControl : global::Fluent.ApplicationMenu, global::System.Windows.Markup.IComponentConnector
+public partial class ApplicationMenuControl : global::Quire.DevComponents.WpfRibbon.ApplicationMenu, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     public ApplicationMenuControl() { }

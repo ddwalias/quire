@@ -9,12 +9,12 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.LabelDropDown, MathcadPrime")]
-public partial class LabelDropDown : global::Fluent.DropDownButton, global::System.Windows.Markup.IComponentConnector
+public partial class LabelDropDown : global::Quire.DevComponents.WpfRibbon.ButtonDropDown, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     public LabelDropDown() { }
     [global::Quire.Mirror.MirrorStub]
     private void UpdateDropdownHeader() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    private global::Fluent.Button FindCheckedMenuItem() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.DevComponents.WpfRibbon.ButtonEx FindCheckedMenuItem() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

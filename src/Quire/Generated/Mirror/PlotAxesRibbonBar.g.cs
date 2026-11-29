@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.PlotAxesRibbonBar, MathcadPrime")]
-public partial class PlotAxesRibbonBar : global::Fluent.RibbonGroupBox, global::System.Windows.Markup.IComponentConnector
+public partial class PlotAxesRibbonBar : global::Quire.DevComponents.WpfRibbon.RibbonBar, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     public PlotAxesRibbonBar() { }

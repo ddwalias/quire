@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
-using Fluent;
+
 using Quire.Controls.Core;
 using Quire.Controls.Plots.Plot3D.ViewModel;
 
@@ -15,10 +15,10 @@ namespace Quire.Controls.Plots.Plot3D.View;
 public partial class CameraControlWidget : VisualAdorner, IComponentConnector
 {
     internal StackPanel _buttonsPanel;
-    internal global::Fluent.Button Spin;
-    internal global::Fluent.Button Pan;
-    internal global::Fluent.Button Zoom;
-    internal global::Fluent.Button ResetView;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx Spin;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx Pan;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx Zoom;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonEx ResetView;
     private bool _contentLoaded;
 
     public CameraControlWidget(UIElement adornedElement, PlotViewModel3D viewModel)

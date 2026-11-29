@@ -1646,10 +1646,7 @@ public partial class SpiritMainWindow
     [global::Quire.Mirror.MirrorStub]
     private void HandleShowSaveAsError(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool CloseDocument(global::Quire.Controls.Core.IEngineeringDocument doc, bool forceClose = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    // compile-order placeholder; replaced when DevComponents.WpfDock lands
-    [global::Quire.Mirror.MirrorStub]
     private void RemoveTabAndDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void RemoveTabAndDocument(global::AvalonDock.Layout.LayoutAnchorable dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleNewDocument(
 
         object sender,
@@ -3685,13 +3682,13 @@ public partial class SpiritMainWindow
     internal int GetIndexOfTabForDocument(global::Quire.Controls.Core.IEngineeringDocument doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
-    internal static global::AvalonDock.Layout.LayoutAnchorable GetTabForDocument(
+    internal static global::Quire.DevComponents.WpfDock.DockWindow GetTabForDocument(
 
         global::Quire.Controls.Core.IEngineeringDocument document)
 
     {
 
-        return global::Quire.Wpf.WpfUtils.FindLogicalAncestor<global::AvalonDock.Layout.LayoutAnchorable>(
+        return global::Quire.Wpf.WpfUtils.FindLogicalAncestor<global::Quire.DevComponents.WpfDock.DockWindow>(
 
             (global::System.Windows.DependencyObject)(document is global::System.Windows.DependencyObject
 
@@ -3700,12 +3697,9 @@ public partial class SpiritMainWindow
                 : null));
 
     }
-    // compile-order placeholder; replaced when DevComponents.WpfDock lands
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(global::Quire.DevComponents.WpfDock.DockWindow dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(
 
-        global::AvalonDock.Layout.LayoutAnchorable dockWindow)
+        global::Quire.DevComponents.WpfDock.DockWindow dockWindow)
 
     {
 
@@ -3777,10 +3771,7 @@ public partial class SpiritMainWindow
     {
 
     }
-    // compile-order placeholder; replaced when DevComponents.WpfDock lands
-    [global::Quire.Mirror.MirrorStub]
     private void SetTabHeaderBindingForNewDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void SetTabHeaderBindingForNewDocument(global::AvalonDock.Layout.LayoutAnchorable dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private string GetUntitledHeader(bool incrementIndex)
 
     {
@@ -4543,11 +4534,11 @@ public partial class SpiritMainWindow
     internal global::System.Windows.Shapes.Ellipse CalcIndicator;
     internal global::System.Windows.Controls.TextBlock AutoCalcIndicator;
     internal global::Quire.FindControl FindBar;
-    internal global::Fluent.DropDownButton _pageModeCheckButton;
-    internal global::Fluent.DropDownButton _draftModeCheckButton;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown _pageModeCheckButton;
+    internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown _draftModeCheckButton;
     private global::Quire.Zoom _zoomControl;
     internal global::System.Windows.Controls.DockPanel EngineNotificationBar;
-    internal global::AvalonDock.DockingManager appDock;
+    internal global::Quire.DevComponents.WpfDock.DockSite appDock;
     private global::Quire.DevComponents.WpfDock.IDockWindowGroup _mainDockWindowGroup;
     private bool _contentLoaded;
     // Nested types follow the other members in the Mathcad member table.

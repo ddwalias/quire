@@ -9,7 +9,7 @@
 namespace Quire.Controls;
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.DimensionSelectorButton, Ptc.Controls")]
-public partial class DimensionSelectorButton : global::Fluent.DropDownButton, global::Quire.Controls.IDimensionSelectorView
+public partial class DimensionSelectorButton : global::Quire.DevComponents.WpfRibbon.ButtonDropDown, global::Quire.Controls.IDimensionSelectorView
 {
     [global::Quire.Mirror.MirrorStub]
     public DimensionSelectorButton() { }

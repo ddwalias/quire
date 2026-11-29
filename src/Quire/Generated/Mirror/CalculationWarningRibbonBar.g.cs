@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.CalculationWarningRibbonBar, MathcadPrime")]
-public partial class CalculationWarningRibbonBar : global::Fluent.RibbonGroupBox, global::System.ComponentModel.INotifyPropertyChanged, global::System.Windows.Markup.IComponentConnector
+public partial class CalculationWarningRibbonBar : global::Quire.DevComponents.WpfRibbon.RibbonBar, global::System.ComponentModel.INotifyPropertyChanged, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     public static readonly global::System.Windows.DependencyProperty WarningsTypesFilterProperty;

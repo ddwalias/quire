@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.FunctionBrowserWindow, MathcadPrime")]
-public partial class FunctionBrowserWindow : global::AvalonDock.Layout.LayoutAnchorable, global::System.Windows.Markup.IComponentConnector
+public partial class FunctionBrowserWindow : global::Quire.DevComponents.WpfDock.DockWindow, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     internal global::Quire.FunctionBrowser FunctionBrowser;

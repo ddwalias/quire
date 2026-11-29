@@ -9,7 +9,7 @@
 namespace Quire;
 
 [global::Quire.Mirror.MirrorOf("Spirit.DropDownSelectorItem, MathcadPrime")]
-public partial class DropDownSelectorItem : global::Fluent.Button, global::Quire.IDropDownSelectorItem, global::System.Windows.Markup.IComponentConnector
+public partial class DropDownSelectorItem : global::Quire.DevComponents.WpfRibbon.ButtonEx, global::Quire.IDropDownSelectorItem, global::System.Windows.Markup.IComponentConnector
 {
     [global::Quire.Mirror.MirrorStub]
     public static readonly global::System.Windows.DependencyProperty ValueProperty;
