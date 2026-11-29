@@ -58,8 +58,7 @@ namespace Quire::PtcOleInterop
             {
                 if (forceRun)
                 {
-                    auto run = reinterpret_cast<int(__cdecl*)(POleSite*)>(site->vtable[48]);
-                    run(site);
+                    reinterpret_cast<int(__cdecl*)(POleSite*)>(site->vtable[48])(site);
                 }
 
                 IOleObject* oleObjectPointer = nullptr;
@@ -88,10 +87,7 @@ namespace Quire::PtcOleInterop
         POleSite* _pSite;
 
     public:
-        PSiteDestructor(POleSite* site) : _pSite(site)
-        {
-            Object::Object();
-        }
+        PSiteDestructor(POleSite* site) : Object(), _pSite(site) {}
 
         void Release()
         {
@@ -108,6 +104,9 @@ namespace Quire::PtcOleInterop
                 _pSite = nullptr;
             }
             catch (Exception^)
+            {
+            }
+            catch (...)
             {
             }
         }
