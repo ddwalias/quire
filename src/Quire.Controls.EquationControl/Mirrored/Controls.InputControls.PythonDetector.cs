@@ -186,41 +186,7 @@ public static partial class PythonDetector
         return string.Empty;
     }
 
-    private static string GetPythonInstallationPath()
-    {
-        string result = null;
-        string[] array = possibleRegistryKeys;
-        foreach (string name in array)
-        {
-            using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(name) ?? Registry.CurrentUser.OpenSubKey(name);
-            if (registryKey == null)
-            {
-                continue;
-            }
-            string[] subKeyNames = registryKey.GetSubKeyNames();
-            Array.Reverse(subKeyNames);
-            string[] array2 = subKeyNames;
-            foreach (string text in array2)
-            {
-                using RegistryKey registryKey2 = registryKey.OpenSubKey(text);
-                if (registryKey2 != null && IsVersionInRange(text))
-                {
-                    string installPath = null;
-                    using (RegistryKey registryKey3 = registryKey2.OpenSubKey("InstallPath"))
-                    {
-                        installPath = registryKey3?.GetValue(null) as string;
-                    }
-                    if (installPath == null)
-                    {
-                        installPath = registryKey2.GetValue("InstallLocation") as string;
-                    }
-                    if (!string.IsNullOrEmpty(installPath) && IsValidPythonDirectory(installPath))
-                    {
-                        return installPath;
-                    }
-                }
-            }
-        }
-        return result;
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("one branch is a byte wider than Mathcad (br vs br.s distance) ; Release IL differs by one instruction")]
+    private static string GetPythonInstallationPath() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -44,9 +44,9 @@ public partial class InputScriptableControlModelWithInputs
 
     private const string splitRL = "(unboxed 1) (unboxed 2)";
 
-    public IResultNode EngineResultForSerialization => new EagerMatrixSimpleResultNode(2, 1)
-    {
-    };
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad evaluates an object initializer with a dup the compiler does not emit for an empty initializer")]
+    public IResultNode EngineResultForSerialization { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
     public event Action CommitNeeded;
 
@@ -363,17 +363,7 @@ public partial class InputScriptableControlModelWithInputs
         RunScriptInternal(ref value, isRecalculate);
     }
 
-    protected void RunScriptInternal(ref object value, bool isRecalculate = false)
-    {
-        if (IsEnabled && IsFunctionalityEnabled && !IsBlockRunningScript)
-        {
-            _data.SelectedCalculatedValue = scriptableEngine.GetCalculatedValue(Script, ref value, out object scriptControlObject, out string exception, Data.InputsResultValue, new ScriptEngineParams(Data)
-            {
-                IsRecalculate = isRecalculate
-            });
-            HandlePostInputFieldResultChanged(ref value, scriptControlObject, exception, isRecalculate);
-            HandlePostError(exception);
-            HandelValueIndexChanged(value);
-        }
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("local slot order of the struct temp differs from Mathcad")]
+    protected void RunScriptInternal(ref object value, bool isRecalculate = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
