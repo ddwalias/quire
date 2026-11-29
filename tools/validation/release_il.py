@@ -1242,8 +1242,9 @@ def check(base, projects, results, types=(), methods=(), dotnet='dotnet', timeou
             identities = lambda data: {m['original']['assembly']: (m['original']['sha256'], m['original']['mvid'])
                                        for m in data['methods'] if m.get('original')}
             old_id, new_id = identities(before), identities(after)
-            # A .vcxproj candidate may pair nothing with the C# base's original; its methods then fail on their own.
-            if any((vcxproj is None or name in new_id) and new_id.get(name) != identity for name, identity in old_id.items()):
+            # A candidate may stop pairing anything with an original (a .vcxproj, or stubs that moved to a project outside
+            # the scan); its methods then fail on their own. Only an original both scans read must be the same artifact.
+            if any(name in new_id and new_id[name] != identity for name, identity in old_id.items()):
                 raise RuntimeError('Mathcad reference identity changed between scans')
             # A project either registry names is judged by the generated rule (every method pairs and matches, with no
             # unfinished members): the base's, so a candidate cannot leave the rule, and the candidate's, so a project
