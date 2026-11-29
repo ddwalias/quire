@@ -1482,11 +1482,39 @@ public partial class SpiritMainWindow
     }
     [global::Quire.Mirror.MirrorStub]
     private global::System.Predicate<global::Quire.Controls.Core.IEngineeringDocument> GetFilterForCloseTabsEnum(global::Quire.CloseTabCommandEnum commandEnum) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleMoveTab(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleMoveTab(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        global::Quire.Direction direction;
+        object parameter = e.Parameter;
+        if (parameter is global::Quire.Direction)
+        {
+            direction = (global::Quire.Direction)parameter;
+            if ((uint)direction <= 1u)
+            {
+                global::Quire.DevComponents.WpfDock.DockWindow tabForDocument = GetTabForDocument(ActiveDocument);
+                int index = direction == global::Quire.Direction.Left ? 0 : MainDockWindowGroup.WindowsCount - 1;
+                global::Quire.Controls.Core.IEngineeringDocument documentForTab = GetDocumentForTab(tabForDocument);
+                if (global::Quire.DebugTools.DevAssert(tabForDocument != null && index >= 0 && documentForTab != null, null).Failed)
+                {
+                    return;
+                }
+
+                MainDockWindowGroup.MoveCurrentTabToIndex(index);
+                global::Quire.DebugTools.DevAssert(OpenDocumentsList.Remove(documentForTab), null);
+                OpenDocumentsList.Insert(index, documentForTab);
+            }
+            else
+            {
+                global::Quire.DebugTools.FailAssertion(null, global::System.Array.Empty<object>());
+            }
+        }
+    }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfDock.IDockWindowGroup MainDockWindowGroup => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void CanExecuteMoveTabCommand(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.DevComponents.WpfDock.IDockWindowGroup MainDockWindowGroup => _mainDockWindowGroup;
+    private void CanExecuteMoveTabCommand(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        e.CanExecute = MainDockWindowGroup.WindowsCount > 1;
+    }
     internal bool HandleCloseEngineeringDocument(global::Quire.Controls.Core.IEngineeringDocument doc)
 
     {
@@ -1539,9 +1567,46 @@ public partial class SpiritMainWindow
         }
 
     }
-    private void OpenWorksheetInputOutputWindow() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void HandleDockWindowClosedEvent(object sender, global::System.EventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void AddHandlersForWorksheetInputOutputWindowEvents() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void OpenWorksheetInputOutputWindow()
+    {
+        if (WorksheetInputOutputWindow == null)
+        {
+            WorksheetInputOutputWindow = new global::Quire.InputOutputDesignationWindow();
+            SetBindingForWorksheetInputOutputWindowProperties();
+            AddHandlersForWorksheetInputOutputWindowEvents();
+        }
+
+        if (WorksheetInputOutputWindow.IsAutoHide)
+        {
+            if (!WorksheetInputOutputWindow.AutoHideOpen)
+            {
+                WorksheetInputOutputWindow.AutoHideOpen = true;
+            }
+        }
+        else if (!WorksheetInputOutputWindow.IsLoaded)
+        {
+            appDock.FloatWindow(WorksheetInputOutputWindow);
+            WorksheetInputOutputWindow.OpenWindow(HelpCommandBinding);
+        }
+        else if (!WorksheetInputOutputWindow.IsFocused)
+        {
+            WorksheetInputOutputWindow.SetFocus();
+        }
+    }
+
+    private void HandleDockWindowClosedEvent(object sender, global::System.EventArgs args)
+    {
+        if (sender is global::Quire.DevComponents.WpfDock.DockWindow)
+        {
+            appDock.Detach((global::Quire.DevComponents.WpfDock.DockWindow)sender);
+        }
+    }
+
+    private void AddHandlersForWorksheetInputOutputWindowEvents()
+    {
+        WorksheetInputOutputWindow.Closed += HandleDockWindowClosedEvent;
+        appDock.AfterDocked += WorksheetInputOutputWindow.HandleAfterDockedEvent;
+    }
     private void SetBindingForWorksheetInputOutputWindowProperties()
 
     {
@@ -1667,7 +1732,22 @@ public partial class SpiritMainWindow
     [global::Quire.Mirror.MirrorStub]
     private void HandleShowSaveAsError(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool CloseDocument(global::Quire.Controls.Core.IEngineeringDocument doc, bool forceClose = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void RemoveTabAndDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void RemoveTabAndDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWindow)
+    {
+        if (dockWindow.Content is global::Quire.Controls.ScrollViewerGrid scrollViewerGrid)
+        {
+            scrollViewerGrid.StopUpdates();
+        }
+        else
+        {
+            global::Quire.DebugTools.FailAssertion("ScrollViewerGrid is null.");
+        }
+
+        global::Quire.Controls.Core.IEngineeringDocument documentForTab = GetDocumentForTab(dockWindow);
+        documentForTab.Dispose();
+        MainDockWindowGroup.RemoveDockWindow(dockWindow);
+        global::Quire.DebugTools.DevAssert(OpenDocumentsList.Remove(documentForTab), null);
+    }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
     private void HandleNewDocument(
@@ -3699,12 +3779,78 @@ public partial class SpiritMainWindow
         return null;
 
     }
-    private global::Quire.Controls.Core.IEngineeringDocument NewDocument(bool incrementCounter, global::Quire.Controls.Core.DocumentReadonlyOptions readonlyOptions, bool isTemplate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void ReplaceActiveTabWithDocument(global::Quire.Controls.EngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void ActiveTabChanged(object sender, global::System.Windows.Controls.SelectionChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    internal int GetIndexOfTabForDocument(global::Quire.Controls.Core.IEngineeringDocument doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.Core.IEngineeringDocument NewDocument(bool incrementCounter, global::Quire.Controls.Core.DocumentReadonlyOptions readonlyOptions, bool isTemplate)
+    {
+        global::Quire.Controls.EngineeringDocument document = new global::Quire.Controls.EngineeringDocument(readonlyOptions)
+        {
+            Zoom = global::Quire.Properties.Settings.Default.Zoom,
+            IsDocumentATemplate = isTemplate
+        };
+        document.HelpServerPath = _helpManager.HelpServerPath;
+        if (MainDockWindowGroup.WindowsCount == 0 || UseDocumentTabs)
+        {
+            CreateNewTabWithDocument(document, incrementCounter);
+        }
+        else
+        {
+            ReplaceActiveTabWithDocument(document, incrementCounter);
+        }
+
+        OpenDocumentsList.Add(document);
+        ActiveDocument = document;
+        InitializeDocument(document);
+        document.IsDirty = false;
+        return document;
+    }
+
+    private void ReplaceActiveTabWithDocument(global::Quire.Controls.EngineeringDocument newDoc, bool incrementCounter)
+    {
+        global::Quire.Controls.Core.IEngineeringDocument activeDocument = ActiveDocument;
+        global::Quire.DebugTools.DevAssert(OpenDocumentsList.Remove(activeDocument), null);
+        try
+        {
+            activeDocument.Dispose();
+            global::Quire.DevComponents.WpfDock.DockWindow selectedWindow = MainDockWindowGroup.SelectedWindow;
+            (selectedWindow.Content as global::Quire.Controls.ScrollViewerGrid).UpdateEngineeringDocument(newDoc);
+            SetTabHeaderBindingForNewDocument(selectedWindow, newDoc, incrementCounter);
+        }
+        catch (global::System.Exception exception)
+        {
+            global::Quire.DebugTools.DevAssert(false, exception.Message);
+        }
+    }
+
+    private void ActiveTabChanged(object sender, global::System.Windows.Controls.SelectionChangedEventArgs args)
+    {
+        if (args.OriginalSource != MainDockWindowGroup)
+        {
+            return;
+        }
+
+        {
+            global::Quire.DebugTools.DevAssert(args.RemovedItems.Count == 1, null);
+            global::Quire.DebugTools.DevAssert(args.AddedItems.Count == 1, null);
+            global::Quire.DevComponents.WpfDock.DockWindow dockWindow = args.RemovedItems[0] as global::Quire.DevComponents.WpfDock.DockWindow;
+            global::Quire.DebugTools.DevAssert(dockWindow != null, null);
+            global::Quire.Controls.Core.IEngineeringDocument documentForTab = GetDocumentForTab(args.AddedItems[0] as global::Quire.DevComponents.WpfDock.DockWindow);
+            global::Quire.DebugTools.DevAssert(documentForTab != null, null);
+            if (ActiveDocument != documentForTab)
+            {
+                global::Quire.DebugTools.DevAssert(GetDocumentForTab(dockWindow).Equals(ActiveDocument), null);
+                global::Quire.DebugTools.DevAssert(OpenDocumentsList.Contains(documentForTab), null);
+                ActiveDocument = documentForTab;
+            }
+
+            bool binOctHexMode = ActiveDocument.DocCalculationOptions.BinOctHexMode;
+            global::Quire.EquationEditor.Tree.DefaultDescriptorTable.Default["NUMERIC"].BinOctHexModeOn = binOctHexMode;
+        }
+    }
+
+    internal int GetIndexOfTabForDocument(global::Quire.Controls.Core.IEngineeringDocument doc)
+    {
+        return MainDockWindowGroup.GetTabIndexForWindow(GetTabForDocument(doc));
+    }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
-    [global::Quire.Mirror.MirrorStub]
     internal static global::Quire.DevComponents.WpfDock.DockWindow GetTabForDocument(
 
         global::Quire.Controls.Core.IEngineeringDocument document)
@@ -3721,8 +3867,15 @@ public partial class SpiritMainWindow
 
     }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(global::Quire.DevComponents.WpfDock.DockWindow dockWindow) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static global::Quire.Controls.Core.IEngineeringDocument GetDocumentForTab(global::Quire.DevComponents.WpfDock.DockWindow dockWindow)
+    {
+        if (dockWindow != null && dockWindow.Content is global::Quire.Controls.ScrollViewerGrid scrollViewerGrid)
+        {
+            return scrollViewerGrid.EngineeringDocumentInstance;
+        }
+
+        return null;
+    }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
     public static string GetApplicationFullWindowTitle(global::Quire.License.LicenseType licenseType, global::System.Windows.FrameworkElement resourcesElement, string titleText)
     {
@@ -3738,7 +3891,25 @@ public partial class SpiritMainWindow
         }
         return applicationFullName;
     }
-    private void CreateNewTabWithDocument(global::Quire.Controls.EngineeringDocument content, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void CreateNewTabWithDocument(global::Quire.Controls.EngineeringDocument content, bool incrementCounter)
+    {
+        global::Quire.Controls.ScrollViewerGrid content2 = new global::Quire.Controls.ScrollViewerGrid(content);
+        global::Quire.DevComponents.WpfDock.DockWindow dockWindow = new global::Quire.DevComponents.WpfDock.DockWindow
+        {
+            Content = content2,
+            CanDockAsDocument = true,
+            CanFloat = false,
+            CanTearOff = false
+        };
+        dockWindow.SetResourceReference(global::System.Windows.FrameworkElement.StyleProperty, "DockWindowStyle");
+        SetTabHeaderBindingForNewDocument(dockWindow, content, incrementCounter);
+        if (!content.DocumentTabIcon.IsNullOrEmpty())
+        {
+            dockWindow.ImageSource = content.DocumentTabIcon;
+        }
+
+        MainDockWindowGroup.AddDockWindow(dockWindow);
+    }
     private void LaunchCustomMarginsDialog(
 
         object sender,
@@ -3790,7 +3961,23 @@ public partial class SpiritMainWindow
     {
 
     }
-    private void SetTabHeaderBindingForNewDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void SetTabHeaderBindingForNewDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWin, global::Quire.Controls.Core.IEngineeringDocument newDoc, bool incrementCounter)
+    {
+        newDoc.DocumentName = GetUntitledHeader(incrementCounter);
+        global::System.Windows.Data.Binding binding = new global::System.Windows.Data.Binding
+        {
+            Source = newDoc,
+            Mode = global::System.Windows.Data.BindingMode.OneWay,
+            Path = new global::System.Windows.PropertyPath("DisplayDocumentName"),
+            Converter = new global::Quire.DocNameToTabHeaderConverter(),
+            ConverterParameter = newDoc
+        };
+        global::System.Windows.Data.BindingOperations.SetBinding(
+            (global::System.Windows.DependencyObject)dockWin,
+            global::System.Windows.Controls.HeaderedContentControl.HeaderProperty,
+            binding);
+        dockWin.DataContext = newDoc;
+    }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
     [global::Quire.Mirror.MirrorStub]
     private string GetUntitledHeader(bool incrementIndex)
@@ -4577,7 +4764,7 @@ public partial class SpiritMainWindow
     internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown _draftModeCheckButton;
     internal global::System.Windows.Controls.DockPanel EngineNotificationBar;
     internal global::Quire.DevComponents.WpfDock.DockSite appDock;
-    private global::Quire.DevComponents.WpfDock.IDockWindowGroup _mainDockWindowGroup;
+    private global::Quire.DevComponents.WpfDock.DockWindowGroup _mainDockWindowGroup;
     private bool _contentLoaded;
     // Nested types follow the other members in the Mathcad member table.
     [global::Quire.Mirror.MirrorOf("Spirit.SpiritMainWindow+PropertyNames, MathcadPrime")]
