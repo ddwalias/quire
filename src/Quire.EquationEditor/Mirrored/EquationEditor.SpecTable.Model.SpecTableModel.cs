@@ -968,6 +968,38 @@ public partial class SpecTableModel
 
     partial class d_
     {
+        public string Name => "Delete Spec Table Column";
+
+        public d_(SpecTableModel model, int selectedRow, int columnIndex)
+        {
+            a = model;
+            b = selectedRow < 0 ? 0 : selectedRow;
+            c = columnIndex;
+        }
+
+        // Mathcad emits .initlocals False for the value-type foreach enumerator.
+        [global::System.Runtime.CompilerServices.SkipLocalsInit]
+        public bool Do()
+        {
+            d = a.GetColumn(c);
+            a.a(c);
+            a.c(c, b);
+            return true;
+        }
+
+        public void Undo()
+        {
+            a.b__.Insert(c, d);
+            foreach (IEquationModel equationModel in d)
+            {
+                a.d(equationModel);
+            }
+
+            a.f(d);
+            a.d(d);
+            a.f(b, c);
+        }
+
         [MirrorVerified("Release IL")]
         public void Redo() => Do();
     }

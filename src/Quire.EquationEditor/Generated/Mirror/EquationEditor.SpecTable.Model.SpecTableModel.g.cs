@@ -112,14 +112,6 @@ public partial class SpecTableModel : global::Quire.EquationEditor.SpecTable.ISp
         private readonly int c;
         [global::Quire.Mirror.MirrorStub]
         private global::Quire.EquationEditor.SpecTable.Model.ISpecTableColumn d;
-        [global::Quire.Mirror.MirrorStub]
-        public string Name { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public d_(global::Quire.EquationEditor.SpecTable.Model.SpecTableModel A_0, int A_1, int A_2) { }
-        [global::Quire.Mirror.MirrorStub]
-        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Undo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.SpecTable.Model.SpecTableModel+e, Ptc.EquationEditor")]
