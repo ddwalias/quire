@@ -1,3 +1,7 @@
+using System.Linq;
+using System.Threading;
+using System.Timers;
+using Quire.EngNotebook.Automation;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -654,4 +658,122 @@ public partial class CMathcadPrimeApplication
         UnsubscribesApplicationEvents();
         _subscribedEvents2?.Clear();
     }
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal or shape differs from Mathcad (see IL diff); kept as a stub")]
+    private void SubscribesApplicationEvents() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal or shape differs from Mathcad (see IL diff); kept as a stub")]
+    private void UnsubscribesApplicationEvents() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal or shape differs from Mathcad (see IL diff); kept as a stub")]
+    private void OnPingClient(object sender, ElapsedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal or shape differs from Mathcad (see IL diff); kept as a stub")]
+    public void Quit(SaveOption saveOptionArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal or shape differs from Mathcad (see IL diff); kept as a stub")]
+    private bool DoTryToCloseMathcadPrime(SaveOption saveOption) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal or shape differs from Mathcad (see IL diff); kept as a stub")]
+    public IMathcadPrimeWorksheet Open(string documentPathArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private IMathcadPrimeWorksheet DoOpen(string documentPath, IMathcadPrimeWorksheetReadonlyOptions readonlyOptions)
+    {
+        try
+        {
+            MathcadPrimeComServerManager.Instance.DisableMessageBoxManager(_isUiInteractiveModeDisabled);
+            DocumentReadonlyOptions documentReadonlyOptions = ((readonlyOptions == null) ? null : ((IConvertableToDocumentReadonlyOptions)readonlyOptions).ConvertToDocumentReadonlyOptions());
+            if (string.IsNullOrEmpty(documentPath))
+            {
+                if (documentReadonlyOptions == null)
+                {
+                    AppCommands.NewEngineeringDocument.Execute(true, MathcadPrimeComServerManager.Instance.PrimeWindow);
+                }
+                else
+                {
+                    AppCommands.NewEngineeringDocument.Execute(documentReadonlyOptions, MathcadPrimeComServerManager.Instance.PrimeWindow);
+                }
+            }
+            else if (documentReadonlyOptions == null)
+            {
+                AppCommands.OpenEngineeringDocument.Execute(documentPath, MathcadPrimeComServerManager.Instance.PrimeWindow);
+            }
+            else
+            {
+                AppCommands.OpenEngineeringDocument.Execute(new OpenEngineeringDocumentParameter
+                {
+                    ReadonlyOptions = documentReadonlyOptions,
+                    FilePath = documentPath
+                }, MathcadPrimeComServerManager.Instance.PrimeWindow);
+            }
+            IEngineeringDocument openedDocument = GetOpenedDocument(documentPath);
+            if (openedDocument == null)
+            {
+                string text = SpiritMainWindow.Addons.CallAddonsToGetResolvedFileNameForOpen(documentPath);
+                if (!string.IsNullOrEmpty(text) && !text.Equals(documentPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    openedDocument = GetOpenedDocument(text);
+                }
+            }
+            if (openedDocument != null)
+            {
+                return new CMathcadPrimeWorksheet(openedDocument, _isUiInteractiveModeDisabled, isComClientControlled: true);
+            }
+        }
+        catch
+        {
+        }
+        finally
+        {
+            MathcadPrimeComServerManager.Instance.EnableMessageBoxManager(_isUiInteractiveModeDisabled);
+        }
+        return null;
+    }
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("closure ordinal or shape differs from Mathcad (see IL diff); kept as a stub")]
+    public void CloseAll(SaveOption saveOptionArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public IMathcadPrimeWorksheet3 OpenEx(string documentPathArg, IMathcadPrimeWorksheetReadonlyOptions optionsArg)
+    {
+        try
+        {
+            DelegateFunction0<IMathcadPrimeWorksheet> methodDelegate = () => DoOpen(documentPathArg, optionsArg);
+            return MathcadPrimeComServerManager.Instance.InvokeDelegate(methodDelegate, (DispatcherPriority)9) as IMathcadPrimeWorksheet3;
+        }
+        catch
+        {
+        }
+        return null;
+    }
+
+    public void UpdateInputs()
+    {
+        try
+        {
+            Delegate0 methodDelegate = () =>
+            {
+                MathcadPrimeComServerManager.Instance.PrimeWindow.UpdateInputsEngNote(MathcadPrimeComServerManager.Instance.PrimeWindow);
+            };
+            MathcadPrimeComServerManager.Instance.InvokeDelegate(methodDelegate, (DispatcherPriority)9);
+        }
+        catch
+        {
+        }
+    }
+
+    [DispId(16)]
+    public void SetContextData([In][MarshalAs(UnmanagedType.SafeArray, SafeArraySubType = VarEnum.VT_BSTR)] string[] contextData)
+    {
+        try
+        {
+            Delegate0 methodDelegate = () =>
+            {
+                MathcadPrimeComServerManager.Instance.PrimeWindow.SetContextDataEngNote(contextData);
+            };
+            MathcadPrimeComServerManager.Instance.InvokeDelegate(methodDelegate, (DispatcherPriority)9);
+        }
+        catch
+        {
+        }
+    }
+
 }

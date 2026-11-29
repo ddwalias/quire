@@ -13,24 +13,4 @@ public partial class CMathcadPrimeApplication : global::Quire.EngNotebookPlus.Au
 {
     [global::Quire.Mirror.MirrorStub]
     public bool Visible { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private void SubscribesApplicationEvents() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UnsubscribesApplicationEvents() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void OnPingClient(object sender, global::System.Timers.ElapsedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void Quit(global::Quire.EngNotebookPlus.Automation.SaveOption saveOptionArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private bool DoTryToCloseMathcadPrime(global::Quire.EngNotebookPlus.Automation.SaveOption saveOption) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheet Open(string documentPathArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheet DoOpen(string documentPath, global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheetReadonlyOptions readonlyOptions) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void CloseAll(global::Quire.EngNotebookPlus.Automation.SaveOption saveOptionArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheet3 OpenEx(string documentPathArg, global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheetReadonlyOptions optionsArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void UpdateInputs() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

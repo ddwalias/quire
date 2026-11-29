@@ -12,15 +12,5 @@ namespace Quire;
 internal partial class MathcadPrimeEngNoteClassFactory : global::Quire.IClassFactory2
 {
     [global::Quire.Mirror.MirrorStub]
-    public int CreateInstance(nint pUnkOuter, ref global::System.Guid riid, out nint ppvObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public int LockServer(bool fLock) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public int GetLicInfo(out global::Quire.LICINFO pLicInfo) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public int RequestLicKey(int dwReserved, out string pbstrKey) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public int CreateInstanceLic(object pUnkOuter, object pUnkReserved, ref global::System.Guid riid, string bstrKey, out nint ppvObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public MathcadPrimeEngNoteClassFactory() { }
 }
