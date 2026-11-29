@@ -256,6 +256,28 @@ class ReleaseIlAcceptanceTests(unittest.TestCase):
         before['exact_match'] = False
         self.assertFalse(compare(inventory(before), inventory(after))['passed'])
 
+    def test_paired_mixed_mode_startup_code_is_toolset_support(self):
+        startup = method('Initialize`0()->Void|True', exact=False, mixed_mode=True)
+        startup.update(type='LanguageSupport')
+        gcroot = method('{dtor}`0()->Void|True', exact=False, mixed_mode=True)
+        gcroot.update(type='gcroot<System::String ^>')
+        cctor = method('.cctor`0()->Void|True', exact=False, mixed_mode=True)
+        cctor.update(type='<Module>')
+        result = compare(inventory(), inventory(startup, gcroot, cctor))
+        self.assertTrue(result['passed'])
+        self.assertEqual(result['toolset_support'], 3)
+        # Managed, IL-only startup-named types and other module globals are not startup code.
+        managed = method('Initialize`0()->Void|True', exact=False, mixed_mode=False)
+        managed.update(type='LanguageSupport')
+        self.assertFalse(compare(inventory(), inventory(managed))['passed'])
+        other = method('Frob`0()->Void|True', exact=False, mixed_mode=True)
+        other.update(type='<Module>')
+        self.assertFalse(compare(inventory(), inventory(other))['passed'])
+        # A startup member that was exact keeps its obligation.
+        before = method('Initialize`0()->Void|True', exact=True, mixed_mode=True)
+        before.update(type='LanguageSupport')
+        self.assertFalse(compare(inventory(before), inventory(startup))['passed'])
+
     def test_mixed_mode_members_with_a_counterpart_must_still_match(self):
         row = method('std.endl`0()->Void|True', exact=False, mixed_mode=True)
         self.assertFalse(compare(inventory(), inventory(row))['passed'])

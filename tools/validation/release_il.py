@@ -152,9 +152,26 @@ TOOLSET_GLOBALS = re.compile(r'(std\.|__std_|_CRT|__security_|___Cxx|__eh|__Exce
                              r'(_onexit|_getFiberPtrId|PtrToStringChars|new|delete|delete\[\])`)')
 
 
+# The C++/CLI startup code of a mixed-mode module (vtable and AppDomain initialisation, the at-exit lock, gcroot
+# wrappers, the module constructor): both builds have it, but the pinned toolset (D19) emits other IL than Mathcad's
+# older one, so a paired row of these types can never match and is toolset support whether or not it is paired.
+STARTUP_TYPES = ('LanguageSupport', '_CPPCLI_IMPL_DETAILS', 'gcroot<', '?A0x')
+STARTUP_GLOBALS = re.compile(r'(\.cctor|_app_exit_callback|__security_init_cookie)')
+
+
+def startup_support(row):
+    if not row.get('mixed_mode'):
+        return False
+    if row['type'] == '<Module>':
+        return bool(STARTUP_GLOBALS.match(row['signature']))
+    return row['type'].startswith(STARTUP_TYPES)
+
+
 def toolset_support(row):
     """A mixed-mode compiler-support member that Mathcad's build did not need: unpaired, and no Mathcad member
-    of the same owner, name and arity exists (that would be a pairing miss)."""
+    of the same owner, name and arity exists (that would be a pairing miss); or the toolset's startup code."""
+    if startup_support(row):
+        return True
     if not row.get('mixed_mode') or row.get('original') is not None or row.get('original_name_taken') is not False:
         return False
     if row['type'] == '<Module>':
