@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock.Primitives;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.Primitives.AutoHidePopup, DevComponents.WpfDock")]
 internal partial class AutoHidePopup : global::System.Windows.Controls.Canvas
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnIsKeyboardFocusWithinChanged(global::System.Windows.DependencyPropertyChangedEventArgs e) => base.OnIsKeyboardFocusWithinChanged(e);
 }

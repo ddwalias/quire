@@ -165,4 +165,69 @@ public partial class DockTabPanel
             InvalidateVisual();
         }
     }
+
+    public static readonly DependencyProperty PanelAlignmentProperty;
+
+    private double m_TabsSize;
+
+    private double m_AvailableWidth;
+
+    private Thickness m_Padding = new Thickness(3.0, 4.0, 3.0, 0.0);
+
+    private Pen m_BorderPen;
+
+    private Pen m_BorderInnerPen;
+
+    static DockTabPanel()
+    {
+        PanelAlignmentProperty = DependencyProperty.RegisterAttached("PanelAlignment", typeof(eDockTabElementAlignment), typeof(DockTabPanel), new FrameworkPropertyMetadata(eDockTabElementAlignment.Left, OnPanelAlignmentChanged), IsPanelAlignmentValid);
+        BorderInnerBrushProperty = DependencyProperty.Register("BorderInnerBrush", typeof(Brush), typeof(DockTabPanel), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender | FrameworkPropertyMetadataOptions.SubPropertiesDoNotAffectRender, OnBorderInnerBrushChanged));
+        BorderBrushProperty = DependencyProperty.Register("BorderBrush", typeof(Brush), typeof(DockTabPanel), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender | FrameworkPropertyMetadataOptions.SubPropertiesDoNotAffectRender, OnBorderBrushChanged));
+        BackgroundInnerProperty = DependencyProperty.Register("BackgroundInner", typeof(Brush), typeof(DockTabPanel), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender | FrameworkPropertyMetadataOptions.SubPropertiesDoNotAffectRender));
+        KeyboardNavigation.DirectionalNavigationProperty.OverrideMetadata(typeof(DockTabPanel), new FrameworkPropertyMetadata(KeyboardNavigationMode.Cycle));
+        EventManager.RegisterClassHandler(typeof(DockTabPanel), Selector.SelectedEvent, new RoutedEventHandler(OnTabSelected));
+    }
+
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        Size arrangeBounds = MeasureInternal(availableSize, 0.0);
+        if (arrangeBounds.Width > availableSize.Width && m_TabsSize > 0.0)
+        {
+            double reduction = (m_TabsSize - (arrangeBounds.Width - availableSize.Width)) / m_TabsSize;
+            arrangeBounds = MeasureInternal(availableSize, reduction);
+        }
+        m_AvailableWidth = availableSize.Width;
+        LayoutHelpers.NormalizeMeasureBounds(ref arrangeBounds);
+        return arrangeBounds;
+    }
+
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        double num = m_Padding.Left;
+        double num2 = finalSize.Width - (m_Padding.Left + m_Padding.Right);
+        double top = m_Padding.Top;
+        double num3 = finalSize.Height - (m_Padding.Top + m_Padding.Bottom);
+        foreach (UIElement internalChild in InternalChildren)
+        {
+            if (internalChild.Visibility != Visibility.Collapsed)
+            {
+                eDockTabElementAlignment panelAlignment = GetPanelAlignment(internalChild);
+                Size desiredSize = internalChild.DesiredSize;
+                if (panelAlignment == eDockTabElementAlignment.Left)
+                {
+                    internalChild.Arrange(new Rect(num, top, desiredSize.Width, num3));
+                    num += desiredSize.Width;
+                }
+                else
+                {
+                    num2 -= desiredSize.Width;
+                    internalChild.Arrange(new Rect(num2, top, desiredSize.Width, num3));
+                }
+            }
+        }
+        return finalSize;
+    }
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad evaluates the named-argument DrawRectangle Rect into a temporary before the brush; Roslyn evaluates in source order")]
+    protected override void OnRender(DrawingContext dc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

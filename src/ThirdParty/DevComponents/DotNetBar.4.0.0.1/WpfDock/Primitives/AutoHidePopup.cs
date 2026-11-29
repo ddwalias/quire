@@ -53,4 +53,19 @@ internal partial class AutoHidePopup
         }
         return null;
     }
+
+    protected override void OnIsKeyboardFocusWithinChanged(DependencyPropertyChangedEventArgs e)
+    {
+        if (!(bool)e.NewValue && DockWindow != null)
+        {
+            DockWindowGroup dockWindowGroup = GetGroup();
+            if (dockWindowGroup != null && dockWindowGroup.OptionsContextMenu == Keyboard.FocusedElement && Keyboard.FocusedElement is ContextMenu)
+            {
+                dockWindowGroup.OptionsContextMenu.Closed += OptionsContextMenuClosed;
+                return;
+            }
+            DockWindow.AutoHideOpen = false;
+        }
+        base.OnIsKeyboardFocusWithinChanged(e);
+    }
 }

@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DragWindow, DevComponents.WpfDock")]
 internal partial class DragWindow : global::Quire.DevComponents.WpfDock.Primitives.EmptyWindow
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Point DisplayOffset;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Size FloatingSize;
 }

@@ -11,14 +11,4 @@ namespace Quire.DevComponents.WpfDock.Primitives;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.Primitives.DocumentTabBorder, DevComponents.WpfDock")]
 public partial class DocumentTabBorder : global::System.Windows.Controls.Decorator
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.PathGeometry m_BorderGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.PathGeometry m_BorderInnerGeometry;
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size arrangeSize) => base.ArrangeOverride(arrangeSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnRender(global::System.Windows.Media.DrawingContext drawingContext) => base.OnRender(drawingContext);
 }

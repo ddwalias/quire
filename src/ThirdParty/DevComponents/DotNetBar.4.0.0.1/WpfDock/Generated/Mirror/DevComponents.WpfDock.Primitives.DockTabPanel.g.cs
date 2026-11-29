@@ -12,23 +12,5 @@ namespace Quire.DevComponents.WpfDock.Primitives;
 public partial class DockTabPanel : global::System.Windows.Controls.Panel
 {
     [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty PanelAlignmentProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private double m_TabsSize;
-    [global::Quire.Mirror.MirrorStub]
-    private double m_AvailableWidth;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Thickness m_Padding;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.Pen m_BorderPen;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.Pen m_BorderInnerPen;
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size availableSize) => base.MeasureOverride(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnRender(global::System.Windows.Media.DrawingContext dc) => base.OnRender(dc);
-    [global::Quire.Mirror.MirrorStub]
     public DockTabPanel() { }
 }
