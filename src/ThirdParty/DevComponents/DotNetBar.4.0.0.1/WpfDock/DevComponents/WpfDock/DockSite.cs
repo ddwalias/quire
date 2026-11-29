@@ -2846,7 +2846,8 @@ public partial class DockSite
         }
         int num = -1;
         Detach(group);
-        if (!(((FrameworkElement)referenceElem).Parent is SplitPanel splitPanel2))
+        splitPanel = ((FrameworkElement)referenceElem).Parent as SplitPanel;
+        if (splitPanel == null)
         {
             throw new NullReferenceException("The referenceElem.Parent SplitPanel parent lost due to cleanup");
         }
@@ -2859,10 +2860,8 @@ public partial class DockSite
             }
             DockWindowGroup dockWindowGroup = referenceElem as DockWindowGroup;
             object[] array = new UIElement[group.Items.Count];
-            object[] array2 = array;
-            group.Items.CopyTo(array2, 0);
+            group.Items.CopyTo(array, 0);
             group.Items.Clear();
-            array = array2;
             foreach (object newItem in array)
             {
                 dockWindowGroup.Items.Add(newItem);
@@ -2872,14 +2871,14 @@ public partial class DockSite
             OnAfterDocked(new DockRoutedEventArgs(AfterDockedEvent, this, group, actionSource));
             return true;
         }
-        if ((splitPanel2.Orientation == Orientation.Horizontal && (dockSide == eDockSide.Left || dockSide == eDockSide.Right)) || (splitPanel2.Orientation == Orientation.Vertical && (dockSide == eDockSide.Top || dockSide == eDockSide.Bottom)))
+        if ((splitPanel.Orientation == Orientation.Horizontal && (dockSide == eDockSide.Left || dockSide == eDockSide.Right)) || (splitPanel.Orientation == Orientation.Vertical && (dockSide == eDockSide.Top || dockSide == eDockSide.Bottom)))
         {
-            num = splitPanel2.Children.IndexOf(referenceElem);
+            num = splitPanel.Children.IndexOf(referenceElem);
             if (dockSide == eDockSide.Right || dockSide == eDockSide.Bottom)
             {
                 num++;
             }
-            splitPanel2.Children.Insert(num, group);
+            splitPanel.Children.Insert(num, group);
             UpdateIsDocument(group);
             if (AnimationEnabled)
             {
@@ -2889,26 +2888,26 @@ public partial class DockSite
             OnAfterDocked(new DockRoutedEventArgs(AfterDockedEvent, this, group, actionSource));
             return true;
         }
-        if (splitPanel2.Children.Count == 1)
+        if (splitPanel.Children.Count == 1)
         {
-            if (splitPanel2.Orientation == Orientation.Vertical)
+            if (splitPanel.Orientation == Orientation.Vertical)
             {
-                splitPanel2.Orientation = Orientation.Horizontal;
+                splitPanel.Orientation = Orientation.Horizontal;
             }
             else
             {
-                splitPanel2.Orientation = Orientation.Vertical;
+                splitPanel.Orientation = Orientation.Vertical;
             }
-            num = splitPanel2.Children.IndexOf(referenceElem);
+            num = splitPanel.Children.IndexOf(referenceElem);
             if (dockSide == eDockSide.Bottom || dockSide == eDockSide.Right)
             {
                 num++;
             }
-            splitPanel2.Children.Insert(num, group);
+            splitPanel.Children.Insert(num, group);
         }
         else
         {
-            int index = splitPanel2.Children.IndexOf(referenceElem);
+            int index = splitPanel.Children.IndexOf(referenceElem);
             SplitPanel splitPanel3 = null;
             if (referenceElem is DockWindowGroup)
             {
@@ -2920,7 +2919,7 @@ public partial class DockSite
                 Detach(referenceElem as SplitPanel);
                 splitPanel3 = CreateSplitPanel(referenceElem as SplitPanel);
             }
-            if (splitPanel2.Orientation == Orientation.Vertical)
+            if (splitPanel.Orientation == Orientation.Vertical)
             {
                 splitPanel3.Orientation = Orientation.Horizontal;
             }
@@ -2934,7 +2933,7 @@ public partial class DockSite
                 num++;
             }
             splitPanel3.Children.Insert(num, group);
-            splitPanel2.Children.Insert(index, splitPanel3);
+            splitPanel.Children.Insert(index, splitPanel3);
         }
         UpdateIsDocument(group);
         if (GetIsDocument(group))
