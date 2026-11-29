@@ -1450,6 +1450,64 @@ public partial class SpecTableModel
         public void Redo() => Do();
     }
 
+    partial class j_
+    {
+        public string Name => "Delete Selected Spec Table Row";
+
+        // Mathcad emits .initlocals False for this field-only command constructor.
+        [global::System.Runtime.CompilerServices.SkipLocalsInit]
+        public j_(SpecTableModel model, int firstRow, int lastRow, int firstColumn, int lastColumn, int activeRow, int activeColumn, int insertionRow, int insertionColumn)
+        {
+            a = model;
+            b = firstRow;
+            c = lastRow;
+            d = firstColumn;
+            e = lastColumn;
+            f = activeRow;
+            g = activeColumn;
+            h = insertionRow;
+            i = insertionColumn;
+        }
+
+        public bool Do()
+        {
+            j = new CompoundCommand();
+            using (new CommandScope(j))
+            {
+                for (int rowIndex = b; rowIndex <= c; rowIndex++)
+                {
+                    if (a.e() > 1)
+                    {
+                        for (int columnIndex = d; columnIndex <= e; columnIndex++)
+                        {
+                            a.b(columnIndex, b);
+                        }
+                    }
+                }
+            }
+
+            a.a();
+            a.b();
+            a.a(i, h);
+            return true;
+        }
+
+        public void Undo()
+        {
+            j.Undo();
+            a.b();
+            a.d(f, g);
+        }
+
+        public void Redo()
+        {
+            j.Redo();
+            a.a();
+            a.b();
+            a.a(i, h);
+        }
+    }
+
     private static partial class k_
     {
         public static global::System.Func<ISpecTableColumn, string> a;
