@@ -11,6 +11,4 @@ namespace Quire.Controls.ExcelComponent.View;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.View.ChartContainer, Ptc.Controls.ExcelComponent")]
 public partial class ChartContainer : global::Quire.Controls.ExcelComponent.View.OleContainerItem<global::Quire.Controls.ExcelComponent.ViewModel.ChartContainerViewModel, global::Quire.Controls.ExcelComponent.Model.ChartContainerModel, global::Quire.Controls.ExcelComponent.Model.IPublicChartContainerModel, global::Quire.PersistentData.chartContainerType>, global::Quire.Controls.ExcelComponent.View.IChartContainer, global::Quire.Controls.ExcelComponent.View.IOleContainerItem, global::Quire.Controls.Core.Ole.IOleContainer, global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Controls.Core.IHelpContext, global::System.ComponentModel.INotifyPropertyChanged, global::Quire.Serialization.IPersistentDataProvider
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override global::Quire.PersistentData.chartContainerType GetOlePersistentData(global::Quire.Serialization.IS11NProvider s11NProvider, string uniqueId) => base.GetOlePersistentData(s11NProvider, uniqueId);
 }

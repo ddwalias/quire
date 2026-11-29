@@ -116,6 +116,18 @@ public partial class ChartContainer
         return base.SetOlePersistentData(d11NProvider, data);
     }
 
+    public override chartContainerType GetOlePersistentData(IS11NProvider s11NProvider, string uniqueId)
+    {
+        chartContainerType olePersistentData = base.GetOlePersistentData(s11NProvider, uniqueId);
+        olePersistentData.SizeInPixels = new IntegerSizeType
+        {
+            width = RenderRectInPixels.Width,
+            height = RenderRectInPixels.Height
+        };
+        DebugTools.DevAssert(RenderRectInPixels.X == 0 && RenderRectInPixels.Y == 0, null);
+        return olePersistentData;
+    }
+
     protected override void ApplyPrintingZoom(double? zoom)
     {
         ForceUnfreezeImage(zoom.HasValue);
