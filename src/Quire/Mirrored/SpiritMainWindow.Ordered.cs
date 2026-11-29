@@ -983,8 +983,13 @@ public partial class SpiritMainWindow
 
     }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnRibbonControlBeforeAddToQat(object sender, global::Quire.DevComponents.WpfRibbon.QatOperationAddEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void OnRibbonControlBeforeAddToQat(object sender, global::Quire.DevComponents.WpfRibbon.QatOperationAddEventArgs args)
+    {
+        if (args.ItemCopy is global::Quire.DevComponents.WpfRibbon.ButtonDropDown buttonDropDown && buttonDropDown.Command is global::Quire.FunctionalitiesLimitation.UIFunctionalityCommandWrapper)
+        {
+            buttonDropDown.Command = new global::Quire.FunctionalitiesLimitation.UIFunctionalityCommandWrapper((global::Quire.FunctionalitiesLimitation.UIFunctionalityCommandWrapper)buttonDropDown.Command, buttonDropDown);
+        }
+    }
     private void OnFunctionalityServiceLicenseTypeChanged(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleWindowUnloaded()
 
@@ -3723,8 +3728,20 @@ public partial class SpiritMainWindow
 
     }
     // compile-order placeholder; replaced when DevComponents.WpfDock lands
-    [global::Quire.Mirror.MirrorStub]
-    public static string GetApplicationFullWindowTitle(global::Quire.License.LicenseType licenseType, global::System.Windows.FrameworkElement resourcesElement, string titleText) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static string GetApplicationFullWindowTitle(global::Quire.License.LicenseType licenseType, global::System.Windows.FrameworkElement resourcesElement, string titleText)
+    {
+        string applicationFullName = global::Quire.Wpf.WpfUtils.GetApplicationFullName(licenseType, resourcesElement);
+        if (string.IsNullOrEmpty(applicationFullName))
+        {
+            return null;
+        }
+        if (!string.IsNullOrEmpty(titleText))
+        {
+            // Release IL uses String.Format for this two-hole string; String.Concat differs.
+            return string.Format("{0} - {1}", applicationFullName, titleText);
+        }
+        return applicationFullName;
+    }
     private void CreateNewTabWithDocument(global::Quire.Controls.EngineeringDocument content, bool incrementCounter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void LaunchCustomMarginsDialog(
 
@@ -3887,6 +3904,8 @@ public partial class SpiritMainWindow
 
     }
     private static void OnDocumentTabIconChanged(global::Quire.Controls.Core.IEngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: delegate cache field is <6>__OnCWDChanged in Mathcad; the cache slot ordinal differs")]
     private void UnhookFromDocument(global::Quire.Controls.EngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void OnDocumentFilePathChanged(global::Quire.Controls.Core.IEngineeringDocument doc)
 
@@ -4382,7 +4401,23 @@ public partial class SpiritMainWindow
         window.OnActiveDocumentChanged(e);
 
     }
-    private static string GetStringParameter(global::System.Windows.Input.ExecutedRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static string GetStringParameter(global::System.Windows.Input.ExecutedRoutedEventArgs args)
+    {
+        string text = null;
+        if (args != null)
+        {
+            text = args.Parameter as string;
+            if (text == null && args.Parameter is global::Quire.Wpf.ResourceString resourceString)
+            {
+                text = resourceString.Value;
+            }
+        }
+        if (text == null)
+        {
+            DebugTools.DevAssert(args != null && (args.Parameter == null || args.Parameter is global::Quire.DevComponents.WpfRibbon.IButtonCommandParameter), null);
+        }
+        return text;
+    }
     protected override void OnIsKeyboardFocusWithinChanged(global::System.Windows.DependencyPropertyChangedEventArgs e) => base.OnIsKeyboardFocusWithinChanged(e);
     private void HandlePrintDocument(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
 
