@@ -98,8 +98,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
     [global::Quire.Mirror.MirrorStub]
     public global::Quire.Controls.Core.EquationTypes EquationType { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     [global::Quire.Mirror.MirrorStub]
-    public global::System.Collections.Generic.IEnumerable<string> VisualHistory { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
     public bool ProhibitInputControl { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     [global::Quire.Mirror.MirrorStub]
     private bool IsSimpleComboBoxDefinition { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
@@ -880,8 +878,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         public int c;
         [global::Quire.Mirror.MirrorStub]
         public global::System.Nullable<global::Quire.Controls.Core.IdLabels> d;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+ah, Ptc.EquationEditor")]
@@ -898,8 +894,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         public global::System.Nullable<global::Quire.Controls.Core.IdLabels> d;
         [global::Quire.Mirror.MirrorStub]
         public string[] e;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+ai, Ptc.EquationEditor")]
@@ -931,20 +925,8 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         [global::Quire.Mirror.MirrorStub]
         private int e;
         [global::Quire.Mirror.MirrorStub]
-        public aj_(int A_0) { }
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.IDisposable.Dispose() { }
-        [global::Quire.Mirror.MirrorStub]
         bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         [global::Quire.Mirror.MirrorStub]
-        void global::System.Collections.IEnumerator.Reset() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::System.Collections.Generic.IEnumerator<string> global::System.Collections.Generic.IEnumerable<string>.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
         global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        string global::System.Collections.Generic.IEnumerator<string>.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        object global::System.Collections.IEnumerator.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     }
 }

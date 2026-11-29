@@ -773,4 +773,62 @@ public partial class EquationModel
         internal bool a() => a_.o.b(b);
     }
 
+    private sealed partial class ag_
+    {
+        internal bool a() => a_.o.aa(b, c, d);
+    }
+
+    private sealed partial class ah_
+    {
+        internal bool a()
+        {
+            if (a_.o is global::Quire.Native.PtcEquationEditor.l navigator)
+            {
+                return navigator.a(b, c, d, e);
+            }
+
+            return false;
+        }
+    }
+
+    public IEnumerable<string> VisualHistory
+    {
+        [IteratorStateMachine(typeof(aj_))]
+        get => new aj_(-2) { d_ = this };
+    }
+
+    private sealed partial class aj_
+    {
+        public aj_(int state)
+        {
+            a_ = state;
+            c = Environment.CurrentManagedThreadId;
+        }
+
+        void IDisposable.Dispose() => a_ = -2;
+
+        void global::System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
+
+        IEnumerator<string> IEnumerable<string>.GetEnumerator()
+        {
+            aj_ iterator;
+            if (a_ == -2 && c == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                iterator = this;
+            }
+            else
+            {
+                iterator = new aj_(0);
+                iterator.d_ = d_;
+            }
+
+            return iterator;
+        }
+
+        string IEnumerator<string>.Current => b_;
+
+        object global::System.Collections.IEnumerator.Current => b_;
+    }
+
 }
