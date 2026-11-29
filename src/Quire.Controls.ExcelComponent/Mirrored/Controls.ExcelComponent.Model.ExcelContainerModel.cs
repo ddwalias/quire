@@ -25,7 +25,7 @@ public partial class ExcelContainerModel
     {
         OleShownSync += OnOleShownSync;
         OleClosedSync += () => AppEvents = null;
-        _appBehaviorOptions = AppServiceRegistry.GetService<global::Quire.Services.IApplicationBehaviorOptions>();
+        _appBehaviorOptions = global::Quire.Services.AppServiceRegistry.GetService<global::Quire.Services.IApplicationBehaviorOptions>();
         _postOleClosedTimer = new System.Windows.Threading.DispatcherTimer((System.Windows.Threading.DispatcherPriority)10, Dispatcher);
         _postOleClosedTimer.Tick += PostOleClosed;
     }

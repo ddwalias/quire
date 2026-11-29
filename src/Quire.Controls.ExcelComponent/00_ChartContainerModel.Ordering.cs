@@ -26,7 +26,7 @@ public partial class ChartContainerModel
     private static readonly string[] _excludeElementsNames;
     private string _helpServerPath;
     private uint[] _traceIds;
-    private readonly object _dataLimitsLock;
+    private readonly object _dataLimitsLock = new object();
     private Dictionary<uint, double[,]> _dataLimitsDict;
     public override string ProgId => "PTC.ChartAppOLE";
     public override Dictionary<Guid, Guid> GuidsConversionDict => OleUtils.ChartAppOleGuidsConversionDict;
