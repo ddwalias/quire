@@ -11,6 +11,4 @@ namespace Quire.XamlGeneratedNamespace;
 [global::Quire.Mirror.MirrorOf("XamlGeneratedNamespace.GeneratedInternalTypeHelper, DevComponents.WpfDock")]
 public sealed partial class GeneratedInternalTypeHelper : global::System.Windows.Markup.InternalTypeHelper
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Delegate CreateDelegate(global::System.Type delegateType, object target, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -21,4 +21,10 @@ public partial class GeneratedInternalTypeHelper
 
     [MirrorVerified("Release IL")]
     public GeneratedInternalTypeHelper() { }
+
+    [MirrorVerified("Release IL")]
+    protected override Delegate CreateDelegate(Type delegateType, object target, string handler)
+    {
+        return (Delegate)target.GetType().InvokeMember("_CreateDelegate", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.InvokeMethod, null, target, new object[2] { delegateType, handler }, null);
+    }
 }

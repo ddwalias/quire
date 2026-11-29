@@ -13,6 +13,4 @@ internal partial class Resources
 {
     [global::Quire.Mirror.MirrorStub]
     private static global::System.Resources.ResourceManager resourceMan;
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::System.Resources.ResourceManager ResourceManager { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }

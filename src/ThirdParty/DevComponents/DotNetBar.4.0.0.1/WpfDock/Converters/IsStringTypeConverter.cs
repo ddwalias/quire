@@ -11,4 +11,15 @@ public partial class IsStringTypeConverter
 
     [MirrorVerified("Release IL")]
     public IsStringTypeConverter() { }
+
+    [MirrorVerified("Release IL")]
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (value is string)
+        {
+            return true;
+        }
+
+        return false;
+    }
 }

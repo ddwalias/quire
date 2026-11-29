@@ -1,5 +1,7 @@
 #nullable disable
+using System.ComponentModel;
 using System.Globalization;
+using System.Resources;
 using Quire.Mirror;
 
 namespace Quire.DevComponents.WpfDock.Properties;
@@ -14,4 +16,19 @@ internal partial class Resources
 
     [MirrorVerified("Release IL")]
     internal static CultureInfo Culture { get => resourceCulture; set => resourceCulture = value; }
+
+    [MirrorVerified("Release IL")]
+    [EditorBrowsable(EditorBrowsableState.Advanced)]
+    internal static ResourceManager ResourceManager
+    {
+        get
+        {
+            if (resourceMan == null)
+            {
+                resourceMan = new ResourceManager("DevComponents.WpfDock.Properties.Resources", typeof(Resources).Assembly);
+            }
+
+            return resourceMan;
+        }
+    }
 }

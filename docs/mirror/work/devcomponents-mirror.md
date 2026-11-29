@@ -13,6 +13,8 @@ Batch 3 (DockSite): 71 hand-written members exact (Release IL 465 checked). Dock
 
 Batch 4 (Dock adorners, DockTabPanel, SnapshotImage, DockLocalization): 50 members exact (Release IL 515 checked).
 
+Batch 5 (DockSite remaining 9, DockLocalization connectors, XAML helper, Resources.ResourceManager, IsStringTypeConverter.Convert): all Dock stubs implemented except those parked MirrorBlocked (DockWindow.OnMouseLeave/OnAutoHideOpenChanged, DockWindowGroup.ItemsTabSelector/SelectPreviousTab/SelectNextTab, FloatingWindow.OnSourceInitialized/UpdateCanClose, SplitPanel.MeasureArrange): Roslyn vs older-compiler IL shapes. Skin XAML resources still to author.
+
 Remaining:
 RibbonBackgroundChrome, WinApi, RibbonWindow, ...); XAML InitializeComponent/Connect pending.
 Consumer switch (Quire, Controls*, Plots) from install references to ProjectReference pending.

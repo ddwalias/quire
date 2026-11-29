@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock.Converters;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.Converters.IsStringTypeConverter, DevComponents.WpfDock")]
 public partial class IsStringTypeConverter : global::System.Windows.Data.IValueConverter
 {
-    [global::Quire.Mirror.MirrorStub]
-    public object Convert(object value, global::System.Type targetType, object parameter, global::System.Globalization.CultureInfo culture) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
