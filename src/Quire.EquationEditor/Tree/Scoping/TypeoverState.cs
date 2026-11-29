@@ -99,7 +99,19 @@ public partial class TypeoverState
     [MirrorVerified("Release IL")]
     public IEnumerable<MathNode> ExcludedOperands => a();
 
-    private IEnumerable<MathNode> b() => new c_(-2) { d_ = this };
+    private IEnumerable<MathNode> b()
+    {
+        // The Release IL keeps a local for each enumerable; the foreach form drops them.
+        IEnumerable<MathNode> operands = a();
+        foreach (MathNode operand in operands)
+        {
+            IEnumerable<MathNode> subtree = operand.WalkSubTree();
+            foreach (MathNode node in subtree)
+            {
+                yield return node;
+            }
+        }
+    }
 
     private IEnumerable<MathNode> a() => new d_(-2) { d__ = this };
 
