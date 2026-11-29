@@ -844,28 +844,59 @@ public partial class SpecTableModel
         }
 
         void global::System.IDisposable.Dispose()
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        {
+            int state = a_;
+            if (state == -3 || state == 1)
+            {
+                try
+                {
+                }
+                finally
+                {
+                    a();
+                }
+            }
 
+            e_ = default;
+            a_ = -2;
+        }
+
+        [global::Quire.Mirror.MirrorBlocked("Mathcad emits a direct call to get_Columns and a fault-handler call to the explicit Dispose implementation; Roslyn emits callvirt forms")]
         bool global::System.Collections.IEnumerator.MoveNext()
             => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-        private void a()
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        [global::Quire.Mirror.MirrorBlocked("constrained. callvirt IDisposable.Dispose on a struct enumerator; Roslyn emits a direct call")]
+        private void a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         void global::System.Collections.IEnumerator.Reset()
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            => throw new global::System.NotSupportedException();
 
         SpecTableCalculatableWrapper
             global::System.Collections.Generic.IEnumerator<SpecTableCalculatableWrapper>.Current
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            => b_;
 
         object global::System.Collections.IEnumerator.Current
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            => b_;
 
         global::System.Collections.Generic.IEnumerator<SpecTableCalculatableWrapper>
             global::System.Collections.Generic.IEnumerable<SpecTableCalculatableWrapper>.GetEnumerator()
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        {
+            n_ iterator;
+            if (a_ == -2 && c_ == global::System.Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                iterator = this;
+            }
+            else
+            {
+                iterator = new n_(0);
+                iterator.d_ = d_;
+            }
 
+            return iterator;
+        }
+
+        [global::Quire.Mirror.MirrorBlocked("Mathcad emits a direct call to the generic iterator implementation g(); Roslyn emits an interface callvirt")]
         global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator()
             => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
