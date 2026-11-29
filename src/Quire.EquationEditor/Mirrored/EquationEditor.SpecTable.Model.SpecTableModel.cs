@@ -1130,6 +1130,60 @@ public partial class SpecTableModel
         }
     }
 
+    partial class h_
+    {
+        public string Name => "Clear Selected Spec Table Columns";
+
+        // Mathcad emits .initlocals False for this field-only constructor.
+        [global::System.Runtime.CompilerServices.SkipLocalsInit]
+        public h_(SpecTableModel model, int firstRow, int lastRow, int firstColumn, int lastColumn, int activeRow, int activeColumn, IEquationModel equationModel)
+        {
+            a = model;
+            b = firstRow;
+            c = lastRow;
+            d = firstColumn;
+            e = lastColumn;
+            f = activeRow;
+            g = activeColumn;
+            h = equationModel;
+        }
+
+        public bool Do()
+        {
+            i = new CompoundCommand();
+            using (new CommandScope(i))
+            {
+                for (int rowIndex = b; rowIndex <= c; rowIndex++)
+                {
+                    for (int columnIndex = d; columnIndex <= e; columnIndex++)
+                    {
+                        a.b__[columnIndex].GetCell(rowIndex).ClearContent();
+                    }
+                }
+            }
+
+            a.a();
+            a.b();
+            h.FireRequestFocus();
+            return true;
+        }
+
+        public void Undo()
+        {
+            i.Undo();
+            a.b();
+            a.d(f, g);
+        }
+
+        public void Redo()
+        {
+            i.Redo();
+            a.a();
+            a.b();
+            h.FireRequestFocus();
+        }
+    }
+
     partial class i_
     {
         [MirrorVerified("Release IL")]
