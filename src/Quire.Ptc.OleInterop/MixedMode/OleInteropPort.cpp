@@ -6,6 +6,8 @@ struct POleSite
     void** vtable;
 };
 
+struct IOleObject;
+
 namespace Quire::PtcOleInterop
 {
     [Quire::Mirror::MirrorOfAttribute("PtcOleInterop.OleEventArgs, Ptc.OleInterop")]
@@ -60,8 +62,8 @@ namespace Quire::PtcOleInterop
                     run(site);
                 }
 
-                void* oleObjectPointer = nullptr;
-                auto getOleObject = reinterpret_cast<unsigned char(__cdecl*)(POleSite*, void**)>(site->vtable[8]);
+                IOleObject* oleObjectPointer = nullptr;
+                auto getOleObject = reinterpret_cast<unsigned char(__cdecl*)(POleSite*, IOleObject**)>(site->vtable[8]);
                 if (getOleObject(site, &oleObjectPointer) != 0)
                 {
                     oleObject = Marshal::GetObjectForIUnknown(IntPtr(oleObjectPointer));
@@ -86,7 +88,10 @@ namespace Quire::PtcOleInterop
         POleSite* _pSite;
 
     public:
-        PSiteDestructor(POleSite* site) : _pSite(site) {}
+        PSiteDestructor(POleSite* site) : _pSite(site)
+        {
+            Object::Object();
+        }
 
         void Release()
         {
