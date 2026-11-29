@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock.Primitives;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.Primitives.DockTabPanel, DevComponents.WpfDock")]
 public partial class DockTabPanel : global::System.Windows.Controls.Panel
 {
-    [global::Quire.Mirror.MirrorStub]
-    public DockTabPanel() { }
 }

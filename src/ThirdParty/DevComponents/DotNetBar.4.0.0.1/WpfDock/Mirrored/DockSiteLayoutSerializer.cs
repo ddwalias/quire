@@ -19,6 +19,15 @@ namespace Quire.DevComponents.WpfDock;
 
 internal partial class DockSiteLayoutSerializer
 {
+    [MirrorVerified("Release IL")]
+    private const int LayoutVersion = 1;
+
+    [MirrorVerified("Release IL")]
+    private List<DockWindow> m_DockWindows;
+
+    [MirrorVerified("Release IL")]
+    private bool m_IgnoreLoadLayoutElementNotFoundErrors;
+
     public string SaveLayout(DockSite site)
     {
         XmlDocument document = new();

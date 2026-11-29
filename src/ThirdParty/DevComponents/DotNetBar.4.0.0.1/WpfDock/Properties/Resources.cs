@@ -12,13 +12,12 @@ internal partial class Resources
     internal Resources() { }
 
     [MirrorVerified("Release IL")]
+    private static ResourceManager resourceMan;
+
+    [MirrorVerified("Release IL")]
     private static CultureInfo resourceCulture;
 
     [MirrorVerified("Release IL")]
-    internal static CultureInfo Culture { get => resourceCulture; set => resourceCulture = value; }
-
-    [MirrorVerified("Release IL")]
-    [EditorBrowsable(EditorBrowsableState.Advanced)]
     internal static ResourceManager ResourceManager
     {
         get
@@ -27,8 +26,10 @@ internal partial class Resources
             {
                 resourceMan = new ResourceManager("DevComponents.WpfDock.Properties.Resources", typeof(Resources).Assembly);
             }
-
             return resourceMan;
         }
     }
+
+    [MirrorVerified("Release IL")]
+    internal static CultureInfo Culture { get => resourceCulture; set => resourceCulture = value; }
 }

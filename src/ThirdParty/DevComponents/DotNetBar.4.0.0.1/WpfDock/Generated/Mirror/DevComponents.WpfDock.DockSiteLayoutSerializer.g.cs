@@ -11,10 +11,4 @@ namespace Quire.DevComponents.WpfDock;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.DockSiteLayoutSerializer, DevComponents.WpfDock")]
 internal partial class DockSiteLayoutSerializer : global::Quire.DevComponents.WpfDock.IDockSiteLayoutSerializer
 {
-    [global::Quire.Mirror.MirrorStub]
-    private const int LayoutVersion = 1;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.List<global::Quire.DevComponents.WpfDock.DockWindow> m_DockWindows;
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_IgnoreLoadLayoutElementNotFoundErrors;
 }

@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfDock.Properties;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfDock.Properties.Resources, DevComponents.WpfDock")]
 internal partial class Resources
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Resources.ResourceManager resourceMan;
 }

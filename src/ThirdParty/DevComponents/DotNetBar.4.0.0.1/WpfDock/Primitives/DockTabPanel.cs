@@ -178,6 +178,39 @@ public partial class DockTabPanel
 
     private Pen m_BorderInnerPen;
 
+    [MirrorVerified("Release IL")]
+    protected override void OnRender(DrawingContext dc)
+    {
+        base.OnRender(dc);
+        Rect val = new Rect(RenderSize);
+        Thickness padding = m_Padding;
+        if (BackgroundInner != null)
+        {
+            Rect backgroundBounds = new Rect(val.X, val.Y, val.Width, padding.Top);
+            dc.DrawRectangle(BackgroundInner, null, backgroundBounds);
+        }
+        Pen pen = null;
+        if (m_BorderPen != null)
+        {
+            pen = m_BorderPen;
+            val.Offset(0.5, 0.5);
+            val.Width--;
+            dc.DrawLine(pen, new Point(val.X, val.Y), new Point(val.Right, val.Y));
+            dc.DrawLine(pen, new Point(val.X, val.Y + padding.Top), new Point(val.Right, val.Y + padding.Top));
+        }
+        if (m_BorderInnerPen != null)
+        {
+            pen = m_BorderInnerPen;
+            Rect selectedItemBounds = GetSelectedItemBounds();
+            val.Y--;
+            dc.DrawLine(pen, new Point(val.X, val.Y + padding.Top), new Point(selectedItemBounds.X + 1.0, val.Y + padding.Top));
+            dc.DrawLine(pen, new Point(selectedItemBounds.Right - 1.0, val.Y + padding.Top), new Point(val.Right, val.Y + padding.Top));
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    public DockTabPanel() { }
+
     static DockTabPanel()
     {
         PanelAlignmentProperty = DependencyProperty.RegisterAttached("PanelAlignment", typeof(eDockTabElementAlignment), typeof(DockTabPanel), new FrameworkPropertyMetadata(eDockTabElementAlignment.Left, OnPanelAlignmentChanged), IsPanelAlignmentValid);
@@ -228,6 +261,4 @@ public partial class DockTabPanel
         return finalSize;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad evaluates the named-argument DrawRectangle Rect into a temporary before the brush; Roslyn evaluates in source order")]
-    protected override void OnRender(DrawingContext dc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
