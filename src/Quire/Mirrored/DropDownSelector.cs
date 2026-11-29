@@ -285,49 +285,6 @@ public partial class DropDownSelector
         return null;
     }
 
-    public DropDownSelector()
-    {
-        InitializeComponent();
-        ItemContainerGenerator.StatusChanged += OnItemContainerGeneratorOnStatusChanged;
-        UpdateHeader = true;
-    }
-
-    static DropDownSelector()
-    {
-    }
-
-    private void SubscribeElementToClickEvent(DropDownSelectorItem element)
-    {
-        if (element != null)
-        {
-            element.Click -= SelectionChanged;
-            element.Click += SelectionChanged;
-        }
-    }
-
-    protected virtual void UpdateHeaderFromChildItem(IDropDownSelectorItem item)
-    {
-        if (_headerDict != null && DebugTools.DevAssert(_headerDict.TryGetValue(item, out var value), null).Passed)
-        {
-            DebugTools.DevAssert(UpdateHeader, null);
-            Header = value;
-        }
-    }
-
-    protected virtual void SelectionChanged(object sender, RoutedEventArgs e)
-    {
-        if (sender is IDropDownSelectorItem dropDownSelectorItem)
-        {
-            CheckedValue = dropDownSelectorItem.Value;
-            Binding binding = BindingOperations.GetBinding((DependencyObject)this, CurrentValueProperty);
-            if (binding != null && binding.Mode == BindingMode.TwoWay)
-            {
-                CurrentValue = CheckedValue;
-            }
-            Command?.Execute(CommandParameter);
-        }
-    }
-
     private bool _contentLoaded;
 
     [global::System.Diagnostics.DebuggerNonUserCode]
