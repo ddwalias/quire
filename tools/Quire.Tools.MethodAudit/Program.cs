@@ -180,8 +180,8 @@ foreach (var artifact in quire.Where(a => !a.IlOnly))
         if (same.Count == 1) typeNames[(artifact.Name, type.FullName)] = [type.FullName, same[0].Name];
     }
 }
-// Synthesized types cannot carry a source MirrorOf. Inherit only an exact nested name
-// under a reviewed parent, and require a compiler-generated counterpart in that artifact.
+// Synthesized types cannot carry a source MirrorOf. Inherit an exact nested name where possible; obfuscated names pair
+// through the already-paired source method that constructs or targets each helper.
 string[]? GeneratedBinding(Artifact artifact, TypeModel type)
 {
     if (typeNames.TryGetValue((artifact.Name, type.FullName), out var own)) return own;
@@ -203,12 +203,18 @@ string[]? GeneratedBinding(Artifact artifact, TypeModel type)
     if (parent == null || GeneratedBinding(artifact, parent) is not { } binding
         || !originals.TryGetValue(binding[1], out var original)) return null;
     string nested = binding[0] + type.FullName[parentName.Length..];
-    if (!original.Model.Types.Any(t => t.FullName == nested && t.CompilerGenerated)) return null;
-    return typeNames[(artifact.Name, type.FullName)] = [nested, binding[1]];
+    var sameName = original.Model.Types.SingleOrDefault(t => t.FullName == nested && t.CompilerGenerated);
+    if (sameName != null) return typeNames[(artifact.Name, type.FullName)] = [nested, binding[1]];
+    // A different nested name is bound only by the already-paired creator method below. Shape alone could select an
+    // unrelated helper or guess where Mathcad and Quire both have several compiler-generated types.
+    return null;
 }
-foreach (var artifact in quire)
-    foreach (var type in artifact.Model.Types.Where(t => t.CompilerGenerated))
-        GeneratedBinding(artifact, type);
+static bool CompilerNested(TypeModel type) => type.Name.StartsWith('<') || type.Name.StartsWith("<>c", StringComparison.Ordinal);
+string CompilerNestedShape(TypeModel type, Func<TypeSig, TypeSig> map) =>
+    $"{type.Kind}|{Canonical.Write(type.BaseType is null ? new NamedSig("", "") : Corlib(map(type.BaseType)))}|"
+    + string.Join(";", type.Interfaces.Select(i => Canonical.Write(Corlib(map(i)))).Order(StringComparer.Ordinal)) + "|"
+    + string.Join(";", type.Fields.Select(f => Canonical.Write(Corlib(map(f.Type))))) + "|"
+    + type.Methods.Count;
 // MSVC embeds the managed argument's C++ name in the native gcroot TypeDef and its module methods.
 // Bind only an emitted global gcroot with a reviewed local argument and a matching original layout.
 var gcrootTypes = new Dictionary<(string Assembly, string Name), string>();
@@ -314,6 +320,8 @@ string CanonicalAssembly(string assembly)
     }
     return canonical;
 }
+var owned = new Dictionary<Artifact, ILookup<string, RawMethod>>();
+ILookup<string, RawMethod> Owned(Artifact a) => owned.TryGetValue(a, out var byOwner) ? byOwner : owned[a] = a.Methods.ToLookup(m => m.Owner);
 TypeSig Map(TypeSig sig) => sig switch
 {
     NamedSig n => Binding(n.Assembly, n.Name) is { } b ? n with { Name = b[0], Assembly = b[1], Args = [.. n.Args.Select(Map)] }
@@ -337,6 +345,47 @@ TypeSig Corlib(TypeSig sig) => sig switch
     PointerSig p => p with { Element = Corlib(p.Element) },
     _ => sig
 };
+// A compiler helper is best identified by its creator: the same already-paired source method's IL names the Quire
+// helper and its Mathcad counterpart. This handles several similarly shaped closures without guessing across a type.
+foreach (var artifact in quire)
+    foreach (var ownerBinding in typeNames.Where(t => t.Key.Assembly == artifact.Name).ToList())
+    {
+        if (!originals.TryGetValue(ownerBinding.Value[1], out var original)) continue;
+        string ownerName = ownerBinding.Key.Name, originalOwner = ownerBinding.Value[0];
+        foreach (var raw in Owned(artifact)[ownerName])
+        {
+            string key;
+            try { key = artifact.ComparisonKey(raw, Map); }
+            catch (BadImageFormatException) { continue; }
+            var creators = Owned(original)[originalOwner].Where(m =>
+            {
+                try { return original.ComparisonKey(m, Corlib) == key; }
+                catch (BadImageFormatException) { return false; }
+            }).ToList();
+            if (creators.Count == 0)
+                creators = Owned(original)[originalOwner].Where(m => m.Name == raw.Name
+                    && Signatures.Method("", raw.Signature.GenericParameterCount, raw.Signature.ParameterTypes.Select(Map), Map(raw.Signature.ReturnType), raw.Static)
+                        == Signatures.Method("", m.Signature.GenericParameterCount, m.Signature.ParameterTypes.Select(Corlib), Corlib(m.Signature.ReturnType), m.Static)).ToList();
+            if (creators.Count != 1) continue;
+            var created = artifact.GeneratedTypesUsedBy(raw.Token);
+            var originalsCreated = original.GeneratedTypesUsedBy(creators[0].Token);
+            if (created.Count == 0 || created.Count != originalsCreated.Count) continue;
+            for (int i = 0; i < created.Count; i++)
+            {
+                var mine = artifact.Model.Types.SingleOrDefault(t => t.FullName == created[i]);
+                var theirs = original.Model.Types.SingleOrDefault(t => t.FullName == originalsCreated[i]);
+                bool sameShape = mine is not null && theirs is not null
+                    && CompilerNestedShape(mine, Map) == CompilerNestedShape(theirs, Corlib);
+                bool uniqueCreatedPair = created.Count == 1 && originalsCreated.Count == 1;
+                if (mine is null || theirs is null || mine.DeclaringType != ownerName || theirs.DeclaringType != originalOwner
+                    || !CompilerNested(mine) || (!sameShape && !uniqueCreatedPair)) continue;
+                typeNames[(artifact.Name, mine.FullName)] = [theirs.FullName, original.Name];
+            }
+        }
+    }
+foreach (var artifact in quire)
+    foreach (var type in artifact.Model.Types.Where(t => t.CompilerGenerated))
+        GeneratedBinding(artifact, type);
 // Compiler anonymous types (<>f__AnonymousTypeN) carry no source MirrorOf and are named in the namespace of the code that
 // uses them: Quire's in Quire's namespace, Mathcad's in Mathcad's. A Quire one binds to the anonymous type of an original
 // the assembly mirrors that has the same shape: generic arity, and the same properties (name and mapped type) in the same
@@ -380,6 +429,23 @@ bindings.Clear();
 // access and type), and the shape of a rename (the Quire name is the Mathcad name plus underscores). A Mathcad field two
 // Quire fields claim fails both claims. Claims of assemblies outside the audited closure are not read.
 var fieldRenames = new Dictionary<(string Assembly, string Type, string Field), string>();
+// Compiler-generated nested types have no MirrorName source annotation. Their fields are emitted in metadata order;
+// after the type pair has been established, map the corresponding fields by ordinal and mapped type.
+foreach (var artifact in quire)
+    foreach (var type in artifact.Model.Types.Where(t => t.CompilerGenerated && t.DeclaringType != null))
+    {
+        if (!typeNames.TryGetValue((artifact.Name, type.FullName), out var binding)
+            || !originals.TryGetValue(binding[1], out var original)) continue;
+        var counterpart = original.Model.Types.SingleOrDefault(t => t.FullName == binding[0]);
+        if (counterpart == null || type.Fields.Count != counterpart.Fields.Count) continue;
+        for (int i = 0; i < type.Fields.Count; i++)
+        {
+            var mine = type.Fields[i];
+            var theirs = counterpart.Fields[i];
+            if (Canonical.Write(Corlib(Map(mine.Type))) == Canonical.Write(Corlib(theirs.Type)))
+                fieldRenames[(artifact.Name, type.FullName, mine.Name)] = theirs.Name;
+        }
+    }
 var closure = new Dictionary<string, Artifact>(StringComparer.OrdinalIgnoreCase);
 foreach (var a in quire) closure[a.Name] = a;
 foreach (var name in quire.SelectMany(a => a.Metadata.AssemblyReferences.Select(h => a.Metadata.GetString(a.Metadata.GetAssemblyReference(h).Name))).ToList())
@@ -490,8 +556,6 @@ Artifact? ModuleOriginal(Artifact artifact)
     return mixed.Count == 1 ? mixed[0] : null;
 }
 // Each artifact's methods by declaring type, in metadata order, so pairing does not scan every method per method.
-var owned = new Dictionary<Artifact, ILookup<string, RawMethod>>();
-ILookup<string, RawMethod> Owned(Artifact a) => owned.TryGetValue(a, out var byOwner) ? byOwner : owned[a] = a.Methods.ToLookup(m => m.Owner);
 // A mixed-mode original's globals by their key, its types unified as for type members (OriginalKey): mscorlib is
 // System.Runtime.
 var globalKeys = new Dictionary<Artifact, ILookup<string, RawMethod>>();
@@ -585,6 +649,23 @@ foreach (var artifact in quire)
             var sameKey = Owned(original)[fields[0].Trim()].Where(m => OriginalKey(original, m) == key).ToList();
             if (sameKey.Count == 0 && method.Access == Access.Private && method.Implements.Length == 1)
                 sameKey = [.. Owned(original)[fields[0].Trim()].Where(m => ImplementationKey(original, m) == key)];
+            // Compiler-generated member names often encode the source method and ordinal. Once the enclosing helper has
+            // been bound, pair otherwise-unmatched members by metadata order and full mapped signature.
+            if (sameKey.Count == 0 && type.CompilerGenerated && CompilerNested(type))
+            {
+                var mine = Owned(artifact)[raw.Owner].ToList();
+                var theirs = Owned(original)[fields[0].Trim()].ToList();
+                string SignatureShape(RawMethod m, Func<TypeSig, TypeSig> map) =>
+                    Signatures.Method("", m.Signature.GenericParameterCount, m.Signature.ParameterTypes.Select(map), map(m.Signature.ReturnType), m.Static);
+                var signatureMatches = theirs.Where(m => SignatureShape(raw, Map) == SignatureShape(m, Corlib)).ToList();
+                if (signatureMatches.Count == 1) sameKey = signatureMatches;
+                else
+                {
+                    int ordinal = mine.FindIndex(m => m.Token == raw.Token);
+                    if (ordinal >= 0 && ordinal < theirs.Count && SignatureShape(raw, Map) == SignatureShape(theirs[ordinal], Corlib))
+                        sameKey = [theirs[ordinal]];
+                }
+            }
             counterpart = Counterpart(raw, original, sameKey, ref problem);
         }
         matched.Add((artifact, raw, type, method, original, counterpart, problem));

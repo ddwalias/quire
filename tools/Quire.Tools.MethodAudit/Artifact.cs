@@ -159,6 +159,78 @@ sealed class Artifact
         var other => other,
     };
     public MetadataReader Metadata { get; }
+
+    /// <summary>Compiler-generated local types constructed or targeted by a method, in IL encounter order.</summary>
+    public List<string> GeneratedTypesUsedBy(int token)
+    {
+        var handle = MetadataTokens.MethodDefinitionHandle(token);
+        var method = Metadata.GetMethodDefinition(handle);
+        if (method.RelativeVirtualAddress == 0) return [];
+        var il = Pe.GetMethodBody(method.RelativeVirtualAddress).GetILBytes() ?? [];
+        var found = new List<string>();
+        TypeDefinitionHandle LocalType(EntityHandle parent)
+        {
+            if (parent.Kind == HandleKind.TypeDefinition) return (TypeDefinitionHandle)parent;
+            if (parent.Kind != HandleKind.TypeReference) return default;
+            var reference = Metadata.GetTypeReference((TypeReferenceHandle)parent);
+            string name = Metadata.GetString(reference.Name);
+            string fullName;
+            if (reference.ResolutionScope.Kind == HandleKind.TypeReference)
+            {
+                var declaring = LocalType(reference.ResolutionScope);
+                if (declaring.IsNil) return default;
+                fullName = FieldProvenance.FullName(Metadata, declaring) + "+" + name;
+            }
+            else
+            {
+                string scope = reference.ResolutionScope.Kind == HandleKind.AssemblyReference
+                    ? Metadata.GetString(Metadata.GetAssemblyReference((AssemblyReferenceHandle)reference.ResolutionScope).Name) : Name;
+                if (!string.Equals(scope, Name, StringComparison.OrdinalIgnoreCase)) return default;
+                string ns = Metadata.GetString(reference.Namespace);
+                fullName = ns.Length == 0 ? name : ns + "." + name;
+            }
+            return Metadata.TypeDefinitions.FirstOrDefault(h => FieldProvenance.FullName(Metadata, h) == fullName);
+        }
+        for (int at = 0; at < il.Length;)
+        {
+            byte first = il[at++];
+            ushort value = first == 0xfe ? (ushort)(0xfe00 | il[at++]) : first;
+            if (!StructureReader.Codes.TryGetValue(value, out var op)) break;
+            int size = op.OperandType switch
+            {
+                System.Reflection.Emit.OperandType.InlineNone => 0,
+                System.Reflection.Emit.OperandType.ShortInlineBrTarget or System.Reflection.Emit.OperandType.ShortInlineI
+                    or System.Reflection.Emit.OperandType.ShortInlineVar => 1,
+                System.Reflection.Emit.OperandType.InlineVar => 2,
+                System.Reflection.Emit.OperandType.InlineI8 or System.Reflection.Emit.OperandType.InlineR => 8,
+                System.Reflection.Emit.OperandType.InlineSwitch => at + 4 <= il.Length ? 4 + 4 * BitConverter.ToInt32(il, at) : il.Length - at,
+                _ => 4,
+            };
+            if (at + size > il.Length) break;
+            if (op.OperandType == System.Reflection.Emit.OperandType.InlineMethod && size == 4)
+            {
+                int methodToken = BitConverter.ToInt32(il, at);
+                EntityHandle member = MetadataTokens.EntityHandle(methodToken);
+                if (member.Kind == HandleKind.MethodSpecification)
+                    member = Metadata.GetMethodSpecification((MethodSpecificationHandle)member).Method;
+                EntityHandle parent = member.Kind switch
+                {
+                    HandleKind.MethodDefinition => Metadata.GetMethodDefinition((MethodDefinitionHandle)member).GetDeclaringType(),
+                    HandleKind.MemberReference => Metadata.GetMemberReference((MemberReferenceHandle)member).Parent,
+                    _ => default,
+                };
+                TypeDefinitionHandle owner = LocalType(parent);
+                if (!owner.IsNil)
+                {
+                    var type = Metadata.GetTypeDefinition(owner);
+                    if (!type.GetDeclaringType().IsNil)
+                        found.Add(FieldProvenance.FullName(Metadata, owner));
+                }
+            }
+            at += size;
+        }
+        return found.Distinct().ToList();
+    }
     public Artifact(string path)
     {
         Model = MetadataLoader.Load(path) ?? throw new BadImageFormatException(path);

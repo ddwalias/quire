@@ -611,7 +611,10 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
         // namespace it sits in) and is named the same way here as on the Mathcad side.
         if (type.StartsWith('<') && assembly == self)
         {
-            if (!type.StartsWith("<>f__AnonymousType", StringComparison.Ordinal) || bind?.Invoke(assembly, type) is not [var own, var ownAssembly])
+            if (type.StartsWith("<>f__AnonymousType", StringComparison.Ordinal)
+                && bind?.Invoke(assembly, type) is [var anonymous, var anonymousAssembly])
+                return anonymous.StartsWith('<') ? "[<self>]" + anonymous : $"[{anonymousAssembly.ToLowerInvariant()}]{anonymous}";
+            if (bind?.Invoke(assembly, type) is not [var own, var ownAssembly])
                 return "[<self>]" + type;
             return own.StartsWith('<') ? "[<self>]" + own : $"[{ownAssembly.ToLowerInvariant()}]{own}";
         }
