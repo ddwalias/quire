@@ -2454,24 +2454,18 @@ public partial class DockSite
         }
         AdornerLayer dockHintAdornerLayer = GetDockHintAdornerLayer();
         CreateNewDockHintAdorner(dockHintAdornerLayer, this, dockWindowGroup);
-        int num;
-        if (AnimationEnabled)
+        bool fadeIn = AnimationEnabled && !DockHintOverlay;
+        if (fadeIn)
         {
-            num = ((!DockHintOverlay) ? 1 : 0);
-            if (num != 0)
-            {
-                m_DockHintAdorner.Opacity = 0.0;
-            }
+            m_DockHintAdorner.Opacity = 0.0;
         }
-        else
-        {
-            num = 0;
-        }
-        if (num != 0)
+
+        if (fadeIn)
         {
             DoubleAnimation animation = new DoubleAnimation(1.0, new Duration(TimeSpan.FromMilliseconds(200L)));
             m_DockHintAdorner.BeginAnimation(UIElement.OpacityProperty, animation);
         }
+
         if (m_DragWindow == null)
         {
             m_DragWindow = new DragWindow();
@@ -2512,12 +2506,12 @@ public partial class DockSite
         Point val3 = dockWindowGroup.PointToScreen(val2);
         if (flag)
         {
-            val3.Offset(0.0 - val2.X, val2.Y);
-            m_DragWindow.DisplayOffset = new Point(val2.X, 0.0 - val2.Y);
+            val3.Offset(-val2.X, val2.Y);
+            m_DragWindow.DisplayOffset = new Point(val2.X, -val2.Y);
         }
         else
         {
-            val3.Offset(0.0 - val2.X, 0.0 - val2.Y);
+            val3.Offset(-val2.X, -val2.Y);
             m_DragWindow.DisplayOffset = val2;
         }
         m_DragWindow.Left = val3.X;
