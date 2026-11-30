@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using Quire.DevComponents.WpfRibbon;
+using Quire.MessageBoxes;
 
 namespace Quire.Controls;
 
@@ -142,8 +143,16 @@ public partial class ColorPicker
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad calls ShowDialog with callvirt on the freshly created dialog; Roslyn emits call for a newobj receiver")]
-    private void HandleDisplayCustomColorPickerDialog(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleDisplayCustomColorPickerDialog(object sender, ExecutedRoutedEventArgs e)
+    {
+        string caption = ((SuperToolTip)((Control)((Control)sender).Parent).ToolTip).Header.ToString();
+        CustomColorPicker customColorPicker = new CustomColorPicker(SelectedColor);
+        DialogWithOptions dialog = new DialogWithOptions(Application.Current.MainWindow, caption, customColorPicker, new string[2] { "Ok", "Cancel" });
+        if (dialog.ShowDialog() == true)
+        {
+            HandleSelectedCustomColor(((CustomColorPickerViewModel)customColorPicker.DataContext).SelectedColor);
+        }
+    }
 
     protected void HandleSelectedCustomColor(Color color)
     {

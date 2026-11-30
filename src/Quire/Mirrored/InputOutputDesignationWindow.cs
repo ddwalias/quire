@@ -12,6 +12,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Markup;
 using Quire.Controls.Core;
+using Quire.DevComponents.WpfDock;
 using Quire.Controls.IO;
 using Quire.Wpf;
 
@@ -23,27 +24,63 @@ public partial class InputOutputDesignationWindow
 
     private bool _handling;
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Quire base is AvalonDock LayoutAnchorable: no Name property, DockWindow ctor or FloatingRect")]
-    public InputOutputDesignationWindow() { }
+    public InputOutputDesignationWindow()
+    {
+        Name = "InputOutputWindow";
+        DefineFloatingRectangle();
+        InitializeComponent();
+    }
 
     private FrameworkElement GetRootElement()
     {
         return _rootElement;
     }
 
-    private void DefineFloatingRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DefineFloatingRectangle()
+    {
+        FloatingRect = new Rect(1000.0, 300.0, 195.0, 250.0);
+    }
 
-    private bool IsThisDockWindowSelected(object dockControl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool IsThisDockWindowSelected(object dockControl)
+    {
+        if (dockControl != this)
+        {
+            if (dockControl is DockWindowGroup)
+            {
+                return (dockControl as DockWindowGroup).SelectedDockWindow == this;
+            }
+            return false;
+        }
+        return true;
+    }
 
-    public void HandleAfterDockedEvent(object sender, global::Quire.DevComponents.WpfDock.DockRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void HandleAfterDockedEvent(object sender, DockRoutedEventArgs args)
+    {
+        if (IsThisDockWindowSelected(args.DockControl))
+        {
+            SetFocus();
+        }
+    }
 
     public bool SetFocus()
     {
         return GetRootElement().Focus();
     }
 
-    public void OpenWindow(CommandBinding helpCommandBinding) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void OpenWindow(CommandBinding helpCommandBinding)
+    {
+        FrameworkElement rootElement = GetRootElement();
+        DockWindowGroup parent = WpfUtils.GetParent<DockWindowGroup>(rootElement);
+        if (DebugTools.AssertNotNull(parent, null).Passed)
+        {
+            parent.Uid = rootElement.Uid;
+            if (!parent.CommandBindings.Contains(helpCommandBinding))
+            {
+                parent.CommandBindings.Add(helpCommandBinding);
+            }
+        }
+        Open();
+    }
 
     private bool IsDisconnectedItem(FrameworkElement frameworkElement)
     {
@@ -75,7 +112,7 @@ public partial class InputOutputDesignationWindow
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: leave target differs by one instruction in the nested Alias branch")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad shares one leave between the SortDescriptions.Count test and the Alias test (ble.s/brfalse.s fall into the same leave); every nested/early-return form tried puts the leave on a different side")]
     private void LostKeyboardFocusHandler(object sender, KeyboardFocusChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static void EngineeringDocumentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -162,9 +199,17 @@ public partial class InputOutputDesignationWindow
         }
     }
 
-    protected virtual void OnActivated(RoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void OnActivated(RoutedEventArgs args)
+    {
+        base.OnActivated(args);
+        ShowSelectedRegion();
+    }
 
-    protected virtual void OnDeactivated(RoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void OnDeactivated(RoutedEventArgs args)
+    {
+        base.OnDeactivated(args);
+        HideSelectedRegion();
+    }
 
     private static IOItem RetrieveAssociatedIOItem(object visual, out FrameworkElement element)
     {

@@ -1,11 +1,49 @@
 #nullable disable
 #pragma warning disable
 
+using System;
+using System.CodeDom.Compiler;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Markup;
+
 namespace Quire;
 
 public partial class FunctionBrowserWindow
 {
-    [global::System.Diagnostics.DebuggerNonUserCode]
+    internal FunctionBrowser FunctionBrowser;
+
+    private bool _contentLoaded;
+
+    public FunctionBrowserWindow()
+    {
+        InitializeComponent();
+    }
+
+    public void OpenAndActivate()
+    {
+        Open();
+        FunctionBrowser.Activate();
+    }
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.Key == Key.Escape)
+        {
+            Keyboard.Focus(null);
+            if ((Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift)
+            {
+                Close();
+            }
+            e.Handled = true;
+        }
+    }
+
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
     public void InitializeComponent()
     {
         if (_contentLoaded)
@@ -13,17 +51,22 @@ public partial class FunctionBrowserWindow
             return;
         }
         _contentLoaded = true;
-        global::System.Uri resourceLocator = new global::System.Uri("/Quire;component/functionbrowserwindow.xaml", global::System.UriKind.Relative);
-        global::System.Windows.Application.LoadComponent(this, resourceLocator);
+        Uri resourceLocator = new Uri("/Quire;component/functionbrowserwindow.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
     }
 
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    void IComponentConnector.Connect(int connectionId, object target)
     {
         if (connectionId == 1)
         {
-            FunctionBrowser = (global::Quire.FunctionBrowser)target;
-            return;
+            FunctionBrowser = (FunctionBrowser)target;
         }
-        _contentLoaded = true;
+        else
+        {
+            _contentLoaded = true;
+        }
     }
 }

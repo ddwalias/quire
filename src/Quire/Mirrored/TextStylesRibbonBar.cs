@@ -35,11 +35,29 @@ public partial class TextStylesRibbonBar
         Gallery.GalleryScrollViewer.BringIntoView((double)(num / 6) * ((ButtonEx)sender).Height);
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad calls Execute with callvirt on the freshly created command; Roslyn emits call for a newobj receiver")]
-    public void HandleEditTextStyle(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void HandleEditTextStyle(object sender, ExecutedRoutedEventArgs e)
+    {
+        SpiritMainWindow spiritMainWindow = Application.Current.MainWindow as SpiritMainWindow;
+        if (!(spiritMainWindow?.ActiveDocument.Worksheet is WorksheetControl worksheetControl))
+        {
+            return;
+        }
+        TextStyleData textStyleData = e.Parameter as TextStyleData;
+        TextStyle textStyle = new TextStyle(textStyleData);
+        if (TextStyleEditDialog.ShowTextStyleEditDialog(textStyle, StyleActionTypeEnum.Edit, worksheetControl.TextStylesManager, spiritMainWindow))
+        {
+            ChangeTextStyleCommand command = new ChangeTextStyleCommand(new TextStyleData(textStyleData.StyleName, textStyleData.StyleKey, textStyleData.Style, textStyleData.BaseOnKey), new TextStyleData(textStyle.Name, textStyle.StyleKey, textStyle.Style, textStyle.BasedOnKey), worksheetControl.TextStylesManager);
+            command.Execute();
+        }
+    }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad calls Execute with callvirt on the freshly created command; Roslyn emits call for a newobj receiver")]
-    public void HandleDeleteTextStyle(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void HandleDeleteTextStyle(object sender, ExecutedRoutedEventArgs e)
+    {
+        TextStyleData deleteTextStyleData = e.Parameter as TextStyleData;
+        WorksheetControl worksheetControl = (Application.Current.MainWindow as SpiritMainWindow)?.ActiveDocument.Worksheet as WorksheetControl;
+        DeleteTextStyleCommand command = new DeleteTextStyleCommand(deleteTextStyleData, worksheetControl.TextStylesManager);
+        command.Execute();
+    }
 
     public void HandleCreateTextStyle(object sender, ExecutedRoutedEventArgs e)
     {
