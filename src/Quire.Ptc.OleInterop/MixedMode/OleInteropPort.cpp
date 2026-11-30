@@ -25,8 +25,8 @@ struct POleSite
     virtual bool GetOleObject(IOleObject** oleObject) = 0;
     virtual void slot9() = 0;
     virtual void slot10() = 0;
-    virtual long GetActivationState() = 0;
-    virtual long IsRunning() = 0;
+    virtual int GetActivationState() = 0;
+    virtual int IsRunning() = 0;
     virtual void slot13() = 0;
     virtual void slot14() = 0;
     virtual void slot15() = 0;
@@ -62,7 +62,7 @@ struct POleSite
     virtual void slot45() = 0;
     virtual void slot46() = 0;
     virtual void slot47() = 0;
-    virtual long Run() = 0;
+    virtual int Run() = 0;
     virtual void slot49() = 0;
     virtual void SetOleContainerPath(wchar_t const* containerPath) = 0;
 };
@@ -180,7 +180,7 @@ namespace Quire::PtcOleInterop
         delegate int POleEventDelegate(pole_event_data* eventData, void* data1, void* data2);
 
         static List<WeakReference^>^ _instances = gcnew List<WeakReference^>();
-        static const int _flags = 7;
+        static int _flags = 7;
         static int NextId = 0;
         int _id;
         bool _isEditing;
@@ -253,7 +253,7 @@ namespace Quire::PtcOleInterop
             GC::KeepAlive(this);
         }
         [Quire::Mirror::MirrorStubAttribute] HBITMAP__* CreateHBitmapForDC(System::Windows::Int32Rect newRect, HDC__* hdc) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmapForDC")); }
-        Quire::OLE::OleResult ConvertOleResult(long hr)
+        Quire::OLE::OleResult ConvertOleResult(int hr)
         {
             if (hr == -2147221014) return Quire::OLE::OleResult::CantOpenFile;
             if (hr == -2147287038) return Quire::OLE::OleResult::MissingData;
@@ -354,17 +354,11 @@ namespace Quire::PtcOleInterop
             bool get()
             {
                 Run();
-                bool active;
-                if (IsRunning)
+                if (IsRunning && _pSite->GetActivationState() > 0)
                 {
-                    active = _pSite->GetActivationState() > 0;
-                    if (!active) active = IsEditing;
+                    return true;
                 }
-                else
-                {
-                    active = IsEditing;
-                }
-                return active;
+                return IsEditing;
             }
         }
 
@@ -472,10 +466,7 @@ namespace Quire::PtcOleInterop
         {
             IntPtr path = Marshal::StringToHGlobalUni(containerPath);
             POleSite* site = _pSite;
-            if (site != nullptr)
-            {
-                site->SetOleContainerPath(static_cast<wchar_t*>(path.ToPointer()));
-            }
+            site->SetOleContainerPath(static_cast<wchar_t*>(path.ToPointer()));
             Marshal::FreeHGlobal(path);
             GC::KeepAlive(this);
         }
