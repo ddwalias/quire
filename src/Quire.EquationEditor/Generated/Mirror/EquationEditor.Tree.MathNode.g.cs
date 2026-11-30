@@ -85,15 +85,7 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
             [global::Quire.Mirror.MirrorName("d")]
             private int d_;
             [global::Quire.Mirror.MirrorStub]
-            void global::System.IDisposable.Dispose() { }
-            [global::Quire.Mirror.MirrorStub]
             bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-            [global::Quire.Mirror.MirrorStub]
-            void global::System.Collections.IEnumerator.Reset() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-            [global::Quire.Mirror.MirrorStub]
-            global::Quire.EquationEditor.Tree.MathNode global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode>.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-            [global::Quire.Mirror.MirrorStub]
-            object global::System.Collections.IEnumerator.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
         }
     }
 

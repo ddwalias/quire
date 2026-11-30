@@ -1808,6 +1808,18 @@ public partial class MathNode
             {
                 a_ = state;
             }
+
+            [System.Diagnostics.DebuggerHidden]
+            void System.IDisposable.Dispose() => a_ = -2;
+
+            [System.Diagnostics.DebuggerHidden]
+            void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
+
+            [System.Diagnostics.DebuggerHidden]
+            MathNode System.Collections.Generic.IEnumerator<MathNode>.Current => b__;
+
+            [System.Diagnostics.DebuggerHidden]
+            object System.Collections.IEnumerator.Current => b__;
         }
     }
 }
