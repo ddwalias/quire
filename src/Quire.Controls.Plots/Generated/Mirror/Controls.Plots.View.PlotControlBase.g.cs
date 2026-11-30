@@ -11,14 +11,4 @@ namespace Quire.Controls.Plots.View;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.View.PlotControlBase, Ptc.Controls.Plots")]
 public abstract partial class PlotControlBase : global::System.Windows.Controls.ContentControl, global::Quire.Controls.Core.ISearchableRegion, global::System.IDisposable, global::Quire.Controls.Plots.Presenter.IPlotViewBase, global::Quire.Calculation.Core.ICalculatableContainer, global::Quire.Controls.Core.IHasChildArrangeInfoProvider, global::Quire.Controls.Core.IDelegateFocus, global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Controls.Core.IHelpContext, global::System.ComponentModel.INotifyPropertyChanged, global::Quire.Calculation.Core.ICalculationErrorOwner, global::Quire.Calculation.Core.ICalculationHideableChild, global::Quire.Controls.Plots.IOriginPositionControler, global::Quire.Controls.Core.ICurrentNumberFormatProperty, global::Quire.Core.ITextFormatOwner, global::Quire.Core.ICurrentTextFormatProperty, global::Quire.Core.ITextFormatCreation, global::Quire.Controls.Core.IWorksheetPropertiesTarget, global::Quire.Controls.Core.IPlotRegionCommonProperties, global::Quire.Controls.Core.IMathFormatElementCollection, global::Quire.Controls.Core.IMathFormatOwner, global::Quire.Controls.Core.ICurrentMathFormatProperty, global::Quire.Controls.Core.IMathFormatForDeserialization, global::Quire.Controls.Core.ISupportCustomInitialization, global::Quire.Controls.Core.INodeMessageAdornerReferenceHolder, global::Quire.Controls.Core.ICurrentProofingLanguageProperty
 {
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.View.PlotControlBase+PropertyNames, Ptc.Controls.Plots")]
-    public static partial class PropertyNames
-    {
-        [global::Quire.Mirror.MirrorStub]
-        public const string ActivePlotEquation = "ActivePlotEquation";
-        [global::Quire.Mirror.MirrorStub]
-        public const string GridCellSize = "GridCellSize";
-        [global::Quire.Mirror.MirrorStub]
-        public const string CurrentTextFormat = "CurrentTextFormat";
-    }
 }

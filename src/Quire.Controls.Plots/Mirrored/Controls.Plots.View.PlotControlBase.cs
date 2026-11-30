@@ -85,7 +85,7 @@ public abstract partial class PlotControlBase
         {
             searchableRegions.Reverse();
         }
-        int index = from != null ? searchableRegions.FindIndex(item => item.SearchableRegion == from) : 0;
+        int index = from == null ? 0 : searchableRegions.FindIndex(item => item.SearchableRegion == from);
         if (index == -1)
         {
             index = 0;
@@ -149,6 +149,14 @@ public abstract partial class PlotControlBase
         return null;
     }
 
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.View.PlotControlBase+PropertyNames, Ptc.Controls.Plots")]
+    public static class PropertyNames
+    {
+        public const string ActivePlotEquation = "ActivePlotEquation";
+        public const string GridCellSize = "GridCellSize";
+        public const string CurrentTextFormat = "CurrentTextFormat";
+    }
+
     public const string FirstPropertyForXamlSerializationPropertyName = "FirstPropertyForXamlSerialization";
 
     private static readonly global::System.Type _typeOfThis;
@@ -162,8 +170,6 @@ public abstract partial class PlotControlBase
     public static readonly global::System.Windows.Input.RoutedUICommand ToggleGridLinesCommand;
 
     public static readonly global::System.Windows.Input.RoutedUICommand ChangeGridLineColorCommand;
-
-    private static readonly global::System.Windows.DependencyProperty _showTicksProperty;
 
     protected virtual void BindCommands()
     {
@@ -225,11 +231,11 @@ public abstract partial class PlotControlBase
         ShowAxisExpressionsProperty = PlotCommonProperties.ShowAxisExpressionsProperty.AddOwner(_typeOfThis);
     }
 
+    private static readonly global::System.Windows.DependencyProperty _showTicksProperty;
+
     private static readonly global::System.Windows.DependencyProperty _showNumbersProperty;
 
     private global::Quire.Controls.Plots.PlotGraphAxis[] _targetAxes;
-
-    public static readonly global::System.Windows.Input.RoutedCommand ChangeTraceLineCommand;
 
     protected PlotControlBase()
     {
@@ -257,6 +263,8 @@ public abstract partial class PlotControlBase
 
     protected abstract void Commit();
 
+    public static readonly global::System.Windows.Input.RoutedCommand ChangeTraceLineCommand;
+
     public static readonly global::System.Windows.Input.RoutedCommand ChangeTraceWeightCommand;
 
     public static readonly global::System.Windows.Input.RoutedCommand ChangeTraceColorCommand;
@@ -266,8 +274,6 @@ public abstract partial class PlotControlBase
     public static readonly global::System.Windows.Input.RoutedCommand ActivateCommand;
 
     private global::Quire.Controls.Plots.Presenter.IPlotEquation _activePlotEquation;
-
-    private global::Quire.Controls.EquationControl _activeEquation;
 
     public virtual void DelegateFocus()
     {
@@ -292,9 +298,9 @@ public abstract partial class PlotControlBase
     {
     }
 
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnGotFocusEvent;
+    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnGotFocusEvent = delegate { };
 
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Direction> RequestRemove;
+    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Direction> RequestRemove = delegate { };
 
     public double VerticalAlignmentOffset => 0.0;
 
@@ -326,7 +332,7 @@ public abstract partial class PlotControlBase
         }
         if (whiteboardItem != null)
         {
-            return whiteboardItem.NavigateIntoItem(direction);
+            result = whiteboardItem.NavigateIntoItem(direction);
         }
         return result;
     }
@@ -431,11 +437,12 @@ public abstract partial class PlotControlBase
         set
         {
             IdLabels? idLabels = value == IdLabels.None ? null : value;
-            if (_currentDisplayIdLabel != idLabels)
+            if (_currentDisplayIdLabel == idLabels)
             {
-                _currentDisplayIdLabel = idLabels;
-                FirePropertyChanged("CurrentDisplayIdLabel");
+                return;
             }
+            _currentDisplayIdLabel = idLabels;
+            FirePropertyChanged("CurrentDisplayIdLabel");
         }
     }
 
@@ -462,7 +469,8 @@ public abstract partial class PlotControlBase
         try
         {
             BackgroundTypeE newPropValue = (BackgroundTypeE)Enum.Parse(typeof(BackgroundTypeE), e.Parameter.ToString());
-            new SetRegionPropertyCommand<PlotControlBase, BackgroundTypeE>(sender as PlotControlBase, newPropValue, "Set Background", AttachedProperties.GetPlotBackgroundType, AttachedProperties.SetPlotBackgroundType).Execute();
+            SetRegionPropertyCommand<PlotControlBase, BackgroundTypeE> command = new SetRegionPropertyCommand<PlotControlBase, BackgroundTypeE>(sender as PlotControlBase, newPropValue, "Set Background", AttachedProperties.GetPlotBackgroundType, AttachedProperties.SetPlotBackgroundType);
+            command.Execute();
         }
         catch (ArgumentException ex)
         {
@@ -529,6 +537,8 @@ public abstract partial class PlotControlBase
         }
     }
 
+    private global::Quire.Controls.EquationControl _activeEquation;
+
     private global::System.Nullable<global::Quire.Controls.Core.IdLabels> _currentIdLabel;
 
     private global::System.Nullable<global::Quire.Controls.Core.IdLabels> _currentDisplayIdLabel;
@@ -536,8 +546,6 @@ public abstract partial class PlotControlBase
     public static readonly global::System.Windows.DependencyProperty PlotBackgroundTypeProperty;
 
     private static readonly global::System.Windows.DependencyProperty CalcIsDisabledProperty;
-
-    public static readonly global::System.Windows.Input.RoutedUICommand ChangeOriginPositioningCommand;
 
     public virtual IEnumerable<ICalculatable> CalculatableChildren
     {
@@ -646,8 +654,7 @@ public abstract partial class PlotControlBase
                 return;
             }
         }
-        object originalSource = e.OriginalSource;
-        HandleGotFocusOverride(originalSource as DependencyObject);
+        HandleGotFocusOverride(e.OriginalSource as DependencyObject);
         OnGotFocusEvent(this);
     }
 
@@ -797,7 +804,14 @@ public abstract partial class PlotControlBase
         }
     }
 
-    public EngineError CurrentError => ((ICalculationErrorOwner)WpfUtils.GetFocusedAncestorOfTypeElement<EquationControl>(this))?.CurrentError;
+    public EngineError CurrentError
+    {
+        get
+        {
+            ICalculationErrorOwner errorOwner = WpfUtils.GetFocusedAncestorOfTypeElement<EquationControl>(this);
+            return errorOwner?.CurrentError;
+        }
+    }
 
     protected virtual bool ErrorFrameShouldBeVisible => ErrorIsNotNull;
 
@@ -877,6 +891,8 @@ public abstract partial class PlotControlBase
         }
     }
 
+    public static readonly global::System.Windows.Input.RoutedUICommand ChangeOriginPositioningCommand;
+
     public static readonly global::System.Windows.DependencyProperty HasOriginPositioningProperty;
 
     protected global::Quire.Controls.Internal.RubberBandHighlighter PlotErrorFrame;
@@ -896,8 +912,6 @@ public abstract partial class PlotControlBase
     public static readonly global::System.Windows.DependencyProperty ShowAxisExpressionsProperty;
 
     private static readonly global::System.Windows.DependencyProperty _showGridLinesProperty;
-
-    private static readonly global::System.Windows.DependencyProperty _gridLineColorProperty;
 
     private bool GetShowGridLines()
     {
@@ -953,7 +967,7 @@ public abstract partial class PlotControlBase
         UpdateGridLineColor();
     }
 
-    private global::Quire.Controls.Plots.PlotGraphAxis[] _axes;
+    private static readonly global::System.Windows.DependencyProperty _gridLineColorProperty;
 
     private void ToggleGridLines(object parameter)
     {
@@ -1114,7 +1128,7 @@ public abstract partial class PlotControlBase
         }
     }
 
-    public static readonly global::System.Windows.Input.RoutedCommand ChangeNumOfPointsCommand;
+    private global::Quire.Controls.Plots.PlotGraphAxis[] _axes;
 
     private void ToggleNumbered(object parameter)
     {
@@ -1417,7 +1431,7 @@ public abstract partial class PlotControlBase
             {
                 string format = result;
                 object[] array = error.ErrorMessageArguments.ToArray();
-                text = string.Format(format, array);
+                text = string.Format(format, (ReadOnlySpan<object>)array);
             }
             else
             {
@@ -1499,6 +1513,8 @@ public abstract partial class PlotControlBase
         }
     }
 
+    public static readonly global::System.Windows.Input.RoutedCommand ChangeNumOfPointsCommand;
+
     public static readonly global::System.Windows.DependencyProperty SelectedTracesNumOfPointsProperty;
 
     public static readonly global::System.Windows.DependencyProperty IsNumberOfPointsAvailableBaseProperty;
@@ -1506,8 +1522,6 @@ public abstract partial class PlotControlBase
     public static readonly global::System.Windows.DependencyProperty NumberOfPointsValuesCollectionProperty;
 
     private global::Quire.Controls.Core.MathFormat _mathFormat;
-
-    private bool _isExecutingApplyTextStyleCommand;
 
     private void UpdateMathFormat()
     {
@@ -1723,6 +1737,8 @@ public abstract partial class PlotControlBase
         }
     }
 
+    private bool _isExecutingApplyTextStyleCommand;
+
     private global::Quire.ITextStyleChangedHandler _textStyleChangedHandler;
 
     private global::Quire.Core.TextFormat _initialTextFormat;
@@ -1730,8 +1746,6 @@ public abstract partial class PlotControlBase
     private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.ICurrentMathFormatProperty> _mathFormatElements;
 
     private global::Quire.Controls.Core.IMathFormat _deserializeMathFormat;
-
-    private global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IdLabels, global::Quire.Controls.Core.ExtendedFont> _deserializeLabeledIdFormat;
 
     public virtual IDictionary<IdLabels, ExtendedFont> DeserializeLabeledIdFormat
     {
@@ -1752,7 +1766,7 @@ public abstract partial class PlotControlBase
         }
     }
 
-    private bool _inCustomInitialization;
+    private global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IdLabels, global::Quire.Controls.Core.ExtendedFont> _deserializeLabeledIdFormat;
 
     public virtual bool InCustomInitialization
     {
@@ -1773,7 +1787,7 @@ public abstract partial class PlotControlBase
         }
     }
 
-    private global::System.Windows.Markup.XmlLanguage _currentProofingLanguage;
+    private bool _inCustomInitialization;
 
     public IEnumerable<NodeMessageAdorner> NodeMessageAdorners
     {
@@ -1837,5 +1851,7 @@ public abstract partial class PlotControlBase
             return ActiveRichTextTitle.IsSuperscript;
         }
     }
+
+    private global::System.Windows.Markup.XmlLanguage _currentProofingLanguage;
 
 }
