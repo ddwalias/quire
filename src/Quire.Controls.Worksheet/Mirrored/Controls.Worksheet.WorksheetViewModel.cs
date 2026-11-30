@@ -4916,4 +4916,16 @@ internal partial class RemoveItemCommand
         {
         }
     }
+
+    private partial class InsertSpaceCommandWithSideEffects
+    {
+        public InsertSpaceCommandWithSideEffects(IWorksheetViewModel viewModel, int numberOfLines, bool pushInsertionPoint, CreationInfo creationInfo)
+            : base(viewModel, numberOfLines, pushInsertionPoint, creationInfo)
+        {
+            if (_moveCommand != null)
+            {
+                _moveCommand.AssertOnRestrictedItemLocations = false;
+            }
+        }
+    }
 }

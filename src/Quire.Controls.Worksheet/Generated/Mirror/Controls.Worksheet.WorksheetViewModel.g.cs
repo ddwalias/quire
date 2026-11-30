@@ -105,8 +105,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+InsertSpaceCommandWithSideEffects, Ptc.Controls.Worksheet")]
     private partial class InsertSpaceCommandWithSideEffects : global::Quire.Controls.Worksheet.WorksheetViewModel.InsertSpaceCommand, global::Quire.Undo.IUndoableCommandWithSideEffects, global::Quire.Undo.IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        public InsertSpaceCommandWithSideEffects(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, int numberOfLines, bool pushInsertionPoint, global::Quire.Controls.Worksheet.WorksheetViewModel.InsertSpaceCommand.CreationInfo creationInfo) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(int), default(bool)) { }
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveSpaceCommand, Ptc.Controls.Worksheet")]
