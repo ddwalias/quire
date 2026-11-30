@@ -13,3 +13,11 @@
 - Root `DoSave(doc)` has no `SetIsComClientControlled` call (the root `WorksheetData` has only the fields, `DocumentFullName`, `DocumentName`, the constructor and `UpdateWorksheetData`).
 - Release IL: PASS (`--project Quire`), 3153 checked, 0 failures; all 17 members present in the checked set.
 - Remaining in this file: `DoSaveAs` and the `TrySaveAs*` family, `DoClose`/`Close`, the value getters and setters, `WorksheetData` members (generated stubs), and the property wrappers. Still open.
+
+## Batch 3 — CMathcadPrimeWorksheet port
+
+- Ported 56 single-line placeholders from the `AutomationServiceEngNote` template (same name and arity), keeping the root header: `DoSaveAs`, `TrySaveAs*`, `SetRealValue`/`DoSetRealValue`, `Inputs`/`Outputs` getters, `InputGet*`/`OutputGet*` families, matrix and string/S-expression setters and getters, `IsOpen`, `Activate`/`ActivateWorksheet`, `CreateValuesSetter`, `GetAssociatedEngineeringDocument`, tab/closing-prompt/working-directory getters and setters, `GetWorksheetReadOnlyOptionValue`, `DefaultCalculationTimeout`.
+- Root-specific removals: the root `WorksheetData` has no `SetIsComClientControlled`/`UnsetIsComClientControlled`/`IsComClientControlled` (the Mathcad root IL has no such call), so those calls are dropped from `DoSaveAs`.
+- Restored to stubs: `Close` and `DoClose` (the template uses `SaveOption.spPromptToSaveUnrelatedChanges`, which Quire's enum lacks, and the component-client calls). They need a port from the root IL.
+- Release IL: PASS (`--project Quire`), 3234 checked, 0 failures; 89 worksheet rows checked.
+- Remaining: `Close`/`DoClose`, multi-line property accessors (`Modified` setter, tab icon/name, closing prompt, `DefaultCalculationTimeout` setter), `WorksheetData` nested members (generated stubs), and the `.g.cs` stub for the nested type's ctor/properties.

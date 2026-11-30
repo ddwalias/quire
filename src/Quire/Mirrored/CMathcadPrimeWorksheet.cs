@@ -7,7 +7,13 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using Quire.Automation;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
 using Quire.Controls.Core;
+using Quire.Controls.Core.IORegions;
+using Quire.Controls.IO;
+using Quire.Xml;
 using System.Windows.Threading;
 
 namespace Quire;
@@ -283,15 +289,127 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private bool DoSaveAs(string newDocumentPath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool DoSaveAs(string newDocumentPath)
+    {
+        long? maxUpdateLayoutTimeMsec = null;
+        IEngineeringDocument engineeringDocument = null;
+        bool isSaved = false;
+        try
+        {
+            MathcadPrimeComServerManager.Instance.DisableMessageBoxManager(_isUiInteractiveModeDisabled);
+            engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                ActivateWorksheet(engineeringDocument);
+                string extension = Path.GetExtension(newDocumentPath);
+                bool isPrimeFormat = FileManager.IsPrimeExtension(extension);
+                bool isPdf = string.Equals(extension, ".pdf", StringComparison.OrdinalIgnoreCase);
+                bool isSavedToPrimeFile = false;
+                maxUpdateLayoutTimeMsec = engineeringDocument.MaxUpdateLayoutTimeMsec;
+                engineeringDocument.MaxUpdateLayoutTimeMsec = 600000L;
+                if (isPdf)
+                {
+                    isSavedToPrimeFile = false;
+                    isSaved = TrySaveAsPdf(engineeringDocument, newDocumentPath);
+                }
+                else if (isPrimeFormat)
+                {
+                    if (TrySaveAsToPtcServer(newDocumentPath))
+                    {
+                        isSavedToPrimeFile = true;
+                        isSaved = true;
+                    }
+                    else if (TrySaveAsInMathcadPrimeFormatLocally(engineeringDocument, newDocumentPath))
+                    {
+                        isSavedToPrimeFile = true;
+                        isSaved = true;
+                    }
+                    else
+                    {
+                        isSavedToPrimeFile = false;
+                        isSaved = false;
+                    }
+                }
+                else
+                {
+                    isSavedToPrimeFile = false;
+                    isSaved = TrySaveAsInNonMathcadPrimeFormatLocally(engineeringDocument, newDocumentPath);
+                }
 
-    private bool TrySaveAsPdf(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, string newDocumentPath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+                if (isSavedToPrimeFile)
+                {
+                    IList<IEngineeringDocument> openDocuments = MathcadPrimeComServerManager.Instance.PrimeWindow.OpenDocumentsList;
+                    for (int i = openDocuments.Count - 1; i > -1; i--)
+                    {
+                        IEngineeringDocument openDocument = openDocuments[i];
+                        if (openDocument != null && openDocument.FilePath != null && openDocument.FilePath.Equals(newDocumentPath, StringComparison.OrdinalIgnoreCase))
+                        {
+                            worksheetData.UpdateWorksheetData(openDocument.FilePath, openDocument.DocumentName);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        catch
+        {
+            isSaved = false;
+        }
+        finally
+        {
+            MathcadPrimeComServerManager.Instance.EnableMessageBoxManager(_isUiInteractiveModeDisabled);
+            if (maxUpdateLayoutTimeMsec.HasValue)
+            {
+                engineeringDocument.MaxUpdateLayoutTimeMsec = maxUpdateLayoutTimeMsec.Value;
+            }
+        }
 
-    private bool TrySaveAsToPtcServer(string newDocumentPath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return isSaved;
+    }
 
-    private bool TrySaveAsInMathcadPrimeFormatLocally(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, string newDocumentPath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool TrySaveAsPdf(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, string newDocumentPath)
+    {
+        if (SpiritMainWindow.Addons != null && SpiritMainWindow.Addons.CallAddonsToGeneratePdfFile(engineeringDocument, newDocumentPath))
+        {
+            return true;
+        }
 
-    private bool TrySaveAsInNonMathcadPrimeFormatLocally(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, string newDocumentPath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return TrySaveAsInNonMathcadPrimeFormatLocally(engineeringDocument, newDocumentPath);
+    }
+
+    private bool TrySaveAsToPtcServer(string newDocumentPath)
+    {
+        if (SpiritMainWindow.Addons != null)
+        {
+            return SpiritMainWindow.Addons.CallAddonsSaveToPtcServer(worksheetData.DocumentFullName, newDocumentPath);
+        }
+
+        return true;
+    }
+
+    private bool TrySaveAsInMathcadPrimeFormatLocally(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, string newDocumentPath)
+    {
+        bool isSaved = false;
+        if (engineeringDocument != null)
+        {
+            int version = engineeringDocument.MetadataModel.Version;
+            isSaved = MathcadPrimeComServerManager.Instance.PrimeWindow.SaveDocumentWithFilename(engineeringDocument, newDocumentPath);
+            int newVersion = engineeringDocument.MetadataModel.Version;
+            DebugTools.DevAssert(isSaved == newVersion > version, null);
+        }
+
+        return isSaved;
+    }
+
+    private bool TrySaveAsInNonMathcadPrimeFormatLocally(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, string newDocumentPath)
+    {
+        if (engineeringDocument != null)
+        {
+            return MathcadPrimeComServerManager.Instance.PrimeWindow.SaveDocumentAsNonPrimeFormat_ForApiOnly(engineeringDocument, newDocumentPath);
+        }
+
+        return false;
+    }
 
 
     public void Synchronize()
@@ -380,9 +498,33 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    public int SetRealValue(string aliasArg, double valueArg, string unitsArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public int SetRealValue(string aliasArg, double valueArg, string unitsArg)
+    {
+        try
+        {
+            DelegateFunction0<IOManagerErrorCode> setRealValue = () => DoSetRealValue(aliasArg, valueArg, unitsArg);
+            return (int)MathcadPrimeComServerManager.Instance.InvokeDelegate(setRealValue, DispatcherPriority.Normal);
+        }
+        catch
+        {
+        }
 
-    private global::Quire.Controls.Core.IORegions.IOManagerErrorCode DoSetRealValue(string alias, double value, string units) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return -1;
+    }
+
+    private global::Quire.Controls.Core.IORegions.IOManagerErrorCode DoSetRealValue(string alias, double value, string units)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument != null ? engineeringDocument.InputOutputRegionManager.SetValue(alias, value, units) : IOManagerErrorCode.UnknownError;
+        }
+        catch
+        {
+        }
+
+        return IOManagerErrorCode.UnknownError;
+    }
 
     public global::Quire.Automation.IMathcadPrimeInputs Inputs
     {
@@ -401,7 +543,22 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private global::Quire.AutomationSpiritInputs DoGetInputs() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.AutomationSpiritInputs DoGetInputs()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                return new AutomationSpiritInputs(engineeringDocument.InputOutputRegionManager.Inputs);
+            }
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
 
     public global::Quire.Automation.IMathcadPrimeOutputs Outputs
     {
@@ -420,33 +577,222 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private global::Quire.AutomationSpiritOutputs DoGetOutputs() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.AutomationSpiritOutputs DoGetOutputs()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                return new AutomationSpiritOutputs(engineeringDocument.InputOutputRegionManager.Outputs);
+            }
+        }
+        catch
+        {
+        }
 
-    public global::Quire.Automation.IMathcadPrimeInputResult InputGetRealValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
 
-    public global::Quire.Automation.IMathcadPrimeOutputResult OutputGetRealValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::Quire.Automation.IMathcadPrimeInputResult InputGetRealValue(string aliasArg)
+    {
+        try
+        {
+            IScalarItem scalarItem = DoGetRealValue(aliasArg, isInput: true);
+            return scalarItem != null ? new AutomationSpiritInputResult(scalarItem.ScalarState) : null;
+        }
+        catch
+        {
+        }
 
-    private global::Quire.Controls.Core.IORegions.IScalarItem DoGetRealValue(string alias, bool isInput) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
 
-    public global::Quire.Automation.IMathcadPrimeOutputResultAs OutputGetRealValueAs(string aliasArg, string unitsArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::Quire.Automation.IMathcadPrimeOutputResult OutputGetRealValue(string aliasArg)
+    {
+        try
+        {
+            IScalarItem scalarItem = DoGetRealValue(aliasArg, isInput: false);
+            return scalarItem != null ? new AutomationSpiritOutputResult(scalarItem.ScalarState) : null;
+        }
+        catch
+        {
+        }
 
-    private global::Quire.Controls.Core.IORegions.IScalarItem DoOutputGetRealValueAs(string alias, string units) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
 
-    public global::Quire.Automation.IMathcadPrimeMatrix CreateMatrix(int rowsArg, int columnsArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.Core.IORegions.IScalarItem DoGetRealValue(string alias, bool isInput)
+    {
+        DelegateFunction0<IScalarItem> getRealValue = () =>
+        {
+            try
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                return engineeringDocument == null ? null : engineeringDocument.InputOutputRegionManager.InputOutputGetRealValue(alias, isInput);
+            }
+            catch
+            {
+            }
 
-    public int SetMatrixValue(string aliasArg, global::Quire.Automation.IMathcadPrimeMatrix valueArg, string unitsArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            return (IScalarItem)null;
+        };
+        return (IScalarItem)MathcadPrimeComServerManager.Instance.InvokeDelegate(getRealValue, DispatcherPriority.Normal);
+    }
 
-    private global::Quire.Controls.Core.IORegions.IOManagerErrorCode DoSetMatrixValue(string alias, global::Quire.Automation.IMathcadPrimeMatrix value, string units) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::Quire.Automation.IMathcadPrimeOutputResultAs OutputGetRealValueAs(string aliasArg, string unitsArg)
+    {
+        try
+        {
+            IScalarItem scalarItem = DoOutputGetRealValueAs(aliasArg, unitsArg);
+            return scalarItem != null ? new AutomationSpiritOutputResultAs(scalarItem.ScalarState) : null;
+        }
+        catch
+        {
+        }
 
-    public global::Quire.Automation.IMathcadPrimeInputMatrixResult InputGetMatrixValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
 
-    public global::Quire.Automation.IMathcadPrimeOutputMatrixResult OutputGetMatrixValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.Core.IORegions.IScalarItem DoOutputGetRealValueAs(string alias, string units)
+    {
+        DelegateFunction0<IScalarItem> getRealValueAs = () =>
+        {
+            try
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                return engineeringDocument == null ? null : engineeringDocument.InputOutputRegionManager.InputOutputGetRealValueAs(alias, isInp: false, units);
+            }
+            catch
+            {
+            }
 
-    private global::Quire.Controls.Core.IORegions.IMatrixItem DoGetMatrixValue(string alias, bool isInput) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            return (IScalarItem)null;
+        };
+        return (IScalarItem)MathcadPrimeComServerManager.Instance.InvokeDelegate(getRealValueAs, DispatcherPriority.Normal);
+    }
 
-    public global::Quire.Automation.IMathcadPrimeOutputMatrixResultAs OutputGetMatrixValueAs(string aliasArg, string unitsArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::Quire.Automation.IMathcadPrimeMatrix CreateMatrix(int rowsArg, int columnsArg)
+    {
+        try
+        {
+            if (rowsArg > 0 && columnsArg > 0)
+            {
+                return new AutomationSpiritMatrix(rowsArg, columnsArg);
+            }
+        }
+        catch
+        {
+        }
 
-    private global::Quire.Controls.Core.IORegions.IMatrixItem DoOutputGetMatrixValueAs(string alias, string units) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
+
+    public int SetMatrixValue(string aliasArg, global::Quire.Automation.IMathcadPrimeMatrix valueArg, string unitsArg)
+    {
+        try
+        {
+            DelegateFunction0<IOManagerErrorCode> setMatrixValue = () => DoSetMatrixValue(aliasArg, valueArg, unitsArg);
+            return (int)MathcadPrimeComServerManager.Instance.InvokeDelegate(setMatrixValue, DispatcherPriority.Normal);
+        }
+        catch
+        {
+        }
+
+        return -1;
+    }
+
+    private global::Quire.Controls.Core.IORegions.IOManagerErrorCode DoSetMatrixValue(string alias, global::Quire.Automation.IMathcadPrimeMatrix value, string units)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument != null ? engineeringDocument.InputOutputRegionManager.SetValue(alias, value.Matrix, units) : IOManagerErrorCode.UnknownError;
+        }
+        catch
+        {
+        }
+
+        return IOManagerErrorCode.UnknownError;
+    }
+
+    public global::Quire.Automation.IMathcadPrimeInputMatrixResult InputGetMatrixValue(string aliasArg)
+    {
+        try
+        {
+            IMatrixItem matrixItem = DoGetMatrixValue(aliasArg, isInput: true);
+            return matrixItem != null ? new AutomationSpiritInputMatrixResult(matrixItem.MatrixState) : null;
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    public global::Quire.Automation.IMathcadPrimeOutputMatrixResult OutputGetMatrixValue(string aliasArg)
+    {
+        try
+        {
+            IMatrixItem matrixItem = DoGetMatrixValue(aliasArg, isInput: false);
+            return matrixItem != null ? new AutomationSpiritOutputMatrixResult(matrixItem.MatrixState) : null;
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    private global::Quire.Controls.Core.IORegions.IMatrixItem DoGetMatrixValue(string alias, bool isInput)
+    {
+        DelegateFunction0<IMatrixItem> getMatrixValue = () =>
+        {
+            try
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                return engineeringDocument == null ? null : engineeringDocument.InputOutputRegionManager.InputOutputGetMatrixValue(alias, isInput);
+            }
+            catch
+            {
+            }
+
+            return (IMatrixItem)null;
+        };
+        return (IMatrixItem)MathcadPrimeComServerManager.Instance.InvokeDelegate(getMatrixValue, DispatcherPriority.Normal);
+    }
+
+    public global::Quire.Automation.IMathcadPrimeOutputMatrixResultAs OutputGetMatrixValueAs(string aliasArg, string unitsArg)
+    {
+        try
+        {
+            IMatrixItem matrixItem = DoOutputGetMatrixValueAs(aliasArg, unitsArg);
+            return matrixItem != null ? new AutomationSpiritOutputMatrixResultAs(matrixItem.MatrixState) : null;
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    private global::Quire.Controls.Core.IORegions.IMatrixItem DoOutputGetMatrixValueAs(string alias, string units)
+    {
+        DelegateFunction0<IMatrixItem> getMatrixValueAs = () =>
+        {
+            try
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                return engineeringDocument == null ? null : engineeringDocument.InputOutputRegionManager.InputOutputGetMatrixValueAs(alias, isInp: false, units);
+            }
+            catch
+            {
+            }
+
+            return (IMatrixItem)null;
+        };
+        return (IMatrixItem)MathcadPrimeComServerManager.Instance.InvokeDelegate(getMatrixValueAs, DispatcherPriority.Normal);
+    }
 
     public bool IsOpen()
     {
@@ -462,21 +808,81 @@ public partial class CMathcadPrimeWorksheet
         return false;
     }
 
-    private bool DoIsDocumentOpen() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool DoIsDocumentOpen()
+    {
+        bool isOpen = false;
+        try
+        {
+            isOpen = GetAssociatedEngineeringDocument() != null;
+        }
+        catch
+        {
+        }
 
-    public void Activate() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return isOpen;
+    }
 
-    private void DoActivate() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Activate()
+    {
+        try
+        {
+            Delegate0 activate = DoActivate;
+            MathcadPrimeComServerManager.Instance.InvokeDelegate(activate, DispatcherPriority.Normal);
+        }
+        catch
+        {
+        }
+    }
 
-    private void ActivateWorksheet(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DoActivate()
+    {
+        try
+        {
+            ActivateWorksheet(GetAssociatedEngineeringDocument());
+        }
+        catch
+        {
+        }
+    }
+
+    private void ActivateWorksheet(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument)
+    {
+        if (engineeringDocument != null)
+        {
+            MathcadPrimeComServerManager.Instance.PrimeWindow.ActiveDocument = engineeringDocument;
+        }
+    }
 
     public void Close(global::Quire.Automation.SaveOption saveOptionArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void DoClose(global::Quire.Automation.SaveOption saveOption) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private global::Quire.Controls.Core.IEngineeringDocument GetAssociatedEngineeringDocument() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.Core.IEngineeringDocument GetAssociatedEngineeringDocument()
+    {
+        IEngineeringDocument engineeringDocument = null;
+        if (MathcadPrimeComServerManager.Instance.PrimeWindow.OpenDocumentsList != null)
+        {
+            engineeringDocument = MathcadPrimeComServerManager.Instance.PrimeWindow.OpenDocumentsList.FirstOrDefault(IsAssociatedEngineeringDocument);
+        }
 
-    private bool IsAssociatedEngineeringDocument(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return engineeringDocument;
+    }
+
+    private bool IsAssociatedEngineeringDocument(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument)
+    {
+        bool isAssociated = false;
+        if (engineeringDocument != null)
+        {
+            string filePath = engineeringDocument.FilePath;
+            string documentName = engineeringDocument.DocumentName;
+            if ((filePath == null && string.IsNullOrEmpty(worksheetData.DocumentFullName) && !string.IsNullOrEmpty(documentName) && !string.IsNullOrEmpty(worksheetData.DocumentName) && documentName.Equals(worksheetData.DocumentName, StringComparison.OrdinalIgnoreCase)) || (filePath != null && filePath.Equals(worksheetData.DocumentFullName ?? string.Empty, StringComparison.OrdinalIgnoreCase)))
+            {
+                isAssociated = true;
+            }
+        }
+
+        return isAssociated;
+    }
 
     public string WorksheetTabIcon
     {
@@ -499,9 +905,37 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private string DoGetWorksheetTabIcon() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private string DoGetWorksheetTabIcon()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument == null ? null : engineeringDocument.DocumentTabIcon;
+        }
+        catch
+        {
+        }
 
-    private void DoSetWorksheetTabIcon(string iconFullPath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
+
+    private void DoSetWorksheetTabIcon(string iconFullPath)
+    {
+        try
+        {
+            if (!string.IsNullOrEmpty(iconFullPath))
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                if (engineeringDocument != null)
+                {
+                    engineeringDocument.DocumentTabIcon = iconFullPath;
+                }
+            }
+        }
+        catch
+        {
+        }
+    }
 
     public string WorksheetTabName
     {
@@ -524,9 +958,34 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private string DoGetWorksheetTabName() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private string DoGetWorksheetTabName()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument == null ? null : engineeringDocument.CustomizedDocumentName;
+        }
+        catch
+        {
+        }
 
-    private void DoSetWorksheetTabName(string tabName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
+
+    private void DoSetWorksheetTabName(string tabName)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                engineeringDocument.CustomizedDocumentName = tabName;
+            }
+        }
+        catch
+        {
+        }
+    }
 
     public string WorksheetClosingPrompt
     {
@@ -549,15 +1008,68 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private string DoGetClosingPrompt() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private string DoGetClosingPrompt()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument == null ? null : engineeringDocument.CustomizedClosePrompt;
+        }
+        catch
+        {
+        }
 
-    private void DoSetClosingPrompt(string text) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
+
+    private void DoSetClosingPrompt(string text)
+    {
+        try
+        {
+            if (!string.IsNullOrEmpty(text))
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                if (engineeringDocument != null)
+                {
+                    engineeringDocument.CustomizedClosePrompt = text;
+                }
+            }
+        }
+        catch
+        {
+        }
+    }
 
     public string WorksheetDisplayedFilePath { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
-    private string DoGetWorksheetDisplayedFilePath() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private string DoGetWorksheetDisplayedFilePath()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument == null ? null : engineeringDocument.CustomizedFilePath;
+        }
+        catch
+        {
+        }
 
-    private void DoSetWorksheetDisplayedFilePath(string filePath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
+
+    private void DoSetWorksheetDisplayedFilePath(string filePath)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                engineeringDocument.CustomizedFilePath = filePath;
+            }
+        }
+        catch
+        {
+        }
+    }
 
     public string WorksheetWorkingDirectory
     {
@@ -580,41 +1092,303 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private string DoGetWorksheetWorkingDirectory() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private string DoGetWorksheetWorkingDirectory()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument == null ? null : engineeringDocument.CWD;
+        }
+        catch
+        {
+        }
 
-    private void DoSetWorksheetWorkingDirectory(string workingDir) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
 
-    public object GetWorksheetReadOnlyOptionValue(global::Quire.Automation.WorksheetReadonlyOptionNames optionNameArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DoSetWorksheetWorkingDirectory(string workingDir)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                engineeringDocument.CWD = workingDir;
+            }
+        }
+        catch
+        {
+        }
+    }
 
-    private object DoGetWorksheetReadOnlyOptionValue(global::Quire.Automation.WorksheetReadonlyOptionNames optionName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public object GetWorksheetReadOnlyOptionValue(global::Quire.Automation.WorksheetReadonlyOptionNames optionNameArg)
+    {
+        try
+        {
+            DelegateFunction0<object> getOptionValue = () => DoGetWorksheetReadOnlyOptionValue(optionNameArg);
+            return MathcadPrimeComServerManager.Instance.InvokeDelegate(getOptionValue, DispatcherPriority.Normal);
+        }
+        catch
+        {
+        }
 
-    public global::Quire.Automation.IMathcadPrimeValuesSetter CreateValuesSetter() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
 
-    private global::Quire.Controls.Core.IORegions.IValuesSetter DoCreateScaledValueSettersCollection() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private object DoGetWorksheetReadOnlyOptionValue(global::Quire.Automation.WorksheetReadonlyOptionNames optionName)
+    {
+        try
+        {
+            object optionValue = null;
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                switch (optionName)
+                {
+                    case WorksheetReadonlyOptionNames.FileLocationHistoryDisabled:
+                        optionValue = !engineeringDocument.ReadonlyOptions.FileLocationHistoryEnabled;
+                        break;
+                    case WorksheetReadonlyOptionNames.OperationsWithEnabledStateGeneration:
+                    {
+                        WorksheetOperations operations = WorksheetOperations.None;
+                        if (engineeringDocument.ReadonlyOptions.GenerateInputsOutputsStatesOnSave)
+                        {
+                            operations |= WorksheetOperations.Save;
+                        }
 
-    public int SetStringValue(string aliasArg, string valueArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+                        optionValue = operations;
+                        break;
+                    }
+                    case WorksheetReadonlyOptionNames.RequestToUpdateInputsEnabled:
+                        optionValue = engineeringDocument.ReadonlyOptions.RequestToUpdateInputsEnabled;
+                        break;
+                    case WorksheetReadonlyOptionNames.CaseInsensitiveAliasComparisonEnabled:
+                        optionValue = engineeringDocument.ReadonlyOptions.CaseInsensitiveAliasComparisonEnabled;
+                        break;
+                    default:
+                        optionValue = null;
+                        break;
+                }
+            }
 
-    private global::Quire.Controls.Core.IORegions.IOManagerErrorCode DoSetStringValue(string alias, string stringValue) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            return optionValue;
+        }
+        catch
+        {
+        }
 
-    public string InputGetStringValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
 
-    public string OutputGetStringValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::Quire.Automation.IMathcadPrimeValuesSetter CreateValuesSetter()
+    {
+        try
+        {
+            IValuesSetter valuesSetter = DoCreateScaledValueSettersCollection();
+            return valuesSetter != null ? new AutomationSpiritValuesSetter(valuesSetter) : null;
+        }
+        catch
+        {
+        }
 
-    private string DoGetStringValue(string alias, bool isInput) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return null;
+    }
 
-    public int SetSExprValue(string aliasArg, string sexpressionArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.Core.IORegions.IValuesSetter DoCreateScaledValueSettersCollection()
+    {
+        DelegateFunction0<IValuesSetter> createSetters = () =>
+        {
+            try
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                return engineeringDocument == null ? null : engineeringDocument.InputOutputRegionManager.CreateScaledValueSettersCollection();
+            }
+            catch
+            {
+            }
 
-    private global::Quire.Controls.Core.IORegions.IOManagerErrorCode DoSetSExprValue(string alias, string sexpression) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            return (IValuesSetter)null;
+        };
+        return (IValuesSetter)MathcadPrimeComServerManager.Instance.InvokeDelegate(createSetters, DispatcherPriority.Normal);
+    }
 
-    public string InputGetSExprValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public int SetStringValue(string aliasArg, string valueArg)
+    {
+        try
+        {
+            DelegateFunction0<IOManagerErrorCode> setStringValue = () => DoSetStringValue(aliasArg, valueArg);
+            return (int)MathcadPrimeComServerManager.Instance.InvokeDelegate(setStringValue, DispatcherPriority.Normal);
+        }
+        catch
+        {
+        }
 
-    private string DoInputGetSExprValue(string alias) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return -1;
+    }
 
-    public global::Quire.Automation.IMathcadPrimeGetValueResult InputGetValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.Core.IORegions.IOManagerErrorCode DoSetStringValue(string alias, string stringValue)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument != null ? engineeringDocument.InputOutputRegionManager.SetStringValue(alias, stringValue) : (IOManagerErrorCode)(-1);
+        }
+        catch
+        {
+        }
 
-    public global::Quire.Automation.IMathcadPrimeGetValueResult OutputGetValue(string aliasArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return (IOManagerErrorCode)(-1);
+    }
 
-    private global::Quire.Controls.Core.IORegions.ICommonValueItem DoGetCommonValue(string alias, bool isInput) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public string InputGetStringValue(string aliasArg)
+    {
+        try
+        {
+            return DoGetStringValue(aliasArg, isInput: true);
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    public string OutputGetStringValue(string aliasArg)
+    {
+        try
+        {
+            return DoGetStringValue(aliasArg, isInput: false);
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    private string DoGetStringValue(string alias, bool isInput)
+    {
+        DelegateFunction0<string> getStringValue = () =>
+        {
+            try
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                IStringItem stringItem = engineeringDocument == null ? null : engineeringDocument.InputOutputRegionManager.InputOutputGetStringValue(alias, isInput);
+                return stringItem != null && stringItem.StringState != null ? stringItem.StringState.Value : null;
+            }
+            catch
+            {
+            }
+
+            return (string)null;
+        };
+        return (string)MathcadPrimeComServerManager.Instance.InvokeDelegate(getStringValue, DispatcherPriority.Normal);
+    }
+
+    public int SetSExprValue(string aliasArg, string sexpressionArg)
+    {
+        try
+        {
+            DelegateFunction0<IOManagerErrorCode> setSExprValue = () => DoSetSExprValue(aliasArg, sexpressionArg);
+            return (int)MathcadPrimeComServerManager.Instance.InvokeDelegate(setSExprValue, DispatcherPriority.Normal);
+        }
+        catch
+        {
+        }
+
+        return -1;
+    }
+
+    private global::Quire.Controls.Core.IORegions.IOManagerErrorCode DoSetSExprValue(string alias, string sexpression)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument != null ? engineeringDocument.InputOutputRegionManager.SetSExprValue(alias, sexpression) : (IOManagerErrorCode)(-1);
+        }
+        catch
+        {
+        }
+
+        return (IOManagerErrorCode)(-1);
+    }
+
+    public string InputGetSExprValue(string aliasArg)
+    {
+        try
+        {
+            return DoInputGetSExprValue(aliasArg);
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    private string DoInputGetSExprValue(string alias)
+    {
+        DelegateFunction0<string> getSExprValue = () =>
+        {
+            try
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                return engineeringDocument == null ? null : engineeringDocument.InputOutputRegionManager.InputGetSExprValue(alias);
+            }
+            catch
+            {
+            }
+
+            return (string)null;
+        };
+        return (string)MathcadPrimeComServerManager.Instance.InvokeDelegate(getSExprValue, DispatcherPriority.Normal);
+    }
+
+    public global::Quire.Automation.IMathcadPrimeGetValueResult InputGetValue(string aliasArg)
+    {
+        try
+        {
+            ICommonValueItem commonValueItem = DoGetCommonValue(aliasArg, isInput: true);
+            return commonValueItem != null ? new AutomationGetValueResult(commonValueItem) : null;
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    public global::Quire.Automation.IMathcadPrimeGetValueResult OutputGetValue(string aliasArg)
+    {
+        try
+        {
+            ICommonValueItem commonValueItem = DoGetCommonValue(aliasArg, isInput: false);
+            return commonValueItem != null ? new AutomationGetValueResult(commonValueItem) : null;
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    private global::Quire.Controls.Core.IORegions.ICommonValueItem DoGetCommonValue(string alias, bool isInput)
+    {
+        DelegateFunction0<ICommonValueItem> getCommonValue = () =>
+        {
+            try
+            {
+                IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+                return engineeringDocument == null ? null : engineeringDocument.InputOutputRegionManager.InputOutputGetCalculatedValue(alias, isInput);
+            }
+            catch
+            {
+            }
+
+            return (ICommonValueItem)null;
+        };
+        return (ICommonValueItem)MathcadPrimeComServerManager.Instance.InvokeDelegate(getCommonValue, DispatcherPriority.Normal);
+    }
 
     public int DefaultCalculationTimeout
     {
@@ -637,8 +1411,33 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private int DoGetDefaultCalculationTimeout() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private int DoGetDefaultCalculationTimeout()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument == null ? 0 : engineeringDocument.InputOutputRegionManager.DefaultCalculationTimeout;
+        }
+        catch
+        {
+        }
 
-    private void DoSetDefaultCalculationTimeout(int defaultCalculationTimeout) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return 0;
+    }
+
+    private void DoSetDefaultCalculationTimeout(int defaultCalculationTimeout)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                engineeringDocument.InputOutputRegionManager.DefaultCalculationTimeout = defaultCalculationTimeout;
+            }
+        }
+        catch
+        {
+        }
+    }
 
 }
