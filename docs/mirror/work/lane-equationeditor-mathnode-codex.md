@@ -17,6 +17,7 @@
 - `MathNode+g_`, `h_`, and `i_` constructors now initialize the state and managed-thread fields as Mathcad does; `.mirror-cache/release-il-9716b976acb9/release-il.json` reports no MathNode mismatches (the full-tree run compares against a stale local base).
 - `MathNode+g_` and `i_` cleanup helpers now dispose their two child enumerators with the matching state transitions; `.mirror-cache/release-il-0768566bbc51/release-il.json` reports no MathNode mismatches (the full-tree run compares against a stale local base).
 - `MathNode+a_::get_Item` and `set_Item` now forward through the backing list and child-parent updater; `.mirror-cache/release-il-940811cb0041/release-il.json` reports no MathNode mismatches (the full-tree run compares against a stale local base).
+- `MathNode+a_::IEnumerable<MathNode>.GetEnumerator` now constructs the bound `b_` state machine, and `MathNode+a_+b_::.ctor(int)` initializes its state; `.mirror-cache/release-il-547734f599ba/release-il.json` reports no MathNode mismatches.
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 
 ## MirrorBlocked members

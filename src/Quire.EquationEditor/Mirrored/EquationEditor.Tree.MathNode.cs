@@ -1717,6 +1717,9 @@ public partial class MathNode
 {
     private sealed partial class a_
     {
+        [System.Runtime.CompilerServices.IteratorStateMachine(typeof(b_))]
+        System.Collections.Generic.IEnumerator<MathNode> System.Collections.Generic.IEnumerable<MathNode>.GetEnumerator() => new b_(0) { c = this };
+
         public MathNode this[int index]
         {
             get => a___[index];
@@ -1796,6 +1799,15 @@ public partial class MathNode
                 return;
             }
             a___.AddRange(new MathNode[index - a___.Count + 1]);
+        }
+
+        private sealed partial class b_
+        {
+            [System.Diagnostics.DebuggerHidden]
+            public b_(int state)
+            {
+                a_ = state;
+            }
         }
     }
 }
