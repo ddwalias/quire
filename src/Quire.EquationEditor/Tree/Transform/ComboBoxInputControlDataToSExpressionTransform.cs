@@ -29,7 +29,15 @@ public static partial class ComboBoxInputControlDataToSExpressionTransform
     {
         if (!items.All((string item) => item.IsNullOrEmpty()))
         {
-            return string.Join(" ", items.Select((string text) => (!quoteEmpty && !text.IsNullOrEmpty()) ? text : a(text)));
+            return string.Join(" ", items.Select((string text) =>
+            {
+                if (!quoteEmpty && !text.IsNullOrEmpty())
+                {
+                    return text;
+                }
+
+                return a(text);
+            }));
         }
 
         return string.Empty;
