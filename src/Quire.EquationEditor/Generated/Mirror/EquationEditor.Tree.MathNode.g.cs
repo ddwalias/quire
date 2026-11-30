@@ -47,8 +47,6 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
         [global::Quire.Mirror.MirrorStub]
         internal global::Quire.EquationEditor.Tree.MathNode b;
         [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.MathNode this[int index] { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
         global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode> global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.Tree.MathNode>.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         [global::Quire.Mirror.MirrorStub]
         internal void a(global::Quire.EquationEditor.Tree.MathNode A_0, int A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

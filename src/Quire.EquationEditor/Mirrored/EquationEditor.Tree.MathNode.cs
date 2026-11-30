@@ -1717,6 +1717,12 @@ public partial class MathNode
 {
     private sealed partial class a_
     {
+        public MathNode this[int index]
+        {
+            get => a___[index];
+            set => a(value, index);
+        }
+
         public int Count => a___.Count;
 
         public int IndexOf(MathNode item) => a___.IndexOf(item);
