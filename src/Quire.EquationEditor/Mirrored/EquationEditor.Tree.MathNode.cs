@@ -1705,7 +1705,7 @@ public partial class MathNode
             }
 
             [MirrorStub]
-            [MirrorBlocked("IL calls a(int) on the captured a_ field; Roslyn emits callvirt")]
+            [MirrorBlocked("IL calls a(int) on captured collection field c; Roslyn emits callvirt even when the receiver is copied to a local")]
             internal void a() => throw MirrorStub.NotImplemented();
             [MirrorVerified("Release IL")]
             public a__() { }
@@ -2138,6 +2138,64 @@ public partial class MathNode
             return false;
         }
         return true;
+    }
+
+    private bool b(out Panacea panacea)
+    {
+        panacea = null;
+        if (!MathNodeSettings.Instance.AutoLabelIds)
+        {
+            return true;
+        }
+        for (int childIndex = 0; childIndex < Children.Count; childIndex++)
+        {
+            if (!Descriptor.IsNonLabeledIdDescendantAllowed(childIndex) && Children[childIndex].b())
+            {
+                panacea = Descriptor.MediateNonLabeledIdDescendantProhibition(childIndex);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private bool a(out Panacea panacea)
+    {
+        panacea = null;
+        for (int childIndex = 0; childIndex < Children.Count; childIndex++)
+        {
+            if (!Descriptor.IsNonLabeledIdChildAllowed(childIndex) && Children[childIndex].a() &&
+                DefaultDescriptorTable.Default.IDLabelMapDictionary.ContainsKey((Children[childIndex].NodeInfo as IdentifierNodeInfo).Value.Text))
+            {
+                panacea = Descriptor.MediateNonLabeledIdChildProhibition(childIndex);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private bool b()
+    {
+        if (InfoType == typeof(IdentifierNodeInfo) && !(NodeInfo as IdentifierNodeInfo).IdLabel.HasValue)
+        {
+            return true;
+        }
+        foreach (MathNode child in Children)
+        {
+            if (child.b())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    protected bool a()
+    {
+        if (InfoType == typeof(IdentifierNodeInfo) && !(NodeInfo as IdentifierNodeInfo).IdLabel.HasValue)
+        {
+            return true;
+        }
+        return false;
     }
 
     private bool a(int childIndex, MathNodeDescriptor descriptor)

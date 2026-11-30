@@ -34,3 +34,13 @@
 - `MathNode+h_::System.Collections.Generic.IEnumerator<MathNode>.get_Current()`: MethodAudit reports exactly: no Mathcad counterpart: Ptc.EquationEditor Ptc.EquationEditor.Tree.MathNode+h has no member named System.Collections.Generic.IEnumerator`1<Ptc.EquationEditor.Tree.MathNode>.get_Current.
 
 The generated declarations for the remaining blocked members were replaced by handwritten `[MirrorStub]` / `[MirrorBlocked]` placeholders so MirrorGen will preserve the explicit blockers. Other unfinished MathNode members remain generated stubs.
+
+## Current batch: identifier validation helpers
+
+- Owner: MathNode dispatched worker (`task_b1dec3c0ae9b`); branch `feature/codex-eqed-mathnode`, rebased on `origin/main` at `c4bfdea0b` before this batch.
+- Implemented `MathNode::b(Panacea&)`, `MathNode::a(Panacea&)`, and the original-name helper methods `MathNode::b()` / `MathNode::a()` used by those checks. Removed only the matching generated stub declarations.
+- Tried `MathNode+a+a::a()` with a local copy of captured list field `c`; Release IL matched except the single `callvirt` where Mathcad emits `call` for `a(int)`. Restored its placeholder and retained the explicit blocker; the field receiver cannot be lowered to the required opcode by this C# form.
+- Release IL report: `.mirror-cache/release-il-942c139378c8/release-il.json` — PASS, 3,200 checked; all four selected validation helpers matched.
+- `python tools/lint/lint.py --base origin/main` passed after the helper aliases were added.
+- `MathNode+b_::a()` and `MathNode+c_::a()` remain blocked on captured outer-instance receivers (`call` vs Roslyn `callvirt`). `MathNode+h_::IEnumerator<MathNode>.get_Current()` remains product-only with no Mathcad counterpart.
+- The five unrelated baseline failures in the earlier full project report are present on `origin/main` without this batch: `MathNode::get_TreeList`, `MathNode::b(Panacea&)`, `MathNode::a(Panacea&)`, `MathNode::get_HasNonLabeledIdDescendants`, and `MathNode::get_IsNonLabeledId`. The first three are generated or product-only entries; the last two properties have no Mathcad counterpart under those Quire names.

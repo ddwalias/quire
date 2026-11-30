@@ -31,10 +31,6 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
     private bool j_;
     [global::Quire.Mirror.MirrorStub]
     private global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.Tree.MathNode> TreeList { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private bool b(out global::Quire.EquationEditor.Tree.Parsing.Panacea A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private bool a(out global::Quire.EquationEditor.Tree.Parsing.Panacea A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.MathNode+a, Ptc.EquationEditor")]
     private sealed partial class a_ : global::Quire.EquationEditor.Tree.IMathNodeList, global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.Tree.MathNode>, global::System.Collections.IEnumerable
     {
