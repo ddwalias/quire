@@ -755,11 +755,12 @@ class MsvcLocalStaticTests(unittest.TestCase):
             structure = root / 'tools/Quire.Tools.MethodAudit/Structure.cs'
             model = root / 'tools/Quire.Tools.MirrorGen/Model.cs'
             metadata = root / 'tools/Quire.Tools.MirrorGen/MetadataLoader.cs'
+            backing = root / 'tools/Quire.Tools.MirrorGen/EventBacking.cs'
             (work / 'Test.csproj').write_text(f'''<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
 <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><Compile Include="{structure}" Link="Structure.cs" /><Compile Include="{model}" Link="Model.cs" />
-<Compile Include="{metadata}" Link="MetadataLoader.cs" /></ItemGroup></Project>''')
+<Compile Include="{metadata}" Link="MetadataLoader.cs" /><Compile Include="{backing}" Link="EventBacking.cs" /></ItemGroup></Project>''')
             (work / 'Program.cs').write_text('''
 string? Map(string field, string owner, string mapped, string method) => StructureReader.LocalStaticName(field, owner, mapped, method);
 void Check(bool condition) { if (!condition) throw new Exception("Unexpected static field mapping"); }
