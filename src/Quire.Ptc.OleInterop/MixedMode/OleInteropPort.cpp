@@ -53,7 +53,7 @@ struct POleSite
     virtual void slot25() = 0;
     virtual void slot26() = 0;
     virtual void slot27() = 0;
-    virtual void GetExtent(int* extent) = 0;
+    virtual void GetExtent(int* const extent) = 0;
     virtual void slot29() = 0;
     virtual void slot30() = 0;
     virtual void slot31() = 0;
@@ -255,8 +255,10 @@ namespace PtcOleInterop
 
     public:
         [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Release IL field-token owner identity differs between the Quire native struct and Mathcad")]
         OleSite()
         {
+            // _pole_img_hnd has candidate owner [quire.ptc.oleinterop] and baseline owner [ptc.oleinterop].
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"OleSite::.ctor"));
         }
 
@@ -429,10 +431,15 @@ namespace PtcOleInterop
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetExtent"));
         }
-        [Quire::Mirror::MirrorStubAttribute]
         virtual void GetExtent([Runtime::InteropServices::Out] int% width, [Runtime::InteropServices::Out] int% height)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetExtent"));
+            Run();
+            POleSite* site = _pSite;
+            int extent[2];
+            site->GetExtent(extent);
+            width = extent[0];
+            height = extent[1];
+            GC::KeepAlive(this);
         }
         [Quire::Mirror::MirrorStubAttribute]
         virtual bool ActivateInPlace()
