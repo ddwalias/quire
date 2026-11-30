@@ -401,6 +401,11 @@ def compare(before, after, types=(), methods=(), everything=False):
                 and not (previous is None and row.get('original') is None):
             skip(key, row)
             continue
+        # Roslyn's InlineArray helpers behind a params span live in the module's own <PrivateImplementationDetails>; the
+        # original's are obfuscated (bs::a, bs::b), so they pair with no member. A call to either compares by signature.
+        if row.get('original') is None and row['type'] == '<PrivateImplementationDetails>'                 and row['signature'].startswith(('InlineArrayElementRef`2(', 'InlineArrayAsReadOnlySpan`2(')):
+            skip(key, row)
+            continue
         # D21: an existing product-only member (no Mathcad counterpart before or after) may change; new ones still fail.
         # Not a compiler-generated helper of a mirrored type (a closure whose ordinal missed), nor a selected member.
         if row.get('original') is None and previous is not None and previous.get('original') is None \
