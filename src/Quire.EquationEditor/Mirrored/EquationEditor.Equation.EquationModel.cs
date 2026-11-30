@@ -653,20 +653,28 @@ public partial class EquationModel
         }
     }
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public void Cut() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Cut()
+    {
+        new e_(this, o.a7, "Cut").a();
+    }
 
     [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
     public bool Paste() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public void CloseParen() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void CloseParen()
+    {
+        new e_(this, o.n, "CloseParen").a();
+    }
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public void ToggleGreek() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void ToggleGreek()
+    {
+        new e_(this, o.l, "Greek").a();
+    }
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public void ConvertToOperator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void ConvertToOperator()
+    {
+        new e_(this, o.o, "Convert to operator").a();
+    }
 
     [MirrorVerified("Release IL")]
     public void ScopeIdentifier(string idSexpr)
@@ -696,11 +704,15 @@ public partial class EquationModel
         ScopeNode(nodeToScope);
     }
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public void InsertString(string str) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void InsertString(string str)
+    {
+        new e_(this, () => o.z(str), "insert string").a();
+    }
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public void InsertInputControl(InputControlTypes inputControlType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void InsertInputControl(InputControlTypes inputControlType)
+    {
+        new e_(this, () => o.y(inputControlType), "insert input control").a();
+    }
 
     [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
     public void Delete(Direction deleteDirection) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -1082,7 +1094,7 @@ public partial class EquationModel
 
         [MirrorVerified("Release IL")]
         [SkipLocalsInit] // Mathcad has .initlocals False
-        public bool a()
+        public virtual bool a() // virtual so call sites emit callvirt on the new instance as Mathcad does
         {
             e = new c_(c);
             if (!CommandBuffer.Execute(this, null))
