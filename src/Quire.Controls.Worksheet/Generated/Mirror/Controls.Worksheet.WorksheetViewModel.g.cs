@@ -36,20 +36,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveItemCommand, Ptc.Controls.Worksheet")]
     internal partial class RemoveItemCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        protected global::Quire.Controls.Core.IWhiteboardItem _item;
-        [global::Quire.Mirror.MirrorStub]
-        protected global::System.Windows.Point _itemLocation;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly bool _activateItemOnUndo;
-        [global::Quire.Mirror.MirrorStub]
-        public RemoveItemCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::Quire.Controls.Core.IWhiteboardItem itemToRemove, bool activateItemOnUndo) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override bool Do() => base.Do();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => base.Undo();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Redo() => base.Redo();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+InsertSpaceCommand, Ptc.Controls.Worksheet")]

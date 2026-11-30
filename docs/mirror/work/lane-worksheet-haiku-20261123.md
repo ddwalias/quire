@@ -303,3 +303,9 @@
 - Owner: Codex worker; branch `feature/codex-worksheetvm-2`. Implemented the separator construction and `Do`, `Undo`, and `Redo`; removed those generated stubs. The constructor uses the interface local and an early return to match Mathcad's call target and branch.
 - Release IL report: `.mirror-cache/release-il-131176ae7c14/release-il.json` — PASS, 2,863 exact, 0 failures; all four command methods match. Lint and `git diff --check` pass.
 - Remaining: nested command classes and closure-heavy top-level members listed in the continuation task.
+
+## WorksheetViewModel nested command continuation — RemoveItemCommand
+
+- Owner: Codex worker; branch `feature/codex-worksheetvm-2`. Implemented fields, constructor, `Do`, `Undo`, `Redo`, and `RemoveItem`; removed corresponding generated stubs. Kept the constructor, overrides, and private helper in Mathcad member order for the `Undo` lambda ordinal.
+- Release IL report: `.mirror-cache/release-il-ae67da031eb0/release-il.json` — PASS, 2,877 exact, 0 failures; all five methods and the `Undo` lambda match. Lint and `git diff --check` pass.
+- Remaining: nested command classes and closure-heavy top-level members listed in the continuation task.

@@ -4885,6 +4885,56 @@ private partial class WorksheetMouseDownHandler
 
 internal partial class RemoveItemCommand
     {
+        protected global::Quire.Controls.Core.IWhiteboardItem _item;
+
+        protected global::System.Windows.Point _itemLocation;
+
+        private readonly bool _activateItemOnUndo;
+
+        public RemoveItemCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::Quire.Controls.Core.IWhiteboardItem itemToRemove, bool activateItemOnUndo)
+            : base(viewModel, "Remove item from worksheet")
+        {
+            _item = itemToRemove;
+            _activateItemOnUndo = activateItemOnUndo;
+        }
+
+        public override bool Do()
+        {
+            base.Do();
+            if (_item != null)
+            {
+                _itemLocation = _viewModel.GetWorksheetSectionItemLocation(_item);
+                RemoveItem();
+            }
+
+            return true;
+        }
+
+        public override void Undo()
+        {
+            base.Undo();
+            if (_activateItemOnUndo)
+            {
+                ItemManager.ExecuteOnLoad(_item, () => _item.Activate(isActive: true));
+            }
+
+            ViewModel.AddItemAtLocation(_item, _itemLocation);
+            if (_item is global::Quire.Calculation.Core.ICalculatable calculatable)
+            {
+                calculatable.Commit();
+            }
+        }
+
+        public override void Redo()
+        {
+            base.Redo();
+            RemoveItem();
+            if (_activateItemOnUndo)
+            {
+                _viewModel.InsertionPoint = _itemLocation;
+            }
+        }
+
         private void RemoveItem()
         {
             ViewModel._model.RemoveItem(_item);
