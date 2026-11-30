@@ -5255,6 +5255,27 @@ internal partial class RemoveItemCommand
         }
     }
 
+    internal partial class PageBreakCommand
+    {
+        private void InsertThePageBreak()
+        {
+            _pageBreak.NextPage = ViewModel.GetPageIndex(_newInsertionPoint.Y);
+            _viewModel.WorksheetContent.AddPageBreakAtLocation(_pageBreak, new Point(0.0, _newInsertionPoint.Y));
+            MovePageBreakPositionsForward(_pageBreak, includeStart: false);
+
+            if (_moveItemsAfterNextPageBreakCommand != null)
+            {
+                _moveItemsAfterNextPageBreakCommand.Do();
+            }
+            if (_moveItemsBeforeNextPageBreakCommand != null)
+            {
+                _moveItemsBeforeNextPageBreakCommand.Do();
+            }
+
+            _viewModel.InsertionPoint = _newInsertionPoint;
+        }
+    }
+
     internal partial class RemoveAnnotationCommand
     {
         private readonly global::System.Collections.Generic.Dictionary<global::System.Windows.UIElement, global::Quire.Controls.Core.Serialization.AnnotationTypeList> _annotationsRemoved = new();

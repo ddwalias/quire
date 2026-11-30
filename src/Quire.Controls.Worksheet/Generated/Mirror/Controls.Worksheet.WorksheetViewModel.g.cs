@@ -149,8 +149,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
         private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsBeforeNextPageBreakCommand;
         [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsAfterNextPageBreakCommand;
-        [global::Quire.Mirror.MirrorStub]
-        private void InsertThePageBreak() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveAnnotationCommand, Ptc.Controls.Worksheet")]
