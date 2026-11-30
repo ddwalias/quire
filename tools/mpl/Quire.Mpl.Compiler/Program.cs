@@ -2360,9 +2360,21 @@ static void EmitImportedArguments(MethodInfo method, IReadOnlyList<MplExpr> call
     for (var index = 0; index < callArguments.Count; index++)
     {
         var argument = callArguments[index];
-        EmitValue(argument, il, locals, arguments, methods, typeAliases, install);
         var parameterIndex = index - offset;
-        if (parameterIndex >= 0 && method.GetParameters()[parameterIndex].ParameterType == typeof(object))
+        var parameterType = parameterIndex >= 0
+            ? method.GetParameters()[parameterIndex].ParameterType
+            : null;
+        var previousRawDelegate = MplCompilerContext.EmitRawDelegate;
+        if (parameterType == typeof(Delegate)) MplCompilerContext.EmitRawDelegate = true;
+        try
+        {
+            EmitValue(argument, il, locals, arguments, methods, typeAliases, install);
+        }
+        finally
+        {
+            MplCompilerContext.EmitRawDelegate = previousRawDelegate;
+        }
+        if (parameterType == typeof(object))
             BoxValueIfNeeded(argument, il, locals, typeAliases);
     }
 }
