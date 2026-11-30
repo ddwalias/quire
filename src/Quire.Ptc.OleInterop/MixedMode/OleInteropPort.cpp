@@ -17,7 +17,7 @@ struct IOleObject
     virtual void slot10() = 0;
     virtual void slot11() = 0;
     virtual void slot12() = 0;
-    virtual int UpdateLink() = 0;
+    virtual long UpdateLink() = 0;
 };
 
 struct pole_event_data;
@@ -43,8 +43,8 @@ struct POleSite
     virtual void slot15() = 0;
     virtual void slot16() = 0;
     virtual void slot17() = 0;
-    virtual int Activate(int mode) = 0;
-    virtual int ActivatePrimary() = 0;
+    virtual long Activate(int mode) = 0;
+    virtual long ActivatePrimary() = 0;
     virtual void slot20() = 0;
     virtual void slot21() = 0;
     virtual bool SetExtent(int* extent) = 0;
@@ -73,7 +73,7 @@ struct POleSite
     virtual void slot45() = 0;
     virtual void slot46() = 0;
     virtual bool UpdateStorage() = 0;
-    virtual int Run() = 0;
+    virtual long Run() = 0;
     virtual bool Save(wchar_t* filename, wchar_t** excludeElementsNames, unsigned __int64 count) = 0;
     virtual void SetOleContainerPath(wchar_t const* containerPath) = 0;
 };
@@ -264,7 +264,7 @@ namespace Quire::PtcOleInterop
             GC::KeepAlive(this);
         }
         [Quire::Mirror::MirrorStubAttribute] HBITMAP__* CreateHBitmapForDC(System::Windows::Int32Rect newRect, HDC__* hdc) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmapForDC")); }
-        Quire::OLE::OleResult ConvertOleResult(int hr)
+        Quire::OLE::OleResult ConvertOleResult(long hr)
         {
             if (hr == -2147221014) return Quire::OLE::OleResult::CantOpenFile;
             if (hr == -2147287038) return Quire::OLE::OleResult::MissingData;
@@ -567,7 +567,7 @@ namespace Quire::PtcOleInterop
         }
         virtual Quire::OLE::OleResult Run()
         {
-            int hr = -2147467259;
+            long hr = -2147467259;
             if (_pSite != nullptr)
             {
                 if (!IsRunning)
@@ -592,7 +592,7 @@ namespace Quire::PtcOleInterop
         }
         virtual Quire::OLE::OleResult UpdateLink()
         {
-            int hr = -2147467259;
+            long hr = -2147467259;
             IOleObject* oleObject = nullptr;
             POleSite* site = _pSite;
             if (site != nullptr && site->GetOleObject(&oleObject))
