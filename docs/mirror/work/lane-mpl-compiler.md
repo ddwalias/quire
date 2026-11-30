@@ -237,6 +237,13 @@ These are proposals only; this batch does not edit MirrorGen, `release_il.py`, M
 - Validation: `python tools/mpl/test_interface_modules.py` passed; all 30 methods are exact by MethodAudit, and the Mpl custom-attribute payloads and member order match.
 - Remaining: add production per-module projects/MSBuild integration after gate changes are approved; extend the compiler to real bodies only in a later phase.
 
+### EfiSymbolicsMacros start and McdUnitSystemSI parser follow-up
+
+- Owner: task `task_f4addc63b15c`; branch `feature/mplc-efisymbolicsmacros` from current `origin/main`.
+- `tools/mpl/thin-sources/EfiSymbolicsMacros.mpl` starts the next tier-8 Efi module. The compiler now reads imported data-constructor declarations, keeps tag ordinals scoped to the imported data type, resolves their Mpl runtime classes, and emits nested case patterns without extra field locals. The authored `nullp` and `symbol_is` methods are exact by Release MethodAudit; `python tools/mpl/test_symbolics_macros_subset.py` reproduces those checks.
+- Remaining in `EfiSymbolicsMacros`: 16 exported methods and the generated macro helper methods are not authored. The first structural gap is `Update`/`.cctor`: Release creates `MplFunctionMacro` values and assigns generated `$$7*` functions, while this subset emits only its two bodies; this is an explicit `[MirrorBlocked]` checkpoint for continuing the module, not a complete assembly result.
+- McdUnitSystemSI’s `:=` failure was a lexer gap: its authored source uses U+0086/U+0087 separator characters inside encoded identifiers, which were not accepted by the lexer. The compiler now keeps those characters in one identifier; the targeted suite proceeds through compilation and MethodAudit, with 15/16 bodies exact. The remaining `.cctor` mismatch is after the `$$4m_84fe9b40` delegate construction: the candidate emits a second `DelegateFunction.make` before storing the field, while Release stores the first delegate immediately. This remains a separate source/lowering mismatch.
+
 ## Step 3: interface and thin-wrapper module batch
 
 The next five modules are now authored under `tools/mpl` and emitted by the compiler. `EfiImage`, `EfiStatistics`, and `McdEfi` have only the generated `Update`, `.cctor`, and `.ctor` methods; the `McdEfi` interface is import-only, with no exported signatures. `McdUnitSystemMKS` and `McdUnitSystemUS` add one global `system` field and one or two unary unit wrappers. Their authored equations are `system = McdStaticUnitSystem*.system` and `op_* value = McdRun.times_unit value McdUnitSystemSI.mc_*`.
