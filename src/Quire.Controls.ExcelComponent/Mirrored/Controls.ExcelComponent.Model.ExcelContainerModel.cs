@@ -20,6 +20,13 @@ namespace Quire.Controls.ExcelComponent.Model;
 
 public partial class ExcelContainerModel
 {
+    [global::Quire.Mirror.MirrorStub]
+    public ExcelContainerModel()
+        : base(new global::Quire.PtcOleInterop.OleSite(), false)
+    {
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    }
+
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ExcelContainerModel+DisconnectedHResult, Ptc.Controls.ExcelComponent")]
     private enum DisconnectedHResult : uint
     {
@@ -54,97 +61,9 @@ public partial class ExcelContainerModel
 
     protected override bool CheckOleActiveState => true;
 
-    public QueryAttachedInputsOrOutputsHandler QueryAttachedInputsOrOutputs { get; set; }
-
-    public override bool ShouldCommitAtLeastOnce => true;
-
-    public override bool ShouldCommitIfDirty => true;
-
-    public global::System.Nullable<bool> IsAsIcon { get; set; }
-
-    public bool NeedRecalculateOnClose { get; set; }
-
-    public override string ProgId => "Excel.Sheet";
-
-    private AppEvents_Event AppEvents
-    {
-        set
-        {
-            if (_appEvents != null)
-            {
-                try
-                {
-                    _appEvents.WorkbookActivate -= OnWorkbookActivate;
-                    _appEvents.WorkbookOpen -= OnWorkbookOpen;
-                }
-                catch (Exception ex)
-                {
-                    DebugTools.FailAssertion(ex.Message);
-                }
-            }
-            _appEvents = value;
-            if (_appEvents != null)
-            {
-                try
-                {
-                    _appEvents.WorkbookOpen += OnWorkbookOpen;
-                    _appEvents.WorkbookActivate += OnWorkbookActivate;
-                }
-                catch (Exception ex)
-                {
-                    DebugTools.FailAssertion(ex.Message);
-                }
-            }
-        }
-    }
-
-    protected override EnumFunctionalityKey ToggleActivateStateFunctionalityKey => (EnumFunctionalityKey)797;
-
-    private bool IsDeactivateInitiatedFromMathcad { get; set; }
-
-    protected override bool IsDisconnected
-    {
-        get
-        {
-            object oleObject = GetOleObject(forceRun: false, ignoreRunningState: true);
-            try
-            {
-                _ = ((Workbook)oleObject).Application;
-            }
-            catch (Exception ex)
-            {
-                int value;
-                if (ex is InvalidCastException)
-                {
-                    IntPtr interfacePointer;
-                    Guid iid = typeof(Workbook).GUID;
-                    value = Marshal.QueryInterface(Marshal.GetIUnknownForObject(oleObject), in iid, out interfacePointer);
-                }
-                else
-                {
-                    value = Marshal.GetHRForException(ex);
-                }
-                return (from hRes in Enum.GetValues(typeof(DisconnectedHResult)).OfType<DisconnectedHResult>()
-                    select (uint)hRes).Contains((uint)value);
-            }
-            return base.IsDisconnected;
-        }
-    }
-
     public event global::System.Action RequestEvaluation;
 
-    public ExcelContainerModel()
-        : base(new global::Quire.PtcOleInterop.OleSite(), false)
-    {
-        OleShownSync += OnOleShownSync;
-        OleClosedSync += () => AppEvents = null;
-        _appBehaviorOptions = global::Quire.Services.AppServiceRegistry.GetService<global::Quire.Services.IApplicationBehaviorOptions>();
-        _postOleClosedTimer = new System.Windows.Threading.DispatcherTimer((System.Windows.Threading.DispatcherPriority)10, Dispatcher);
-        _postOleClosedTimer.Tick += PostOleClosed;
-    }
-
-
-
+    public QueryAttachedInputsOrOutputsHandler QueryAttachedInputsOrOutputs { get; set; }
 
     public bool? GetExcelVersionInstalled(bool forceRun)
     {
@@ -249,7 +168,9 @@ public partial class ExcelContainerModel
         ClearMessage(MessageCategory.UnsynchronizedResults);
     }
 
+    public override bool ShouldCommitAtLeastOnce => true;
 
+    public override bool ShouldCommitIfDirty => true;
 
     private global::Microsoft.Office.Interop.Excel.Sheets GetWorksheets(bool forceRun)
     {
@@ -416,6 +337,7 @@ public partial class ExcelContainerModel
         }
     }
 
+    public global::System.Nullable<bool> IsAsIcon { get; set; }
 
     public override IList<IRegionPersistentData> SetRegionPersistentData(IDeS11NProvider d11NProvider, excelContainerType excelContainer)
     {
@@ -493,6 +415,7 @@ public partial class ExcelContainerModel
         }
     }
 
+    public bool NeedRecalculateOnClose { get; set; }
 
     private void OnOleShownSync()
     {
@@ -537,6 +460,7 @@ public partial class ExcelContainerModel
         ClearMessage(MessageCategory.UnsynchronizedResults);
     }
 
+    public override string ProgId => "Excel.Sheet";
 
     protected override void OnStartRunning()
     {
@@ -545,6 +469,37 @@ public partial class ExcelContainerModel
         RegisterOnActivateHandler();
     }
 
+    private AppEvents_Event AppEvents
+    {
+        set
+        {
+            if (_appEvents != null)
+            {
+                try
+                {
+                    _appEvents.WorkbookActivate -= OnWorkbookActivate;
+                    _appEvents.WorkbookOpen -= OnWorkbookOpen;
+                }
+                catch (Exception ex)
+                {
+                    DebugTools.FailAssertion(ex.Message);
+                }
+            }
+            _appEvents = value;
+            if (_appEvents != null)
+            {
+                try
+                {
+                    _appEvents.WorkbookOpen += OnWorkbookOpen;
+                    _appEvents.WorkbookActivate += OnWorkbookActivate;
+                }
+                catch (Exception ex)
+                {
+                    DebugTools.FailAssertion(ex.Message);
+                }
+            }
+        }
+    }
 
     private void RegisterOnActivateHandler()
     {
@@ -638,6 +593,7 @@ public partial class ExcelContainerModel
         return false;
     }
 
+    protected override EnumFunctionalityKey ToggleActivateStateFunctionalityKey => (EnumFunctionalityKey)797;
 
     protected override bool BeforeActivate()
     {
@@ -656,6 +612,7 @@ public partial class ExcelContainerModel
         base.AfterActivate();
     }
 
+    private bool IsDeactivateInitiatedFromMathcad { get; set; }
 
     protected override void DoDeactivate()
     {
@@ -730,6 +687,34 @@ public partial class ExcelContainerModel
     }
 
 
+    protected override bool IsDisconnected
+    {
+        get
+        {
+            object oleObject = GetOleObject(forceRun: false, ignoreRunningState: true);
+            try
+            {
+                _ = ((Workbook)oleObject).Application;
+            }
+            catch (Exception ex)
+            {
+                int value;
+                if (ex is InvalidCastException)
+                {
+                    IntPtr interfacePointer;
+                    Guid iid = typeof(Workbook).GUID;
+                    value = Marshal.QueryInterface(Marshal.GetIUnknownForObject(oleObject), in iid, out interfacePointer);
+                }
+                else
+                {
+                    value = Marshal.GetHRForException(ex);
+                }
+                return (from hRes in Enum.GetValues(typeof(DisconnectedHResult)).OfType<DisconnectedHResult>()
+                    select (uint)hRes).Contains((uint)value);
+            }
+            return base.IsDisconnected;
+        }
+    }
 
     public void HideOleObject()
     {
