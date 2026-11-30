@@ -22,6 +22,32 @@ public partial class CMathcadPrimeWorksheet
 {
     private readonly bool _isUiInteractiveModeDisabled;
 
+
+    private partial class WorksheetData
+    {
+        private string _documentFullName;
+        private string _documentName;
+
+        public string DocumentFullName
+        {
+            get => _documentFullName;
+            set => _documentFullName = string.IsNullOrEmpty(value) ? string.Empty : value;
+        }
+
+        public string DocumentName => _documentName;
+
+        public WorksheetData(string documentFullName, string documentName)
+        {
+            UpdateWorksheetData(documentFullName, documentName);
+        }
+
+        public void UpdateWorksheetData(string documentFullName, string documentName)
+        {
+            _documentFullName = documentFullName ?? string.Empty;
+            _documentName = documentName ?? string.Empty;
+        }
+    }
+
     private WorksheetData worksheetData { get; set; }
 
     [global::Quire.Mirror.MirrorStub]

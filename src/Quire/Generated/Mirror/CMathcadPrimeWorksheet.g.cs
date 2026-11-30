@@ -15,17 +15,5 @@ public partial class CMathcadPrimeWorksheet : global::Quire.Automation.IMathcadP
     [global::Quire.Mirror.MirrorOf("Spirit.CMathcadPrimeWorksheet+WorksheetData, MathcadPrime")]
     private partial class WorksheetData
     {
-        [global::Quire.Mirror.MirrorStub]
-        private string _documentFullName;
-        [global::Quire.Mirror.MirrorStub]
-        private string _documentName;
-        [global::Quire.Mirror.MirrorStub]
-        public string DocumentFullName { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public string DocumentName { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public WorksheetData(string documentFullName, string documentName) { }
-        [global::Quire.Mirror.MirrorStub]
-        public void UpdateWorksheetData(string documentFullName, string documentName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

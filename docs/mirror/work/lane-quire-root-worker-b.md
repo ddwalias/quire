@@ -28,3 +28,9 @@
 - Accessor setters filled from the template: `Modified`, `WorksheetTabIcon`, `WorksheetTabName`, `WorksheetClosingPrompt`, `WorksheetWorkingDirectory`, `DefaultCalculationTimeout`; `WorksheetDisplayedFilePath` property block.
 - Release IL: PASS (`--project Quire`), 3260 checked, 0 failures.
 - Remaining in this file: the nested `WorksheetData` members (generated stubs), and the `.g.cs` stubs of this type.
+
+## Batch 5 — nested WorksheetData
+
+- Hand-written nested `WorksheetData` in `src/Quire/Mirrored/CMathcadPrimeWorksheet.cs`: fields, `DocumentFullName` (empty-string guard), `DocumentName`, constructor, `UpdateWorksheetData` (`??` shape). Its 12 generated stub lines are removed from `src/Quire/Generated/Mirror/CMathcadPrimeWorksheet.g.cs` in the same change.
+- Release IL: PASS (`--project Quire`), 3265 checked, 0 failures.
+- Remaining in this type: none found in the open-stub list. The `.g.cs` wrapper for the type has no other stubs.
