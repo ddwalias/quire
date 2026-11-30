@@ -339,10 +339,21 @@ namespace PtcOleInterop
 
         virtual property String^ ProgId
         {
-            [Quire::Mirror::MirrorStubAttribute]
             String^ get()
             {
-                throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ProgId.get"));
+                String^ text = nullptr;
+                POleSite* site = _pSite;
+                if (site != nullptr)
+                {
+                    wchar_t progId[260];
+                    site->GetProgId(progId);
+                    IntPtr pointer(progId);
+                    text = Marshal::PtrToStringUni(pointer);
+                }
+
+                String^ result = String::IsNullOrEmpty(text) ? nullptr : text;
+                GC::KeepAlive(this);
+                return result;
             }
         }
 
