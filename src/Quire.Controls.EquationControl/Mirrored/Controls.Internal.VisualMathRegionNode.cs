@@ -1,9 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using Quire.Calculation.Core;
 using Quire.Controls.Core;
+using Quire.EquationEditor;
 using Quire.EquationEditor.View;
 using System.Linq;
 using Quire.Wpf;
@@ -1515,4 +1519,114 @@ internal partial class VisualMathRegionNode
             e.Handled = true;
         }
     }
+
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        if (Mouse.Captured != this || e.LeftButton != MouseButtonState.Pressed)
+        {
+            return;
+        }
+        Point position = e.GetPosition(this);
+        if (!_isDragging)
+        {
+            if (WpfUtils.DistancePointToPoint(position, _mouseDownPosition) < 5.0)
+            {
+                return;
+            }
+            _isDragging = true;
+        }
+        VisualMathNodeHitTestResult hitTestResult = GetHitTestResult(position);
+        if (hitTestResult == null)
+        {
+            return;
+        }
+        Direction arg;
+        if (position.X < _mouseDownPosition.X)
+        {
+            arg = Direction.Left;
+        }
+        else
+        {
+            arg = Direction.Right;
+        }
+        e.Handled = true;
+        Direction direction = hitTestResult.NodeSideHit;
+        if (direction == Direction.Indeterminate)
+        {
+            direction = hitTestResult.CaretSideHit;
+        }
+        IVisualMatrixNode visualMatrixNode = ((DependencyObject)hitTestResult.NodeHit).TryFindVisualAncestor<IVisualMatrixNode>();
+        if (visualMatrixNode != null)
+        {
+            int rowShift = 0;
+            int columnShift = 0;
+            visualMatrixNode.TryDragIntoHiddenPart(hitTestResult.NodeHit, out rowShift, out columnShift);
+            if ((rowShift != 0 || columnShift != 0) && DragIntoMatrixHiddenPart != null)
+            {
+                DragIntoMatrixHiddenPart(visualMatrixNode, rowShift, columnShift);
+            }
+        }
+        if (MouseDragOver != null)
+        {
+            MouseDragOver(hitTestResult.NodeHit, arg, direction);
+        }
+    }
+
+    private bool OnInput(Point position, int count, bool capture = true)
+    {
+        if (Mouse.Captured == this)
+        {
+            return true;
+        }
+        VisualMathNodeHitTestResult hitTestResult = GetHitTestResult(position);
+        if (hitTestResult == null)
+        {
+            return true;
+        }
+        if (capture)
+        {
+            Mouse.Capture(this);
+        }
+        _isDragging = false;
+        if (count == 1)
+        {
+            IVisualComboBoxControlNode visualComboBoxControlNode = hitTestResult.NodeHit as IVisualComboBoxControlNode;
+            bool isDropDownOpen = visualComboBoxControlNode?.IsDropDownOpen ?? false;
+            FireNodeClick(hitTestResult.NodeHit, hitTestResult.CaretSideHit, hitTestResult.NodeSideHit, hitTestResult.OperatorPartIndexHit, hitTestResult.PointHit);
+            if (visualComboBoxControlNode != null)
+            {
+                visualComboBoxControlNode.IsDropDownOpen = isDropDownOpen;
+            }
+        }
+        else if (count == 2)
+        {
+            FireNodeDoubleClick(hitTestResult.NodeHit, hitTestResult.CaretSideHit, hitTestResult.NodeSideHit, hitTestResult.OperatorPartIndexHit, hitTestResult.PointHit);
+        }
+        return true;
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Roslyn gives the foreach variable local slot 0 where the original keeps RubberBandHighlighter there (stloc.1 vs stloc.0)")]
+    public void SetWarnings(IList<(RedefinitionWarning, IVisualMathNode)> warnings) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("the ICanBlockFocus conditional and the local layout differ from the original (brtrue sense at #19)")]
+    private void HandleLostFocus(object sender, RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("pattern-variable local slot order: the original keeps the bool in slot 2 (stloc.3 vs stloc.2)")]
+    public void FireCanInsertInputControl(object sender, CanExecuteRoutedEventArgs canExecuteRoutedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public void SetError(IEngineError error, IVisualMathNode node)
+    {
+        SetError(error, node != null ? new IVisualMathNode[1] { node } : null);
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("branch layout at the ErrorMessage check differs (brfalse sense, one instruction fewer before it)")]
+    public void SetError(IEngineError error, IList<IVisualMathNode> nodes) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("loop and enumeration local slots differ from the original for the Children loop (stloc.s 9 vs stloc.2)")]
+    private void RecursiveRemoveOfEditors(Panel visual) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

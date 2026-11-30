@@ -24,6 +24,14 @@
 - Release IL: PASS, 5127 checked, 0 failures. Unfinished in the project: 111.
 - Remaining: VisualMathRegionNode (24 stubs) and the EquationControl placeholders.
 
+## Batch 4: VisualMathRegionNode (non-closure members)
+
+- Exact: `OnMouseMove` (if/else assignment shape), `OnInput` (if/else-if on the click count), `SetError(IEngineError, IVisualMathNode)`.
+- Parked with `MirrorBlocked` (throw body as generated): `SetWarnings` (foreach local slot), `HandleLostFocus` (ICanBlockFocus branch layout), `FireCanInsertInputControl` (pattern local slot), `SetError(IEngineError, IList)` (branch layout), `RecursiveRemoveOfEditors` (enumeration local slots).
+- Added usings: `System.Windows.Controls`, `System.Windows.Documents`, `Quire.Calculation.Core`, `Quire.EquationEditor`.
+- Release IL: PASS, 5130 checked, 0 failures. Unfinished in the project: 108.
+- Still open: closure members (`RefreshView`, `SetupCommands`, `HandleGotFocus`, `BuildAndExecPasteCmd`, `BuildAndExecCutCmd`, `RemoveWarnings`, `BackUpLabeledIdDictionary`, `IsLabeledIdDictionaryEqualToBackUp`), `AutomateKeypress` (string concat form), `FireCanSwitchToLineBreakOperator`, constructors and `.cctor` fields.
+
 ## Stopped here: remaining work and blockers
 
 - Project state on `main` (29e53f856): Release IL gate PASS, 5127 exact, 111 unfinished.
