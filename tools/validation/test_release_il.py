@@ -291,6 +291,11 @@ class ReleaseIlAcceptanceTests(unittest.TestCase):
         before = method('Initialize`0()->Void|True', exact=True, mixed_mode=True)
         before.update(type='LanguageSupport')
         self.assertFalse(compare(inventory(before), inventory(startup))['passed'])
+        # A paired startup row with an inexact declaration was never an exact IL member.
+        before.update(shape_matches=False)
+        result = compare(inventory(before), inventory(startup))
+        self.assertTrue(result['passed'])
+        self.assertEqual(result['toolset_support'], 1)
 
     def test_mixed_mode_members_with_a_counterpart_must_still_match(self):
         row = method('std.endl`0()->Void|True', exact=False, mixed_mode=True)

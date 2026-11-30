@@ -373,7 +373,8 @@ def compare(before, after, types=(), methods=(), everything=False):
             continue
         checked.append(key)
         # Startup code of a mixed-mode module is the toolset's, paired or not; only one that was exact keeps its obligation.
-        if startup_support(row) and not (previous and previous.get('exact_match') is True):
+        if startup_support(row) and not (previous and previous.get('exact_match') is True
+                                         and previous.get('shape_matches') is True):
             skip(key, row)
             continue
         # A native pair's machine code follows the rule for IL: an unchanged body that never matched stays out.
