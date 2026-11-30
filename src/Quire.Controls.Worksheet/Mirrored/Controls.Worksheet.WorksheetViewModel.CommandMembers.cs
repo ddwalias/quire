@@ -118,13 +118,58 @@ internal partial class WorksheetViewModel
         {
         }
 
-        [global::Quire.Mirror.MirrorStub]
         public void MovePageBreakPositionsForward(IWorksheetPageBreak pageBreak, bool includeStart, int pageCount = 1)
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        {
+            if (pageCount == 0)
+            {
+                return;
+            }
 
-        [global::Quire.Mirror.MirrorStub]
+            Point itemLocation = _viewModel.WorksheetContent.GetItemLocation(pageBreak);
+            double offset = _viewModel.PageLayout.PageBodyHeight * pageCount;
+            foreach (IWorksheetPageBreak currentPageBreak in ViewModel.PageBreaks)
+            {
+                if (currentPageBreak == pageBreak && !includeStart)
+                {
+                    continue;
+                }
+
+                Point currentLocation = _viewModel.WorksheetContent.GetItemLocation(currentPageBreak);
+                if (currentLocation.Y.IsGreaterThanOrEqual(itemLocation.Y))
+                {
+                    _viewModel.WorksheetContent.SetItemLocation(currentPageBreak, new Point(currentLocation.X, currentLocation.Y + offset));
+                    currentPageBreak.NextPage += pageCount;
+                    _viewModel.Pages.Count.UpTo(currentPageBreak.NextPage, _ => _viewModel.PageManager.AppendNewPage());
+                    ViewModel.SetPagebreakVisualOffset(currentPageBreak);
+                }
+            }
+        }
+
         public void MovePageBreakPositionsBackward(IWorksheetPageBreak pageBreak, bool includeStart, int pageCount = 1)
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        {
+            if (pageCount == 0)
+            {
+                return;
+            }
+
+            Point itemLocation = _viewModel.WorksheetContent.GetItemLocation(pageBreak);
+            double offset = _viewModel.PageLayout.PageBodyHeight * pageCount;
+            foreach (IWorksheetPageBreak currentPageBreak in ViewModel.PageBreaks)
+            {
+                if (currentPageBreak == pageBreak && !includeStart)
+                {
+                    continue;
+                }
+
+                Point currentLocation = _viewModel.WorksheetContent.GetItemLocation(currentPageBreak);
+                if (currentLocation.Y.IsGreaterThanOrEqual(itemLocation.Y))
+                {
+                    _viewModel.WorksheetContent.SetItemLocation(currentPageBreak, new Point(currentLocation.X, currentLocation.Y - offset));
+                    currentPageBreak.NextPage -= pageCount;
+                    ViewModel.SetPagebreakVisualOffset(currentPageBreak);
+                }
+            }
+        }
 
         public IEnumerable<IWhiteboardItem> GetItemsBeforePageBreak(Point? referencePoint = null)
         {
