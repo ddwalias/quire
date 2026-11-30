@@ -656,6 +656,129 @@ public partial class EquationModel
         internal bool a() => a_.o.y(b);
     }
 
+    private static partial class a_
+    {
+        internal static bool a(out MathNode definitionNode, out MathNode valueNode, MathNode node)
+        {
+            valueNode = null;
+            definitionNode = null;
+            if (node.DescriptorName == "DEFINITION" || node.DescriptorName == "GLOBAL_DEFINITION")
+            {
+                definitionNode = node[0];
+                MathNode rightSide = node[1];
+                valueNode = rightSide.DescriptorName == "EVALUATION" ? rightSide[0] : rightSide;
+            }
+
+            if (definitionNode != null)
+            {
+                return valueNode != null;
+            }
+
+            return false;
+        }
+
+        [SkipLocalsInit]
+        internal static bool a(MathNode first, MathNode second)
+        {
+            if (first.DescriptorName == "MATRIX"
+                && second.DescriptorName == "MATRIX"
+                && ((MatrixNodeInfo)first.NodeInfo).FullSize == ((MatrixNodeInfo)second.NodeInfo).FullSize)
+            {
+                return a(first);
+            }
+
+            return false;
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Out-parameter locals differ: Quire ldloca.s 2, Mathcad ldloca.s 3 at normalized IL instruction 6.")]
+        internal static List<MathNode> a((string Id, IdLabels? Label) identifier, MathNode node) =>
+            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        private static IEnumerable<MathNode> b(MathNode node)
+        {
+            if (node == null)
+            {
+                return null;
+            }
+
+            IEnumerable<MathNode> result = null;
+            switch (node.DescriptorName)
+            {
+                case "IDENTIFIER":
+                    result = new List<MathNode> { node };
+                    break;
+                case "MATRIX":
+                    result = node.Children.SelectMany(
+                        a__.a ?? (a__.a = new Func<MathNode, IEnumerable<MathNode>>(b)));
+                    break;
+                case "FUNCTION_DEFINITION":
+                case "MATRIX_INDEX":
+                case "MATRIX_ROW":
+                case "MATRIX_COLUMN":
+                    if (node[0].DescriptorName == "IDENTIFIER")
+                    {
+                        result = new List<MathNode> { node[0] };
+                    }
+
+                    break;
+            }
+
+            return result;
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Explicit closure field access differs: Quire stfld a+e::a, Mathcad ldfld a+d::a; first difference at normalized IL instruction 19.")]
+        internal static List<MathNode> a(string expression, MathNode node) =>
+            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        private static bool a(MathNode node)
+        {
+            return node.Children.All(b_.b ?? (b_.b = new Func<MathNode, bool>(b_.a_.a)));
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Local slot differs: Quire stloc.s 4, Mathcad stloc.1 at normalized IL instruction 8.")]
+        internal static IList<string> a(MathNode node, bool includeFunctionDefinition) =>
+            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        private sealed partial class b_
+        {
+            static b_() => a_ = new b_();
+
+            internal bool a(MathNode node) => node.DescriptorName == "IDENTIFIER";
+        }
+
+        private sealed partial class c
+        {
+            internal bool a(MathNode node)
+            {
+                IdLabels? label = MathNode.Utilities.DisplayIdLabelOfNode(node);
+                if (node.NodeInfoValueAsString == a_.Item1)
+                {
+                    if (!label.IsNullOrNone())
+                    {
+                        return a_.Item2 == label;
+                    }
+
+                    return true;
+                }
+
+                return false;
+            }
+        }
+
+        private sealed partial class d
+        {
+            internal bool a(MathNode node) => node.SExpression == a_;
+        }
+
+        private sealed partial class e
+        {
+            internal MathNode a(MathNode node) => a_[node.IndexInParent];
+        }
+    }
+
     internal partial class c_
     {
         public c_(EquationModel model)

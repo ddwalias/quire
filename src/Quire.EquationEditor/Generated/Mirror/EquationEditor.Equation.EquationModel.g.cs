@@ -479,20 +479,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+a, Ptc.EquationEditor")]
     private static partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        internal static bool a(out global::Quire.EquationEditor.Tree.MathNode A_0, out global::Quire.EquationEditor.Tree.MathNode A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        internal static bool a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.EquationEditor.Tree.MathNode A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        internal static global::System.Collections.Generic.List<global::Quire.EquationEditor.Tree.MathNode> a(global::System.ValueTuple<string, global::System.Nullable<global::Quire.Controls.Core.IdLabels>> A_0, global::Quire.EquationEditor.Tree.MathNode A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private static global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.Tree.MathNode> b(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        internal static global::System.Collections.Generic.List<global::Quire.EquationEditor.Tree.MathNode> a(string A_0, global::Quire.EquationEditor.Tree.MathNode A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private static bool a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        internal static global::System.Collections.Generic.IList<string> a(global::Quire.EquationEditor.Tree.MathNode A_0, bool A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+a+a, Ptc.EquationEditor")]
         private static partial class a__
@@ -509,8 +495,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
             public static readonly global::Quire.EquationEditor.Equation.EquationModel.a_.b_ a_;
             [global::Quire.Mirror.MirrorStub]
             public static global::System.Func<global::Quire.EquationEditor.Tree.MathNode, bool> b;
-            [global::Quire.Mirror.MirrorStub]
-            internal bool a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         }
 
         [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+a+c, Ptc.EquationEditor")]
@@ -519,8 +503,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
             [global::Quire.Mirror.MirrorStub]
             [global::Quire.Mirror.MirrorName("a")]
             public global::System.ValueTuple<string, global::System.Nullable<global::Quire.Controls.Core.IdLabels>> a_;
-            [global::Quire.Mirror.MirrorStub]
-            internal bool a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         }
 
         [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+a+d, Ptc.EquationEditor")]
@@ -529,8 +511,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
             [global::Quire.Mirror.MirrorStub]
             [global::Quire.Mirror.MirrorName("a")]
             public string a_;
-            [global::Quire.Mirror.MirrorStub]
-            internal bool a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         }
 
         [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+a+e, Ptc.EquationEditor")]
@@ -539,8 +519,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
             [global::Quire.Mirror.MirrorStub]
             [global::Quire.Mirror.MirrorName("a")]
             public global::Quire.EquationEditor.Tree.IMathNodeList a_;
-            [global::Quire.Mirror.MirrorStub]
-            internal global::Quire.EquationEditor.Tree.MathNode a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         }
     }
 
