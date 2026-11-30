@@ -1,6 +1,7 @@
 using System.Globalization;
 using Quire.Calculation.Core;
 using Quire.Controls.Core;
+using Quire.Native.PtcEquationEditor;
 
 namespace Quire.EquationEditor.Tree.Transform;
 
@@ -10,7 +11,7 @@ public partial interface IResultTreeFormatter
 }
 
 /// <summary>Turns display-ready results into trees so they render like any other math.</summary>
-public sealed class ResultFormatter : IResultTreeFormatter
+public sealed partial class ResultFormatter : IResultTreeFormatter
 {
     public static readonly ResultFormatter Instance = new();
 
