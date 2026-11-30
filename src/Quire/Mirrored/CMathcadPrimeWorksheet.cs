@@ -112,7 +112,17 @@ public partial class CMathcadPrimeWorksheet
         }
         set
         {
-            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            try
+            {
+                Delegate0 setModified = () =>
+                {
+                    DoSetModified(value);
+                };
+                MathcadPrimeComServerManager.Instance.InvokeDelegate(setModified, DispatcherPriority.Normal);
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -853,9 +863,51 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    public void Close(global::Quire.Automation.SaveOption saveOptionArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void DoClose(global::Quire.Automation.SaveOption saveOption) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Close(SaveOption saveOptionArg)
+    {
+        try
+        {
+            Delegate0 close = () =>
+            {
+                DoClose(saveOptionArg);
+            };
+            MathcadPrimeComServerManager.Instance.InvokeDelegate(close, DispatcherPriority.Normal);
+        }
+        catch
+        {
+        }
+    }
+
+
+    private void DoClose(SaveOption saveOption)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                ActivateWorksheet(engineeringDocument);
+                switch (saveOption)
+                {
+                    case SaveOption.spSaveChanges:
+                        DoSave(engineeringDocument);
+                        break;
+                    case SaveOption.spPromptToSaveChanges:
+                        // Empty case: the original switch table has an entry for this value, which the compiler emits only with it written out.
+                        break;
+                    case SaveOption.spDiscardChanges:
+                        engineeringDocument.IsDirty = false;
+                        break;
+                }
+
+                MathcadPrimeComServerManager.Instance.PrimeWindow.HandleCloseEngineeringDocument(engineeringDocument);
+            }
+        }
+        catch
+        {
+        }
+    }
 
     private global::Quire.Controls.Core.IEngineeringDocument GetAssociatedEngineeringDocument()
     {
@@ -901,7 +953,17 @@ public partial class CMathcadPrimeWorksheet
         }
         set
         {
-            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            try
+            {
+                Delegate0 setTabIcon = () =>
+                {
+                    DoSetWorksheetTabIcon(value);
+                };
+                MathcadPrimeComServerManager.Instance.InvokeDelegate(setTabIcon, DispatcherPriority.Normal);
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -954,7 +1016,17 @@ public partial class CMathcadPrimeWorksheet
         }
         set
         {
-            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            try
+            {
+                Delegate0 setTabName = () =>
+                {
+                    DoSetWorksheetTabName(value);
+                };
+                MathcadPrimeComServerManager.Instance.InvokeDelegate(setTabName, DispatcherPriority.Normal);
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -1004,7 +1076,17 @@ public partial class CMathcadPrimeWorksheet
         }
         set
         {
-            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            try
+            {
+                Delegate0 setClosingPrompt = () =>
+                {
+                    DoSetClosingPrompt(value);
+                };
+                MathcadPrimeComServerManager.Instance.InvokeDelegate(setClosingPrompt, DispatcherPriority.Normal);
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -1040,7 +1122,36 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    public string WorksheetDisplayedFilePath { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public string WorksheetDisplayedFilePath
+    {
+        get
+        {
+            try
+            {
+                DelegateFunction0<string> getDisplayedFilePath = DoGetWorksheetDisplayedFilePath;
+                return MathcadPrimeComServerManager.Instance.InvokeDelegate(getDisplayedFilePath, DispatcherPriority.Normal) as string;
+            }
+            catch
+            {
+            }
+
+            return null;
+        }
+        set
+        {
+            try
+            {
+                Delegate0 setDisplayedFilePath = () =>
+                {
+                    DoSetWorksheetDisplayedFilePath(value);
+                };
+                MathcadPrimeComServerManager.Instance.InvokeDelegate(setDisplayedFilePath, DispatcherPriority.Normal);
+            }
+            catch
+            {
+            }
+        }
+    }
 
     private string DoGetWorksheetDisplayedFilePath()
     {
@@ -1088,7 +1199,17 @@ public partial class CMathcadPrimeWorksheet
         }
         set
         {
-            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            try
+            {
+                Delegate0 setWorkingDirectory = () =>
+                {
+                    DoSetWorksheetWorkingDirectory(value);
+                };
+                MathcadPrimeComServerManager.Instance.InvokeDelegate(setWorkingDirectory, DispatcherPriority.Normal);
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -1407,7 +1528,17 @@ public partial class CMathcadPrimeWorksheet
         }
         set
         {
-            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+            try
+            {
+                Delegate0 setTimeout = () =>
+                {
+                    DoSetDefaultCalculationTimeout(value);
+                };
+                MathcadPrimeComServerManager.Instance.InvokeDelegate(setTimeout, DispatcherPriority.Normal);
+            }
+            catch
+            {
+            }
         }
     }
 

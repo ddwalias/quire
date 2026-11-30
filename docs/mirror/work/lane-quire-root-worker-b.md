@@ -21,3 +21,10 @@
 - Restored to stubs: `Close` and `DoClose` (the template uses `SaveOption.spPromptToSaveUnrelatedChanges`, which Quire's enum lacks, and the component-client calls). They need a port from the root IL.
 - Release IL: PASS (`--project Quire`), 3234 checked, 0 failures; 89 worksheet rows checked.
 - Remaining: `Close`/`DoClose`, multi-line property accessors (`Modified` setter, tab icon/name, closing prompt, `DefaultCalculationTimeout` setter), `WorksheetData` nested members (generated stubs), and the `.g.cs` stub for the nested type's ctor/properties.
+
+## Batch 4 — CMathcadPrimeWorksheet Close, setters, displayed-path property
+
+- `Close`/`DoClose`: ported by hand from the root IL. The root switch has three entries (`spSaveChanges` saves, `spPromptToSaveChanges` does nothing, `spDiscardChanges` clears dirty), then `HandleCloseEngineeringDocument`. The empty case is written out because it keeps the three-entry switch table (one-line comment in the code).
+- Accessor setters filled from the template: `Modified`, `WorksheetTabIcon`, `WorksheetTabName`, `WorksheetClosingPrompt`, `WorksheetWorkingDirectory`, `DefaultCalculationTimeout`; `WorksheetDisplayedFilePath` property block.
+- Release IL: PASS (`--project Quire`), 3260 checked, 0 failures.
+- Remaining in this file: the nested `WorksheetData` members (generated stubs), and the `.g.cs` stubs of this type.
