@@ -870,4 +870,44 @@ public partial class EquationModel
         }
         EvaluationErrorOccurred?.Invoke();
     }
+
+    public void SetAutoSelectAlgorithm(IDictionary<int, string> autoAlgorithmMap)
+    {
+        foreach (KeyValuePair<int, string> entry in autoAlgorithmMap)
+        {
+            MathNode mathNode = FindChildWithMatchingId((uint)entry.Key);
+            if (mathNode != null)
+            {
+                mathNode.Algorithm = ae[entry.Value];
+            }
+        }
+    }
+
+    public void SetIdentifierLabels(IDictionary<ResolvedId, string[]> idLabelMap)
+    {
+        if (a(idLabelMap))
+        {
+            IMemento memento = g__.d();
+            TypeoverState typeoverState = p;
+            NavigatorState navigatorState = q;
+            b_ navigator = o;
+            FireEquationChanged(!IsScriptableControl);
+            g__.a(memento);
+            p = typeoverState;
+            q = navigatorState;
+            o = navigator;
+            if (!IsScriptableControl)
+            {
+                o.t();
+            }
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad calls the private IsSimpleComboBoxDefinition getter as method x, which collides with the ErrorNode field x in C#")]
+    public bool CanToggleVisibleLhsOfDefinition() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad calls the private IsSimpleComboBoxDefinition getter as method x, which collides with the ErrorNode field x in C#")]
+    internal void y() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
