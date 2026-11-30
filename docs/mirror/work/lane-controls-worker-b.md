@@ -38,3 +38,8 @@
   - `GetMarkerEquation`: Roslyn keeps the second and third `as` locals on the stack (`dup`) when they are used only by DevAssert and one member access; Mathcad stores them.
 - Release IL: Quire.Controls.Plots PASS (4772 checked, 0 failures) (`.mirror-cache/release-il-b6cad4e26618/release-il.json`).
 - Still open in PlotControl: about 75 (iterators `GetElementsForAxis`/`get_InternalCalculatables` need ordinal placement; the rest mostly have closures or IsLong/IValue flags). The classify step is in the scratchpad: `classify.py` over `Ptc.Controls.Plots.PlotControl.il`.
+
+## Batch 3 — Quire.Controls.Plots, PlotControl placeholder/legend handlers (exact)
+
+- Exact: `PlotLegendPropertyChanged` (`if (!(sender is PlotLegendViewModel)) return;` then the property-name test), `UpdatePlotLegendPlaceholderVisibility` (`if (!(PlotLegend != null && PlotLegendPositions != null)) return;`: Mathcad branches the second null test with brtrue and places the return before the body).
+- Release IL: Quire.Controls.Plots PASS (4774 checked, 0 failures) (`.mirror-cache/release-il-83284d6eaedd/release-il.json`).

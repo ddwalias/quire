@@ -572,10 +572,28 @@ public partial class PlotControl
 		}
 	}
     private void PlotTitlePropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void PlotLegendPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void PlotLegendPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (!(sender is PlotLegendViewModel))
+        {
+            return;
+        }
+        if (e.PropertyName == "ShowPlotLegend")
+        {
+            UpdatePlotLegendPlaceholderVisibility();
+        }
+    }
     internal void UpdateStaticXPlaceholdersVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void UpdatePlotTitlePlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void UpdatePlotLegendPlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void UpdatePlotLegendPlaceholderVisibility()
+    {
+        if (!(PlotLegend != null && PlotLegendPositions != null))
+        {
+            // Mathcad branches on the second null test with brtrue and returns on the fall-through.
+            return;
+        }
+        PlotLegendPositions[_plotLegendPositionIndex].Visibility = PlotLegend.ViewModel.ShowPlotLegend ? Visibility.Visible : Visibility.Collapsed;
+    }
     internal void UpdateStaticYPlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public void UpdateAxisTitlePlaceholderVisibility(global::Quire.Controls.Plots.ViewModel.PlotTitleViewModel axisTitleViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void CreatePlotItemAdorner(global::Quire.Controls.Plots.PlotItem plotItem) {
