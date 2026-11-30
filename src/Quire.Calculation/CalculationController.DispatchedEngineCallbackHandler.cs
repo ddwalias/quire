@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows.Threading;
 using Quire.Calculation.Core;
@@ -315,7 +316,8 @@ public partial class CalculationController
             _dispatcher.BeginInvoke(ResultDispatchingPriority, action);
         }
 
-        // Blocked: the Mathcad body calls IEngine handle members that carry modopt(IsLong).
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("IEngine calls take an int handle that Mathcad emits with the IsLong modopt (C++/CLI-originated); C# cannot emit that modopt")]
         private IDictionary ParentGlobalErrorResultsDictionary(int handle, IEngine engine, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         protected virtual void ErrorHandle(IDictionary resultsIDictionary, Dictionary<int, ICalculatable> handleToICalculatableMap)
@@ -328,15 +330,49 @@ public partial class CalculationController
             });
         }
 
-        // Blocked: IEngine handle members (see the checkpoint note in docs/mirror/work/lane-calculation-haiku-20261125.md).
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("IEngine calls take an int handle that Mathcad emits with the IsLong modopt (C++/CLI-originated); C# cannot emit that modopt")]
         public virtual void SetResult(int handle, IEngine engine, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         protected virtual void ProcessResult(int handle, IEngine engine, IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         protected virtual void ProcessIdBoundLabels(int handle, IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-        protected virtual void ProcessAlgorithms(IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        protected virtual void ProcessAlgorithms(IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap)
+        {
+            if (results.Contains("%algorithms"))
+            {
+                IDictionary<int, string> dictionary = new Dictionary<int, string>();
+                foreach (object item in (ArrayList)results["%algorithms"])
+                {
+                    AlgoInfo algoInfo = item as AlgoInfo;
+                    ICalculatable value = null;
+                    handleToICalculatableMap.TryGetValue(algoInfo.Region, out value);
+                    if (value != null)
+                    {
+                        dictionary.Add(algoInfo.Tag, algoInfo.Name);
+                    }
+                }
+                SetAutoSelectAlgorithm(dictionary);
+            }
+        }
 
-        protected virtual void ProcessWarningRedefinition(IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        protected virtual void ProcessWarningRedefinition(IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap)
+        {
+            if (results.Contains("%redefs"))
+            {
+                IList list = results["%redefs"] as IList;
+                if (list == null)
+                {
+                    return;
+                }
+                EngineWarningHandler engineWarningHandler = new EngineWarningHandler(handleToICalculatableMap);
+                SetRedefinitionWarnings(engineWarningHandler.HandleWarnings(list).ToList());
+            }
+            else
+            {
+                SetRedefinitionWarnings(null);
+            }
+        }
     }
 }

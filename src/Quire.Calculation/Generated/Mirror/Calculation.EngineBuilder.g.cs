@@ -11,6 +11,4 @@ namespace Quire.Calculation;
 [global::Quire.Mirror.MirrorOf("Ptc.Calculation.EngineBuilder, Ptc.Calculation")]
 public partial class EngineBuilder : global::System.IDisposable
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Engine.IEngine CreateEngine(string importRequest, out int importRequestHandle, out int initialHandle) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

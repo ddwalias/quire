@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics;
 using Quire.Calculation.Core;
 using Quire.Calculation.Core.Support;
@@ -27,6 +28,11 @@ public partial class CalculationController
         public global::System.Collections.Hashtable SystemVariable;
     }
 
+
+    private partial interface IEngineCallbackHandler
+    {
+        void SetResult(int handle, IEngine engine, Dictionary<int, ICalculatable> handleToICalculatableMap);
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("IEngine calls take an int handle that Mathcad emits with the IsLong modopt (C++/CLI-originated); C# cannot emit that modopt")]

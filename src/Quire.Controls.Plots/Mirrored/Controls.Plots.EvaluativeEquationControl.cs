@@ -264,6 +264,26 @@ public partial class EvaluativeEquationControl : UserControl, IEquationProxy, IE
         }
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    private static void IsUserSetValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    private static void RealResultValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    private static void IsActiveChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    private static void ErrorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    private static void FontSizeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private static void DisplayNumberFormatChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         EvaluativeEquationControl evaluativeEquationControl = d as EvaluativeEquationControl;

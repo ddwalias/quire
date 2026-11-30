@@ -12,6 +12,10 @@ public static partial class EngNoteContextData
 
     private const string HelpEnvVarNameKey = "HelpEnvVarName";
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("GeneratedRegex emits a nested <RegexGenerator_g> class with no Mathcad counterpart, and the regex class fails the gate; Mathcad uses the same generator output")]
+    private static Regex KeyValuePairRegex() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public static void Parse(string[] contextData)
     {
         if (contextData == null || contextData.Length == 0)

@@ -37,8 +37,6 @@ public partial class CalculationController
     [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController+IEngineCallbackHandler, Ptc.Calculation")]
     private partial interface IEngineCallbackHandler : global::Quire.Calculation.Core.ICalculatable
     {
-        [global::Quire.Mirror.MirrorStub]
-        void SetResult(int handle, global::Quire.Engine.IEngine engine, global::System.Collections.Generic.Dictionary<int, global::Quire.Calculation.Core.ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController+DispatchedEngineCallbackHandler, Ptc.Calculation")]

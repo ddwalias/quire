@@ -11,6 +11,4 @@ namespace Quire.Controls.Help;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Help.EngNoteContextData, Ptc.Controls")]
 public static partial class EngNoteContextData
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Text.RegularExpressions.Regex KeyValuePairRegex() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
