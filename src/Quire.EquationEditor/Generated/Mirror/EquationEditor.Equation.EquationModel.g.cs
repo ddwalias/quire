@@ -910,9 +910,5 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         public global::Quire.EquationEditor.Equation.EquationModel d_;
         [global::Quire.Mirror.MirrorStub]
         private int e;
-        [global::Quire.Mirror.MirrorStub]
-        bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

@@ -1009,6 +1009,15 @@ public partial class EquationModel
             return iterator;
         }
 
+        [MirrorStub]
+        [MirrorBlocked("Roslyn emits interface callvirt GetEnumerator; Mathcad requires a concrete call to aj::f.")]
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() =>
+            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorStub]
+        [MirrorBlocked("MoveNext branch targets differ from the idiomatic state-machine branches at normalized IL instruction 10.")]
+        bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
         string IEnumerator<string>.Current => b_;
 
         object global::System.Collections.IEnumerator.Current => b_;
