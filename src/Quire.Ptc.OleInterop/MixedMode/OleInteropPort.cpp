@@ -498,10 +498,39 @@ namespace PtcOleInterop
             GC::KeepAlive(this);
             return oleObject;
         }
-        [Quire::Mirror::MirrorStubAttribute]
         virtual Quire::OLE::OleResult UpdateLink()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"UpdateLink"));
+            long result = -2147467259;
+            IOleObject* oleObject = nullptr;
+            POleSite* site = _pSite;
+            if (site != nullptr && site->GetOleObject(&oleObject))
+            {
+                IOleObject* updateSite = oleObject;
+                result = updateSite->UpdateLink();
+                IOleObject* releaseSite = oleObject;
+                releaseSite->Release();
+            }
+
+            GC::KeepAlive(this);
+
+            Quire::OLE::OleResult oleResult;
+            if (result == -2147221014)
+            {
+                oleResult = Quire::OLE::OleResult::CantOpenFile;
+            }
+            else if (result == -2147287038)
+            {
+                oleResult = Quire::OLE::OleResult::MissingData;
+            }
+            else if (result == -2147221164)
+            {
+                oleResult = Quire::OLE::OleResult::AppNotRegistered;
+            }
+            else
+            {
+                oleResult = static_cast<Quire::OLE::OleResult>(result < 0);
+            }
+            return oleResult;
         }
         [Quire::Mirror::MirrorStubAttribute]
         virtual void SetOleContainerPath(String^ containerPath)
