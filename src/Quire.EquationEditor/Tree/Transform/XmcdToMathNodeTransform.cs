@@ -218,7 +218,7 @@ public partial class XmcdToMathNodeTransform
         var attribute = node.Attributes[name];
         if (attribute == null || !int.TryParse(attribute.Value, out result))
         {
-            return defaultValue;
+            result = defaultValue;
         }
 
         return result;

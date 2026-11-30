@@ -6,6 +6,8 @@ namespace Quire.EquationEditor.Tree;
 
 public static partial class TransformMathNodeToComboBoxValues
 {
+    // Mathcad's fat header for this method has no InitLocals flag (it has no locals).
+    [System.Runtime.CompilerServices.SkipLocalsInit]
     public static IList<string> TransformToViewStrings(MathNode mathNode)
     {
         if (!(mathNode.DescriptorName == "MATRIX"))
