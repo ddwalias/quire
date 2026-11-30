@@ -2015,6 +2015,140 @@ public partial class EquationModel
             a_.FireNavigatorStateChanged();
         }
 
+        public virtual bool bf(Direction direction, bool keepColumn)
+        {
+            if (g() == null)
+            {
+                throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+            }
+            MathNode matrix = g().GetNearestAncestor("MATRIX");
+            if (matrix == null)
+            {
+                return false;
+            }
+            MatrixNodeInfo matrixNodeInfo = (MatrixNodeInfo)matrix.NodeInfo;
+            MathNode cell = matrix[g().PathFromAncestor(matrix)[0]];
+            int offset = 1;
+            if ((direction == Direction.Indeterminate && aq(direction, matrix)) || direction == Direction.Up)
+            {
+                offset = 0;
+            }
+            int rows = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Rows;
+            int columns = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns;
+            int newRow = MatrixHelper.RowOf(cell.IndexInParent, columns) + offset;
+            int column = (keepColumn ? MatrixHelper.ColumnOf(cell.IndexInParent, columns) : 0);
+            MathNode[] children = MatrixHelper.AddRow(newRow, rows, columns, matrix.Children.ToArray(), a3().c);
+            MathNode newMatrix = a3().a(rows + 1, columns, children);
+            if (matrixNodeInfo.IsResized)
+            {
+                MatrixNodeInfo newInfo = (MatrixNodeInfo)newMatrix.NodeInfo;
+                newInfo.ViewportSize = matrixNodeInfo.ViewportSize;
+                newInfo.ViewportOffset = new TableCoordinate((newRow >= matrixNodeInfo.ViewportOffset.Row + matrixNodeInfo.ViewportSize.Rows) ? (matrixNodeInfo.ViewportOffset.Row + 1) : matrixNodeInfo.ViewportOffset.Row, matrixNodeInfo.ViewportOffset.Column);
+            }
+            matrix.Parent[matrix.IndexInParent] = newMatrix;
+            NavigatorState navigatorState = new NavigatorState(newMatrix[MatrixHelper.IndexOf(newRow, column, ((MatrixNodeInfo)newMatrix.NodeInfo).FullSize.Columns)]);
+            b(navigatorState);
+            a_.NavigatorState = navigatorState;
+            a_.HookupMatrixFormatChanged(newMatrix);
+            return true;
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad branch layout of the matrix-versus-scriptable-control ternary differs from Roslyn")]
+        public virtual bool bg(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        public virtual bool bh()
+        {
+            if (g() == null)
+            {
+                throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+            }
+            MathNode matrix = g().GetNearestAncestor("MATRIX");
+            if (matrix == null)
+            {
+                return false;
+            }
+            MathNode cell = matrix[g().PathFromAncestor(matrix)[0]];
+            int row = MatrixHelper.RowOf(cell.IndexInParent, ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns);
+            int column = MatrixHelper.ColumnOf(cell.IndexInParent, ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns);
+            NavigatorState navigatorState = b(matrix, column, row);
+            b(navigatorState);
+            c(navigatorState);
+            a1();
+            av().t();
+            return true;
+        }
+
+        public virtual bool bi()
+        {
+            if (g() == null)
+            {
+                throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+            }
+            MathNode matrix = g().GetNearestAncestor("MATRIX") ?? g().GetNearestAncestor("ScriptableControl");
+            if (matrix == null)
+            {
+                return false;
+            }
+            MathNode cell = matrix[g().PathFromAncestor(matrix)[0]];
+            int column = MatrixHelper.ColumnOf(cell.IndexInParent, ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns);
+            int row = MatrixHelper.RowOf(cell.IndexInParent, ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns);
+            NavigatorState navigatorState = a(matrix, row, column);
+            b(navigatorState);
+            c(navigatorState);
+            a1();
+            av().t();
+            return true;
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad branch layout of the matrix-versus-scriptable-control ternary differs from Roslyn")]
+        public virtual bool a4() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        public virtual bool bj()
+        {
+            if (g() == null)
+            {
+                throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+            }
+            MathNode matrix = g().GetNearestAncestor("MATRIX");
+            if (matrix == null)
+            {
+                return false;
+            }
+            int cellIndex = g().PathFromAncestor(matrix)[0];
+            a(matrix, new int[1] { cellIndex });
+            NavigatorState navigatorState = new NavigatorState(matrix[cellIndex]);
+            b(navigatorState);
+            c(navigatorState);
+            a1();
+            av().t();
+            return true;
+        }
+
+        protected void a(MathNode matrix, params int[] cellIndexes)
+        {
+            foreach (int index in cellIndexes)
+            {
+                MathNode placeholder = a3().c();
+                MathNode.Utilities.ReplaceNode(matrix[index], placeholder);
+            }
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad pattern-match temp and branch layout for the identifier label test differ from Roslyn")]
+        public virtual bool @as(IdLabels label) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        public virtual bool at()
+        {
+            if (f().Current.NodeInfo is IdentifierNodeInfo { HasNoLabel: false } identifierNodeInfo)
+            {
+                identifierNodeInfo.IdLabel = IdLabels.None;
+                return true;
+            }
+            return false;
+        }
+
         protected void a()
         {
             a_.k();
