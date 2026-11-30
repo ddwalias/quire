@@ -1330,6 +1330,15 @@ public partial class EquationModel
         }
     }
 
+    public void ToggleVisibleLhsOfDefinition(Visibility paramVisibility)
+    {
+        m_ closure = new m_();
+        closure.a_ = this;
+        closure.b_ = paramVisibility;
+        Delegate0 undoMethod = closure.b;
+        CommandBuffer.Execute(new UndoableCommand("toggle visible lhs of definition", closure.a, undoMethod));
+    }
+
     private sealed partial class s_
     {
         [MirrorName("a")]
