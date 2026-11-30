@@ -404,10 +404,42 @@ namespace Quire::PtcOleInterop
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Deactivate"));
         }
-        [Quire::Mirror::MirrorStubAttribute]
         virtual Quire::OLE::OleResult Run()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Run"));
+            long result = -2147467259;
+            if (_pSite != nullptr)
+            {
+                if (!IsRunning)
+                {
+                    POleSite* site = _pSite;
+                    result = site->Run();
+                }
+                else
+                {
+                    result = 0;
+                }
+            }
+
+            GC::KeepAlive(this);
+
+            Quire::OLE::OleResult oleResult;
+            if (result == -2147221014)
+            {
+                oleResult = Quire::OLE::OleResult::CantOpenFile;
+            }
+            else if (result == -2147287038)
+            {
+                oleResult = Quire::OLE::OleResult::MissingData;
+            }
+            else if (result == -2147221164)
+            {
+                oleResult = Quire::OLE::OleResult::AppNotRegistered;
+            }
+            else
+            {
+                oleResult = static_cast<Quire::OLE::OleResult>(result < 0);
+            }
+            return oleResult;
         }
         [Quire::Mirror::MirrorStubAttribute] virtual IntPtr CreateHBitmap(System::Windows::Int32Rect newRect, IntPtr hwndPtr) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmap")); }
         virtual Object^ GetOleObject(bool forceRun)
