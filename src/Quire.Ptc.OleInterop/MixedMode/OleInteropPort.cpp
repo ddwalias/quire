@@ -7,6 +7,17 @@ struct IOleObject
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual unsigned long Release() = 0;
+    virtual void slot3() = 0;
+    virtual void slot4() = 0;
+    virtual void slot5() = 0;
+    virtual void slot6() = 0;
+    virtual void slot7() = 0;
+    virtual void slot8() = 0;
+    virtual void slot9() = 0;
+    virtual void slot10() = 0;
+    virtual void slot11() = 0;
+    virtual void slot12() = 0;
+    virtual int UpdateLink() = 0;
 };
 
 struct pole_event_data;
@@ -17,7 +28,7 @@ struct POleSite
     virtual void slot0() = 0;
     virtual void Destroy() = 0;
     virtual void slot2() = 0;
-    virtual void slot3() = 0;
+    virtual void Deactivate() = 0;
     virtual void slot4() = 0;
     virtual void slot5() = 0;
     virtual void slot6() = 0;
@@ -32,28 +43,28 @@ struct POleSite
     virtual void slot15() = 0;
     virtual void slot16() = 0;
     virtual void slot17() = 0;
-    virtual void slot18() = 0;
-    virtual void slot19() = 0;
+    virtual int Activate(int mode) = 0;
+    virtual int ActivatePrimary() = 0;
     virtual void slot20() = 0;
     virtual void slot21() = 0;
-    virtual void slot22() = 0;
+    virtual bool SetExtent(int* extent) = 0;
     virtual void slot23() = 0;
     virtual void slot24() = 0;
     virtual void slot25() = 0;
     virtual void slot26() = 0;
     virtual void slot27() = 0;
-    virtual void slot28() = 0;
+    virtual void GetExtent(int* extent) = 0;
     virtual void slot29() = 0;
     virtual void slot30() = 0;
     virtual void slot31() = 0;
-    virtual void slot32() = 0;
+    virtual void GetProgId(wchar_t* progId) = 0;
     virtual void slot33() = 0;
     virtual void slot34() = 0;
     virtual void slot35() = 0;
     virtual void slot36() = 0;
     virtual void slot37() = 0;
     virtual void slot38() = 0;
-    virtual void slot39() = 0;
+    virtual void SetHostNames(wchar_t const* appName, wchar_t const* objName) = 0;
     virtual void slot40() = 0;
     virtual void slot41() = 0;
     virtual void SetEventCallback(POleEventCallback callback, void* data1, void* data2) = 0;
@@ -61,9 +72,9 @@ struct POleSite
     virtual void slot44() = 0;
     virtual void slot45() = 0;
     virtual void slot46() = 0;
-    virtual void slot47() = 0;
+    virtual bool UpdateStorage() = 0;
     virtual int Run() = 0;
-    virtual void slot49() = 0;
+    virtual bool Save(wchar_t* filename, wchar_t** excludeElementsNames, unsigned __int64 count) = 0;
     virtual void SetOleContainerPath(wchar_t const* containerPath) = 0;
 };
 struct POleBitmapHND_st;
@@ -389,9 +400,22 @@ namespace Quire::PtcOleInterop
             bool get() { return _pSite != nullptr; }
         }
 
-        [Quire::Mirror::MirrorStubAttribute] virtual property String^ ProgId
+        virtual property String^ ProgId
         {
-            String^ get() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ProgId.get")); }
+            String^ get()
+            {
+                wchar_t buffer[260];
+                String^ value = nullptr;
+                POleSite* site = _pSite;
+                if (site != nullptr)
+                {
+                    site->GetProgId(buffer);
+                    value = Marshal::PtrToStringUni(IntPtr(buffer));
+                }
+                String^ result = String::IsNullOrEmpty(value) ? nullptr : value;
+                GC::KeepAlive(this);
+                return result;
+            }
         }
 
         virtual event Action^ EditingEnded
@@ -443,17 +467,122 @@ namespace Quire::PtcOleInterop
         [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteWithDialog(IntPtr hwndPtr, String^ dlgTitle, String^ oleContainerPath, [Runtime::InteropServices::Out] bool% isNew, [Runtime::InteropServices::Out] bool% isLink, [Runtime::InteropServices::Out] bool% isCancelled) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteWithDialog")); }
         [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteFromFile(String^ filePath, bool link, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromFile")); }
         [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteFromProgID(String^ progID, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromProgID")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool Save(String^ filename, array<String^>^ excludeElementsNames) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Save")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool UpdateStorage() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"UpdateStorage")); }
+        virtual bool Save(String^ filename, array<String^>^ excludeElementsNames)
+        {
+            IntPtr fileName = Marshal::StringToHGlobalUni(filename);
+            int count = 0;
+            wchar_t** strings = nullptr;
+            array<IntPtr>^ pointers = nullptr;
+            if (excludeElementsNames != nullptr)
+            {
+                count = excludeElementsNames->Length;
+                if (count > 0)
+                {
+                    PrepareArrayOfStrings(excludeElementsNames, count, strings, pointers);
+                }
+            }
+            POleSite* site = _pSite;
+            bool result = site->Save(static_cast<wchar_t*>(fileName.ToPointer()), strings, count);
+            Marshal::FreeHGlobal(fileName);
+            if (count > 0)
+            {
+                int index = 0;
+                do
+                {
+                    Marshal::FreeHGlobal(pointers[index]);
+                    index++;
+                }
+                while (index < pointers->Length);
+                delete[] strings;
+            }
+            GC::KeepAlive(this);
+            return result;
+        }
+        virtual bool UpdateStorage()
+        {
+            POleSite* site = _pSite;
+            bool result = site->UpdateStorage();
+            GC::KeepAlive(this);
+            return result;
+        }
         [Quire::Mirror::MirrorStubAttribute] virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual void SetHostNames(String^ appName, String^ objName) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool SetExtent(int width, int height) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetExtent")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual void GetExtent([Runtime::InteropServices::Out] int% width, [Runtime::InteropServices::Out] int% height) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetExtent")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool ActivateInPlace() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivateInPlace")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool ActivateOutOfPlace() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivateOutOfPlace")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool ActivatePrimary() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivatePrimary")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual void Deactivate() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Deactivate")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual Quire::OLE::OleResult Run() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Run")); }
+        virtual void SetHostNames(String^ appName, String^ objName)
+        {
+            IntPtr applicationName = Marshal::StringToHGlobalUni(appName);
+            IntPtr objectName = Marshal::StringToHGlobalUni(objName);
+            POleSite* site = _pSite;
+            site->SetHostNames(static_cast<wchar_t const*>(applicationName.ToPointer()), static_cast<wchar_t const*>(objectName.ToPointer()));
+            Marshal::FreeHGlobal(applicationName);
+            Marshal::FreeHGlobal(objectName);
+            GC::KeepAlive(this);
+        }
+        virtual bool SetExtent(int width, int height)
+        {
+            Run();
+            int extent[2] = { width, height };
+            POleSite* site = _pSite;
+            bool result = site->SetExtent(extent);
+            GC::KeepAlive(this);
+            return result;
+        }
+        virtual void GetExtent([Runtime::InteropServices::Out] int% width, [Runtime::InteropServices::Out] int% height)
+        {
+            Run();
+            POleSite* site = _pSite;
+            int extent[2];
+            site->GetExtent(extent);
+            width = extent[0];
+            height = extent[1];
+            GC::KeepAlive(this);
+        }
+        virtual bool ActivateInPlace()
+        {
+            POleSite* site = _pSite;
+            bool result = site->Activate(1) == 0;
+            GC::KeepAlive(this);
+            return result;
+        }
+        virtual bool ActivateOutOfPlace()
+        {
+            POleSite* site = _pSite;
+            bool result = site->Activate(0) == 0;
+            if (result)
+            {
+                IsEditing = true;
+            }
+            return result;
+        }
+        virtual bool ActivatePrimary()
+        {
+            POleSite* site = _pSite;
+            bool result = site->ActivatePrimary() == 0;
+            GC::KeepAlive(this);
+            return result;
+        }
+        virtual void Deactivate()
+        {
+            POleSite* site = _pSite;
+            site->Deactivate();
+            IsEditing = false;
+        }
+        virtual Quire::OLE::OleResult Run()
+        {
+            int hr = -2147467259;
+            if (_pSite != nullptr)
+            {
+                if (!IsRunning)
+                {
+                    POleSite* site = _pSite;
+                    hr = site->Run();
+                }
+                else
+                {
+                    hr = 0;
+                }
+            }
+            GC::KeepAlive(this);
+            return ConvertOleResult(hr);
+        }
         [Quire::Mirror::MirrorStubAttribute] virtual IntPtr CreateHBitmap(System::Windows::Int32Rect newRect, IntPtr hwndPtr) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmap")); }
         virtual Object^ GetOleObject(bool forceRun)
         {
@@ -461,7 +590,19 @@ namespace Quire::PtcOleInterop
             GC::KeepAlive(this);
             return oleObject;
         }
-        [Quire::Mirror::MirrorStubAttribute] virtual Quire::OLE::OleResult UpdateLink() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"UpdateLink")); }
+        virtual Quire::OLE::OleResult UpdateLink()
+        {
+            int hr = -2147467259;
+            IOleObject* oleObject = nullptr;
+            POleSite* site = _pSite;
+            if (site != nullptr && site->GetOleObject(&oleObject))
+            {
+                hr = oleObject->UpdateLink();
+                oleObject->Release();
+            }
+            GC::KeepAlive(this);
+            return ConvertOleResult(hr);
+        }
         virtual void SetOleContainerPath(String^ containerPath)
         {
             IntPtr path = Marshal::StringToHGlobalUni(containerPath);
