@@ -195,12 +195,12 @@ public partial class RichTextBase
         foreach (global::System.Type enumType in array)
         {
             bool flag = false;
-            foreach (object value2 in global::System.Enum.GetValues(enumType))
+            foreach (object menuKey in global::System.Enum.GetValues(enumType))
             {
-                int num = global::Quire.Controls.Core.CustomInsertedMenuItemsHelper.TryInsertMenuItemByKey(contextMenu, richTextContextMenuItemsDictionary, value2);
-                if (!flag && num > 0 && num == contextMenu.Items.Count - 1)
+                int insertedIndex = global::Quire.Controls.Core.CustomInsertedMenuItemsHelper.TryInsertMenuItemByKey(contextMenu, richTextContextMenuItemsDictionary, menuKey);
+                if (!flag && insertedIndex > 0 && insertedIndex == contextMenu.Items.Count - 1)
                 {
-                    contextMenu.Items.Insert(num, new global::Quire.Controls.Core.CustomInsertedContextMenuSeparator());
+                    contextMenu.Items.Insert(insertedIndex, new global::Quire.Controls.Core.CustomInsertedContextMenuSeparator());
                     flag = true;
                 }
             }
@@ -1966,8 +1966,8 @@ public partial class RichTextBase
     private double CalculateBaseline()
     {
         bool flag = true;
-        double num = 0.0;
-        double num2 = 0.0;
+        double baseline = 0.0;
+        double fontSize = 0.0;
         global::System.Windows.Documents.TextPointer textPointer = Document.ContentStart;
         while (textPointer != null && textPointer.GetTextRunLength(global::System.Windows.Documents.LogicalDirection.Forward) == 0)
         {
@@ -1983,8 +1983,8 @@ public partial class RichTextBase
                     if (textPointer.GetPointerContext(global::System.Windows.Documents.LogicalDirection.Backward) == global::System.Windows.Documents.TextPointerContext.ElementStart && textPointer.GetAdjacentElement(global::System.Windows.Documents.LogicalDirection.Backward) is global::System.Windows.Documents.TextElement textElement)
                     {
                         flag = false;
-                        num2 = textElement.FontSize;
-                        num = textElement.FontFamily.Baseline;
+                        fontSize = textElement.FontSize;
+                        baseline = textElement.FontFamily.Baseline;
                     }
                     textPointer = textPointer.GetNextContextPosition(global::System.Windows.Documents.LogicalDirection.Backward);
                 }
@@ -1992,10 +1992,10 @@ public partial class RichTextBase
         }
         if (flag)
         {
-            num = Document.FontFamily.Baseline;
-            num2 = Document.FontSize;
+            baseline = Document.FontFamily.Baseline;
+            fontSize = Document.FontSize;
         }
-        return num * num2;
+        return baseline * fontSize;
     }
 
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the TransformToAncestor receiver on the evaluation stack across the Padding.Top and Baseline reads (no named local for obj); C# always stores the ternary in a local")]
