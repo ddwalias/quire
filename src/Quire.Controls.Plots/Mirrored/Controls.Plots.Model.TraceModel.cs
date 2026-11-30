@@ -4,6 +4,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Globalization;
+using System.Xml;
 using System.Windows;
 using System.Windows.Media;
 using Quire;
@@ -13,6 +15,7 @@ using Quire.Controls.Core;
 using Quire.Controls.Plots.Presenter;
 using Quire.Undo;
 using Quire.Wpf;
+using Quire.Xml;
 
 namespace Quire.Controls.Plots.Model;
 
@@ -538,7 +541,63 @@ internal partial class TraceModel
 
     public bool YIsDiscrete { get; private set; }
 
-    public global::System.Xml.XmlNode RegionXmlNode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public XmlNode RegionXmlNode
+    {
+        get
+        {
+            XmlDocument xmlDocument = new XmlDocument();
+            string namespaceURI = XmlWorksheetData.McdxNameSpaceManager.LookupNamespace(string.Empty);
+            XmlElement xmlElement = xmlDocument.CreateElement("trace", namespaceURI);
+            XmlElement xmlElement2 = xmlDocument.CreateElement("traceStyle", namespaceURI);
+            xmlElement.AppendChild(xmlElement2);
+            xmlElement2.AppendChild(xmlDocument.CreateTextNode(Type.ToString().ToLower()));
+            xmlElement2.SetAttribute("color", Color.ToString(CultureInfo.InvariantCulture));
+            xmlElement2.SetAttribute("symbol", Symbol.ToString());
+            xmlElement2.SetAttribute("line-weight", LineWeight.ToString(CultureInfo.InvariantCulture));
+            xmlElement2.SetAttribute("line-style", LineStyle.ToString());
+            if (IsNumOfPointsMutable)
+            {
+                xmlElement.SetAttribute("num-of-points", NumberOfPoints.ToString(CultureInfo.InvariantCulture));
+            }
+            ResultManager.Instance.CreateResultRef(xmlElement, this);
+            return xmlElement;
+        }
+        set
+        {
+            if (value == null)
+            {
+                throw new ArgumentNullException("value");
+            }
+            XmlNamespaceManager mcdxNameSpaceManager = XmlWorksheetData.McdxNameSpaceManager;
+            XmlNode xmlNode = value.SelectSingleNode("ws:traceStyle", mcdxNameSpaceManager);
+            XmlNode xmlNode2 = xmlNode.Attributes["color"];
+            Color = TraceColorTable.parseColor(xmlNode2.Value);
+            XmlNode xmlNode3 = xmlNode.Attributes["symbol"];
+            Symbol = (TraceSymbol)Enum.Parse(typeof(TraceSymbol), xmlNode3.Value);
+            XmlNode xmlNode4 = xmlNode.Attributes["line-weight"];
+            LineWeight = xmlNode4 != null ? double.Parse(xmlNode4.Value, CultureInfo.InvariantCulture) : 1.0;
+            XmlNode xmlNode5 = xmlNode.Attributes["line-style"];
+            if (xmlNode5 != null && xmlNode5.Value == "None")
+            {
+                LineStyle = LineStyle.None;
+            }
+            else
+            {
+                LineStyle = xmlNode5 == null ? LineStyle.Solid : (LineStyle)Enum.Parse(typeof(LineStyle), xmlNode5.Value);
+            }
+            DebugTools.DevAssert(LineStyle != LineStyle.None || Symbol != TraceSymbol.none, "Illegal trace style: Line-Style and Symbol are both None");
+            Type = (TraceType)Enum.Parse(typeof(TraceType), xmlNode.InnerText, ignoreCase: true);
+            XmlNode xmlNode6 = value.Attributes["num-of-points"];
+            if (xmlNode6 != null)
+            {
+                NumberOfPoints = int.Parse(xmlNode6.Value, CultureInfo.InvariantCulture);
+            }
+            SetIsCommitted(value: true);
+            ResetIsTypeDefault();
+            ResultManager.Instance.UpdateResultRef(value, this);
+            FireStyleChanged();
+        }
+    }
 
     protected override void OnPlotCalculatableError(EngineErrorEventArgs args)
     {
@@ -626,7 +685,26 @@ internal partial class TraceModel
         }
     }
 
-    public override string Rl { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public override string Rl
+    {
+        get
+        {
+            ClearNodeHandleMapper();
+            string text = GetxyplotScalingRl(AxesIndex.Range);
+            string text2 = GetxyplotScalingRl(AxesIndex.Result);
+            string expRl = GetExpRl(AxesIndex.Range);
+            string expRl2 = GetExpRl(AxesIndex.Result);
+            Interval parameterRange = GetParameterRange();
+            bool hasEquations = _equations[0] != null && _equations[1] != null;
+            string text3 = PlotType == PlotType.XY ? "xyplot2" : "polar_plot";
+            if (!hasEquations)
+            {
+                return "-PLACEHOLDER";
+            }
+            CultureInfo invariantCulture = CultureInfo.InvariantCulture;
+            return string.Format(invariantCulture, "(eval (numeric ({0} {1} {2} {3} {4} (op_scale {5} {3}) (op_scale {6} {3}) {7})))", text3, expRl, expRl2, text, text2, parameterRange.Lower, parameterRange.Upper, NumberOfPoints - 1);
+        }
+    }
 
     private Interval GetParameterRange()
     {

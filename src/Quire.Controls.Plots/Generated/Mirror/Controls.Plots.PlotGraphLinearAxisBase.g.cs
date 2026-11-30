@@ -11,6 +11,4 @@ namespace Quire.Controls.Plots;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.PlotGraphLinearAxisBase, Ptc.Controls.Plots")]
 public abstract partial class PlotGraphLinearAxisBase : global::Quire.Controls.Plots.PlotGraphAxis
 {
-    [global::Quire.Mirror.MirrorStub]
-    private void GetPositions(out global::System.Windows.Point firstEqnPosition, out global::System.Windows.Point secondEqnPosition, out global::System.Windows.Point lastEqnPosition, out global::System.Windows.Point firstLabelPosition, out global::System.Windows.Point secondLabelPosition, out global::System.Windows.Point last_labelPosition) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

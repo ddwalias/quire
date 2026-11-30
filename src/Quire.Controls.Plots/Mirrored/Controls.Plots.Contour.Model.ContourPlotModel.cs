@@ -197,7 +197,18 @@ public sealed partial class ContourPlotModel
         };
     }
 
-    public void SetContourDataObject(global::Quire.PersistentDataObjects.contourPlotTypeContour contour, global::Quire.Calculation.Core.IResultManager resultManager) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetContourDataObject(contourPlotTypeContour contour, IResultManager resultManager)
+    {
+        bool isDeserializing = IsDeserializing;
+        IsDeserializing = true;
+        ColorScheme = (ColorScheme)Enum.Parse(typeof(colorSchemeType), contour.colorscheme.ToString(), ignoreCase: true);
+        LineStyle = (LineStyle)Enum.Parse(typeof(traceLineStyle), contour.linestyle.ToString(), ignoreCase: true);
+        ContoursColor = string.IsNullOrEmpty(contour.color) ? Brushes.Black.Color : TraceColorTable.parseColor(contour.color);
+        ShowLabels = contour.showlables;
+        LineWeight = contour.lineweight;
+        resultManager.SetResultIfRefIdSpecified(contour.resultRef, contour.resultRefSpecified, _contourCalculatable);
+        IsDeserializing = isDeserializing;
+    }
 
     public global::Quire.PersistentDataObjects.contourPlotTypeContour GetContourDataObject(global::Quire.Calculation.Core.IResultManager resultManager)
     {

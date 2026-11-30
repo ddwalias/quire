@@ -376,4 +376,35 @@ public abstract partial class PlotGraphLinearAxisBase
     {
         Draw(drawingContext, LineBrush, PlotGraphAxisBase.NumbersBrush, LineBrush, 0.5);
     }
+
+    private void GetPositions(out Point firstEqnPosition, out Point secondEqnPosition, out Point lastEqnPosition, out Point firstLabelPosition, out Point secondLabelPosition, out Point last_labelPosition)
+    {
+        Point axisStart;
+        Point axisEnd;
+        Point axisSecond;
+        if (Orientation == Orientation.Horizontal)
+        {
+            axisStart = new Point(GetAxisStartPosition(), 0.0);
+            axisEnd = new Point(GetAxisEndPosition(), 0.0);
+            axisSecond = TickMarks > 2 ? new Point(GetTickPositionByTickNumber(1), 0.0) : new Point((axisStart.X + axisEnd.X) / 2.0, 0.0);
+            firstLabelPosition = new Point(axisStart.X - _firstLabel.DesiredSize.Width / 2.0, axisStart.Y + 3.0);
+            secondLabelPosition = new Point(axisSecond.X - _secondLabel.DesiredSize.Width / 2.0, axisSecond.Y + 3.0);
+            last_labelPosition = new Point(axisEnd.X - _lastLabel.DesiredSize.Width / 2.0, axisEnd.Y + 3.0);
+            firstEqnPosition = new Point(axisStart.X - StartExpressionEqn.DesiredSize.Width / 2.0, axisStart.Y + 3.0 + StartExpressionEqn.LayoutTransform.Value.OffsetY);
+            lastEqnPosition = new Point(axisEnd.X - EndExpressionEqn.DesiredSize.Width / 2.0, axisEnd.Y + 3.0 + EndExpressionEqn.LayoutTransform.Value.OffsetY);
+            secondEqnPosition = new Point(axisSecond.X - SecondTickExpressionEqn.DesiredSize.Width / 2.0, axisSecond.Y + 3.0 + SecondTickExpressionEqn.LayoutTransform.Value.OffsetY);
+        }
+        else
+        {
+            axisStart = new Point(0.0, GetAxisStartPosition());
+            axisEnd = new Point(0.0, GetAxisEndPosition());
+            axisSecond = TickMarks > 2 ? new Point(0.0, GetTickPositionByTickNumber(1)) : new Point(0.0, (axisStart.Y + axisEnd.Y) / 2.0);
+            firstLabelPosition = new Point(axisStart.X - _firstLabel.DesiredSize.Width - 3.0, axisStart.Y - _firstLabel.DesiredSize.Height / 2.0);
+            secondLabelPosition = new Point(axisSecond.X - _secondLabel.DesiredSize.Width - 3.0, axisSecond.Y - _secondLabel.DesiredSize.Height / 2.0);
+            last_labelPosition = new Point(axisEnd.X - _lastLabel.DesiredSize.Width - 3.0, axisEnd.Y - _lastLabel.DesiredSize.Height / 2.0);
+            firstEqnPosition = new Point(axisStart.X - StartExpressionEqn.DesiredSize.Width - 3.0 + StartExpressionEqn.LayoutTransform.Value.OffsetX, axisStart.Y - StartExpressionEqn.DesiredSize.Height / 2.0);
+            secondEqnPosition = new Point(axisSecond.X - SecondTickExpressionEqn.DesiredSize.Width - 3.0 + SecondTickExpressionEqn.LayoutTransform.Value.OffsetX, axisSecond.Y - SecondTickExpressionEqn.DesiredSize.Height / 2.0);
+            lastEqnPosition = new Point(axisEnd.X - EndExpressionEqn.DesiredSize.Width - 3.0 + EndExpressionEqn.LayoutTransform.Value.OffsetX, axisEnd.Y - EndExpressionEqn.DesiredSize.Height / 2.0);
+        }
+    }
 }
