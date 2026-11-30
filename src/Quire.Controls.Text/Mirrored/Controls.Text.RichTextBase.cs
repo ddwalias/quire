@@ -32,6 +32,7 @@ public partial class RichTextBase
         public const string CurrentTextFormat = "CurrentTextFormat";
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: getter lambda cache is <>9__2_0 in Mathcad but <>9__3_0 in Quire (one method slot ahead of the property); moving the nested PropertyNames class does not change it; one body attempt")]
     public double[] CustomScriptsSizesForXamlSerialization { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
     public bool IsInPrinting => (bool)GetValue(IsInPrintingProperty);
@@ -566,6 +567,7 @@ public partial class RichTextBase
 
     private static bool _contextMenuOpening;
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the Each lambda body differs: Mathcad has no castclass for the run argument and its then-branch is one byte shorter (br.s 38 vs 39); the outer method is exact; two lambda attempts")]
     protected void SetStyleFromTextStyles(ICollection<TextStyleData> textStyles) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private bool ClearTextFormatCanExecute(object parameter)
@@ -603,8 +605,10 @@ public partial class RichTextBase
         return false;
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the IsSelected else branch joins at instruction 37 with br.s 19 (Mathcad) vs br.s 20 (Quire); the one-byte difference comes from the ternary that assigns textRange; one attempt")]
     private void HandleApplyTextStyle(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: first differences are a castclass DependencyObject at instruction 5 (Mathcad boxes the FontStretch value there) and a 2-byte-longer if (!_isEndOfLine) branch at instruction 160 (brtrue 109 vs 111); one attempt, the first closure ordinals already match")]
     private void DoApplyTextStyle_internal(global::Quire.TextStyleData styleData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void HandleClearTextFormat(object sender, ExecutedRoutedEventArgs e)
@@ -650,6 +654,7 @@ public partial class RichTextBase
         }
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad constructs the (int,int) tuple with newobj ValueTuple..ctor; Roslyn emits ldloca+call .ctor for the tuple local under both the tuple literal and an explicit new (two attempts)")]
     private void ClearFormatPropertiesInRange(global::Quire.Core.TextFormat textFormat, global::System.Windows.Documents.TextRange range) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void ClearSelectedRegionFormatProperties(TextFormat textFormat)
@@ -664,8 +669,10 @@ public partial class RichTextBase
 
     protected (ScriptState, double)? CurrentInsertionScriptState { get; set; }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Roslyn caches the static local-function method group in <>O (ldsfld <0>__IsSubscriptElement, conditional branch); Mathcad converts it without a cache field. One attempt.")]
     private void HandleToggleSubscriptCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Roslyn caches the static local-function method group in <>O (ldsfld <0>__IsSubscriptElement, conditional branch); Mathcad converts it without a cache field. One attempt.")]
     private void HandleToggleSuperscriptCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void HandleToggleSubSuperScriptCommand(global::System.Func<global::Quire.Controls.Text.ScriptState, global::Quire.Controls.Text.ScriptState> computeToggleToState) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
