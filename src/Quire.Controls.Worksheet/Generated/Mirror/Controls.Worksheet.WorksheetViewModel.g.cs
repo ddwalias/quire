@@ -156,24 +156,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
         private readonly global::Quire.Controls.Core.PageLayoutMode _layout;
         [global::Quire.Mirror.MirrorStub]
         private readonly bool _bringItemsIntoView;
-        [global::Quire.Mirror.MirrorStub]
-        public bool AssertOnRestrictedItemLocations { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public MoveItemsCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::System.Windows.Vector offset, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemsToMove) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public MoveItemsCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::System.Windows.Vector offset, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemsToMove, bool bringItemsIntoView) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public MoveItemsCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Windows.Vector> itemOffsetMap) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public MoveItemsCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Windows.Vector> itemOffsetMap, bool bringItemsIntoView) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override bool Do() => base.Do();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => base.Undo();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Redo() => base.Redo();
-        [global::Quire.Mirror.MirrorStub]
-        private bool MoveItems() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+MoveItemsCommandWithSideEffects, Ptc.Controls.Worksheet")]
@@ -197,14 +179,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
     {
         [global::Quire.Mirror.MirrorStub]
         protected const double CustomEpsilon = 0.0001d;
-        [global::Quire.Mirror.MirrorStub]
-        public WorksheetCommandThatAffectsPageBreaks(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, string name) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public void MovePageBreakPositionsForward(global::Quire.Controls.Core.IWorksheetPageBreak pageBreak, bool includeStart, int pageCount = 1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void MovePageBreakPositionsBackward(global::Quire.Controls.Core.IWorksheetPageBreak pageBreak, bool includeStart, int pageCount = 1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> GetItemsBeforePageBreak(global::System.Nullable<global::System.Windows.Point> referencePoint = default) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+PageBreakCommand, Ptc.Controls.Worksheet")]
@@ -222,16 +196,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
         private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsBeforeNextPageBreakCommand;
         [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsAfterNextPageBreakCommand;
-        [global::Quire.Mirror.MirrorStub]
-        public PageBreakCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public PageBreakCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::System.Windows.Point location) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override bool Do() => base.Do();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => base.Undo();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Redo() => base.Redo();
         [global::Quire.Mirror.MirrorStub]
         private void InsertThePageBreak() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
