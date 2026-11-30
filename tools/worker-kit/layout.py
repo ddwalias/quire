@@ -202,6 +202,10 @@ print('fields', len(fields), 'events', len(events), 'props', len(props), 'method
 
 def find_method(name, sig):
     cands = meths.get(name, [])
+    if not cands and '.' in name:
+        # an explicit interface implementation: the tsv spells it with the interface's namespace
+        # (Ptc.X.IFoo.Bar), the source with the interface name only (IFoo.Bar)
+        cands = [c for key, group in meths.items() if name.endswith('.' + key) for c in group]
     if len(cands) == 1:
         return cands[0]
     want = sig_params(sig)
