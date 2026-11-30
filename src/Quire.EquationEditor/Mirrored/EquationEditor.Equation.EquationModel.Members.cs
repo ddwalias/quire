@@ -645,6 +645,42 @@ public partial class EquationModel
         return (redefinitionWarning, item);
     }
 
+    private bool a(IDictionary<ResolvedId, string[]> idLabelMap)
+    {
+        k_ closure = new k_();
+        bool result = false;
+        closure.a_ = new IdLabelToStringConverter();
+        foreach (KeyValuePair<ResolvedId, string[]> item in idLabelMap)
+        {
+            MathNode mathNode = FindChildWithMatchingId((uint)item.Key.Tag);
+            IdentifierNodeInfo identifierNodeInfo = mathNode != null ? mathNode.NodeInfo as IdentifierNodeInfo : null;
+            bool flag = ResolvedLabelOverridesIdLabel(mathNode);
+            if (identifierNodeInfo == null || !(identifierNodeInfo.HasNoLabel | flag))
+            {
+                continue;
+            }
+
+            IdLabels? idLabels = item.Value.Select(closure.b ?? (closure.b = closure.a)).Where(f_.e ?? (f_.e = f_.a_.a)).FirstOrDefault();
+            if (!idLabels.HasValue || identifierNodeInfo.ResolvedIdLabel == idLabels.Value)
+            {
+                continue;
+            }
+
+            using (new CommandScope(new CompoundCommand()))
+            {
+                if (flag && !identifierNodeInfo.HasNoLabel)
+                {
+                    identifierNodeInfo.IdLabel = IdLabels.None;
+                }
+
+                identifierNodeInfo.ResolvedIdLabel = idLabels.Value;
+                result = true;
+            }
+        }
+
+        return result;
+    }
+
     public int GetRlIndexForNumericResult()
     {
         MathNode evaluationRoot = EvaluationRoot;
