@@ -1868,6 +1868,40 @@ public partial class EquationModel
             a_.o = aq();
         }
 
+        private void ac()
+        {
+            NavigatorState navigatorState = a_.q;
+            b(a_.q);
+            c(navigatorState);
+            a1();
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad branch polarity of the matrix null test differs from Roslyn")]
+        public bool b(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad pattern-match temp layout for the identifier label test differs from Roslyn")]
+        public virtual bool a(FormattedString name, IdLabels? label) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+        public virtual bool a(MathNodeDescriptor descriptor)
+        {
+            if (!descriptor.IsEvaluation)
+            {
+                throw new InvalidOperationException("Logic error: Attempting to insert an invalid evaluation.");
+            }
+            if (descriptor.DescriptorName == "EVALUATION")
+            {
+                return bd();
+            }
+            if (descriptor.DescriptorName == "SYMBOLIC_EVALUATION")
+            {
+                return be();
+            }
+            return false;
+        }
+
         public virtual bool bd()
         {
             NavigatorState navigatorState = p();

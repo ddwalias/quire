@@ -40,8 +40,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         [global::Quire.Mirror.MirrorStub]
         public abstract global::Quire.EquationEditor.Tree.Navigation.NavigatorState f();
         [global::Quire.Mirror.MirrorStub]
-        private void ac() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
         protected abstract global::Quire.EquationEditor.Tree.MathNode g();
         [global::Quire.Mirror.MirrorStub]
         public abstract void t();
@@ -60,8 +58,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         [global::Quire.Mirror.MirrorStub]
         public abstract void s();
         [global::Quire.Mirror.MirrorStub]
-        public bool b(global::Quire.Direction A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
         public abstract void am();
         [global::Quire.Mirror.MirrorStub]
         public abstract void an();
@@ -77,10 +73,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
         public abstract bool v(global::Quire.DelegateFunction0<global::Quire.EquationEditor.Tree.MathNode> A_0);
         [global::Quire.Mirror.MirrorStub]
         public abstract bool w(global::Quire.EquationEditor.Tree.MathNode A_0);
-        [global::Quire.Mirror.MirrorStub]
-        public virtual bool a(global::Quire.EquationEditor.Tree.FormattedString A_0, global::System.Nullable<global::Quire.Controls.Core.IdLabels> A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public virtual bool a(global::Quire.EquationEditor.Tree.MathNodeDescriptor A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         [global::Quire.Mirror.MirrorStub]
         protected abstract global::Quire.Direction ar(global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_0);
     }
