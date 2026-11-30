@@ -42,7 +42,9 @@ class EfiSymbolicsMacrosSubsetTests(unittest.TestCase):
                     "--project", "Quire.EfiSymbolicsMacros", "--diff", "Quire.EfiSymbolicsMacros.values")
         exact = {line.split("::", 1)[1].split("`", 1)[0]
                  for line in audit.splitlines() if line.endswith(": exact")}
-        self.assertTrue({"Update", ".cctor", "symbol_is", "nullp"}.issubset(exact), audit)
+        self.assertTrue({"Update", ".cctor", "symbol_is", "nullp", "$$7t_8683d48", "$$7u_8683e08",
+                         "process_alts", "$$7r_8683bc8"}
+                        .issubset(exact), audit)
 
 
 if __name__ == "__main__":
