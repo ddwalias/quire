@@ -82,7 +82,9 @@ struct HDC__;
 struct HBITMAP__;
 struct _GUID;
 
-namespace Quire::PtcOleInterop
+namespace Quire
+{
+namespace PtcOleInterop
 {
     [Quire::Mirror::MirrorOfAttribute("PtcOleInterop.OleEventArgs, Ptc.OleInterop")]
     public ref class OleEventArgs : EventArgs
@@ -125,10 +127,30 @@ namespace Quire::PtcOleInterop
     ref class PtcOleInteropHelper abstract sealed
     {
     public:
-        [Quire::Mirror::MirrorStubAttribute]
         static Object^ GetOleObject(POleSite* site, bool forceRun, bool finalReleaseComObject)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GetOleObject"));
+            Object^ oleObject = nullptr;
+            if (site != nullptr)
+            {
+                if (forceRun)
+                {
+                    site->Run();
+                }
+
+                IOleObject* nativeOleObject = nullptr;
+                if (site->GetOleObject(&nativeOleObject))
+                {
+                    oleObject = Marshal::GetObjectForIUnknown(IntPtr(nativeOleObject));
+                    nativeOleObject->Release();
+                    if (finalReleaseComObject && oleObject != nullptr)
+                    {
+                        Marshal::FinalReleaseComObject(oleObject);
+                        oleObject = nullptr;
+                    }
+                }
+            }
+
+            return oleObject;
         }
     };
 
@@ -144,10 +166,27 @@ namespace Quire::PtcOleInterop
             _pSite = site;
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         void Release()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Release"));
+            if (_pSite == nullptr)
+            {
+                return;
+            }
+
+            try
+            {
+                Object^ oleObject = PtcOleInteropHelper::GetOleObject(_pSite, false, true);
+                (void)oleObject;
+                POleSite* site = _pSite;
+                site->Destroy();
+                _pSite = nullptr;
+            }
+            catch (Exception^)
+            {
+            }
+            catch (...)
+            {
+            }
         }
     };
 
@@ -470,4 +509,5 @@ namespace Quire::PtcOleInterop
             ReleaseResources();
         }
     };
+}
 }
