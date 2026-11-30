@@ -1393,14 +1393,11 @@ static void EmitReturningExpression(MplExpr expression,
                 return;
             }
             var falseBranch = il.DefineLabel();
-            var endLabel = il.DefineLabel();
             EmitValue(conditional.Condition, il, locals, arguments, methods, typeAliases, install);
             il.Emit(OpCodes.Brfalse, falseBranch);
             EmitReturningExpression(conditional.WhenTrue, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            if (conditional.WhenTrue is not MplTail) il.Emit(OpCodes.Br, endLabel);
             il.MarkLabel(falseBranch);
             EmitReturningExpression(conditional.WhenFalse, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            if (conditional.WhenTrue is not MplTail) il.MarkLabel(endLabel);
             return;
         }
         case MplFoldVector fold:

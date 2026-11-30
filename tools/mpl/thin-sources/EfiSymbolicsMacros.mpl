@@ -106,7 +106,13 @@ process_monadic expressions environment =
  let savedExpressions : object = expressions in
  let setClosure : object = Mpl.Run.Function.closure $process_set_86792c84 savedExpressions 3 in
  tail MplMacro.foldrs (Mpl.Run.Function.closure $$7p_86839e85 setClosure 3) Mpl.Run.Nul.singleton environment
-$process_set_86792c8 a b c = null
+$process_set_86792c8 function expression value = case expression of
+ MplSexpr.Cons(head, rest1) -> case rest1 of
+  MplSexpr.Cons(target, rest2) -> case rest2 of
+   MplSexpr.Nul -> if EfiSymbolicsMacros.nullp value then target else tail MplMacro.slist (new Mpl.Run.Cons (function, new Mpl.Run.Cons (target, new Mpl.Run.Cons (MplMacro.slist (new Mpl.Run.Cons (new MplSexpr.Tok (Mpl.Run.Keyword.key 6, 0), new Mpl.Run.Cons (MplMacro.slist (new Mpl.Run.Cons (head, null)), new Mpl.Run.Cons (value, null)))), null))))
+   | _ -> match_failure
+  | _ -> match_failure
+ | _ -> match_failure
 $$7p_86839e8 function expression value = case expression of
  MplSexpr.Cons(head, rest) -> if EfiSymbolicsMacros.symbol_is head "set" then tail function.Call_2 rest value else tail function.Call_2 (MplMacro.slist (new Mpl.Run.Cons (new MplSexpr.Tok (new MplSexpr.Sym("__v__"), 0), new Mpl.Run.Cons (new MplSexpr.Cons (head, rest), null)))) value
  | _ -> tail function.Call_2 (MplMacro.slist (new Mpl.Run.Cons (new MplSexpr.Tok (new MplSexpr.Sym("__v__"), 0), new Mpl.Run.Cons (expression, null)))) value
