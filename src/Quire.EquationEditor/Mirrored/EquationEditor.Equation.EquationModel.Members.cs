@@ -910,4 +910,104 @@ public partial class EquationModel
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad calls the private IsSimpleComboBoxDefinition getter as method x, which collides with the ErrorNode field x in C#")]
     internal void y() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public bool CanPerformReplace(FindReplaceQuery findReplaceQuery)
+    {
+        if (o.a3(findReplaceQuery))
+        {
+            return !IsReadonly;
+        }
+        return false;
+    }
+
+    private bool w()
+    {
+        MathNode current = q.Current;
+        int? caretPosition = q.CaretPosition;
+        MathNode range = current.GetNearestAncestor("RANGE");
+        MathNode stepRange = h__.a("STEPRANGE", Array.Empty<MathNode>());
+        MathNode target = range[1];
+        if (caretPosition.HasValue)
+        {
+            if (caretPosition == 0)
+            {
+                stepRange[0] = h__.c();
+                stepRange[1] = range[0].Clone();
+                target = stepRange[0];
+            }
+            else if (caretPosition == current.NodeInfoValueLength)
+            {
+                stepRange[0] = range[0].Clone();
+                stepRange[1] = h__.c();
+                target = stepRange[1];
+            }
+            else
+            {
+                stepRange[0] = MathNode.Utilities.a(current, 0, caretPosition.Value, h__);
+                stepRange[1] = MathNode.Utilities.a(current, caretPosition.Value, current.NodeInfoValueLength - caretPosition.Value, h__);
+                target = stepRange[1];
+            }
+        }
+        else
+        {
+            stepRange[0] = h__.c();
+            stepRange[1] = range[0].Clone();
+            target = stepRange[0];
+        }
+        stepRange[2] = range[1].Clone();
+        MathNode.Utilities.ReplaceNode(range, stepRange);
+        NavigatorState navigatorState = new NavigatorState(target);
+        FireExpressionValueChanged(navigatorState);
+        q = navigatorState;
+        o.t();
+        return true;
+    }
+
+    private MathNode v()
+    {
+        if (IsReadonly)
+        {
+            return null;
+        }
+        MathNode current = q.Current;
+        if (current == null || current.SplitOposite == null)
+        {
+            return null;
+        }
+        return current;
+    }
+
+    public bool CanToggleLineBreakOperator(out bool isToggled)
+    {
+        MathNode node = v();
+        bool canToggle = node != null && !MathNode.Utilities.IsMiddleOfSubscript(node);
+        isToggled = canToggle && node.IsLineSplit;
+        return canToggle;
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad switch over the nullable control type compiles to a different temp/branch layout")]
+    public void CanInsertInputControl(ref bool canInsert, InputControlTypes? inputControlType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private bool u()
+    {
+        if (IsReadonly)
+        {
+            return false;
+        }
+        return t();
+    }
+
+    private bool t()
+    {
+        if (CurrentModeNavigatorState.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+        if (CurrentModeNavigatorState.Current.GetNearestAncestor("MATRIX") == null)
+        {
+            return CurrentModeNavigatorState.Current.GetNearestAncestor("ScriptableControl") != null;
+        }
+        return true;
+    }
 }
