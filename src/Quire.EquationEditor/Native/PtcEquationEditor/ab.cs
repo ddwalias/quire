@@ -9,7 +9,7 @@ namespace Quire.Native.PtcEquationEditor;
 internal partial class ab
 {
     [MirrorName("a")]
-    private readonly u a_ = new u();
+    private readonly u a_;
 
     [MirrorName("b")]
     private int b_;
