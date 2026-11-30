@@ -25,12 +25,12 @@
 - `MathNode+Utilities::a(MathNode, r)` matches; `.mirror-cache/release-il-6bb1d7c39fab/release-il.json` passes with 3,182 methods checked.
 - `MathNode::WalkSubTree()` factory matches; `.mirror-cache/release-il-c56ce6c9056a/release-il.json` passes with 3,184 methods checked.
 - `MathNode+a_+b_::MoveNext` and its creating `GetEnumerator` factory match with the bottom-tested iterator shape; `.mirror-cache/release-il-9b72f8b9f553/release-il.json` passes with 3,188 methods checked.
+- `MathNode::Descriptor.set` now creates creator-bound closure classes `<>c__DisplayClass374_0/1`; `.mirror-cache/release-il-f124dc35f657/release-il.json` passes with 3,191 methods checked.
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 
 ## MirrorBlocked members
 
-- `MathNode+a_+a__::a()`: `.mirror-cache/release-il-45c6480badd9/release-il.json` confirms Mathcad's `call MathNode+a::a(int32)` versus Roslyn's `callvirt` for the captured collection field.
-- `MathNode+b_::a()` and `MathNode+c_::a()`: `.mirror-cache/release-il-4d882785a71e/release-il.json` confirms Mathcad's `call get_NodeInfo` / `call set_NodeInfo` versus Roslyn's `callvirt` for the captured outer `MathNode` field.
+- `MathNode+a_+a__::a()`: the Mathcad call to `MathNode+a::a(int32)` uses the captured `c` field receiver; the Quire method is non-virtual, but Roslyn emits `callvirt` for that field receiver.
 - `MathNode+h_::System.Collections.Generic.IEnumerator<MathNode>.get_Current()`: MethodAudit reports exactly: no Mathcad counterpart: Ptc.EquationEditor Ptc.EquationEditor.Tree.MathNode+h has no member named System.Collections.Generic.IEnumerator`1<Ptc.EquationEditor.Tree.MathNode>.get_Current.
 
-The generated declarations for these members were replaced by handwritten `[MirrorStub]` / `[MirrorBlocked]` placeholders so MirrorGen will preserve the explicit blockers. Other unfinished MathNode members remain generated stubs.
+The generated declarations for the remaining blocked members were replaced by handwritten `[MirrorStub]` / `[MirrorBlocked]` placeholders so MirrorGen will preserve the explicit blockers. Other unfinished MathNode members remain generated stubs.

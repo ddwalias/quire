@@ -2161,17 +2161,21 @@ public partial class MathNode
         get => d__;
         set
         {
-            b_ applyClosure = new b_();
-            applyClosure.a_ = this;
-            applyClosure.b = value;
-            DelegateFunction0<bool> apply = new DelegateFunction0<bool>(applyClosure.a);
+            DelegateFunction0<bool> apply = () =>
+            {
+                d__ = value;
+                NodeInfo = CreateNodeInfo(d__.InfoType, NodeInfo);
+                return true;
+            };
             if (CommandScope.CanUndoTreeOperations)
             {
-                c_ undoClosure = new c_();
-                undoClosure.c = applyClosure;
-                undoClosure.a_ = d__;
-                undoClosure.b = h__;
-                Delegate0 undo = new Delegate0(undoClosure.a);
+                MathNodeDescriptor oldDescriptor = d__;
+                INodeInfo oldNodeInfo = h__;
+                Delegate0 undo = () =>
+                {
+                    d__ = oldDescriptor;
+                    NodeInfo = oldNodeInfo;
+                };
                 CommandBuffer.Execute("Set node descriptor", apply, undo);
             }
             else
@@ -2214,20 +2218,6 @@ public partial class MathNode
 
 public partial class MathNode
 {
-    partial class b_
-    {
-        [MirrorStub]
-        [MirrorBlocked("IL uses call on captured MathNode field for get_NodeInfo; Roslyn emits callvirt")]
-        internal bool a() => throw MirrorStub.NotImplemented();
-    }
-
-    partial class c_
-    {
-        [MirrorStub]
-        [MirrorBlocked("IL uses call on captured MathNode field for set_NodeInfo; Roslyn emits callvirt")]
-        internal void a() => throw MirrorStub.NotImplemented();
-    }
-
     partial class d_
     {
         [MirrorName("a")]
