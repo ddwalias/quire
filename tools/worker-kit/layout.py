@@ -1,0 +1,320 @@
+"""Rewrite a mirrored partial class in Mathcad member order with ordinal-calibrated field placement.
+
+usage: layout.py <mirrored.cs> <generated.g.cs> <members.tsv> <anchors.json> [--dry]
+anchors.json: {"MethodKey": ordinal, ...} (MethodKey = tsv name; first occurrence)
+"""
+import re, sys, json
+
+mir, gen, tsv, anchors_path = sys.argv[1:5]
+dry = '--dry' in sys.argv
+
+rows = [l.rstrip('\n').split('\t') for l in open(tsv, encoding='utf-8') if not l.startswith('#')]
+names = [r[2].split('`')[0] for r in rows]
+sigs = [r[2] for r in rows]
+anchors = json.load(open(anchors_path))
+first_synth = next(i for i, n in enumerate(names) if n.startswith('<') or False)
+# real members end where compiler-generated names begin (first '<...>' member)
+real = first_synth
+print('real members', real)
+
+
+def simple(tn):
+    tn = tn.strip()
+    tn = re.sub(r'^global::', '', tn)
+    tn = re.sub(r'<.*$', '', tn)
+    tn = tn.split('.')[-1]
+    tn = re.sub(r'`.*$', '', tn)
+    return tn
+
+
+def sig_params(sig):
+    inner = sig[sig.index('(') + 1: sig.rindex(')->')]
+    out, depth, cur = [], 0, ''
+    for ch in inner:
+        if ch in '<[(':
+            depth += 1
+        if ch in '>])':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    if cur:
+        out.append(cur)
+    res = []
+    for p in out:
+        p = re.sub(r'^\[[^\]]*\]', '', p)
+        p = re.sub(r'`\d+<.*>', '', p)
+        p = p.split('.')[-1]
+        res.append(re.sub(r'[^\w]', '', p))
+    return res
+
+
+def src_params(head):
+    m = re.search(r'\((.*)\)', head)
+    if not m:
+        return []
+    inner = m.group(1)
+    out, depth, cur = [], 0, ''
+    for ch in inner:
+        if ch in '<[(':
+            depth += 1
+        if ch in '>])':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur)
+    res = []
+    for p in out:
+        p = p.strip()
+        p = re.sub(r'=.*$', '', p).strip()
+        p = re.sub(r'^(this |params |ref |out |in )', '', p)
+        parts = p.rsplit(' ', 1)
+        ty = parts[0] if len(parts) == 2 else p
+        ty = re.sub(r'<.*>', '', ty).replace('?', '')
+        ty = ty.split('.')[-1]
+        res.append(re.sub(r'[^\w]', '', ty))
+    return res
+
+
+def read(path):
+    raw = open(path, encoding='utf-8', newline='').read()
+    return raw.replace('\r\n', '\n'), '\r\n' in raw
+
+
+mt, crlf = read(mir)
+gt, gcrlf = read(gen)
+
+
+def split_blocks(text, begin_pred=None):
+    lines = text.split('\n')
+    blocks = []
+    cur = []
+    depth = 0
+    for l in lines:
+        if not l.strip():
+            if cur and depth == 0 and not cur[-1].strip().startswith('['):
+                pass
+            continue
+        cur.append(l)
+        depth += l.count('{') - l.count('}')
+        if depth == 0 and not l.strip().startswith('[') and (l.rstrip().endswith(';') or l.rstrip().endswith('}')):
+            blocks.append(cur)
+            cur = []
+    if cur:
+        blocks.append(cur)
+    return blocks
+
+
+def body_of(text):
+    lines = text.split('\n')
+    start = next(i for i, l in enumerate(lines) if re.match(r'(public|internal)( \w+)* partial class', l)) + 2
+    # class header may be multi-line: find the line that is exactly '{' after
+    j = start - 1
+    while lines[j].strip() != '{':
+        j += 1
+    start = j + 1
+    end = max(i for i, l in enumerate(lines) if l == '}')
+    return lines[:start], lines[start:end], lines[end:]
+
+
+mhead, mbody, mtail = body_of(mt)
+ghead, gbody, gtail = body_of(gt)
+
+
+def header_line(b):
+    return next(l for l in b if not l.strip().startswith('['))
+
+
+def classify(b):
+    h = header_line(b)
+    s = h.strip()
+    if re.match(r'(public|internal|protected|private)?\s*(static )?(sealed |abstract )?(partial )?class ', s):
+        return 'type', simple(re.search(r'class (\w+)', s).group(1))
+    if re.match(r'(public|protected|private|internal)( static| virtual| abstract| override)* event ', s):
+        return 'event', re.search(r'event\s+.*?(\w+)\s*(=|;|$|\{)', s).group(1)
+    first = s.split('=>')[0]
+    if '(' in first.split('{')[0]:
+        # method / ctor / cctor
+        m = re.search(r'([\w.]+)\s*(<[^>(]*>)?\s*\(', first)
+        name = m.group(1)
+        short = tname.split('.')[-1]
+        if name == short:
+            name = '.cctor' if 'static' in first.split(short)[0] else '.ctor'
+        return 'method', (name, src_params(h))
+    m = re.search(r'([\w.]+)\s*(\{|=>|$)', first.rstrip())
+    if first.rstrip().endswith(';') and '=' not in first and '{' not in first:
+        return 'field', re.search(r'(\w+)\s*(=|;)', first).group(1)
+    if '=' in first.split('{')[0] and first.rstrip().endswith(';') and '{' not in first:
+        return 'field', re.search(r'(\w+)\s*=', first).group(1)
+    return 'prop', m.group(1).split('.')[-1]
+
+
+def is_auto(b):
+    t = ' '.join(x.strip() for x in b)
+    return bool(re.search(r'\{\s*(get;|set;|private set;|protected set;|internal set;|private get;)(\s*(get;|set;|private set;|protected set;|internal set;|private get;))*\s*\}', t)) and 'abstract' not in t and 'virtual' not in t.split('{')[0] or False
+
+
+def strip_stub(b):
+    return [l for l in b if 'MirrorStub]' not in l.strip() or l.strip() != '[global::Quire.Mirror.MirrorStub]']
+
+
+mblocks = split_blocks('\n'.join(mbody))
+gblocks = split_blocks('\n'.join(gbody))
+items = []  # (kind,key,block,source)
+for b in mblocks:
+    k, key = classify(b)
+    items.append([k, key, b, 'm'])
+moved = []
+kept_g = []
+for b in gblocks:
+    k, key = classify(b)
+    if k == 'type':
+        nb = [l for l in b if l.strip() != '[global::Quire.Mirror.MirrorStub]']
+        # hand-write the nested type (consts etc.) so it sits where Mathcad declares it
+        nb = [l.replace('static partial class', 'static class') for l in nb]
+        items.insert(0, ['field', key, nb, 'g'])
+        continue
+    nb = [l for l in b if l.strip() != '[global::Quire.Mirror.MirrorStub]']
+    if any('MirrorStub.NotImplemented' in l for l in nb) or any('NotImplemented' in l for l in nb):
+        kept_g.append(b)  # still a throwing stub: keep generated (placeholder)
+        continue
+    items.append([k, key, nb, 'g'])
+
+fields = [it for it in items if it[0] == 'field']
+events = {it[1]: it for it in items if it[0] == 'event'}
+props = {}
+meths = {}
+for it in items:
+    if it[0] == 'prop':
+        props[it[1]] = it
+    elif it[0] == 'method':
+        meths.setdefault(it[1][0], []).append(it)
+print('fields', len(fields), 'events', len(events), 'props', len(props), 'methods', sum(len(v) for v in meths.values()))
+
+
+def find_method(name, sig):
+    cands = meths.get(name, [])
+    if len(cands) == 1:
+        return cands[0]
+    want = sig_params(sig)
+    wl = [re.sub(r'[^\w]', '', w) for w in want]
+    for c in cands:
+        if [re.sub(r'[^\w]', '', x) for x in c[1][1]] == wl:
+            return c
+    # fall back: compare counts
+    for c in cands:
+        if len(c[1][1]) == len(wl):
+            return c
+    return None
+
+
+# map accessors
+order = []  # list of (kind, item)
+seen_prop = set()
+missing = []
+for i in range(real):
+    n = names[i]
+    m = re.match(r'(.*?)(get|set|add|remove)_(.+)$', n)
+    if m and not n.startswith('<'):
+        pname = m.group(1) + m.group(3) if m.group(1) else m.group(3)
+        pname = pname.split('.')[-1] if '.' in pname else pname
+        if pname in seen_prop:
+            continue
+        seen_prop.add(pname)
+        if pname in events:
+            order.append((i, 'event', events[pname]))
+        elif pname in props:
+            order.append((i, 'prop', props[pname]))
+        else:
+            missing.append((i, n))
+        continue
+    it = find_method(n, sigs[i])
+    if it is None:
+        missing.append((i, n))
+        continue
+    if any(o[2] is it for o in order):
+        continue
+    order.append((i, 'method', it))
+print('missing', missing)
+
+# required field counts at anchors
+idx_of = {}
+for i in range(real):
+    idx_of.setdefault(names[i], i)
+forced_cache = {}
+
+
+def forced(i):
+    seen = set()
+    autos = 0
+    for j in range(i + 1):
+        n = names[j]
+        m = re.match(r'(.*?)(get|set|add|remove)_(.+)$', n)
+        if m:
+            pname = m.group(3)
+            if pname not in seen:
+                seen.add(pname)
+                if pname in props and is_auto(props[pname][2]):
+                    autos += 1
+    return len(seen) + autos
+
+
+req = {}
+for key, N in anchors.items():
+    i = idx_of[key]
+    req[i] = N - i - forced(i)
+print('required explicit fields before anchors', sorted(req.items()))
+
+out_items = []
+placed = 0
+pending = list(fields)
+last_req = 0
+reqs = sorted(req.items())
+for i, kind, it in sorted(order, key=lambda o: o[0]):
+    need = None
+    for ri, rv in reqs:
+        if ri <= i:
+            need = rv
+    # members before the next anchor index inherit the previous anchor's count; the anchor itself needs its count
+    for ri, rv in reqs:
+        if ri == i:
+            need = rv
+    if need is not None:
+        while placed < need and pending:
+            out_items.append(pending.pop(0))
+            placed += 1
+    out_items.append(it)
+for f in pending:
+    out_items.append(f)
+placed_ids = {id(it) for it in out_items}
+unplaced = [it for it in items if id(it) not in placed_ids]
+assert not unplaced, [ (u[0],u[1]) for u in unplaced]
+print('fields placed before final', placed, 'trailing', len(pending))
+
+# nested types stay in generated file
+res = list(mhead)
+for n, it in enumerate(out_items):
+    if n:
+        res.append('')
+    res.extend(it[2])
+res.append('')
+res.extend(['}'])
+mnew = '\n'.join(res) + '\n'
+# keep stub blocks that are unplaced (still stubs) in generated
+
+gnew_lines = list(ghead)
+for n, b in enumerate(kept_g):
+    gnew_lines.extend(b)
+gnew_lines.extend(gtail)
+gnew = '\n'.join(gnew_lines)
+if dry:
+    print('dry run')
+    sys.exit(0)
+open(mir, 'w', encoding='utf-8', newline='').write(mnew.replace('\n', '\r\n') if crlf else mnew)
+open(gen, 'w', encoding='utf-8', newline='').write(gnew.replace('\n', '\r\n') if gcrlf else gnew)
