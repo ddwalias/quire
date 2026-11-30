@@ -229,9 +229,6 @@ public partial class EquationModel
     public Direction ScopeSide => o.ax();
 
     [MirrorVerified("Release IL")]
-    private bool ba;
-
-    [MirrorVerified("Release IL")]
     public bool IsMathFormatHandledLocally { get => ba; set => ba = value; }
 
     [MirrorVerified("Release IL")]

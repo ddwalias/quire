@@ -24,15 +24,24 @@ mathcad_il = open(reference(mathcad_type, asm, 'il'), encoding='utf-8').read()
 
 
 def grab(text, name):
-    out, on = [], False
-    for line in text.split('\n'):
+    """Lines of the method called name; pick an overload with 'name:param-regex' (e.g. 'a:string,\\s*bool')."""
+    name, _, params = name.partition(':')
+    lines = text.split('\n')
+    for start, line in enumerate(lines):
         if re.match(r"\t\t(instance|static) .* '?" + re.escape(name) + r"'? \(", line):
-            on = True
-        if on:
-            out.append(line)
-            if 'end of method' in line:
-                break
-    return out
+            header = ' '.join(x.strip() for x in lines[start:start + 12])
+            header = header[:header.index(') cil')] if ') cil' in header else header
+            if params and not re.search(params, header):
+                continue
+            out = []
+            for later in lines[start:]:
+                out.append(later)
+                if 'end of method' in later:
+                    break
+            if len(out) < 6:  # an abstract/interface declaration, not the implementation
+                continue
+            return out
+    return []
 
 
 def norm(lines):

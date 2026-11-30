@@ -21,29 +21,114 @@ namespace Quire.EquationEditor.Equation;
 
 public partial class EquationModel
 {
-    [MirrorName("z")]
-    private EngineError z__;
-    private volatile CalculatingStatus aw;
-    private bool a6;
-    private bool bb;
+    [MirrorName("a")]
+    private static readonly IResultConverter a__;
+
+    [MirrorName("b")]
+    private readonly SExpressionToMathNodeTransform b__ = SExpressionToMathNodeTransform.Default;
+
+    [MirrorName("c")]
+    private readonly XmlNodeToMathNodeTransform c__ = XmlNodeToMathNodeTransform.Default;
+
+    [MirrorName("d")]
+    private readonly MathNodeToXmlTransform d__ = MathNodeToXmlTransform.Default;
+
+    [MirrorName("e")]
+    private const int e__ = 3;
+
+    [MirrorName("f")]
+    private const int f__ = 1;
+
+    [MirrorName("g")]
+    internal readonly ak g__;
+
+    [MirrorName("h")]
+    private readonly r h__;
+
+    [MirrorName("i")]
+    private readonly ax i__;
+
+    [MirrorName("j")]
+    private readonly IResultConverter j__;
+
+    [MirrorName("k")]
+    private readonly IResultTreeFormatter k__;
+
+    [MirrorName("l")]
+    internal b_ l__;
+
+    [MirrorName("m")]
+    private b_ m__;
+
+    internal b_ n;
+
     [MirrorName("r")]
     private IEquationEditorSettings r__;
+
     [MirrorName("s")]
-    private readonly RootMathNode s__;
+    private readonly RootMathNode s__ = new RootMathNode();
+
     [MirrorName("t")]
     private ScriptingError t__;
+
+    [MirrorName("u")]
+    private t u__;
+
     [MirrorName("v")]
     private MathNode v__;
+
     [MirrorName("w")]
     private bool w__;
-    [MirrorName("b")]
-    private readonly SExpressionToMathNodeTransform b__;
-    [MirrorName("aa")]
-    private List<string> aa__;
+
     [MirrorName("x")]
     private MathNode x__;
+
+    [MirrorName("y")]
+    private int y__ = int.MaxValue;
+
+    [MirrorName("z")]
+    private EngineError z__;
+
+    [MirrorName("aa")]
+    private List<string> aa__ = new List<string>();
+
+    [MirrorName("ab")]
+    private MathNode ab__;
+
+    [MirrorName("ac")]
+    private bool ac__;
+
     [MirrorName("ad")]
     private bool ad__;
+
+    private Dictionary<string, string> ae = new Dictionary<string, string>
+    {
+        { "Adaptive integral", "autoSelect-adaptive" },
+        { "Infinite integral", "autoSelect-infiniteLimit" },
+        { "Linear solver", "autoSelect-linear" },
+        { "LevMar solver", "autoSelect-nonlinearLevenbergMarquardt" },
+        { "Conjugate gradient solver", "autoSelect-nonlinearConjugateGradient" },
+        { "Inter point solver", "autoSelect-nonlinearInteriorPoint" },
+        { "Active set solver", "autoSelect-nonlinearActiveSet" }
+    };
+
+    private volatile CalculatingStatus aw = CalculatingStatus.Idle;
+
+    private IDataExchangeModel a3;
+
+    private bool a6;
+
+    private bool a9;
+
+    private bool ba = true;
+
+    private bool bb;
+
+    private List<(RedefinitionWarning, MathNode)> bd;
+
+    private Visibility bf;
+
+    private bool bg;
 
     [MirrorVerified("Release IL")]
     public event Action<bool> EquationChanged;
@@ -866,12 +951,12 @@ public partial class EquationModel
                     }
                     catch (KeyNotFoundException)
                     {
-                        closure.b.a((List<(RedefinitionWarning parsedWarning, MathNode warningNode)>)null);
+                        closure.b.a((List<(RedefinitionWarning, MathNode)>)null);
                     }
                 }
                 else
                 {
-                    closure.b.a((List<(RedefinitionWarning parsedWarning, MathNode warningNode)>)null);
+                    closure.b.a((List<(RedefinitionWarning, MathNode)>)null);
                 }
 
                 closure.b.x__ = d.b(closure.b.Root);
@@ -944,7 +1029,7 @@ public partial class EquationModel
         }
     }
 
-    internal void a(List<(RedefinitionWarning parsedWarning, MathNode warningNode)> warnings)
+    internal void a(List<(RedefinitionWarning, MathNode)> warnings)
     {
         bd = warnings;
         WarningsOccurred?.Invoke();
