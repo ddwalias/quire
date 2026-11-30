@@ -178,8 +178,30 @@ internal partial class WorksheetViewModel
 
         [global::Quire.Mirror.MirrorStub]
         private IList<IWorksheetPageBreak> GetPageBreaksToRemove() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private double GetOffsetForPageBreakRemoval() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private double GetOffsetForPageBreakRemoval()
+        {
+            Func<IWhiteboardItem, double> itemBottom = item =>
+            {
+                Point itemLocation = _viewModel.WorksheetContent.GetItemLocation(item);
+                double alignedTop = itemLocation.Y + item.VerticalAlignmentOffset;
+                Size renderSize = ItemManager.GetRenderSize(item);
+                return alignedTop + renderSize.Height;
+            };
+            IEnumerable<IWhiteboardItem> itemsBeforeReference = _viewModel.WorksheetItems.Where(item =>
+            {
+                Point itemLocation = _viewModel.WorksheetContent.GetItemLocation(item);
+                double itemY = itemLocation.Y;
+                itemLocation = _referencePoint;
+                return itemY.IsLessThan(itemLocation.Y);
+            });
+            double pageBodyHeight = _viewModel.PageLayout.PageBodyHeight;
+            if (itemsBeforeReference.Any())
+            {
+                IWhiteboardItem lastItem = itemsBeforeReference.OrderBy(item => itemBottom).Last();
+                return Math.Max(-pageBodyHeight, itemBottom(lastItem) - _referencePoint.Y);
+            }
+            return -pageBodyHeight;
+        }
         [global::Quire.Mirror.MirrorStub]
         private double LimitOffsetBasedOnItems() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         private IWhiteboardItem GetItemAtLocation(Point location)

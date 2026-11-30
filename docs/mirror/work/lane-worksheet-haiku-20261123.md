@@ -346,3 +346,7 @@
 - Release IL report: `.mirror-cache/release-il-a7d84216f82d/release-il.json` — PASS, 2,928 checked, 0 failures. Lint and `git diff --check` pass.
 - Remaining: `HandlePreviewMouseDown`, `HandleDoubleClick`, `HeaderOrFooterClicked`, and `HandleContentClicked` remain stubs; the helper methods already present in the hand-written partial remain in place.
 
+### Batch 5 follow-up — RemoveSpaceCommand.GetOffsetForPageBreakRemoval
+
+- Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `RemoveSpaceCommand.GetOffsetForPageBreakRemoval` with the closure and LINQ ordering shape from Mathcad.
+- Release IL report `.mirror-cache/release-il-e7a0f8e9cd11/release-il.json`: PASS, 2,947 checked; the method changed from generated stub to exact. Lint and `git diff --check` pass. The other five batch 5 mismatches remain parked.
