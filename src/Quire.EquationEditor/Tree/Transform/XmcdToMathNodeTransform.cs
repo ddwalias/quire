@@ -172,9 +172,41 @@ public partial class XmcdToMathNodeTransform
         return result;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL compares the kept-on-stack numerator power with ldc.i4.0/clt/brfalse where every source form of num < 0 compiles to bge")]
-    public MathNode BuildUnitMonomial(XmlNode unitMonomial) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public MathNode BuildUnitMonomial(XmlNode unitMonomial)
+    {
+        MathNode numerator = null;
+        MathNode denominator = null;
+        foreach (XmlNode child in unitMonomial.ChildNodes)
+        {
+            int numeratorPower = a(child);
+            int denominatorPower = b(child);
+            int magnitude = Math.Abs(numeratorPower);
+            var unit = c(child);
+            if (magnitude != 1 || denominatorPower != 1)
+            {
+                unit = a(unit, magnitude, denominatorPower);
+            }
+
+            // Mathcad stores the comparison in a bool first, which compiles to clt/brfalse instead of bge.
+            bool negative = numeratorPower < 0;
+            if (negative)
+            {
+                denominator = a(denominator, unit);
+            }
+            else
+            {
+                numerator = a(numerator, unit);
+            }
+        }
+
+        numerator = numerator ?? b_.b("1");
+        if (denominator == null)
+        {
+            return numerator;
+        }
+
+        return b_.a("DIVISION", numerator, denominator);
+    }
 
     private MathNode a(MathNode unit, int numerator, int denominator)
     {
