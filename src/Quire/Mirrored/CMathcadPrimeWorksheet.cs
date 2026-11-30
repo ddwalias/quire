@@ -3,7 +3,11 @@
 #nullable disable
 #pragma warning disable
 
+using System;
+using System.IO;
+using System.Runtime.InteropServices;
 using Quire.Automation;
+using Quire.Controls.Core;
 using System.Windows.Threading;
 
 namespace Quire;
@@ -66,7 +70,24 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private bool DoIsReadOnly() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private bool DoIsReadOnly()
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(worksheetData.DocumentFullName))
+            {
+                return false;
+            }
+
+            return DoIsDocumentOpen() ? (File.GetAttributes(worksheetData.DocumentFullName) & FileAttributes.ReadOnly) == FileAttributes.ReadOnly : false;
+        }
+        catch
+        {
+        }
+
+        return true;
+    }
 
     public bool Modified
     {
@@ -89,25 +110,178 @@ public partial class CMathcadPrimeWorksheet
         }
     }
 
-    private bool DoGetModified() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void DoSetModified(bool isModified) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool DoGetModified()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument == null ? false : engineeringDocument.IsDirty;
+        }
+        catch
+        {
+        }
 
-    public void SetTitle(string titleArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return false;
+    }
 
-    private void DoSetTitle(string title) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    public string GetTitle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DoSetModified(bool isModified)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                engineeringDocument.IsDirty = isModified;
+            }
+        }
+        catch
+        {
+        }
+    }
 
-    private string DoGetTitle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    public void Save() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetTitle(string titleArg)
+    {
+        try
+        {
+            Delegate0 setTitle = () =>
+            {
+                DoSetTitle(titleArg);
+            };
+            MathcadPrimeComServerManager.Instance.InvokeDelegate(setTitle, DispatcherPriority.Normal);
+        }
+        catch
+        {
+        }
+    }
 
-    private bool DoSave() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private bool DoSave(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DoSetTitle(string title)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                engineeringDocument.CustomizedWindowTitle = title;
+            }
+        }
+        catch
+        {
+        }
+    }
 
-    public void SaveAs(string fileName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public string GetTitle()
+    {
+        try
+        {
+            DelegateFunction0<string> getTitle = DoGetTitle;
+            return MathcadPrimeComServerManager.Instance.InvokeDelegate(getTitle, DispatcherPriority.Normal) as string;
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+
+    private string DoGetTitle()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            return engineeringDocument == null ? null : engineeringDocument.CustomizedWindowTitle;
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+
+    public void Save()
+    {
+        bool isSaved = false;
+        try
+        {
+            DelegateFunction0<bool> save = DoSave;
+            isSaved = (bool)MathcadPrimeComServerManager.Instance.InvokeDelegate(save, DispatcherPriority.Normal);
+        }
+        catch
+        {
+            isSaved = false;
+        }
+
+        if (!isSaved && _isUiInteractiveModeDisabled)
+        {
+            Marshal.ThrowExceptionForHR(unchecked((int)0x80004004));
+        }
+    }
+
+
+    private bool DoSave()
+    {
+        try
+        {
+            return DoSave(GetAssociatedEngineeringDocument());
+        }
+        catch
+        {
+        }
+
+        return false;
+    }
+
+
+    private bool DoSave(IEngineeringDocument engineeringDocument)
+    {
+        bool isSaved = false;
+        try
+        {
+            MathcadPrimeComServerManager.Instance.DisableMessageBoxManager(_isUiInteractiveModeDisabled);
+            if (engineeringDocument != null && !engineeringDocument.IsNew)
+            {
+                ActivateWorksheet(engineeringDocument);
+                int version = engineeringDocument.MetadataModel.Version;
+                MathcadPrimeComServerManager.Instance.PrimeWindow.SaveDocumentWithoutInputsOutputsStates(engineeringDocument);
+                isSaved = engineeringDocument.MetadataModel.Version > version;
+            }
+        }
+        finally
+        {
+            MathcadPrimeComServerManager.Instance.EnableMessageBoxManager(_isUiInteractiveModeDisabled);
+        }
+
+        return isSaved;
+    }
+
+
+    public void SaveAs(string fileName)
+    {
+        bool isSaved = false;
+        try
+        {
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                DelegateFunction0<bool> saveAs = () => DoSaveAs(fileName);
+                isSaved = (bool)MathcadPrimeComServerManager.Instance.InvokeDelegate(saveAs, DispatcherPriority.Normal);
+            }
+        }
+        catch
+        {
+            isSaved = false;
+        }
+
+        if (!isSaved && _isUiInteractiveModeDisabled)
+        {
+            Marshal.ThrowExceptionForHR(unchecked((int)0x80004004));
+        }
+    }
 
     private bool DoSaveAs(string newDocumentPath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -119,19 +293,92 @@ public partial class CMathcadPrimeWorksheet
 
     private bool TrySaveAsInNonMathcadPrimeFormatLocally(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, string newDocumentPath) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    public void Synchronize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void DoSynchronize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Synchronize()
+    {
+        try
+        {
+            Delegate0 synchronize = DoSynchronize;
+            MathcadPrimeComServerManager.Instance.InvokeDelegate(synchronize, (DispatcherPriority)9);
+        }
+        catch
+        {
+        }
+    }
 
-    public void PauseCalculation() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    public void ResumeCalculation() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DoSynchronize()
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                engineeringDocument.Recalculate();
+            }
+        }
+        catch
+        {
+        }
+    }
 
-    private void DoPauseCalculation() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void DoResumeCalculation() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void PauseCalculation()
+    {
+        try
+        {
+            Delegate0 pauseCalculation = DoPauseCalculation;
+            MathcadPrimeComServerManager.Instance.InvokeDelegate(pauseCalculation, (DispatcherPriority)9);
+        }
+        catch
+        {
+        }
+    }
 
-    private void UpdateCalculationStatus(bool status) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public void ResumeCalculation()
+    {
+        try
+        {
+            Delegate0 resumeCalculation = DoResumeCalculation;
+            MathcadPrimeComServerManager.Instance.InvokeDelegate(resumeCalculation, (DispatcherPriority)9);
+        }
+        catch
+        {
+        }
+    }
+
+
+    private void DoPauseCalculation()
+    {
+        UpdateCalculationStatus(false);
+    }
+
+
+    private void DoResumeCalculation()
+    {
+        UpdateCalculationStatus(true);
+    }
+
+
+    private void UpdateCalculationStatus(bool status)
+    {
+        try
+        {
+            IEngineeringDocument engineeringDocument = GetAssociatedEngineeringDocument();
+            if (engineeringDocument != null)
+            {
+                engineeringDocument.IsCalculationsEnabled = status;
+                if (status && !engineeringDocument.IsAutoCalcOn)
+                {
+                    engineeringDocument.IsAutoCalcOn = true;
+                }
+            }
+        }
+        catch
+        {
+        }
+    }
 
     public int SetRealValue(string aliasArg, double valueArg, string unitsArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
