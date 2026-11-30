@@ -34,11 +34,9 @@
     <ProjectReference Include="..\..\src\Quire.Controls.Worksheet\Quire.Controls.Worksheet.csproj" />
     <ProjectReference Include="..\..\src\Quire.Controls\Quire.Controls.csproj" />
     <ProjectReference Include="..\..\src\Quire.Core\Quire.Core.csproj" />
-    <ProjectReference Include="..\..\src\Quire.Efi\Quire.Efi.csproj" />
     <ProjectReference Include="..\..\src\Quire.EngNotebook.Automation\Quire.EngNotebook.Automation.csproj" />
     <ProjectReference Include="..\..\src\Quire.EngNotebookPlus.Automation\Quire.EngNotebookPlus.Automation.csproj" />
     <ProjectReference Include="..\..\src\Quire.Engine.Misc\Quire.Engine.Misc.csproj" />
-    <ProjectReference Include="..\..\src\Quire.Engine.Native\Quire.Engine.Native.csproj" />
     <ProjectReference Include="..\..\src\Quire.Engine.Utl\Quire.Engine.Utl.csproj" />
     <ProjectReference Include="..\..\src\Quire.Engine\Quire.Engine.csproj" />
     <ProjectReference Include="..\..\src\Quire.EquationEditor\Quire.EquationEditor.csproj" />
