@@ -385,6 +385,14 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
         return " data " + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(data));
     }
 
+    /// <summary>Roslyn's helpers for an InlineArrayN buffer behind a params span (string.Format with four or more arguments)
+    /// live in the module's own top-level <c>&lt;PrivateImplementationDetails&gt;</c> as InlineArrayElementRef and
+    /// InlineArrayAsReadOnlySpan; an obfuscator renames that type and the methods (<c>bs::a</c>, <c>bs::b</c>). Both read
+    /// as the helper by its generic signature, whichever the names: a call to one is the same call on either side.</summary>
+    private static string InlineArrayHelper(string call) => System.Text.RegularExpressions.Regex.Replace(call,
+        @"^\[[^\]]*\](?:<PrivateImplementationDetails>|[^:<>.\[\]]+)::(?:InlineArrayElementRef|a)`2\(!!0&,System\.Int32\)->!!1&$|^\[[^\]]*\](?:<PrivateImplementationDetails>|[^:<>.\[\]]+)::(?:InlineArrayAsReadOnlySpan|b)`2\(!!0&,System\.Int32\)->System\.ReadOnlySpan`1<!!1>$",
+        m => m.Value.Contains("ReadOnlySpan") ? "<inline-array-helper>::AsReadOnlySpan`2(!!0&,System.Int32)->System.ReadOnlySpan`1<!!1>" : "<inline-array-helper>::ElementRef`2(!!0&,System.Int32)->!!1&");
+
     private string Method(EntityHandle handle)
     {
         switch (handle.Kind)
@@ -393,7 +401,7 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
                 var definition = md.GetMethodDefinition((MethodDefinitionHandle)handle);
                 var sig = definition.DecodeSignature(decoder, null);
                 string name = methodName(MetadataTokens.GetToken(handle)) ?? md.GetString(definition.Name);
-                return $"{Type(definition.GetDeclaringType())}::{Signature(name, sig)}";
+                return InlineArrayHelper($"{Type(definition.GetDeclaringType())}::{Signature(name, sig)}");
             case HandleKind.MemberReference:
                 var reference = md.GetMemberReference((MemberReferenceHandle)handle);
                 return $"{Owner(reference.Parent)}::{Signature(md.GetString(reference.Name), reference.DecodeMethodSignature(decoder, null))}";

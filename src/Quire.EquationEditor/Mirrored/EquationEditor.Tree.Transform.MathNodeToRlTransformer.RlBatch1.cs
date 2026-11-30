@@ -10,28 +10,34 @@ public partial class MathNodeToRlTransformer
 {
     private string b(MathNode node, string keyword)
     {
+        string result;
         if (node[0].DescriptorName == "FUNCTION_DEFINITION")
         {
             var definition = node[0];
             var name = definition[0];
             var body = node[1];
-            return string.Format("({0}:0x{1:x8} {2} {3})", keyword, node.RLID, Transform(name), c(definition, Transform(body)));
+            result = string.Format("({0}:0x{1:x8} {2} {3})", keyword, node.RLID, Transform(name), c(definition, Transform(body)));
+        }
+        else
+        {
+            var left = node[0];
+            var right = node[1];
+            result = string.Format("({0}:0x{1:x8} {2} {3})", keyword, node.RLID, Transform(left), Transform(right));
         }
 
-        var left = node[0];
-        var right = node[1];
-        return string.Format("({0}:0x{1:x8} {2} {3})", keyword, node.RLID, Transform(left), Transform(right));
+        return result;
     }
 
     private string j(MathNode node)
     {
         var result = $"{RL_NIL}:0x{node.RLID:x8}";
-        if (node.NodeInfo is not IComboBoxControlNodeInfo { Value: var value })
+        if (node.NodeInfo is not IComboBoxControlNodeInfo info)
         {
             DebugTools.FailAssertion(null, Array.Empty<object>());
             return result;
         }
 
+        var value = info.Value;
         var items = from tuple in value.GetUnitedValuesForSelectedRowRl()
                     select a(tuple.value, tuple.unit, node.RLID);
         if (value.IsValid())
@@ -65,12 +71,12 @@ public partial class MathNodeToRlTransformer
 
     private IEnumerable<string> a(MathNode node, out string bindings)
     {
+        List<string> list;
         var format = node.DescriptorName == "DEFINITION" ? "(define:0x{0:x8} {1} {2})" : "(global:0x{0:x8} {1} {2})";
         var bindingsFormat = "(%bindings {0})";
-        var body = $"(progn:0x{UnquotedTag:x8} ,%!)";
+        var body = string.Format("(progn:0x{0:x8} ,%!)", UnquotedTag);
         bindings = null;
         var target = node[0];
-        List<string> list;
         if (target.DescriptorName == "FUNCTION_DEFINITION")
         {
             var name = target[0];
@@ -80,12 +86,13 @@ public partial class MathNodeToRlTransformer
                 body = Transform(node[1]);
             }
 
-            var lambda = a(target, body, out var undefine);
+            string undefine;
+            var lambda = a(target, body, out undefine);
             var function = Transform(name);
             list = new List<string> { string.Format(format, node.RLID, function, lambda) };
             if (node[1].DescriptorName != "ScriptableControl")
             {
-                list.Add($"(undefine:0x{node.RLID:x8} {undefine})");
+                list.Add(string.Format("(undefine:0x{0:x8} {1})", node.RLID, undefine));
             }
         }
         else
@@ -95,7 +102,7 @@ public partial class MathNodeToRlTransformer
             {
                 var wrapped = string.Format(bindingsFormat, bindings);
                 var scale = node[1][1];
-                var scaled = Transform(scale).Trim().IsNotEmpty() ? $"(op_scale {body} {c__})" : body;
+                var scaled = Transform(scale).Trim().IsNotEmpty() ? string.Format("(op_scale {0} {1})", body, c__) : body;
                 list = new List<string> { string.Format(format, node.RLID, wrapped, scaled) };
                 bindings = a(target, (IDictionary<string, PositionsToLabel>)null);
             }
