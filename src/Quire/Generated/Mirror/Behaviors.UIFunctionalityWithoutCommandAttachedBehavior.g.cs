@@ -11,12 +11,4 @@ namespace Quire.Behaviors;
 [global::Quire.Mirror.MirrorOf("Spirit.Behaviors.UIFunctionalityWithoutCommandAttachedBehavior, MathcadPrime")]
 public partial class UIFunctionalityWithoutCommandAttachedBehavior : global::Quire.Behaviors.BaseUIFunctionalityAttachedBehavior
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.DependencyProperty FunctionalityKeyProperty;
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnLoaded() => base.OnLoaded();
-    [global::Quire.Mirror.MirrorStub]
-    private void ButtonDropDownOnPreviewOpen(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void SetAndUpdateElementBehavior(global::Quire.FunctionalitiesLimitation.EnumFunctionalityBehaviorKey functionalityBehaviorKey) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,10 +11,4 @@ namespace Quire.Behaviors;
 [global::Quire.Mirror.MirrorOf("Spirit.Behaviors.UIFunctionalityWithCommandAttachedBehavior, MathcadPrime")]
 public partial class UIFunctionalityWithCommandAttachedBehavior : global::Quire.Behaviors.BaseUIFunctionalityAttachedBehavior
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.DependencyProperty CommandTargetProperty;
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnLoaded() => base.OnLoaded();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateElementBehavior(global::System.Windows.FrameworkElement uiFrameworkElement, global::Quire.FunctionalitiesLimitation.EnumFunctionalityBehaviorKey commandFunctionalityBehaviorKey) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

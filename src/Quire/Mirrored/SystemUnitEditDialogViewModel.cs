@@ -96,6 +96,82 @@ public partial class SystemUnitEditDialogViewModel
         }
     }
 
+    public void HandleDialogAction(object obj, DialogAction? action)
+    {
+        if (!IsFunctionalityEnabled)
+        {
+            FreemiumAboutBox.Instance.Show(new DisplayFreemiumAboutBoxCommandParameter(obj as FrameworkElement, EnumFunctionalityKey.CustomSystemUnitCommand), _owner);
+            return;
+        }
+        DimensionEditDialogViewModel dimensionEditDialogViewModel = null;
+        switch (action)
+        {
+            case DialogAction.BaseChange:
+                dimensionEditDialogViewModel = new DimensionEditDialogViewModel((UnitSystems)CustomBaseUnitSystem, action, _categories, new List<string> { BaseDimSelectedItem.Category }, BaseDimSelectedItem.Category, BaseDimSelectedItem);
+                break;
+            case DialogAction.DerivedChange:
+                dimensionEditDialogViewModel = new DimensionEditDialogViewModel((UnitSystems)CustomBaseUnitSystem, action, _categories, new List<string> { DerivedDimSelectedItem.Category }, DerivedDimSelectedItem.Category, DerivedDimSelectedItem);
+                break;
+            case DialogAction.DerivedInsert:
+                dimensionEditDialogViewModel = new DimensionEditDialogViewModel((UnitSystems)CustomBaseUnitSystem, action, _categories, BuildDerivedInsertDataSource(), null, null);
+                break;
+            case DialogAction.DeriveRemove:
+                List<UnitDescriptor> remainingUnits = new List<UnitDescriptor>(_systemUnitsDerivedDim[_currentUnitSystem]);
+                remainingUnits.Remove(DerivedDimSelectedItem);
+                int selectedIndex = DerivedDimSelectedIndex;
+                _systemUnitsDerivedDim[_currentUnitSystem] = new List<UnitDescriptor>(remainingUnits);
+                OnPropertyChanged("DerivedDimDataSource");
+                _isCustomDataChanged = true;
+                if (selectedIndex >= remainingUnits.Count)
+                {
+                    selectedIndex = remainingUnits.Count - 1;
+                }
+                if (selectedIndex == -1)
+                {
+                    OnPropertyChanged("IsChange");
+                }
+                DerivedDimSelectedIndex = selectedIndex;
+                OnPropertyChanged("DerivedDimSelectedIndex");
+                OnPropertyChanged("IsRemove");
+                OnPropertyChanged("IsInsert");
+                return;
+        }
+        if (ShowDimEditDialog(dimensionEditDialogViewModel) && (dimensionEditDialogViewModel.IsCustomDataChanged || action == DialogAction.DerivedInsert))
+        {
+            _isCustomDataChanged = true;
+            if (action.HasValue)
+            {
+                switch (action.GetValueOrDefault())
+                {
+                    case DialogAction.BaseChange:
+                        List<UnitDescriptor> baseUnits = new List<UnitDescriptor>(BaseDimDataSource);
+                        baseUnits[BaseDimDataSource.IndexOf(BaseDimSelectedItem)] = dimensionEditDialogViewModel.UnitSelectedItem;
+                        int baseDimSelectedIndex = BaseDimSelectedIndex;
+                        BaseDimDataSource = baseUnits;
+                        BaseDimSelectedIndex = baseDimSelectedIndex;
+                        OnPropertyChanged("BaseDimSelectedIndex");
+                        break;
+                    case DialogAction.DerivedChange:
+                        List<UnitDescriptor> derivedUnits = new List<UnitDescriptor>(DerivedDimDataSource);
+                        derivedUnits[DerivedDimDataSource.IndexOf(DerivedDimSelectedItem)] = dimensionEditDialogViewModel.UnitSelectedItem;
+                        int derivedDimSelectedIndex = DerivedDimSelectedIndex;
+                        DerivedDimDataSource = derivedUnits;
+                        DerivedDimSelectedIndex = derivedDimSelectedIndex;
+                        OnPropertyChanged("DerivedDimSelectedIndex");
+                        break;
+                    case DialogAction.DerivedInsert:
+                        List<UnitDescriptor> insertedUnits = new List<UnitDescriptor>(DerivedDimDataSource);
+                        insertedUnits.Add(dimensionEditDialogViewModel.UnitSelectedItem);
+                        DerivedDimDataSource = insertedUnits;
+                        DerivedDimSelectedItem = dimensionEditDialogViewModel.UnitSelectedItem;
+                        DerivedListBox.ScrollIntoView(DerivedDimSelectedItem);
+                        OnPropertyChanged("IsInsert");
+                        break;
+                }
+            }
+        }
+    }
+
     public bool IsFunctionalityEnabled => FunctionalityService.Instance.IsFunctionalityEnabled(EnumFunctionalityKey.CustomSystemUnitCommand);
 
     public string DiscardMessage { get; set; }

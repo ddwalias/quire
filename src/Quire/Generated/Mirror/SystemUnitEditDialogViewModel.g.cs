@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.SystemUnitEditDialogViewModel, MathcadPrime")]
 public partial class SystemUnitEditDialogViewModel : global::Quire.Controls.Core.ViewModelBase
 {
-    [global::Quire.Mirror.MirrorStub]
-    public void HandleDialogAction(object obj, global::System.Nullable<global::Quire.DialogAction> action) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
