@@ -16,18 +16,31 @@ namespace Quire.Controls.Internal;
 
 internal partial class VisualComboBoxControlNode
 {
-    private static readonly Type TypeOfThis = typeof(VisualComboBoxControlNode);
 
-    protected IComboBoxInputControlDataAdapter _dataAdapter;
+    private static readonly Type TypeOfThis = typeof(VisualComboBoxControlNode);
 
     public static readonly RoutedEvent RequestNavigateOutOfInputControlNodeEvent = EventManager.RegisterRoutedEvent("RequestNavigateOutOfInputControlNode", RoutingStrategy.Bubble, typeof(RequestNavigateOutOfInputControlNodeHandler), TypeOfThis);
 
     public static readonly RoutedEvent RequestActivateEquationForComboBoxNodeEvent = EventManager.RegisterRoutedEvent("RequestActivateEquationForComboBoxNode", RoutingStrategy.Bubble, typeof(RoutedEventHandler), TypeOfThis);
 
+    private Quire.Controls.InputControls.ComboBoxControl ComboBoxControl => (ComboBoxControl)_inputControl;
+
+    internal VisualComboBoxControlNode()
+        : base("ComboBoxControl", null)
+    {
+        _dataAdapter = ComboBoxControl.ViewModel.CreateDataAdapter();
+        ComboBoxControl.DropDownClosed += (sender, args) =>
+        {
+            RequestRestoreInsertionPointOrActivateEquation();
+        };
+        ComboBoxControl.ViewModel.PropertyChanged += OnViewModelPropertyChanged;
+    }
+
+    protected IComboBoxInputControlDataAdapter _dataAdapter;
+
     private bool _updateNeeded;
 
     private DelayedAction _delayedAction;
-
 
     public void SetSelectedIndex(int index)
     {
@@ -38,8 +51,6 @@ internal partial class VisualComboBoxControlNode
 
         ComboBoxControl.SetSelectedIndex(index);
     }
-
-    private Quire.Controls.InputControls.ComboBoxControl ComboBoxControl => (ComboBoxControl)_inputControl;
 
     public bool IsDropDownOpen
     {
@@ -93,17 +104,6 @@ internal partial class VisualComboBoxControlNode
     }
 
     public ComboBoxInputControlData ComboBoxData => (ComboBoxInputControlData)ComboBoxControlInfo?.Value.Clone();
-
-    internal VisualComboBoxControlNode()
-        : base("ComboBoxControl", null)
-    {
-        _dataAdapter = ComboBoxControl.ViewModel.CreateDataAdapter();
-        ComboBoxControl.DropDownClosed += (sender, args) =>
-        {
-            RequestRestoreInsertionPointOrActivateEquation();
-        };
-        ComboBoxControl.ViewModel.PropertyChanged += OnViewModelPropertyChanged;
-    }
 
     protected override void HandleGotFocusOrLostFocus(object sender, RoutedEventArgs e)
     {
@@ -242,39 +242,9 @@ internal partial class VisualComboBoxControlNode
         }
     }
 
-    protected override void OnPreviewKeyDown(KeyEventArgs e)
-    {
-        if (((int)e.KeyboardDevice.Modifiers & 1) != 1 && !ComboBoxControl.IsDropDownOpen)
-        {
-            RoutedUICommand routedUICommand = null;
-            var key = e.Key;
-            switch ((int)key - 21)
-            {
-                case 0:
-                    routedUICommand = EquationCommands.NavigateToEquationEnd;
-                    break;
-                case 4:
-                    routedUICommand = EquationCommands.NavigateRight;
-                    break;
-                case 1:
-                    routedUICommand = EquationCommands.NavigateToEquationStart;
-                    break;
-                case 2:
-                    routedUICommand = EquationCommands.NavigateLeft;
-                    break;
-            }
-
-            if (routedUICommand != null)
-            {
-                RaiseEvent(new CustomRoutedEventArgs<RoutedUICommand>(RequestNavigateOutOfInputControlNodeEvent, routedUICommand));
-                e.Handled = true;
-            }
-            else
-            {
-                base.OnPreviewKeyDown(e);
-            }
-        }
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: key-21 switch operand is stored in a temp; no source form tried produces Mathcad's stloc of the Key local before sub")]
+    protected override void OnPreviewKeyDown(KeyEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     internal override HitTestResult GetNodeAtPoint(Point hitPoint)
     {
