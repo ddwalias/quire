@@ -622,9 +622,17 @@ public partial class EquationModel
         return a_.a(sExpression, EquationRoot);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad branch layout of the nullable Count test differs from Roslyn")]
-    public int GetRlIndexForNumericResult() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public int GetRlIndexForNumericResult()
+    {
+        MathNode evaluationRoot = EvaluationRoot;
+        if (evaluationRoot?.DescriptorName != "EVALUATION"
+            || (EquationRoot.Children?.Count > 0 && EquationRoot[1].NodeInfo is IInputScriptableWithInputNodeInfo { IsInputsExists: true }))
+        {
+            return -1;
+        }
+
+        return MathNodeToRlTransformer.GetRlIndexForEvaluationNode(evaluationRoot);
+    }
 
     public virtual void SetResult(int rlIndex, IResultNode resultValue)
     {
@@ -1467,9 +1475,26 @@ public partial class EquationModel
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad local slot order and pattern-match temps for the identifier label test differ from Roslyn")]
-    public void ToggleUnitIdLabel() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void ToggleUnitIdLabel()
+    {
+        if (!z())
+        {
+            return;
+        }
+
+        IdentifierNodeInfo identifier = CurrentModeNavigatorState.Current.NodeInfo as IdentifierNodeInfo;
+        if (identifier != null)
+        {
+            IdLabels? label = identifier.IdLabel;
+            if (label.GetValueOrDefault() == IdLabels.Unit)
+            {
+                SetIdLabel(IdLabels.Variable);
+                return;
+            }
+        }
+
+        SetIdLabel(IdLabels.Unit);
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad evaluates the enum array element before the identifier label property test")]
