@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Xml;
 using Quire.Calculation.Core;
+using Quire.Calculation.Core.Support;
 using Quire.Controls.Core;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Navigation;
@@ -624,4 +625,249 @@ public partial class EquationModel
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad branch layout of the nullable Count test differs from Roslyn")]
     public int GetRlIndexForNumericResult() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public virtual void SetResult(int rlIndex, IResultNode resultValue)
+    {
+        try
+        {
+            a(rlIndex, resultValue);
+        }
+        catch (Exception ex)
+        {
+            DebugTools.FailAssertion(ex.Message);
+            a(rlIndex, new u());
+            HandleError(new EngineError
+            {
+                Message = ex.Message
+            }, rlIndex);
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad branch layout around the IsExpressionValueModified test differs from Roslyn")]
+    private void a(int rlIndex, IResultNode resultValue) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void b(IResultNode resultValue)
+    {
+        if (!IsScriptableControl && (EvaluationRoot == null || !EvaluationRoot.IsEvaluation))
+        {
+            throw new InvalidOperationException("Attempting to set a numeric result on a node other than a numeric evaluation.");
+        }
+        u__ = (t)j__.Convert(resultValue);
+        a(resultValue);
+        if (IsScriptableControl)
+        {
+            return;
+        }
+        using (new CommandScope(new CompoundCommand()))
+        {
+            o.ad();
+        }
+        o.t();
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad branch polarity of the imaginary-symbol null test differs from Roslyn")]
+    private void a(XmlDocument document, XmlNamespaceManager namespaces) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void a(ref MathNode node, ref int steps)
+    {
+        if (steps > 0 && ((node.CarriesValue && node.Parent.DescriptorName == "ARGUMENT_SEPARATOR") || node.Parent.DescriptorName == "SYMBOLIC_KEYWORD_STACK"))
+        {
+            for (int step = 0; step < steps; step++)
+            {
+                node = b(node);
+            }
+            steps = 0;
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad Children accessor sequence differs (IMathNodeList count call shape)")]
+    private MathNode b(MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public bool ResolvedLabelOverridesIdLabel(MathNode curNode)
+    {
+        if (curNode == null)
+        {
+            return false;
+        }
+        if (DebugTools.IsDebug)
+        {
+            DebugTools.DevAssert(curNode.NodeInfo is IdentifierNodeInfo == (curNode.DescriptorName == "IDENTIFIER"), null);
+        }
+        if (!OverrideIdLabelByResolvedForDefinitionLhs || curNode.DescriptorName != "IDENTIFIER")
+        {
+            return false;
+        }
+        MathNode lhs = ((EquationRoot.DescriptorName == "DEFINITION") ? EquationRoot.Children[0] : EquationRoot);
+        if (lhs != curNode)
+        {
+            if (lhs.DescriptorName == "MATRIX_INDEX")
+            {
+                return lhs.Children[0] == curNode;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    private void a(MathNode node, IResultNode resultValue)
+    {
+        if (node == null || node.DescriptorName != "SYMBOLIC_EVALUATION")
+        {
+            throw new InvalidOperationException("Attempting to set a symbolic result on a node other than a symbolic evaluation.");
+        }
+        EngineError engineError = null;
+        using (new CommandScope(new CompoundCommand()))
+        {
+            NavigatorState navigatorState = q;
+            string xml = "";
+            if (resultValue is ISymbolicResultNode symbolicResultNode)
+            {
+                xml = symbolicResultNode.Xml;
+            }
+            MathNode value;
+            try
+            {
+                value = c(xml);
+            }
+            catch (EquationXmlParseErrorException ex)
+            {
+                value = h__.a(h__.a(node.DescriptorName, 2), Array.Empty<MathNode>());
+                if (ex.ErrorCode == EquationXmlParseErrorException.ErrorCodes.MaxRecursionDepthExceeded)
+                {
+                    engineError = new EngineError
+                    {
+                        Message = "EquationControl.Error.XmlParsing.MaxRecursionDepthExceeded",
+                        NodeHandle = (uint)node.RLID,
+                        Argument = 3u
+                    };
+                }
+            }
+            node[2] = value;
+            i__.a(EquationRoot, (aq)null);
+            FireEquationChanged();
+            if (navigatorState.Current == null)
+            {
+                q = bq.c(Direction.Right, node[2]).f();
+            }
+            else
+            {
+                q = ((navigatorState.Current.EquationRootNode == EquationRoot) ? navigatorState : bq.c(Direction.Right, node[2]).f());
+            }
+        }
+        o.t();
+        if (engineError != null)
+        {
+            HandleError(engineError, MathNodeToRlTransformer.GetRlIndexForEvaluationNode(node));
+        }
+    }
+
+    private MathNode c(string xml)
+    {
+        if (string.IsNullOrEmpty(xml))
+        {
+            return global::Quire.Native.PtcEquationEditor.r.a_.a("RESULT", Array.Empty<MathNode>());
+        }
+        XmlDocument document = new XmlDocument();
+        XmlNamespaceManager namespaces = new XmlNamespaceManager(document.NameTable);
+        namespaces.AddNamespace("ml", "http://schemas.mathsoft.com/math50");
+        namespaces.AddNamespace("u", "http://schemas.mathsoft.com/units10");
+        XmlParserContext context = new XmlParserContext(null, namespaces, "en", XmlSpace.None);
+        using (XmlTextReader reader = new XmlTextReader(xml, XmlNodeType.Element, context))
+        {
+            document.Load(reader);
+        }
+        a(document, namespaces);
+        MathNode result;
+        try
+        {
+            result = XmlNodeToMathNodeTransform.Default.TransformToEditable(document.FirstChild, new WorksheetXmlTransformArgs(namespaces, null), -10);
+            result = i__.b(result);
+            if (result == null)
+            {
+                throw new NotImplementedException("Symbolic result is an invalid Prime expression");
+            }
+        }
+        catch (NotImplementedException ex)
+        {
+            string message = "Error parsing symbolic result";
+            if (ex.Data.Contains("ElementName"))
+            {
+                message = string.Format("Symbolic result uses unsupported {0} operator", ex.Data["ElementName"]);
+            }
+            else if (!string.IsNullOrEmpty(ex.Message))
+            {
+                message = ex.Message;
+            }
+            result = h__.a(message);
+        }
+        if (!result.IsRoot)
+        {
+            return result;
+        }
+        return result[0];
+    }
+
+    public virtual void HandleError(EngineError error, int rlIndex = 0)
+    {
+        ax = error;
+        if (rlIndex == 0 && error != null && error.NodeHandle == 65535)
+        {
+            return;
+        }
+        if (rlIndex == 0)
+        {
+            rlIndex = MathNodeToRlTransformer.GetRlCount(EquationRoot);
+        }
+        if (rlIndex > y__ && CalculationError != null && (IsScriptableControl || EvaluationRoot?.DescriptorName == "SYMBOLIC_EVALUATION" || CalculationError.ErrorSource is ISimpleCalculatable { Error: not null }))
+        {
+            return;
+        }
+        y__ = rlIndex;
+        CalculationError = error;
+        ErrorNode = null;
+        if (CalculationError != null)
+        {
+            MathNode errorNode = FindChildWithErrorMatchingId(CalculationError.NodeHandle);
+            if (errorNode == null)
+            {
+                errorNode = EquationRoot;
+            }
+            int argument = (int)CalculationError.Argument;
+            a(ref errorNode, ref argument);
+            if (argument == -1 && errorNode.DescriptorName == "SYMBOLIC_EVALUATION")
+            {
+                argument = 1;
+            }
+            if (errorNode.IsEvaluation && argument == 1 && errorNode[0].DescriptorName == "SYMBOLIC_EVALUATION")
+            {
+                errorNode = errorNode[0];
+                argument = 3;
+            }
+            if (argument > 0 && errorNode.Children.Count >= argument)
+            {
+                errorNode = errorNode[argument - 1];
+            }
+            MathNode parent = errorNode.Parent;
+            if (parent.DescriptorName == "APPLY" && errorNode.IndexInParent == 0)
+            {
+                if (argument < 0)
+                {
+                    errorNode = parent;
+                }
+                else if (argument > 0)
+                {
+                    MathNode argumentNode = MathNode.Utilities.a(parent, argument - 1);
+                    if (argumentNode != null)
+                    {
+                        errorNode = argumentNode;
+                    }
+                }
+            }
+            ErrorNode = errorNode;
+        }
+        EvaluationErrorOccurred?.Invoke();
+    }
 }
