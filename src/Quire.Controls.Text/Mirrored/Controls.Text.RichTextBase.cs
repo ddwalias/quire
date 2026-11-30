@@ -682,7 +682,45 @@ public partial class RichTextBase
         CommandBuffer.Execute(ToggleScriptUndoCommand.CreateToggleScriptUndoCommand(this, toggleRange, toggleToState, true), null);
     }
 
-    protected void ToggleRunElementAccordingToScriptState(global::System.Windows.Controls.TextChangedEventArgs argsChanges) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected void ToggleRunElementAccordingToScriptState(global::System.Windows.Controls.TextChangedEventArgs argsChanges)
+    {
+        if (!CurrentInsertionScriptState.HasValue)
+        {
+            return;
+        }
+        if (argsChanges.UndoAction != global::System.Windows.Controls.UndoAction.Create && argsChanges.UndoAction != global::System.Windows.Controls.UndoAction.Merge && !argsChanges.Changes.IsNullOrEmpty())
+        {
+            CurrentInsertionScriptState = null;
+            return;
+        }
+        List<global::System.Windows.Controls.TextChange> list = argsChanges.Changes.Where((global::System.Windows.Controls.TextChange textChange2) => textChange2.AddedLength > textChange2.RemovedLength || textChange2.AddedLength >= 3).ToList();
+        if (list.Count == 1)
+        {
+            global::System.Windows.Controls.TextChange textChange = list.First();
+            global::System.Windows.Documents.TextPointer positionAtOffset = Document.ContentStart.GetPositionAtOffset(textChange.Offset);
+            global::System.Windows.Documents.TextPointer position = Document.ContentStart.GetPositionAtOffset(textChange.Offset + textChange.AddedLength)?.GetInsertionPosition(global::System.Windows.Documents.LogicalDirection.Backward);
+            global::System.Windows.Documents.TextRange textRange = new global::System.Windows.Documents.TextRange(positionAtOffset, position);
+            ScriptState item = CurrentInsertionScriptState.Value.Item1;
+            double item2 = CurrentInsertionScriptState.Value.Item2;
+            CurrentInsertionScriptState = null;
+            global::System.Windows.Documents.Run run = textRange.EnumerateRunsInRange().FirstOrDefault();
+            string text = textRange.Text.Trim(new char[2] { '\r', '\n' });
+            if (global::Quire.DebugTools.DevAssert(text.Length > 0 || (run != null && textRange.Contains(run.ElementStart) && textRange.Contains(run.ElementEnd))).Passed)
+            {
+                global::Quire.Controls.Text.CustomScriptRunBase.ToggleRangeText(textRange, item, item2);
+                int num = textChange.AddedLength - textChange.RemovedLength;
+                if (text.Length >= num)
+                {
+                    num += 2;
+                }
+                CaretPosition = Document.ContentStart.GetPositionAtOffset(textChange.Offset + num)?.GetInsertionPosition(global::System.Windows.Documents.LogicalDirection.Forward);
+            }
+        }
+        if (CurrentInsertionScriptState.HasValue)
+        {
+            CurrentInsertionScriptState = null;
+        }
+    }
 
     private void RecalculateTextScriptState()
     {
@@ -1201,6 +1239,7 @@ public partial class RichTextBase
 
     private readonly global::System.Collections.Generic.Queue<double> _splitData;
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the outer method is exact but its Each lambda calls TextFormat.get_TextDecorations with callvirt where Mathcad uses call on the non-virtual getter (compiler shape); idiomatic and ?. forms both emit callvirt")]
     protected void UpdateCurrentRuns(global::System.Windows.Documents.TextRange range, bool isNewRun = false, bool textRemoved = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected void UpdateCurrentProofingLanguage(DocumentTextRange range)
@@ -1515,7 +1554,24 @@ public partial class RichTextBase
         return new global::Quire.Core.TextFormat(_textFormat);
     }
 
-    public virtual int CaretOffset { get => GetInsertionPointAtPointer(CaretPosition); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public virtual int CaretOffset
+    {
+        get => GetInsertionPointAtPointer(CaretPosition);
+        set
+        {
+            global::Quire.Services.AppServiceRegistry.GetService<global::Quire.Controls.Core.IFrameworkElementFacade>().ExecuteOnLoad(this, GetFocusWithCaretAtPos);
+            void GetFocusWithCaretAtPos()
+            {
+                global::System.Windows.Documents.TextPointer textPointer = GetPointerToInsertionPoint(value);
+                if (global::Quire.DebugTools.AssertNotNull(textPointer, $"{value}, {InsertionPoints.Count()}").Failed)
+                {
+                    textPointer = CaretPosition;
+                }
+                SetCaretPositionAndClearSuggestedX(textPointer);
+                Focus();
+            }
+        }
+    }
 
     private global::System.Collections.Generic.List<global::System.Windows.Documents.TextPointer> _cachedInsertionPoints;
 
@@ -1741,9 +1797,53 @@ public partial class RichTextBase
         return null;
     }
 
-    private global::System.Windows.Documents.TextRange GetRangeIfMatch(global::System.Windows.Documents.TextRange originalRange, string text, int index, global::System.StringComparison comparisonType, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> subscriptPositions) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Windows.Documents.TextRange GetRangeIfMatch(global::System.Windows.Documents.TextRange originalRange, string text, int index, global::System.StringComparison comparisonType, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> subscriptPositions)
+    {
+        if (index < 0)
+        {
+            return null;
+        }
+        global::System.Windows.Documents.TextPointer textPointer = originalRange.Start;
+        if (textPointer.Paragraph?.Parent is global::System.Windows.Documents.ListItem listItem && listItem.ContentStart.GetInsertionPosition(global::System.Windows.Documents.LogicalDirection.Forward).CompareTo(textPointer) == 0)
+        {
+            textPointer = listItem.ContentStart;
+        }
+        global::System.Windows.Documents.TextPointer positionAtTextOffset = GetPositionAtTextOffset(textPointer, index);
+        global::System.Windows.Documents.TextPointer positionAtTextOffset2 = GetPositionAtTextOffset(positionAtTextOffset, text.Length);
+        global::System.Windows.Documents.TextRange textRange = new global::System.Windows.Documents.TextRange(positionAtTextOffset, positionAtTextOffset2);
+        if (text.Equals(GetTextOnlyFromRuns(textRange), comparisonType) && SubscriptsMatch(textRange, subscriptPositions))
+        {
+            return textRange;
+        }
+        return null;
+    }
 
-    private global::System.Windows.Documents.TextRange SearchWholeWordRuns(global::System.Windows.Documents.TextRange originalRange, string text, global::System.Windows.Documents.LogicalDirection direction, global::System.StringComparison comparisonType, global::Quire.Controls.Core.FindOptions options, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> subscriptPositions) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Windows.Documents.TextRange SearchWholeWordRuns(global::System.Windows.Documents.TextRange originalRange, string text, global::System.Windows.Documents.LogicalDirection direction, global::System.StringComparison comparisonType, global::Quire.Controls.Core.FindOptions options, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> subscriptPositions)
+    {
+        List<Run> list = originalRange.EnumerateRunsInRange().ToList();
+        if (list.Count == 0)
+        {
+            return null;
+        }
+        global::System.Windows.Documents.TextRange textRange = null;
+        List<(TextPointer, TextPointer)> sameTypeRunRanges = GetSameTypeRunRanges(list, originalRange);
+        if (direction == global::System.Windows.Documents.LogicalDirection.Backward)
+        {
+            sameTypeRunRanges.Reverse();
+        }
+        int insertionPointAtPointer = GetInsertionPointAtPointer(originalRange.Start);
+        foreach (var item3 in sameTypeRunRanges)
+        {
+            TextPointer item = item3.Item1;
+            TextPointer item2 = item3.Item2;
+            textRange = TryFindWholeWord(item, item2, insertionPointAtPointer, originalRange, text, direction, comparisonType, options, subscriptPositions);
+            if (textRange != null)
+            {
+                break;
+            }
+        }
+        return textRange;
+    }
 
     private List<(TextPointer, TextPointer)> GetSameTypeRunRanges(IReadOnlyList<Run> runs, DocumentTextRange originalRange)
     {
@@ -1772,7 +1872,19 @@ public partial class RichTextBase
         return null;
     }
 
-    private bool SubscriptsMatch(global::System.Windows.Documents.TextRange foundRange, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> findTextSubscriptsList) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool SubscriptsMatch(global::System.Windows.Documents.TextRange foundRange, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> findTextSubscriptsList)
+    {
+        if (findTextSubscriptsList.IsNotEmpty() || !IsFullySubscript(foundRange))
+        {
+            global::System.Collections.Generic.List<global::Quire.Pair<int, int>> list = new global::System.Collections.Generic.List<global::Quire.Pair<int, int>>();
+            BuildSubscriptPositions(foundRange, list);
+            if (!list.SequenceEqual(findTextSubscriptsList))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
 
     internal static TextPointer GetPositionAtTextOffset(TextPointer from, int offset)
     {
@@ -1900,7 +2012,12 @@ public partial class RichTextBase
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the then-block of the scriptRun check is laid out 15 bytes longer in Mathcad (ble.s 33 vs Quire ble.s 18 at the first join); two honest attempts (inline and hoisted scriptRun) did not close it")]
     private bool IsInvalidOperation(global::Quire.Controls.Core.FindReplaceQuery query, global::System.Collections.Generic.List<global::System.Windows.Documents.Run> selectionRuns) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void ToggleRangeToState(global::System.Windows.Documents.TextPointer startPointer, int startOffset, int endOffset, global::Quire.Controls.Text.ScriptState state) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ToggleRangeToState(global::System.Windows.Documents.TextPointer startPointer, int startOffset, int endOffset, global::Quire.Controls.Text.ScriptState state)
+    {
+        global::System.Windows.Documents.TextPointer positionAtTextOffset = GetPositionAtTextOffset(startPointer, startOffset);
+        global::System.Windows.Documents.TextPointer positionAtTextOffset2 = GetPositionAtTextOffset(startPointer, endOffset);
+        global::Quire.Controls.Text.CustomScriptRunBase.ToggleRangeText(new global::System.Windows.Documents.TextRange(positionAtTextOffset, positionAtTextOffset2), state);
+    }
 
     private void RestoreSelection(string text, int selectionStart)
     {
@@ -2303,6 +2420,7 @@ public partial class RichTextBase
         }
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: structure and both ternaries match after inverting them, but the while-loop back-edge is one byte longer in Quire (br 140 vs Mathcad br 139) at the first join after the nested for; three attempts")]
     internal static global::System.Windows.Documents.TextPointer GetTextBoundary(global::System.Windows.Documents.LogicalDirection direction, out string partialText, global::Quire.Controls.Text.TextFromRunsStops stopFlags, global::System.Windows.Documents.TextRange range) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     internal TextPointer GetTextBoundary(LogicalDirection direction, out string partialText, TextFromRunsStops stopFlags = TextFromRunsStops.FindWord)
