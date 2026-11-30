@@ -69,6 +69,7 @@ public partial class SpiritMainWindow
     private global::System.Nullable<global::System.Windows.Thickness> _lastCustomMarginValueSetting;
     private readonly global::Quire.Controls.Help.HelpManager _helpManager;
     private bool _anyDocumentRequestToUpdateInputsEnabled;
+    private string _defaultQuickAccessToolbarLayoutValue;
     [global::Quire.Mirror.MirrorStub]
 
     private static readonly global::System.Type TypeOfThis;
@@ -1059,7 +1060,6 @@ public partial class SpiritMainWindow
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: structure matches Mathcad; the open-file branch body is one byte longer than Mathcad's, before the Equals call, and the cause is not located")]
     private void HandleWindowLoaded(bool isEmbedding) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private string _defaultQuickAccessToolbarLayoutValue;
     public const string InUseByAnotherResourceKey = "Application.InUseByAnother";
     public const string FileIsReadonlyResourceKey = "Application.FileIsReadOnly";
     private void OnFunctionalityServiceLicenseTypeChanged()
@@ -1078,7 +1078,7 @@ public partial class SpiritMainWindow
         }
     }
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: lambda is <OnFunctionalityServiceLicenseTypeChanged>b__198_0 in Quire and b__197_0 in Mathcad; the containing method ordinal is off by one")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: lambda is <OnFunctionalityServiceLicenseTypeChanged>b__201_0 or b__195_0 depending on the ShowLicenseError placement; Mathcad is b__197_0. Mathcad's ShowLicenseError property (before AttemptToSave) and the early field/property placements leave no placement that gives 197")]
     private void OnFunctionalityServiceLicenseTypeChanged(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleWindowUnloaded()
 
@@ -1897,7 +1897,11 @@ public partial class SpiritMainWindow
             HandleTooltipIsVisibleChanged);
 
     }
-    private static void HandleShowPropertyGrid(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void HandleShowPropertyGrid(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        global::Quire.DebugPropertyWindow debugPropertyWindow = new global::Quire.DebugPropertyWindow();
+        debugPropertyWindow.Show();
+    }
     private void HandleShowSaveAsError(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowError(window, string.Format((string)TryFindResource(global::Quire.IO.NavigateUrlErrorWarningKeys.DontOpenWhileSaveAs), default(global::System.ReadOnlySpan<object>)), title));
@@ -4412,6 +4416,8 @@ public partial class SpiritMainWindow
         FreemiumAboutBox.Instance.Show(e.Parameter, this);
 
     }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad compares the nullable DialogResult with false (ldc.i4.0; cgt.un) before storing; C# folds != false and the shape is not reachable from source")]
     private bool AskCancelPrintInProgressDialog() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void HandleToggleMultithreadingCalculationOption(
 
@@ -4474,7 +4480,24 @@ public partial class SpiritMainWindow
 
     }
     protected override void OnClosing(global::System.ComponentModel.CancelEventArgs e) => base.OnClosing(e);
-    private void SaveWindowState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void SaveWindowState()
+    {
+        global::Quire.Properties.Settings settings = global::Quire.Properties.Settings.Default;
+        try
+        {
+            global::System.Windows.Rect bounds = (WindowState == global::System.Windows.WindowState.Normal) ? new global::System.Windows.Rect(Left, Top, Width, Height) : RestoreBounds;
+            settings.WinTop = bounds.Top;
+            settings.WinLeft = bounds.Left;
+            settings.WinHeight = bounds.Height;
+            settings.WinWidth = bounds.Width;
+            settings.WinMaximized = WindowState == global::System.Windows.WindowState.Maximized;
+            settings.QuickAccessToolbarLayout = RibbonControl.QuickAccessToolbarLayout;
+            settings.Save();
+        }
+        catch (global::System.SystemException)
+        {
+        }
+    }
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: structure matches the Mathcad body but the branch offset before the key switch differs by one byte and the switch temp local is one slot lower (Mathcad has an extra local); body kept at the scratch file")]
     private bool AskToSaveDocument(global::Quire.Controls.Core.IEngineeringDocument doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
