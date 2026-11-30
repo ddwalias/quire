@@ -4319,7 +4319,34 @@ public partial class SpiritMainWindow
         DocumentInputsOutputsSelected(doc, selectedInputs, selectedOutputs);
 
     }
-    private static void OnDocumentTabIconChanged(global::Quire.Controls.Core.IEngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void OnDocumentTabIconChanged(global::Quire.Controls.Core.IEngineeringDocument document)
+    {
+        global::Quire.DevComponents.WpfDock.DockWindow tabForDocument = GetTabForDocument(document);
+        global::System.Windows.Controls.Image image = null;
+        if (document.DocumentTabIcon.IsNotEmpty())
+        {
+            try
+            {
+                global::System.Windows.Media.Imaging.BitmapImage bitmapImage = new global::System.Windows.Media.Imaging.BitmapImage();
+                bitmapImage.BeginInit();
+                bitmapImage.UriSource = new global::System.Uri(document.DocumentTabIcon);
+                bitmapImage.EndInit();
+                ((global::System.Windows.Freezable)bitmapImage).Freeze();
+                image = new global::System.Windows.Controls.Image
+                {
+                    Source = bitmapImage,
+                    Width = 16.0,
+                    Height = 16.0,
+                    Stretch = global::System.Windows.Media.Stretch.Uniform
+                };
+            }
+            catch (global::System.Exception ex)
+            {
+                global::Quire.DebugTools.FailAssertion(ex.Message);
+            }
+        }
+        tabForDocument.Image = image;
+    }
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: delegate cache field is <6>__OnCWDChanged in Mathcad; the cache slot ordinal differs")]
     private void UnhookFromDocument(global::Quire.Controls.EngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -5034,7 +5061,53 @@ public partial class SpiritMainWindow
         return global::System.Delegate.CreateDelegate(delegateType, this, handler);
 
     }
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                _this = (global::Quire.SpiritMainWindow)target;
+                _this.Activated += PrimeActivated;
+                _this.Deactivated += PrimeDeactivated;
+                break;
+            case 2:
+                CalcIndicator = (global::System.Windows.Shapes.Ellipse)target;
+                break;
+            case 3:
+                AutoCalcIndicator = (global::System.Windows.Controls.TextBlock)target;
+                break;
+            case 4:
+                FindBar = (global::Quire.FindControl)target;
+                break;
+            case 5:
+                _pageModeCheckButton = (global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target;
+                break;
+            case 6:
+                _draftModeCheckButton = (global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target;
+                break;
+            case 7:
+                _zoomControl = (global::Quire.Zoom)target;
+                break;
+            case 8:
+                EngineNotificationBar = (global::System.Windows.Controls.DockPanel)target;
+                break;
+            case 9:
+                ((global::System.Windows.Controls.Button)target).Click += HideEngineNotification;
+                break;
+            case 10:
+                ((global::System.Windows.Documents.Hyperlink)target).Click += SymbolicEngineChangeslinkClick;
+                break;
+            case 11:
+                appDock = (global::Quire.DevComponents.WpfDock.DockSite)target;
+                break;
+            case 12:
+                _mainDockWindowGroup = (global::Quire.DevComponents.WpfDock.DockWindowGroup)target;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
+    }
     internal global::System.Windows.Controls.TextBlock AutoCalcIndicator;
     internal global::Quire.FindControl FindBar;
     internal global::Quire.DevComponents.WpfRibbon.ButtonDropDown _pageModeCheckButton;
