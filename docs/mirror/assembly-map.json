@@ -7140,10 +7140,39 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Mcd",
-      "split": false,
-      "interim": null,
-      "project_references": [],
+      "host": "Quire.McdDynamicEfi",
+      "split": true,
+      "interim": "interim C# host; Mpl MSBuild/original-language project pending",
+      "project_references": [
+        "Quire.EfiCore",
+        "Quire.EfiDebug",
+        "Quire.EfiDiffEQ",
+        "Quire.EfiGraphics",
+        "Quire.EfiMatrix",
+        "Quire.EfibesselImpl",
+        "Quire.EficoreImpl",
+        "Quire.EfidataImpl",
+        "Quire.EfidebugImpl",
+        "Quire.EfidiffeqImpl",
+        "Quire.EfifinanceImpl",
+        "Quire.EfifittingImpl",
+        "Quire.EfifourierImpl",
+        "Quire.EfigraphicsImpl",
+        "Quire.EfiimageImpl",
+        "Quire.EfiioImpl",
+        "Quire.EfimatrixImpl",
+        "Quire.EfiplotImpl",
+        "Quire.EfisignalImpl",
+        "Quire.EfisixsigmaImpl",
+        "Quire.EfispecialImpl",
+        "Quire.EfistatisticsImpl",
+        "Quire.EfiwaveletsImpl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfiCore",
         "Quire.EfiDebug",
@@ -7204,10 +7233,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Mcd",
-      "split": false,
-      "interim": null,
-      "project_references": [],
+      "host": "Quire.McdEfi",
+      "split": true,
+      "interim": "interim C# host; Mpl MSBuild/original-language project pending",
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -7423,8 +7457,10 @@
       "split": true,
       "interim": null,
       "project_references": [
+        "Quire.EfisymbolicsImpl",
         "Quire.Engine",
         "Quire.Engine.Utl",
+        "Quire.EngutilsMgd",
         "Quire.Mpl"
       ],
       "dependencies": [
@@ -7848,10 +7884,25 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Mcd",
-      "split": false,
-      "interim": null,
-      "project_references": [],
+      "host": "Quire.McdTranslator",
+      "split": true,
+      "interim": "interim C# host; Mpl MSBuild/original-language project pending",
+      "project_references": [
+        "Quire.Automationmgd",
+        "Quire.Componentsmgd",
+        "Quire.EfiSymbolics",
+        "Quire.EfiSymbolicsParser",
+        "Quire.EficoreImpl",
+        "Quire.EfigraphicsImpl",
+        "Quire.EfimatrixImpl",
+        "Quire.EfiplotImpl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Automationmgd",
         "Quire.Componentsmgd",
@@ -7900,10 +7951,17 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Mcd",
-      "split": false,
-      "interim": null,
-      "project_references": [],
+      "host": "Quire.McdUnitSystemCGS",
+      "split": true,
+      "interim": "interim C# host; Mpl MSBuild/original-language project pending",
+      "project_references": [
+        "Quire.McdRun",
+        "Quire.McdStaticUnitSystemCGS",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.McdRun",
         "Quire.McdStaticUnitSystemCGS",
@@ -7945,10 +8003,18 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Mcd",
-      "split": false,
-      "interim": null,
-      "project_references": [],
+      "host": "Quire.McdUnitSystemMKS",
+      "split": true,
+      "interim": "interim C# host; Mpl MSBuild/original-language project pending",
+      "project_references": [
+        "Quire.McdRun",
+        "Quire.McdStaticUnitSystemMKS",
+        "Quire.McdUnitSystemSI",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.McdRun",
         "Quire.McdStaticUnitSystemMKS",
@@ -7990,10 +8056,17 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Mcd",
-      "split": false,
-      "interim": null,
-      "project_references": [],
+      "host": "Quire.McdUnitSystemNone",
+      "split": true,
+      "interim": "interim C# host; Mpl MSBuild/original-language project pending",
+      "project_references": [
+        "Quire.McdRun",
+        "Quire.McdStaticUnitSystemNone",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.McdRun",
         "Quire.McdStaticUnitSystemNone",
@@ -8037,10 +8110,20 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Mcd",
-      "split": false,
-      "interim": null,
-      "project_references": [],
+      "host": "Quire.McdUnitSystemSI",
+      "split": true,
+      "interim": "interim C# host; Mpl MSBuild/original-language project pending",
+      "project_references": [
+        "Quire.EficoreImpl",
+        "Quire.EfimatrixImpl",
+        "Quire.McdRun",
+        "Quire.McdStaticUnitSystemSI",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EficoreImpl",
         "Quire.EfimatrixImpl",
@@ -8088,10 +8171,18 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Mcd",
-      "split": false,
-      "interim": null,
-      "project_references": [],
+      "host": "Quire.McdUnitSystemUS",
+      "split": true,
+      "interim": "interim C# host; Mpl MSBuild/original-language project pending",
+      "project_references": [
+        "Quire.McdRun",
+        "Quire.McdStaticUnitSystemUS",
+        "Quire.McdUnitSystemSI",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.McdRun",
         "Quire.McdStaticUnitSystemUS",
