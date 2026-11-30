@@ -701,13 +701,13 @@ public partial class RichTextBase
             global::System.Windows.Documents.TextPointer position = Document.ContentStart.GetPositionAtOffset(textChange.Offset + textChange.AddedLength)?.GetInsertionPosition(global::System.Windows.Documents.LogicalDirection.Backward);
             global::System.Windows.Documents.TextRange textRange = new global::System.Windows.Documents.TextRange(positionAtOffset, position);
             ScriptState item = CurrentInsertionScriptState.Value.Item1;
-            double item2 = CurrentInsertionScriptState.Value.Item2;
+            double revivedFontSize = CurrentInsertionScriptState.Value.Item2;
             CurrentInsertionScriptState = null;
             global::System.Windows.Documents.Run run = textRange.EnumerateRunsInRange().FirstOrDefault();
             string text = textRange.Text.Trim(new char[2] { '\r', '\n' });
             if (global::Quire.DebugTools.DevAssert(text.Length > 0 || (run != null && textRange.Contains(run.ElementStart) && textRange.Contains(run.ElementEnd))).Passed)
             {
-                global::Quire.Controls.Text.CustomScriptRunBase.ToggleRangeText(textRange, item, item2);
+                global::Quire.Controls.Text.CustomScriptRunBase.ToggleRangeText(textRange, item, revivedFontSize);
                 int num = textChange.AddedLength - textChange.RemovedLength;
                 if (text.Length >= num)
                 {
@@ -1832,11 +1832,11 @@ public partial class RichTextBase
             sameTypeRunRanges.Reverse();
         }
         int insertionPointAtPointer = GetInsertionPointAtPointer(originalRange.Start);
-        foreach (var item3 in sameTypeRunRanges)
+        foreach (var sameTypeRunRange in sameTypeRunRanges)
         {
-            TextPointer item = item3.Item1;
-            TextPointer item2 = item3.Item2;
-            textRange = TryFindWholeWord(item, item2, insertionPointAtPointer, originalRange, text, direction, comparisonType, options, subscriptPositions);
+            TextPointer rangeStart = sameTypeRunRange.Item1;
+            TextPointer rangeEnd = sameTypeRunRange.Item2;
+            textRange = TryFindWholeWord(rangeStart, rangeEnd, insertionPointAtPointer, originalRange, text, direction, comparisonType, options, subscriptPositions);
             if (textRange != null)
             {
                 break;
