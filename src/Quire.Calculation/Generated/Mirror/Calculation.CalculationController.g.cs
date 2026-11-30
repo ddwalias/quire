@@ -23,10 +23,6 @@ public partial class CalculationController
     [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController+CalculatableMapInfo, Ptc.Calculation")]
     private partial struct CalculatableMapInfo
     {
-        [global::Quire.Mirror.MirrorStub]
-        internal int engineHandle;
-        [global::Quire.Mirror.MirrorStub]
-        internal global::Quire.Calculation.Core.ICalculatableContainer container;
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController+EngineStatuses, Ptc.Calculation")]
@@ -42,12 +38,6 @@ public partial class CalculationController
     [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController+EngineOptions, Ptc.Calculation")]
     public partial struct EngineOptions
     {
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Collections.Hashtable Statuses;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.Calculation.IValueToIResultNodeTransform ResultsTransform;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Collections.Hashtable SystemVariable;
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController+IEngineCallbackHandler, Ptc.Calculation")]

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Diagnostics;
 using Quire.Calculation.Core;
 using Quire.Calculation.Core.Support;
@@ -9,6 +10,23 @@ namespace Quire.Calculation;
 public partial class CalculationController
 {
     public static bool PreserveEngineBuilder { get; set; }
+
+    private partial struct CalculatableMapInfo
+    {
+        internal int engineHandle;
+
+        internal ICalculatableContainer container;
+    }
+
+    public partial struct EngineOptions
+    {
+        public Hashtable Statuses;
+
+        public IValueToIResultNodeTransform ResultsTransform;
+
+        public Hashtable SystemVariable;
+    }
+
 
     private void CleanupAfterCalculatableRemoved(ICalculatable calculatable)
     {
