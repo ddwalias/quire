@@ -20,10 +20,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
         [global::Quire.Mirror.MirrorStub]
         public WorksheetMouseDownHandler(global::Quire.Controls.Worksheet.WorksheetViewModel worksheetViewModel) { }
         [global::Quire.Mirror.MirrorStub]
-        public bool HandlePreviewMouseUp(object originalSource) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public bool HandleMouseUp(object originalSource, bool rightButton) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
         public void HandlePreviewMouseDown(object originalSource, global::System.Windows.Point position, bool mouseDoubleClicked, bool rightButton, out bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         [global::Quire.Mirror.MirrorStub]
         private void HandleDoubleClick(global::System.Windows.UIElement originalUIElement, global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point position, global::Quire.Controls.Worksheet.IWorksheetPage worksheetPage, global::Quire.Controls.Worksheet.IWorksheetPageSection worksheetPageSection) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

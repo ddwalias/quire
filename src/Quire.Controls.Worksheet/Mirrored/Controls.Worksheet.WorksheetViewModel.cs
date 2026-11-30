@@ -5020,6 +5020,46 @@ public void RequestNavigateHandler(IWorksheetControl worksheetControl, global::S
 
 private partial class WorksheetMouseDownHandler
     {
+        public bool HandlePreviewMouseUp(object originalSource)
+        {
+            IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
+            if (whiteboardItem != null && !ItemManager.GetIsBringToView(whiteboardItem))
+            {
+                ItemManager.SetIsBringToView(whiteboardItem, value: true);
+            }
+
+            return false;
+        }
+
+        public bool HandleMouseUp(object originalSource, bool rightButton)
+        {
+            if (!rightButton)
+            {
+                return false;
+            }
+
+            IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
+            IWhiteboardItem topAncestor = GetWhiteboardItemTopAncestor(whiteboardItem);
+            if (topAncestor != null &&
+                (!_worksheetViewModel.IsHeaderActive ||
+                    (!_worksheetViewModel.Header.WhiteboardItems.Contains(topAncestor) &&
+                     !_worksheetViewModel.FirstPageHeader.WhiteboardItems.Contains(topAncestor))) &&
+                (!_worksheetViewModel.IsFooterActive ||
+                    (!_worksheetViewModel.Footer.WhiteboardItems.Contains(topAncestor) &&
+                     !_worksheetViewModel.FirstPageFooter.WhiteboardItems.Contains(topAncestor))) &&
+                !_worksheetViewModel.IsContentActive)
+            {
+                return true;
+            }
+
+            if (whiteboardItem == null || ItemManager.IsItemSelected(whiteboardItem) || ItemManager.GetItemHandlesContextMenus(whiteboardItem))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
         public bool HandleMouseDown(object originalSource, bool alreadyHandled)
         {
             ResetBringIntoViewOfParentItem(originalSource);

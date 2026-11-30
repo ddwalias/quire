@@ -340,3 +340,9 @@
 - `PageBreakCommand` remains parked: its two-argument constructor emitted 150 instructions versus Mathcad's 148 (first difference #98, `br.s 4` vs `br.s 2`; another attempted shape differed at #92, branch offset 7 vs 8). Removing the constructor also shifts generated closures and breaks existing exact WorksheetViewModel members, so the class remains at its generated stubs.
 - Remaining nested members include the unfinished `WorksheetMouseDownHandler`, `InsertSpaceCommand`, `RemoveSpaceCommand`, and `MoveItemsCommand` bodies; `ItemsCommandWithKeepSelection` is already implemented or parked as recorded above.
 
+## Codex WorksheetViewModel nested handler continuation — WorksheetMouseDownHandler
+
+- Owner: Codex worker; branch `feature/codex-worksheetvm-2`. Implemented `HandlePreviewMouseUp` and `HandleMouseUp`; removed their generated stubs.
+- Release IL report: `.mirror-cache/release-il-a7d84216f82d/release-il.json` — PASS, 2,928 checked, 0 failures. Lint and `git diff --check` pass.
+- Remaining: `HandlePreviewMouseDown`, `HandleDoubleClick`, `HeaderOrFooterClicked`, and `HandleContentClicked` remain stubs; the helper methods already present in the hand-written partial remain in place.
+
