@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <ProjectReference Include="../Quire.EficoreImpl/Quire.EficoreImpl.csproj" />
+    <ProjectReference Include="../Quire.EfimatrixImpl/Quire.EfimatrixImpl.csproj" />
+    <ProjectReference Include="../Quire.Efiutl/Quire.Efiutl.csproj" />
+    <ProjectReference Include="../Quire.Mirror/Quire.Mirror.csproj" />
+    <ProjectReference Include="../Quire.Mpl/Quire.Mpl.csproj" />
+    <ProjectReference Include="../Quire.MplModule/Quire.MplModule.csproj" />
+  </ItemGroup>
+</Project>

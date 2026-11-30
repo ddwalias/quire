@@ -5,6 +5,6 @@
   </PropertyGroup>
   <Import Project="Generated\Mirror.props" />
   <ItemGroup>
-    <ProjectReference Include="..\Quire.Efi\Quire.Efi.csproj" />
+    <ProjectReference Include="..\Quire.EfiSymbolicsEmitter\Quire.EfiSymbolicsEmitter.csproj" />
   </ItemGroup>
 </Project>

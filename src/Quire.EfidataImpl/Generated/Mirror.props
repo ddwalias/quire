@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup>
+    <ProjectReference Include="../Quire.EficalculusImpl/Quire.EficalculusImpl.csproj" />
+    <ProjectReference Include="../Quire.EfifittingImpl/Quire.EfifittingImpl.csproj" />
+    <ProjectReference Include="../Quire.EfistatisticsImpl/Quire.EfistatisticsImpl.csproj" />
+    <ProjectReference Include="../Quire.Efiutl/Quire.Efiutl.csproj" />
+    <ProjectReference Include="../Quire.Engine.Misc/Quire.Engine.Misc.csproj" />
+    <ProjectReference Include="../Quire.Mirror/Quire.Mirror.csproj" />
+    <ProjectReference Include="../Quire.Mpl/Quire.Mpl.csproj" />
+    <ProjectReference Include="../Quire.MplModule/Quire.MplModule.csproj" />
+  </ItemGroup>
+</Project>

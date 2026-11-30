@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <ProjectReference Include="../Quire.EficalculusImpl/Quire.EficalculusImpl.csproj" />
+    <ProjectReference Include="../Quire.Mirror/Quire.Mirror.csproj" />
+    <ProjectReference Include="../Quire.Mpl/Quire.Mpl.csproj" />
+    <ProjectReference Include="../Quire.Mpl.Emit/Quire.Mpl.Emit.csproj" />
+    <ProjectReference Include="../Quire.Msclr/Quire.Msclr.csproj" />
+    <ProjectReference Include="../Quire.Msgen/Quire.Msgen.csproj" />
+  </ItemGroup>
+</Project>
