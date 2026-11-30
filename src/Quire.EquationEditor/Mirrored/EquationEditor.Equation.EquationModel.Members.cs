@@ -344,6 +344,23 @@ public partial class EquationModel
         ab();
     }
 
+    internal EquationModel(global::Quire.Native.PtcEquationEditor.r root)
+        : this(root, global::Quire.Native.PtcEquationEditor.ax.a__)
+    {
+    }
+
+    [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this constructor with .initlocals off
+    internal EquationModel(global::Quire.Native.PtcEquationEditor.r root, global::Quire.Native.PtcEquationEditor.ax identifierLabelSettings, global::Quire.Calculation.Core.IResultConverter resultConverter, global::Quire.Native.PtcEquationEditor.ak warningsSource, global::Quire.EquationEditor.Tree.Transform.IResultTreeFormatter resultTreeFormatter)
+    {
+        ReplaceDirectionForMultiKeyOp = Direction.Indeterminate;
+        h__ = root ?? global::Quire.Native.PtcEquationEditor.r.a_;
+        i__ = identifierLabelSettings ?? global::Quire.Native.PtcEquationEditor.ax.a__;
+        g__ = warningsSource ?? new ak();
+        j__ = resultConverter ?? a__;
+        k__ = resultTreeFormatter ?? new ah();
+        ab();
+    }
+
     private void a(object sender, RequestRestoreInsertionPointEventArgs e)
     {
         RequestRestoreInsertionPoint?.Invoke(this, e);
