@@ -297,3 +297,9 @@
 - Owner: Codex worker; branch `feature/codex-worksheetvm-2`. Implemented the field initializer, constructor annotation collection, `Do`, `Undo`, and `Redo`; removed those generated stubs.
 - Release IL report: `.mirror-cache/release-il-34da4d8abddd/release-il.json` — PASS, 2,859 exact, 0 failures; all four command methods and their generated lambdas match. Lint and `git diff --check` pass.
 - Remaining: nested command classes and closure-heavy top-level members listed in the continuation task.
+
+## WorksheetViewModel nested command continuation — SeparateOverlappedItemsCommand
+
+- Owner: Codex worker; branch `feature/codex-worksheetvm-2`. Implemented the separator construction and `Do`, `Undo`, and `Redo`; removed those generated stubs. The constructor uses the interface local and an early return to match Mathcad's call target and branch.
+- Release IL report: `.mirror-cache/release-il-131176ae7c14/release-il.json` — PASS, 2,863 exact, 0 failures; all four command methods match. Lint and `git diff --check` pass.
+- Remaining: nested command classes and closure-heavy top-level members listed in the continuation task.

@@ -258,16 +258,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+SeparateOverlappedItemsCommand, Ptc.Controls.Worksheet")]
     internal partial class SeparateOverlappedItemsCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsCommand;
-        [global::Quire.Mirror.MirrorStub]
-        public SeparateOverlappedItemsCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemsToSeparate, global::Quire.Dimension dimension) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override bool Do() => base.Do();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => base.Undo();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Redo() => base.Redo();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+ItemsCommandWithKeepSelection, Ptc.Controls.Worksheet")]

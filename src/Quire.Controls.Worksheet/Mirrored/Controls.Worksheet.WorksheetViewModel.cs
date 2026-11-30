@@ -4929,6 +4929,47 @@ internal partial class RemoveItemCommand
         }
     }
 
+    internal partial class SeparateOverlappedItemsCommand
+    {
+        private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsCommand;
+
+        public SeparateOverlappedItemsCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemsToSeparate, global::Quire.Dimension dimension)
+            : base(viewModel, "SeparateOverlappedRegions")
+        {
+            global::Quire.Controls.Whiteboard.IWhiteboardItemsSeparator separator = new global::Quire.Controls.Whiteboard.WhiteboardItemsSeparator(itemsToSeparate, dimension, ViewModel._worksheetGrid, ItemManager);
+            if (!separator.CanSeparate())
+            {
+                return;
+            }
+
+            _moveItemsCommand = new MoveItemsCommand(_viewModel, separator.Separate());
+        }
+
+        public override bool Do()
+        {
+            if (_moveItemsCommand == null)
+            {
+                return false;
+            }
+
+            base.Do();
+            _moveItemsCommand.Do();
+            return true;
+        }
+
+        public override void Undo()
+        {
+            base.Undo();
+            _moveItemsCommand.Undo();
+        }
+
+        public override void Redo()
+        {
+            base.Redo();
+            _moveItemsCommand.Redo();
+        }
+    }
+
     internal partial class InsertSpaceCommand
     {
         public partial class CreationInfo
