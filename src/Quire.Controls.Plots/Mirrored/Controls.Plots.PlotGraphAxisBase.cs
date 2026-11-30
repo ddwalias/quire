@@ -16,6 +16,65 @@ namespace Quire.Controls.Plots;
 
 public abstract partial class PlotGraphAxisBase
 {
+    private static readonly Type _typeOfThis;
+
+    public const int TickMarksDefault = 11;
+
+    protected static readonly SolidColorBrush NumbersBrush;
+
+    protected readonly SolidColorBrush LineBrush = NumbersBrush.Clone();
+
+    public static readonly DependencyProperty LineColorProperty;
+
+    protected EquationControlWithTransform _startEquation;
+
+    protected EquationControlWithTransform _secondTickEquation;
+
+    protected EquationControlWithTransform _endEquation;
+
+    protected bool LimitSExpressionChanging;
+
+    protected VisualCollection VisualChildren;
+
+    private IAxisViewModel _viewModel;
+
+    public static readonly DependencyProperty ShowGridLinesProperty;
+
+    public static readonly DependencyProperty GridLineColorProperty;
+
+    internal readonly SolidColorBrush GridLineBrush = new SolidColorBrush(PlotCommonConstants.DefaultGridLineColor);
+
+    public static readonly DependencyProperty TickMarksProperty;
+
+    protected internal readonly Label _firstLabel = new AxisLimitLabel
+    {
+        LabelType = AxisLimitLabelType.Lower
+    };
+
+    protected internal readonly Label _secondLabel = new AxisLimitLabel
+    {
+        LabelType = AxisLimitLabelType.Interval
+    };
+
+    protected internal readonly Label _lastLabel = new AxisLimitLabel
+    {
+        LabelType = AxisLimitLabelType.Upper
+    };
+
+    protected abstract void UnhookFromViewModel();
+
+    protected abstract void HookToViewModel();
+
+    protected PlotGraphAxisBase()
+    {
+        VisualChildren = new VisualCollection(this);
+        InitializeLimitEquation();
+    }
+
+    protected abstract void ShowLimitsExpressions();
+
+    protected abstract void HideLimitsExpressions();
+
     static PlotGraphAxisBase()
     {
         _typeOfThis = typeof(PlotGraphAxisBase);
