@@ -99,16 +99,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
         [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+InsertSpaceCommand+CreationInfo, Ptc.Controls.Worksheet")]
         public partial class CreationInfo
         {
-            [global::Quire.Mirror.MirrorStub]
-            public global::System.Nullable<global::System.Windows.Point> ReferencePoint;
-            [global::Quire.Mirror.MirrorStub]
-            public bool IgnoreIfEncounteredPageBreakBeforeItem;
-            [global::Quire.Mirror.MirrorStub]
-            public global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> ItemsIgnored;
-            [global::Quire.Mirror.MirrorStub]
-            public bool IncludeReferenceLine;
-            [global::Quire.Mirror.MirrorStub]
-            public CreationInfo() { }
         }
     }
 

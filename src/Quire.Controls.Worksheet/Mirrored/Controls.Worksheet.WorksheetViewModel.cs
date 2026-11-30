@@ -4890,4 +4890,22 @@ internal partial class RemoveItemCommand
             ViewModel._model.RemoveItem(_item);
         }
     }
+
+    internal partial class InsertSpaceCommand
+    {
+        public partial class CreationInfo
+        {
+            public Point? ReferencePoint;
+
+            public bool IgnoreIfEncounteredPageBreakBeforeItem;
+
+            public IEnumerable<IWhiteboardItem> ItemsIgnored;
+
+            public bool IncludeReferenceLine;
+
+            public CreationInfo()
+            {
+            }
+        }
+    }
 }
