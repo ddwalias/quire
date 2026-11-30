@@ -112,10 +112,12 @@ def affected_projects(base, root=ROOT):
     if any('/' not in p and p.endswith(('.props', '.targets', '.json', '.slnx'))
            or p in (TYPE_MAP, SOURCE_LAYOUT, GENERATED_ASSEMBLIES)
            for p in paths):
-        return sorted(projects)
+        # Removed D2 hosts are part of the base inventory, not candidate build targets.
+        # Split units are paired back to their old host by base_projects_for_split().
+        return sorted(projects & present)
     changed = {owner for p in paths if (owner := project_of(p, root)) is not None}
     references = {name: project_references(root, project_dir(root, name)) for name in present}
-    return sorted((changed & projects) | {p for p in present if changed & closure_names(references, p)})
+    return sorted(((changed & projects) | {p for p in present if changed & closure_names(references, p)}) & present)
 
 
 def closure_names(references, project):
