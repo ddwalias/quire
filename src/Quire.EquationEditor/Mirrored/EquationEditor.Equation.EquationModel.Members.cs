@@ -9,6 +9,7 @@ using Quire.Mirror;
 using Quire.Calculation.Core.Support;
 using Quire.Controls.Core;
 using Quire.EquationEditor.Tree;
+using Quire.Matrices;
 using Quire.EquationEditor.Tree.Navigation;
 using Quire.EquationEditor.Tree.Parsing;
 using Quire.EquationEditor.Tree.Scoping;
@@ -1256,5 +1257,343 @@ public partial class EquationModel
         {
             return a_.h__.a(b_, c);
         }
+    }
+
+    public void CanPerformClearCellsOperation(ref bool canPerformClearCellsOperation)
+    {
+        if (o == l__)
+        {
+            canPerformClearCellsOperation = IsMatrixCellClearable(l__.f().Current);
+        }
+        if (o == n)
+        {
+            foreach (MathNode cell in n.bb())
+            {
+                canPerformClearCellsOperation = IsMatrixCellClearable(cell);
+                if (canPerformClearCellsOperation)
+                {
+                    return;
+                }
+            }
+        }
+        if (o == m__)
+        {
+            MathNode firstScopedNode = m__.az().GetFirstScopedNode;
+            if (firstScopedNode != null && firstScopedNode.DescriptorName == "MATRIX" && firstScopedNode.Parent != null && firstScopedNode.Parent.DescriptorName == "ROOT")
+            {
+                canPerformClearCellsOperation = false;
+                return;
+            }
+            MathNode clearable = m__.az().FirstOrDefault(IsMatrixCellClearable);
+            canPerformClearCellsOperation = clearable != null;
+        }
+    }
+
+    [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+    public bool IsMatrixCellClearable(MathNode cell)
+    {
+        if (IsReadonly)
+        {
+            return false;
+        }
+        if ((q.Current == null && IsScriptableControl) || ((!(cell.Parent?.DescriptorName == "MATRIX") || !(cell.DescriptorName == "PLACEHOLDER")) && cell.GetNearestAncestor("MATRIX") != null))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public void DragIntoMatrixHiddenPart(MathNode matrix, int rowShift, int columnShift)
+    {
+        if (matrix.DescriptorName != "MATRIX")
+        {
+            return;
+        }
+        MathNode current = o.f().Current;
+        if (!current.IsDescendentOf(matrix))
+        {
+            return;
+        }
+        MatrixNodeInfo matrixNodeInfo = matrix.NodeInfo as MatrixNodeInfo;
+        int matrixCellIndex = current.GetMatrixCellIndex(matrix);
+        int cellRow = MatrixHelper.RowOf(matrixCellIndex, matrixNodeInfo.FullSize.Columns);
+        int cellColumn = MatrixHelper.ColumnOf(matrixCellIndex, matrixNodeInfo.FullSize.Columns);
+        int viewportRows = matrixNodeInfo.ViewportSize.Rows;
+        int viewportColumns = matrixNodeInfo.ViewportSize.Columns;
+        int offsetRow = matrixNodeInfo.ViewportOffset.Row;
+        int offsetColumn = matrixNodeInfo.ViewportOffset.Column;
+        if (rowShift > 0)
+        {
+            offsetRow++;
+            if (offsetRow >= cellRow)
+            {
+                offsetRow = cellRow;
+                viewportRows++;
+            }
+        }
+        else if (rowShift < 0)
+        {
+            offsetRow--;
+            if (offsetRow + viewportRows <= cellRow)
+            {
+                viewportRows = cellRow - offsetRow + 1;
+            }
+        }
+        if (columnShift > 0)
+        {
+            offsetColumn++;
+            if (offsetColumn >= cellColumn)
+            {
+                offsetColumn = cellColumn;
+                viewportColumns++;
+            }
+        }
+        else if (columnShift < 0)
+        {
+            offsetColumn--;
+            if (offsetColumn + viewportColumns <= cellColumn)
+            {
+                viewportColumns = cellColumn - offsetColumn + 1;
+            }
+        }
+        if (viewportRows != matrixNodeInfo.ViewportSize.Rows || viewportColumns != matrixNodeInfo.ViewportSize.Columns)
+        {
+            matrixNodeInfo.ViewportSize = new TableSize(viewportRows, viewportColumns);
+        }
+        if (offsetRow != matrixNodeInfo.ViewportOffset.Row || offsetColumn != matrixNodeInfo.ViewportOffset.Column)
+        {
+            matrixNodeInfo.ViewportOffset = new TableCoordinate(offsetRow, offsetColumn);
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad local slot order and pattern-match temps for the identifier label test differ from Roslyn")]
+    public void ToggleUnitIdLabel() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad evaluates the enum array element before the identifier label property test")]
+    public void ToggleIdLabel() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public IList<string> GetDefinedIdentifierSExpressions(bool includeFunctions = false)
+    {
+        MathNode definition = null;
+        if (EquationRoot.DescriptorName == "DEFINITION" || EquationRoot.DescriptorName == "GLOBAL_DEFINITION")
+        {
+            definition = EquationRoot[0];
+        }
+        else if (AllowExpressionsOnly)
+        {
+            definition = EquationRoot;
+        }
+        return a_.a(definition, includeFunctions);
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad reads the ClipBoard property through accessor method o, which collides with field o in C#")]
+    internal static MathNode m() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void a(NavigatorState navigatorState)
+    {
+        if (navigatorState.Equals(NavigatorState.Empty))
+        {
+            return;
+        }
+        MathNode current = navigatorState.Current;
+        MathNode scaleNode = current.GetNearestAncestor("RSCALE");
+        if (scaleNode != null && (current == scaleNode[1] || current.IsDescendentOf(scaleNode[1])))
+        {
+            ResultScalingModified = true;
+        }
+    }
+
+    [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+    private void l()
+    {
+        if (ScopeChanged != null)
+        {
+            ScopeChanged(new ScopeStateChangeEventArgs(g__.v(), g__.n()));
+        }
+        if (!g__.r())
+        {
+            FireNavigatorStateChanged();
+        }
+    }
+
+    private void k()
+    {
+        if (TypeoverChanged != null)
+        {
+            TypeoverChanged(new TypeoverChangeEventArgs(p));
+        }
+    }
+
+    private void a(IResultNode result)
+    {
+        if (NumericResultChanged != null)
+        {
+            NumericResultChanged(result);
+        }
+    }
+
+    [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+    public MathNode FindChildWithErrorMatchingId(uint rlid)
+    {
+        if (IsScriptError && Root.Children[0].Children.Count > 1)
+        {
+            rlid = 3u;
+        }
+        if (IsScriptError && Root.Children[0].Children.Count == 1)
+        {
+            rlid = 1u;
+        }
+        return FindChildWithMatchingId(rlid);
+    }
+
+    public MathNode FindChildWithMatchingId(uint rlid)
+    {
+        MathNode node = MathNode.Utilities.b(Root, (int)rlid);
+        if (node != Root)
+        {
+            return node;
+        }
+        return null;
+    }
+
+    private static List<MathNode> a(MathNode node)
+    {
+        List<MathNode> slots = new List<MathNode>();
+        if (node.IsInContainerSlot)
+        {
+            slots.Add(node);
+        }
+        foreach (MathNode child in node.Children)
+        {
+            slots.AddRange(a(child));
+        }
+        return slots;
+    }
+
+    [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+    private void j()
+    {
+        if (aa__.Count > 0 && a(aa__[0]))
+        {
+            aa__[0] = Root.SExpression;
+        }
+        else
+        {
+            aa__.Insert(0, Root.SExpression);
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad materializes the (IsReadonly && index == last) test as a bool before branching")]
+    public void OnCanTraverseForward(ref bool canTraverse) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public void OnCanTraverseBackward(ref bool canTraverse)
+    {
+        canTraverse = false;
+        if (t())
+        {
+            MathNode current = CurrentModeNavigatorState.Current;
+            MathNode matrix = current.GetNearestAncestor("MATRIX");
+            if (current.GetMatrixCellIndex(matrix) != 0)
+            {
+                canTraverse = true;
+            }
+        }
+    }
+
+    public void EditNode(MathNode node, Direction caretSide, Direction nodeSide)
+    {
+        if (node == null)
+        {
+            throw new ArgumentNullException("node");
+        }
+        NavigatorState navigatorState = new NavigatorState(node, caretSide, nodeSide);
+        NavigatorState = navigatorState;
+    }
+
+    public void HookupDescendantsMatrixFormatChanged(MathNode node)
+    {
+        foreach (MathNode descendant in (System.Collections.IEnumerable)node.WalkSubTree())
+        {
+            HookupMatrixFormatChanged(descendant);
+        }
+    }
+
+    private NavigatorState a(NavigatorState navigatorState, MathNode matrix)
+    {
+        MathNode current = navigatorState.Current;
+        if (!current.IsDescendentOf(matrix))
+        {
+            return navigatorState;
+        }
+        MatrixNodeInfo matrixNodeInfo = (MatrixNodeInfo)matrix.NodeInfo;
+        int columns = matrixNodeInfo.FullSize.Columns;
+        int matrixCellIndex = current.GetMatrixCellIndex(matrix);
+        int cellRow = MatrixHelper.RowOf(matrixCellIndex, columns);
+        int cellColumn = MatrixHelper.ColumnOf(matrixCellIndex, columns);
+        int firstRow = matrixNodeInfo.ViewportOffset.Row;
+        int firstColumn = matrixNodeInfo.ViewportOffset.Column;
+        int lastRow = matrixNodeInfo.ViewportOffset.Row + matrixNodeInfo.ViewportSize.Rows - 1;
+        int lastColumn = matrixNodeInfo.ViewportOffset.Column + matrixNodeInfo.ViewportSize.Columns - 1;
+        if (cellRow >= firstRow && cellRow <= lastRow && cellColumn >= firstColumn && cellColumn <= lastColumn)
+        {
+            return navigatorState;
+        }
+        if (cellRow < firstRow)
+        {
+            cellRow = firstRow;
+        }
+        else if (cellRow > lastRow)
+        {
+            cellRow = lastRow;
+        }
+        if (cellColumn < firstColumn)
+        {
+            cellColumn = firstColumn;
+        }
+        else if (cellColumn > lastColumn)
+        {
+            cellColumn = lastColumn;
+        }
+        int cellIndex = MatrixHelper.IndexOf(cellRow, cellColumn, columns);
+        if (!DebugTools.DevAssert(cellIndex != -1, null).Failed)
+        {
+            return bq.c(Direction.Left, matrix[cellIndex]).f();
+        }
+        return navigatorState;
+    }
+
+    private bool a(string sExpression)
+    {
+        if (Root.SExpression == sExpression)
+        {
+            return true;
+        }
+        using (new CommandScope(new CompoundCommand()))
+        {
+            MathNode parsed = b__.Transform(sExpression);
+            return a(EquationRoot, parsed);
+        }
+    }
+
+    private bool a(MathNode first, MathNode second)
+    {
+        if (first.DescriptorName == second.DescriptorName)
+        {
+            bool same = true;
+            if (first.ChildCount != second.ChildCount)
+            {
+                return false;
+            }
+            for (int index = 0; index < first.ChildCount; index++)
+            {
+                same = same && a(first[index], second[index]);
+            }
+            return same;
+        }
+        return false;
     }
 }
