@@ -44,7 +44,7 @@ class EfiSymbolicsMacrosSubsetTests(unittest.TestCase):
                  for line in audit.splitlines() if line.endswith(": exact")}
         self.assertTrue({"Update", ".cctor", "symbol_is", "nullp", "$$7t_8683d48", "$$7u_8683e08",
                          "process_alts", "$$7r_8683bc8", "$$7s_8683c88", "$$7q_8683b08",
-                         "process_monadic",
+                         "process_monadic", "$$7p_86839e8",
                          "$$7n_86837d8", "$$7o_8683898", "$$7l_86835c8", "$$7m_8683688",
                          "$$7j_86832fc", "$$7k_86833b8"}
                         .issubset(exact), audit)
