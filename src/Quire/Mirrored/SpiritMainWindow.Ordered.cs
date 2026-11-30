@@ -711,7 +711,25 @@ public partial class SpiritMainWindow
         }
 
     }
-    private bool AttemptToSaveWorksheetCopy(global::Quire.Controls.Core.IEngineeringDocument doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool AttemptToSaveWorksheetCopy(global::Quire.Controls.Core.IEngineeringDocument doc)
+    {
+        if (doc.IsNew || !doc.IsDirty)
+        {
+            return false;
+        }
+        string fileName = doc.FilePath;
+        string path = global::System.IO.Path.GetDirectoryName(fileName) ?? string.Empty;
+        string fileNameWithoutExtension = global::System.IO.Path.GetFileNameWithoutExtension(fileName);
+        string extension = global::System.IO.Path.GetExtension(fileName);
+        string arg = global::System.DateTime.Now.ToString("yyyyMMdd_HHmmss");
+        fileName = global::System.IO.Path.Combine(path, string.Format("{0}-{1}{2}", fileNameWithoutExtension, arg, extension));
+        if (TrySaveFile(doc, fileName, global::Quire.Controls.DetachedCopyOptions.HandlingException))
+        {
+            ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowInfo(window, string.Format((string)TryFindResource("Application.OnSaveSuccess"), fileName), title));
+            return true;
+        }
+        return false;
+    }
     private void UnhandledExceptionHandler(object sender, global::System.UnhandledExceptionEventArgs args)
 
     {
@@ -990,6 +1008,8 @@ public partial class SpiritMainWindow
             buttonDropDown.Command = new global::Quire.FunctionalitiesLimitation.UIFunctionalityCommandWrapper((global::Quire.FunctionalitiesLimitation.UIFunctionalityCommandWrapper)buttonDropDown.Command, buttonDropDown);
         }
     }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: lambda is <OnFunctionalityServiceLicenseTypeChanged>b__198_0 in Quire and b__197_0 in Mathcad; the containing method ordinal is off by one")]
     private void OnFunctionalityServiceLicenseTypeChanged(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleWindowUnloaded()
 
@@ -1273,8 +1293,14 @@ public partial class SpiritMainWindow
         return handled;
 
     }
-    private void DisplayWarning(string displayedMessage) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void DisplayCriticalWarning(string displayedMessage) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DisplayWarning(string displayedMessage)
+    {
+        ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowOkDialog(window, displayedMessage, title, global::System.Windows.MessageBoxImage.Exclamation));
+    }
+    private void DisplayCriticalWarning(string displayedMessage)
+    {
+        ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowCriticalWarningMessage(window, displayedMessage, title));
+    }
     public global::Quire.Controls.Core.IEngineeringDocument ActiveDocument
 
     {
@@ -1404,7 +1430,23 @@ public partial class SpiritMainWindow
         UpdateInputs(sender, null);
 
     }
-    private void UpdateInputs(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void UpdateInputs(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        if (global::Quire.DebugTools.AssertNotNull(RequestToUpdateInputs, null).Failed)
+        {
+            return;
+        }
+        global::Quire.Controls.Core.IEngineeringDocument activeDocument = ActiveDocument;
+        global::Quire.Controls.Core.IORegions.IValuesSetter valuesSetter = activeDocument.InputOutputRegionManager.CreateScaledValueSettersCollection();
+        RequestToUpdateInputs(activeDocument, valuesSetter);
+        if (AreAliasesValidForUpdateInputs(activeDocument, valuesSetter.Aliases))
+        {
+            global::Quire.DebugTools.DevAssert(!valuesSetter.SetValues(0).AllResults.Contains(global::Quire.Controls.Core.IORegions.IOManagerErrorCode.AliasNotFound), null);
+            return;
+        }
+        string msg = (string)TryFindResource("Application.InputsDoNotMatch");
+        ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowError(window, msg, title));
+    }
     internal void SetContextDataEngNote(string[] contextData)
 
     {
@@ -2596,7 +2638,25 @@ public partial class SpiritMainWindow
         return System.IO.Path.ChangeExtension(fileName, currentExtension + extension);
 
     }
-    private static global::System.Collections.Generic.IList<T> ExtractCaseInsensitiveDuplicates<T>(global::System.Collections.Generic.IEnumerable<T> allItems, out global::System.Collections.Generic.IList<string> duplicates) where T : global::Quire.Controls.Core.IORegions.IItemAlias => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static global::System.Collections.Generic.IList<T> ExtractCaseInsensitiveDuplicates<T>(global::System.Collections.Generic.IEnumerable<T> allItems, out global::System.Collections.Generic.IList<string> duplicates) where T : global::Quire.Controls.Core.IORegions.IItemAlias
+    {
+        global::Quire.Controls.IO.IOManager.ItemAliasComparer comparer = new global::Quire.Controls.IO.IOManager.ItemAliasComparer(caseInsensitiveAliasComparisonEnabled: true);
+        global::System.Collections.Generic.IEnumerable<global::System.Linq.IGrouping<global::Quire.Controls.Core.IORegions.IItemAlias, T>> enumerable = allItems.GroupBy((T item) => item, comparer);
+        duplicates = new global::System.Collections.Generic.List<string>();
+        global::System.Collections.Generic.List<T> list = new global::System.Collections.Generic.List<T>();
+        foreach (global::System.Linq.IGrouping<global::Quire.Controls.Core.IORegions.IItemAlias, T> item in enumerable)
+        {
+            if (item.Count() > 1)
+            {
+                duplicates.Add(item.Key.Alias.ToUpperInvariant());
+            }
+            else
+            {
+                list.Add(item.First());
+            }
+        }
+        return list;
+    }
     private int _nextUntitledIndex;
     private global::Quire.Controls.Core.IORegions.IInputOutputItemsStates GenerateInputOutputStatesOnSave(global::Quire.Controls.Core.IEngineeringDocument doc, string dlgTitle, out bool cancelSave, out global::Quire.SpiritMainWindow.SaveAndSyncFinalMessage needsFinalMessage) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool _useDocumentTabs;
@@ -4074,6 +4134,8 @@ public partial class SpiritMainWindow
 
     }
     private global::Quire.Controls.Core.WarningsTypesToShow _displayWarningsFilter;
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: delegate cache field is <6>__OnCWDChanged in Mathcad; the cache slot ordinal differs (cache 0 is in the unimplemented constructor, cache 1 in HandleWindowLoaded)")]
     private void InitializeDocument(global::Quire.Controls.EngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void OnDocumentLoaded(global::Quire.Controls.Core.IEngineeringDocument document)
 
