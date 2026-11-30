@@ -2378,5 +2378,10 @@ public partial class MathNode
                 f_.Dispose();
             }
         }
+        [System.Diagnostics.DebuggerHidden]
+        void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
+
+        [System.Diagnostics.DebuggerHidden]
+        object System.Collections.IEnumerator.Current => b_;
     }
 }
