@@ -2216,8 +2216,25 @@ public partial class MathNode
     [System.Runtime.CompilerServices.IteratorStateMachine(typeof(h_))]
     private IEnumerable<MathNode> g() => new h_(-2) { d_ = this };
 
+    private sealed partial class g_
+    {
+        [System.Diagnostics.DebuggerHidden]
+        public g_(int state)
+        {
+            a_ = state;
+            c_ = Environment.CurrentManagedThreadId;
+        }
+    }
+
     private sealed partial class h_
     {
+        [System.Diagnostics.DebuggerHidden]
+        public h_(int state)
+        {
+            a_ = state;
+            c_ = Environment.CurrentManagedThreadId;
+        }
+
         private void b()
         {
             a_ = -1;
@@ -2241,5 +2258,15 @@ public partial class MathNode
 
         [System.Diagnostics.DebuggerHidden]
         object System.Collections.IEnumerator.Current => b_;
+    }
+
+    private sealed partial class i_
+    {
+        [System.Diagnostics.DebuggerHidden]
+        public i_(int state)
+        {
+            a_ = state;
+            c_ = Environment.CurrentManagedThreadId;
+        }
     }
 }

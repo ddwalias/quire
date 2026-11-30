@@ -14,6 +14,7 @@
 - On `MathNode+h_`, `IEnumerator.Reset` and non-generic `IEnumerator.Current` now match. Generic `IEnumerator<MathNode>.Current` remains a stub because implementing it triggers the MethodAudit pairing error recorded below; Release IL report `.mirror-cache/release-il-28993fd79edd/release-il.json` has no MathNode mismatches (the gate also reports unrelated SpecTableModel changes on main).
 - `f()` now constructs the bound `i_` iterator with Mathcad's `IteratorStateMachineAttribute`, constructor, and captured `d` field; the candidate Release IL comparison reported no MathNode mismatches in `.mirror-cache/release-il-085d8ae82a82/release-il.json` (that full-tree run includes unrelated stale-base mismatches elsewhere in the assembly).
 - `MathNode+h_::b()` and `a()` now dispose the outer and inner child enumerators with Mathcad's state updates; `.mirror-cache/release-il-f103b66a15b1/release-il.json` reports no MathNode mismatches (the full-tree run compares against a stale local base).
+- `MathNode+g_`, `h_`, and `i_` constructors now initialize the state and managed-thread fields as Mathcad does; `.mirror-cache/release-il-9716b976acb9/release-il.json` reports no MathNode mismatches (the full-tree run compares against a stale local base).
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 
 ## MirrorBlocked members
