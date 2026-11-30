@@ -1887,6 +1887,7 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         return true;
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps dead locals (List<string>, TextPointer, int, string, TextPointerContext) with .initlocals True in an otherwise empty body; Roslyn Release drops unused locals")]
     private void LogDocumentContents(string suffix = default) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public IEnumerable<object> EmbeddedObjects

@@ -1429,7 +1429,36 @@ public partial class RichTextBase
 
     private global::System.Nullable<global::System.ValueTuple<global::Quire.Controls.Text.ScriptState, double>> _reviveScriptAfterBackspaceData;
 
-    public global::Quire.Core.TextFormat GetTextFormatForWholeDocument() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::Quire.Core.TextFormat GetTextFormatForWholeDocument()
+    {
+        if (_textFormat == null)
+        {
+            CacheTextFormat();
+        }
+        if (_currentTextFormat == null)
+        {
+            _currentTextFormat = SelectionTextFormat;
+        }
+        else if (_textFormat.StyleKey == null || (_currentTextFormat.StyleKey != null && global::Quire.TextStyleBase.TextStyleStripKeyGenerator(_textFormat.StyleKey) != global::Quire.TextStyleBase.TextStyleStripKeyGenerator(_currentTextFormat.StyleKey)))
+        {
+            _textFormat.StyleKey = _currentTextFormat.StyleKey;
+        }
+        if (_textFormat.StyleKey == null)
+        {
+            _textFormat.StyleKey = "Normal";
+        }
+        string styleKey;
+        global::System.Collections.Generic.IEnumerable<global::System.Windows.Documents.Run> source = TextRange.EnumerateRunsInRange();
+        if (source.Count() > 0)
+        {
+            styleKey = global::Quire.TextElementAttachedProperties.GetStyleKey(source.First());
+            if (styleKey != null)
+            {
+                _textFormat.StyleKey = source.FirstOrDefault(run => global::Quire.TextElementAttachedProperties.GetStyleKey(run) != styleKey) == null ? styleKey : null;
+            }
+        }
+        return new global::Quire.Core.TextFormat(_textFormat);
+    }
 
     public virtual int CaretOffset { get => GetInsertionPointAtPointer(CaretPosition); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
