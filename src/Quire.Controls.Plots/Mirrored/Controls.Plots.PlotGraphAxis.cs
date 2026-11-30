@@ -836,14 +836,9 @@ public abstract partial class PlotGraphAxis
 
     private global::Quire.Controls.Plots.Presenter.TickScale _majorTickmaks;
 
-    internal TickScale GetMajorTickmaks()
-    {
-        if (_majorTickmaks != null && (_majorTickmaks.Count != TickMarks || _majorTickmaks.MagnitudeThreashold != _tickMagnitudeThreashold || _majorTickmaks.UseMagnitudeThreashold != (Scaling == AxisScaling.Linear) || _majorTickmaks.Pattern != TickmarksPattern || _majorTickmaks.Show != ShowTicks || _majorTickmaks.StartGap != TickmarksStartGap || _majorTickmaks.VisabilityPattern != TickMarksVisabilityPattern || ((_majorTickmaks.Labels != null || Labels != null) && (_majorTickmaks.Labels == null || Labels == null || !_majorTickmaks.Labels.SequenceEqual(Labels)))))
-        {
-            _majorTickmaks = CreateMajorTickmaks();
-        }
-        return _majorTickmaks ?? (_majorTickmaks = CreateMajorTickmaks());
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad materializes the nested label comparison as a bool (br.s/ldc.i4) before the final brtrue; no idiomatic condition emits it")]
+    internal TickScale GetMajorTickmaks() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("auto-property layout placeholder")]

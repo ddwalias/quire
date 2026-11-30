@@ -564,12 +564,13 @@ internal partial class TraceModel
         }
         set
         {
-            if (value == null)
+            XmlNode regionNode = value;
+            if (regionNode == null)
             {
                 throw new ArgumentNullException("value");
             }
             XmlNamespaceManager mcdxNameSpaceManager = XmlWorksheetData.McdxNameSpaceManager;
-            XmlNode xmlNode = value.SelectSingleNode("ws:traceStyle", mcdxNameSpaceManager);
+            XmlNode xmlNode = regionNode.SelectSingleNode("ws:traceStyle", mcdxNameSpaceManager);
             XmlNode xmlNode2 = xmlNode.Attributes["color"];
             Color = TraceColorTable.parseColor(xmlNode2.Value);
             XmlNode xmlNode3 = xmlNode.Attributes["symbol"];
@@ -583,18 +584,18 @@ internal partial class TraceModel
             }
             else
             {
-                LineStyle = xmlNode5 == null ? LineStyle.Solid : (LineStyle)Enum.Parse(typeof(LineStyle), xmlNode5.Value);
+                LineStyle = xmlNode5 != null ? (LineStyle)Enum.Parse(typeof(LineStyle), xmlNode5.Value) : LineStyle.Solid;
             }
             DebugTools.DevAssert(LineStyle != LineStyle.None || Symbol != TraceSymbol.none, "Illegal trace style: Line-Style and Symbol are both None");
             Type = (TraceType)Enum.Parse(typeof(TraceType), xmlNode.InnerText, ignoreCase: true);
-            XmlNode xmlNode6 = value.Attributes["num-of-points"];
+            XmlNode xmlNode6 = regionNode.Attributes["num-of-points"];
             if (xmlNode6 != null)
             {
                 NumberOfPoints = int.Parse(xmlNode6.Value, CultureInfo.InvariantCulture);
             }
             SetIsCommitted(value: true);
             ResetIsTypeDefault();
-            ResultManager.Instance.UpdateResultRef(value, this);
+            ResultManager.Instance.UpdateResultRef(regionNode, this);
             FireStyleChanged();
         }
     }

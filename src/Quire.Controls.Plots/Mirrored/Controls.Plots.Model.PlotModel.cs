@@ -101,45 +101,9 @@ internal partial class PlotModel
         }
     }
 
-    private void createPlot(XmlNode typeNode)
-    {
-        XmlNamespaceManager mcdxNameSpaceManager = XmlWorksheetData.McdxNameSpaceManager;
-        XmlNode axes = typeNode.SelectSingleNode("ws:axes", mcdxNameSpaceManager);
-        if (axes == null)
-        {
-            throw new ArgumentException("axes element missing");
-        }
-        string rangeXpath = Type == PlotType.XY ? "ws:xAxis" : "ws:angularAxis";
-        XmlNode rangeAxisNode = axes.SelectSingleNode(rangeXpath, mcdxNameSpaceManager);
-        _rangeAxis.RegionXmlNode = rangeAxisNode;
-        XmlNodeList rangeEquations = rangeAxisNode.SelectSingleNode(XmlQualifiedName.ToString("plotEquations", "ws"), mcdxNameSpaceManager).SelectNodes(XmlQualifiedName.ToString("plotEquation", "ws"), mcdxNameSpaceManager);
-        string resultXpath = Type == PlotType.XY ? "ws:yAxis[@rank=1]" : "ws:radialAxis[@rank=1]";
-        XmlNode resultAxisNode = axes.SelectSingleNode(resultXpath, mcdxNameSpaceManager);
-        _primaryResultAxis.RegionXmlNode = resultAxisNode;
-        XmlNodeList resultEquations = resultAxisNode.SelectSingleNode(XmlQualifiedName.ToString("plotEquations", "ws"), mcdxNameSpaceManager).SelectNodes(XmlQualifiedName.ToString("plotEquation", "ws"), mcdxNameSpaceManager);
-        XmlNode plotTitle = typeNode.SelectSingleNode(XmlQualifiedName.ToString("plotTitle", "ws"), mcdxNameSpaceManager);
-        if (plotTitle != null)
-        {
-            _plotTitleModel.RegionXmlNode = plotTitle;
-        }
-        if (rangeEquations == null || resultEquations == null)
-        {
-            throw new ArgumentException("not all the axis exist");
-        }
-        for (int i = 0; i < Math.Max(rangeEquations.Count, resultEquations.Count); i++)
-        {
-            if (rangeEquations.Count > i)
-            {
-                _rangeAxis.AddEquation(rangeEquations[i]);
-            }
-            if (resultEquations.Count > i)
-            {
-                _primaryResultAxis.AddEquation(resultEquations[i]);
-            }
-        }
-        DeserializeLegendItems(typeNode, mcdxNameSpaceManager);
-        GraphRegionXmlNode = typeNode;
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Roslyn 10 StackOptimizer keeps the null-checked local on the stack (dup) where Mathcad stores and reloads it (stloc/ldloc)")]
+    private void createPlot(XmlNode typeNode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void DeserializeLegendItems(XmlNode typeNode, XmlNamespaceManager nmspmgr)
     {
@@ -242,34 +206,7 @@ internal partial class PlotModel
             plotElement.AppendChild(graphSizeElement);
             return plotElement;
         }
-        set
-        {
-            XmlNamespaceManager mcdxNameSpaceManager = XmlWorksheetData.McdxNameSpaceManager;
-            XmlNode tracesNode = value.SelectSingleNode("ws:traces", mcdxNameSpaceManager);
-            if (tracesNode == null)
-            {
-                throw new ArgumentException("traces element missing");
-            }
-            XmlNodeList traceNodes = tracesNode.SelectNodes("ws:trace", mcdxNameSpaceManager);
-            if (traceNodes != null)
-            {
-                for (int i = 0; i < traceNodes.Count; i++)
-                {
-                    _traces[i].RegionXmlNode = traceNodes[i];
-                }
-            }
-            XmlNode graphSizeNode = value.SelectSingleNode(XmlQualifiedName.ToString("graph-size", "ws"), mcdxNameSpaceManager);
-            if (graphSizeNode != null)
-            {
-                double width = double.Parse(graphSizeNode.Attributes["width"].Value, CultureInfo.InvariantCulture);
-                double height = double.Parse(graphSizeNode.Attributes["height"].Value, CultureInfo.InvariantCulture);
-                GraphSize = double.IsNegativeInfinity(width) && double.IsNegativeInfinity(height) ? Size.Empty : new Size(width, height);
-            }
-            else
-            {
-                GraphSize = Size.Empty;
-            }
-        }
+        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     private global::System.Windows.Size _graphSize;
