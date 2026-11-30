@@ -1,5 +1,6 @@
 #nullable disable
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -2125,6 +2126,87 @@ public partial class EquationModel
             av().t();
             return true;
         }
+
+        protected NavigatorState b(MathNode matrix, int column, params int[] rowIndexes)
+        {
+            MatrixNodeInfo matrixNodeInfo = (MatrixNodeInfo)matrix.NodeInfo;
+            int rows = matrixNodeInfo.FullSize.Rows;
+            int columns = matrixNodeInfo.FullSize.Columns;
+            if (column >= columns)
+            {
+                throw new InvalidOperationException("Logic Error: requested active cell column after deleting rows is greater than the number of columns");
+            }
+            int deleted = rowIndexes.Length;
+            int remainingRows = rows - deleted;
+            MathNode[] kept = new MathNode[remainingRows * columns];
+            int keptCount = 0;
+            ArrayList deletedRows = new ArrayList(rowIndexes);
+            for (int row = 0; row < rows; row++)
+            {
+                if (!deletedRows.Contains(row))
+                {
+                    int firstCell = MatrixHelper.IndexOf(row, 0, columns);
+                    for (int offset = 0; offset < columns; offset++)
+                    {
+                        kept[keptCount++] = matrix[firstCell + offset];
+                    }
+                }
+            }
+            int newColumns = columns;
+            if (remainingRows == 0)
+            {
+                remainingRows = 1;
+                newColumns = 1;
+                column = 0;
+            }
+            MathNode newMatrix = a3().a(remainingRows, newColumns, kept);
+            if (matrixNodeInfo.IsResized)
+            {
+                MatrixNodeInfo newInfo = (MatrixNodeInfo)newMatrix.NodeInfo;
+                int viewportRows = matrixNodeInfo.ViewportSize.Rows - deleted;
+                if (viewportRows < 1)
+                {
+                    viewportRows = 1;
+                }
+                int offsetRow = matrixNodeInfo.ViewportOffset.Row;
+                if (viewportRows + offsetRow > remainingRows)
+                {
+                    offsetRow = remainingRows - viewportRows;
+                }
+                int viewportColumns = matrixNodeInfo.ViewportSize.Columns;
+                if (viewportColumns > newColumns)
+                {
+                    viewportColumns = newColumns;
+                }
+                int offsetColumn = matrixNodeInfo.ViewportOffset.Column;
+                if (viewportColumns + offsetColumn > newColumns)
+                {
+                    offsetColumn = newColumns - viewportColumns;
+                }
+                newInfo.ViewportSize = new TableSize(viewportRows, viewportColumns);
+                newInfo.ViewportOffset = new TableCoordinate(offsetRow, offsetColumn);
+            }
+            MathNode.Utilities.ReplaceNode(matrix, newMatrix);
+            int newRowCount = ((MatrixNodeInfo)newMatrix.NodeInfo).FullSize.Rows;
+            int newColumnCount = ((MatrixNodeInfo)newMatrix.NodeInfo).FullSize.Columns;
+            int activeRow = rowIndexes[0];
+            if (activeRow >= newRowCount)
+            {
+                activeRow = newRowCount - 1;
+            }
+            int index = MatrixHelper.IndexOf(activeRow, column, newColumnCount);
+            NavigatorState result = bq.c(Direction.Left, newMatrix[index]).f();
+            a_.HookupMatrixFormatChanged(newMatrix);
+            return result;
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad branch layout of the matrix-versus-scriptable-control ternary differs from Roslyn")]
+        protected NavigatorState a(MathNode matrix, int row, params int[] columnIndexes) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad reads the private PreserveExistingScalingWhenFormattingResults auto-property through a renamed accessor method")]
+        public virtual void ad() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         protected void a(MathNode matrix, params int[] cellIndexes)
         {
