@@ -1785,7 +1785,8 @@ public partial class MathNode
     private sealed partial class a_
     {
         [System.Runtime.CompilerServices.IteratorStateMachine(typeof(b_))]
-        System.Collections.Generic.IEnumerator<MathNode> System.Collections.Generic.IEnumerable<MathNode>.GetEnumerator() => new b_(0) { c = this };
+        System.Collections.Generic.IEnumerator<MathNode> System.Collections.Generic.IEnumerable<MathNode>.GetEnumerator()
+            => new b_(0) { c = this };
 
         public MathNode this[int index]
         {
@@ -1874,6 +1875,49 @@ public partial class MathNode
             public b_(int state)
             {
                 a_ = state;
+            }
+
+            bool System.Collections.IEnumerator.MoveNext()
+            {
+                int state = a_;
+                MathNode.a_ list = c;
+                if (state != 0)
+                {
+                    if (state == 1)
+                    {
+                        // Mathcad branches state 1 to its increment block.
+                        goto Resume;
+                    }
+
+                    return false;
+                }
+
+                a_ = -1;
+                d_ = 0;
+                // Mathcad initializes the index before entering its bottom-tested count check.
+                goto Check;
+
+                // Mathcad emits the item load before the bottom-tested list-count branch.
+                Yield:
+                    b__ = list.a___[d_];
+                    a_ = 1;
+                    return true;
+
+                // Mathcad resumes by incrementing the saved index before the count check.
+                Resume:
+                    a_ = -1;
+                    int nextIndex = d_ + 1;
+                    d_ = nextIndex;
+
+                // Mathcad places the count check after the item body.
+                Check:
+                    if (d_ < list.a___.Count)
+                    {
+                        // Mathcad branches back to the item load while the index is in range.
+                        goto Yield;
+                    }
+
+                return false;
             }
 
             [System.Diagnostics.DebuggerHidden]
@@ -2173,14 +2217,14 @@ public partial class MathNode
     partial class b_
     {
         [MirrorStub]
-        [MirrorBlocked("IL calls NodeInfo on the captured outer MathNode field; Roslyn emits callvirt")]
+        [MirrorBlocked("IL uses call on captured MathNode field for get_NodeInfo; Roslyn emits callvirt")]
         internal bool a() => throw MirrorStub.NotImplemented();
     }
 
     partial class c_
     {
         [MirrorStub]
-        [MirrorBlocked("IL calls NodeInfo on the captured outer MathNode field; Roslyn emits callvirt")]
+        [MirrorBlocked("IL uses call on captured MathNode field for set_NodeInfo; Roslyn emits callvirt")]
         internal void a() => throw MirrorStub.NotImplemented();
     }
 
