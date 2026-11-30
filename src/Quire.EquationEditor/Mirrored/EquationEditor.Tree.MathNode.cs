@@ -1735,11 +1735,53 @@ public partial class MathNode
 
             return child;
         }
-    }
-}
 
-public partial class MathNode
-{
+        internal static void a(MathNode node, r descriptorFactory)
+        {
+            if (node == null)
+            {
+                return;
+            }
+
+            if (!new string[4] { "IF", "WHILE_LOOP", "FOR_LOOP", "TRY" }.Contains(node.DescriptorName))
+            {
+                return;
+            }
+
+            for (int childIndex = 0; childIndex < node.ChildCount; childIndex++)
+            {
+                MathNode child = node[childIndex];
+                bool needsBody = false;
+                if (node.DescriptorName == "TRY")
+                {
+                    needsBody = true;
+                }
+
+                if (childIndex == node.ChildCount - 1)
+                {
+                    needsBody = true;
+                }
+
+                if (node.DescriptorName == "IF" && childIndex % 2 == 1)
+                {
+                    needsBody = true;
+                }
+
+                if (needsBody && child.DescriptorName != "BODY")
+                {
+                    if (child.DescriptorName == "PROGRAM")
+                    {
+                        child.Descriptor = descriptorFactory.c("BODY");
+                    }
+                    else
+                    {
+                        InsertAsParent(child, descriptorFactory.a("BODY", Array.Empty<MathNode>()), 0);
+                    }
+                }
+            }
+        }
+    }
+
     private sealed partial class a_
     {
         [System.Runtime.CompilerServices.IteratorStateMachine(typeof(b_))]
