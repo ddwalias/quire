@@ -11,8 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.AutomationSpiritInputs, MathcadPrime")]
 public partial class AutomationSpiritInputs : global::Quire.AutomationService.AutomationSpiritAliasesList, global::Quire.Automation.IMathcadPrimeInputs
 {
-    [global::Quire.Mirror.MirrorStub]
-    int global::Quire.Automation.IMathcadPrimeInputs.Count { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    string global::Quire.Automation.IMathcadPrimeInputs.GetAliasByIndex(int indexArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

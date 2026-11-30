@@ -34,3 +34,10 @@
 - Hand-written nested `WorksheetData` in `src/Quire/Mirrored/CMathcadPrimeWorksheet.cs`: fields, `DocumentFullName` (empty-string guard), `DocumentName`, constructor, `UpdateWorksheetData` (`??` shape). Its 12 generated stub lines are removed from `src/Quire/Generated/Mirror/CMathcadPrimeWorksheet.g.cs` in the same change.
 - Release IL: PASS (`--project Quire`), 3265 checked, 0 failures.
 - Remaining in this type: none found in the open-stub list. The `.g.cs` wrapper for the type has no other stubs.
+
+## Batch 6 — worksheet constructor, AutomationSpiritInputs/Outputs interface members
+
+- `CMathcadPrimeWorksheet(IEngineeringDocument, bool)`: ported from the root IL (null check throws inside the try, the catch rethrows with the message; the 2-argument `WorksheetData` constructor). Its `[MirrorStub]` attribute is removed.
+- `AutomationSpiritInputs` and `AutomationSpiritOutputs`: explicit `IMathcadPrimeInputs`/`IMathcadPrimeOutputs` `Count` and `GetAliasByIndex` moved to the hand-written partials; their four generated stub lines are removed from the `.g.cs` files in the same change.
+- Release IL: PASS (`--project Quire`), 3270 checked, 0 failures.
+- Remaining open stubs (`openstubs.py`): `SpiritMainWindow.Ordered.cs` (15), `App.g.cs` (11), `AutomationSpiritInputsOutputsStates` (6), `IClassFactory`/`IClassFactory2` (7), the License view-model constants and fields (6), `AutomationSpiritSetValueResults` (3), `AutomationSpiritValuesSetter` (2), `AutomationSpiritMatrix` (2), the `CMathcadPrimeWorksheets` Item/DoGetOpenItemByIndex in both EngNote variants (4), the `CMathcadPrimeWorksheetReadonlyOptions` constructors (3), class-factory constructors (4), and a few XAML/field items.

@@ -50,8 +50,23 @@ public partial class CMathcadPrimeWorksheet
 
     private WorksheetData worksheetData { get; set; }
 
-    [global::Quire.Mirror.MirrorStub]
-    public CMathcadPrimeWorksheet(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, bool isUiInteractiveModeDisabled) { }
+    public CMathcadPrimeWorksheet(global::Quire.Controls.Core.IEngineeringDocument engineeringDocument, bool isUiInteractiveModeDisabled)
+    {
+        try
+        {
+            if (engineeringDocument == null)
+            {
+                throw new Exception("The IEngineeringDocument document cannot be null.");
+            }
+
+            worksheetData = new WorksheetData(engineeringDocument.FilePath, engineeringDocument.DocumentName);
+            _isUiInteractiveModeDisabled = isUiInteractiveModeDisabled;
+        }
+        catch
+        {
+            throw new Exception("An unexpected error occurred when creating the CMathcadPrimeWorksheet object.");
+        }
+    }
 
     public string Name
     {
