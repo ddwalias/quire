@@ -124,5 +124,5 @@ $$7m_8683688 input value = case input of MplSexpr.Cons(first, rest1) -> case res
 $$7j_86832fc unused alternatives = case alternatives of MplSexpr.Cons(_, rest1) -> case rest1 of MplSexpr.Cons(head, rest2) -> tail MplMacro.slist (new Mpl.Run.Cons (new MplSexpr.Tok (Mpl.Run.Keyword.key 8, 0), new Mpl.Run.Cons (MplMacro.maps $$7k_86833b811 rest2, new Mpl.Run.Cons (MplMacro.slist (new Mpl.Run.Cons (new MplSexpr.Tok (new MplSexpr.Sym("match"), 0), new Mpl.Run.Cons (head, null))), null)))) | _ -> match_failure | _ -> match_failure
 $$7k_86833b8 pattern = case pattern of MplSexpr.Cons(head, rest1) -> case rest1 of MplSexpr.Cons(second, rest2) -> case rest2 of MplSexpr.Nul -> tail MplMacro.slist (new Mpl.Run.Cons (new MplSexpr.Tok (Mpl.Run.Keyword.key 0, 0), new Mpl.Run.Cons (new MplSexpr.Tok (new MplSexpr.Sym("match"), 0), new Mpl.Run.Cons (MplMacro.slist (new Mpl.Run.Cons (head, null)), new Mpl.Run.Cons (second, null))))) | _ -> match_failure | _ -> match_failure | _ -> match_failure
 using_labels_in_symbolics a = null
-bool_from_registry a b = null
-strcat_l a = null
+bool_from_registry name enabled = if Efi.Symbolics.bool_from_registry name (McdRun.bi enabled) then Mpl.Run.True.singleton else null
+strcat_l strings = tail MplPrelude.foldl Concat14 "" strings

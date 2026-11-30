@@ -46,7 +46,7 @@ class EfiSymbolicsMacrosSubsetTests(unittest.TestCase):
                          "process_alts", "$$7r_8683bc8", "$$7s_8683c88", "$$7q_8683b08",
                          "process_monadic", "$$7p_86839e8", "$process_set_86792c8",
                          "$$7n_86837d8", "$$7o_8683898", "$$7l_86835c8", "$$7m_8683688",
-                         "$$7j_86832fc", "$$7k_86833b8"}
+                         "$$7j_86832fc", "$$7k_86833b8", "strcat_l", "bool_from_registry"}
                         .issubset(exact), audit)
 
 
