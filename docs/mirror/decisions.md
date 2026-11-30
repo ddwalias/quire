@@ -1,11 +1,11 @@
 # Current project decisions
 
-## D36: interim System.Windows.Interactivity package (2026-11-30)
+## D36: System.Windows.Interactivity comes from the Expression.Blend.Sdk package (2026-11-30)
 
-Interim: System.Windows.Interactivity 4.0.0.0 package stands in for 4.5.0.0; replace by a mirrored project if the version ever matters.
-Quire uses NuGet `System.Windows.Interactivity.WPF` 2.0.20525.0. The original MathcadPrime reference has public key token
-`31bf3856ad364e35`; the package carries the same token, and the Release IL gate compares method IL and referenced names,
-not AssemblyRef versions.
+Quire uses NuGet `Expression.Blend.Sdk` 1.0.2 (`lib/net45/System.Windows.Interactivity.dll`). Its DLL is byte-identical to the one
+in the Mathcad install (assembly version 4.5.0.0, file version 3.0.40218.0, 55,904 bytes, same SHA-256), so the reference matches
+the original's exactly. The earlier stand-in, `System.Windows.Interactivity.WPF` 2.0.20525.0 (assembly 4.0.0.0), had the same public
+API but another build and is not used. Do not reference the install DLL itself (D15).
 
 ## D33: mirror PTC's in-house DevComponents assemblies (2026-11-27)
 
