@@ -36,7 +36,7 @@
 
 - Project state on `main` (29e53f856): Release IL gate PASS, 5127 exact, 111 unfinished.
 - VisualMathRegionNode (24 stubs): constructors, `SetupCommands`, `RefreshView`, the focus handlers and `.cctor` DependencyProperty fields need closure ordinals (`<>c`, `<.ctor>b__N_k`) or static initialization that earlier workers recorded as blocked (see `lane-eqcontrol-visualMathRegion.md`). Not started in this batch.
-- Blocker for ordinal work: `tools/worker-kit/anchors.py`, `layout.py`, `_ref.py` and `ildiff.py` look up the Mathcad reference in the main checkout's `.mirror-cache`, but `tools/reference/reference.py` run from a worktree writes into the worktree's own `.mirror-cache`. The lookup then fails ("no reference file"), so closure ordinals cannot be calibrated from this worktree without a maintainer fix.
+- Reference lookup from worktrees is fixed on main (`_ref.py`). The remaining ordinal blocker: `tools/worker-kit/layout.py` asserts on `IVisualMathRegionNode.Focus` (explicit interface implementation at partial line ~1050; the tsv names it `Ptc.EquationEditor.View.IVisualMathRegionNode.Focus`), so the partial cannot be reordered by the tool. `ildiff.py` also picks a same-named private method from another type (`VisualInputScriptableControlNodeBase.HandleLostFocus`), so diffs for same-named members need a manual check.
 - EquationControl placeholders (`Controls.EquationControl.cs`, 6 unmarked placeholders incl. `Clone`, `ToggleAlgorithmOption`, `InputControlOnEquationActivated`, `CollectSizes_ForTestsOnly`) and `ComboBoxRow.AllButFirstCell` remain as they were.
 
 ## Remaining (not started)
