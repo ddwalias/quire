@@ -79,7 +79,7 @@
   </Target>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <ForcedUsingFiles>$(QuireEngutilsMgdPath);$(QuireMirrorPath);$(QuireEngineUtlPath);$(QuireEnginePath);$(McdepmanRef);$(MplrunRef);$(QuireMslispPath);%(ForcedUsingFiles)</ForcedUsingFiles>
+      <ForcedUsingFiles>$(QuireEngutilsMgdPath);$(QuireMirrorPath);$(QuireEngineUtlPath);$(QuireEnginePath);$(QuireMcdepmanPath);$(McdepmanRef);$(MplrunRef);$(QuireMslispPath);%(ForcedUsingFiles)</ForcedUsingFiles>
     </ClCompile>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
