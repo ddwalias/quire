@@ -157,8 +157,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveSpaceCommandWithSideEffects, Ptc.Controls.Worksheet")]
     private partial class RemoveSpaceCommandWithSideEffects : global::Quire.Controls.Worksheet.WorksheetViewModel.RemoveSpaceCommand, global::Quire.Undo.IUndoableCommandWithSideEffects, global::Quire.Undo.IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        public RemoveSpaceCommandWithSideEffects(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, int numberOfLines, global::Quire.Direction direction, global::System.Nullable<global::System.Windows.Point> referencePoint = default) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(int), default(global::Quire.Direction)) { }
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+MoveItemsCommand, Ptc.Controls.Worksheet")]

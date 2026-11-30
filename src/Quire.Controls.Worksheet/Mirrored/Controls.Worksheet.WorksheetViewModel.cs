@@ -4908,4 +4908,12 @@ internal partial class RemoveItemCommand
             }
         }
     }
+
+    private partial class RemoveSpaceCommandWithSideEffects
+    {
+        public RemoveSpaceCommandWithSideEffects(IWorksheetViewModel viewModel, int numberOfLines, Direction direction, Point? referencePoint = null)
+            : base(viewModel, numberOfLines, direction, referencePoint)
+        {
+        }
+    }
 }
