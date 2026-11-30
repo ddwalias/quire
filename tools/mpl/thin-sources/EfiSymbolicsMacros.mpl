@@ -102,7 +102,10 @@ $$7u_8683e08 a b = tail MplMacro.slist (new Mpl.Run.Cons (new MplSexpr.Tok (new 
 process_alts alts environment = let saved_alts = alts in tail MplMacro.foldrs (Mpl.Run.Function.closure $$7r_8683bc82 saved_alts 3) Mpl.Run.Nul.singleton environment
 $$7r_8683bc8 a b c = case c of MplSexpr.Nul -> b | _ -> tail MplMacro.slist (new Mpl.Run.Cons (a, new Mpl.Run.Cons (b, new Mpl.Run.Cons (c, null))))
 $$7s_8683c88 unused alternatives = case alternatives of MplSexpr.Cons(_, rest) -> tail EfiSymbolicsMacros.process_alts (new MplSexpr.Tok (new MplSexpr.Sym("lAlt"), 0)) rest | _ -> match_failure
-process_monadic a b = null
+process_monadic expressions environment =
+ let savedExpressions : object = expressions in
+ let setClosure : object = Mpl.Run.Function.closure $process_set_86792c84 savedExpressions 3 in
+ tail MplMacro.foldrs (Mpl.Run.Function.closure $$7p_86839e85 setClosure 3) Mpl.Run.Nul.singleton environment
 $process_set_86792c8 a b c = null
 $$7p_86839e8 a b c = null
 $$7q_8683b08 unused expressions = case expressions of MplSexpr.Cons(_, rest) -> tail EfiSymbolicsMacros.process_monadic (new MplSexpr.Tok (new MplSexpr.Sym("lBind"), 0)) rest | _ -> match_failure
