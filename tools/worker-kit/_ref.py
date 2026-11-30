@@ -19,14 +19,21 @@ def main_checkout():
 
 
 def reference(type_name, asm, ext):
-    """Path of <type>.<ext> (ext: cs, il or members.tsv) in the cache, running reference.py first if it is missing."""
-    cache = os.path.join(main_checkout(), '.mirror-cache', asm)
-    pattern = os.path.join(cache, '*', f'{type_name}.{ext}')
-    hits = glob.glob(pattern)
+    """Path of <type>.<ext> (ext: cs, il or members.tsv) in the cache, running reference.py first if it is missing.
+
+    reference.py writes into the cache of the checkout it runs from, so a worktree generates into its own cache while
+    older references may already sit in the main checkout's: look in both."""
+    caches = dict.fromkeys(os.path.join(root, '.mirror-cache', asm) for root in (main_checkout(), REPO))
+
+    def find():
+        return [hit for cache in caches for hit in glob.glob(os.path.join(cache, '*', f'{type_name}.{ext}'))]
+
+    hits = find()
     if not hits:
+        env = dict(os.environ, PYTHONUTF8='1')
         subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'reference', 'reference.py'), type_name,
-                        '--assembly', asm, '--il'], check=True, stdout=subprocess.DEVNULL)
-        hits = glob.glob(pattern)
+                        '--assembly', asm, '--il'], check=True, stdout=subprocess.DEVNULL, env=env)
+        hits = find()
     if not hits:
         sys.exit(f'no reference file for {type_name} ({ext}) in {asm}')
     return max(hits, key=os.path.getmtime)
