@@ -691,19 +691,19 @@ internal partial class TraceModel
         get
         {
             ClearNodeHandleMapper();
-            string text = GetxyplotScalingRl(AxesIndex.Range);
-            string text2 = GetxyplotScalingRl(AxesIndex.Result);
+            string rangeScaling = GetxyplotScalingRl(AxesIndex.Range);
+            string resultScaling = GetxyplotScalingRl(AxesIndex.Result);
             string expRl = GetExpRl(AxesIndex.Range);
             string expRl2 = GetExpRl(AxesIndex.Result);
             Interval parameterRange = GetParameterRange();
             bool hasEquations = _equations[0] != null && _equations[1] != null;
-            string text3 = PlotType == PlotType.XY ? "xyplot2" : "polar_plot";
+            string plotFunction = PlotType == PlotType.XY ? "xyplot2" : "polar_plot";
             if (!hasEquations)
             {
                 return "-PLACEHOLDER";
             }
             CultureInfo invariantCulture = CultureInfo.InvariantCulture;
-            return string.Format(invariantCulture, "(eval (numeric ({0} {1} {2} {3} {4} (op_scale {5} {3}) (op_scale {6} {3}) {7})))", text3, expRl, expRl2, text, text2, parameterRange.Lower, parameterRange.Upper, NumberOfPoints - 1);
+            return string.Format(invariantCulture, "(eval (numeric ({0} {1} {2} {3} {4} (op_scale {5} {3}) (op_scale {6} {3}) {7})))", plotFunction, expRl, expRl2, rangeScaling, resultScaling, parameterRange.Lower, parameterRange.Upper, NumberOfPoints - 1);
         }
     }
 
