@@ -457,6 +457,11 @@ def compare(before, after, types=(), methods=(), everything=False):
         if len(rows) == 1 and (rows[0].get('exact_match') is True
                                or removed.get('exact_match') is not True and removed.get('declaration_only') is True):
             continue
+        # A declaration an interim C# host wrote for a type of a C++/CLI assembly that is now built from its own mixed-mode
+        # project: the native type provides it, and a declaration has no body to regress.
+        if removed.get('declaration_only') is True and removed.get('exact_match') is not True                 and any(row.get('mixed_mode') is True and (row.get('original') or {}).get('assembly') == (removed.get('original') or {}).get('assembly') is not None
+                        for row in new.values()):
+            continue
         failures.append({'method': key, 'reason': 'method removed'})
     # A Mathcad member without a Quire member is unfinished, like a stub: only a completeness audit fails on it.
     absent = after.get('missing')

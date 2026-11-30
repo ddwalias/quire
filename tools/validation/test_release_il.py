@@ -169,6 +169,13 @@ class ReleaseIlAcceptanceTests(unittest.TestCase):
         self.assertFalse(compare(inventory(removed), inventory(other))['passed'])
         self.assertFalse(compare(inventory(removed), inventory(dict(embedded, original={'assembly': 'automationmgd'})))['passed'])
 
+    def test_a_removed_declaration_is_provided_by_the_mixed_mode_project_of_its_assembly(self):
+        removed = dict(method('Start', exact=None, original={'assembly': 'mcdepman', 'token': 1}, declaration_only=True), id='H::T::Start')
+        native = dict(method('Other', original={'assembly': 'mcdepman', 'token': 2}), id='N::T::Other', project='N', mixed_mode=True)
+        self.assertTrue(compare(inventory(removed), inventory(native))['passed'])
+        self.assertFalse(compare(inventory(removed), inventory(dict(native, mixed_mode=False)))['passed'])
+        self.assertFalse(compare(inventory(dict(removed, declaration_only=False, exact_match=True)), inventory(native))['passed'])
+
     def test_declaration_keeps_its_original_when_its_signature_renames_an_embedded_type(self):
         original = {'assembly': 'automationmgd', 'sha256': 'hash', 'token': 7}
         removed = dict(method('SetValue', exact=None, original=original, declaration_only=True), id='P::T::SetValue(Quire.IValue)',
