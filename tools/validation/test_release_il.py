@@ -1134,9 +1134,9 @@ class CheckTests(unittest.TestCase):
         self.assertFalse(self.check(projects=['P', 'Q'])['base_cached'])  # Q was never scanned: build both
         self.assertEqual(self.scanned[scans], ['P', 'Q'])
         self.assertTrue(self.check(projects=['Q', 'P', 'R'])['base_cached'])
-        # The assembled inventory is what one scan of these projects in this order writes.
+        # The assembled inventory is what one scan writes: the gate scans the base's projects sorted.
         base = json.loads((self.repo.root / '.mirror-cache' / f'r{self.runs}' / 'base-inventory.json').read_text())
-        self.assertEqual([m['id'] for m in base['methods']], ['Q::T::M', 'P::T::M', 'R::T::M'])
+        self.assertEqual([m['id'] for m in base['methods']], ['P::T::M', 'Q::T::M', 'R::T::M'])
 
     def test_rows_are_reused_whether_or_not_their_references_were_scanned_with_them(self):
         """MethodAudit binds a reference alike whether or not it audits it, so the scanned set is not keyed."""
@@ -1185,6 +1185,7 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(self.check()['base_cached'])
         changed = self.repo.root / 'release_il_changed.py'
         changed.write_bytes(Path(release_il.__file__).read_bytes() + b'# another recipe\n')
+        (changed.parent / 'layout.py').write_bytes(Path(release_il.__file__).with_name('layout.py').read_bytes())
         with mock.patch.object(release_il, '__file__', str(changed)):
             self.assertFalse(self.check()['base_cached'])
             self.assertTrue(self.check()['base_cached'])
