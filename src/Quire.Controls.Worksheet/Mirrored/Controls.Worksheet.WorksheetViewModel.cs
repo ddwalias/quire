@@ -3452,8 +3452,19 @@ private void HandleItemSizeChanged(IWhiteboardItem item, Size oldSize, Size newS
         SetEqResizable(item);
     }
 
- [global::Quire.Mirror.MirrorStub]
-private void SetEqResizable(global::Quire.Controls.Core.IWhiteboardItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private void SetEqResizable(IWhiteboardItem item)
+{
+    IEquationControl equation = item as IEquationControl;
+    if (equation != null)
+    {
+        Action action = () =>
+        {
+            WhiteboardDependencyProperties.SetShowResizeIndicator(equation as DependencyObject, equation.IsShrunk);
+            WhiteboardDependencyProperties.SetUserResizable(equation as DependencyObject, equation.IsResizable);
+        };
+        equation.ExecuteOnRootLoaded(action);
+    }
+}
 
 private void RemoveItemAndSetInsertionPoint(IWhiteboardItem item, Direction deleteDirection)
     {
