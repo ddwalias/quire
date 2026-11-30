@@ -63,6 +63,7 @@
     <QuireEngineUtlPath Condition="'$(QuireEngineUtlPath)' == ''">$(QuireDependenciesOutDir)Quire.Engine.Utl.dll</QuireEngineUtlPath>
     <QuireMcdepmanPath Condition="'$(QuireMcdepmanPath)' == ''">$(QuireDependenciesOutDir)Quire.Mcdepman.dll</QuireMcdepmanPath>
     <QuireMslispPath Condition="'$(QuireMslispPath)' == ''">$(QuireDependenciesOutDir)Quire.Mslisp.dll</QuireMslispPath>
+    <QuireMccore12Path Condition="'$(QuireMccore12Path)' == ''">$(QuireDependenciesOutDir)Quire.Mccore12.dll</QuireMccore12Path>
     <QuireEngutilsMgdPath Condition="'$(QuireEngutilsMgdPath)' == ''">$(QuireDependenciesOutDir)Quire.EngutilsMgd.dll</QuireEngutilsMgdPath>
     <MathcadInstallDir Condition="'$(MathcadInstallDir)' == '' and '$(MATHCAD_DIR)' != ''">$(MATHCAD_DIR)\</MathcadInstallDir>
     <MathcadInstallDir Condition="'$(MathcadInstallDir)' == ''">C:\Program Files\PTC\Mathcad Prime 12.0.1.0\</MathcadInstallDir>
@@ -79,7 +80,7 @@
   </Target>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <ForcedUsingFiles>$(QuireEngutilsMgdPath);$(QuireMirrorPath);$(QuireEngineUtlPath);$(QuireEnginePath);$(QuireMcdepmanPath);$(McdepmanRef);$(MplrunRef);$(QuireMslispPath);%(ForcedUsingFiles)</ForcedUsingFiles>
+      <ForcedUsingFiles>$(QuireEngutilsMgdPath);$(QuireMirrorPath);$(QuireEngineUtlPath);$(QuireEnginePath);$(QuireMcdepmanPath);$(McdepmanRef);$(MplrunRef);$(QuireMslispPath);$(QuireMccore12Path);%(ForcedUsingFiles)</ForcedUsingFiles>
     </ClCompile>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

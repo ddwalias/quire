@@ -64,7 +64,7 @@
     <QuireMplPath Condition="'$(QuireMplPath)' == ''">$(QuireDependenciesOutDir)Quire.Mpl.dll</QuireMplPath>
     <QuireEngutilsMgdPath Condition="'$(QuireEngutilsMgdPath)' == ''">$(QuireDependenciesOutDir)Quire.EngutilsMgd.dll</QuireEngutilsMgdPath>
     <QuireMccore12Path Condition="'$(QuireMccore12Path)' == ''">$(QuireDependenciesOutDir)Quire.Mccore12.dll</QuireMccore12Path>
-    <QuireEngineNativePath Condition="'$(QuireEngineNativePath)' == ''">$(QuireDependenciesOutDir)Quire.Engine.Native.dll</QuireEngineNativePath>
+    <QuireMcfront12Path Condition="'$(QuireMcfront12Path)' == ''">$(QuireDependenciesOutDir)Quire.Mcfront12.dll</QuireMcfront12Path>
   </PropertyGroup>
   <Target Name="BuildQuireMirrorReference" BeforeTargets="ClCompile" Condition="'$(Configuration)|$(Platform)'=='Release|x64' and '$(_BuildQuireMirrorHere)' == 'true'">
     <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Quire.Mirror\Quire.Mirror.csproj&quot; --configuration Release --output &quot;$(QuireMirrorOutDir.TrimEnd('\'))&quot; --nologo" />
@@ -75,11 +75,11 @@
     <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Quire.Mpl\Quire.Mpl.csproj&quot; --configuration Release --output &quot;$(QuireDependenciesOutDir.TrimEnd('\'))&quot; --nologo" />
     <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Quire.EngutilsMgd\Quire.EngutilsMgd.csproj&quot; --configuration Release --output &quot;$(QuireDependenciesOutDir.TrimEnd('\'))&quot; --nologo" />
     <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Quire.Mccore12\Quire.Mccore12.csproj&quot; --configuration Release --output &quot;$(QuireDependenciesOutDir.TrimEnd('\'))&quot; --nologo" />
-    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Quire.Engine.Native\Quire.Engine.Native.csproj&quot; --configuration Release --output &quot;$(QuireDependenciesOutDir.TrimEnd('\'))&quot; --nologo" />
+    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Quire.Mcfront12\Quire.Mcfront12.csproj&quot; --configuration Release --output &quot;$(QuireDependenciesOutDir.TrimEnd('\'))&quot; --nologo" />
   </Target>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <ForcedUsingFiles>$(QuireMirrorPath);$(QuireEnginePath);$(QuireEngineUtlPath);$(QuireMplPath);$(QuireEngutilsMgdPath);$(QuireMccore12Path);$(QuireEngineNativePath);%(ForcedUsingFiles)</ForcedUsingFiles>
+      <ForcedUsingFiles>$(QuireMirrorPath);$(QuireEnginePath);$(QuireEngineUtlPath);$(QuireMplPath);$(QuireEngutilsMgdPath);$(QuireMccore12Path);$(QuireMcfront12Path);%(ForcedUsingFiles)</ForcedUsingFiles>
     </ClCompile>
   </ItemDefinitionGroup>
   <Target Name="BuildUtlLoggingImportLibrary" BeforeTargets="Link" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">

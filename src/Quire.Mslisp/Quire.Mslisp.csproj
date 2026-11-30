@@ -1,16 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
     <UseIJWHost>true</UseIJWHost>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Quire.Mirror\Quire.Mirror.csproj" />
-    <ProjectReference Include="..\Quire.Engine.Utl\Quire.Engine.Utl.csproj" />
-    <ProjectReference Include="..\Quire.EngutilsMgd\Quire.EngutilsMgd.csproj" />
-    <ProjectReference Include="..\Quire.MspconsMgd\Quire.MspconsMgd.csproj" />
-  </ItemGroup>
 
   <!-- The pinned MSVC 19.51.36246 Build Tools instance (D19). The release gate sets this from vswhere and overrides it. -->
   <PropertyGroup>
@@ -40,4 +35,5 @@
     <!-- The mixed DLL cannot use the portable PDB emitted by the preceding C# reference build. -->
     <Delete Files="$(TargetDir)Quire.Mslisp.pdb" />
   </Target>
+  <Import Project="Generated\Mirror.props" />
 </Project>

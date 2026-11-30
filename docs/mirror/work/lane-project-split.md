@@ -89,7 +89,7 @@ One project per original assembly, in the D20 target name. File counts are curre
 1. `Quire.Mpl.Modules`: 15 Mpl assemblies, sorted by dependency leaves and then file count.
 2. `Quire.Efi`: Mpl, C++/CLI, and C# assemblies, sorted by dependency leaves and then file count.
 3. `Quire.Mcd`: Mpl assemblies, sorted by dependency leaves and then file count.
-4. `Quire.Engine.Native`: move the remaining C++/CLI stand-ins into their already named D20 projects; retain the support project only if code with no Mathcad counterpart remains.
+4. `Quire.Engine.Native`: split its five remaining C++/CLI assemblies into their D20 projects; the consolidated project is removed.
 
 Every Mpl module also depends on the Mpl compiler chain (`Quire.Mpl.Emit`, `Quire.Mpl`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, and `Quire.Native.Msmpl`). Mpl source build integration and C++/CLI `.vcxproj` source migration follow later; interim projects are marked in `assembly-map.json` as required by [D-interim-split](../decisions.md).
 
@@ -98,4 +98,11 @@ Every Mpl module also depends on the Mpl compiler chain (`Quire.Mpl.Emit`, `Quir
 - Owner: `task_f41d3eea1cba`; branch `feature/codex-split`.
 - Members: 15 Mpl assemblies; 82 generated source files moved into one project per assembly.
 - Release IL: PASS, candidate judge; [report](../../../.mirror-cache/release-il-add2dca7b6f3/release-il.json). No exact methods changed verdict; 530 generated stubs and 119 unpaired source members remain unfinished.
-- Remaining mismatches: none. Remaining work: split `Quire.Efi`, `Quire.Mcd`, then the C++/CLI stand-ins in `Quire.Engine.Native`.
+- Remaining mismatches: none. The Efi and Mcd split commits are on `origin/main`; the Engine.Native split is ready on `feature/split-engine-native`.
+
+## Checkpoint: Engine.Native
+
+- Owner: `task_145ae57822aa`; branch `feature/split-engine-native`.
+- Members: five C++/CLI assemblies; 235 generated source files moved. Mixed-mode Release targets remain enabled with C# reference assemblies for project consumers.
+- Release IL: PASS, 1,516 checked, no failures or verdict changes; [report](../../../.mirror-cache/release-il-5597befe02ee/release-il.json).
+- Mpl follow-up: all 14 requested interim hosts ran; 0 methods checked, 646 unverified; [report](../../../.mirror-cache/release-il-b504d9492b78/release-il.json).

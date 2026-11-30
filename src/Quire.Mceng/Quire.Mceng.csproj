@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
     <UseIJWHost>true</UseIJWHost>
   </PropertyGroup>
 
@@ -12,7 +12,8 @@
     <ProjectReference Include="..\Quire.Mpl\Quire.Mpl.csproj" />
     <ProjectReference Include="..\Quire.EngutilsMgd\Quire.EngutilsMgd.csproj" />
     <ProjectReference Include="..\Quire.Mccore12\Quire.Mccore12.csproj" />
-    <ProjectReference Include="..\Quire.Engine.Native\Quire.Engine.Native.csproj" />
+    <ProjectReference Include="..\Quire.Mcfront12\Quire.Mcfront12.csproj" />
+    <ProjectReference Include="..\Quire.Mslisp\Quire.Mslisp.csproj" />
   </ItemGroup>
 
   <!-- The pinned MSVC 19.51.36246 Build Tools instance (D19). The release gate sets this from vswhere and overrides it. -->
@@ -35,7 +36,7 @@
       <_QuireMplReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Mpl'" />
       <_QuireEngutilsMgdReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.EngutilsMgd'" />
       <_QuireMccore12Reference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Mccore12'" />
-      <_QuireEngineNativeReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Engine.Native'" />
+      <_QuireMcfront12Reference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Mcfront12'" />
     </ItemGroup>
     <Error Condition="'@(_QuireMirrorReference)' == ''" Text="Quire.Mirror.dll is not among this project's references; the mixed-mode build cannot find it." />
     <Error Condition="'@(_QuireEngineReference)' == ''" Text="Quire.Engine.dll is not among this project's references." />
@@ -43,9 +44,9 @@
     <Error Condition="'@(_QuireMplReference)' == ''" Text="Quire.Mpl.dll is not among this project's references." />
     <Error Condition="'@(_QuireEngutilsMgdReference)' == ''" Text="Quire.EngutilsMgd.dll is not among this project's references." />
     <Error Condition="'@(_QuireMccore12Reference)' == ''" Text="Quire.Mccore12.dll is not among this project's references." />
-    <Error Condition="'@(_QuireEngineNativeReference)' == ''" Text="Quire.Engine.Native.dll is not among this project's references." />
+    <Error Condition="'@(_QuireMcfront12Reference)' == ''" Text="Quire.Mcfront12.dll is not among this project's references." />
     <!-- Rebuild, not an incremental build: an up-to-date vcxproj would leave the C# DLL copied into bin above in place. -->
-    <Exec Command="&quot;$(QuireMsvcInstallDir)MSBuild\Current\Bin\amd64\MSBuild.exe&quot; &quot;$(MSBuildProjectDirectory)\MixedMode\Quire.Mceng.vcxproj&quot; /t:Rebuild /m /p:Configuration=Release /p:Platform=x64 /p:AssemblyOutDir=&quot;$(TargetDir.TrimEnd('\'))&quot; /p:QuireMirrorPath=&quot;@(_QuireMirrorReference->'%(FullPath)')&quot; /p:QuireEnginePath=&quot;@(_QuireEngineReference->'%(FullPath)')&quot; /p:QuireEngineUtlPath=&quot;@(_QuireEngineUtlReference->'%(FullPath)')&quot; /p:QuireMplPath=&quot;@(_QuireMplReference->'%(FullPath)')&quot; /p:QuireEngutilsMgdPath=&quot;@(_QuireEngutilsMgdReference->'%(FullPath)')&quot; /p:QuireMccore12Path=&quot;@(_QuireMccore12Reference->'%(FullPath)')&quot; /p:QuireEngineNativePath=&quot;@(_QuireEngineNativeReference->'%(FullPath)')&quot; /v:minimal" />
+    <Exec Command="&quot;$(QuireMsvcInstallDir)MSBuild\Current\Bin\amd64\MSBuild.exe&quot; &quot;$(MSBuildProjectDirectory)\MixedMode\Quire.Mceng.vcxproj&quot; /t:Rebuild /m /p:Configuration=Release /p:Platform=x64 /p:AssemblyOutDir=&quot;$(TargetDir.TrimEnd('\'))&quot; /p:QuireMirrorPath=&quot;@(_QuireMirrorReference->'%(FullPath)')&quot; /p:QuireEnginePath=&quot;@(_QuireEngineReference->'%(FullPath)')&quot; /p:QuireEngineUtlPath=&quot;@(_QuireEngineUtlReference->'%(FullPath)')&quot; /p:QuireMplPath=&quot;@(_QuireMplReference->'%(FullPath)')&quot; /p:QuireEngutilsMgdPath=&quot;@(_QuireEngutilsMgdReference->'%(FullPath)')&quot; /p:QuireMccore12Path=&quot;$(MSBuildProjectDirectory)\..\Quire.Mccore12\obj\$(Configuration)\net10.0-windows\ref\Quire.Mccore12.dll&quot; /p:QuireMcfront12Path=&quot;$(MSBuildProjectDirectory)\..\Quire.Mcfront12\obj\$(Configuration)\net10.0-windows\ref\Quire.Mcfront12.dll&quot; /v:minimal" />
     <!-- The mixed DLL cannot use the portable PDB emitted by the preceding C# reference build. -->
     <Delete Files="$(TargetDir)Quire.Mceng.pdb" />
   </Target>

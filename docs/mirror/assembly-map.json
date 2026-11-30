@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-29T16:46:56+00:00",
-  "revision": "c6e3c5fc2b5d7955e398871b5bfb8af35089c799",
+  "generated_at": "2026-11-30T18:20:11+00:00",
+  "revision": "9f9a865d68e17fe0c58c71f5b3f9949d2b041f30",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -73,6 +73,7 @@
       "interim": null,
       "project_references": [
         "Quire.AutomationPrivate",
+        "Quire.EfiSymbolicsEmitter",
         "Quire.Interop.Mathcad",
         "Quire.Mpl",
         "Quire.Utils"
@@ -95,7 +96,16 @@
       "scope": "active / mixed",
       "stub_bodies": 0,
       "status": "unconfirmed",
-      "audit": null,
+      "audit": {
+        "exact": 241,
+        "declarations": 99,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 0,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 0,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.Automation.Native",
         "Quire.Calculation",
@@ -195,7 +205,7 @@
       "dependencies": [],
       "tiers": {},
       "scope": "deferred / out of scope",
-      "stub_bodies": 11,
+      "stub_bodies": 2,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -259,7 +269,7 @@
       ],
       "tiers": {},
       "scope": "deferred / out of scope",
-      "stub_bodies": 223,
+      "stub_bodies": 92,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -295,10 +305,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiAffine",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -316,9 +331,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -335,10 +359,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiBessel",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -356,9 +385,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -565,8 +603,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
@@ -587,10 +625,16 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiCalculus",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EficalculusImpl",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EficalculusImpl",
         "Quire.Mpl",
@@ -609,9 +653,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 18,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 19,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 20,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -822,8 +875,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiCalculus",
@@ -851,10 +904,19 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiCore",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EficoreImpl",
+        "Quire.Hashtable",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EficoreImpl",
         "Quire.Hashtable",
@@ -876,9 +938,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 29,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 30,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 32,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiMatrix",
         "Quire.McdDynamicEfi"
@@ -1087,8 +1158,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiCore",
@@ -1122,10 +1193,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiData",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -1143,9 +1219,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -1364,8 +1449,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfisixsigmaImpl",
@@ -1386,10 +1471,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiDebug",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -1407,9 +1497,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 5,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 6,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 7,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdDynamicEfi"
       ],
@@ -1617,8 +1716,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
@@ -1641,10 +1740,18 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiDiffEQ",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfidiffeqImpl",
+        "Quire.EfimatrixImpl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfidiffeqImpl",
         "Quire.EfimatrixImpl",
@@ -1665,9 +1772,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 3,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 4,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 15,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdDynamicEfi"
       ],
@@ -1883,8 +1999,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiDiffEQ",
@@ -1905,10 +2021,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiFinance",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -1926,9 +2047,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -2137,8 +2267,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
@@ -2159,10 +2289,16 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiFitting",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfifittingImpl",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfifittingImpl",
         "Quire.Mpl",
@@ -2181,9 +2317,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 2,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 3,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 4,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -2398,8 +2543,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiFitting",
@@ -2424,10 +2569,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiFourier",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -2445,9 +2595,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -2658,8 +2817,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiimageImpl",
@@ -2686,10 +2845,18 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiGraphics",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfigraphicsImpl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfigraphicsImpl",
         "Quire.McdRun",
@@ -2710,9 +2877,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 10,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 11,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 18,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdDynamicEfi"
       ],
@@ -2923,8 +3099,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiGraphics",
@@ -2947,10 +3123,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiImage",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -2968,9 +3149,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -3184,8 +3374,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfifittingImpl",
@@ -3206,10 +3396,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiIO",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -3227,9 +3422,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -3447,8 +3651,8 @@
         "abstract": 2
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
@@ -3476,10 +3680,13 @@
         "native_imports": []
       },
       "language": "CSharp",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiioCsharp",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EficoreImpl",
+        "Quire.Mpl"
+      ],
       "dependencies": [
         "Quire.EficoreImpl",
         "Quire.Mpl"
@@ -3493,9 +3700,18 @@
         "abstract": 0
       },
       "scope": "active / mixed",
-      "stub_bodies": 2121,
+      "stub_bodies": 15,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 87,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 17,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 17,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiioImpl"
       ],
@@ -3518,10 +3734,19 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiMatrix",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfiCore",
+        "Quire.EficoreImpl",
+        "Quire.EfimatrixImpl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfiCore",
         "Quire.EficoreImpl",
@@ -3543,9 +3768,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 11,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 12,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 18,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiPlot",
         "Quire.EfiplotImpl",
@@ -3762,8 +3996,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiDiffEQ",
@@ -3800,10 +4034,18 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiPlot",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfiMatrix",
+        "Quire.EfiplotImpl",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfiMatrix",
         "Quire.EfiplotImpl",
@@ -3824,9 +4066,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 6,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 7,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 9,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -3856,10 +4107,17 @@
         "native_imports": []
       },
       "language": "CSharp",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiplotImpl",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfiMatrix",
+        "Quire.EficalculusImpl",
+        "Quire.EficoreImpl",
+        "Quire.EfigraphicsImpl",
+        "Quire.Efiutl",
+        "Quire.Mpl"
+      ],
       "dependencies": [
         "Quire.EfiMatrix",
         "Quire.EficalculusImpl",
@@ -3877,9 +4135,18 @@
         "abstract": 1
       },
       "scope": "active / mixed",
-      "stub_bodies": 2121,
+      "stub_bodies": 48,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 274,
+        "declarations": 5,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 50,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 54,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiPlot",
         "Quire.McdDynamicEfi",
@@ -3900,10 +4167,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSignal",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -3921,9 +4193,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -4141,8 +4422,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
@@ -4162,10 +4443,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSixsigma",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -4183,9 +4469,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -4210,10 +4505,17 @@
         "native_imports": []
       },
       "language": "CSharp",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfisixsigmaImpl",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfidataImpl",
+        "Quire.EfifittingImpl",
+        "Quire.EfimatrixImpl",
+        "Quire.EfistatisticsImpl",
+        "Quire.Efiutl",
+        "Quire.Mpl"
+      ],
       "dependencies": [
         "Quire.EfidataImpl",
         "Quire.EfifittingImpl",
@@ -4231,9 +4533,18 @@
         "abstract": 1
       },
       "scope": "active / mixed",
-      "stub_bodies": 2121,
+      "stub_bodies": 12,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 207,
+        "declarations": 5,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 15,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 16,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdDynamicEfi"
       ],
@@ -4256,10 +4567,19 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSolver",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EficoreImpl",
+        "Quire.EfisolverImpl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EficoreImpl",
         "Quire.EfisolverImpl",
@@ -4281,9 +4601,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 24,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 25,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 28,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -4499,8 +4828,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiSolver"
@@ -4520,10 +4849,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSpecial",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -4541,9 +4875,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -4751,8 +5094,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
@@ -4772,10 +5115,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiStatistics",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -4793,9 +5141,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -5008,8 +5365,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfidataImpl",
@@ -5041,10 +5398,25 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSymbolics",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfiSymbolicsEmitter",
+        "Quire.EfiSymbolicsLabels",
+        "Quire.EfiSymbolicsLexer",
+        "Quire.EfiSymbolicsMap",
+        "Quire.EfiSymbolicsParser",
+        "Quire.EficoreImpl",
+        "Quire.EfisymbolicsImpl",
+        "Quire.Hashtable",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfiSymbolicsEmitter",
         "Quire.EfiSymbolicsLabels",
@@ -5072,9 +5444,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 66,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 67,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 88,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdTranslator"
       ],
@@ -5289,8 +5670,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfiSymbolics",
@@ -5329,10 +5710,26 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSymbolicsEmitter",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfiSymbolicsLabels",
+        "Quire.EfiSymbolicsLexer",
+        "Quire.EfiSymbolicsMacros",
+        "Quire.EfiSymbolicsMap",
+        "Quire.EfiSymbolicsParser",
+        "Quire.EfimatrixImpl",
+        "Quire.EfisymbolicsImpl",
+        "Quire.Engine.Utl",
+        "Quire.Hashtable",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfiSymbolicsLabels",
         "Quire.EfiSymbolicsLexer",
@@ -5361,9 +5758,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 242,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 263,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 416,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.Automationmgd",
         "Quire.EfiSymbolics"
@@ -5387,10 +5793,19 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSymbolicsLabels",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfisymbolicsImpl",
+        "Quire.Engine.Utl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfisymbolicsImpl",
         "Quire.Engine.Utl",
@@ -5412,9 +5827,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 13,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 24,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 30,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiSymbolics",
         "Quire.EfiSymbolicsEmitter",
@@ -5444,10 +5868,22 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSymbolicsLexer",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfiSymbolicsLabels",
+        "Quire.EfiSymbolicsMacros",
+        "Quire.EfiSymbolicsMap",
+        "Quire.EfisymbolicsImpl",
+        "Quire.Engine.Utl",
+        "Quire.Hashtable",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfiSymbolicsLabels",
         "Quire.EfiSymbolicsMacros",
@@ -5472,9 +5908,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 80,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 729,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 1150,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiSymbolics",
         "Quire.EfiSymbolicsEmitter",
@@ -5499,10 +5944,19 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSymbolicsMacros",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfisymbolicsImpl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplMacro",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfisymbolicsImpl",
         "Quire.McdRun",
@@ -5524,9 +5978,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 8,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 9,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 23,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiSymbolicsEmitter",
         "Quire.EfiSymbolicsLexer",
@@ -5552,10 +6015,20 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSymbolicsMap",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfiSymbolicsLabels",
+        "Quire.EfisymbolicsImpl",
+        "Quire.Engine.Utl",
+        "Quire.Hashtable",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfiSymbolicsLabels",
         "Quire.EfisymbolicsImpl",
@@ -5578,9 +6051,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 16,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 19,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 27,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiSymbolics",
         "Quire.EfiSymbolicsEmitter",
@@ -5608,10 +6090,21 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiSymbolicsParser",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfiSymbolicsLabels",
+        "Quire.EfiSymbolicsLexer",
+        "Quire.EfiSymbolicsMacros",
+        "Quire.EfimatrixImpl",
+        "Quire.McdRun",
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.MplPrelude",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.EfiSymbolicsLabels",
         "Quire.EfiSymbolicsLexer",
@@ -5635,9 +6128,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 110,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 167,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 229,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiSymbolics",
         "Quire.EfiSymbolicsEmitter",
@@ -5849,8 +6351,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.EfibesselImpl",
@@ -5892,10 +6394,15 @@
         "native_imports": []
       },
       "language": "Mpl",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiWavelets",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.Mpl.Emit",
+        "Quire.Msclr",
+        "Quire.Msgen"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.Mpl.Emit",
@@ -5913,9 +6420,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -6127,8 +6643,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2121,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
@@ -6401,7 +6917,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 15,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 20,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 23,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiCore",
         "Quire.EfiSymbolics",
@@ -6619,7 +7144,7 @@
         "abstract": 92
       },
       "scope": "active / mixed",
-      "stub_bodies": 122,
+      "stub_bodies": 73,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -6844,7 +7369,7 @@
         "abstract": 23
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 282,
+      "stub_bodies": 189,
       "status": "incomplete",
       "audit": null,
       "dependents": [],
@@ -7062,6 +7587,7 @@
       "split": true,
       "interim": null,
       "project_references": [
+        "Quire.EfisymbolicsImpl",
         "Quire.Engine",
         "Quire.Engine.Utl",
         "Quire.EngutilsMgd",
@@ -7095,9 +7621,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 0,
-      "status": "unconfirmed",
-      "audit": null,
+      "stub_bodies": 80,
+      "status": "incomplete",
+      "audit": {
+        "exact": 104,
+        "declarations": 0,
+        "native_pairs": 6,
+        "toolset_support": 65,
+        "remaining": 0,
+        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
+        "missing_original_methods": 94,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.Mceng",
         "Quire.Mcfront12"
@@ -7215,9 +7750,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 504,
+      "stub_bodies": 106,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 107,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 120,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -7260,9 +7804,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 504,
+      "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -7481,9 +8034,18 @@
         "abstract": 89
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2,
+      "stub_bodies": 255,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 295,
+        "declarations": 87,
+        "native_pairs": 23,
+        "toolset_support": 80,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 227,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.Mccore12",
         "Quire.Mcfront12"
@@ -7532,7 +8094,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 141,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 224,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 265,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiCore",
         "Quire.EfiDiffEQ",
@@ -7600,7 +8171,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 25,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 26,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 27,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdStaticUnitSystemCGS",
         "Quire.McdStaticUnitSystemSI"
@@ -7654,7 +8234,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 11,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 12,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 13,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdUnitSystemCGS"
       ],
@@ -7704,7 +8293,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 10,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 11,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 12,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdUnitSystemMKS"
       ],
@@ -7751,7 +8349,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 2,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 3,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 4,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdUnitSystemNone"
       ],
@@ -7804,7 +8411,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 3,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 4,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 5,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdStaticUnitSystemMKS",
         "Quire.McdStaticUnitSystemUS",
@@ -7856,7 +8472,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 10,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 11,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 12,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdUnitSystemUS"
       ],
@@ -7931,9 +8556,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 504,
+      "stub_bodies": 109,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 110,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 116,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -7982,9 +8616,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 504,
+      "stub_bodies": 10,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 11,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 12,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -8036,9 +8679,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 504,
+      "stub_bodies": 2,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 3,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 4,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -8087,9 +8739,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 504,
+      "stub_bodies": 10,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 11,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 12,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -8147,9 +8808,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 504,
+      "stub_bodies": 10,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 11,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 16,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.McdUnitSystemMKS",
         "Quire.McdUnitSystemUS"
@@ -8204,9 +8874,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 504,
+      "stub_bodies": 3,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 4,
+        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
+        "missing_original_methods": 5,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -8408,7 +9087,9 @@
         "Quire.Engine.Utl",
         "Quire.EngutilsMgd",
         "Quire.Mccore12",
-        "Quire.Mpl"
+        "Quire.Mcfront12",
+        "Quire.Mpl",
+        "Quire.Mslisp"
       ],
       "dependencies": [
         "Quire.Engine",
@@ -8431,7 +9112,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 0,
       "status": "unconfirmed",
-      "audit": null,
+      "audit": {
+        "exact": 154,
+        "declarations": 0,
+        "native_pairs": 41,
+        "toolset_support": 66,
+        "remaining": 0,
+        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
+        "missing_original_methods": 0,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -8637,12 +9327,18 @@
       "split": true,
       "interim": null,
       "project_references": [
+        "Quire.AutomationPrivate",
+        "Quire.Automationmgd",
         "Quire.Engine",
+        "Quire.Engine.Misc",
         "Quire.Engine.Utl",
         "Quire.EngutilsMgd",
+        "Quire.Interop.Mathcad",
+        "Quire.Mccore12",
         "Quire.Mcdepman",
         "Quire.Mpl",
-        "Quire.Mslisp"
+        "Quire.Mslisp",
+        "Quire.MspconsMgd"
       ],
       "dependencies": [
         "Quire.AutomationPrivate",
@@ -8670,9 +9366,18 @@
         "abstract": 5
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 0,
-      "status": "unconfirmed",
-      "audit": null,
+      "stub_bodies": 327,
+      "status": "incomplete",
+      "audit": {
+        "exact": 245,
+        "declarations": 13,
+        "native_pairs": 18,
+        "toolset_support": 66,
+        "remaining": 0,
+        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
+        "missing_original_methods": 299,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.Mceng"
       ],
@@ -8756,7 +9461,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 10,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 12,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfibesselImpl",
         "Quire.EficalculusImpl",
@@ -8920,7 +9634,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b8cd4297871e/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.MplUnitSystemSI"
       ],
@@ -8967,7 +9690,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 29,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 30,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 37,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiSymbolicsMacros"
       ],
@@ -9012,7 +9744,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 123,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 134,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 152,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiCore",
         "Quire.EfiGraphics",
@@ -9075,7 +9816,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 8,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 9,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 10,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -9248,7 +9998,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 32,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 34,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -9296,7 +10055,16 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 0,
+        "declarations": 0,
+        "native_pairs": 0,
+        "toolset_support": 0,
+        "remaining": 2,
+        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
+        "missing_original_methods": 3,
+        "current_revision": false
+      },
       "dependents": [],
       "satellites": []
     },
@@ -9771,9 +10539,18 @@
         "abstract": 8
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 7,
+      "stub_bodies": 398,
       "status": "incomplete",
-      "audit": null,
+      "audit": {
+        "exact": 451,
+        "declarations": 6,
+        "native_pairs": 12,
+        "toolset_support": 65,
+        "remaining": 7,
+        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
+        "missing_original_methods": 312,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.EfiAffine",
         "Quire.EfiBessel",
@@ -10039,9 +10816,18 @@
         "abstract": 29
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 0,
-      "status": "unconfirmed",
-      "audit": null,
+      "stub_bodies": 220,
+      "status": "incomplete",
+      "audit": {
+        "exact": 433,
+        "declarations": 70,
+        "native_pairs": 42,
+        "toolset_support": 67,
+        "remaining": 0,
+        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
+        "missing_original_methods": 0,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.Mceng",
         "Quire.Mcfront12"
@@ -10248,9 +11034,18 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 0,
-      "status": "unconfirmed",
-      "audit": null,
+      "stub_bodies": 20,
+      "status": "incomplete",
+      "audit": {
+        "exact": 107,
+        "declarations": 16,
+        "native_pairs": 6,
+        "toolset_support": 65,
+        "remaining": 0,
+        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
+        "missing_original_methods": 0,
+        "current_revision": false
+      },
       "dependents": [
         "Quire.Mcfront12",
         "Quire.Mslisp"
@@ -10314,7 +11109,7 @@
         "abstract": 7
       },
       "scope": "active / mixed",
-      "stub_bodies": 21,
+      "stub_bodies": 19,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -10735,7 +11530,7 @@
         "abstract": 189
       },
       "scope": "active / mixed",
-      "stub_bodies": 212,
+      "stub_bodies": 104,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -10819,7 +11614,8 @@
         "Quire.Controls.EquationControl",
         "Quire.Controls.Whiteboard",
         "Quire.Core",
-        "Quire.Interop.Mathcad"
+        "Quire.Interop.Mathcad",
+        "Quire.OleInterop"
       ],
       "tiers": {
         "A": 0,
@@ -10830,7 +11626,7 @@
         "abstract": 151
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 6,
+      "stub_bodies": 3,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -10991,7 +11787,7 @@
         "abstract": 596
       },
       "scope": "active / mixed",
-      "stub_bodies": 174,
+      "stub_bodies": 113,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11140,7 +11936,7 @@
         "abstract": 4
       },
       "scope": "active / mixed",
-      "stub_bodies": 29,
+      "stub_bodies": 20,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11333,7 +12129,7 @@
         "abstract": 574
       },
       "scope": "active / mixed",
-      "stub_bodies": 205,
+      "stub_bodies": 176,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11443,7 +12239,8 @@
         "Quire.Controls.Worksheet",
         "Quire.DevComponents.WpfRibbon",
         "Quire.EquationEditor",
-        "Quire.Media3D"
+        "Quire.Media3D",
+        "Quire.OleInterop"
       ],
       "satellites": []
     },
@@ -11577,7 +12374,7 @@
         "abstract": 856
       },
       "scope": "active / mixed",
-      "stub_bodies": 887,
+      "stub_bodies": 543,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11671,6 +12468,209 @@
       "audit": null,
       "dependents": [
         "Quire.Controls.Plots"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.OleInterop",
+      "original": {
+        "name": "Ptc.OleInterop",
+        "file": "Ptc.OleInterop.dll",
+        "mvid": "d01ed4c8-d935-4275-8c9d-e69b96103dd7",
+        "references": [
+          "Microsoft.CSharp",
+          "Microsoft.VisualBasic",
+          "Microsoft.VisualBasic.Core",
+          "Microsoft.Win32.Primitives",
+          "Microsoft.Win32.Registry",
+          "mscorlib",
+          "mscorlib",
+          "netstandard",
+          "Ptc.Core",
+          "System",
+          "System.AppContext",
+          "System.Buffers",
+          "System.Collections",
+          "System.Collections.Concurrent",
+          "System.Collections.Immutable",
+          "System.Collections.NonGeneric",
+          "System.Collections.Specialized",
+          "System.ComponentModel",
+          "System.ComponentModel.Annotations",
+          "System.ComponentModel.DataAnnotations",
+          "System.ComponentModel.EventBasedAsync",
+          "System.ComponentModel.Primitives",
+          "System.ComponentModel.TypeConverter",
+          "System.Configuration",
+          "System.Console",
+          "System.Core",
+          "System.Data",
+          "System.Data.Common",
+          "System.Data.DataSetExtensions",
+          "System.Diagnostics.Contracts",
+          "System.Diagnostics.Debug",
+          "System.Diagnostics.DiagnosticSource",
+          "System.Diagnostics.FileVersionInfo",
+          "System.Diagnostics.Process",
+          "System.Diagnostics.StackTrace",
+          "System.Diagnostics.TextWriterTraceListener",
+          "System.Diagnostics.Tools",
+          "System.Diagnostics.TraceSource",
+          "System.Diagnostics.Tracing",
+          "System.Drawing",
+          "System.Drawing.Primitives",
+          "System.Dynamic.Runtime",
+          "System.Formats.Asn1",
+          "System.Formats.Tar",
+          "System.Globalization",
+          "System.Globalization.Calendars",
+          "System.Globalization.Extensions",
+          "System.IO",
+          "System.IO.Compression",
+          "System.IO.Compression.Brotli",
+          "System.IO.Compression.FileSystem",
+          "System.IO.Compression.ZipFile",
+          "System.IO.FileSystem",
+          "System.IO.FileSystem.AccessControl",
+          "System.IO.FileSystem.DriveInfo",
+          "System.IO.FileSystem.Primitives",
+          "System.IO.FileSystem.Watcher",
+          "System.IO.IsolatedStorage",
+          "System.IO.MemoryMappedFiles",
+          "System.IO.Pipelines",
+          "System.IO.Pipes",
+          "System.IO.Pipes.AccessControl",
+          "System.IO.UnmanagedMemoryStream",
+          "System.Linq",
+          "System.Linq.AsyncEnumerable",
+          "System.Linq.Expressions",
+          "System.Linq.Parallel",
+          "System.Linq.Queryable",
+          "System.Memory",
+          "System.Net",
+          "System.Net.Http",
+          "System.Net.Http.Json",
+          "System.Net.HttpListener",
+          "System.Net.Mail",
+          "System.Net.NameResolution",
+          "System.Net.NetworkInformation",
+          "System.Net.Ping",
+          "System.Net.Primitives",
+          "System.Net.Quic",
+          "System.Net.Requests",
+          "System.Net.Security",
+          "System.Net.ServerSentEvents",
+          "System.Net.ServicePoint",
+          "System.Net.Sockets",
+          "System.Net.WebClient",
+          "System.Net.WebHeaderCollection",
+          "System.Net.WebProxy",
+          "System.Net.WebSockets",
+          "System.Net.WebSockets.Client",
+          "System.Numerics",
+          "System.Numerics.Vectors",
+          "System.ObjectModel",
+          "System.Reflection",
+          "System.Reflection.DispatchProxy",
+          "System.Reflection.Emit",
+          "System.Reflection.Emit.ILGeneration",
+          "System.Reflection.Emit.Lightweight",
+          "System.Reflection.Extensions",
+          "System.Reflection.Metadata",
+          "System.Reflection.Primitives",
+          "System.Reflection.TypeExtensions",
+          "System.Resources.Reader",
+          "System.Resources.ResourceManager",
+          "System.Resources.Writer",
+          "System.Runtime",
+          "System.Runtime.CompilerServices.Unsafe",
+          "System.Runtime.CompilerServices.VisualC",
+          "System.Runtime.Extensions",
+          "System.Runtime.Handles",
+          "System.Runtime.InteropServices",
+          "System.Runtime.InteropServices.JavaScript",
+          "System.Runtime.InteropServices.RuntimeInformation",
+          "System.Runtime.Intrinsics",
+          "System.Runtime.Loader",
+          "System.Runtime.Numerics",
+          "System.Runtime.Serialization",
+          "System.Runtime.Serialization.Formatters",
+          "System.Runtime.Serialization.Json",
+          "System.Runtime.Serialization.Primitives",
+          "System.Runtime.Serialization.Xml",
+          "System.Security",
+          "System.Security.AccessControl",
+          "System.Security.Claims",
+          "System.Security.Cryptography",
+          "System.Security.Cryptography.Algorithms",
+          "System.Security.Cryptography.Cng",
+          "System.Security.Cryptography.Csp",
+          "System.Security.Cryptography.Encoding",
+          "System.Security.Cryptography.OpenSsl",
+          "System.Security.Cryptography.Primitives",
+          "System.Security.Cryptography.X509Certificates",
+          "System.Security.Principal",
+          "System.Security.Principal.Windows",
+          "System.Security.SecureString",
+          "System.ServiceModel.Web",
+          "System.ServiceProcess",
+          "System.Text.Encoding",
+          "System.Text.Encoding.CodePages",
+          "System.Text.Encoding.Extensions",
+          "System.Text.Encodings.Web",
+          "System.Text.Json",
+          "System.Text.RegularExpressions",
+          "System.Threading",
+          "System.Threading.AccessControl",
+          "System.Threading.Channels",
+          "System.Threading.Overlapped",
+          "System.Threading.Tasks",
+          "System.Threading.Tasks.Dataflow",
+          "System.Threading.Tasks.Extensions",
+          "System.Threading.Tasks.Parallel",
+          "System.Threading.Thread",
+          "System.Threading.ThreadPool",
+          "System.Threading.Timer",
+          "System.Transactions",
+          "System.Transactions.Local",
+          "System.ValueTuple",
+          "System.Web",
+          "System.Web.HttpUtility",
+          "System.Windows",
+          "System.Xml",
+          "System.Xml.Linq",
+          "System.Xml.ReaderWriter",
+          "System.Xml.Serialization",
+          "System.Xml.XDocument",
+          "System.Xml.XmlDocument",
+          "System.Xml.XmlSerializer",
+          "System.Xml.XPath",
+          "System.Xml.XPath.XDocument",
+          "WindowsBase",
+          "WindowsBase"
+        ],
+        "native_imports": [
+          "vcruntime140",
+          "coretools_sh",
+          "msvcp140",
+          "Ijwhost"
+        ]
+      },
+      "language": "CppCli",
+      "host": "Quire.OleInterop",
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Core"
+      ],
+      "tiers": {},
+      "scope": "deferred / out of scope",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
+      "audit": null,
+      "dependents": [
+        "Quire.Controls.ExcelComponent"
       ],
       "satellites": []
     },
@@ -12415,62 +13415,6 @@
         "Quire.Native.Msprolog"
       ],
       "satellites": []
-    },
-    {
-      "name": "Quire.Ptc.OleInterop",
-      "original": {
-        "name": "Ptc.OleInterop",
-        "file": "Ptc.OleInterop.dll",
-        "mvid": "d01ed4c8-d935-4275-8c9d-e69b96103dd7",
-        "references": [
-          "Ptc.Core",
-          "System.AppContext",
-          "System.Buffers",
-          "System.Collections",
-          "System.ComponentModel.Primitives",
-          "System.Runtime",
-          "System.Runtime.Extensions",
-          "System.Runtime.InteropServices",
-          "System.Runtime.CompilerServices.VisualC"
-        ],
-        "native_imports": []
-      },
-      "language": "CppCli",
-      "host": "Quire.Ptc.OleInterop",
-      "split": true,
-      "project_references": [
-        "Quire.Core",
-        "Quire.Mirror"
-      ],
-      "dependencies": [
-        "Quire.Core",
-        "Quire.Mirror"
-      ],
-      "tiers": {
-        "A": 0,
-        "A2": 0,
-        "B": 0,
-        "C": 0,
-        "D": 7,
-        "abstract": 0
-      },
-      "scope": "in scope",
-      "stub_bodies": 0,
-      "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 7,
-        "report": null,
-        "missing_original_methods": 0,
-        "current_revision": false
-      },
-      "dependents": [
-        "Quire.Controls.ExcelComponent"
-      ],
-      "satellites": []
     }
   ],
   "not_mirrored": [
@@ -12918,7 +13862,9 @@
       "file": "coretools_sh.dll",
       "kind": "native",
       "treatment": "deferred: PTC Creo platform (D5)",
-      "used_by": [],
+      "used_by": [
+        "Quire.OleInterop"
+      ],
       "satellites": []
     },
     {
@@ -13000,7 +13946,8 @@
         "Quire.Msclr",
         "Quire.Msgen",
         "Quire.Mslisp",
-        "Quire.MspconsMgd"
+        "Quire.MspconsMgd",
+        "Quire.OleInterop"
       ],
       "satellites": []
     },
@@ -13173,7 +14120,8 @@
         "Quire.Native.Msmpl",
         "Quire.Native.Mspcons",
         "Quire.Native.Msprolog",
-        "Quire.Native.Utl"
+        "Quire.Native.Utl",
+        "Quire.OleInterop"
       ],
       "satellites": []
     },
@@ -13200,15 +14148,6 @@
       "treatment": "deferred: licensing (D5)",
       "used_by": [
         "Quire"
-      ],
-      "satellites": []
-    },
-    {
-      "file": "Ptc.OleInterop.dll",
-      "kind": "managed",
-      "treatment": "deferred (D5)",
-      "used_by": [
-        "Quire.Controls.ExcelComponent"
       ],
       "satellites": []
     },
@@ -13374,7 +14313,8 @@
         "Quire.Native.Msmpl",
         "Quire.Native.Mspcons",
         "Quire.Native.Msprolog",
-        "Quire.Native.Utl"
+        "Quire.Native.Utl",
+        "Quire.OleInterop"
       ],
       "satellites": []
     },
@@ -13424,34 +14364,6 @@
       "name": "Quire.Efi",
       "role": "D2 host",
       "hosts": [
-        "EfiAffine",
-        "EfiBessel",
-        "EfiCalculus",
-        "EfiCore",
-        "EfiData",
-        "EfiDebug",
-        "EfiDiffEQ",
-        "EfiFinance",
-        "EfiFitting",
-        "EfiFourier",
-        "EfiGraphics",
-        "EfiIO",
-        "EfiImage",
-        "EfiMatrix",
-        "EfiPlot",
-        "EfiSignal",
-        "EfiSixsigma",
-        "EfiSolver",
-        "EfiSpecial",
-        "EfiStatistics",
-        "EfiSymbolics",
-        "EfiSymbolicsEmitter",
-        "EfiSymbolicsLabels",
-        "EfiSymbolicsLexer",
-        "EfiSymbolicsMacros",
-        "EfiSymbolicsMap",
-        "EfiSymbolicsParser",
-        "EfiWavelets",
         "efibessel_",
         "eficalculus_",
         "eficore_",
@@ -13463,12 +14375,9 @@
         "efifourier_",
         "efigraphics_",
         "efiimage_",
-        "efiio-csharp",
         "efiio_",
         "efimatrix_",
-        "efiplot_",
         "efisignal_",
-        "efisixsigma_",
         "efisolver_",
         "efispecial_",
         "efistatistics_",
@@ -13476,25 +14385,6 @@
         "efiutl",
         "efiwavelets_"
       ]
-    },
-    {
-      "name": "Quire.Mcd",
-      "role": "D2 host",
-      "hosts": [
-        "McdDynamicEfi",
-        "McdEfi",
-        "McdTranslator",
-        "McdUnitSystemCGS",
-        "McdUnitSystemMKS",
-        "McdUnitSystemNone",
-        "McdUnitSystemSI",
-        "McdUnitSystemUS"
-      ]
-    },
-    {
-      "name": "Quire.Engine.Native",
-      "role": "support (no Mathcad counterpart)",
-      "hosts": []
     },
     {
       "name": "Quire.Mirror",
@@ -13505,17 +14395,22 @@
       "name": "Quire.Mpl.Runtime",
       "role": "support (no Mathcad counterpart)",
       "hosts": []
+    },
+    {
+      "name": "Quire.Ptc.OleInterop",
+      "role": "support (no Mathcad counterpart)",
+      "hosts": []
     }
   ],
   "support": [
-    "Quire.Engine.Native",
     "Quire.Mirror",
-    "Quire.Mpl.Runtime"
+    "Quire.Mpl.Runtime",
+    "Quire.Ptc.OleInterop"
   ],
   "available": [
-    "Quire.Engine.Native",
     "Quire.Mirror",
-    "Quire.Mpl.Runtime"
+    "Quire.Mpl.Runtime",
+    "Quire.Ptc.OleInterop"
   ],
   "ready_now": [
     "Quire.Automation",
@@ -13541,7 +14436,8 @@
     "Quire.Core": [
       "Quire.Calculation.Core",
       "Quire.DevComponents.WpfRibbon",
-      "Quire.Media3D"
+      "Quire.Media3D",
+      "Quire.OleInterop"
     ],
     "Quire.DevComponents.WpfDock": [],
     "Quire.EngNotebook.Automation": [],
@@ -13593,7 +14489,8 @@
       "Quire.Native.EfisymbolicsUmgd",
       "Quire.Native.Engutils",
       "Quire.Native.Mcaduser",
-      "Quire.Native.Msprolog"
+      "Quire.Native.Msprolog",
+      "Quire.OleInterop"
     ],
     [
       "Quire.Controls.Core",

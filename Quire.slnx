@@ -19,11 +19,9 @@
     <Project Path="src/Quire.Controls.Worksheet/Quire.Controls.Worksheet.csproj" />
     <Project Path="src/Quire.Controls/Quire.Controls.csproj" />
     <Project Path="src/Quire.Core/Quire.Core.csproj" />
-    <Project Path="src/Quire.Efi/Quire.Efi.csproj" />
     <Project Path="src/Quire.EngNotebook.Automation/Quire.EngNotebook.Automation.csproj" />
     <Project Path="src/Quire.EngNotebookPlus.Automation/Quire.EngNotebookPlus.Automation.csproj" />
     <Project Path="src/Quire.Engine.Misc/Quire.Engine.Misc.csproj" />
-    <Project Path="src/Quire.Engine.Native/Quire.Engine.Native.csproj" />
     <Project Path="src/Quire.Engine.Utl/Quire.Engine.Utl.csproj" />
     <Project Path="src/Quire.Engine/Quire.Engine.csproj" />
     <Project Path="src/Quire.EngutilsMgd/Quire.EngutilsMgd.csproj" />
@@ -32,7 +30,6 @@
     <Project Path="src/Quire.Interop.MathcadOld/Quire.Interop.MathcadOld.csproj" />
     <Project Path="src/Quire.Interop.VSInterfacesLib/Quire.Interop.VSInterfacesLib.csproj" />
     <Project Path="src/Quire.Mccore12/Quire.Mccore12.csproj" />
-    <Project Path="src/Quire.Mcd/Quire.Mcd.csproj" />
     <Project Path="src/Quire.Mcdepman/Quire.Mcdepman.csproj" />
     <Project Path="src/Quire.Mceng/Quire.Mceng.csproj" />
     <Project Path="src/Quire.Mcfront12/Quire.Mcfront12.csproj" />
