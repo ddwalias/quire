@@ -30,18 +30,18 @@ public partial class BaseUIFunctionalityAttachedBehavior
         FunctionLabel functionLabel;
         FrameworkElement frameworkElement = AssociatedObject;
         buttonDropDown = frameworkElement as ButtonDropDown;
-        if (buttonDropDown != null) goto HandleButtonDropDown;
+        if (buttonDropDown != null) goto HandleButtonDropDown; // lint-ok: Mathcad IL branches into the laid-out handler block.
 
         primeContextMenuItem = frameworkElement as PrimeContextMenuItem;
-        if (primeContextMenuItem != null) goto HandlePrimeContextMenuItem;
+        if (primeContextMenuItem != null) goto HandlePrimeContextMenuItem; // lint-ok: Mathcad IL branches into the laid-out handler block.
 
         functionLabel = frameworkElement as FunctionLabel;
-        if (functionLabel != null) goto HandleFunctionLabel;
+        if (functionLabel != null) goto HandleFunctionLabel; // lint-ok: Mathcad IL branches into the laid-out handler block.
 
-        if (!(frameworkElement is TreeView)) goto HandleUnhandledElement;
-        goto Done;
+        if (!(frameworkElement is TreeView)) goto HandleUnhandledElement; // lint-ok: Mathcad IL branches into the laid-out handler block.
+        goto Done; // lint-ok: Mathcad IL branches around the laid-out handler blocks.
 
-    HandleButtonDropDown:
+    HandleButtonDropDown: // lint-ok: Mathcad IL handler block follows the ordered type dispatch.
         GetLockImages(buttonDropDown);
         _originalImageSource = GetImage(buttonDropDown.Image)?.Source;
         _originalImageSmallSource = GetImage(buttonDropDown.ImageSmall)?.Source;
@@ -53,7 +53,7 @@ public partial class BaseUIFunctionalityAttachedBehavior
         AddTrialAndFreemiumToolTip(buttonDropDown.ToolTip);
         return;
 
-    HandlePrimeContextMenuItem:
+    HandlePrimeContextMenuItem: // lint-ok: Mathcad IL handler block follows the ordered type dispatch.
         GetLockImages(primeContextMenuItem);
         if (primeContextMenuItem.Icon is Image image)
         {
@@ -61,16 +61,16 @@ public partial class BaseUIFunctionalityAttachedBehavior
             return;
         }
 
-        goto Done;
+        goto Done; // lint-ok: Mathcad IL branches to the shared return block.
 
-    HandleFunctionLabel:
+    HandleFunctionLabel: // lint-ok: Mathcad IL handler block follows the ordered type dispatch.
         AddTrialAndFreemiumToolTip(functionLabel.ToolTip);
         return;
 
-    HandleUnhandledElement:
+    HandleUnhandledElement: // lint-ok: Mathcad IL handler block follows the ordered type dispatch.
         DebugTools.DevAssert(false, "Unhandled element type, should be added here.");
 
-    Done:
+    Done: // lint-ok: Mathcad IL uses a shared return block.
         return;
     }
 
@@ -270,7 +270,7 @@ public partial class BaseUIFunctionalityAttachedBehavior
                     }
 
                     // Mathcad leaves the tooltip loop to the method's shared return after the validation branches.
-                    goto Done;
+                    goto Done; // lint-ok: Mathcad IL branches to the shared return after tooltip validation.
                 }
 
                 DebugTools.DevAssert(false, "Button ToolTip is not of TextBlock type.");
@@ -281,7 +281,7 @@ public partial class BaseUIFunctionalityAttachedBehavior
             }
         }
 
-    Done:
+    Done: // lint-ok: Mathcad IL uses a shared return block.
         return;
     }
 
