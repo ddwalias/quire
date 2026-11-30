@@ -271,7 +271,7 @@ internal sealed class WorksheetEngine : IEngine
     public IDictionary GetValueSync(int h, int client_cookie)
     {
         int i = _nodes.FindIndex(n => n.Handle == h);
-        var d = (i < 0 ? null : _nodes[i].Result)?.ToDictionary() ?? new Hashtable();
+        var d = (i < 0 ? null : _nodes[i].Result)?.ToDictionary() ?? new global::System.Collections.Hashtable();
         if (i < 0 || i >= _dirtyFrom || _nodes[i].Result == null) d[ResultKeys.Status] = NodeStatus.NODE_NOT_COMPUTING;
         return d;
     }
@@ -289,7 +289,7 @@ internal sealed class WorksheetEngine : IEngine
     }
 
     private static IDictionary ValueDictionary(DimVal? v) =>
-        new Hashtable { [ResultKeys.Status] = v == null ? NodeStatus.NODE_INVALID : NodeStatus.NODE_READY, [ResultKeys.Value] = v };
+        new global::System.Collections.Hashtable { [ResultKeys.Status] = v == null ? NodeStatus.NODE_INVALID : NodeStatus.NODE_READY, [ResultKeys.Value] = v };
 
     public IDictionary GetValueBeforeAsync(int h, string nm) => ValueDictionary(GetValueBefore(h, nm));
 

@@ -18,7 +18,7 @@ public partial class TextStyleEditDialog
 
     public const int IndentJumps = 20;
 
-    private readonly Hashtable _controlsInError;
+    private readonly global::System.Collections.Hashtable _controlsInError;
 
     internal TextStyleEditDialog _this;
 
@@ -88,7 +88,7 @@ public partial class TextStyleEditDialog
     {
         ViewModel = viewModel;
         TextStyleNames = viewModel.TextStyleNames;
-        _controlsInError = new Hashtable();
+        _controlsInError = new global::System.Collections.Hashtable();
         InitializeComponent();
         InitPreviewWindow();
         DataContext = viewModel;

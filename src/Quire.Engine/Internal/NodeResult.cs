@@ -46,7 +46,7 @@ internal sealed class NodeResult
     /// <summary>The result as <see cref="IEngine.GetValueSync"/> returns it.</summary>
     public IDictionary ToDictionary()
     {
-        var d = new Hashtable
+        var d = new global::System.Collections.Hashtable
         {
             [ResultKeys.Status] = Status,
             [ResultKeys.Value] = Value,

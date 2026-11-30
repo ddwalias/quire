@@ -20,11 +20,11 @@ public partial class CalculationController
 
     public partial struct EngineOptions
     {
-        public Hashtable Statuses;
+        public global::System.Collections.Hashtable Statuses;
 
         public IValueToIResultNodeTransform ResultsTransform;
 
-        public Hashtable SystemVariable;
+        public global::System.Collections.Hashtable SystemVariable;
     }
 
 
