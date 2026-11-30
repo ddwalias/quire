@@ -379,32 +379,32 @@ public partial class CalculationController
         {
             if (results.Contains("%labels"))
             {
-                IDictionary<ResolvedId, string[]> dictionary = new Dictionary<ResolvedId, string[]>();
-                foreach (DictionaryEntry item in (IDictionary)results["%labels"])
+                IDictionary<ResolvedId, string[]> labelsById = new Dictionary<ResolvedId, string[]>();
+                foreach (DictionaryEntry entry in (IDictionary)results["%labels"])
                 {
-                    Match match = _resolvedIdRegEx.Match((string)item.Key);
-                    string value = match.Groups["name"].Value;
-                    int num = int.Parse(match.Groups["tag"].Value, NumberStyles.HexNumber);
-                    int num2 = int.Parse(match.Groups["handle"].Value, NumberStyles.HexNumber);
-                    ICalculatable value2 = null;
-                    handleToICalculatableMap.TryGetValue(num2, out value2);
-                    if (value2 != null)
+                    Match idMatch = _resolvedIdRegEx.Match((string)entry.Key);
+                    string name = idMatch.Groups["name"].Value;
+                    int tag = int.Parse(idMatch.Groups["tag"].Value, NumberStyles.HexNumber);
+                    int regionHandle = int.Parse(idMatch.Groups["handle"].Value, NumberStyles.HexNumber);
+                    ICalculatable calculatable = null;
+                    handleToICalculatableMap.TryGetValue(regionHandle, out calculatable);
+                    if (calculatable != null)
                     {
-                        ResolvedId key = new ResolvedId
+                        ResolvedId resolvedId = new ResolvedId
                         {
-                            Name = value,
-                            Tag = num,
-                            Calculatable = value2
+                            Name = name,
+                            Tag = tag,
+                            Calculatable = calculatable
                         };
-                        dictionary.Add(key, (string[])item.Value);
+                        labelsById.Add(resolvedId, (string[])entry.Value);
                     }
                     else
                     {
                         IApplicationLogger service = AppServiceRegistry.GetService<IApplicationLogger>();
-                        service.WriteToLog("CalcControllerWarning", string.Format("resolved region handle {0} for id: '{1}:0x{2:x4}' from region handle {3} does not map to a calculatable.\n", num2, value, num, handle));
+                        service.WriteToLog("CalcControllerWarning", string.Format("resolved region handle {0} for id: '{1}:0x{2:x4}' from region handle {3} does not map to a calculatable.\n", regionHandle, name, tag, handle));
                     }
                 }
-                SetIdentifierLabels(dictionary);
+                SetIdentifierLabels(labelsById);
             }
         }
 

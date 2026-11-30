@@ -298,9 +298,9 @@ partial class CalculationController
         }
         global::System.DateTime? dateTime = ((seconds < 0) ? ((global::System.DateTime?)null) : new global::System.DateTime?(global::System.DateTime.Now + global::System.TimeSpan.FromSeconds(seconds)));
         global::System.Threading.WaitHandle[] waitHandles = new global::System.Threading.WaitHandle[2] { _waitForCalc, _interruptWaitForCalc };
-        bool flag3;
-        bool flag = false;
-        bool flag2 = false;
+        bool waitFinished;
+        bool calculationDisabled = false;
+        bool timedOut = false;
         do
         {
             if (_waitForCalc.WaitOne(0) || _interruptWaitForCalc.WaitOne(0))
@@ -310,25 +310,25 @@ partial class CalculationController
             }
             if (!_evaluatingEnabled)
             {
-                flag3 = flag = true;
+                waitFinished = calculationDisabled = true;
             }
             else
             {
-                flag3 = _waitForCalc.WaitOne(0) && !_interruptWaitForCalc.WaitOne(0);
+                waitFinished = _waitForCalc.WaitOne(0) && !_interruptWaitForCalc.WaitOne(0);
             }
-            if (!flag3)
+            if (!waitFinished)
             {
                 global::System.Threading.Thread.Sleep(0);
                 int millisecondsTimeout = ((!dateTime.HasValue) ? (-1) : global::System.Math.Max(0, (int)(dateTime.Value - global::System.DateTime.Now).TotalMilliseconds));
-                flag3 = (flag2 = global::System.Threading.WaitHandle.WaitAny(waitHandles, millisecondsTimeout, exitContext: false) == 258);
+                waitFinished = (timedOut = global::System.Threading.WaitHandle.WaitAny(waitHandles, millisecondsTimeout, exitContext: false) == 258);
             }
         }
-        while (!flag3);
-        if (flag)
+        while (!waitFinished);
+        if (calculationDisabled)
         {
             throw new CalculationDisabledException("Calculation is disabled");
         }
-        if (flag2)
+        if (timedOut)
         {
             throw new global::System.TimeoutException("The wait for calculation has timed out");
         }
