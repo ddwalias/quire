@@ -161,7 +161,7 @@ namespace Quire::PtcOleInterop
                     _pSite->Destroy();
                     _pSite = nullptr;
                 }
-                catch (Exception^)
+                catch (...)
                 {
                 }
             }
