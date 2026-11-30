@@ -11,42 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualInputControlNode, Ptc.Controls.EquationControl")]
 internal partial class VisualInputControlNode : global::Quire.Controls.Internal.VisualMathNode, global::Quire.EquationEditor.View.IVisualInputControlNode, global::Quire.EquationEditor.View.IVisualMathNode, global::Quire.EquationEditor.View.IVisualNode, global::Quire.EquationEditor.View.ICanBlockFocus, global::System.Windows.IInputElement
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected readonly global::System.Windows.Controls.Border _border;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly double BORDER_THICKNESS;
-    [global::Quire.Mirror.MirrorStub]
-    protected readonly global::System.Windows.Controls.Control _inputControl;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.FormattedText _formattedText;
-    [global::Quire.Mirror.MirrorStub]
-    private double _baseline;
-    [global::Quire.Mirror.MirrorStub]
-    private double _exponentBaseline;
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsAdornerFocused { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Calculation.Core.IDataExchangeModel DataExchangeModel { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.View.IVisualMathNode[] MathChildren { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public VisualInputControlNode(string mathNodeName, global::Quire.EquationEditor.Tree.INodeInfo nodeInfo) { }
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void HandleMouseDown(object sender, global::System.Windows.Input.MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void HandleOpenEditingMode(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs routedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void HandleGotFocusOrLostFocus(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureStaticLayout(global::System.Windows.Size availableSize) => base.MeasureStaticLayout(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeStaticLayout(global::System.Windows.Size finalSize) => base.ArrangeStaticLayout(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    internal override global::System.Windows.Media.HitTestResult GetNodeAtPoint(global::System.Windows.Point hitPoint) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public virtual bool NavigateInto(global::Quire.Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnPreviewKeyDown(global::System.Windows.Input.KeyEventArgs e) => base.OnPreviewKeyDown(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void OnControlLostKeyboardFocusOrDataChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

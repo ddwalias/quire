@@ -17,7 +17,14 @@
 - Shape notes: object initializers compile to `dup`, so the original's two-statement form is used for the metadata and the binding; `BuildPlaceholderBox` is one expression (Roslyn's struct temp for `PlaceHolderSize.Width`).
 - Release IL: PASS, 5115 checked, 0 failures. `PlaceholderColorProperty` stays a generated field stub (its initializer lives in the hand-written static constructor).
 
+## Batch 3: VisualInputControlNode
+
+- Partial `Mirrored/Controls.Internal.VisualInputControlNode.cs`: fields, `IsAdornerFocused`, `DataExchangeModel`, `MathChildren`, `HandleMouseDown`, `HandleOpenEditingMode`, `HandleGotFocusOrLostFocus`, `ArrangeStaticLayout`, `GetNodeAtPoint`, `NavigateInto`, `OnPreviewKeyDown`, `OnControlLostKeyboardFocusOrDataChanged`.
+- Parked (generated bodies kept, no behaviour change from main): the constructor (its lambda is `<.ctor>b__3_0` in Mathcad, Quire's closure ordinal is not aligned, and reordering did not fix it) and `MeasureStaticLayout` (a local slot differs: Roslyn places the ink-box local in slot 1 where Mathcad uses slot 0).
+- Release IL: PASS, 5127 checked, 0 failures. Unfinished in the project: 111.
+- Remaining: VisualMathRegionNode (24 stubs) and the EquationControl placeholders.
+
 ## Remaining (not started)
 
-- `VisualInputControlNode`, `VisualMathRegionNode` generated stubs.
+- `VisualMathRegionNode` generated stubs.
 - `EquationControl.cs` placeholders and `SpecTableControl` items (pre-existing non-exact members, not changed).
