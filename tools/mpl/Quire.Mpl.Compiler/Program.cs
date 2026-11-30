@@ -502,8 +502,18 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
                 ResolveImportedDataConstructorType(constructor.DisplayName, install));
             MplCompilerContext.DataConstructorGroups.TryAdd(qualifiedConstructor,
                 importedType[..importedType.LastIndexOf('.')] + "." + constructor.TagGroupName);
-            MplCompilerContext.DataConstructorArgumentTypes.TryAdd(qualifiedConstructor,
-                constructor.ArgumentTypes.ToArray());
+            var runtimeAssembly = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
+            var runtimeConstructorType = runtimeAssembly.GetType(
+                ResolveImportedDataConstructorType(constructor.DisplayName, install), throwOnError: false);
+            if (runtimeConstructorType is null) continue;
+            var runtimeConstructors = runtimeConstructorType
+                .GetConstructors(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .Where(candidate => candidate.GetParameters().Length == constructor.ArgumentTypes.Count)
+                .ToArray();
+            var runtimeArguments = runtimeConstructors.Length == 1
+                ? runtimeConstructors[0].GetParameters().Select(parameter => parameter.ParameterType).ToArray()
+                : constructor.ArgumentTypes.ToArray();
+            MplCompilerContext.DataConstructorArgumentTypes.TryAdd(qualifiedConstructor, runtimeArguments);
         }
         foreach (var declaration in payload.Split('\n'))
         {
