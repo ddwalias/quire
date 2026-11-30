@@ -5020,6 +5020,102 @@ public void RequestNavigateHandler(IWorksheetControl worksheetControl, global::S
 
 private partial class WorksheetMouseDownHandler
     {
+        private void HandleDoubleClick(UIElement originalUIElement, IWhiteboardItem item, Point position, IWorksheetPage worksheetPage, IWorksheetPageSection worksheetPageSection)
+        {
+            bool firstPage = worksheetPage?.PageNumber == 1;
+            IHeaderFooterControl header = (_worksheetViewModel.IsFirstPageHeaderFooterDifferent & firstPage)
+                ? _worksheetViewModel.FirstPageHeader
+                : _worksheetViewModel.Header;
+            IHeaderFooterControl footer = (_worksheetViewModel.IsFirstPageHeaderFooterDifferent & firstPage)
+                ? _worksheetViewModel.FirstPageFooter
+                : _worksheetViewModel.Footer;
+
+            if (worksheetPageSection == worksheetPage.PageBody)
+            {
+                if (_worksheetViewModel.IsContentActive)
+                {
+                    if (item != null && item is CollapsibleAreaControl)
+                    {
+                        CollapsibleAreaControl collapsibleAreaControl = item as CollapsibleAreaControl;
+                        if (collapsibleAreaControl.IsCollapsed && _worksheetViewModel.SelectedItems.Contains(collapsibleAreaControl))
+                        {
+                            _worksheetViewModel.ClearSelection();
+                            CollapsibleAreaControl.AreaControlToggleCollapseState.Execute(null, collapsibleAreaControl);
+                        }
+                    }
+                }
+                else
+                {
+                    _worksheetViewModel.ActivateContent(GetInsertionPoint(GetTranslatedPoint(originalUIElement, worksheetPageSection, position), worksheetPage));
+                }
+            }
+            else if ((worksheetPageSection == header || worksheetPageSection == _worksheetViewModel.Header) && !_worksheetViewModel.IsHeaderActive)
+            {
+                _worksheetViewModel.ActivateSection(header, worksheetPage, GetTranslatedPoint(originalUIElement, worksheetPageSection, position));
+            }
+            else if ((worksheetPageSection == footer || worksheetPageSection == _worksheetViewModel.Footer) && !_worksheetViewModel.IsFooterActive)
+            {
+                _worksheetViewModel.ActivateSection(footer, worksheetPage, GetTranslatedPoint(originalUIElement, worksheetPageSection, position));
+            }
+            else if ((worksheetPageSection == worksheetPage.HeaderZombie || worksheetPageSection == worksheetPage.FirstPageHeaderZombie) && !_worksheetViewModel.IsHeaderActive)
+            {
+                IHeaderFooterZombie headerZombie = worksheetPageSection as IHeaderFooterZombie;
+                _worksheetViewModel.ActivateSection(header, worksheetPage, headerZombie.ItemToZombieTransform.Inverse.Transform(GetTranslatedPoint(originalUIElement, worksheetPageSection, position)));
+            }
+            else if ((worksheetPageSection == worksheetPage.FooterZombie || worksheetPageSection == worksheetPage.FirstPageFooterZombie) && !_worksheetViewModel.IsFooterActive)
+            {
+                IHeaderFooterZombie footerZombie = worksheetPageSection as IHeaderFooterZombie;
+                _worksheetViewModel.ActivateSection(footer, worksheetPage, footerZombie.ItemToZombieTransform.Inverse.Transform(GetTranslatedPoint(originalUIElement, worksheetPageSection, position)));
+            }
+        }
+
+        private bool HeaderOrFooterClicked(UIElement originalUIElement, Point position, IWorksheetPage worksheetPage, IWorksheetPageSection worksheetPageSection)
+        {
+            bool firstPage = worksheetPage?.PageNumber == 1;
+            IHeaderFooterControl header = (_worksheetViewModel.IsFirstPageHeaderFooterDifferent & firstPage)
+                ? _worksheetViewModel.FirstPageHeader
+                : _worksheetViewModel.Header;
+            IHeaderFooterControl footer = (_worksheetViewModel.IsFirstPageHeaderFooterDifferent & firstPage)
+                ? _worksheetViewModel.FirstPageFooter
+                : _worksheetViewModel.Footer;
+
+            if (_worksheetViewModel.IsHeaderActive)
+            {
+                if (worksheetPageSection == header)
+                {
+                    return true;
+                }
+                if (worksheetPageSection == worksheetPage.HeaderZombie || worksheetPageSection == worksheetPage.FirstPageHeaderZombie)
+                {
+                    _worksheetViewModel.ActivateSection(header, worksheetPage, GetTranslatedPoint(originalUIElement, worksheetPageSection, position));
+                    return true;
+                }
+                if (worksheetPageSection == worksheetPage.FooterZombie || worksheetPageSection == worksheetPage.FirstPageFooterZombie || worksheetPageSection == footer)
+                {
+                    _worksheetViewModel.ActivateSection(footer, worksheetPage, GetTranslatedPoint(originalUIElement, worksheetPageSection, position));
+                    return true;
+                }
+            }
+            if (_worksheetViewModel.IsFooterActive)
+            {
+                if (worksheetPageSection == footer)
+                {
+                    return true;
+                }
+                if (worksheetPageSection == worksheetPage.FooterZombie || worksheetPageSection == worksheetPage.FirstPageFooterZombie)
+                {
+                    _worksheetViewModel.ActivateSection(footer, worksheetPage, GetTranslatedPoint(originalUIElement, worksheetPageSection, position));
+                    return true;
+                }
+                if (worksheetPageSection == worksheetPage.HeaderZombie || worksheetPageSection == worksheetPage.FirstPageHeaderZombie || worksheetPageSection == header)
+                {
+                    _worksheetViewModel.ActivateSection(header, worksheetPage, GetTranslatedPoint(originalUIElement, worksheetPageSection, position));
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public bool HandlePreviewMouseUp(object originalSource)
         {
             IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
