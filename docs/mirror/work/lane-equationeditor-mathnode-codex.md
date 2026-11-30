@@ -12,6 +12,7 @@
 - `ToString`, `e()`, `a(int)`, and `h()` are implemented and pass in `.mirror-cache/release-il-192a07e525ce/release-il.json` (2,193 checked).
 - `h()` calls the original `g()` tree-list accessor. `g()` now constructs the bound `h_` iterator explicitly, matching Mathcad's `IteratorStateMachineAttribute`, constructor, and captured `d` field in Release IL; the iterator implementation remains pending.
 - On `MathNode+h_`, `IEnumerator.Reset` and non-generic `IEnumerator.Current` now match. Generic `IEnumerator<MathNode>.Current` remains a stub because implementing it triggers the MethodAudit pairing error recorded below; Release IL report `.mirror-cache/release-il-28993fd79edd/release-il.json` has no MathNode mismatches (the gate also reports unrelated SpecTableModel changes on main).
+- `f()` now constructs the bound `i_` iterator with Mathcad's `IteratorStateMachineAttribute`, constructor, and captured `d` field; the candidate Release IL comparison reported no MathNode mismatches in `.mirror-cache/release-il-085d8ae82a82/release-il.json` (that full-tree run includes unrelated stale-base mismatches elsewhere in the assembly).
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 
 ## MirrorBlocked members

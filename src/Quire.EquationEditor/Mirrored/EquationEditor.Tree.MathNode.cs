@@ -1633,7 +1633,8 @@ public partial class MathNode
     [MirrorVerified("Release IL")]
     public virtual string SExpression => MathNodeToSExpressionTransform.Default.Transform(this);
 
-    private IEnumerable<MathNode> f() => throw MirrorStub.NotImplemented();
+    [System.Runtime.CompilerServices.IteratorStateMachine(typeof(i_))]
+    private IEnumerable<MathNode> f() => new i_(-2) { d_ = this };
 
     [MirrorVerified("Release IL")]
     public bool ContainsOrIsComboBox => ContainsOrIs("ComboBoxControl");
