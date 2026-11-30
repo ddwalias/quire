@@ -1826,5 +1826,214 @@ public partial class EquationModel
         {
             a_.o = aq();
         }
+
+        public virtual bool bd()
+        {
+            NavigatorState navigatorState = p();
+            if (navigatorState.Equals(NavigatorState.Empty))
+            {
+                return false;
+            }
+            b(navigatorState);
+            a_.NavigatorState = navigatorState;
+            return true;
+        }
+
+        protected NavigatorState p()
+        {
+            MathNode lastNode = bq.c(Direction.Right, a_.EquationRoot).e();
+            if (al().a(Direction.Right, lastNode, "EVALUATION").Equals(NavigatorState.Empty))
+            {
+                return NavigatorState.Empty;
+            }
+            return bq.c(Direction.Right, a_.EquationRoot).f();
+        }
+
+        public virtual bool be()
+        {
+            NavigatorState navigatorState = k();
+            if (navigatorState.Equals(NavigatorState.Empty))
+            {
+                return false;
+            }
+            b(navigatorState);
+            a_.NavigatorState = navigatorState;
+            return true;
+        }
+
+        protected NavigatorState k()
+        {
+            MathNode root = a_.EquationRoot;
+            MathNode current = f().Current;
+            MathNode evaluationAncestor = current.GetNearestEvaluationAncestor();
+            bool isLeftBranch = false;
+            if (evaluationAncestor != null)
+            {
+                root = evaluationAncestor;
+                if (current.GetBranchIndexInAncestor(evaluationAncestor) == 0)
+                {
+                    root = root[0];
+                    isLeftBranch = true;
+                }
+            }
+            root = bq.c(Direction.Right, root).e();
+            NavigatorState result = al().a(Direction.Right, root, "SYMBOLIC_EVALUATION");
+            if (result.Equals(NavigatorState.Empty))
+            {
+                return result;
+            }
+            MathNode definition = a_.EvaluationRoot;
+            if (evaluationAncestor != null)
+            {
+                definition = (isLeftBranch ? evaluationAncestor[0] : evaluationAncestor.Parent);
+            }
+            MathNode target = ((definition[0].DescriptorName == a3().a(definition.DescriptorName, 0)) ? definition[0] : definition[1]);
+            return bq.c(Direction.Right, target).f();
+        }
+
+        public virtual NavigatorState c(Direction direction)
+        {
+            if (g() == null)
+            {
+                throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+            }
+            MathNode naryAncestor = g().GetNearestLinearNaryAncestor();
+            if (naryAncestor == null)
+            {
+                return NavigatorState.Empty;
+            }
+            MathNode child = naryAncestor[g().PathFromAncestor(naryAncestor)[0]];
+            int offset = 1;
+            if ((direction == Direction.Indeterminate && aq(direction, naryAncestor)) || direction == Direction.Up)
+            {
+                offset = 0;
+            }
+            int index = child.IndexInParent + offset;
+            naryAncestor.InsertChildren(index, a3().c());
+            return new NavigatorState(naryAncestor.Children[index]);
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad branch layout for the nested ternary in the neighbour lookup differs from Roslyn")]
+        public virtual bool bf() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        public bool a(Direction direction)
+        {
+            if (g() == null)
+            {
+                throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+            }
+            MathNode naryAncestor = g().GetNearestNaryAncestor();
+            if (naryAncestor == null)
+            {
+                return false;
+            }
+            if (naryAncestor.IsLinearNary)
+            {
+                NavigatorState navigatorState = c(direction);
+                if (navigatorState.Equals(NavigatorState.Empty))
+                {
+                    return false;
+                }
+                b(navigatorState);
+                a_.NavigatorState = navigatorState;
+                return true;
+            }
+            return bf(direction, true);
+        }
+
+        public bool j()
+        {
+            if (g() == null)
+            {
+                throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+            }
+            MathNode naryAncestor = g().GetNearestNaryAncestor();
+            if (naryAncestor == null)
+            {
+                return false;
+            }
+            if (naryAncestor.IsLinearNary)
+            {
+                return bf();
+            }
+            return bh();
+        }
+
+        public bool d()
+        {
+            MathNode pasted;
+            return av(out pasted);
+        }
+
+        protected virtual bool av(out MathNode pasted)
+        {
+            pasted = null;
+            try
+            {
+                if (a_.IsReadonly)
+                {
+                    return false;
+                }
+                pasted = EquationModel.m();
+                if (pasted == null)
+                {
+                    return false;
+                }
+                if (pasted.DescriptorName == "ScriptableControl" || (pasted.ChildCount == 2 && pasted.Children[1].DescriptorName == "ScriptableControl"))
+                {
+                    return false;
+                }
+                if (a_.AllowExpressionsOnly && pasted.IsEvaluatable)
+                {
+                    return false;
+                }
+                if (a_.ProhibitComboBox && pasted.ContainsOrIsComboBox)
+                {
+                    return false;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
+        }
+
+        protected void b(NavigatorState navigatorState)
+        {
+            a_.FireExpressionValueChanged(navigatorState);
+        }
+
+        protected void c()
+        {
+            a_.l();
+        }
+
+        protected void b()
+        {
+            a_.FireNavigatorStateChanged();
+        }
+
+        protected void a()
+        {
+            a_.k();
+        }
+
+        [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+        protected void a(NavigatorState navigatorState)
+        {
+            if (!a_.IsReplacingPreviouseOperator && a_.CurrentOperatorMayBeReplaced)
+            {
+                if (a_.ReplaceDirectionForMultiKeyOp == Direction.Indeterminate)
+                {
+                    a_.FireNodeMayBeReplaced(navigatorState);
+                }
+                else
+                {
+                    a_.FireNodeMayBeReplaced(new bq(navigatorState).b(a_.ReplaceDirectionForMultiKeyOp));
+                }
+            }
+        }
     }
 }
