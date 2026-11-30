@@ -13,12 +13,6 @@ public partial class CalculationController
 {
     [global::Quire.Mirror.MirrorStub]
     public CalculationController(global::Quire.Calculation.Core.ICalculatableContext context, global::Quire.Engine.IEngine engine, int importRequestHandle, int initialHandle) { }
-    [global::Quire.Mirror.MirrorStub]
-    private void HandleCalculatableUpdated(global::Quire.Calculation.Core.ICalculatable calc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Calculation.Core.IResultNode HandleGetValueOfIdentifierBefore(global::Quire.Calculation.Core.ICalculatable calcAtPosition, string id) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void HandleTreatCalculatableAsUpToDate(global::Quire.Calculation.Core.ICalculatable arg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController+CalculatableMapInfo, Ptc.Calculation")]
     private partial struct CalculatableMapInfo

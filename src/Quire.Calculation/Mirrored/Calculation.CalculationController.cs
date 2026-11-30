@@ -28,6 +28,18 @@ public partial class CalculationController
     }
 
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("IEngine calls take an int handle that Mathcad emits with the IsLong modopt (C++/CLI-originated); C# cannot emit that modopt")]
+    private void HandleCalculatableUpdated(ICalculatable calc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("IEngine calls take an int handle that Mathcad emits with the IsLong modopt (C++/CLI-originated); C# cannot emit that modopt")]
+    private IResultNode HandleGetValueOfIdentifierBefore(ICalculatable calcAtPosition, string id) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("IEngine calls take an int handle that Mathcad emits with the IsLong modopt (C++/CLI-originated); C# cannot emit that modopt")]
+    private void HandleTreatCalculatableAsUpToDate(ICalculatable arg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void CleanupAfterCalculatableRemoved(ICalculatable calculatable)
     {
         if (!_iCalculatableToHandleMap.ContainsKey(calculatable))
