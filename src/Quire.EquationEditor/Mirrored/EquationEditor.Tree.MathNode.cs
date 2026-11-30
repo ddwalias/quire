@@ -1810,6 +1810,44 @@ public partial class MathNode
             }
 
             [System.Diagnostics.DebuggerHidden]
+            bool System.Collections.IEnumerator.MoveNext()
+            {
+                int state = a_;
+                a_ list = c;
+                if (state == 0)
+                {
+                    a_ = -1;
+                    d_ = 0;
+                    goto CheckIndex; // IL jumps to the bottom check after initializing state 0.
+                }
+
+                if (state == 1)
+                {
+                    a_ = -1;
+                    int nextIndex = d_ + 1;
+                    d_ = nextIndex;
+                    goto CheckIndex; // IL jumps to the bottom check after advancing state 1.
+                }
+
+                return false;
+
+            // IL lays out the item block before its bottom-tested count branch.
+            NextNode:
+                b__ = list.a___[d_];
+                a_ = 1;
+                return true;
+
+            // IL branches back to the item block when another list element exists.
+            CheckIndex:
+                if (d_ < list.a___.Count)
+                {
+                    goto NextNode; // IL back-edge enters the item block.
+                }
+
+                return false;
+            }
+
+            [System.Diagnostics.DebuggerHidden]
             void System.IDisposable.Dispose() => a_ = -2;
 
             [System.Diagnostics.DebuggerHidden]
