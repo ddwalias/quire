@@ -157,9 +157,33 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             }
             e.CanExecute = canExecute;
         }
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("conditional branch layout of the direction ternary differs from Mathcad")]
-        private void HandleInsertRow(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void HandleInsertRow(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (IsTextBoxDataContextIsCellData(e.Source, out var cellData, out var textBox))
+            {
+                Direction direction;
+                object parameter = e.Parameter;
+                if (parameter is Direction)
+                {
+                    direction = (Direction)parameter;
+                }
+                else
+                {
+                    direction = ((cellData.Row > 0 && textBox.CaretIndex == 0 && textBox.Text.IsNotEmpty()) ? Direction.Up : Direction.Down);
+                }
+                if (_viewModel.InsertRow(cellData, direction))
+                {
+                    MoveFocusFromElementAfterRowColumnWereInserted((FocusNavigationDirection)((direction == Direction.Down) ? 7 : 6), cellData);
+                }
+                DebugTools.DevAssert(IsCellCountValid(), null);
+                e.Handled = true;
+            }
+            else
+            {
+                DebugTools.FailAssertion(null, Array.Empty<object>());
+            }
+            FireContentChanged();
+        }
         private void CanInsertColumn(object sender, CanExecuteRoutedEventArgs e)
         {
             bool canExecute = false;
@@ -170,7 +194,7 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             e.CanExecute = canExecute;
         }
         [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("conditional branch layout of the direction ternary differs from Mathcad")]
+        [global::Quire.Mirror.MirrorBlocked("Release IL has one more conditional branch than the C# source form (bool-to-enum focus cast), branch layout differs")]
         private void HandleInsertColumn(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         private void CanDeleteRows(object sender, CanExecuteRoutedEventArgs e)
         {
