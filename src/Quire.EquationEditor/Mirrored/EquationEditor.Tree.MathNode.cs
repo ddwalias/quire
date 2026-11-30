@@ -2313,6 +2313,9 @@ public partial class MathNode
     [System.Runtime.CompilerServices.IteratorStateMachine(typeof(h_))]
     private IEnumerable<MathNode> g() => new h_(-2) { d_ = this };
 
+    [System.Runtime.CompilerServices.IteratorStateMachine(typeof(g_))]
+    public IEnumerable<MathNode> WalkSubTree() => new g_(-2) { d_ = this };
+
     private sealed partial class g_
     {
         [System.Diagnostics.DebuggerHidden]

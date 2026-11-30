@@ -23,6 +23,7 @@
 - `MathNode+i_::Reset` and non-generic `IEnumerator.Current` are implemented; `.mirror-cache/release-il-514dadae8d08/release-il.json` has no `i_` mismatches.
 - `MathNode+Utilities::c(MathNode, int)` and `b(MathNode, int)` match; `.mirror-cache/release-il-38578fc197d7/release-il.json` passes with 3,183 methods checked.
 - `MathNode+Utilities::a(MathNode, r)` matches; `.mirror-cache/release-il-6bb1d7c39fab/release-il.json` passes with 3,182 methods checked.
+- `MathNode::WalkSubTree()` factory matches; `.mirror-cache/release-il-c56ce6c9056a/release-il.json` passes with 3,184 methods checked.
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 
 ## MirrorBlocked members
