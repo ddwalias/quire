@@ -7,12 +7,14 @@ import re, sys, json
 
 mir, gen, tsv, anchors_path = sys.argv[1:5]
 dry = '--dry' in sys.argv
+# the type's short name, used to recognise its constructors
+tname = re.search(r'partial\s+(?:class|struct|record)\s+(\w+)', open(mir, encoding='utf-8').read()).group(1)
 
 rows = [l.rstrip('\n').split('\t') for l in open(tsv, encoding='utf-8') if not l.startswith('#')]
 names = [r[2].split('`')[0] for r in rows]
 sigs = [r[2] for r in rows]
 anchors = json.load(open(anchors_path))
-first_synth = next(i for i, n in enumerate(names) if n.startswith('<') or False)
+first_synth = next((i for i, n in enumerate(names) if n.startswith('<')), len(names))
 # real members end where compiler-generated names begin (first '<...>' member)
 real = first_synth
 print('real members', real)
