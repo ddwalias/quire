@@ -12,18 +12,6 @@ namespace Quire.Controls.Internal;
 internal partial class VisualMathRegionNode : global::Quire.Controls.Internal.VisualMathNode, global::Quire.EquationEditor.View.IVisualMathRegionNode, global::Quire.Controls.IIdLabelOwner, global::Quire.Controls.Core.INodeMessageAdornerReferenceHolder
 {
     [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Type TypeOfThis;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Windows.DependencyProperty RootNodeProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Windows.DependencyProperty LocationProperty;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::System.Windows.DependencyProperty RootPaddingProperty;
-    [global::Quire.Mirror.MirrorStub]
-    internal VisualMathRegionNode() { }
-    [global::Quire.Mirror.MirrorStub]
-    internal VisualMathRegionNode(global::Quire.Controls.Internal.GestureManager gestureManager, global::Quire.DelegateFunction1<string, global::Quire.Calculation.Core.EngineError> getErrorDisplayTextDelegate) { }
-    [global::Quire.Mirror.MirrorStub]
     public void RefreshView() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     protected void SetupCommands() => throw global::Quire.Mirror.MirrorStub.NotImplemented();

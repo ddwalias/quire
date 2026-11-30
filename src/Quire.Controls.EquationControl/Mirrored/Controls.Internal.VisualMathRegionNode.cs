@@ -18,124 +18,10 @@ namespace Quire.Controls.Internal;
 
 internal partial class VisualMathRegionNode
 {
-    private const string SExpressionComplexIndicator = "@";
-    private bool _isLogicalFocusWithinScriptableControl;
-    private bool _isSymbolicEvalKeywordsShown;
-    private Quire.Controls.Internal.GestureManager _activeGestureManager;
-    private Quire.Controls.Internal.GestureManager _defaultGestureManager;
-    private Quire.Controls.Internal.GestureManager _emptyGestureManager;
-    private Quire.Controls.Internal.GestureManager _limitSideGestureManager;
-    private Quire.EquationEditor.View.IVisualFactory _visualFactory;
-    private Quire.Controls.Core.NodeMessageAdorner _message;
-    private Quire.Controls.Internal.RubberBandHighlighter _highlight;
-    private Quire.Controls.Internal.HistoryPopup _historyPopup;
-    private System.Windows.Point _mouseDownPosition;
-    private const double DragHysteresis = 5d;
-    private bool _isDragging;
-    private string _previouseKeys;
-    private Quire.Delegate0 _loadedEvent;
-    private readonly Quire.DelegateFunction1<string, Quire.Calculation.Core.EngineError> GetErrorDisplayText;
-    private System.Collections.Generic.IDictionary<Quire.Controls.Core.IdLabels, Quire.Controls.Core.ExtendedFont> _previousLabeledIdFormat;
-    private System.Collections.Generic.IDictionary<Quire.Controls.Core.IdLabels, int> _previousLabeledIdFormatRevisionNumber;
-    private Quire.Controls.Core.NodeMessageAdorner _visibleWarningMessage;
-    private System.Windows.Visibility _lhsOfDefinitionVisibility;
-
-    public event Quire.Delegate1<char> KeyGesture;
-    public event Quire.EquationEditor.View.NodeClickHandler NodeClick;
-    public event Quire.EquationEditor.View.NodeDoubleClickHandler NodeDoubleClick;
-    public event Quire.Delegate3<Quire.EquationEditor.View.IVisualMathNode, Quire.Direction, Quire.Direction> MouseDragOver;
-    public event Quire.Delegate0 Activated;
-    public event Quire.Delegate0 Deactivated;
-    public event Quire.Delegate0 MoveLeft;
-    public event Quire.Delegate0 MoveRight;
-    public event Quire.Delegate0 MoveUp;
-    public event Quire.Delegate0 MoveDown;
-    public event Quire.Delegate0 MoveLeftByTerm;
-    public event Quire.Delegate0 MoveRightByTerm;
-    public event Quire.Delegate0 MoveToRegionStart;
-    public event Quire.Delegate0 MoveToRegionEnd;
-    public event Quire.Delegate0 Pi;
-    public event Quire.Delegate0 ScopeLeft;
-    public event Quire.Delegate0 ScopeRight;
-    public event Quire.Delegate0 FullyExpandScope;
-    public event Quire.Delegate0 FullyContractScope;
-    public event Quire.Delegate0 ExpandScope;
-    public event Quire.Delegate0 ContractScope;
-    public event Quire.Delegate0 DeleteLeft;
-    public event Quire.Delegate0 DeleteRight;
-    public event Quire.Delegate0 MoveToStart;
-    public event Quire.Delegate0 MoveToEnd;
-    public event Quire.Delegate0 MoveToOpposite;
-    public event Quire.Delegate0 Greek;
-    public event System.Action ToggleSubscript;
-    public event Quire.Delegate0 ExitGroupLeft;
-    public event Quire.Delegate0 ExitGroupRight;
-    public event Quire.Delegate0 ConvertToOperator;
-    public event Quire.Delegate0 InsertEvaluation;
-    public event System.Action InsertSymbolicEvaluation;
-    public event Quire.DelegateRef1<bool> OnCanTraverseForward;
-    public event Quire.DelegateRef1<bool> OnCanTraverseBackward;
-    public event Quire.DelegateRef1<bool> OnTraverseForward;
-    public event Quire.DelegateRef1<bool> OnTraverseBackward;
-    public event Quire.Delegate0 Copy;
-    public event Quire.DelegateRef1<bool> CanCopy;
-    public event Quire.DelegateRef1<bool> CanPaste;
-    public event Quire.DelegateFunction0<bool> Paste;
-    public event Quire.Delegate0 Cut;
-    public event Quire.DelegateRef1<bool> CanCut;
-    public event Quire.Delegate0 RequestShowRegionHistory;
-    public event Quire.Delegate0 RequestChangeToTextBox;
-    public event Quire.DelegateRef1<bool> CanShowRegionHistory;
-    public event Quire.Delegate1<int> RestoreFromHistory;
-    public event Quire.Delegate1<string> InsertOperator;
-    public event System.Action SwitchLineBreakOperator;
-    public event System.Action WarningDisplayFilterChanged;
-    public event Quire.EquationEditor.View.CanExecuteWithToggle CanToggleLineBreakOperator;
-    public event Quire.DelegateFunction1<bool, bool> SetIsReplacingPreviouseOperator;
-    public event Quire.Delegate1<bool> SetCurrentOperatorMayBeReplaced;
-    public event Quire.Delegate1<string> InsertString;
-    public event System.Action<Quire.Controls.Core.InputControlTypes> InsertInputControl;
-    public event Quire.DelegateRef1Var1<bool, System.Nullable<Quire.Controls.Core.InputControlTypes>> CanInsertInputControl;
-    public event Quire.DelegateRef1<bool> CanInsertFunction;
-    public event Quire.DelegateFunction1<bool, Quire.Controls.Core.FindReplaceQuery> CanPerformReplace;
-    public event Quire.Delegate1<Quire.Controls.Core.FindReplaceQuery> Replace;
-    public event Quire.Delegate1<System.Nullable<Quire.TableSize>> InsertMatrix;
-    public event Quire.Delegate3<Quire.EquationEditor.Tree.FormattedString, int, System.Nullable<Quire.Controls.Core.IdLabels>> InsertFunction;
-    public event System.Action<Quire.EquationEditor.Tree.FormattedString, int, System.Nullable<Quire.Controls.Core.IdLabels>, string[]> InsertFunctionWithArgs;
-    public event Quire.Delegate2<Quire.EquationEditor.Tree.FormattedString, System.Nullable<Quire.Controls.Core.IdLabels>> InsertId;
-    public event System.Action<string> InsertKeyword;
-    public event System.Action<string> InsertModifier;
-    public event System.Func<bool> CanInsertKeyword;
-    public event System.Action<Quire.EquationEditor.View.IVisualMathRegionNode, System.Windows.DependencyObject, System.Windows.DependencyObject> VisualParentChanged;
-    public event System.Action<Quire.EquationEditor.View.IVisualMatrixNode, int, int> DragIntoMatrixHiddenPart;
-    public event Quire.Delegate1<Quire.Direction> InsertRow;
-    public event Quire.Delegate1<Quire.Direction> InsertMatrixColumn;
-    public event Quire.Delegate0 DeleteRow;
-    public event Quire.Delegate0 DeleteMatrixColumn;
-    public event Quire.Delegate1<Quire.EquationEditor.Tree.MathNode> DeleteMatrixContents;
-    public event Quire.Delegate0 ClearCells;
-    public event Quire.DelegateRef1<bool> CanPerformColumnOperations;
-    public event Quire.DelegateRef1<bool> CanPerformClearCellsOperation;
-    public event Quire.DelegateRef1<bool> CanNavigateToOppositeOfScope;
-    public event Quire.Delegate0 SplitLinearNaryLine;
-    public event Quire.DelegateRef1<bool> CanPerformLinearNaryOperations;
-    public event Quire.DelegateRef1<bool> CanPerformRowOperations;
-    public event Quire.Delegate1<string> InsertValue;
-    public event Quire.Delegate1<System.Windows.Vector> DropRegion;
-    public event Quire.Delegate0 LabeledIdFormatChanged;
-    public event System.Action<System.Windows.DependencyPropertyChangedEventArgs> MathFormatChanged;
-    public event System.Action RootNodeChanged;
-    public event Quire.Delegate0 Evaluate;
-    public event System.Action<bool> RequestToAllowContextMenu;
-    public event System.Action VisibleWarningMessageChanged;
-    public event System.Action<bool> InputTagChanged;
-    public event System.Action<System.Collections.Generic.IEnumerable<Quire.Calculation.Core.Unit>> InsertUnitMonomial;
-    public event Quire.DelegateRef1<bool> CanPerformIdLabelOperations;
-    public event System.Action ToggleUnitIdLabel;
-    public event System.Action ToggleIdLabel;
-    public event System.Action UnsetIdLabel;
-    public event System.Action<Quire.Controls.Core.IdLabels> SetIdLabel;
-    public event System.Action Disposed;
+    [System.Diagnostics.Conditional("EQUATION_WRAPPING_DEBUG")]
+    private void Register_EQUATION_WRAPPING_DEBUG_Handlers()
+    {
+    }
 
     public Visibility LhsOfDefinitionVisibility
     {
@@ -163,9 +49,272 @@ internal partial class VisualMathRegionNode
         {
             return false;
         }
-
         definitionNode.UpdateVisibility(_lhsOfDefinitionVisibility);
         return true;
+    }
+
+    private static void HandleProhibitMouseClickPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        System.Windows.Controls.UIElementCollection children = ((VisualMathRegionNode)d).Children;
+        DebugTools.DevAssert(children.Count < 2);
+        bool isHitTestVisible = !Equals(e.NewValue, true);
+        for (int i = 0; i < children.Count; i++)
+        {
+            children[i].IsHitTestVisible = isHitTestVisible;
+        }
+    }
+
+    private static void OnRootNodePropertyChanged(System.Windows.DependencyObject d, System.Windows.DependencyPropertyChangedEventArgs e)
+    {
+        ((VisualMathRegionNode)d).OnRootNodeChanged(e);
+    }
+
+    private Thickness RootPadding => (Thickness)GetValue(RootPaddingProperty);
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("constructor placeholder kept in Mathcad order until its closure ordinal is calibrated")]
+    internal VisualMathRegionNode() { }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("constructor placeholder kept in Mathcad order until its closure ordinal is calibrated")]
+    internal VisualMathRegionNode(global::Quire.Controls.Internal.GestureManager gestureManager, global::Quire.DelegateFunction1<string, global::Quire.Calculation.Core.EngineError> getErrorDisplayTextDelegate) { }
+
+    public event Quire.Delegate1<char> KeyGesture;
+
+    public event Quire.EquationEditor.View.NodeClickHandler NodeClick;
+
+    public event Quire.EquationEditor.View.NodeDoubleClickHandler NodeDoubleClick;
+
+    public event Quire.Delegate3<Quire.EquationEditor.View.IVisualMathNode, Quire.Direction, Quire.Direction> MouseDragOver;
+
+    public event Quire.Delegate0 Activated;
+
+    public event Quire.Delegate0 Deactivated;
+
+    public event Quire.Delegate0 MoveLeft;
+
+    public event Quire.Delegate0 MoveRight;
+
+    public event Quire.Delegate0 MoveUp;
+
+    public event Quire.Delegate0 MoveDown;
+
+    public event Quire.Delegate0 MoveLeftByTerm;
+
+    public event Quire.Delegate0 MoveRightByTerm;
+
+    public event Quire.Delegate0 MoveToRegionStart;
+
+    public event Quire.Delegate0 MoveToRegionEnd;
+
+    public event Quire.Delegate0 Pi;
+
+    public event Quire.Delegate0 ScopeLeft;
+
+    public event Quire.Delegate0 ScopeRight;
+
+    public event Quire.Delegate0 FullyExpandScope;
+
+    public event Quire.Delegate0 FullyContractScope;
+
+    public event Quire.Delegate0 ExpandScope;
+
+    public event Quire.Delegate0 ContractScope;
+
+    public event Quire.Delegate0 DeleteLeft;
+
+    public event Quire.Delegate0 DeleteRight;
+
+    public event Quire.Delegate0 MoveToStart;
+
+    public event Quire.Delegate0 MoveToEnd;
+
+    public event Quire.Delegate0 MoveToOpposite;
+
+    public event Quire.Delegate0 Greek;
+
+    public event System.Action ToggleSubscript;
+
+    public event Quire.Delegate0 ExitGroupLeft;
+
+    public event Quire.Delegate0 ExitGroupRight;
+
+    public event Quire.Delegate0 ConvertToOperator;
+
+    public event Quire.Delegate0 InsertEvaluation;
+
+    public event System.Action InsertSymbolicEvaluation;
+
+    public event Quire.DelegateRef1<bool> OnCanTraverseForward;
+
+    public event Quire.DelegateRef1<bool> OnCanTraverseBackward;
+
+    public event Quire.DelegateRef1<bool> OnTraverseForward;
+
+    public event Quire.DelegateRef1<bool> OnTraverseBackward;
+
+    public event Quire.Delegate0 Copy;
+
+    public event Quire.DelegateRef1<bool> CanCopy;
+
+    public event Quire.DelegateRef1<bool> CanPaste;
+
+    public event Quire.DelegateFunction0<bool> Paste;
+
+    public event Quire.Delegate0 Cut;
+
+    public event Quire.DelegateRef1<bool> CanCut;
+
+    public event Quire.Delegate0 RequestShowRegionHistory;
+
+    public event Quire.Delegate0 RequestChangeToTextBox;
+
+    public event Quire.DelegateRef1<bool> CanShowRegionHistory;
+
+    public event Quire.Delegate1<int> RestoreFromHistory;
+
+    public event Quire.Delegate1<string> InsertOperator;
+
+    public event System.Action SwitchLineBreakOperator;
+
+    public event System.Action WarningDisplayFilterChanged;
+
+    public event Quire.EquationEditor.View.CanExecuteWithToggle CanToggleLineBreakOperator;
+
+    private const string SExpressionComplexIndicator = "@";
+
+    private bool _isLogicalFocusWithinScriptableControl;
+
+    private bool _isSymbolicEvalKeywordsShown;
+
+    private Quire.Controls.Internal.GestureManager _activeGestureManager;
+
+    private Quire.Controls.Internal.GestureManager _defaultGestureManager;
+
+    private Quire.Controls.Internal.GestureManager _emptyGestureManager;
+
+    private Quire.Controls.Internal.GestureManager _limitSideGestureManager;
+
+    private Quire.EquationEditor.View.IVisualFactory _visualFactory;
+
+    private Quire.Controls.Core.NodeMessageAdorner _message;
+
+    private Quire.Controls.Internal.RubberBandHighlighter _highlight;
+
+    private Quire.Controls.Internal.HistoryPopup _historyPopup;
+
+    private System.Windows.Point _mouseDownPosition;
+
+    private const double DragHysteresis = 5d;
+
+    private bool _isDragging;
+
+    private string _previouseKeys;
+
+    private Quire.Delegate0 _loadedEvent;
+
+    private readonly Quire.DelegateFunction1<string, Quire.Calculation.Core.EngineError> GetErrorDisplayText;
+
+    private System.Collections.Generic.IDictionary<Quire.Controls.Core.IdLabels, Quire.Controls.Core.ExtendedFont> _previousLabeledIdFormat;
+
+    private System.Collections.Generic.IDictionary<Quire.Controls.Core.IdLabels, int> _previousLabeledIdFormatRevisionNumber;
+
+    public void EnsureFocus()
+    {
+        if (DebugTools.DevAssert(IsLogicalFocusWithin, null).Passed && !IsFocused)
+        {
+            base.Focus();
+        }
+    }
+
+    public void CloseEditingMode()
+    {
+        WpfUtils.ExecuteCommandIfFocusedElementIsDescendantOf(this, EditableComboBoxCommands.CloseEditingMode);
+    }
+
+    public void CloseComboBoxDropDown()
+    {
+        WpfUtils.ExecuteCommandIfFocusedElementIsDescendantOf(this, ComboBoxControl.CloseComboBoxDropDownCommand);
+    }
+
+    public event Quire.DelegateFunction1<bool, bool> SetIsReplacingPreviouseOperator;
+
+    public event Quire.Delegate1<bool> SetCurrentOperatorMayBeReplaced;
+
+    public event Quire.Delegate1<string> InsertString;
+
+    public event System.Action<Quire.Controls.Core.InputControlTypes> InsertInputControl;
+
+    public event Quire.DelegateRef1Var1<bool, System.Nullable<Quire.Controls.Core.InputControlTypes>> CanInsertInputControl;
+
+    public event Quire.DelegateRef1<bool> CanInsertFunction;
+
+    public event Quire.DelegateFunction1<bool, Quire.Controls.Core.FindReplaceQuery> CanPerformReplace;
+
+    public event Quire.Delegate1<Quire.Controls.Core.FindReplaceQuery> Replace;
+
+    public event Quire.Delegate1<System.Nullable<Quire.TableSize>> InsertMatrix;
+
+    public event Quire.Delegate3<Quire.EquationEditor.Tree.FormattedString, int, System.Nullable<Quire.Controls.Core.IdLabels>> InsertFunction;
+
+    public event System.Action<Quire.EquationEditor.Tree.FormattedString, int, System.Nullable<Quire.Controls.Core.IdLabels>, string[]> InsertFunctionWithArgs;
+
+    public event Quire.Delegate2<Quire.EquationEditor.Tree.FormattedString, System.Nullable<Quire.Controls.Core.IdLabels>> InsertId;
+
+    public event System.Action<string> InsertKeyword;
+
+    public event System.Action<string> InsertModifier;
+
+    public event System.Func<bool> CanInsertKeyword;
+
+    public event System.Action<Quire.EquationEditor.View.IVisualMathRegionNode, System.Windows.DependencyObject, System.Windows.DependencyObject> VisualParentChanged;
+
+    public event System.Action<Quire.EquationEditor.View.IVisualMatrixNode, int, int> DragIntoMatrixHiddenPart;
+
+    public event Quire.Delegate1<Quire.Direction> InsertRow;
+
+    public event Quire.Delegate1<Quire.Direction> InsertMatrixColumn;
+
+    public event Quire.Delegate0 DeleteRow;
+
+    public event Quire.Delegate0 DeleteMatrixColumn;
+
+    public event Quire.Delegate1<Quire.EquationEditor.Tree.MathNode> DeleteMatrixContents;
+
+    public event Quire.Delegate0 ClearCells;
+
+    public event Quire.DelegateRef1<bool> CanPerformColumnOperations;
+
+    public event Quire.DelegateRef1<bool> CanPerformClearCellsOperation;
+
+    public event Quire.DelegateRef1<bool> CanNavigateToOppositeOfScope;
+
+    public event Quire.Delegate0 SplitLinearNaryLine;
+
+    public event Quire.DelegateRef1<bool> CanPerformLinearNaryOperations;
+
+    public event Quire.DelegateRef1<bool> CanPerformRowOperations;
+
+    public event Quire.Delegate1<string> InsertValue;
+
+    public event Quire.Delegate1<System.Windows.Vector> DropRegion;
+
+    public IMathFormat RootMathFormat => new StaticMathFormat(MathFormat);
+
+    public event Quire.Delegate0 LabeledIdFormatChanged;
+
+    public event System.Action<System.Windows.DependencyPropertyChangedEventArgs> MathFormatChanged;
+
+    event Quire.Delegate0 Quire.EquationEditor.View.IVisualMathRegionNode.Loaded
+    {
+        add
+        {
+            _loadedEvent = (Quire.Delegate0)Delegate.Combine(_loadedEvent, value);
+        }
+        remove
+        {
+            _loadedEvent = (Quire.Delegate0)Delegate.Remove(_loadedEvent, value);
+        }
     }
 
     public IVisualFactory VisualFactory
@@ -174,9 +323,10 @@ internal partial class VisualMathRegionNode
         set => _visualFactory = value;
     }
 
-    private Thickness RootPadding => (Thickness)GetValue(RootPaddingProperty);
-
-    public IMathFormat RootMathFormat => new StaticMathFormat(MathFormat);
+    void IVisualMathRegionNode.Focus()
+    {
+        base.Focus();
+    }
 
     public IVisualMathNode RootNode
     {
@@ -184,13 +334,308 @@ internal partial class VisualMathRegionNode
         set => SetValue(RootNodeProperty, value);
     }
 
+    public event System.Action RootNodeChanged;
+
+    public void WriteImageTo(System.IO.Stream stream)
+    {
+        WpfUtils.DoEvents();
+        ImageUtils.SavePngFromElementUsingScreenDpi(this, stream, null);
+    }
+
+    public event Quire.Delegate0 Evaluate;
+
+    public void OnDragCommitElement(System.Windows.Vector offset)
+    {
+        if (DropRegion != null)
+        {
+            DropRegion.Invoke(offset);
+        }
+    }
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        e.Handled = _activeGestureManager.Execute(e);
+        if (!e.Handled && Gestures.Space.Matches(null, e))
+        {
+            if (CanConvertToTextRegion())
+            {
+                FireRequestChangeToTextBox();
+            }
+            else
+            {
+                AutomateKeypress(' ');
+            }
+            e.Handled = true;
+        }
+        if ((int)e.Key != 116 && (int)e.Key != 117 && ((int)e.Key < 34 || (int)e.Key > 69) && ((int)e.Key < 140 || (int)e.Key > 154))
+        {
+            ClearKeyStrokesCache();
+        }
+    }
+
+    protected override void OnTextInput(TextCompositionEventArgs e)
+    {
+        base.OnTextInput(e);
+        foreach (char c in e.Text)
+        {
+            AutomateKeypress(c);
+        }
+        e.Handled = true;
+    }
+
     public override double EffectiveBaselineY => 0.0;
 
     public override double EffectiveScriptBaselineY => 0.0;
 
+    protected override Size MeasureStaticLayout(Size availableSize)
+    {
+        if (Children.Count == 0)
+        {
+            return new Size(0.0, 0.0);
+        }
+        var child = (FrameworkElement)Children[0];
+        child.Measure(WpfUtils.SizeInfinity);
+        Size desiredSize = child.DesiredSize;
+        desiredSize.Height += RootPadding.Top + RootPadding.Bottom;
+        desiredSize.Width += RootPadding.Left + RootPadding.Right;
+        return desiredSize;
+    }
+
+    public void MeasureResizableChildNode(Vector offset, bool changeWidth, bool changeHeight, bool resizeInProgress)
+    {
+        if (resizeInProgress)
+        {
+            var resizableChild = Children[0] as IVisualResizableScriptableControlNode;
+            if (resizableChild != null)
+            {
+                resizableChild.UpdateOnBorderResize(offset, changeWidth, changeHeight, null);
+            }
+            var definitionNode = Children[0] as VisualDefinitionNode;
+            if (definitionNode != null && definitionNode.Children.Count == 3)
+            {
+                var lhsChild = definitionNode.Children[2] as IVisualResizableScriptableControlNode;
+                if (lhsChild != null)
+                {
+                    lhsChild.UpdateOnBorderResize(offset, changeWidth, changeHeight, null);
+                }
+            }
+        }
+    }
+
+    protected override Size ArrangeStaticLayout(Size finalSize)
+    {
+        if (Children.Count == 0)
+        {
+            return new Size(0.0, 0.0);
+        }
+        var child = (FrameworkElement)Children[0];
+        child.Arrange(new Rect(new Point(RootPadding.Left, RootPadding.Top), child.DesiredSize));
+        return finalSize;
+    }
+
+    protected override void OnRender(DrawingContext dc)
+    {
+        base.OnRender(dc);
+        if (LhsOfDefinitionVisibility != Visibility.Visible)
+        {
+            VisualDefinitionNode definitionNode = GetDefinitionNode();
+            if (definitionNode != null && MathFormat.HighlightColor.HasValue)
+            {
+                VisualMathNode visualMathNode = (VisualMathNode)definitionNode.SecondOperand;
+                GeneralTransform generalTransform = visualMathNode.TransformToAncestor(this);
+                Rect rect = new Rect(new Point(0.0, 0.0), visualMathNode.RenderSize);
+                Rect val = generalTransform.TransformBounds(rect);
+                dc.DrawRectangle(new SolidColorBrush(MathFormat.HighlightColor.GetValueOrDefault()), null, val);
+                CombinedGeometry combinedGeometry = new CombinedGeometry(GeometryCombineMode.Exclude, new RectangleGeometry(new Rect(new Point(0.0, 0.0), RenderSize)), new RectangleGeometry(val));
+                combinedGeometry.Freeze();
+                dc.DrawGeometry(Brushes.Transparent, null, combinedGeometry);
+                return;
+            }
+        }
+        dc.DrawRectangle(Brushes.Transparent, null, new Rect(RenderSize));
+    }
+
+    private Quire.Controls.Internal.VisualDefinitionNode GetDefinitionNode()
+    {
+        return WpfUtils.GetVisualDescendantsBreadthFirstOfType<VisualDefinitionNode>(this).FirstOrDefault();
+    }
+
+    private void HandleMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.Handled && !IsLogicalFocusWithin)
+        {
+            ICanBlockFocus canBlockFocus = CanBlockFocusUtils.TryFindICanBlockFocusAncestorUntilGivenAncestorIsReached(e, this);
+            if (canBlockFocus?.BlockFocus == true)
+            {
+                return;
+            }
+        }
+        ClearKeyStrokesCache();
+        if (AttachedProperties.GetProhibitMouseClick(this) && e.ButtonState == MouseButtonState.Pressed && e.ClickCount == 1)
+        {
+            return;
+        }
+        if (Mouse.Captured is FrameworkElement frameworkElement && frameworkElement != this && e.Handled)
+        {
+            Point position = e.GetPosition(frameworkElement);
+            if (!new Rect(frameworkElement.RenderSize).ContainsAccountingForMeasurementError(position))
+            {
+                return;
+            }
+        }
+        _mouseDownPosition = e.GetPosition(this);
+        if (OnInput(_mouseDownPosition, e.ClickCount, !e.Handled))
+        {
+            e.Handled = true;
+        }
+    }
+
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        if (Mouse.Captured != this || e.LeftButton != MouseButtonState.Pressed)
+        {
+            return;
+        }
+        Point position = e.GetPosition(this);
+        if (!_isDragging)
+        {
+            if (WpfUtils.DistancePointToPoint(position, _mouseDownPosition) < 5.0)
+            {
+                return;
+            }
+            _isDragging = true;
+        }
+        VisualMathNodeHitTestResult hitTestResult = GetHitTestResult(position);
+        if (hitTestResult == null)
+        {
+            return;
+        }
+        Direction arg;
+        if (position.X < _mouseDownPosition.X)
+        {
+            arg = Direction.Left;
+        }
+        else
+        {
+            arg = Direction.Right;
+        }
+        e.Handled = true;
+        Direction direction = hitTestResult.NodeSideHit;
+        if (direction == Direction.Indeterminate)
+        {
+            direction = hitTestResult.CaretSideHit;
+        }
+        IVisualMatrixNode visualMatrixNode = ((DependencyObject)hitTestResult.NodeHit).TryFindVisualAncestor<IVisualMatrixNode>();
+        if (visualMatrixNode != null)
+        {
+            int rowShift = 0;
+            int columnShift = 0;
+            visualMatrixNode.TryDragIntoHiddenPart(hitTestResult.NodeHit, out rowShift, out columnShift);
+            if ((rowShift != 0 || columnShift != 0) && DragIntoMatrixHiddenPart != null)
+            {
+                DragIntoMatrixHiddenPart(visualMatrixNode, rowShift, columnShift);
+            }
+        }
+        if (MouseDragOver != null)
+        {
+            MouseDragOver(hitTestResult.NodeHit, arg, direction);
+        }
+    }
+
+    protected override void OnMouseUp(System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (Mouse.Captured == this)
+        {
+            Mouse.Capture(null);
+        }
+        base.OnMouseUp(e);
+    }
+
+    protected override void OnStylusDown(System.Windows.Input.StylusDownEventArgs e)
+    {
+        e.Handled = OnInput(e.GetPosition(this), e.TapCount, true);
+    }
+
+    private bool OnInput(Point position, int count, bool capture = true)
+    {
+        if (Mouse.Captured == this)
+        {
+            return true;
+        }
+        VisualMathNodeHitTestResult hitTestResult = GetHitTestResult(position);
+        if (hitTestResult == null)
+        {
+            return true;
+        }
+        if (capture)
+        {
+            Mouse.Capture(this);
+        }
+        _isDragging = false;
+        if (count == 1)
+        {
+            IVisualComboBoxControlNode visualComboBoxControlNode = hitTestResult.NodeHit as IVisualComboBoxControlNode;
+            bool isDropDownOpen = visualComboBoxControlNode?.IsDropDownOpen ?? false;
+            FireNodeClick(hitTestResult.NodeHit, hitTestResult.CaretSideHit, hitTestResult.NodeSideHit, hitTestResult.OperatorPartIndexHit, hitTestResult.PointHit);
+            if (visualComboBoxControlNode != null)
+            {
+                visualComboBoxControlNode.IsDropDownOpen = isDropDownOpen;
+            }
+        }
+        else if (count == 2)
+        {
+            FireNodeDoubleClick(hitTestResult.NodeHit, hitTestResult.CaretSideHit, hitTestResult.NodeSideHit, hitTestResult.OperatorPartIndexHit, hitTestResult.PointHit);
+        }
+        return true;
+    }
+
+    private Quire.Controls.Internal.VisualMathNodeHitTestResult GetHitTestResult(System.Windows.Point position)
+    {
+        return GetNodeAtPoint(position) as VisualMathNodeHitTestResult;
+    }
+
+    protected override void OnGotKeyboardFocus(System.Windows.Input.KeyboardFocusChangedEventArgs e)
+    {
+        base.OnGotKeyboardFocus(e);
+        if (e.NewFocus == this)
+        {
+            ImeHandler.HandleImeFocus();
+        }
+    }
+
+    protected override void OnLostKeyboardFocus(System.Windows.Input.KeyboardFocusChangedEventArgs e)
+    {
+        base.OnLostKeyboardFocus(e);
+        ClearKeyStrokesCache();
+    }
+
     public bool IsLogicalFocusWithin { get; set; }
 
     public bool IsLogicalFocusWithinScriptableControl => _isLogicalFocusWithinScriptableControl;
+
+    public event System.Action<bool> RequestToAllowContextMenu;
+
+    private void HandleRequestRestoreInsertionPoint(object sender, System.Windows.RoutedEventArgs args)
+    {
+        if (IsLogicalFocusWithin)
+        {
+            args.Handled = true;
+        }
+    }
+
+    public void FireRequestRestoreInsertionPoint(Quire.EquationEditor.Tree.RequestRestoreInsertionPointEventArgs requestRestoreInsertionPointEventArgs)
+    {
+        var routedEventArgs = new RoutedEventArgs(CommonRoutedEvents.RequestRestoreInsertionPointEvent);
+        RaiseEvent(routedEventArgs);
+        requestRestoreInsertionPointEventArgs.RequestHandled = routedEventArgs.Handled;
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Roslyn gives the foreach variable local slot 0 where the original keeps RubberBandHighlighter there (stloc.1 vs stloc.0)")]
+    public void SetWarnings(IList<(RedefinitionWarning, IVisualMathNode)> warnings) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public event System.Action VisibleWarningMessageChanged;
 
     public NodeMessageAdorner VisibleWarningMessage
     {
@@ -202,59 +647,19 @@ internal partial class VisualMathRegionNode
         }
     }
 
-    public Point Location
+    private Quire.Controls.Core.NodeMessageAdorner _visibleWarningMessage;
+
+    private System.Windows.Visibility _lhsOfDefinitionVisibility;
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("the ICanBlockFocus conditional and the local layout differ from the original (brtrue sense at #19)")]
+    private void HandleLostFocus(object sender, RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    protected override void OnLostMouseCapture(System.Windows.Input.MouseEventArgs e)
     {
-        get => (Point)GetValue(LocationProperty);
-        set => SetValue(LocationProperty, value);
+        base.OnLostMouseCapture(e);
+        ClearKeyStrokesCache();
     }
-
-    internal RubberBandHighlighter ErrorHighlighter
-    {
-        get => _highlight;
-        set
-        {
-            if (_highlight != null)
-            {
-                _highlight.Remove();
-            }
-
-            _highlight = value;
-        }
-    }
-
-    internal NodeMessageAdorner ErrorMessage
-    {
-        get => _message;
-        set
-        {
-            if (_message != null)
-            {
-                _message.Remove();
-            }
-
-            _message = value;
-        }
-    }
-
-    public WarningsTypesToShow WarningDisplayFilter => AttachedProperties.GetWarningDisplayFilter(this);
-
-    internal IList<ValueTuple<RubberBandHighlighter, NodeMessageAdorner>> WarningTuples { get; set; }
-
-    public IEnumerable<NodeMessageAdorner> NodeMessageAdorners
-    {
-        get
-        {
-            List<NodeMessageAdorner> adorners = new List<NodeMessageAdorner>();
-            if (ErrorMessage != null)
-            {
-                adorners.Add(ErrorMessage);
-            }
-
-            return adorners;
-        }
-    }
-
-    public bool Activating { get; set; }
 
     private void FireLoaded(object sender, RoutedEventArgs e)
     {
@@ -278,7 +683,6 @@ internal partial class VisualMathRegionNode
         {
             IsLogicalFocusWithin = true;
         }
-
         if (Activated != null)
         {
             Activated.Invoke();
@@ -397,6 +801,16 @@ internal partial class VisualMathRegionNode
         }
     }
 
+    internal void FireCanNavigateToOppositeOfScope(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canNavigate = false;
+        if (CanNavigateToOppositeOfScope != null)
+        {
+            CanNavigateToOppositeOfScope.Invoke(ref canNavigate);
+        }
+        e.CanExecute = canNavigate;
+    }
+
     internal void FireMoveToOpposite()
     {
         if (MoveToOpposite != null)
@@ -503,6 +917,32 @@ internal partial class VisualMathRegionNode
         }
     }
 
+    public void FireInsertKeyword(string sExpression)
+    {
+        if (InsertKeyword != null)
+        {
+            InsertKeyword.Invoke(sExpression);
+        }
+    }
+
+    public void FireCanInsertKeyword(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canInsert = false;
+        if (CanInsertKeyword != null)
+        {
+            canInsert = CanInsertKeyword.Invoke();
+        }
+        e.CanExecute = canInsert;
+    }
+
+    public void FireInsertModifier(string sExpression)
+    {
+        if (InsertModifier != null)
+        {
+            InsertModifier.Invoke(sExpression);
+        }
+    }
+
     internal void FireInsertEvaluation()
     {
         if (InsertEvaluation != null)
@@ -519,53 +959,6 @@ internal partial class VisualMathRegionNode
         }
     }
 
-    public void CloseEditingMode()
-    {
-        WpfUtils.ExecuteCommandIfFocusedElementIsDescendantOf(this, EditableComboBoxCommands.CloseEditingMode);
-    }
-
-    public void CloseComboBoxDropDown()
-    {
-        WpfUtils.ExecuteCommandIfFocusedElementIsDescendantOf(this, ComboBoxControl.CloseComboBoxDropDownCommand);
-    }
-
-    protected override void OnLostKeyboardFocus(System.Windows.Input.KeyboardFocusChangedEventArgs e)
-    {
-        base.OnLostKeyboardFocus(e);
-        ClearKeyStrokesCache();
-    }
-
-    protected override void OnLostMouseCapture(System.Windows.Input.MouseEventArgs e)
-    {
-        base.OnLostMouseCapture(e);
-        ClearKeyStrokesCache();
-    }
-
-    protected override void OnGotKeyboardFocus(System.Windows.Input.KeyboardFocusChangedEventArgs e)
-    {
-        base.OnGotKeyboardFocus(e);
-        if (e.NewFocus == this)
-        {
-            ImeHandler.HandleImeFocus();
-        }
-    }
-
-    public void FireInsertKeyword(string sExpression)
-    {
-        if (InsertKeyword != null)
-        {
-            InsertKeyword.Invoke(sExpression);
-        }
-    }
-
-    public void FireInsertModifier(string sExpression)
-    {
-        if (InsertModifier != null)
-        {
-            InsertModifier.Invoke(sExpression);
-        }
-    }
-
     public void FireSwitchLineBreakOperator()
     {
         if (SwitchLineBreakOperator != null)
@@ -574,80 +967,49 @@ internal partial class VisualMathRegionNode
         }
     }
 
-    internal void FireCanNavigateToOppositeOfScope(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    public bool CanConvertToTextRegion()
     {
-        bool canNavigate = false;
-        if (CanNavigateToOppositeOfScope != null)
+        bool canConvert = false;
+        if (Quire.License.LicenseManager.Instance.HasValidLicense)
         {
-            CanNavigateToOppositeOfScope.Invoke(ref canNavigate);
+            if (DataContext is EquationControl equationControl)
+            {
+                canConvert = IsTextRegionEnabled(equationControl);
+            }
+            else
+            {
+                var whiteboardContainer = DataContext as Quire.Controls.Core.Whiteboard.IWhiteboardItemContainer;
+                if (whiteboardContainer != null && !(whiteboardContainer is System.Windows.Controls.RichTextBox)
+                    && whiteboardContainer.ActiveItem is EquationControl activeEquation)
+                {
+                    canConvert = IsTextRegionEnabled(activeEquation);
+                }
+                else if (!(DataContext is Quire.Controls.Core.Whiteboard.IItemContainerWithoutTextRegion)
+                    && DataContext is Quire.Controls.Core.Whiteboard.IWhiteboardItemContainerWithActiveItem withActiveItem
+                    && withActiveItem.ActiveItem is EquationControl activeItemEquation)
+                {
+                    canConvert = IsTextRegionEnabled(activeItemEquation);
+                }
+            }
         }
-
-        e.CanExecute = canNavigate;
+        return canConvert;
     }
 
-    public void FireCanInsertKeyword(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    private bool IsTextRegionEnabled(EquationControl equationControl)
     {
-        bool canInsert = false;
-        if (CanInsertKeyword != null)
-        {
-            canInsert = CanInsertKeyword.Invoke();
-        }
-
-        e.CanExecute = canInsert;
+        return equationControl.IsChangeToTextBoxReady()
+            && equationControl.EquationType == Quire.Controls.Core.EquationTypes.Expression
+            && !equationControl.EquationSExpression.Contains("@")
+            && equationControl.CurrentCaretInsertionType == Quire.EquationEditor.Tree.Navigation.CaretInsertionTypes.Normal
+            && equationControl.CurrentNode?.Parent.DescriptorName == "ROOT"
+            && (equationControl.CurrentNode?.DescriptorName == "IDENTIFIER"
+                    && ((Quire.EquationEditor.Tree.IdentifierNodeInfo)equationControl.CurrentNode?.NodeInfo).HasNoLabel
+                || equationControl.CurrentNode?.DescriptorName == "NUMERIC");
     }
 
-    public void OnDragCommitElement(System.Windows.Vector offset)
+    public void FireRequestChangeToTextBox()
     {
-        if (DropRegion != null)
-        {
-            DropRegion.Invoke(offset);
-        }
-    }
-
-    private static void OnRootNodePropertyChanged(System.Windows.DependencyObject d, System.Windows.DependencyPropertyChangedEventArgs e)
-    {
-        ((VisualMathRegionNode)d).OnRootNodeChanged(e);
-    }
-
-    private Quire.Controls.Internal.VisualDefinitionNode GetDefinitionNode()
-    {
-        return WpfUtils.GetVisualDescendantsBreadthFirstOfType<VisualDefinitionNode>(this).FirstOrDefault();
-    }
-
-    protected override void OnMouseUp(System.Windows.Input.MouseButtonEventArgs e)
-    {
-        if (Mouse.Captured == this)
-        {
-            Mouse.Capture(null);
-        }
-
-        base.OnMouseUp(e);
-    }
-
-    protected override void OnStylusDown(System.Windows.Input.StylusDownEventArgs e)
-    {
-        e.Handled = OnInput(e.GetPosition(this), e.TapCount, true);
-    }
-
-    private Quire.Controls.Internal.VisualMathNodeHitTestResult GetHitTestResult(System.Windows.Point position)
-    {
-        return GetNodeAtPoint(position) as VisualMathNodeHitTestResult;
-    }
-
-    private void HandleRequestRestoreInsertionPoint(object sender, System.Windows.RoutedEventArgs args)
-    {
-        if (IsLogicalFocusWithin)
-        {
-            args.Handled = true;
-        }
-    }
-
-    public void EnsureFocus()
-    {
-        if (DebugTools.DevAssert(IsLogicalFocusWithin, null).Passed && !IsFocused)
-        {
-            base.Focus();
-        }
+        RequestChangeToTextBox?.Invoke();
     }
 
     public void FireInsertOperator(string nodeName)
@@ -655,6 +1017,23 @@ internal partial class VisualMathRegionNode
         if (InsertOperator != null)
         {
             InsertOperator.Invoke(nodeName);
+        }
+    }
+
+    public void FireSetIsReplacingPreviouseOperator(bool isReplacingPreviouseOperator)
+    {
+        if (SetIsReplacingPreviouseOperator != null)
+        {
+            SetIsReplacingPreviouseOperator.Invoke(isReplacingPreviouseOperator);
+        }
+    }
+
+    public void FireSetIsReplacingPreviouseOperator(bool isReplacingPreviouseOperator, out bool success)
+    {
+        success = false;
+        if (SetIsReplacingPreviouseOperator != null)
+        {
+            success = SetIsReplacingPreviouseOperator.Invoke(isReplacingPreviouseOperator);
         }
     }
 
@@ -696,6 +1075,37 @@ internal partial class VisualMathRegionNode
         {
             InsertString.Invoke(str);
         }
+    }
+
+    public void FireInsertComboBoxControl(Quire.Controls.Core.InputControlTypes inputControlType)
+    {
+        InsertInputControl?.Invoke(inputControlType);
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("pattern-variable local slot order: the original keeps the bool in slot 2 (stloc.3 vs stloc.2)")]
+    public void FireCanInsertInputControl(object sender, CanExecuteRoutedEventArgs canExecuteRoutedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public void FireInsertInputControl(Quire.Controls.Core.InputControlTypes inputControlType)
+    {
+        InsertInputControl?.Invoke(inputControlType);
+    }
+
+    public void FireCanInsertFunction(object sender, System.Windows.Input.CanExecuteRoutedEventArgs eArgs)
+    {
+        bool canExecute = false;
+        CanInsertFunction?.Invoke(ref canExecute);
+        eArgs.CanExecute = canExecute;
+    }
+
+    public void FireInsertFunction(Quire.EquationEditor.Tree.FormattedString funcName, int argsCount, System.Nullable<Quire.Controls.Core.IdLabels> label)
+    {
+        InsertFunction?.Invoke(funcName, argsCount, label);
+    }
+
+    public void FireInsertFunction(Quire.EquationEditor.Tree.FormattedString funcName, int argsCount, System.Nullable<Quire.Controls.Core.IdLabels> label, string[] args)
+    {
+        InsertFunctionWithArgs?.Invoke(funcName, argsCount, label, args);
     }
 
     public void FireInsertRow(Quire.Direction direction)
@@ -746,6 +1156,165 @@ internal partial class VisualMathRegionNode
         }
     }
 
+    internal void FireCanPerformColumnOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canExecute = false;
+        if (CanPerformColumnOperations != null)
+        {
+            CanPerformColumnOperations.Invoke(ref canExecute);
+        }
+        e.CanExecute = canExecute;
+    }
+
+    internal void FireCanPerformCearCellsOperation(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canExecute = false;
+        if (CanPerformClearCellsOperation != null)
+        {
+            CanPerformClearCellsOperation.Invoke(ref canExecute);
+        }
+        e.CanExecute = canExecute;
+    }
+
+    public void FirePaste(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (Paste != null)
+        {
+            BuildAndExecPasteCmd();
+            e.Handled = true;
+        }
+    }
+
+    public void FirePaste()
+    {
+        if (Paste != null)
+        {
+            BuildAndExecPasteCmd();
+        }
+    }
+
+    public void FireCanPaste(object sender, CanExecuteRoutedEventArgs e)
+    {
+        bool canPaste = false;
+        if (CanPaste != null)
+        {
+            CanPaste.Invoke(ref canPaste);
+        }
+        e.CanExecute = canPaste;
+        if (!e.CanExecute)
+        {
+            e.Handled = true;
+        }
+    }
+
+    public void FireCopy(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (Copy != null)
+        {
+            Copy.Invoke();
+            e.Handled = true;
+        }
+    }
+
+    public void FireCopy()
+    {
+        if (Copy != null)
+        {
+            Copy.Invoke();
+        }
+    }
+
+    public void FireCanCopy(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canExecute = false;
+        if (CanCopy != null)
+        {
+            CanCopy.Invoke(ref canExecute);
+        }
+        e.CanExecute = canExecute;
+    }
+
+    public void FireCut(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (Cut != null)
+        {
+            BuildAndExecCutCmd();
+            e.Handled = true;
+        }
+    }
+
+    public void FireCut()
+    {
+        if (Cut != null)
+        {
+            BuildAndExecCutCmd();
+        }
+    }
+
+    public void FireCanCut(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canExecute = false;
+        if (CanCut != null)
+        {
+            CanCut.Invoke(ref canExecute);
+        }
+        e.CanExecute = canExecute;
+    }
+
+    public void FireShowRegionHistory(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (RequestShowRegionHistory != null)
+        {
+            RequestShowRegionHistory.Invoke();
+            e.Handled = true;
+        }
+    }
+
+    public void FireCanShowRegionHistory(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canExecute = false;
+        if (CanShowRegionHistory != null)
+        {
+            CanShowRegionHistory.Invoke(ref canExecute);
+        }
+        e.CanExecute = canExecute;
+    }
+
+    public Point Location
+    {
+        get => (Point)GetValue(LocationProperty);
+        set => SetValue(LocationProperty, value);
+    }
+
+    public void GetContent(System.IO.Stream stream)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Size Size
+    {
+        get
+        {
+            // Mathcad reads ActualHeight before ActualWidth.
+            double height = ActualHeight;
+            return new Size(ActualWidth, height);
+        }
+    }
+
+    private void OnRootNodeChanged(DependencyPropertyChangedEventArgs args)
+    {
+        Children.Clear();
+        if (args.NewValue == null)
+        {
+            return;
+        }
+        var element = (UIElement)args.NewValue;
+        element.IsHitTestVisible = !AttachedProperties.GetProhibitMouseClick(this);
+        Children.Add(element);
+        TryFindDefinitionAndUpdateIsLhsVisible();
+        FireRootNodeChanged();
+    }
+
     private void FireRootNodeChanged()
     {
         if (RootNodeChanged != null)
@@ -778,218 +1347,52 @@ internal partial class VisualMathRegionNode
         }
     }
 
-    public void FireNavigateUp()
+    public void SetError(IEngineError error, IVisualMathNode node)
     {
-        if (MoveUp != null)
+        SetError(error, node != null ? new IVisualMathNode[1] { node } : null);
+    }
+
+    internal RubberBandHighlighter ErrorHighlighter
+    {
+        get => _highlight;
+        set
         {
-            MoveUp.Invoke();
+            if (_highlight != null)
+            {
+                _highlight.Remove();
+            }
+            _highlight = value;
         }
     }
 
-    public void FireNavigateDown()
+    internal NodeMessageAdorner ErrorMessage
     {
-        if (MoveDown != null)
+        get => _message;
+        set
         {
-            MoveDown.Invoke();
+            if (_message != null)
+            {
+                _message.Remove();
+            }
+            _message = value;
         }
     }
 
-    public void FireLabeledIdFormatChanged()
+    private static void HandleWarningDisplayFilterChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (LabeledIdFormatChanged != null)
+        if (d is VisualMathRegionNode node)
         {
-            LabeledIdFormatChanged.Invoke();
+            node.WarningDisplayFilterChanged?.Invoke();
         }
     }
 
-    public void FireSplitLinearNaryLine()
-    {
-        if (SplitLinearNaryLine != null)
-        {
-            SplitLinearNaryLine.Invoke();
-        }
-    }
+    public WarningsTypesToShow WarningDisplayFilter => AttachedProperties.GetWarningDisplayFilter(this);
 
-    public void FireInputTagChanged(bool isInput)
-    {
-        if (InputTagChanged != null)
-        {
-            InputTagChanged.Invoke(isInput);
-        }
-    }
+    internal IList<ValueTuple<RubberBandHighlighter, NodeMessageAdorner>> WarningTuples { get; set; }
 
-    public void FireInsertUnitMonomial(System.Collections.Generic.IEnumerable<Quire.Calculation.Core.Unit> unitMonomial)
-    {
-        if (InsertUnitMonomial != null)
-        {
-            InsertUnitMonomial.Invoke(unitMonomial);
-        }
-    }
-
-    public void FireToggleUnitIdLabel()
-    {
-        if (ToggleUnitIdLabel != null)
-        {
-            ToggleUnitIdLabel.Invoke();
-        }
-    }
-
-    public void FireToggleIdLabel()
-    {
-        if (ToggleIdLabel != null)
-        {
-            ToggleIdLabel.Invoke();
-        }
-    }
-
-    public void FireUnsetIdLabel()
-    {
-        if (UnsetIdLabel != null)
-        {
-            UnsetIdLabel.Invoke();
-        }
-    }
-
-    public void FireSetIdLabel(Quire.Controls.Core.IdLabels idLabels)
-    {
-        if (SetIdLabel != null)
-        {
-            SetIdLabel.Invoke(idLabels);
-        }
-    }
-
-    public void ClearEditors()
-    {
-        RecursiveRemoveOfEditors(this);
-    }
-
-    public void HandleLabeledIdFormatChanged(System.Windows.DependencyPropertyChangedEventArgs args)
-    {
-        FireLabeledIdFormatChanged();
-    }
-
-    internal void FireCanPerformColumnOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
-    {
-        bool canExecute = false;
-        if (CanPerformColumnOperations != null)
-        {
-            CanPerformColumnOperations.Invoke(ref canExecute);
-        }
-
-        e.CanExecute = canExecute;
-    }
-
-    internal void FireCanPerformCearCellsOperation(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
-    {
-        bool canExecute = false;
-        if (CanPerformClearCellsOperation != null)
-        {
-            CanPerformClearCellsOperation.Invoke(ref canExecute);
-        }
-
-        e.CanExecute = canExecute;
-    }
-
-    public void FireCanCopy(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
-    {
-        bool canExecute = false;
-        if (CanCopy != null)
-        {
-            CanCopy.Invoke(ref canExecute);
-        }
-
-        e.CanExecute = canExecute;
-    }
-
-    public void FireCanCut(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
-    {
-        bool canExecute = false;
-        if (CanCut != null)
-        {
-            CanCut.Invoke(ref canExecute);
-        }
-
-        e.CanExecute = canExecute;
-    }
-
-    public void FireCanShowRegionHistory(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
-    {
-        bool canExecute = false;
-        if (CanShowRegionHistory != null)
-        {
-            CanShowRegionHistory.Invoke(ref canExecute);
-        }
-
-        e.CanExecute = canExecute;
-    }
-
-    public void FireCanPerformLinearNaryOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
-    {
-        bool canExecute = false;
-        if (CanPerformLinearNaryOperations != null)
-        {
-            CanPerformLinearNaryOperations.Invoke(ref canExecute);
-        }
-
-        e.CanExecute = canExecute;
-    }
-
-    public void FireCanPerformRowOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
-    {
-        bool canExecute = false;
-        if (CanPerformRowOperations != null)
-        {
-            CanPerformRowOperations.Invoke(ref canExecute);
-        }
-
-        e.CanExecute = canExecute;
-    }
-
-    public void FireCanPerformIdLabelOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs eventArgs)
-    {
-        bool canExecute = false;
-        if (CanPerformIdLabelOperations != null)
-        {
-            CanPerformIdLabelOperations.Invoke(ref canExecute);
-        }
-
-        eventArgs.CanExecute = canExecute;
-    }
-
-    public void FireRequestChangeToTextBox()
-    {
-        RequestChangeToTextBox?.Invoke();
-    }
-
-    public void FireInsertComboBoxControl(Quire.Controls.Core.InputControlTypes inputControlType)
-    {
-        InsertInputControl?.Invoke(inputControlType);
-    }
-
-    public void FireInsertInputControl(Quire.Controls.Core.InputControlTypes inputControlType)
-    {
-        InsertInputControl?.Invoke(inputControlType);
-    }
-
-    public void ClearKeyStrokesCache()
-    {
-        _previouseKeys = string.Empty;
-    }
-
-    public void UseDefaultGestures()
-    {
-        _activeGestureManager = _defaultGestureManager;
-    }
-
-    public void DisableGestures()
-    {
-        _activeGestureManager = _emptyGestureManager;
-    }
-
-    public void UseGesturesForLimitSideNode()
-    {
-        _activeGestureManager = _limitSideGestureManager;
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("branch layout at the ErrorMessage check differs (brfalse sense, one instruction fewer before it)")]
+    public void SetError(IEngineError error, IList<IVisualMathNode> nodes) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void RemoveError()
     {
@@ -997,35 +1400,31 @@ internal partial class VisualMathRegionNode
         ErrorHighlighter = null;
     }
 
-    public void GetContent(System.IO.Stream stream)
+    private System.Windows.Documents.Adorner[] GetAdorners(UIElement visual)
     {
-        throw new NotImplementedException();
-    }
-
-    public void FireCanInsertFunction(object sender, System.Windows.Input.CanExecuteRoutedEventArgs eArgs)
-    {
-        bool canExecute = false;
-        CanInsertFunction?.Invoke(ref canExecute);
-
-        eArgs.CanExecute = canExecute;
-    }
-
-    public void FireSetIsReplacingPreviouseOperator(bool isReplacingPreviouseOperator)
-    {
-        if (SetIsReplacingPreviouseOperator != null)
+        var adornerLayer = System.Windows.Documents.AdornerLayer.GetAdornerLayer(visual);
+        if (adornerLayer != null)
         {
-            SetIsReplacingPreviouseOperator.Invoke(isReplacingPreviouseOperator);
+            return adornerLayer.GetAdorners(visual);
         }
+        return null;
     }
 
-    public Size Size
+    public void ShowVisualHistory(IList<Quire.EquationEditor.View.IVisualMathNode> nodes)
     {
-        get
+        if (_historyPopup != null)
         {
-            // Mathcad reads ActualHeight before ActualWidth.
-            double height = ActualHeight;
-            return new Size(ActualWidth, height);
+            Children.Remove(_historyPopup);
         }
+        _historyPopup = new HistoryPopup(nodes);
+        Children.Add(_historyPopup);
+        _historyPopup.HistoryItemSelected += FireRestoreFromHistory;
+        _historyPopup.Show();
+    }
+
+    public void ClearEditors()
+    {
+        RecursiveRemoveOfEditors(this);
     }
 
     public override double TextBaselineY
@@ -1040,120 +1439,38 @@ internal partial class VisualMathRegionNode
         }
     }
 
-    [System.Diagnostics.Conditional("EQUATION_WRAPPING_DEBUG")]
-    private void Register_EQUATION_WRAPPING_DEBUG_Handlers()
-    {
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("loop and enumeration local slots differ from the original for the Children loop (stloc.s 9 vs stloc.2)")]
+    private void RecursiveRemoveOfEditors(Panel visual) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    public void WriteImageTo(System.IO.Stream stream)
+    public void FireRestoreFromHistory(int index)
     {
-        WpfUtils.DoEvents();
-        ImageUtils.SavePngFromElementUsingScreenDpi(this, stream, null);
-    }
-
-    void IVisualMathRegionNode.Focus()
-    {
-        base.Focus();
-    }
-
-    private static void HandleProhibitMouseClickPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        System.Windows.Controls.UIElementCollection children = ((VisualMathRegionNode)d).Children;
-        DebugTools.DevAssert(children.Count < 2);
-        bool isHitTestVisible = !Equals(e.NewValue, true);
-        for (int i = 0; i < children.Count; i++)
+        if (_historyPopup != null)
         {
-            children[i].IsHitTestVisible = isHitTestVisible;
+            _historyPopup.Hide();
+            _historyPopup.HistoryItemSelected -= FireRestoreFromHistory;
+            Children.Remove(_historyPopup);
+            _historyPopup = null;
+        }
+        if (RestoreFromHistory != null)
+        {
+            RestoreFromHistory.Invoke(index);
         }
     }
 
-    public void FirePaste(object sender, ExecutedRoutedEventArgs e)
+    internal override System.Windows.Media.HitTestResult GetNodeAtPoint(Point hitPoint)
     {
-        if (Paste != null)
-        {
-            BuildAndExecPasteCmd();
-            e.Handled = true;
-        }
+        var node = (VisualMathNode)Children[0];
+        System.Windows.Media.GeneralTransform transform = TransformToDescendant(node);
+        return node.GetNodeAtPoint(transform.Transform(hitPoint));
     }
 
-    public void FirePaste()
+    protected override void OnVisualParentChanged(DependencyObject obj)
     {
-        if (Paste != null)
+        base.OnVisualParentChanged(obj);
+        if (VisualParentChanged != null)
         {
-            BuildAndExecPasteCmd();
-        }
-    }
-
-    public void FireCut(object sender, ExecutedRoutedEventArgs e)
-    {
-        if (Cut != null)
-        {
-            BuildAndExecCutCmd();
-            e.Handled = true;
-        }
-    }
-
-    public void FireCut()
-    {
-        if (Cut != null)
-        {
-            BuildAndExecCutCmd();
-        }
-    }
-
-    public void FireCopy(object sender, ExecutedRoutedEventArgs e)
-    {
-        if (Copy != null)
-        {
-            Copy.Invoke();
-            e.Handled = true;
-        }
-    }
-
-    public void FireCopy()
-    {
-        if (Copy != null)
-        {
-            Copy.Invoke();
-        }
-    }
-
-    public void FireShowRegionHistory(object sender, ExecutedRoutedEventArgs e)
-    {
-        if (RequestShowRegionHistory != null)
-        {
-            RequestShowRegionHistory.Invoke();
-            e.Handled = true;
-        }
-    }
-
-    public void FireCanPaste(object sender, CanExecuteRoutedEventArgs e)
-    {
-        bool canPaste = false;
-        if (CanPaste != null)
-        {
-            CanPaste.Invoke(ref canPaste);
-        }
-        e.CanExecute = canPaste;
-        if (!e.CanExecute)
-        {
-            e.Handled = true;
-        }
-    }
-
-    public void FireRequestRestoreInsertionPoint(Quire.EquationEditor.Tree.RequestRestoreInsertionPointEventArgs requestRestoreInsertionPointEventArgs)
-    {
-        var routedEventArgs = new RoutedEventArgs(CommonRoutedEvents.RequestRestoreInsertionPointEvent);
-        RaiseEvent(routedEventArgs);
-        requestRestoreInsertionPointEventArgs.RequestHandled = routedEventArgs.Handled;
-    }
-
-    public void FireSetIsReplacingPreviouseOperator(bool isReplacingPreviouseOperator, out bool success)
-    {
-        success = false;
-        if (SetIsReplacingPreviouseOperator != null)
-        {
-            success = SetIsReplacingPreviouseOperator.Invoke(isReplacingPreviouseOperator);
+            VisualParentChanged.Invoke(this, obj, VisualParent);
         }
     }
 
@@ -1185,6 +1502,30 @@ internal partial class VisualMathRegionNode
         e.Handled = handled;
     }
 
+    public void FireNavigateUp()
+    {
+        if (MoveUp != null)
+        {
+            MoveUp.Invoke();
+        }
+    }
+
+    public void FireNavigateDown()
+    {
+        if (MoveDown != null)
+        {
+            MoveDown.Invoke();
+        }
+    }
+
+    public void FireLabeledIdFormatChanged()
+    {
+        if (LabeledIdFormatChanged != null)
+        {
+            LabeledIdFormatChanged.Invoke();
+        }
+    }
+
     public bool FireCanPerformReplace(FindReplaceQuery findReplaceQuery)
     {
         if (CanPerformReplace != null)
@@ -1194,49 +1535,75 @@ internal partial class VisualMathRegionNode
         return false;
     }
 
-    public void FireRestoreFromHistory(int index)
+    public void ClearKeyStrokesCache()
     {
-        if (_historyPopup != null)
-        {
-            _historyPopup.Hide();
-            _historyPopup.HistoryItemSelected -= FireRestoreFromHistory;
-            Children.Remove(_historyPopup);
-            _historyPopup = null;
-        }
-        if (RestoreFromHistory != null)
-        {
-            RestoreFromHistory.Invoke(index);
-        }
-    }
-
-    private static void HandleWarningDisplayFilterChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        if (d is VisualMathRegionNode node)
-        {
-            node.WarningDisplayFilterChanged?.Invoke();
-        }
-    }
-
-    internal override System.Windows.Media.HitTestResult GetNodeAtPoint(Point hitPoint)
-    {
-        var node = (VisualMathNode)Children[0];
-        System.Windows.Media.GeneralTransform transform = TransformToDescendant(node);
-        return node.GetNodeAtPoint(transform.Transform(hitPoint));
-    }
-
-    protected override void OnVisualParentChanged(DependencyObject obj)
-    {
-        base.OnVisualParentChanged(obj);
-        if (VisualParentChanged != null)
-        {
-            VisualParentChanged.Invoke(this, obj, VisualParent);
-        }
+        _previouseKeys = string.Empty;
     }
 
     public System.Windows.Media.ScaleTransform GetTransformBasedOnNumericNodeHeight(double desiredHeight)
     {
         double scale = desiredHeight / Font.FontSize;
         return new System.Windows.Media.ScaleTransform(scale, scale);
+    }
+
+    public void UseDefaultGestures()
+    {
+        _activeGestureManager = _defaultGestureManager;
+    }
+
+    public void DisableGestures()
+    {
+        _activeGestureManager = _emptyGestureManager;
+    }
+
+    public void UseGesturesForLimitSideNode()
+    {
+        _activeGestureManager = _limitSideGestureManager;
+    }
+
+    internal void SimulateMouseClick(Point location, int numberOfClicks)
+    {
+        var hit = GetHitTestResult(location);
+        if (hit != null)
+        {
+            switch (numberOfClicks)
+            {
+                case 1:
+                    FireNodeClick(hit.NodeHit, hit.CaretSideHit, hit.NodeSideHit, hit.OperatorPartIndexHit, hit.PointHit);
+                    break;
+                case 2:
+                    FireNodeDoubleClick(hit.NodeHit, hit.CaretSideHit, hit.NodeSideHit, hit.OperatorPartIndexHit, hit.PointHit);
+                    break;
+            }
+        }
+    }
+
+    public void FireSplitLinearNaryLine()
+    {
+        if (SplitLinearNaryLine != null)
+        {
+            SplitLinearNaryLine.Invoke();
+        }
+    }
+
+    public void FireCanPerformLinearNaryOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canExecute = false;
+        if (CanPerformLinearNaryOperations != null)
+        {
+            CanPerformLinearNaryOperations.Invoke(ref canExecute);
+        }
+        e.CanExecute = canExecute;
+    }
+
+    public void FireCanPerformRowOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
+    {
+        bool canExecute = false;
+        if (CanPerformRowOperations != null)
+        {
+            CanPerformRowOperations.Invoke(ref canExecute);
+        }
+        e.CanExecute = canExecute;
     }
 
     public override void HandleMathFormatChanged(DependencyPropertyChangedEventArgs e)
@@ -1264,6 +1631,11 @@ internal partial class VisualMathRegionNode
         FireLabeledIdFormatChanged();
     }
 
+    public void HandleLabeledIdFormatChanged(System.Windows.DependencyPropertyChangedEventArgs args)
+    {
+        FireLabeledIdFormatChanged();
+    }
+
     private bool IsExtendedFontEqualsToBackUp(IdLabels labelID, ExtendedFont extendedFont)
     {
         if (extendedFont.Equals(_previousLabeledIdFormat[labelID]))
@@ -1273,360 +1645,106 @@ internal partial class VisualMathRegionNode
         return true;
     }
 
+    public event System.Action<bool> InputTagChanged;
+
+    public void FireInputTagChanged(bool isInput)
+    {
+        if (InputTagChanged != null)
+        {
+            InputTagChanged.Invoke(isInput);
+        }
+    }
+
+    public event System.Action<System.Collections.Generic.IEnumerable<Quire.Calculation.Core.Unit>> InsertUnitMonomial;
+
+    public void FireInsertUnitMonomial(System.Collections.Generic.IEnumerable<Quire.Calculation.Core.Unit> unitMonomial)
+    {
+        if (InsertUnitMonomial != null)
+        {
+            InsertUnitMonomial.Invoke(unitMonomial);
+        }
+    }
+
+    public event Quire.DelegateRef1<bool> CanPerformIdLabelOperations;
+
+    public void FireCanPerformIdLabelOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs eventArgs)
+    {
+        bool canExecute = false;
+        if (CanPerformIdLabelOperations != null)
+        {
+            CanPerformIdLabelOperations.Invoke(ref canExecute);
+        }
+        eventArgs.CanExecute = canExecute;
+    }
+
+    public event System.Action ToggleUnitIdLabel;
+
+    public void FireToggleUnitIdLabel()
+    {
+        if (ToggleUnitIdLabel != null)
+        {
+            ToggleUnitIdLabel.Invoke();
+        }
+    }
+
+    public event System.Action ToggleIdLabel;
+
+    public void FireToggleIdLabel()
+    {
+        if (ToggleIdLabel != null)
+        {
+            ToggleIdLabel.Invoke();
+        }
+    }
+
+    public event System.Action UnsetIdLabel;
+
+    public void FireUnsetIdLabel()
+    {
+        if (UnsetIdLabel != null)
+        {
+            UnsetIdLabel.Invoke();
+        }
+    }
+
+    public event System.Action<Quire.Controls.Core.IdLabels> SetIdLabel;
+
+    public void FireSetIdLabel(Quire.Controls.Core.IdLabels idLabels)
+    {
+        if (SetIdLabel != null)
+        {
+            SetIdLabel.Invoke(idLabels);
+        }
+    }
+
+    public event System.Action Disposed;
+
     internal void Dispose()
     {
         Disposed?.Invoke();
     }
 
-    protected override void OnTextInput(TextCompositionEventArgs e)
+    public IEnumerable<NodeMessageAdorner> NodeMessageAdorners
     {
-        base.OnTextInput(e);
-        foreach (char c in e.Text)
+        get
         {
-            AutomateKeypress(c);
-        }
-        e.Handled = true;
-    }
-
-    public void FireInsertFunction(Quire.EquationEditor.Tree.FormattedString funcName, int argsCount, System.Nullable<Quire.Controls.Core.IdLabels> label)
-    {
-        InsertFunction?.Invoke(funcName, argsCount, label);
-    }
-
-    public void FireInsertFunction(Quire.EquationEditor.Tree.FormattedString funcName, int argsCount, System.Nullable<Quire.Controls.Core.IdLabels> label, string[] args)
-    {
-        InsertFunctionWithArgs?.Invoke(funcName, argsCount, label, args);
-    }
-
-    private System.Windows.Documents.Adorner[] GetAdorners(UIElement visual)
-    {
-        var adornerLayer = System.Windows.Documents.AdornerLayer.GetAdornerLayer(visual);
-        if (adornerLayer != null)
-        {
-            return adornerLayer.GetAdorners(visual);
-        }
-        return null;
-    }
-
-    private void OnRootNodeChanged(DependencyPropertyChangedEventArgs args)
-    {
-        Children.Clear();
-        if (args.NewValue == null)
-        {
-            return;
-        }
-        var element = (UIElement)args.NewValue;
-        element.IsHitTestVisible = !AttachedProperties.GetProhibitMouseClick(this);
-        Children.Add(element);
-        TryFindDefinitionAndUpdateIsLhsVisible();
-        FireRootNodeChanged();
-    }
-
-    internal void SimulateMouseClick(Point location, int numberOfClicks)
-    {
-        var hit = GetHitTestResult(location);
-        if (hit != null)
-        {
-            switch (numberOfClicks)
+            List<NodeMessageAdorner> adorners = new List<NodeMessageAdorner>();
+            if (ErrorMessage != null)
             {
-                case 1:
-                    FireNodeClick(hit.NodeHit, hit.CaretSideHit, hit.NodeSideHit, hit.OperatorPartIndexHit, hit.PointHit);
-                    break;
-                case 2:
-                    FireNodeDoubleClick(hit.NodeHit, hit.CaretSideHit, hit.NodeSideHit, hit.OperatorPartIndexHit, hit.PointHit);
-                    break;
+                adorners.Add(ErrorMessage);
             }
+            return adorners;
         }
     }
 
-    event Quire.Delegate0 Quire.EquationEditor.View.IVisualMathRegionNode.Loaded
-    {
-        add
-        {
-            _loadedEvent = (Quire.Delegate0)Delegate.Combine(_loadedEvent, value);
-        }
-        remove
-        {
-            _loadedEvent = (Quire.Delegate0)Delegate.Remove(_loadedEvent, value);
-        }
-    }
+    public bool Activating { get; set; }
 
-    public void ShowVisualHistory(IList<Quire.EquationEditor.View.IVisualMathNode> nodes)
-    {
-        if (_historyPopup != null)
-        {
-            Children.Remove(_historyPopup);
-        }
-        _historyPopup = new HistoryPopup(nodes);
-        Children.Add(_historyPopup);
-        _historyPopup.HistoryItemSelected += FireRestoreFromHistory;
-        _historyPopup.Show();
-    }
+    private static readonly global::System.Type TypeOfThis;
 
-    public void MeasureResizableChildNode(Vector offset, bool changeWidth, bool changeHeight, bool resizeInProgress)
-    {
-        if (resizeInProgress)
-        {
-            var resizableChild = Children[0] as IVisualResizableScriptableControlNode;
-            if (resizableChild != null)
-            {
-                resizableChild.UpdateOnBorderResize(offset, changeWidth, changeHeight, null);
-            }
-            var definitionNode = Children[0] as VisualDefinitionNode;
-            if (definitionNode != null && definitionNode.Children.Count == 3)
-            {
-                var lhsChild = definitionNode.Children[2] as IVisualResizableScriptableControlNode;
-                if (lhsChild != null)
-                {
-                    lhsChild.UpdateOnBorderResize(offset, changeWidth, changeHeight, null);
-                }
-            }
-        }
-    }
+    private static readonly global::System.Windows.DependencyProperty RootNodeProperty;
 
-    protected override Size ArrangeStaticLayout(Size finalSize)
-    {
-        if (Children.Count == 0)
-        {
-            return new Size(0.0, 0.0);
-        }
-        var child = (FrameworkElement)Children[0];
-        child.Arrange(new Rect(new Point(RootPadding.Left, RootPadding.Top), child.DesiredSize));
-        return finalSize;
-    }
+    private static readonly global::System.Windows.DependencyProperty LocationProperty;
 
-    protected override Size MeasureStaticLayout(Size availableSize)
-    {
-        if (Children.Count == 0)
-        {
-            return new Size(0.0, 0.0);
-        }
-        var child = (FrameworkElement)Children[0];
-        child.Measure(WpfUtils.SizeInfinity);
-        Size desiredSize = child.DesiredSize;
-        desiredSize.Height += RootPadding.Top + RootPadding.Bottom;
-        desiredSize.Width += RootPadding.Left + RootPadding.Right;
-        return desiredSize;
-    }
+    private static readonly global::System.Windows.DependencyProperty RootPaddingProperty;
 
-    public bool CanConvertToTextRegion()
-    {
-        bool canConvert = false;
-        if (Quire.License.LicenseManager.Instance.HasValidLicense)
-        {
-            if (DataContext is EquationControl equationControl)
-            {
-                canConvert = IsTextRegionEnabled(equationControl);
-            }
-            else
-            {
-                var whiteboardContainer = DataContext as Quire.Controls.Core.Whiteboard.IWhiteboardItemContainer;
-                if (whiteboardContainer != null && !(whiteboardContainer is System.Windows.Controls.RichTextBox)
-                    && whiteboardContainer.ActiveItem is EquationControl activeEquation)
-                {
-                    canConvert = IsTextRegionEnabled(activeEquation);
-                }
-                else if (!(DataContext is Quire.Controls.Core.Whiteboard.IItemContainerWithoutTextRegion)
-                    && DataContext is Quire.Controls.Core.Whiteboard.IWhiteboardItemContainerWithActiveItem withActiveItem
-                    && withActiveItem.ActiveItem is EquationControl activeItemEquation)
-                {
-                    canConvert = IsTextRegionEnabled(activeItemEquation);
-                }
-            }
-        }
-        return canConvert;
-    }
-
-    private bool IsTextRegionEnabled(EquationControl equationControl)
-    {
-        return equationControl.IsChangeToTextBoxReady()
-            && equationControl.EquationType == Quire.Controls.Core.EquationTypes.Expression
-            && !equationControl.EquationSExpression.Contains("@")
-            && equationControl.CurrentCaretInsertionType == Quire.EquationEditor.Tree.Navigation.CaretInsertionTypes.Normal
-            && equationControl.CurrentNode?.Parent.DescriptorName == "ROOT"
-            && (equationControl.CurrentNode?.DescriptorName == "IDENTIFIER"
-                    && ((Quire.EquationEditor.Tree.IdentifierNodeInfo)equationControl.CurrentNode?.NodeInfo).HasNoLabel
-                || equationControl.CurrentNode?.DescriptorName == "NUMERIC");
-    }
-    protected override void OnKeyDown(KeyEventArgs e)
-    {
-        base.OnKeyDown(e);
-        e.Handled = _activeGestureManager.Execute(e);
-        if (!e.Handled && Gestures.Space.Matches(null, e))
-        {
-            if (CanConvertToTextRegion())
-            {
-                FireRequestChangeToTextBox();
-            }
-            else
-            {
-                AutomateKeypress(' ');
-            }
-            e.Handled = true;
-        }
-        if ((int)e.Key != 116 && (int)e.Key != 117 && ((int)e.Key < 34 || (int)e.Key > 69) && ((int)e.Key < 140 || (int)e.Key > 154))
-        {
-            ClearKeyStrokesCache();
-        }
-    }
-    protected override void OnRender(DrawingContext dc)
-    {
-        base.OnRender(dc);
-        if (LhsOfDefinitionVisibility != Visibility.Visible)
-        {
-            VisualDefinitionNode definitionNode = GetDefinitionNode();
-            if (definitionNode != null && MathFormat.HighlightColor.HasValue)
-            {
-                VisualMathNode visualMathNode = (VisualMathNode)definitionNode.SecondOperand;
-                GeneralTransform generalTransform = visualMathNode.TransformToAncestor(this);
-                Rect rect = new Rect(new Point(0.0, 0.0), visualMathNode.RenderSize);
-                Rect val = generalTransform.TransformBounds(rect);
-                dc.DrawRectangle(new SolidColorBrush(MathFormat.HighlightColor.GetValueOrDefault()), null, val);
-                CombinedGeometry combinedGeometry = new CombinedGeometry(GeometryCombineMode.Exclude, new RectangleGeometry(new Rect(new Point(0.0, 0.0), RenderSize)), new RectangleGeometry(val));
-                combinedGeometry.Freeze();
-                dc.DrawGeometry(Brushes.Transparent, null, combinedGeometry);
-                return;
-            }
-        }
-        dc.DrawRectangle(Brushes.Transparent, null, new Rect(RenderSize));
-    }
-    private void HandleMouseDown(object sender, MouseButtonEventArgs e)
-    {
-        if (e.Handled && !IsLogicalFocusWithin)
-        {
-            ICanBlockFocus canBlockFocus = CanBlockFocusUtils.TryFindICanBlockFocusAncestorUntilGivenAncestorIsReached(e, this);
-            if (canBlockFocus?.BlockFocus == true)
-            {
-                return;
-            }
-        }
-        ClearKeyStrokesCache();
-        if (AttachedProperties.GetProhibitMouseClick(this) && e.ButtonState == MouseButtonState.Pressed && e.ClickCount == 1)
-        {
-            return;
-        }
-        if (Mouse.Captured is FrameworkElement frameworkElement && frameworkElement != this && e.Handled)
-        {
-            Point position = e.GetPosition(frameworkElement);
-            if (!new Rect(frameworkElement.RenderSize).ContainsAccountingForMeasurementError(position))
-            {
-                return;
-            }
-        }
-        _mouseDownPosition = e.GetPosition(this);
-        if (OnInput(_mouseDownPosition, e.ClickCount, !e.Handled))
-        {
-            e.Handled = true;
-        }
-    }
-
-    protected override void OnMouseMove(MouseEventArgs e)
-    {
-        if (Mouse.Captured != this || e.LeftButton != MouseButtonState.Pressed)
-        {
-            return;
-        }
-        Point position = e.GetPosition(this);
-        if (!_isDragging)
-        {
-            if (WpfUtils.DistancePointToPoint(position, _mouseDownPosition) < 5.0)
-            {
-                return;
-            }
-            _isDragging = true;
-        }
-        VisualMathNodeHitTestResult hitTestResult = GetHitTestResult(position);
-        if (hitTestResult == null)
-        {
-            return;
-        }
-        Direction arg;
-        if (position.X < _mouseDownPosition.X)
-        {
-            arg = Direction.Left;
-        }
-        else
-        {
-            arg = Direction.Right;
-        }
-        e.Handled = true;
-        Direction direction = hitTestResult.NodeSideHit;
-        if (direction == Direction.Indeterminate)
-        {
-            direction = hitTestResult.CaretSideHit;
-        }
-        IVisualMatrixNode visualMatrixNode = ((DependencyObject)hitTestResult.NodeHit).TryFindVisualAncestor<IVisualMatrixNode>();
-        if (visualMatrixNode != null)
-        {
-            int rowShift = 0;
-            int columnShift = 0;
-            visualMatrixNode.TryDragIntoHiddenPart(hitTestResult.NodeHit, out rowShift, out columnShift);
-            if ((rowShift != 0 || columnShift != 0) && DragIntoMatrixHiddenPart != null)
-            {
-                DragIntoMatrixHiddenPart(visualMatrixNode, rowShift, columnShift);
-            }
-        }
-        if (MouseDragOver != null)
-        {
-            MouseDragOver(hitTestResult.NodeHit, arg, direction);
-        }
-    }
-
-    private bool OnInput(Point position, int count, bool capture = true)
-    {
-        if (Mouse.Captured == this)
-        {
-            return true;
-        }
-        VisualMathNodeHitTestResult hitTestResult = GetHitTestResult(position);
-        if (hitTestResult == null)
-        {
-            return true;
-        }
-        if (capture)
-        {
-            Mouse.Capture(this);
-        }
-        _isDragging = false;
-        if (count == 1)
-        {
-            IVisualComboBoxControlNode visualComboBoxControlNode = hitTestResult.NodeHit as IVisualComboBoxControlNode;
-            bool isDropDownOpen = visualComboBoxControlNode?.IsDropDownOpen ?? false;
-            FireNodeClick(hitTestResult.NodeHit, hitTestResult.CaretSideHit, hitTestResult.NodeSideHit, hitTestResult.OperatorPartIndexHit, hitTestResult.PointHit);
-            if (visualComboBoxControlNode != null)
-            {
-                visualComboBoxControlNode.IsDropDownOpen = isDropDownOpen;
-            }
-        }
-        else if (count == 2)
-        {
-            FireNodeDoubleClick(hitTestResult.NodeHit, hitTestResult.CaretSideHit, hitTestResult.NodeSideHit, hitTestResult.OperatorPartIndexHit, hitTestResult.PointHit);
-        }
-        return true;
-    }
-
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Roslyn gives the foreach variable local slot 0 where the original keeps RubberBandHighlighter there (stloc.1 vs stloc.0)")]
-    public void SetWarnings(IList<(RedefinitionWarning, IVisualMathNode)> warnings) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("the ICanBlockFocus conditional and the local layout differ from the original (brtrue sense at #19)")]
-    private void HandleLostFocus(object sender, RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("pattern-variable local slot order: the original keeps the bool in slot 2 (stloc.3 vs stloc.2)")]
-    public void FireCanInsertInputControl(object sender, CanExecuteRoutedEventArgs canExecuteRoutedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    public void SetError(IEngineError error, IVisualMathNode node)
-    {
-        SetError(error, node != null ? new IVisualMathNode[1] { node } : null);
-    }
-
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("branch layout at the ErrorMessage check differs (brfalse sense, one instruction fewer before it)")]
-    public void SetError(IEngineError error, IList<IVisualMathNode> nodes) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("loop and enumeration local slots differ from the original for the Children loop (stloc.s 9 vs stloc.2)")]
-    private void RecursiveRemoveOfEditors(Panel visual) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
