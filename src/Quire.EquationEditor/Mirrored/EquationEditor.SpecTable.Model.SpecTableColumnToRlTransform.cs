@@ -2,6 +2,43 @@ namespace Quire.EquationEditor.SpecTable.Model;
 
 public partial class SpecTableColumnToRlTransform
 {
+    public string Transform(ISpecTableColumn column, out global::System.Collections.Generic.List<global::Quire.Pair<global::Quire.EquationEditor.IEquationModel, uint>> mapColNodeTagToChildNodeTag)
+    {
+        if (column == null)
+        {
+            throw new global::System.ArgumentNullException("column");
+        }
+
+        mapColNodeTagToChildNodeTag = new global::System.Collections.Generic.List<global::Quire.Pair<global::Quire.EquationEditor.IEquationModel, uint>>();
+        var transformer = global::Quire.EquationEditor.Tree.Transform.MathNodeToRlTransformer.Default;
+        string text = a(column, transformer, mapColNodeTagToChildNodeTag);
+        if (!column.ScalingFactor.EquationRoot.IsPlaceholder)
+        {
+            string scale = transformer.SetRlidAndTransform(column.ScalingFactor.EquationRoot);
+            scale = a(scale, column.ScalingFactor, mapColNodeTagToChildNodeTag);
+            text = string.Format("(op_scale {0} {1})", text, scale);
+        }
+
+        if (column.Header.EquationRoot.DescriptorName == "FUNCTION_DEFINITION")
+        {
+            var root = column.Header.EquationRoot;
+            root.SetRlidForTree();
+            string name = transformer.TransformLhsOfDef(root[0]);
+            name = a(name, column.Header, mapColNodeTagToChildNodeTag);
+            string parameters = transformer.TransformLhsOfDef(root[1]);
+            parameters = a(parameters, column.Header, mapColNodeTagToChildNodeTag);
+            return string.Format("(define {0} (lambda ({1}) {2}))", name, parameters, text);
+        }
+        else
+        {
+            var headerRoot = column.Header.EquationRoot;
+            headerRoot.SetRlidForTree();
+            string header = transformer.TransformLhsOfDef(headerRoot);
+            header = a(header, column.Header, mapColNodeTagToChildNodeTag);
+            return string.Format(global::Quire.EquationEditor.Tree.Transform.MathNodeToRlTransformer.e__, header, text);
+        }
+    }
+
     internal static string a(
         string text,
         global::Quire.EquationEditor.IEquationModel model,
