@@ -4936,4 +4936,79 @@ internal partial class RemoveItemCommand
         {
         }
     }
+
+    internal partial class ItemsCommandWithKeepSelection
+    {
+        private readonly IWhiteboardControl _whiteboard;
+
+        private readonly Func<bool> _commandAction;
+
+        private readonly List<IWhiteboardItem> _regionsList;
+
+        private readonly CompoundCommand _wrappingCommand;
+
+        private bool HasCommandAction => _commandAction != null;
+
+        private bool HasRegions => !_regionsList.IsNullOrEmpty();
+
+        public string Name { get; private set; }
+
+        public ItemsCommandWithKeepSelection(IWhiteboardControl topWhiteboard, string name, Func<bool> commandAction = null)
+        {
+            Name = name;
+            if (DebugTools.AssertNotNull(topWhiteboard, null).Passed)
+            {
+                _whiteboard = (topWhiteboard.ActiveDescendant as IWhiteboardControl) ?? topWhiteboard;
+                _regionsList = _whiteboard.SelectedItems.ToList();
+            }
+            _commandAction = commandAction;
+            if (HasCommandAction)
+            {
+                _wrappingCommand = new CompoundCommand();
+            }
+            else
+            {
+                DebugTools.DevAssert(HasRegions, null);
+            }
+        }
+
+        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps a return temp in slot 0 before the CommandScope local; return-in-using misses one slot and result-before-using misses one branch offset")]
+        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        public void Undo()
+        {
+            if (HasCommandAction)
+            {
+                _wrappingCommand.Undo();
+            }
+            if (HasRegions)
+            {
+                SelectRegions();
+            }
+        }
+
+        public void Redo()
+        {
+            if (HasCommandAction)
+            {
+                _wrappingCommand.Redo();
+            }
+            if (HasRegions)
+            {
+                SelectRegions();
+            }
+        }
+
+        private void SelectRegions()
+        {
+            _whiteboard.ClearSelection();
+            _whiteboard.ActiveItem = null;
+            _whiteboard.SelectItems(_regionsList);
+        }
+
+        public bool Execute()
+        {
+            return CommandBuffer.Execute(this);
+        }
+    }
 }

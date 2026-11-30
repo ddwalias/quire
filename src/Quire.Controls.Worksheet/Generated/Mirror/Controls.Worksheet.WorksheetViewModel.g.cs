@@ -283,31 +283,5 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+ItemsCommandWithKeepSelection, Ptc.Controls.Worksheet")]
     internal partial class ItemsCommandWithKeepSelection : global::Quire.Undo.IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Core.Whiteboard.IWhiteboardControl _whiteboard;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Func<bool> _commandAction;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Collections.Generic.List<global::Quire.Controls.Core.IWhiteboardItem> _regionsList;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Undo.CompoundCommand _wrappingCommand;
-        [global::Quire.Mirror.MirrorStub]
-        private bool HasCommandAction { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        private bool HasRegions { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public string Name { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public ItemsCommandWithKeepSelection(global::Quire.Controls.Core.Whiteboard.IWhiteboardControl topWhiteboard, string name, global::System.Func<bool> commandAction = default) { }
-        [global::Quire.Mirror.MirrorStub]
-        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Undo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Redo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private void SelectRegions() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public bool Execute() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }
