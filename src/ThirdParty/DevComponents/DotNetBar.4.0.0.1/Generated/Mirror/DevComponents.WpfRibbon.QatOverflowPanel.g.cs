@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.QatOverflowPanel, DevComponents.WpfRibbon")]
 public partial class QatOverflowPanel : global::System.Windows.Controls.StackPanel
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Controls.UIElementCollection CreateUIElementCollection(global::System.Windows.FrameworkElement logicalParent) => base.CreateUIElementCollection(logicalParent);
 }

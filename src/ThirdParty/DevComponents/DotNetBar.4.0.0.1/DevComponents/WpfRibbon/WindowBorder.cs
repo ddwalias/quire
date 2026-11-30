@@ -1,11 +1,33 @@
 #nullable disable
 using System.Windows;
+using System.Windows.Media;
 using Quire.Mirror;
 
 namespace Quire.DevComponents.WpfRibbon;
 
 public partial class WindowBorder
 {
+    [MirrorVerified("Release IL")]
+    protected override void OnRender(DrawingContext dc)
+    {
+        Rect r = new Rect(RenderSize);
+        if (!LayoutHelpers.IsEmpty(TransparentMargin))
+        {
+            r = LayoutHelpers.DeflateRect(r, TransparentMargin);
+            dc.PushClip(new RectangleGeometry(r));
+            try
+            {
+                base.OnRender(dc);
+                return;
+            }
+            finally
+            {
+                dc.Pop();
+            }
+        }
+        base.OnRender(dc);
+    }
+
     [MirrorVerified("Release IL")]
     public WindowBorder() { }
 
