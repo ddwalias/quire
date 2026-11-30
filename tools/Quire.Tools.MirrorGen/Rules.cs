@@ -337,7 +337,13 @@ public sealed class Rules
         "automation" or "automationmgd" or "componentsmgd" => "Quire.Automation.Native",
         "iengine" or "engutils-mgd" => "Quire.Engine",
         var a when a.StartsWith("mcd") => "Quire.Mcd",
-        "mccore12" or "mceng" or "mcfront12" or "msclr" or "msgen" or "mslisp" or "mspcons-mgd" => "Quire.Engine.Native",
+        "mccore12" => "Quire.Mccore12",
+        "mceng" => "Quire.Mceng",
+        "mcfront12" => "Quire.Mcfront12",
+        "msclr" => "Quire.Msclr",
+        "msgen" => "Quire.Msgen",
+        "mslisp" => "Quire.Mslisp",
+        "mspcons-mgd" => "Quire.MspconsMgd",
         _ => throw new ArgumentException($"no project rule for {asm}"),
     };
 
