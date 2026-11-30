@@ -61,27 +61,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
         private readonly bool _ignoreIfEncounteredPagBreakBeforeItem;
         [global::Quire.Mirror.MirrorStub]
         private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> _itemsIgnored;
-        [global::Quire.Mirror.MirrorStub]
-        public InsertSpaceCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, int numberOfLines, bool pushInsertionPoint) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public InsertSpaceCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, int numberOfLines, bool pushInsertionPoint, global::Quire.Controls.Worksheet.WorksheetViewModel.InsertSpaceCommand.CreationInfo creationInfo) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override bool Do() => base.Do();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => base.Undo();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Redo() => base.Redo();
-        [global::Quire.Mirror.MirrorStub]
-        private void InsertSpace() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Core.IWorksheetPageBreak GetPassedPageBreak() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private bool BaseDo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private void BaseUndo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private void BaseRedo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
         [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+InsertSpaceCommand+CreationInfo, Ptc.Controls.Worksheet")]
         public partial class CreationInfo
         {
@@ -118,24 +97,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
         private readonly double _referencePointOffset;
         [global::Quire.Mirror.MirrorStub]
         private readonly bool _useInsertionPoint;
-        [global::Quire.Mirror.MirrorStub]
-        public RemoveSpaceCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, int numberOfLines, global::Quire.Direction direction, global::System.Nullable<global::System.Windows.Point> referencePoint = default) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override bool Do() => base.Do();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => base.Undo();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Redo() => base.Redo();
-        [global::Quire.Mirror.MirrorStub]
-        private bool RemoveSpace() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Collections.Generic.IList<global::Quire.Controls.Core.IWorksheetPageBreak> GetPageBreaksToRemove() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private double GetOffsetForPageBreakRemoval() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private double LimitOffsetBasedOnItems() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Core.IWhiteboardItem GetItemAtLocation(global::System.Windows.Point location) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveSpaceCommandWithSideEffects, Ptc.Controls.Worksheet")]

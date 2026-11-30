@@ -5204,7 +5204,7 @@ internal partial class RemoveItemCommand
         {
             public Point? ReferencePoint;
 
-            public bool IgnoreIfEncounteredPageBreakBeforeItem;
+            public bool IgnoreIfEncounteredPageBreakBeforeItem = true;
 
             public IEnumerable<IWhiteboardItem> ItemsIgnored;
 
