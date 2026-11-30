@@ -15,27 +15,5 @@ internal partial class PlotTraceModel3D : global::Quire.Controls.Plots.Model.Plo
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Plot3D.Model.PlotTraceModel3D+PropertyNames, Ptc.Controls.Plots")]
     internal sealed partial class PropertyNames : global::Quire.Controls.Plots.Model.PlotCalculatable.PropertyNames
     {
-        [global::Quire.Mirror.MirrorStub]
-        internal const string Color = "Color";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string RenderColor = "RenderColor";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string VisualData = "VisualData";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string CommonRange = "CommonRange";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string TraceBounds = "TraceBounds";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string LineStyle = "LineStyle";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string LineWeight = "LineWeight";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string Symbol = "Symbol";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string IsStyleAutomatic = "IsStyleAutomatic";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string SurfaceFill = "SurfaceFill";
-        [global::Quire.Mirror.MirrorStub]
-        private PropertyNames() { }
     }
 }

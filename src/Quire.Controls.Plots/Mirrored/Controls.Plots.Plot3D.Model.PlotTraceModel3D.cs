@@ -18,6 +18,24 @@ namespace Quire.Controls.Plots.Plot3D.Model;
 
 internal partial class PlotTraceModel3D
 {
+    internal sealed partial class PropertyNames
+    {
+        internal const string Color = "Color";
+        internal const string RenderColor = "RenderColor";
+        internal const string VisualData = "VisualData";
+        internal const string CommonRange = "CommonRange";
+        internal const string TraceBounds = "TraceBounds";
+        internal const string LineStyle = "LineStyle";
+        internal const string LineWeight = "LineWeight";
+        internal const string Symbol = "Symbol";
+        internal const string IsStyleAutomatic = "IsStyleAutomatic";
+        internal const string SurfaceFill = "SurfaceFill";
+
+        private PropertyNames()
+        {
+        }
+    }
+
     private readonly IPlotEquationModel3D _traceEquation;
 
     private const double DefaultSize = 20.0;
