@@ -1,11 +1,15 @@
 #nullable disable
 #pragma warning disable
 
+using System.Collections.Generic;
+using System.Globalization;
 using System.Windows;
 using Quire.Calculation.Core;
 using Quire.Controls.Core;
 using Quire.Controls.Plots.Model;
 using Quire.Media3D;
+using Quire.PersistentDataObjects;
+using Quire.Wpf;
 using Quire.Controls.Plots.Presenter;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
@@ -14,6 +18,92 @@ namespace Quire.Controls.Plots.Plot3D.Model;
 
 internal partial class PlotTraceModel3D
 {
+    private readonly IPlotEquationModel3D _traceEquation;
+
+    private const double DefaultSize = 20.0;
+
+    internal static readonly Rect3D DefaultBounds = new Rect3D
+    {
+        X = -10.0,
+        Y = -10.0,
+        Z = -10.0,
+        SizeX = 20.0,
+        SizeY = 20.0,
+        SizeZ = 20.0
+    };
+
+    private const string RlStringFormat = "(eval (numeric (plot_3D  {0} {1} {2} {3})))";
+
+    public const string NoDataFound = "no_data_found";
+
+    private static readonly Color _disabledColor = Colors.Gray;
+
+    private PlotTraceVisualData3D _visualData;
+
+    private Rect3D _commonRange = DefaultBounds;
+
+    private Rect3D _traceBounds = Rect3D.Empty;
+
+    private double _lineWeight = 1.0;
+
+    private bool _isStyleAutomatic = true;
+
+    private LineStyle _lineStyle = LineStyle.Solid;
+
+    private TraceSymbol _symbol;
+
+    private Color? _surfaceFill;
+
+    private bool _axesHaveMinMaxErrors;
+
+    private Color _color = Colors.Black;
+
+    private IEngineTrace3DResultParser _engineResultParser = EngineTrace3DResultParser.CreateUnknownParser();
+
+    private Color _renderColor = _disabledColor;
+
+    public PlotTraceModel3D(IPlotEquationModel3D plotEquationModel3D)
+    {
+        _traceEquation = plotEquationModel3D;
+        _traceEquation.RequestEvaluation += FireRequestEvaluation;
+        _traceEquation.EquationProxyChanging += DetachCleanErrorsFromExpressionValueChanged;
+        _traceEquation.EquationProxyChanged += AttachCleanErrorsToExpressionValueChanged;
+        NumberOfPoints = 41;
+        UserDefinedLimits = new UserDefinedLimits();
+        PropertyChanged += (sender, propertyChangedEventArgs) =>
+        {
+            ((PlotTraceModel3D)sender).OnPropertyChanged(propertyChangedEventArgs.PropertyName);
+        };
+    }
+
+    private void AttachCleanErrorsToExpressionValueChanged()
+    {
+        if (_traceEquation.EquationProxy != null)
+        {
+            AttachOnTraceEquationSExpressionChanged(_traceEquation.EquationProxy);
+        }
+    }
+
+    private void DetachCleanErrorsFromExpressionValueChanged()
+    {
+        if (_traceEquation.EquationProxy != null)
+        {
+            DetachOnTraceEquationSExpressionChanged(_traceEquation.EquationProxy);
+        }
+    }
+
+    private void OnPropertyChanged(string propertyName)
+    {
+        switch (propertyName)
+        {
+            case "Color":
+            case "CalculatingStatus":
+            case "SynchronizationStatus":
+                UpdateRenderColor();
+                break;
+        }
+    }
+
     public PlotTraceVisualData3D VisualData
     {
         get
@@ -80,6 +170,13 @@ internal partial class PlotTraceModel3D
         }
     }
 
+    public void ResetOnRemoval()
+    {
+        SetSynchronizationStatus(SynchronizationStatus.Synchronized);
+        SetCalculatingStatus(CalculatingStatus.Idle);
+        EngineResultParser = EngineTrace3DResultParser.CreateUnknownParser();
+    }
+
     public IPlotEquationModel3D TraceEquation => _traceEquation;
 
     public double LineWeight
@@ -108,6 +205,12 @@ internal partial class PlotTraceModel3D
         }
     }
 
+    public bool ChangeSymbol(TraceSymbol value)
+    {
+        Symbol = value;
+        return Symbol == value;
+    }
+
     public LineStyle LineStyle
     {
         get
@@ -123,6 +226,22 @@ internal partial class PlotTraceModel3D
             _lineStyle = value;
             FirePropertyChanged("LineStyle");
         }
+    }
+
+    public bool ChangeLineStyle(LineStyle value)
+    {
+        LineStyle = value;
+        return LineStyle == value;
+    }
+
+    public TraceStyleState? DoStyleChangeCommand()
+    {
+        return null;
+    }
+
+    public void UndoStyleChangeCommand(TraceStyleState? doData)
+    {
+        DebugTools.DevAssert(!doData.HasValue, null);
     }
 
     public TraceSymbol Symbol
@@ -180,6 +299,60 @@ internal partial class PlotTraceModel3D
 
     public UserDefinedLimits UserDefinedLimits { get; private set; }
 
+    public trace3DType GetDataObject(IResultManager resultManager)
+    {
+        int resultRefId = resultManager == null ? -1 : resultManager.CreateResultRefId(this);
+        traceStyleEnumCommonType enumValue = traceStyleEnumCommonType.undefined;
+        if (VisualData != null)
+        {
+            DebugTools.DevAssert(EnumHelper.TryParse(VisualData.TraceType.ToString(), out enumValue, new EnumHelper.EnumHelperSettings
+            {
+                IgnoreCase = true
+            }), null);
+        }
+        traceStyleType traceStyle = new traceStyleType
+        {
+            Value = enumValue,
+            color = Color.ToString(CultureInfo.InvariantCulture),
+            lineweight = LineWeight,
+            automaticStyle = IsStyleAutomatic,
+            linestyle = (traceLineStyle)Enum.Parse(typeof(traceLineStyle), LineStyle.ToString(), ignoreCase: true),
+            symbol = (traceSymbolType)Enum.Parse(typeof(traceSymbolType), Symbol.ToString(), ignoreCase: true)
+        };
+        string surfaceFill = SurfaceFill.HasValue ? SurfaceFill.Value.ToString(CultureInfo.InvariantCulture) : null;
+        return new trace3DType
+        {
+            traceStyle = traceStyle,
+            numofpoints = NumberOfPoints.ToString(CultureInfo.InvariantCulture),
+            resultRef = resultRefId,
+            resultRefSpecified = resultRefId != -1,
+            SurfaceFill = surfaceFill
+        };
+    }
+
+    public void SetDataObject(trace3DType traceData, IResultManager resultManager)
+    {
+        resultManager.SetResultIfRefIdSpecified(traceData.resultRef, traceData.resultRefSpecified, this);
+        if (!string.IsNullOrEmpty(traceData.numofpoints))
+        {
+            NumberOfPoints = int.Parse(traceData.numofpoints, CultureInfo.InvariantCulture);
+        }
+        LineWeight = traceData.traceStyle.lineweight;
+        if (!string.IsNullOrEmpty(traceData.traceStyle.color))
+        {
+            Color = WpfUtils.WpfColorFromName(traceData.traceStyle.color);
+        }
+        IsStyleAutomatic = traceData.traceStyle.automaticStyle;
+        LineStyle = (LineStyle)Enum.Parse(typeof(LineStyle), traceData.traceStyle.linestyle.ToString(), ignoreCase: true);
+        Symbol = (TraceSymbol)Enum.Parse(typeof(TraceSymbol), traceData.traceStyle.symbol.ToString(), ignoreCase: true);
+        SurfaceFill = string.IsNullOrEmpty(traceData.SurfaceFill) ? null : WpfUtils.WpfColorFromName(traceData.SurfaceFill);
+        if (LineStyle == LineStyle.None && Symbol == TraceSymbol.none)
+        {
+            DebugTools.DevAssert(false, null);
+            LineStyle = LineStyle.Solid;
+        }
+    }
+
     public Color Color
     {
         get
@@ -214,6 +387,48 @@ internal partial class PlotTraceModel3D
 
     public bool IsInPrinting { get; set; }
 
+    private void UpdateRenderColor()
+    {
+        RenderColor = ((CalculatingStatus == CalculatingStatus.Calculating || SynchronizationStatus == SynchronizationStatus.Pending || !IsCommitted) ? _disabledColor : Color);
+    }
+
+    protected IEngineTrace3DResultParser EngineResultParser
+    {
+        get
+        {
+            return _engineResultParser;
+        }
+        private set
+        {
+            if (DebugTools.AssertNotNull(value, null).Failed)
+            {
+                return;
+            }
+            using (new PropertyChangeUpdateMonitor(this, UpdateVisualDataIfNeeded))
+            {
+                if (_engineResultParser != null)
+                {
+                    value.Contains = _engineResultParser.Contains;
+                }
+                _engineResultParser = value;
+                TraceBounds = _engineResultParser.TraceBounds;
+                IsNumOfPointsMutable = !_engineResultParser.IsInputRangeFullyConstrained;
+                UpdateStyle();
+            }
+            if (_traceEquation.EquationProxy != null)
+            {
+                _traceEquation.EquationProxy.Units = EngineResultParser.Units;
+            }
+            void UpdateVisualDataIfNeeded(IDictionary<string, (object, object)> propsChanged)
+            {
+                if (!propsChanged.ContainsKey("VisualData"))
+                {
+                    UpdateVisualData();
+                }
+            }
+        }
+    }
+
     internal TraceType3D TraceType
     {
         get
@@ -226,6 +441,15 @@ internal partial class PlotTraceModel3D
         }
     }
 
+    public override string Rl
+    {
+        get
+        {
+            ClearNodeHandleMapper();
+            return string.Format(RlStringFormat, GetReplacedRl(_traceEquation.Expression), ScalingRl, UserDefinedLimits.Rl, NumberOfNodesRl);
+        }
+    }
+
     private string ScalingRl => GetReplacedRl(_traceEquation.EquationProxy.ScalingEquation, _traceEquation.EquationProxy.ScalingRl);
 
     protected string NumberOfNodesRl => VectorFormatHelper.VectorRl(NumberOfNodesX, NumberOfNodesY);
@@ -234,99 +458,18 @@ internal partial class PlotTraceModel3D
 
     internal double NumberOfNodesX => NumberOfPoints;
 
-    internal Func<double, double, double, bool> Contains
-    {
-        get
-        {
-            return EngineResultParser.Contains;
-        }
-        set
-        {
-            EngineResultParser.Contains = value;
-        }
-    }
-
-    public override bool IsCommitted => _traceEquation.IsCommitted;
-
-    public double SymbolWeight { get; set; }
-
-    public EngineResult EngineResultForSerialization
-    {
-        get
-        {
-            if (!IsInPrinting)
-            {
-                return base.EngineResult;
-            }
-            return GetPrintResults(base.EngineResult);
-        }
-    }
-
-    private void AttachCleanErrorsToExpressionValueChanged()
-    {
-        if (_traceEquation.EquationProxy != null)
-        {
-            AttachOnTraceEquationSExpressionChanged(_traceEquation.EquationProxy);
-        }
-    }
-
-    private void DetachCleanErrorsFromExpressionValueChanged()
-    {
-        if (_traceEquation.EquationProxy != null)
-        {
-            DetachOnTraceEquationSExpressionChanged(_traceEquation.EquationProxy);
-        }
-    }
-
-    private void OnPropertyChanged(string propertyName)
-    {
-        switch (propertyName)
-        {
-            case "Color":
-            case "CalculatingStatus":
-            case "SynchronizationStatus":
-                UpdateRenderColor();
-                break;
-        }
-    }
-
-    public void ResetOnRemoval()
-    {
-        SetSynchronizationStatus(SynchronizationStatus.Synchronized);
-        SetCalculatingStatus(CalculatingStatus.Idle);
-        EngineResultParser = EngineTrace3DResultParser.CreateUnknownParser();
-    }
-
-    public bool ChangeSymbol(TraceSymbol value)
-    {
-        Symbol = value;
-        return Symbol == value;
-    }
-
-    public bool ChangeLineStyle(LineStyle value)
-    {
-        LineStyle = value;
-        return LineStyle == value;
-    }
-
-    public TraceStyleState? DoStyleChangeCommand()
-    {
-        return null;
-    }
-
-    public void UndoStyleChangeCommand(TraceStyleState? doData)
-    {
-        DebugTools.DevAssert(!doData.HasValue, null);
-    }
-
-    private void UpdateRenderColor()
-    {
-        RenderColor = ((CalculatingStatus == CalculatingStatus.Calculating || SynchronizationStatus == SynchronizationStatus.Pending || !IsCommitted) ? _disabledColor : Color);
-    }
-
     public override void Commit()
     {
         _traceEquation.Commit();
+    }
+
+    protected override void OnPlotCalculatableError(EngineErrorEventArgs args)
+    {
+        if (DebugTools.AssertNotNull(_traceEquation, null).Passed)
+        {
+            _traceEquation.PlotCalculatableError = args.EngineError;
+        }
+        base.OnPlotCalculatableError(args);
     }
 
     public override void SetResult(IResultNode result)
@@ -397,12 +540,33 @@ internal partial class PlotTraceModel3D
         }
     }
 
+    public void UserChangedStyle()
+    {
+        IsStyleAutomatic = EngineResultParser.EngineTraceType == EngineTraceType3D.ScatteredData ? LineStyle == LineStyle.None && Symbol == TraceSymbol.point : LineStyle == LineStyle.Solid && Symbol == TraceSymbol.none;
+    }
+
+    internal Func<double, double, double, bool> Contains
+    {
+        get
+        {
+            return EngineResultParser.Contains;
+        }
+        set
+        {
+            EngineResultParser.Contains = value;
+        }
+    }
+
+    public override bool IsCommitted => _traceEquation.IsCommitted;
+
     public void SetUserDefinedLimits(double xStart, double xEnd, double yStart, double yEnd, double zStart, double zEnd, out bool needsCommit)
     {
         UserDefinedLimits.Set(xStart, xEnd, yStart, yEnd, zStart, zEnd, out var xLimitsChanged, out var yLimitsChanged, out var zLimitsChanged);
         EngineTraceType3D engineTraceType = EngineResultParser.EngineTraceType;
         needsCommit = (xLimitsChanged | yLimitsChanged) && (engineTraceType == EngineTraceType3D.NonParametricSurface || engineTraceType == EngineTraceType3D.Unknown);
     }
+
+    public double SymbolWeight { get; set; }
 
     private static Transform3D TransformForVisual(Rect3D bounds)
     {
@@ -421,8 +585,40 @@ internal partial class PlotTraceModel3D
         return transform3DGroup;
     }
 
-    public void UserChangedStyle()
+    public EngineResult EngineResultForSerialization
     {
-        IsStyleAutomatic = EngineResultParser.EngineTraceType == EngineTraceType3D.ScatteredData ? LineStyle == LineStyle.None && Symbol == TraceSymbol.point : LineStyle == LineStyle.Solid && Symbol == TraceSymbol.none;
+        get
+        {
+            if (!IsInPrinting)
+            {
+                return base.EngineResult;
+            }
+            return GetPrintResults(base.EngineResult);
+        }
+    }
+
+    private static EngineResult GetPrintResults(EngineResult sourceResult)
+    {
+        if (sourceResult.Errors.IsNotEmpty() || sourceResult.SynchronizationStatus != SynchronizationStatus.Synchronized || sourceResult.ResultNode is IEmptyResultNode)
+        {
+            return sourceResult;
+        }
+        UnitedValueSimpleResultNode unitedValueSimpleResultNode = null;
+        if (sourceResult.ResultNode is IMatrixResultNode { Rows: 4 } matrixResultNode && matrixResultNode[1, 0] is IMatrixResultNode matrixResultNode2)
+        {
+            unitedValueSimpleResultNode = new UnitedValueSimpleResultNode
+            {
+                Value = new EmptySimpleResultNode()
+            };
+            if (matrixResultNode2[2, 0] is IUnitedValueResultNode unitedValueResultNode)
+            {
+                foreach (Unit unit in unitedValueResultNode.Units)
+                {
+                    unitedValueSimpleResultNode.AddUnit(unit.CanonicalName, unit.PowerNumerator, unit.PowerDenominator);
+                }
+            }
+        }
+        DebugTools.AssertNotNull(unitedValueSimpleResultNode, null);
+        return new EngineResult(unitedValueSimpleResultNode, null, SynchronizationStatus.Synchronized);
     }
 }
