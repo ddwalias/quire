@@ -115,15 +115,7 @@ public partial class MathNodeToRlTransformer
     [global::Quire.Mirror.MirrorStub]
     private global::System.Collections.Generic.IList<string> a(global::Quire.EquationEditor.Tree.MathNode A_0, global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode> A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerable<string> a(global::Quire.EquationEditor.Tree.MathNode A_0, out string A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private string b(global::Quire.EquationEditor.Tree.MathNode A_0, string A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private global::System.Collections.Generic.IEnumerable<string> a(global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode> A_0, global::Quire.EquationEditor.Tree.MathNode A_1, int A_2, string A_3, bool A_4 = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private string j(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.Tree.MathNode> f(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToRlTransformer+PositionsToLabel, Ptc.EquationEditor")]
     public partial class PositionsToLabel : global::System.Tuple<int[], string>
@@ -142,12 +134,6 @@ public partial class MathNodeToRlTransformer
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToRlTransformer+a, Ptc.EquationEditor")]
     private static partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        public static string b(global::Quire.EquationEditor.Tree.Transform.MathNodeToRlTransformer A_0, global::Quire.EquationEditor.Tree.MathNode A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public static string a(global::Quire.EquationEditor.Tree.Transform.MathNodeToRlTransformer A_0, global::Quire.EquationEditor.Tree.MathNode A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        internal static string a(global::Quire.EquationEditor.Tree.Transform.MathNodeToRlTransformer A_0, global::Quire.EquationEditor.Tree.MathNode A_1, string A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToRlTransformer+a+a, Ptc.EquationEditor")]
         private sealed partial class a__
