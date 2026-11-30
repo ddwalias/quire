@@ -2542,7 +2542,7 @@ private bool CanDeleteActiveOrSelectedItems()
         return !ActiveOrSelectedItems.IsNullOrEmpty();
     }
 
-[global::Quire.Mirror.MirrorStub]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the PageMargin struct temp in slot 5 with Point and Size after it; Roslyn allocates the temp after the method locals")]
 private bool CanTogglePageLayout(object param) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void DeleteActiveOrSelectedItems()
@@ -4516,8 +4516,8 @@ private void HandleItemsOverlapWithPageWideSizables(global::System.Collections.G
 [global::Quire.Mirror.MirrorStub]
 private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, double verticalOffset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-[global::Quire.Mirror.MirrorStub]
-private void HandlePageWideSizablePasted(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad caches the method group in <>O slot 2 after two earlier delegate caches; Roslyn numbers the cache from 0 with no way to reserve those slots")]
+private void HandlePageWideSizablePasted(IEnumerable<IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 [global::Quire.Mirror.MirrorStub]
 private double PushDownPageWideSizableToAvoidOverlap(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> foregroundItems, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> backgroundItems) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
