@@ -20,8 +20,29 @@ public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior
 {
     private readonly Dictionary<string, EnumFunctionalityKey> _treeViewCategoryItemsNamesToFunctionalityKeysDictionary = new Dictionary<string, EnumFunctionalityKey>();
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("base type Behavior<T>: AssociatedObject comes from Microsoft.Xaml.Behaviors, Mathcad uses System.Windows.Interactivity")]
-    protected override void OnLoaded() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void OnLoaded()
+    {
+        base.OnLoaded();
+        if (AssociatedObject.TryFindResource(FunctionBrowser.FunctionViewByCategory) is CollectionViewSource collectionViewSource)
+        {
+            Action<TreeViewItem> action = treeViewCategoryItem =>
+            {
+                EnumFunctionalityKey categoryFunctionalityKey = GetCategoryFunctionalityKeyForTreeViewItem(treeViewCategoryItem.Items);
+                if (TryGetTreeViewCategoryItemName(treeViewCategoryItem, out string categoryName))
+                {
+                    _treeViewCategoryItemsNamesToFunctionalityKeysDictionary.Add(categoryName, categoryFunctionalityKey);
+                    InitilizeTreeViewCategoryItemBehavior(treeViewCategoryItem, categoryFunctionalityKey);
+                }
+            };
+            PerformActionForEachTreeViewCategoryItem(action);
+            FunctionalityServiceWrapper.Instance.FunctionalityServiceLicenseTypeChanged += OnFunctionalityServicePropertyChanged;
+            ((INotifyCollectionChanged)collectionViewSource.View).CollectionChanged += FunctionBrowserFunctionViewByCategoryViewRefreshed;
+        }
+        else
+        {
+            DebugTools.DevAssert(false, "Could not get the FunctionViewByCategory CollectionViewSource View.");
+        }
+    }
 
     private void FunctionBrowserFunctionViewByCategoryViewRefreshed(object sender, NotifyCollectionChangedEventArgs e)
     {
@@ -69,8 +90,35 @@ public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior
         return EnumFunctionalityKey.GlobalCategory;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad reuses the pattern local for the second unbox (slot 1); Roslyn allocates a temp")]
-    private static IList<EnumFunctionalityKey> GetItemCategoriesFunctionalityKeys(object functionItem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static IList<EnumFunctionalityKey> GetItemCategoriesFunctionalityKeys(object functionItem)
+    {
+        IList<EnumFunctionalityKey> categoryFunctionalityKeys = new List<EnumFunctionalityKey>();
+        if (functionItem is DictionaryEntry dictionaryEntry && dictionaryEntry.Value is VisualFunctionDescriptor)
+        {
+            dictionaryEntry = (DictionaryEntry)functionItem;
+            VisualFunctionDescriptor visualFunctionDescriptor = dictionaryEntry.Value as VisualFunctionDescriptor;
+            if (visualFunctionDescriptor.CategoryFunctionalityKey != EnumFunctionalityKey.GlobalCategory)
+            {
+                categoryFunctionalityKeys.Add(visualFunctionDescriptor.CategoryFunctionalityKey);
+            }
+
+            if (visualFunctionDescriptor.Category2FunctionalityKey != EnumFunctionalityKey.GlobalCategory)
+            {
+                categoryFunctionalityKeys.Add(visualFunctionDescriptor.Category2FunctionalityKey);
+            }
+
+            if (visualFunctionDescriptor.Category3FunctionalityKey != EnumFunctionalityKey.GlobalCategory)
+            {
+                categoryFunctionalityKeys.Add(visualFunctionDescriptor.Category3FunctionalityKey);
+            }
+        }
+        else
+        {
+            DebugTools.DevAssert(false, "TreeViewItem (function inside category) is not valid.");
+        }
+
+        return categoryFunctionalityKeys;
+    }
 
     private void OnFunctionalityServicePropertyChanged(object sender, EventArgs eventArgs)
     {
@@ -157,9 +205,27 @@ public partial class AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior
         return true;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("base type Behavior<T>: AssociatedObject comes from Microsoft.Xaml.Behaviors, Mathcad uses System.Windows.Interactivity")]
-    private void PerformActionForEachTreeViewCategoryItem(Action<TreeViewItem> action) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void PerformActionForEachTreeViewCategoryItem(Action<TreeViewItem> action)
+    {
+        if (AssociatedObject is TreeView { ItemContainerGenerator: not null } treeView)
+        {
+            for (int index = 0; index < treeView.Items.Count; index++)
+            {
+                if (treeView.ItemContainerGenerator.ContainerFromIndex(index) is TreeViewItem treeViewItem)
+                {
+                    action(treeViewItem);
+                }
+                else
+                {
+                    DebugTools.DevAssert(false, "Could not get the TreeViewItem.");
+                }
+            }
+        }
+        else
+        {
+            DebugTools.DevAssert(false, "Not TreeView type or doesn't have item container (UI) generator.");
+        }
+    }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("ctor: base type Behavior<T> from Microsoft.Xaml.Behaviors; kept last so closure ordinals match Mathcad")]
     public AllFunctionsBrowserTreeViewUIFunctionalityAttachedBehavior() { }
 }

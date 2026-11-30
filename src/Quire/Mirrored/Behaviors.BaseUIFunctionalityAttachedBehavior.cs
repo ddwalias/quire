@@ -3,7 +3,10 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Quire.Controls.Core;
+using Quire.DevComponents.WpfRibbon;
 using Quire.FunctionalitiesLimitation;
+using Quire.Services;
 
 namespace Quire.Behaviors;
 
@@ -13,8 +16,63 @@ public partial class BaseUIFunctionalityAttachedBehavior
     {
     }
 
-    [global::Quire.Mirror.MirrorBlocked("base type Behavior<T>: AssociatedObject comes from Microsoft.Xaml.Behaviors, Mathcad uses System.Windows.Interactivity")]
-    protected override void OnAttached() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void OnAttached()
+    {
+        base.OnAttached();
+        AppServiceRegistry.GetService<IFrameworkElementFacade>().ExecuteOnLoad(AssociatedObject, OnLoaded);
+    }
+
+    protected virtual void OnLoaded()
+    {
+        // Mathcad tests the possible element types before entering its laid-out handlers.
+        ButtonDropDown buttonDropDown;
+        PrimeContextMenuItem primeContextMenuItem;
+        FunctionLabel functionLabel;
+        FrameworkElement frameworkElement = AssociatedObject;
+        buttonDropDown = frameworkElement as ButtonDropDown;
+        if (buttonDropDown != null) goto HandleButtonDropDown;
+
+        primeContextMenuItem = frameworkElement as PrimeContextMenuItem;
+        if (primeContextMenuItem != null) goto HandlePrimeContextMenuItem;
+
+        functionLabel = frameworkElement as FunctionLabel;
+        if (functionLabel != null) goto HandleFunctionLabel;
+
+        if (!(frameworkElement is TreeView)) goto HandleUnhandledElement;
+        goto Done;
+
+    HandleButtonDropDown:
+        GetLockImages(buttonDropDown);
+        _originalImageSource = GetImage(buttonDropDown.Image)?.Source;
+        _originalImageSmallSource = GetImage(buttonDropDown.ImageSmall)?.Source;
+        if (_originalImageSource == null && _originalImageSmallSource == null)
+        {
+            _originalHeaderImageSource = GetImage(buttonDropDown.Header)?.Source;
+        }
+
+        AddTrialAndFreemiumToolTip(buttonDropDown.ToolTip);
+        return;
+
+    HandlePrimeContextMenuItem:
+        GetLockImages(primeContextMenuItem);
+        if (primeContextMenuItem.Icon is Image image)
+        {
+            _originalIconImageSource = image.Source;
+            return;
+        }
+
+        goto Done;
+
+    HandleFunctionLabel:
+        AddTrialAndFreemiumToolTip(functionLabel.ToolTip);
+        return;
+
+    HandleUnhandledElement:
+        DebugTools.DevAssert(false, "Unhandled element type, should be added here.");
+
+    Done:
+        return;
+    }
 
     private ImageSource _originalImageSource;
 
@@ -183,8 +241,49 @@ public partial class BaseUIFunctionalityAttachedBehavior
         }
     }
 
-    [global::Quire.Mirror.MirrorBlocked("base type Behavior<T>: AssociatedObject comes from Microsoft.Xaml.Behaviors, Mathcad uses System.Windows.Interactivity")]
-    private void AddTrialAndFreemiumToolTip(object toolTipObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void AddTrialAndFreemiumToolTip(object toolTipObject)
+    {
+        if (toolTipObject != null)
+        {
+            if (toolTipObject is ToolTip toolTip)
+            {
+                if (toolTip.Content is TextBlock originalToolTip)
+                {
+                    StackPanel toolTipStackPanel = new StackPanel();
+                    toolTip.Content = toolTipStackPanel;
+                    foreach (StackPanelToolTipEnum toolTipType in Enum.GetValues(typeof(StackPanelToolTipEnum)))
+                    {
+                        switch (toolTipType)
+                        {
+                            case StackPanelToolTipEnum.OriginalToolTip:
+                                toolTipStackPanel.Children.Add(originalToolTip);
+                                break;
+                            case StackPanelToolTipEnum.TrialToolTip:
+                                TextBlock trialToolTip = AssociatedObject.TryFindResource("Ribbon.ToolTips.TrialFunctionalityThatWillExpire") as TextBlock;
+                                AddToolTipToStackPanel(toolTipStackPanel, trialToolTip);
+                                break;
+                            case StackPanelToolTipEnum.FreemiumToolTIp:
+                                TextBlock freemiumToolTip = AssociatedObject.TryFindResource("Ribbon.ToolTips.PremiumFunctionalityOnly") as TextBlock;
+                                AddToolTipToStackPanel(toolTipStackPanel, freemiumToolTip);
+                                break;
+                        }
+                    }
+
+                    // Mathcad leaves the tooltip loop to the method's shared return after the validation branches.
+                    goto Done;
+                }
+
+                DebugTools.DevAssert(false, "Button ToolTip is not of TextBlock type.");
+            }
+            else
+            {
+                DebugTools.DevAssert(false, "Element ToolTip is not of ToolTip type.");
+            }
+        }
+
+    Done:
+        return;
+    }
 
     protected void UpdateUIToolTip(FrameworkElement element, EnumFunctionalityBehaviorKey functionalityBehaviorKey)
     {
