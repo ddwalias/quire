@@ -622,6 +622,29 @@ public partial class EquationModel
         return a_.a(sExpression, EquationRoot);
     }
 
+    [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+    public void SetRedefinitionWarnings(IList<EngineRedefInfo> warnings)
+    {
+        EngineWarnings = warnings;
+        if (warnings.IsNullOrEmpty())
+        {
+            a((List<(RedefinitionWarning, MathNode)>)null);
+            return;
+        }
+
+        a(warnings.Select(a)
+            .Where(f_.d ?? (f_.d = f_.a_.a))
+            .ToList());
+    }
+
+    private (RedefinitionWarning, MathNode) a(EngineRedefInfo info)
+    {
+        RedefinitionWarning redefinitionWarning = RedefinitionWarning.CreateMathNodeWarning(info);
+        List<MathNode> list = a_.a((redefinitionWarning.Id, redefinitionWarning.Label), EquationRoot);
+        MathNode item = list.IsNotEmpty() ? list.Last() : null;
+        return (redefinitionWarning, item);
+    }
+
     public int GetRlIndexForNumericResult()
     {
         MathNode evaluationRoot = EvaluationRoot;

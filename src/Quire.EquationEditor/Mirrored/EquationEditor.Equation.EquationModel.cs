@@ -838,10 +838,35 @@ public partial class EquationModel
             return false;
         }
 
-        [MirrorStub]
-        [MirrorBlocked("Out-parameter locals differ: Quire ldloca.s 2, Mathcad ldloca.s 3 at normalized IL instruction 6.")]
-        internal static List<MathNode> a((string Id, IdLabels? Label) identifier, MathNode node) =>
-            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        internal static List<MathNode> a((string Id, IdLabels? Label) identifier, MathNode node)
+        {
+            c closure = new c();
+            closure.a_ = identifier;
+            MathNode definitionNode;
+            IEnumerable<MathNode> matches;
+            MathNode valueNode;
+            if (!a(out definitionNode, out valueNode, node))
+            {
+                if (node.Parent.DescriptorName == "SPEC_TABLE_HEADER")
+                {
+                    definitionNode = node;
+                }
+                else
+                {
+                    definitionNode = null;
+                }
+            }
+
+            matches = b(definitionNode)?.Where(closure.a);
+            try
+            {
+                return (matches != null ? matches.ToList() : null) ?? new List<MathNode>();
+            }
+            catch (NullReferenceException)
+            {
+                return new List<MathNode>();
+            }
+        }
 
         private static IEnumerable<MathNode> b(MathNode node)
         {
