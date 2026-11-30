@@ -972,7 +972,7 @@ public partial class PlotControl
         }
     }
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the second and third as-locals; Roslyn keeps the value on the stack (dup) when the local is only used for DevAssert and one member access")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the second and third as-locals; Roslyn keeps the value on the stack (dup) when the local has only two reads (DevAssert and one member access). Declaring the locals first or going through an object temporary still dups")]
     internal global::Quire.Controls.EquationControl GetMarkerEquation(global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel baseMarkerViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     internal void HandlePlotGridSplitterMouseDown(object sender, global::System.Windows.Input.MouseButtonEventArgs e) {
 		if (!IsKeyboardFocusWithin)
@@ -1666,7 +1666,7 @@ public partial class PlotControl
     protected override global::Quire.Controls.Core.IWhiteboardItem FirstChildItem { get => base.FirstChildItem; }
     private global::System.Func<global::Quire.Controls.Plots.Presenter.ITraceModel, int> VisualOrder { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the OrderBy result in an IEnumerable local before its ret; Roslyn elides that local, so the branch offsets differ")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the OrderBy result in an IEnumerable local before its ret; Roslyn elides a named local returned directly (checked with a named local: still a direct ret), so the branch offsets differ")]
     private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.ITraceModel> TraceModels { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     public global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatableResultOwner> ResultOwners => InternalCalculatables.OfType<global::Quire.Calculation.Core.ICalculatableResultOwner>();
     private global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> InternalCalculatables { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
