@@ -5,16 +5,22 @@
 #pragma warning disable
 
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows;
+using System.Windows.Media;
 using Quire.Controls.Core;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.View;
+using Quire.Services;
 
 namespace Quire.Controls.Internal;
 
 internal abstract partial class VisualMathNode
 {
     private static readonly string OperatorFontFamilyName = "Mathcad UniMath Prime";
+
+    private static IFontManager _fontManager;
 
     private ExtendedFont _font;
 
@@ -32,11 +38,23 @@ internal abstract partial class VisualMathNode
         global::Quire.Controls.EquationControl.ActiveNonNavigatableElementOpacityProperty.AddOwner(typeof(VisualMathNode));
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("the original stores _alignmentPoint before the base constructor call; C# always calls the base constructor first")]
+    protected VisualMathNode() { }
+
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    public event Action MeasureOverideCompleted;
+
     public IMathFormatDobjController MathFormat { get; private set; }
 
     public double DepthBelowBaseline => DesiredSize.Height - TextBaselineY;
 
     public virtual double TextBaselineY => 0.0;
+
+    public abstract double EffectiveBaselineY { get; }
+
+    public abstract double EffectiveScriptBaselineY { get; }
 
     public bool IsValid
     {
@@ -57,6 +75,18 @@ internal abstract partial class VisualMathNode
     }
 
     public Point AlignmentPoint => _alignmentPoint;
+
+    protected static IFontManager FontManager
+    {
+        get
+        {
+            if (_fontManager == null || !_fontManager.IsConnected)
+            {
+                return _fontManager = AppServiceRegistry.GetService<IFontManager>();
+            }
+            return _fontManager;
+        }
+    }
 
     protected static void SetOperatorFontProperties(IMathFormat mathFormat)
     {
@@ -117,6 +147,53 @@ internal abstract partial class VisualMathNode
 
     public virtual IVisualMathNode[] NavigatableParts => throw new NotImplementedException();
 
+    public virtual IEnumerable<UIElement> CoreElements
+    {
+        get
+        {
+            yield return this;
+        }
+    }
+
+    public virtual IEnumerable<UIElement> CoreElementsTopLine
+    {
+        get
+        {
+            yield break;
+        }
+    }
+
+    public Rect ScreenBounds
+    {
+        get
+        {
+            Point topLeft = PointToScreen(new Point(0.0, 0.0));
+            Point bottomRight = PointToScreen(new Point(ActualWidth, ActualHeight));
+            return new Rect(topLeft, bottomRight);
+        }
+    }
+
+    public IVisualMathNode ParentNode
+    {
+        get
+        {
+            for (FrameworkElement frameworkElement = (FrameworkElement)Parent; frameworkElement != null; frameworkElement = (FrameworkElement)frameworkElement.Parent)
+            {
+                if (frameworkElement is IVisualMathNode result)
+                {
+                    return result;
+                }
+                if (!(frameworkElement.Parent is FrameworkElement))
+                {
+                    return null;
+                }
+            }
+            return null;
+        }
+    }
+
+    public ExtendedFont Font => _font ?? (_font = FontManager.GetFont(MathFormat));
+
     public virtual IVisualMathNode this[int index]
     {
         get => throw new ArgumentOutOfRangeException("index");
@@ -145,6 +222,38 @@ internal abstract partial class VisualMathNode
         Measure(size);
     }
 
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        Size result = DesiredSize;
+        try
+        {
+            result = MeasureStaticLayout(availableSize);
+        }
+        catch (Exception ex)
+        {
+            DebugTools.FailAssertion(ex.Message);
+        }
+        finally
+        {
+            FireMeasureOverideCompleted();
+        }
+        return result;
+    }
+
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        Size result = finalSize;
+        try
+        {
+            result = ArrangeStaticLayout(finalSize);
+        }
+        catch (Exception ex)
+        {
+            DebugTools.FailAssertion(ex.Message);
+        }
+        return result;
+    }
+
     protected virtual Size MeasureStaticLayout(Size availableSize)
     {
         return base.MeasureOverride(availableSize);
@@ -154,6 +263,42 @@ internal abstract partial class VisualMathNode
     {
         return base.ArrangeOverride(finalSize);
     }
+
+    protected override void OnRender(DrawingContext dc)
+    {
+        if (ShowAlignmentPoint)
+        {
+            dc.DrawEllipse(Brushes.Purple, null, new Point(DesiredSize.Width / 2.0, TextBaselineY), 1.0, 1.0);
+        }
+        base.OnRender(dc);
+    }
+
+    protected static void OperandChanged(DependencyObject target, DependencyPropertyChangedEventArgs args)
+    {
+        ((VisualMathNode)target).OperandChanged(args);
+    }
+
+    protected void OperandChanged(DependencyPropertyChangedEventArgs e)
+    {
+        if (e.OldValue != null)
+        {
+            Children.Remove((UIElement)e.OldValue);
+        }
+        if (e.NewValue != null)
+        {
+            Children.Add((UIElement)e.NewValue);
+        }
+    }
+
+    public double ArrangeChild(VisualMathNode child, double xPosition)
+    {
+        double baselineOffset = TextBaselineY - child.TextBaselineY;
+        child.ArrangeMathNode(new Rect(new Point(xPosition, baselineOffset), child.DesiredSize));
+        Size desiredSize = child.DesiredSize;
+        return desiredSize.Width;
+    }
+
+    internal abstract HitTestResult GetNodeAtPoint(Point hitPoint);
 
     public Point ScreenCenterPoint
     {
