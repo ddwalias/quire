@@ -332,7 +332,7 @@ public partial class RibbonWindow
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad emits callvirt on new WindowInteropHelper(this).Handle with no helper local slot; Roslyn emits call")]
+    [global::Quire.Mirror.MirrorBlocked("the non-glass branch keeps the WindowInteropHelper handle on the evaluation stack (dup) across statements with no local; the glass branch and slot order are reproducible but Roslyn always stores it in a local")]
     private void UpdateWindowStyle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void UpdateRegion(bool redraw)

@@ -18,6 +18,7 @@
     <EmbeddedResource Remove="WpfDock\**\*" />
     <Resource Remove="WpfDock\**\*" />
     <Resource Include="themes\images\*.png" />
+    <EmbeddedResource Include="Icons\*.png" LogicalName="Quire.DevComponents.WpfRibbon.%(Filename)%(Extension)" />
     <ProjectReference Include="..\..\..\Quire.Core\Quire.Core.csproj" />
   </ItemGroup>
   <Import Project="Generated\Mirror.props" />
