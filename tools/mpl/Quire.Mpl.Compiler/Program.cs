@@ -137,6 +137,30 @@ static IReadOnlyList<MplDataConstructor> ParseDataConstructors(string interfaceT
     return constructors;
 }
 
+static IReadOnlyList<MplDataConstructor> ParseDeclaredDataConstructors(string interfaceText)
+{
+    var constructors = new List<MplDataConstructor>();
+    foreach (var line in interfaceText.Split('\n').Select(line => line.Trim()))
+    {
+        var declaration = Regex.Match(line,
+            @"\Adata\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:[a-z][A-Za-z0-9_ ]*)?=\s*(.+);\z",
+            RegexOptions.CultureInvariant);
+        if (!declaration.Success) continue;
+        var variants = declaration.Groups[2].Value.Split('|').Select(part => part.Trim()).ToArray();
+        for (var ordinal = 0; ordinal < variants.Length; ordinal++)
+        {
+            var (name, argumentText) = ReadConstructor(variants[ordinal]);
+            if (name is "[]" or "") continue;
+            var argumentTypes = ParseTypeArguments(argumentText).Select(MapMplType).ToArray();
+            constructors.Add(new MplDataConstructor(name == ":" ? "_colon" : name, name,
+                argumentTypes, Singleton: argumentTypes.Length == 0,
+                UnitAware: argumentText.Contains("Mpl.F8", StringComparison.Ordinal),
+                Tagged: variants.Length > 1, TagValue: ordinal));
+        }
+    }
+    return constructors;
+}
+
 static (string Name, string Arguments) ReadConstructor(string text)
 {
     if (text.StartsWith('('))
@@ -185,8 +209,16 @@ static void DefineDataConstructorType(MplModuleBuilder module, string typeNamesp
     MplDataConstructor constructor, string install)
 {
     var fullName = typeNamespace + "." + constructor.TypeName;
-    var type = module.DefineType(fullName, TypeAttributes.Public | TypeAttributes.Class);
-    AddMirrorOf(type, "Mpl." + constructor.TypeName.Replace("_colon", ":", StringComparison.Ordinal) + ", " + moduleName);
+    var tagType = constructor.Tagged
+        ? Assembly.LoadFrom(Path.Combine(install, "mplrun.dll")).GetType("Mpl.Run.Tag", throwOnError: true)
+        : null;
+    var type = tagType is null
+        ? module.DefineType(fullName, TypeAttributes.Public | TypeAttributes.Class)
+        : module.DefineType(fullName, TypeAttributes.Public | TypeAttributes.Class, tagType);
+    var originalName = moduleName == "Mpl"
+        ? "Mpl." + constructor.TypeName.Replace("_colon", ":", StringComparison.Ordinal)
+        : moduleName + "." + constructor.TypeName;
+    AddMirrorOf(type, originalName + ", " + moduleName);
     var fields = constructor.ArgumentTypes.Select((fieldType, index) => type.DefineField(
         "Field" + (index + 1), fieldType, FieldAttributes.Public)).ToArray();
     MplFieldBuilder? singleton = null;
@@ -197,7 +229,15 @@ static void DefineDataConstructorType(MplModuleBuilder module, string typeNamesp
         constructor.ArgumentTypes.ToArray());
     var constructorIl = instanceConstructor.GetILGenerator();
     constructorIl.Emit(OpCodes.Ldarg_0);
-    constructorIl.Emit(OpCodes.Call, typeof(object).GetConstructor(Type.EmptyTypes)!);
+    if (constructor.Tagged)
+    {
+        var runtime = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
+        constructorIl.Emit(OpCodes.Ldc_I4, constructor.TagValue);
+        constructorIl.Emit(OpCodes.Call, tagType!.GetConstructor(BindingFlags.Public | BindingFlags.NonPublic
+            | BindingFlags.Instance, binder: null, [typeof(int)], modifiers: null)
+            ?? throw new MissingMethodException(tagType.FullName, ".ctor(int32)"));
+    }
+    else constructorIl.Emit(OpCodes.Call, typeof(object).GetConstructor(Type.EmptyTypes)!);
     for (var index = 0; index < fields.Length; index++)
     {
         constructorIl.Emit(OpCodes.Ldarg_0);
@@ -274,6 +314,7 @@ static void CompileThinModule(string sourcePath, string outputPath, string insta
     var moduleName = ParseInterfaceModuleName(interfaceText);
     if (project != "Quire." + moduleName)
         throw new InvalidDataException($"Source module {moduleName} does not map to output project {project}.");
+    MplCompilerContext.CurrentModuleName = moduleName;
 
     var bindings = new List<(string Name, string[] Args, string Expression)>();
     foreach (var raw in parts[1].Split('\n'))
@@ -381,6 +422,7 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     var moduleName = ParseInterfaceModuleName(interfaceText);
     if (project != "Quire." + moduleName)
         throw new InvalidDataException($"Source module {moduleName} does not map to output project {project}.");
+    MplCompilerContext.CurrentModuleName = moduleName;
 
     var signatures = ParseMplSignatures(interfaceText);
     var sourceSignatures = ParseMplSourceSignatures(interfaceText);
@@ -405,6 +447,17 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
             """@ "(?:virtual)?\[([^]]+)\]([A-Za-z_][A-Za-z0-9_.]*)::""")
         .Select(match => (TypeName: match.Groups[2].Value, AssemblyName: match.Groups[1].Value))
         .Distinct().ToDictionary(pair => pair.TypeName, pair => pair.AssemblyName, StringComparer.Ordinal);
+    foreach (Match instanceImport in Regex.Matches(interfaceText,
+        """@ "instance\[([^]]+)\]([A-Za-z_][A-Za-z0-9_.]*)::"""))
+    {
+        var importedType = instanceImport.Groups[2].Value;
+        MplCompilerContext.ImportedTypes.TryAdd(importedType, instanceImport.Groups[1].Value);
+        MplCompilerContext.SourceTypeAliases.TryAdd(importedType[(importedType.LastIndexOf('.') + 1)..], importedType);
+    }
+    var dataConstructors = ParseDeclaredDataConstructors(interfaceText);
+    MplCompilerContext.DataConstructorTags.Clear();
+    foreach (var constructor in dataConstructors.Where(constructor => constructor.Tagged))
+        MplCompilerContext.DataConstructorTags[constructor.DisplayName] = constructor.TagValue;
     foreach (Match import in Regex.Matches(interfaceText, @"(?m)^\s*import\s+([A-Za-z_][A-Za-z0-9_.]*);"))
     {
         var importedModule = import.Groups[1].Value;
@@ -663,6 +716,8 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     initializerIl.Emit(OpCodes.Call, update);
     initializerIl.Emit(OpCodes.Ret);
     values.CreateType();
+    foreach (var constructor in dataConstructors)
+        DefineDataConstructorType(module, "Quire." + moduleName, moduleName, constructor, install);
     Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
     assembly.Save(outputPath);
 }
@@ -728,7 +783,7 @@ static Dictionary<string, string[]> ParseMplSourceSignatures(string interfaceTex
 static Type MapMplCompileTimeType(string sourceType, string install)
 {
     var aliasName = sourceType[(sourceType.LastIndexOf('.') + 1)..];
-    if (MplCompilerContext.SourceTypeAliases.TryGetValue(aliasName, out var alias))
+    if (MplCompilerContext.SourceTypeAliases.TryGetValue(aliasName, out var alias) && alias != sourceType)
         return MapMplCompileTimeType(alias, install);
     if (sourceType is "Mcd.MatVal" or "Mcd.NumVal" or "Mcd.DimVal")
         return Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
@@ -738,6 +793,8 @@ static Type MapMplCompileTimeType(string sourceType, string install)
         || sourceType == "Mpl.Run.Function")
         return Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
             .GetType("Mpl.Run.Function", throwOnError: true)!;
+    var imported = ResolveImportedTypes(sourceType, install);
+    if (imported.Length == 1) return imported[0];
     return MapPrimitiveMplType(sourceType);
 }
 
@@ -1179,6 +1236,9 @@ static void EmitReturningExpression(MplExpr expression,
 {
     switch (expression)
     {
+        case MplCaseTag tagCase:
+            EmitDataConstructorSwitch(tagCase, il, locals, arguments, methods, typeAliases, install, methodName);
+            return;
         case MplLet let:
             EmitValue(let.Value, il, locals, arguments, methods, typeAliases, install);
             var localType = let.TypeName is not null
@@ -1235,6 +1295,21 @@ static void EmitReturningExpression(MplExpr expression,
             return;
         case MplIfTruthy conditional:
         {
+            if (conditional.WhenFalse is MplNull)
+            {
+                var trueBranch = il.DefineLabel();
+                EmitValue(conditional.Condition, il, locals, arguments, methods, typeAliases, install);
+                il.Emit(OpCodes.Dup);
+                il.Emit(OpCodes.Brtrue, trueBranch);
+                il.Emit(OpCodes.Pop);
+                il.Emit(OpCodes.Ldnull);
+                il.Emit(OpCodes.Ret);
+                il.MarkLabel(trueBranch);
+                il.Emit(OpCodes.Pop);
+                EmitReturningExpression(conditional.WhenTrue, il, locals, arguments, methods,
+                    typeAliases, install, methodName, returnType);
+                return;
+            }
             var falseBranch = il.DefineLabel();
             var endLabel = il.DefineLabel();
             EmitValue(conditional.Condition, il, locals, arguments, methods, typeAliases, install);
@@ -1362,6 +1437,72 @@ static void EmitReturningExpression(MplExpr expression,
             if (valueType.IsValueType && valueType != returnType) il.Emit(OpCodes.Box, valueType);
             il.Emit(OpCodes.Ret);
             return;
+    }
+}
+
+static void EmitDataConstructorSwitch(MplCaseTag expression,
+    System.Reflection.Emit.Quire.Mpl.ILGenerator il,
+    Dictionary<string, System.Reflection.Emit.Quire.Mpl.LocalBuilder> locals, string[] arguments,
+    Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods,
+    IReadOnlyDictionary<string, Type> typeAliases, string install, string methodName)
+{
+    var runtime = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
+    var tagType = runtime.GetType("Mpl.Run.Tag", throwOnError: true)!;
+    var tagField = tagType.GetField("m_tag", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+        ?? throw new MissingFieldException(tagType.FullName, "m_tag");
+    var defaultLabel = il.DefineLabel();
+    var labelsByTag = expression.Arms.ToDictionary(
+        arm => MplCompilerContext.DataConstructorTags[arm.Constructor], _ => il.DefineLabel());
+    var maxTag = MplCompilerContext.DataConstructorTags.Values.DefaultIfEmpty(0).Max();
+    var switchLabels = Enumerable.Range(0, maxTag + 1)
+        .Select(tag => labelsByTag.TryGetValue(tag, out var label) ? label : defaultLabel).ToArray();
+
+    EmitValue(expression.Value, il, locals, arguments, methods, typeAliases, install);
+    il.Emit(OpCodes.Dup);
+    il.Emit(OpCodes.Ldfld, tagField);
+    il.Emit(OpCodes.Switch, switchLabels);
+    il.MarkLabel(defaultLabel);
+    il.Emit(OpCodes.Pop);
+    EmitReturningExpression(expression.Default, il, locals, arguments, methods, typeAliases, install, methodName);
+
+    foreach (var arm in expression.Arms)
+    {
+        il.MarkLabel(labelsByTag[MplCompilerContext.DataConstructorTags[arm.Constructor]]);
+        if (arm.BoundField is { } boundName
+            && arm.Body is MplField { Receiver: MplVariable { Name: var receiverName }, Name: "Field1" }
+            && receiverName == boundName)
+        {
+            var constructorType = ResolveImportedType(MplCompilerContext.CurrentModuleName + "." + arm.Constructor,
+                install);
+            var field = constructorType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic
+                | BindingFlags.Instance) ?? throw new MissingFieldException(constructorType.FullName, "Field1");
+            var labelLocal = il.DeclareLocal(constructorType);
+            il.Emit(OpCodes.Stloc, labelLocal);
+            il.Emit(OpCodes.Ldloc, labelLocal);
+            il.Emit(OpCodes.Ldfld, field);
+            il.Emit(OpCodes.Ret);
+            continue;
+        }
+
+        if (arm.BoundField is { } binder)
+        {
+            var constructorType = ResolveImportedType(MplCompilerContext.CurrentModuleName + "." + arm.Constructor,
+                install);
+            var field = constructorType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic
+                | BindingFlags.Instance) ?? throw new MissingFieldException(constructorType.FullName, "Field1");
+            var local = il.DeclareLocal(field.FieldType);
+            var constructorLocal = il.DeclareLocal(constructorType);
+            il.Emit(OpCodes.Stloc, constructorLocal);
+            il.Emit(OpCodes.Ldloc, constructorLocal);
+            il.Emit(OpCodes.Ldfld, field);
+            il.Emit(OpCodes.Stloc, local);
+            locals[binder] = local;
+            EmitReturningExpression(arm.Body, il, locals, arguments, methods, typeAliases, install, methodName);
+            locals.Remove(binder);
+            continue;
+        }
+        il.Emit(OpCodes.Pop);
+        EmitReturningExpression(arm.Body, il, locals, arguments, methods, typeAliases, install, methodName);
     }
 }
 
@@ -2723,7 +2864,7 @@ static void EmitInteger(int value, System.Reflection.Emit.Quire.Mpl.ILGenerator 
 
 internal sealed record MplModule(string Module, Dictionary<string, string> Functions);
 internal sealed record MplDataConstructor(string TypeName, string DisplayName, IReadOnlyList<Type> ArgumentTypes,
-    bool Singleton, bool UnitAware);
+    bool Singleton, bool UnitAware, bool Tagged = false, int TagValue = 0);
 
 internal abstract record MplExpr;
 internal sealed record MplVariable(string Name) : MplExpr;
@@ -2744,6 +2885,8 @@ internal sealed record MplArray(IReadOnlyList<MplExpr> Items) : MplExpr;
 internal sealed record MplField(MplExpr Receiver, string Name) : MplExpr;
 internal sealed record MplCaseCons(MplExpr Value, string Name, MplExpr WhenCons, MplExpr WhenEmpty) : MplExpr;
 internal sealed record MplCaseJust(MplExpr Value, string Name, MplExpr WhenJust, MplExpr WhenNothing) : MplExpr;
+internal sealed record MplCaseTag(MplExpr Value, IReadOnlyList<MplTagCaseArm> Arms, MplExpr Default) : MplExpr;
+internal sealed record MplTagCaseArm(string Constructor, string? BoundField, MplExpr Body);
 internal sealed record MplTail(MplExpr Expression) : MplExpr;
 internal sealed record MplNew(string TypeName, IReadOnlyList<MplExpr> Arguments) : MplExpr;
 internal sealed record MplIsType(MplExpr Value, string TypeName) : MplExpr;
@@ -2856,6 +2999,28 @@ internal static class MplExpressionParser
                     Expect("->");
                     return new MplCaseJust(value, name, whenJust, ParseExpression());
                 }
+                if (pattern is MplVariable { Name: var constructorName }
+                    && MplCompilerContext.DataConstructorTags.ContainsKey(constructorName))
+                {
+                    var arms = new List<MplTagCaseArm>();
+                    var nextName = constructorName;
+                    while (true)
+                    {
+                        var boundField = Peek("->") ? null : ReadIdentifier();
+                        Expect("->");
+                        arms.Add(new MplTagCaseArm(nextName, boundField, ParseExpression()));
+                        Expect("|");
+                        var next = ReadIdentifier();
+                        if (next == "_")
+                        {
+                            Expect("->");
+                            return new MplCaseTag(value, arms, ParseExpression());
+                        }
+                        if (!MplCompilerContext.DataConstructorTags.ContainsKey(next))
+                            throw new InvalidDataException($"Unknown data constructor in Mpl case: {next}");
+                        nextName = next;
+                    }
+                }
                 if (pattern is MplVariable { Name: var typeName } && typeName != "_")
                 {
                     var boundName = ReadIdentifier();
@@ -2964,7 +3129,9 @@ internal static class MplExpressionParser
                 if (function is MplVariable variable) return new MplSetField(variable.Name, ParseBinary());
                 throw new InvalidDataException("Assignment target must be a field or indexed map.");
             }
-            if (function is MplVariable or MplField && Take("("))
+            if (function is MplVariable or MplField
+                && (HasTopLevelCallComma() || IsEmptyCall() || !HasApplicationArgumentAfterGroup())
+                && Take("("))
             {
                 var callArguments = new List<MplExpr>();
                 if (!Take(")"))
@@ -2998,6 +3165,28 @@ internal static class MplExpressionParser
                 else if (token == "[") brackets++;
                 else if (token == "]") brackets--;
                 else if (token == "," && depth == 1 && brackets == 0) return true;
+            }
+            return false;
+        }
+
+        private bool IsEmptyCall() => _position + 1 < _tokens.Length
+            && _tokens[_position] == "(" && _tokens[_position + 1] == ")";
+
+        private bool HasApplicationArgumentAfterGroup()
+        {
+            if (_position >= _tokens.Length || _tokens[_position] != "(") return false;
+            var depth = 0;
+            for (var index = _position; index < _tokens.Length; index++)
+            {
+                if (_tokens[index] == "(") depth++;
+                else if (_tokens[index] == ")" && --depth == 0)
+                {
+                    var next = index + 1;
+                    return next < _tokens.Length && _tokens[next] is not ("in" or "of" or "then" or "else"
+                        or "==" or "!=" or "*." or "/." or "+." or "-." or "==." or "!=." or ">." or "<."
+                        or ">=." or "<=." or "using" or "into" or "do" or "catch" or "as" or ")" or "]"
+                        or "," or ";" or "|" or ":=");
+                }
             }
             return false;
         }
@@ -3110,6 +3299,8 @@ internal static class MplExpressionParser
             return true;
         }
 
+        private bool Peek(string token) => _position < _tokens.Length && _tokens[_position] == token;
+
         private void Expect(string token)
         {
             if (!Take(token)) throw new InvalidDataException($"Expected '{token}' in Mpl expression at token {_position}: "
@@ -3120,6 +3311,7 @@ internal static class MplExpressionParser
 
 internal static class MplCompilerContext
 {
+    public static string CurrentModuleName { get; set; } = "";
     public static Dictionary<string, ConstructorInfo> Constructors { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, System.Reflection.Emit.Quire.Mpl.FieldBuilder> Fields { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, string> ImportedTypes { get; set; } =
@@ -3129,6 +3321,7 @@ internal static class MplCompilerContext
     public static Dictionary<string, Type[]> ImportedFunctionSignatures { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, string> ImportedSourceReturnTypes { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, string> SourceTypeAliases { get; } = new(StringComparer.Ordinal);
+    public static Dictionary<string, int> DataConstructorTags { get; } = new(StringComparer.Ordinal);
     public static IReadOnlyDictionary<string, Type> SourceTypeHints { get; set; } =
         new Dictionary<string, Type>(StringComparer.Ordinal);
     public static MplSharedTailCall? SharedTailCall { get; set; }

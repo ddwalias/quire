@@ -15,7 +15,9 @@ OUTPUT = ROOT / "tools/mpl/output"
 CACHE = ROOT / ".mirror-cache/mpl-thin-emitter"
 COMPILER_OUT = CACHE / "compiler"
 AUDIT_OUT = CACHE / "method-audit"
-MODULES = ["EfiFitting", "MplUnitSystemSI", "EfiDebug", "EfiPlot", "McdUnitSystemNone", "McdStaticUnitSystemNone", "McdStaticUnitSystemMKS", "McdStaticUnitSystemUS", "McdStaticUnitSystemCGS", "McdStaticUnitSystemSI", "McdUnitSystemMKS", "McdUnitSystemUS", "McdUnitSystemCGS", "McdUnitSystemSI", "MplConstants", "MplPrimitives", "EfiDiffEQ"]
+MODULES = ["EfiFitting", "MplUnitSystemSI", "EfiDebug", "EfiPlot", "McdUnitSystemNone", "McdStaticUnitSystemNone", "McdStaticUnitSystemMKS", "McdStaticUnitSystemUS", "McdStaticUnitSystemCGS", "McdStaticUnitSystemSI", "McdUnitSystemMKS", "McdUnitSystemUS", "McdUnitSystemCGS", "McdUnitSystemSI", "MplConstants", "MplPrimitives", "EfiDiffEQ", "EfiSymbolicsLabels"]
+if os.environ.get("MPL_TEST_MODULES"):
+    MODULES = os.environ["MPL_TEST_MODULES"].split(",")
 ATTRIBUTE = re.compile(
     r"\.custom instance void \[[^]]+\]([^\s]+)::\.ctor\(string\) = \(\s*((?:[0-9a-fA-F]{2}\s*)+)\)", re.S)
 
@@ -42,6 +44,10 @@ def class_block(il: str, full_name: str) -> str:
     return "\n".join(lines[start:end + 1])
 
 
+def class_names(il: str) -> list[str]:
+    return [line.split()[-1].strip("'") for line in il.splitlines() if line.startswith(".class ")]
+
+
 def custom_attributes(block: str) -> list[tuple[str, bytes]]:
     return [(name, bytes.fromhex(blob)) for name, blob in ATTRIBUTE.findall(block)]
 
@@ -65,7 +71,7 @@ class ThinModuleTests(unittest.TestCase):
         compiler = COMPILER_OUT / "Quire.Mpl.Compiler.dll"
         for module in MODULES:
             project = f"Quire.{module}"
-            mode = "--mpl" if module in ("EfiFitting", "MplUnitSystemSI", "EfiDebug", "EfiPlot", "McdUnitSystemNone", "McdStaticUnitSystemNone", "McdStaticUnitSystemMKS", "McdStaticUnitSystemUS", "McdStaticUnitSystemCGS", "McdStaticUnitSystemSI", "McdUnitSystemCGS", "McdUnitSystemSI", "EfiDiffEQ") else "--thin"
+            mode = "--mpl" if module in ("EfiFitting", "MplUnitSystemSI", "EfiDebug", "EfiPlot", "McdUnitSystemNone", "McdStaticUnitSystemNone", "McdStaticUnitSystemMKS", "McdStaticUnitSystemUS", "McdStaticUnitSystemCGS", "McdStaticUnitSystemSI", "McdUnitSystemCGS", "McdUnitSystemSI", "EfiDiffEQ", "EfiSymbolicsLabels") else "--thin"
             run("dotnet", str(compiler), mode, str(SOURCES / f"{module}.mpl"),
                 str(OUTPUT / f"{project}.dll"), str(INSTALL), project)
         run("dotnet", "build", "tools/Quire.Tools.MethodAudit/Quire.Tools.MethodAudit.csproj",
@@ -92,6 +98,7 @@ class ThinModuleTests(unittest.TestCase):
                              ["Mpl.Run.ModuleTextAttribute", "Mpl.Run.ModuleInterfaceAttribute",
                               "Quire.Mirror.MirrorOfAttribute"], module + " candidate attribute order")
             expected_fields = (member_names(original_block, "field") if module in ("MplUnitSystemSI", "EfiPlot", "McdUnitSystemNone", "McdStaticUnitSystemNone", "McdStaticUnitSystemCGS", "McdStaticUnitSystemSI", "McdUnitSystemCGS", "McdUnitSystemSI")
+                               else ["$$2p_64afe080", "label_list", "ltostr1"] if module == "EfiSymbolicsLabels"
                                else ["gamma", "pi", "e"] if module == "MplConstants"
                                else [] if module in ("MplPrimitives", "EfiFitting", "EfiDebug", "EfiDiffEQ") else ["system"])
             self.assertEqual(member_names(original_block, "field"), expected_fields, module + " field order")
@@ -103,6 +110,28 @@ class ThinModuleTests(unittest.TestCase):
                         "--install", str(INSTALL), "--project", project, "--diff", f"{project}.values")
             exact_lines = [line for line in audit.splitlines() if line.endswith(": exact")]
             self.assertEqual(len(exact_lines), len(expected_methods), module + " MethodAudit exact bodies\n" + audit)
+            if module == "EfiSymbolicsLabels":
+                original_il = run("ilspycmd", "-il", str(original_path))
+                candidate_il = run("ilspycmd", "-il", str(candidate_path))
+                original_types = [name for name in class_names(original_il)
+                                  if name.startswith("EfiSymbolicsLabels.")]
+                candidate_types = [name for name in class_names(candidate_il)
+                                   if name.startswith("Quire.EfiSymbolicsLabels.")]
+                self.assertEqual([name.removeprefix("Quire.") for name in candidate_types],
+                                 original_types, module + " type order")
+                for original_type, candidate_type in zip(original_types, candidate_types):
+                    original_type_block = class_block(original_il, original_type)
+                    candidate_type_block = class_block(candidate_il, candidate_type)
+                    for kind in ("field", "method"):
+                        self.assertEqual(member_names(candidate_type_block, kind),
+                                         member_names(original_type_block, kind),
+                                         module + " " + original_type + " " + kind + " order")
+                    audit = run("dotnet", str(auditor), "--repo", str(ROOT), "--assemblies", str(OUTPUT),
+                                "--install", str(INSTALL), "--project", project, "--diff", candidate_type)
+                    expected_type_methods = member_names(original_type_block, "method")
+                    exact_type_methods = [line for line in audit.splitlines() if line.endswith(": exact")]
+                    self.assertEqual(len(exact_type_methods), len(expected_type_methods),
+                                     module + " " + original_type + " MethodAudit exact bodies\n" + audit)
 
 
 if __name__ == "__main__":

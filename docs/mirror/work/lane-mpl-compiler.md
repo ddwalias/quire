@@ -247,6 +247,13 @@ The thin subset parser accepts a sequence of top-level global bindings and funct
 
 The five-module group therefore has **48 exact methods** across 15 emitted assemblies: the existing ten interface-only modules plus these five. Candidate assemblies remain in ignored `tools/mpl/output/`; original install assemblies, IL, and dumped interfaces remain in `.mirror-cache`. No `src/` product project or shared MirrorGen, release_il, or MethodAudit tool was changed.
 
+### EfiSymbolicsLabels checkpoint
+
+- Owner: task `task_7010a280e471`; branch `feature/mplc-efisymbolicslabels` from `origin/main`.
+- Members: authored `EfiSymbolicsLabels.mpl`; generic tagged data-constructor lowering, constructor-pattern switch lowering, and `instance[...]` import type resolution in `Quire.Mpl.Compiler`; targeted acceptance coverage in `test_thin_modules.py`.
+- Release IL: targeted `MPL_TEST_MODULES=EfiSymbolicsLabels python tools/mpl/test_thin_modules.py` reports 30/30 exact methods, with type, field, method order, and Mpl attribute checks passing.
+- Remaining mismatches: none for EfiSymbolicsLabels.
+
 ### Next body modules and current compiler boundary
 
 The next assigned modules are `Hashtable`, `Mpl`, `MplConstants`, and `MplPrimitives`. The current general body subset is enough for simple global bindings and final static-call wrappers, but not yet for their module-specific implementation bodies as a whole. The Release IL for these modules contains field reads/writes, local binding and casts, calls, conditionals and dispatch; these require additional grammar/type rules and lowerings before full-module MethodAudit parity. Continue construct-family by construct-family, and report the first unsupported construct with its module if the work reaches a blocker. Shared-tool integration remains the coordinator's work; the production project/MSBuild and MirrorGen/release_il/MethodAudit proposals above still apply.
