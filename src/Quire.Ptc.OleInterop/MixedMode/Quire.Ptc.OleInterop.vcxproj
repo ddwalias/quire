@@ -30,6 +30,14 @@
     <IntDir>$(MSBuildThisFileDirectory)..\obj\mixedmode\Release\</IntDir>
     <TargetName>Quire.Ptc.OleInterop</TargetName>
   </PropertyGroup>
+  <PropertyGroup>
+    <QuireDependenciesOutDir>$(IntDir)QuireDependencies\</QuireDependenciesOutDir>
+    <_BuildQuireMirrorHere Condition="'$(QuireMirrorPath)' == ''">true</_BuildQuireMirrorHere>
+    <_BuildQuireCoreHere Condition="'$(QuireCorePath)' == ''">true</_BuildQuireCoreHere>
+    <QuireMirrorPath Condition="'$(QuireMirrorPath)' == ''">$(QuireDependenciesOutDir)Quire.Mirror.dll</QuireMirrorPath>
+    <QuireCorePath Condition="'$(QuireCorePath)' == ''">$(QuireDependenciesOutDir)Quire.Core.dll</QuireCorePath>
+    <WindowsBasePath Condition="'$(WindowsBasePath)' == ''">$(ProgramFiles)\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\10.0.15\ref\net10.0\WindowsBase.dll</WindowsBasePath>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <WarningLevel>Level4</WarningLevel>
@@ -49,6 +57,12 @@
   <ItemGroup>
     <ClCompile Include="OleInteropPort.cpp" />
   </ItemGroup>
+  <Target Name="BuildQuireMirrorReference" BeforeTargets="ClCompile" Condition="'$(Configuration)|$(Platform)'=='Release|x64' and '$(_BuildQuireMirrorHere)' == 'true'">
+    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Quire.Mirror\Quire.Mirror.csproj&quot; --configuration Release --output &quot;$(QuireDependenciesOutDir.TrimEnd('\'))&quot; --nologo" />
+  </Target>
+  <Target Name="BuildQuireCoreReference" BeforeTargets="ClCompile" DependsOnTargets="BuildQuireMirrorReference" Condition="'$(Configuration)|$(Platform)'=='Release|x64' and '$(_BuildQuireCoreHere)' == 'true'">
+    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Quire.Core\Quire.Core.csproj&quot; --configuration Release --output &quot;$(QuireDependenciesOutDir.TrimEnd('\'))&quot; --nologo" />
+  </Target>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <ForcedUsingFiles>$(QuireMirrorPath);$(QuireCorePath);$(WindowsBasePath);%(ForcedUsingFiles)</ForcedUsingFiles>

@@ -186,10 +186,26 @@ namespace Quire::PtcOleInterop
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Initialize"));
         }
-        [Quire::Mirror::MirrorStubAttribute]
         Quire::OLE::OleResult ConvertOleResult(long hr)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ConvertOleResult"));
+            Quire::OLE::OleResult result;
+            if (hr == -2147221014)
+            {
+                result = Quire::OLE::OleResult::CantOpenFile;
+            }
+            else if (hr == -2147287038)
+            {
+                result = Quire::OLE::OleResult::MissingData;
+            }
+            else if (hr == -2147221164)
+            {
+                result = Quire::OLE::OleResult::AppNotRegistered;
+            }
+            else
+            {
+                result = static_cast<Quire::OLE::OleResult>(hr < 0);
+            }
+            return result;
         }
         [Quire::Mirror::MirrorStubAttribute]
         void PrepareArrayOfStrings(array<String^>^ values, int count, wchar_t**% strings, array<IntPtr>^% pointers)
