@@ -16,6 +16,22 @@ namespace Quire.Controls.Plots;
 
 internal partial class PlotGraphLinearAxis
 {
+    public partial class MouseMoveRTDataAdorner
+    {
+        private PlotGraphLinearAxis Axis => AdornedElement as PlotGraphLinearAxis;
+
+        public MouseMoveRTDataAdorner(UIElement axis)
+            : base(axis)
+        {
+            IsHitTestVisible = false;
+        }
+
+        protected override void OnRender(DrawingContext drawingContext)
+        {
+            Axis.MouseMoveDraw(drawingContext);
+        }
+    }
+
     private double _savedLength;
 
     public PlotGraphLinearAxis(global::Quire.Controls.Plots.EquationList equationList, global::Quire.Controls.Plots.PlotTitle axisTitle = default) : base(default(global::Quire.Controls.Plots.EquationList), default(int), default(double)) { }

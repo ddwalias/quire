@@ -57,5 +57,31 @@ public partial class CameraControlWidget : VisualAdorner, IComponentConnector
         Application.LoadComponent(this, resourceLocator);
     }
 
-
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    void IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                _buttonsPanel = (StackPanel)target;
+                break;
+            case 2:
+                Spin = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
+                break;
+            case 3:
+                Pan = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
+                break;
+            case 4:
+                Zoom = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
+                break;
+            case 5:
+                ResetView = (global::Quire.DevComponents.WpfRibbon.ButtonEx)target;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
+    }
 }

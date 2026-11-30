@@ -11,6 +11,4 @@ namespace Quire.Controls.Plots.Plot3D.View;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Plot3D.View.CameraControlWidget, Ptc.Controls.Plots")]
 public partial class CameraControlWidget : global::Quire.Controls.Core.VisualAdorner, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

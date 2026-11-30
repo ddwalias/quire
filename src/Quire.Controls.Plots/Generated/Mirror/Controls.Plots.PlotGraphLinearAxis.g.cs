@@ -14,11 +14,5 @@ internal partial class PlotGraphLinearAxis : global::Quire.Controls.Plots.PlotGr
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.PlotGraphLinearAxis+MouseMoveRTDataAdorner, Ptc.Controls.Plots")]
     public partial class MouseMoveRTDataAdorner : global::System.Windows.Documents.Adorner
     {
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Plots.PlotGraphLinearAxis Axis { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public MouseMoveRTDataAdorner(global::System.Windows.UIElement axis) : base(default(global::System.Windows.UIElement)) { }
-        [global::Quire.Mirror.MirrorStub]
-        protected override void OnRender(global::System.Windows.Media.DrawingContext drawingContext) => base.OnRender(drawingContext);
     }
 }
