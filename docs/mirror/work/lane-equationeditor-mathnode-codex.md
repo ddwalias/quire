@@ -18,8 +18,8 @@
 - `MathNode+g_` and `i_` cleanup helpers now dispose their two child enumerators with the matching state transitions; `.mirror-cache/release-il-0768566bbc51/release-il.json` reports no MathNode mismatches (the full-tree run compares against a stale local base).
 - `MathNode+a_::get_Item` and `set_Item` now forward through the backing list and child-parent updater; `.mirror-cache/release-il-940811cb0041/release-il.json` reports no MathNode mismatches (the full-tree run compares against a stale local base).
 - `MathNode+a_::IEnumerable<MathNode>.GetEnumerator` now constructs the bound `b_` state machine, and `MathNode+a_+b_::.ctor(int)` initializes its state; `.mirror-cache/release-il-547734f599ba/release-il.json` reports no MathNode mismatches.
-- `MathNode+a_+b_::Dispose`, `Reset`, and both `Current` accessors are implemented; the Release report `.mirror-cache/release-il-2169f2b1e488/release-il.json` has no MathNode mismatches. `MoveNext` remains a generated stub because the idiomatic loop attempt differed in field-access ordering and branch layout (Quire: `brtrue.s 8`, Mathcad: `brfalse.s 6`).
-- `MathNode+g_::Reset` and non-generic `IEnumerator.Current` are implemented; `.mirror-cache/release-il-3801d31e739a/release-il.json` has no `g_` mismatches.
+- `MathNode+a_+b_::Dispose`, `Reset`, and both `Current` accessors are implemented; `MoveNext` remains a stub after Release IL showed a field-order mismatch at #4 and branch mismatch Quire `brtrue.s 8` vs Mathcad `brfalse.s 6`.
+- `MathNode+g_::Reset` and non-generic `IEnumerator.Current` are implemented; `.mirror-cache/release-il-26ad6a885c4d/release-il.json` has no `g_` mismatches.
 - `MathNode+i_::Reset` and non-generic `IEnumerator.Current` are implemented; `.mirror-cache/release-il-514dadae8d08/release-il.json` has no `i_` mismatches.
 - `CheckIsMultiline` now matches via an `is true` boolean pattern and `[SkipLocalsInit]`, preserving Mathcad's `ceq` and `.initlocals False`.
 

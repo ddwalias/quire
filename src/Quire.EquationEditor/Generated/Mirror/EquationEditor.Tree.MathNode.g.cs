@@ -84,6 +84,8 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
             [global::Quire.Mirror.MirrorStub]
             [global::Quire.Mirror.MirrorName("d")]
             private int d_;
+            [global::Quire.Mirror.MirrorStub]
+            bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         }
     }
 
