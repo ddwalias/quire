@@ -1,0 +1,33 @@
+<Project>
+  <ItemGroup>
+    <ProjectReference Include="../Quire.EfiCore/Quire.EfiCore.csproj" />
+    <ProjectReference Include="../Quire.EfiDebug/Quire.EfiDebug.csproj" />
+    <ProjectReference Include="../Quire.EfiDiffEQ/Quire.EfiDiffEQ.csproj" />
+    <ProjectReference Include="../Quire.EfiGraphics/Quire.EfiGraphics.csproj" />
+    <ProjectReference Include="../Quire.EfiMatrix/Quire.EfiMatrix.csproj" />
+    <ProjectReference Include="../Quire.EfibesselImpl/Quire.EfibesselImpl.csproj" />
+    <ProjectReference Include="../Quire.EficoreImpl/Quire.EficoreImpl.csproj" />
+    <ProjectReference Include="../Quire.EfidataImpl/Quire.EfidataImpl.csproj" />
+    <ProjectReference Include="../Quire.EfidebugImpl/Quire.EfidebugImpl.csproj" />
+    <ProjectReference Include="../Quire.EfidiffeqImpl/Quire.EfidiffeqImpl.csproj" />
+    <ProjectReference Include="../Quire.EfifinanceImpl/Quire.EfifinanceImpl.csproj" />
+    <ProjectReference Include="../Quire.EfifittingImpl/Quire.EfifittingImpl.csproj" />
+    <ProjectReference Include="../Quire.EfifourierImpl/Quire.EfifourierImpl.csproj" />
+    <ProjectReference Include="../Quire.EfigraphicsImpl/Quire.EfigraphicsImpl.csproj" />
+    <ProjectReference Include="../Quire.EfiimageImpl/Quire.EfiimageImpl.csproj" />
+    <ProjectReference Include="../Quire.EfiioImpl/Quire.EfiioImpl.csproj" />
+    <ProjectReference Include="../Quire.EfimatrixImpl/Quire.EfimatrixImpl.csproj" />
+    <ProjectReference Include="../Quire.EfiplotImpl/Quire.EfiplotImpl.csproj" />
+    <ProjectReference Include="../Quire.EfisignalImpl/Quire.EfisignalImpl.csproj" />
+    <ProjectReference Include="../Quire.EfisixsigmaImpl/Quire.EfisixsigmaImpl.csproj" />
+    <ProjectReference Include="../Quire.EfispecialImpl/Quire.EfispecialImpl.csproj" />
+    <ProjectReference Include="../Quire.EfistatisticsImpl/Quire.EfistatisticsImpl.csproj" />
+    <ProjectReference Include="../Quire.EfiwaveletsImpl/Quire.EfiwaveletsImpl.csproj" />
+    <ProjectReference Include="../Quire.McdRun/Quire.McdRun.csproj" />
+    <ProjectReference Include="../Quire.Mirror/Quire.Mirror.csproj" />
+    <ProjectReference Include="../Quire.Mpl/Quire.Mpl.csproj" />
+    <ProjectReference Include="../Quire.Mpl.Emit/Quire.Mpl.Emit.csproj" />
+    <ProjectReference Include="../Quire.Msclr/Quire.Msclr.csproj" />
+    <ProjectReference Include="../Quire.Msgen/Quire.Msgen.csproj" />
+  </ItemGroup>
+</Project>
