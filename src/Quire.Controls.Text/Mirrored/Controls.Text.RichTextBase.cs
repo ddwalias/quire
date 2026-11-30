@@ -1890,6 +1890,7 @@ public partial class RichTextBase
         return scriptState;
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the then-block of the scriptRun check is laid out 15 bytes longer in Mathcad (ble.s 33 vs Quire ble.s 18 at the first join); two honest attempts (inline and hoisted scriptRun) did not close it")]
     private bool IsInvalidOperation(global::Quire.Controls.Core.FindReplaceQuery query, global::System.Collections.Generic.List<global::System.Windows.Documents.Run> selectionRuns) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void ToggleRangeToState(global::System.Windows.Documents.TextPointer startPointer, int startOffset, int endOffset, global::Quire.Controls.Text.ScriptState state) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
