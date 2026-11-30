@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.ButtonDropDownSelection, MathcadPrime")]
 public partial class ButtonDropDownSelection : global::Quire.DevComponents.WpfRibbon.ButtonDropDown
 {
-    [global::Quire.Mirror.MirrorStub]
-    private void childButton_Checked(object sender, global::System.Windows.RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

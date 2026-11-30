@@ -11,6 +11,4 @@ namespace Quire.Freemium;
 [global::Quire.Mirror.MirrorOf("Spirit.Freemium.VCardDisplay, MathcadPrime")]
 public partial class VCardDisplay : global::System.Windows.Controls.UserControl, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Windows.Media.Imaging.BitmapImage CardImage { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }

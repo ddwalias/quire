@@ -95,7 +95,34 @@ public partial class MruFileManager
         UpdateMruSubLists();
     }
 
-    internal void AddMRUFileItemIfNeeded(string fullPathAndName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    internal void AddMRUFileItemIfNeeded(string fullPathAndName)
+    {
+        userConfigPersistance.Reload();
+        if (userConfigPersistance.MruFileItemsCollection == null)
+        {
+            userConfigPersistance.MruFileItemsCollection = new MruObservableCollection();
+        }
+        string extension = Path.GetExtension(fullPathAndName).ToLower();
+        MruFileItem mruFileItem = GetMruFileItem(fullPathAndName);
+        if (!(extension == ".mcdx" || extension == ".xmcd" || extension == ".mctx"))
+        {
+            return;
+        }
+        if (mruFileItem == null && userConfigPersistance.MruFileItemsCollection.Count == 25 && RemoveLastNotPinnedItem() == null)
+        {
+            return;
+        }
+        MruFileTypes type = MruFileTypes.RegularMruFileType;
+        if (extension.Equals(".mctx", StringComparison.OrdinalIgnoreCase))
+        {
+            type = MruFileTypes.MruFileTypeForTemplates;
+        }
+        if (MruList.Count != userConfigPersistance.MruFileItemsCollection.Count)
+        {
+            MruList = userConfigPersistance.GetAllItems();
+        }
+        InsertMruItem(fullPathAndName, mruFileItem, type);
+    }
 
     private void InsertMruItem(string fullPathAndName, MruFileItem item, MruFileTypes type)
     {

@@ -2,9 +2,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 using Quire.Controls.Core;
 using Quire.Wpf;
@@ -229,8 +231,32 @@ public partial class TextStyleEditDialogViewModel
 
     public FontFamily FontFamily
     {
-        get => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        get
+        {
+            return _textStyle.FontFamily;
+        }
+        set
+        {
+            if (value == null)
+            {
+                return;
+            }
+            if (!Fonts.SystemFontFamilies.Contains(value))
+            {
+                if (value.Source == "Mathcad UniMath Prime")
+                {
+                    value = FontConstants.DefaultMathFontFamily;
+                }
+                if (value.Source == "Mathcad UniMath")
+                {
+                    value = FontConstants.DefaultConverterMathFontFamily;
+                }
+            }
+            _textStyle.FontFamily = (FontFamily)ResetValue(value, TextElement.FontFamilyProperty.Name);
+            OnPropertyChanged("FontFamily");
+            OnPropertyChanged("Style");
+            OnPropertyChanged("StyleSetters");
+        }
     }
 
     public SolidColorBrush BackgroundColor
@@ -265,6 +291,8 @@ public partial class TextStyleEditDialogViewModel
 
     public TextEffectCollection TextEffects => _textStyle.TextEffects;
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps four distinct list-pattern locals ahead of the nullable temps (slots 0,1,4,5); Roslyn 10 shares one slot between the pattern variables of an if condition")]
     public void UpdateMarkerStyle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public double? TextIndent

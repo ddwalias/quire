@@ -19,6 +19,23 @@ public partial class VCardDisplay
 {
     public global::Quire.VCard.VCard VCardInstance { get; private set; }
 
+    public BitmapImage CardImage
+    {
+        get
+        {
+            if (VCardInstance.Photo == null)
+            {
+                return null;
+            }
+            BitmapImage bitmapImage = new BitmapImage();
+            MemoryStream streamSource = new MemoryStream(VCardInstance.Photo);
+            bitmapImage.BeginInit();
+            bitmapImage.StreamSource = streamSource;
+            bitmapImage.EndInit();
+            return bitmapImage;
+        }
+    }
+
     public VCardDisplay()
     {
         VCardInstance = VCardFactory.GetInstance();
