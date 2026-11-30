@@ -1715,6 +1715,31 @@ public partial class MathNode
 
 public partial class MathNode
 {
+    public static partial class Utilities
+    {
+        internal static MathNode c(MathNode node, int index) =>
+            System.Linq.Enumerable.ElementAtOrDefault(node.g(), index);
+
+        internal static MathNode b(MathNode node, int index)
+        {
+            if (node is null || !node.IsRooted)
+            {
+                return null;
+            }
+
+            var child = System.Linq.Enumerable.ElementAtOrDefault(node.RootNode.f(), index);
+            if (child is null || child.RLID != index)
+            {
+                return null;
+            }
+
+            return child;
+        }
+    }
+}
+
+public partial class MathNode
+{
     private sealed partial class a_
     {
         [System.Runtime.CompilerServices.IteratorStateMachine(typeof(b_))]
