@@ -1906,7 +1906,34 @@ public partial class SpiritMainWindow
     {
         ShowMessage((global::System.Windows.Window window, string title) => MessageBoxManager.ShowError(window, string.Format((string)TryFindResource(global::Quire.IO.NavigateUrlErrorWarningKeys.DontOpenWhileSaveAs), default(global::System.ReadOnlySpan<object>)), title));
     }
-    private bool CloseDocument(global::Quire.Controls.Core.IEngineeringDocument doc, bool forceClose = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool CloseDocument(global::Quire.Controls.Core.IEngineeringDocument doc, bool forceClose = false)
+    {
+        if (forceClose || AskToSaveDocument(doc))
+        {
+            string filePath = doc.FilePath;
+            string documentName = doc.DocumentName;
+            Addons.CallAddonsWhenDocumentClosing(filePath);
+            global::Quire.DevComponents.WpfDock.DockWindow tabForDocument = GetTabForDocument(doc);
+            if (OpenDocumentsList.Count > 1)
+            {
+                if (tabForDocument == MainDockWindowGroup.SelectedWindow)
+                {
+                    MainDockWindowGroup.SelectDifferentTab();
+                }
+            }
+            else
+            {
+                NewDocument();
+            }
+            if (UseDocumentTabs)
+            {
+                RemoveTabAndDocument(tabForDocument);
+            }
+            DocumentClosed(filePath, documentName);
+            return true;
+        }
+        return false;
+    }
     private void RemoveTabAndDocument(global::Quire.DevComponents.WpfDock.DockWindow dockWindow)
     {
         if (dockWindow.Content is global::Quire.Controls.ScrollViewerGrid scrollViewerGrid)
@@ -3838,7 +3865,20 @@ public partial class SpiritMainWindow
         }
 
     }
-    private global::Quire.Controls.Core.IEngineeringDocument NewDocument(global::Quire.Controls.Core.DocumentReadonlyOptions readonlyOptions = default) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.Core.IEngineeringDocument NewDocument(global::Quire.Controls.Core.DocumentReadonlyOptions readonlyOptions = null)
+    {
+        string text = ChooseDefaultTemplateIfAnyForNewDocument();
+        global::Quire.Controls.Core.IEngineeringDocument document;
+        if (string.IsNullOrEmpty(text))
+        {
+            document = NewDocument(incrementCounter: true, readonlyOptions, isTemplate: false);
+        }
+        else
+        {
+            HandleClonningAndOpenningWorksheetInNewDocument(text, readonlyOptions, out document);
+        }
+        return document;
+    }
     private bool CanGetDefaultBuiltInTemplateIfPossible(ref string templateName, out bool isTemplateIncompatible)
 
     {
@@ -4785,7 +4825,28 @@ public partial class SpiritMainWindow
         }
 
     }
-    private void OnActiveDocumentChanged(global::System.Windows.DependencyPropertyChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void OnActiveDocumentChanged(global::System.Windows.DependencyPropertyChangedEventArgs args)
+    {
+        FindProperties.Status = global::Quire.Controls.Core.FindReplaceStatus.Empty;
+        if (args.OldValue is global::Quire.Controls.EngineeringDocument engineeringDocument)
+        {
+            engineeringDocument.Worksheet.PropertyChanged -= WorksheetPropertyChanged;
+            engineeringDocument.Worksheet.DictionaryUpdated -= OnDictionaryUpdated;
+            engineeringDocument.CloseOpenedComboBoxEditingMode();
+        }
+        if (args.NewValue is global::Quire.Controls.EngineeringDocument engineeringDocument2)
+        {
+            engineeringDocument2.Worksheet.PropertyChanged += WorksheetPropertyChanged;
+            engineeringDocument2.Worksheet.DictionaryUpdated += OnDictionaryUpdated;
+            MainDockWindowGroup.SelectedWindow = GetTabForDocument(engineeringDocument2);
+            global::Quire.Undo.CommandBuffer.SwitchBuffer(engineeringDocument2);
+            if (engineeringDocument2.NeedsDictionaryRefresh)
+            {
+                engineeringDocument2.NeedsDictionaryRefresh = false;
+                engineeringDocument2.Worksheet.RefreshDictionary();
+            }
+        }
+    }
     private static void OnActiveDocumentChanged(
 
         global::System.Windows.DependencyObject dependencyObject,
