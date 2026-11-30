@@ -350,3 +350,8 @@
 
 - Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `RemoveSpaceCommand.GetOffsetForPageBreakRemoval` with the closure and LINQ ordering shape from Mathcad.
 - Release IL report `.mirror-cache/release-il-e7a0f8e9cd11/release-il.json`: PASS, 2,947 checked; the method changed from generated stub to exact. Lint and `git diff --check` pass. The other five batch 5 mismatches remain parked.
+
+### Batch 5 follow-up — InsertSpaceCommand.GetPassedPageBreak
+
+- Implemented `InsertSpaceCommand.GetPassedPageBreak` after aligning the source shape: reassign the filtered sequence into `items` to keep Mathcad's local 1 store/reload, and avoid duplicate explicit Point/Vector locals so the foreach closure and return slots line up. Release IL report `.mirror-cache/release-il-f0b29c34adc7/release-il.json`: PASS, 2,963 checked; one exact transition after rebasing on current `origin/main`.
+- Attempted `RemoveSpaceCommand.GetPageBreaksToRemove` and restored its placeholder after Release IL report `.mirror-cache/release-il-8b583626b6d1/release-il.json`: first method diff #32, `beq.s 13` vs `beq.s 14`, 108 vs 114 entries; closure lambda first diff #6, `stloc.1` vs `stloc.0`, 27 vs 26 entries.

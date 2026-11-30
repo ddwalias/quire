@@ -89,8 +89,47 @@ internal partial class WorksheetViewModel
             }
         }
 
-        [global::Quire.Mirror.MirrorStub]
-        private IWorksheetPageBreak GetPassedPageBreak() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private IWorksheetPageBreak GetPassedPageBreak()
+        {
+            IWorksheetPageBreak firstPageBreak = ViewModel.PageBreaks
+                .OrderBy(pageBreak => _viewModel.WorksheetContent.GetItemLocation(pageBreak).Y)
+                .FirstOrDefault(pageBreak => _viewModel.WorksheetContent.GetItemLocation(pageBreak).Y.IsGreaterThan(_referencePoint.Y));
+            IEnumerable<IWhiteboardItem> items = _viewModel.WorksheetItems
+                .Where(item => _viewModel.WorksheetContent.GetItemLocation(item).Y.IsGreaterThanOrEqual(_referencePoint.Y));
+
+            if (firstPageBreak != null)
+            {
+                double nextPageBreakLocationY;
+                nextPageBreakLocationY = _viewModel.WorksheetContent.GetItemLocation(firstPageBreak).Y;
+                items = items.Where(item =>
+                    _viewModel.WorksheetContent.GetItemLocation(item).Y.IsLessThan(nextPageBreakLocationY));
+
+                if (!items.Any() && !_ignoreIfEncounteredPagBreakBeforeItem &&
+                    (_referencePoint.Y + _offset.Y).IsGreaterThanOrEqual(nextPageBreakLocationY))
+                {
+                    return firstPageBreak;
+                }
+            }
+
+            foreach (IWhiteboardItem item in items)
+            {
+                double startHeight = _viewModel.WorksheetContent.GetItemLocation(item).Y;
+                double endHeight = startHeight + _offset.Y;
+                IWorksheetPageBreak pageBreak = ViewModel.PageBreaks
+                    .OrderBy(candidate => _viewModel.WorksheetContent.GetItemLocation(candidate).Y)
+                    .FirstOrDefault(candidate =>
+                    {
+                        double candidateY = _viewModel.WorksheetContent.GetItemLocation(candidate).Y;
+                        return startHeight.IsLessThan(candidateY) && candidateY.IsLessThanOrEqual(endHeight);
+                    });
+                if (pageBreak != null)
+                {
+                    return pageBreak;
+                }
+            }
+
+            return null;
+        }
         private bool BaseDo() => base.Do();
         private void BaseUndo() => base.Undo();
         private void BaseRedo() => base.Redo();
