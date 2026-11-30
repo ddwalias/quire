@@ -27,6 +27,91 @@ module EfiSymbolicsMacros (EfiSymbolicsMacros.cond,EfiSymbolicsMacros.symbol_is,
  import Mpl;
 }
 -- implementation
--- [MirrorBlocked] Remaining exports need the original macro expansions and generated closure declarations.
+field $$7u_8683e080
+field $$7t_8683d481
+field i4_in
+field $$7r_8683bc82
+field $$7s_8683c883
+field lexmonad_alts
+field $process_set_86792c84
+field $$7p_86839e85
+field $$7q_8683b086
+field lexmonad_do
+field $$7o_86838987
+field $$7n_86837d88
+field list
+field $$7m_86836889
+field $$7l_86835c810
+field cond
+field $$7k_86833b811
+field $$7j_86832fc12
+field mcase
+field Format13
+field int_to_str
+field Concat14
+
+static $$7u_8683e080 = delegate $$7u_8683e08
+static $$7t_8683d481 = delegate $$7t_8683d48
+static $$7r_8683bc82 : System.Delegate = delegate $$7r_8683bc8
+static $$7s_8683c883 = delegate $$7s_8683c88
+static $process_set_86792c84 : System.Delegate = delegate $process_set_86792c8
+static $$7p_86839e85 : System.Delegate = delegate $$7p_86839e8
+static $$7q_8683b086 = delegate $$7q_8683b08
+static $$7o_86838987 = delegate $$7o_8683898
+static $$7n_86837d88 = delegate $$7n_86837d8
+static $$7m_86836889 = delegate $$7m_8683688
+static $$7l_86835c810 = delegate $$7l_86835c8
+static $$7k_86833b811 = delegate $$7k_86833b8
+static $$7j_86832fc12 = delegate $$7j_86832fc
+imported Format13 :: Mpl.String->Mpl.Object->Mpl.String @ "System.String::Format";
+imported Concat14 :: Mpl.Object->Mpl.Object->Mpl.String @ "System.String::Concat";
+static Format13 = delegate System.String.Format
+static Concat14 = delegate System.String.Concat
+
+update = i4_in := Mpl.Run.MplFunctionMacro.make "i4_in" $$7t_8683d481;
+    lexmonad_alts := Mpl.Run.MplFunctionMacro.make "lexmonad_alts" $$7s_8683c883;
+    lexmonad_do := Mpl.Run.MplFunctionMacro.make "lexmonad_do" $$7q_8683b086;
+    list := Mpl.Run.MplFunctionMacro.make "list" $$7n_86837d88;
+    cond := Mpl.Run.MplFunctionMacro.make "cond" $$7l_86835c810;
+    mcase := Mpl.Run.MplFunctionMacro.make "mcase" $$7j_86832fc12;
+    int_to_str := (Format13).Call_1 "{0:d}"
+
+$$7t_8683d48 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$7u_8683e08 :: Mpl.Object->Mpl.Object->Mpl.Object;
+process_alts :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$7r_8683bc8 :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
+$$7s_8683c88 :: Mpl.Object->Mpl.Object->Mpl.Object;
 nullp value = case value of Nul -> Mpl.Run.True.singleton | _ -> null
 symbol_is value name = case value of Tok token -> case token of Sym symbol -> if (symbol as Object).Equals(name) then Mpl.Run.True.singleton else null | _ -> null | _ -> null
+process_monadic :: Mpl.Object->Mpl.Object->Mpl.Object;
+$process_set_86792c8 :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
+$$7p_86839e8 :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
+$$7q_8683b08 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$7n_86837d8 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$7o_8683898 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$7l_86835c8 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$7m_8683688 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$7j_86832fc :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$7k_86833b8 :: Mpl.Object->Mpl.Object;
+using_labels_in_symbolics :: Mpl.I4->Mpl.Bool;
+bool_from_registry :: Mpl.String->Mpl.Bool->Mpl.Bool;
+strcat_l :: Mpl.Object->Mpl.String;
+
+$$7t_8683d48 a b = null
+$$7u_8683e08 a b = null
+process_alts a b = null
+$$7r_8683bc8 a b c = null
+$$7s_8683c88 a b = null
+process_monadic a b = null
+$process_set_86792c8 a b c = null
+$$7p_86839e8 a b c = null
+$$7q_8683b08 a b = null
+$$7n_86837d8 a b = null
+$$7o_8683898 a b = null
+$$7l_86835c8 a b = null
+$$7m_8683688 a b = null
+$$7j_86832fc a b = null
+$$7k_86833b8 a = null
+using_labels_in_symbolics a = null
+bool_from_registry a b = null
+strcat_l a = null

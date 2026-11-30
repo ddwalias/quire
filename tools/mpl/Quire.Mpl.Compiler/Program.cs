@@ -557,10 +557,23 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         {
             var split = line.IndexOf(" :: ", StringComparison.Ordinal);
             var methodName = line[..split].Trim();
-            var sourceTypes = SplitMplArrowType(line[(split + 4)..].TrimEnd(';').Trim());
+            var sourceSignature = line[(split + 4)..].TrimEnd(';').Trim();
+            var foreignTarget = Regex.Match(sourceSignature,
+                "@ \\\"(?:\\[([^]]+)\\])?([A-Za-z_][A-Za-z0-9_.]*)::([A-Za-z_$][A-Za-z0-9_.$]*)\\\"$");
+            if (methodName.StartsWith("imported ", StringComparison.Ordinal))
+            {
+                methodName = methodName[9..].Trim();
+                if (!foreignTarget.Success)
+                    throw new InvalidDataException($"Imported source signature for {methodName} requires an @ target.");
+                sourceSignature = sourceSignature[..foreignTarget.Index].Trim();
+            }
+            var sourceTypes = SplitMplArrowType(sourceSignature);
             sourceSignatures[methodName] = sourceTypes.ToArray();
             signatures[methodName] = sourceTypes
                 .Select(MapPrimitiveMplType).ToArray();
+            if (foreignTarget.Success)
+                MplCompilerContext.ImportedFunctionSignatures[foreignTarget.Groups[3].Value] =
+                    sourceTypes.Select(MapPrimitiveMplType).ToArray();
             continue;
         }
         var separator = line.IndexOf(" = ", StringComparison.Ordinal);
@@ -741,7 +754,9 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     foreach (var global in globals.Where(global => global.Static))
     {
         var expression = MplExpressionParser.Parse(global.Expression);
+        MplCompilerContext.EmitRawDelegate = fields[global.Name].FieldType == typeof(Delegate);
         EmitValue(expression, initializerIl, noLocals, [], methods, noAliases, install);
+        MplCompilerContext.EmitRawDelegate = false;
         BoxValueIfNeeded(expression, initializerIl, noLocals, noAliases);
         initializerIl.Emit(OpCodes.Stsfld, fields[global.Name]);
     }
@@ -2832,7 +2847,8 @@ static void EmitValue(MplExpr expression,
                 var typeName = expressionDelegate.MethodName[..dot];
                 var methodName = expressionDelegate.MethodName[(dot + 1)..];
                 if (MplCompilerContext.ImportedFunctionSignatures.TryGetValue(methodName, out var signature))
-                    targetMethod = ResolveImportedMethod(typeName, methodName, signature.Length - 1, install);
+                    targetMethod = ResolveImportedMethod(typeName, methodName, signature.Length - 1, install,
+                        signature[..^1]);
                 else
                 {
                     var candidates = ResolveImportedTypes(typeName, install)
@@ -2852,6 +2868,7 @@ static void EmitValue(MplExpr expression,
             il.Emit(OpCodes.Ldnull);
             il.Emit(OpCodes.Ldftn, targetMethod);
             il.Emit(OpCodes.Newobj, constructor);
+            if (MplCompilerContext.EmitRawDelegate) return;
             var delegateFunction = delegateRuntime.GetType("Mpl.Run.DelegateFunction", throwOnError: true)!;
             var makeDelegate = delegateFunction.GetMethod("make", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static,
                 binder: null, [typeof(Delegate), typeof(int)], modifiers: null)
@@ -3428,6 +3445,7 @@ internal static class MplCompilerContext
         new Dictionary<string, Type>(StringComparer.Ordinal);
     public static MplSharedTailCall? SharedTailCall { get; set; }
     public static System.Reflection.Emit.Label? SharedNullReturn { get; set; }
+    public static bool EmitRawDelegate { get; set; }
 }
 
 internal static class MplSubsetParser
