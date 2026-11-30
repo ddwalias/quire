@@ -2224,6 +2224,24 @@ public partial class MathNode
             a_ = state;
             c_ = Environment.CurrentManagedThreadId;
         }
+
+        private void b()
+        {
+            a_ = -1;
+            if (e != null)
+            {
+                e.Dispose();
+            }
+        }
+
+        private void a()
+        {
+            a_ = -3;
+            if (f_ != null)
+            {
+                f_.Dispose();
+            }
+        }
     }
 
     private sealed partial class h_
@@ -2267,6 +2285,24 @@ public partial class MathNode
         {
             a_ = state;
             c_ = Environment.CurrentManagedThreadId;
+        }
+
+        private void b()
+        {
+            a_ = -1;
+            if (e != null)
+            {
+                e.Dispose();
+            }
+        }
+
+        private void a()
+        {
+            a_ = -3;
+            if (f_ != null)
+            {
+                f_.Dispose();
+            }
         }
     }
 }
