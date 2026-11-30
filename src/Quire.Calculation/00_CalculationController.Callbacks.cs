@@ -48,6 +48,8 @@ partial class CalculationController
         _boundControllers.Add(calculationController);
         return calculationController;
     }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad returns early through a separate ret (brtrue.s over ret); Roslyn merges the early return into the single exit (brfalse to ret)")]
     public static void Dispose() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
     public static void UNITTEST_InitBuilder(global::Quire.Calculation.EngineBuilder engineBuilder)
@@ -141,7 +143,19 @@ partial class CalculationController
             }
         }
     }
-    private void HandleEngineBusy(bool isBusy) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleEngineBusy(bool isBusy)
+    {
+        Delegate0 @delegate = () =>
+        {
+            _context.IsCalculating = isBusy;
+        };
+        _contextThreadDispatcher.BeginInvoke((DispatcherPriority)10, (Delegate)@delegate);
+        if (!isBusy)
+        {
+            _engineOptions.Statuses[EngineStatuses.IsCalculateNow] = false;
+            _engineOptions.Statuses[EngineStatuses.IsCalculateAll] = false;
+        }
+    }
     private string HandleGetEngineVersion() => _engine.GetVersion();
     private void HandleStartEvaluating()
     {
@@ -157,7 +171,15 @@ partial class CalculationController
         _engine.SetSynchronousCallbacks(true);
         _engine.SetSynchronousCallbacks(false);
     }
-    private string DumpGetHandleToCalculatableMap(global::System.Collections.Generic.Dictionary<int, global::Quire.Calculation.Core.ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private string DumpGetHandleToCalculatableMap(global::System.Collections.Generic.Dictionary<int, global::Quire.Calculation.Core.ICalculatable> handleToICalculatableMap)
+    {
+        global::System.Text.StringBuilder stringBuilder = new global::System.Text.StringBuilder();
+        foreach (global::System.Collections.Generic.KeyValuePair<int, global::Quire.Calculation.Core.ICalculatable> item in handleToICalculatableMap)
+        {
+            stringBuilder.AppendFormat("h:{0,-6} c:{1:x8} rl:{2}", item.Key, item.Value.GetHashCode(), item.Value.Rl).AppendLine();
+        }
+        return stringBuilder.ToString();
+    }
     private void HandleContextUnloaded()
     {
         if (_engineBuilder == null)
