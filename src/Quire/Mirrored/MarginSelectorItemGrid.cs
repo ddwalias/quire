@@ -52,6 +52,18 @@ public partial class MarginSelectorItemGrid
 
     public static readonly DependencyProperty PageSizeUnitsProperty = DependencyProperty.Register("PageSizeUnits", typeof(PageSizeUnits), typeof(MarginSelectorItemGrid));
 
+    public PageSizeUnits PageSizeUnits
+    {
+        get
+        {
+            return (PageSizeUnits)GetValue(PageSizeUnitsProperty);
+        }
+        set
+        {
+            SetValue(PageSizeUnitsProperty, value);
+        }
+    }
+
     public event PropertyChangedEventHandler PropertyChanged;
 
     public MarginSelectorItemGrid()

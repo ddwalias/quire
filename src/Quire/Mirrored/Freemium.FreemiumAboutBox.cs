@@ -196,6 +196,13 @@ public partial class FreemiumAboutBox
     }
 
     [global::System.Diagnostics.DebuggerNonUserCode]
+    [global::System.CodeDom.Compiler.GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    internal Delegate _CreateDelegate(Type delegateType, string handler)
+    {
+        return Delegate.CreateDelegate(delegateType, this, handler);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCode]
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
     void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
     {

@@ -121,6 +121,14 @@ public partial class FunctionLabel
 
     private static readonly Type TypeOfThis;
 
+    static FunctionLabel()
+    {
+        ItemCommandExecutedEvent = EventManager.RegisterRoutedEvent("ItemCommandExecuted", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(FunctionLabel));
+        TypeOfThis = typeof(FunctionLabel);
+        CommandProperty = DependencyProperty.Register("Command", typeof(ICommand), TypeOfThis, new FrameworkPropertyMetadata(null, OnCommandChanged));
+        CommandParameterProperty = DependencyProperty.Register("CommandParameter", typeof(object), TypeOfThis, new FrameworkPropertyMetadata(null));
+    }
+
     private void ExecuteCommandWithParameter()
     {
         if (DebugTools.AssertNotNull(Command, null).Failed)

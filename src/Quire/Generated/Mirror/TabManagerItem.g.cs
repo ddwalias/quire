@@ -11,9 +11,6 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.TabManagerItem, MathcadPrime")]
 public partial class TabManagerItem : global::System.Windows.Controls.ContentControl, global::Quire.ITabManagerItem
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static readonly global::System.Windows.RoutedEvent TabManagerItemClickedEvent;
-
     [global::Quire.Mirror.MirrorOf("Spirit.TabManagerItem+TabManagerItemClickedHandler, MathcadPrime")]
     public delegate void TabManagerItemClickedHandler(object sender, global::Quire.TabManagerItemClickedEventArgs e);
 }

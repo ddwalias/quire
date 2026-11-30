@@ -1,6 +1,11 @@
 #nullable disable
 
+using System;
+using System.CodeDom.Compiler;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Collections.Generic;
@@ -17,9 +22,52 @@ public partial class SaveAndSyncErrorWarningDialog
     private ItemsControl _buttons;
     private bool _contentLoaded;
 
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+        _contentLoaded = true;
+        Uri resourceLocator = new Uri("/Quire;component/messageboxes/saveandsyncerrorwarningdialog.xaml", UriKind.Relative);
+        Application.LoadComponent(this, resourceLocator);
+    }
 
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    void IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                _image = (Image)target;
+                break;
+            case 2:
+                _tabControl = (TabControl)target;
+                break;
+            case 3:
+                _buttons = (ItemsControl)target;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
+    }
 
-    void global::System.Windows.Markup.IStyleConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [DebuggerNonUserCode]
+    [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    void IStyleConnector.Connect(int connectionId, object target)
+    {
+        if (connectionId == 4)
+        {
+            EventSetter eventSetter = new EventSetter();
+            eventSetter.Event = ButtonBase.ClickEvent;
+            eventSetter.Handler = new RoutedEventHandler(OnButtonClick);
+            ((Style)target).Setters.Add(eventSetter);
+        }
+    }
 }
