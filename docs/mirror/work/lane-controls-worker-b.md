@@ -29,3 +29,12 @@
 - `ProcessIdBoundLabels`: IL keeps the `Regex.Match` result on the stack across three `Groups` reads (`dup`) and builds `ResolvedId` through a temp local; no source form tried yet.
 - `HandleWaitForCalculationIdle`: notes say a store-order mismatch in the `!_evaluatingEnabled` branch.
 - Already parked with reasons elsewhere: `Dispose` (closure ordinal), IsLong handle members (`HandleCalculateNow`, `HandleUnitSystemUpdated`, `HandleCalculatable*`, `AddCalculatableChild`, `HandleGetValueOfIdentifierBefore`, `HandleTreatCalculatableAsUpToDate`).
+
+## Batch 2 — Quire.Controls.Plots, PlotControl (exact)
+
+- Exact: `get_ResultOwners` (expression `InternalCalculatables.OfType<ICalculatableResultOwner>()`), `get_HideFromCalculationContext` (`CalcIsDisabled`), `set_EngineResults` (`_engineResults = value`), `HandleLostFocus`, `HandleGotFocusOverride` (trailing `if (flag) { UpdateTargetAxes(); return; }`: Mathcad keeps a second `ret` on the fall-through path).
+- Parked (`[MirrorStub][MirrorBlocked]`):
+  - `get_TraceModels`: Mathcad keeps the `OrderBy` result in an IEnumerable local before its `ret`; Roslyn elides that local (branch offsets differ by 2 bytes).
+  - `GetMarkerEquation`: Roslyn keeps the second and third `as` locals on the stack (`dup`) when they are used only by DevAssert and one member access; Mathcad stores them.
+- Release IL: Quire.Controls.Plots PASS (4772 checked, 0 failures) (`.mirror-cache/release-il-b6cad4e26618/release-il.json`).
+- Still open in PlotControl: about 75 (iterators `GetElementsForAxis`/`get_InternalCalculatables` need ordinal placement; the rest mostly have closures or IsLong/IValue flags). The classify step is in the scratchpad: `classify.py` over `Ptc.Controls.Plots.PlotControl.il`.

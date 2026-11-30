@@ -4,6 +4,7 @@
 using System;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -896,8 +897,64 @@ public partial class PlotControl
     private global::Quire.Calculation.Core.EngineResult[] _engineResults;
     private static readonly global::System.Windows.RoutedEvent _changedEvent;
     private global::System.Collections.Generic.IEnumerable<global::System.Windows.DependencyObject> GetElementsForAxis(global::Quire.Controls.Plots.Presenter.AxesType axisType, bool useEquations) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected override void HandleLostFocus(global::System.Windows.DependencyObject oldFocused, global::System.Windows.DependencyObject newFocused) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected override void HandleGotFocusOverride(global::System.Windows.DependencyObject newFocused) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void HandleLostFocus(DependencyObject oldFocused, DependencyObject newFocused)
+    {
+        SetActiveTitleForTextFormat(null);
+        ObservableCollection<AxisMarkerViewModel> axisMarkers = ((ViewModel.Markers != null) ? ViewModel.Markers.VerticalMarkers : null);
+        IEnumerable<DependencyObject> elementsForAxis = GetElementsForAxis(AxesType.X, useEquations: false);
+        if (_rangeAxis.HandleAncestorLostFocus(oldFocused, newFocused, elementsForAxis, axisMarkers))
+        {
+            return;
+        }
+        ObservableCollection<AxisMarkerViewModel> axisMarkers2 = ((ViewModel.Markers != null) ? ViewModel.Markers.HorizontalMarkers : null);
+        IEnumerable<DependencyObject> elementsForAxis2 = GetElementsForAxis(AxesType.Y, useEquations: false);
+        _primaryResultAxis.HandleAncestorLostFocus(oldFocused, newFocused, elementsForAxis2, axisMarkers2);
+    }
+    protected override void HandleGotFocusOverride(DependencyObject newFocused)
+    {
+        bool flag = newFocused == this;
+        if (flag)
+        {
+            return;
+        }
+        ActiveAxis = null;
+        ActivePlotItem = null;
+        ActiveRichTextTitle = null;
+        global::Quire.Controls.Text.RichTextTitle richTextTitle = FindRichTextTitleAncestor(newFocused);
+        if (richTextTitle != null)
+        {
+            SetActiveTitleForTextFormat(richTextTitle);
+            PlotItem plotItem = ((DependencyObject)richTextTitle).TryFindVisualAncestor<PlotItem>();
+            if (plotItem != null)
+            {
+                ActivePlotItem = plotItem;
+                SelectedTraces = null;
+            }
+            if (!ShowAxisExpressions)
+            {
+                SwitchExpressionsVisibility(Visibility.Visible);
+            }
+            flag = true;
+        }
+        if (!flag && WpfUtils.FindParentInGroup(newFocused, GetElementsForAxis(AxesType.X, useEquations: true)) != null)
+        {
+            flag = true;
+            ActiveAxis = _rangeAxis;
+        }
+        if (!flag && WpfUtils.FindParentInGroup(newFocused, GetElementsForAxis(AxesType.Y, useEquations: true)) != null)
+        {
+            flag = true;
+            ActiveAxis = _primaryResultAxis;
+        }
+        if (flag)
+        {
+            UpdateTargetAxes();
+            // Mathcad emits a separate ret for the fall-through path; a plain trailing if merges it.
+            return;
+        }
+    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the second and third as-locals; Roslyn keeps the value on the stack (dup) when the local is only used for DevAssert and one member access")]
     internal global::Quire.Controls.EquationControl GetMarkerEquation(global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel baseMarkerViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     internal void HandlePlotGridSplitterMouseDown(object sender, global::System.Windows.Input.MouseButtonEventArgs e) {
 		if (!IsKeyboardFocusWithin)
@@ -1590,13 +1647,15 @@ public partial class PlotControl
     protected override global::Quire.Controls.Core.IWhiteboardItem LastChildItem { get => base.LastChildItem; }
     protected override global::Quire.Controls.Core.IWhiteboardItem FirstChildItem { get => base.FirstChildItem; }
     private global::System.Func<global::Quire.Controls.Plots.Presenter.ITraceModel, int> VisualOrder { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the OrderBy result in an IEnumerable local before its ret; Roslyn elides that local, so the branch offsets differ")]
     private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.ITraceModel> TraceModels { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    public global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatableResultOwner> ResultOwners { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatableResultOwner> ResultOwners => InternalCalculatables.OfType<global::Quire.Calculation.Core.ICalculatableResultOwner>();
     private global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> InternalCalculatables { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     public override global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> CalculatableChildren { get => base.CalculatableChildren; }
     public global::Quire.Controls.Plots.Presenter.IPlotTrace[] Traces { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     protected override global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.IPlotEquation> GetPlotEquations() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override bool HideFromCalculationContext { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public override bool HideFromCalculationContext { get => CalcIsDisabled; set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     public void UpdateAxisOriginPositions(bool modelHasOriginPositioning) {
 		HasOriginPositioning = modelHasOriginPositioning;
 		if (HasOriginPositioning)
@@ -1771,7 +1830,14 @@ public partial class PlotControl
             SetGraphSizeForXamlSerialization();
         }
     }
-    public global::Quire.Calculation.Core.EngineResult[] EngineResults { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::Quire.Calculation.Core.EngineResult[] EngineResults
+    {
+        get => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        set
+        {
+            _engineResults = value;
+        }
+    }
     internal double GraphMinWidth { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     private bool IsNumberOfPointsAvailable { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     public override bool InCustomInitialization { get => base.InCustomInitialization; set => base.InCustomInitialization = value; }
