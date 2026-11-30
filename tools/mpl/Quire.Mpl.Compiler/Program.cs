@@ -270,7 +270,7 @@ static void CompileThinModule(string sourcePath, string outputPath, string insta
     var commentEnd = interfaceText.IndexOf('\n');
     if (commentEnd < 0 || !interfaceText[..commentEnd].StartsWith("-- ", StringComparison.Ordinal))
         throw new InvalidDataException("Thin-module source needs one authored comment before its interface.");
-    interfaceText = interfaceText[(commentEnd + 1)..];
+    interfaceText = interfaceText[(commentEnd + 1)..].TrimEnd('\r', '\n');
     var moduleName = ParseInterfaceModuleName(interfaceText);
     if (project != "Quire." + moduleName)
         throw new InvalidDataException($"Source module {moduleName} does not map to output project {project}.");
@@ -383,6 +383,11 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         throw new InvalidDataException($"Source module {moduleName} does not map to output project {project}.");
 
     var signatures = ParseMplSignatures(interfaceText);
+    var sourceSignatures = ParseMplSourceSignatures(interfaceText);
+    MplCompilerContext.SourceTypeAliases.Clear();
+    foreach (Match alias in Regex.Matches(interfaceText,
+        @"(?m)^\s*type\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+);\s*$"))
+        MplCompilerContext.SourceTypeAliases[alias.Groups[1].Value] = alias.Groups[2].Value.Trim();
     MplCompilerContext.ImportedFunctionSignatures.Clear();
     foreach (var line in interfaceText.Split('\n'))
     {
@@ -406,6 +411,33 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         var moduleAssembly = importedModule.ToLowerInvariant();
         if (File.Exists(Path.Combine(install, moduleAssembly + ".dll")))
             MplCompilerContext.ImportedTypes.TryAdd(importedModule + ".values", moduleAssembly);
+    }
+    MplCompilerContext.ImportedSourceReturnTypes.Clear();
+    var moduleInterfaceAttributeType = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
+        .GetType("Mpl.Run.ModuleInterfaceAttribute", throwOnError: true)!;
+    foreach (var (importedType, assemblyName) in MplCompilerContext.ImportedTypes.ToArray())
+    {
+        if (!importedType.EndsWith(".values", StringComparison.Ordinal)) continue;
+        var importedAssembly = Assembly.LoadFrom(Path.Combine(install, assemblyName + ".dll"));
+        var type = importedAssembly.GetType(importedType, throwOnError: false);
+        var moduleInterface = type?.GetCustomAttributes(moduleInterfaceAttributeType, inherit: false)
+            .FirstOrDefault();
+        var payload = moduleInterface?.GetType().GetProperty("Interface")?.GetValue(moduleInterface) as string;
+        if (payload is null) continue;
+        foreach (var declaration in payload.Split('\n'))
+        {
+            var separator = declaration.IndexOf(" :: ", StringComparison.Ordinal);
+            var target = Regex.Match(declaration, "@ \"" + Regex.Escape(importedType[..^7])
+                + "\\.([A-Za-z_$][A-Za-z0-9_.$]*)\"");
+            if (separator < 0 || !target.Success) continue;
+            var signature = declaration[(separator + 4)..];
+            var foreign = signature.IndexOf(" @ ", StringComparison.Ordinal);
+            if (foreign >= 0) signature = signature[..foreign];
+            var returnType = SplitMplArrowType(signature.TrimEnd(';').Trim())
+                .LastOrDefault();
+            if (returnType is not null)
+                MplCompilerContext.ImportedSourceReturnTypes[importedType[..^7] + "." + target.Groups[1].Value] = returnType;
+        }
     }
     foreach (var typeName in new[] { "Mcd.DimVal", "Mcd.MatVal", "Mcd.NumVal", "Mpl.Run.Function", "Mpl.Run.DelegateFunction", "Mpl.Run.Cons", "Mpl.Run.VecBuilder" })
         MplCompilerContext.ImportedTypes.TryAdd(typeName, "mplrun");
@@ -448,11 +480,15 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         {
             var split = line.IndexOf(" :: ", StringComparison.Ordinal);
             var methodName = line[..split].Trim();
-            signatures[methodName] = SplitMplArrowType(line[(split + 4)..].TrimEnd(';').Trim())
+            var sourceTypes = SplitMplArrowType(line[(split + 4)..].TrimEnd(';').Trim());
+            sourceSignatures[methodName] = sourceTypes.ToArray();
+            signatures[methodName] = sourceTypes
                 .Select(MapPrimitiveMplType).ToArray();
             continue;
         }
         var separator = line.IndexOf(" = ", StringComparison.Ordinal);
+        if (separator < 1 && line.EndsWith(" =", StringComparison.Ordinal))
+            separator = line.Length - 2;
         if (separator < 1) throw new InvalidDataException($"Unsupported Mpl definition: {line}");
         var declaration = line[..separator].Trim();
         if (declaration == "update")
@@ -494,11 +530,32 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         }
         if (isStatic) throw new InvalidDataException("Static initializer declarations must name one field.");
         if (!signatures.TryGetValue(head[0], out var signature))
-            throw new InvalidDataException($"No ModuleInterface signature for {head[0]}.");
+            throw new InvalidDataException($"No ModuleInterface signature for {head[0]} in: {line}");
         var arguments = head.Skip(1).ToArray();
         if (signature.Length != arguments.Length + 1)
             throw new InvalidDataException($"{head[0]} has {arguments.Length} source arguments but its interface has {signature.Length - 1}.");
-        functions.Add((head[0], arguments, line[(separator + 3)..]));
+        var functionBody = new StringBuilder(line.EndsWith(" =", StringComparison.Ordinal)
+            ? "" : line[(separator + 3)..]);
+        while (lineIndex + 1 < implementationLines.Length)
+        {
+            var next = implementationLines[lineIndex + 1].Trim();
+            if (next.Length == 0 || next.StartsWith("--", StringComparison.Ordinal))
+            {
+                lineIndex++;
+                continue;
+            }
+            if (next.StartsWith("field ", StringComparison.Ordinal)
+                || next.StartsWith("static ", StringComparison.Ordinal)
+                || (next.Contains(" :: ", StringComparison.Ordinal) && !next.Contains(" = ", StringComparison.Ordinal))
+                || (next.EndsWith(" =", StringComparison.Ordinal)
+                    || (next.Contains(" = ", StringComparison.Ordinal)
+                        && signatures.ContainsKey(next[..next.IndexOf(" = ", StringComparison.Ordinal)]
+                            .Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? ""))))
+                break;
+            functionBody.Append('\n').Append(next);
+            lineIndex++;
+        }
+        functions.Add((head[0], arguments, functionBody.ToString()));
     }
 
     var runtime = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
@@ -558,7 +615,7 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         var signature = signatures[function.Name];
         var method = methods[function.Name];
         MplCompilerContext.SourceTypeHints = function.Args.Select((name, index) =>
-                (name, Type: signature[index]))
+                (name, Type: MapMplCompileTimeType(sourceSignatures[function.Name][index], install)))
             .ToDictionary(pair => pair.name, pair => pair.Type, StringComparer.Ordinal);
         var il = method.GetILGenerator();
         EmitReturningExpression(MplExpressionParser.Parse(function.Body), il,
@@ -620,6 +677,44 @@ static Dictionary<string, Type[]> ParseMplSignatures(string interfaceText)
         result[name] = pieces.Select(MapPrimitiveMplType).ToArray();
     }
     return result;
+}
+
+static Dictionary<string, string[]> ParseMplSourceSignatures(string interfaceText)
+{
+    var result = new Dictionary<string, string[]>(StringComparer.Ordinal);
+    foreach (var raw in interfaceText.Split('\n'))
+    {
+        var line = raw.Trim();
+        var separator = line.IndexOf(" :: ", StringComparison.Ordinal);
+        if (separator < 0) continue;
+        var name = line[..separator].Trim().Trim('(', ')');
+        var signature = line[(separator + 4)..];
+        var foreign = signature.IndexOf(" @ ", StringComparison.Ordinal);
+        if (foreign >= 0) signature = signature[..foreign];
+        result[name] = SplitMplArrowType(signature.TrimEnd(';').Trim()).ToArray();
+    }
+    return result;
+}
+
+static Type MapMplCompileTimeType(string sourceType, string install)
+{
+    var aliasName = sourceType[(sourceType.LastIndexOf('.') + 1)..];
+    if (MplCompilerContext.SourceTypeAliases.TryGetValue(aliasName, out var alias))
+        return MapMplCompileTimeType(alias, install);
+    if (sourceType.Contains("->", StringComparison.Ordinal)
+        || sourceType == "Mpl.Run.Function")
+        return Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
+            .GetType("Mpl.Run.Function", throwOnError: true)!;
+    return MapPrimitiveMplType(sourceType);
+}
+
+static Type ResolveMplLocalType(string sourceType, IReadOnlyDictionary<string, Type> aliases, string install)
+{
+    if (aliases.TryGetValue(sourceType, out var alias)) return alias;
+    if (sourceType is "Function" or "Mpl.Run.Function")
+        return Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
+            .GetType("Mpl.Run.Function", throwOnError: true)!;
+    return MapPrimitiveMplType(sourceType);
 }
 
 static IReadOnlyList<string> SplitMplArrowType(string signature)
@@ -701,6 +796,7 @@ static void CompilePrimitiveModule(string interfaceText,
 
 static Type MapPrimitiveMplType(string sourceType)
 {
+    if (sourceType.Contains("->", StringComparison.Ordinal)) return typeof(object);
     var typeName = Regex.Match(sourceType, @"\A[A-Za-z_][A-Za-z0-9_.]*", RegexOptions.CultureInvariant).Value;
     return typeName switch
     {
@@ -809,6 +905,7 @@ static string ParseInterfaceModuleName(string interfaceText)
         }
         if (!line.StartsWith("import ", StringComparison.Ordinal)
             && !line.StartsWith("data ", StringComparison.Ordinal)
+            && !line.StartsWith("type ", StringComparison.Ordinal)
             && !line.StartsWith("dimension ", StringComparison.Ordinal)
             && !Regex.IsMatch(line, @"\A(?:infix(?:l|r)?|inline)\s+[0-9]+\s+.+;\z", RegexOptions.CultureInvariant)
             && !line.StartsWith("|", StringComparison.Ordinal)
@@ -817,6 +914,7 @@ static string ParseInterfaceModuleName(string interfaceText)
     }
     if (declarations.Any(line => line.Contains(" = ", StringComparison.Ordinal)
         && !line.StartsWith("data ", StringComparison.Ordinal)
+        && !line.StartsWith("type ", StringComparison.Ordinal)
         && !line.Contains(" :: ", StringComparison.Ordinal)))
         throw new InvalidDataException("Interface-only modules cannot contain value definitions.");
     return match.Groups[1].Value;
@@ -1044,8 +1142,9 @@ static void EmitReturningExpression(MplExpr expression,
     {
         case MplLet let:
             EmitValue(let.Value, il, locals, arguments, methods, typeAliases, install);
-            var localType = let.TypeName is not null && typeAliases.TryGetValue(let.TypeName, out var declaredType)
-                ? declaredType : typeof(object);
+            var localType = let.TypeName is not null
+                ? ResolveMplLocalType(let.TypeName, typeAliases, install)
+                : InferCallArgumentType(let.Value, locals, typeAliases, install);
             var local = il.DeclareLocal(localType);
             locals.Add(let.Name, local);
             il.Emit(OpCodes.Stloc, local);
@@ -1352,7 +1451,7 @@ static void EmitStatement(MplExpr expression,
     if (expression is MplCall call)
     {
         EmitCall(call, il, locals, arguments, methods, typeAliases, install, tail: false);
-        if (CallReturnType(call, methods, install) != typeof(void)) il.Emit(OpCodes.Pop);
+        if (CallReturnType(call, locals, typeAliases, methods, install) != typeof(void)) il.Emit(OpCodes.Pop);
         return;
     }
     throw new NotSupportedException($"Statement lowering is not implemented for {expression}.");
@@ -1367,8 +1466,9 @@ static void EmitUpdateStatements(MplExpr expression,
     if (expression is MplLet let)
     {
         EmitValue(let.Value, il, locals, [], methods, typeAliases, install);
-        var localType = let.TypeName is not null && typeAliases.TryGetValue(let.TypeName, out var declaredType)
-            ? declaredType : typeof(object);
+        var localType = let.TypeName is not null
+            ? ResolveMplLocalType(let.TypeName, typeAliases, install)
+            : InferCallArgumentType(let.Value, locals, typeAliases, install);
         var local = il.DeclareLocal(localType);
         locals.Add(let.Name, local);
         il.Emit(OpCodes.Stloc, local);
@@ -1386,10 +1486,21 @@ static void EmitUpdateStatements(MplExpr expression,
 }
 
 static Type CallReturnType(MplCall call,
+    Dictionary<string, System.Reflection.Emit.Quire.Mpl.LocalBuilder> locals,
+    IReadOnlyDictionary<string, Type> typeAliases,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods, string install)
 {
     if (call.Function is MplVariable { Name: "Just" }) return typeof(object);
     if (call.Function is MplVariable local && methods.TryGetValue(local.Name, out var method)) return method.ReturnType;
+    if (call.Function is MplField instanceMethod)
+    {
+        var receiverType = InferCallArgumentType(instanceMethod.Receiver, locals, typeAliases, install);
+        if (receiverType == typeof(object) && instanceMethod.Name.StartsWith("Call_", StringComparison.Ordinal))
+            receiverType = ResolveImportedType("Mpl.Run.Function", install);
+        var target = ResolveInstanceMethod(receiverType, instanceMethod.Name, call.Arguments.Count,
+            call.Arguments.Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray());
+        return target.ReturnType;
+    }
     var name = ((MplVariable)call.Function).Name;
     var dot = name.LastIndexOf('.');
     var assemblyName = name[..dot];
@@ -1407,6 +1518,36 @@ static void EmitCall(MplCall call,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods,
     IReadOnlyDictionary<string, Type> typeAliases, string install, bool tail)
 {
+    if (call.Function is MplField instanceMethod)
+    {
+        var receiverType = InferCallArgumentType(instanceMethod.Receiver, locals, typeAliases, install);
+        if (receiverType == typeof(object) && instanceMethod.Name.StartsWith("Call_", StringComparison.Ordinal))
+            receiverType = ResolveImportedType("Mpl.Run.Function", install);
+        var argumentTypes = call.Arguments.Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray();
+        var method = ResolveInstanceMethod(receiverType, instanceMethod.Name, call.Arguments.Count, argumentTypes);
+        if (instanceMethod.Receiver is MplVariable variable
+            && Array.IndexOf(arguments, variable.Name) is var argumentIndex && argumentIndex >= 0
+            && !locals.ContainsKey(variable.Name))
+        {
+            EmitValue(instanceMethod.Receiver, il, locals, arguments, methods, typeAliases, install);
+            var receiverLocal = il.DeclareLocal(typeof(object));
+            il.Emit(OpCodes.Stloc, receiverLocal);
+            il.Emit(OpCodes.Ldloc, receiverLocal);
+        }
+        else
+            EmitValue(instanceMethod.Receiver, il, locals, arguments, methods, typeAliases, install);
+        for (var index = 0; index < call.Arguments.Count; index++)
+        {
+            var argument = call.Arguments[index];
+            EmitValue(argument, il, locals, arguments, methods, typeAliases, install);
+            if (method.GetParameters()[index].ParameterType == typeof(object))
+                BoxValueIfNeeded(argument, il, locals, typeAliases);
+        }
+        if (tail) il.Emit(OpCodes.Tailcall);
+        il.Emit(method.IsVirtual || method.DeclaringType?.FullName == "Mpl.Run.Function"
+            ? OpCodes.Callvirt : OpCodes.Call, method);
+        return;
+    }
     if (call.Function is not MplVariable function) throw new NotSupportedException("Function values are not supported yet.");
     if (function.Name is "mul" or "div")
     {
@@ -1482,8 +1623,13 @@ static void EmitCall(MplCall call,
         var memberName = function.Name[(dot + 1)..];
         MethodInfo external;
         if (!File.Exists(Path.Combine(install, assemblyName + ".dll")))
+        {
             external = ResolveImportedMethod(assemblyName, memberName, call.Arguments.Count, install,
                 call.Arguments.Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray());
+            if (memberName == "closure" && external.IsGenericMethod
+                && external.DeclaringType?.FullName == "Mpl.Run.Function")
+                external = external.GetGenericMethodDefinition().MakeGenericMethod(typeof(object));
+        }
         else
         {
             var assembly = Assembly.LoadFrom(Path.Combine(install, assemblyName + ".dll"));
@@ -1507,6 +1653,48 @@ static void EmitCall(MplCall call,
     }
     foreach (var argument in call.Arguments) EmitValue(argument, il, locals, arguments, methods, typeAliases, install);
     throw new NotSupportedException($"Call target {function.Name} has not been lowered.");
+}
+
+static MethodInfo ResolveInstanceMethod(Type receiverType, string methodName, int parameterCount,
+    IReadOnlyList<Type>? argumentTypes)
+{
+    var methods = receiverType.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+        .Where(candidate => candidate.Name == methodName && candidate.GetParameters().Length == parameterCount)
+        .ToList();
+    if (argumentTypes is not null && methods.Count > 1)
+    {
+        var scored = methods.Select(method => (Method: method, Score: InstanceCallArgumentsScore(method, argumentTypes)))
+            .Where(candidate => candidate.Score >= 0).ToArray();
+        var maxScore = scored.Select(candidate => candidate.Score).DefaultIfEmpty(-1).Max();
+        methods = scored.Where(candidate => candidate.Score == maxScore).Select(candidate => candidate.Method).ToList();
+    }
+    var result = methods.Count switch
+    {
+        1 => methods[0],
+        0 => throw new MissingMethodException($"Instance method {receiverType.FullName}.{methodName}/{parameterCount} was not found."),
+        _ => throw new AmbiguousMatchException($"Instance method {receiverType.FullName}.{methodName}/{parameterCount} is ambiguous."),
+    };
+    return result.IsGenericMethodDefinition
+        ? result.MakeGenericMethod(Enumerable.Repeat(typeof(object), result.GetGenericArguments().Length).ToArray())
+        : result;
+}
+
+static int InstanceCallArgumentsScore(MethodInfo method, IReadOnlyList<Type> argumentTypes)
+{
+    var parameters = method.GetParameters();
+    if (argumentTypes.Count != parameters.Length) return -1;
+    var score = 0;
+    for (var index = 0; index < argumentTypes.Count; index++)
+    {
+        var expected = parameters[index].ParameterType;
+        var actual = argumentTypes[index];
+        if (actual == expected) { score += 4; continue; }
+        if (expected == typeof(object)) continue;
+        if (expected.IsAssignableFrom(actual)) { score += 2; continue; }
+        if (actual == typeof(object) && !expected.IsValueType) continue;
+        return -1;
+    }
+    return score;
 }
 
 static void EmitImportedArguments(MethodInfo method, IReadOnlyList<MplExpr> callArguments,
@@ -1538,9 +1726,35 @@ static Type InferCallArgumentType(MplExpr expression,
         var dot = function.Name.LastIndexOf('.');
         var method = ResolveImportedMethod(function.Name[..dot], function.Name[(dot + 1)..], call.Arguments.Count,
             install, call.Arguments.Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray());
-        return method.ReturnType;
+        return ImportedSourceReturnType(function.Name, method.ReturnType, install);
+    }
+    if (expression is MplCall { Function: MplField field } instanceCall)
+    {
+        var receiverType = InferCallArgumentType(field.Receiver, locals, typeAliases, install);
+        if (receiverType == typeof(object) && field.Name.StartsWith("Call_", StringComparison.Ordinal))
+            receiverType = ResolveImportedType("Mpl.Run.Function", install);
+        var argumentTypes = instanceCall.Arguments
+            .Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray();
+        return ResolveInstanceMethod(receiverType, field.Name, instanceCall.Arguments.Count, argumentTypes).ReturnType;
     }
     return ExpressionType(expression, locals, typeAliases);
+}
+
+static Type ImportedSourceReturnType(string qualifiedName, Type reflectedReturnType, string install)
+{
+    if (!MplCompilerContext.ImportedSourceReturnTypes.TryGetValue(qualifiedName, out var sourceType))
+        return reflectedReturnType;
+    var simple = Regex.Match(sourceType, @"\A[A-Za-z_][A-Za-z0-9_.]*").Value;
+    var runtimeType = simple switch
+    {
+        "Mpl.MatVal" => "Mcd.MatVal",
+        "Mpl.NumVal" => "Mcd.NumVal",
+        "Mpl.DimVal" => "Mcd.DimVal",
+        _ => null,
+    };
+    if (runtimeType is null) return reflectedReturnType;
+    return Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
+        .GetType(runtimeType, throwOnError: true)!;
 }
 
 static void BoxValueIfNeeded(MplExpr expression,
@@ -1615,6 +1829,12 @@ static int CallArgumentsScore(MethodInfo method, IReadOnlyList<Type> argumentTyp
 
 static Type[] ResolveImportedTypes(string typeName, string install)
 {
+    if (MplCompilerContext.ImportedTypes.TryGetValue(typeName + ".values", out var moduleAssembly))
+    {
+        var module = Assembly.LoadFrom(Path.Combine(install, moduleAssembly + ".dll"));
+        var values = module.GetType(typeName + ".values", throwOnError: false);
+        if (values is not null) return [values];
+    }
     var known = MplCompilerContext.ImportedTypes.ToArray();
     if (typeName.Contains('.', StringComparison.Ordinal)
         && !known.Any(pair => pair.Key == typeName)
@@ -1665,6 +1885,19 @@ static void EmitValue(MplExpr expression,
 {
     switch (expression)
     {
+        case MplLet let:
+        {
+            EmitValue(let.Value, il, locals, arguments, methods, typeAliases, install);
+            var localType = let.TypeName is not null
+                ? ResolveMplLocalType(let.TypeName, typeAliases, install)
+                : InferCallArgumentType(let.Value, locals, typeAliases, install);
+            var local = il.DeclareLocal(localType);
+            locals.Add(let.Name, local);
+            il.Emit(OpCodes.Stloc, local);
+            EmitValue(let.Body, il, locals, arguments, methods, typeAliases, install);
+            locals.Remove(let.Name);
+            return;
+        }
         case MplVariable variable when locals.TryGetValue(variable.Name, out var local):
             il.Emit(OpCodes.Ldloc, local);
             return;
@@ -1807,7 +2040,7 @@ static Type ExpressionType(MplExpr expression,
         MplVariable variable when locals.TryGetValue(variable.Name, out var local) => local.LocalType,
         MplVariable variable when typeAliases.TryGetValue(variable.Name, out var type) => type,
         MplVariable variable when MplCompilerContext.SourceTypeHints.TryGetValue(variable.Name, out var hint) => hint,
-        MplInteger => typeof(int),
+        MplInteger integer => integer.Unsigned ? typeof(uint) : typeof(int),
         MplReal => typeof(double),
         MplString => typeof(string),
         MplArray => typeof(object[]),
@@ -1884,7 +2117,7 @@ internal sealed record MplSetIndex(MplExpr Table, MplExpr Key, MplExpr Value) : 
 internal sealed record MplSetField(string Name, MplExpr Value) : MplExpr;
 internal sealed record MplSequence(IReadOnlyList<MplExpr> Expressions) : MplExpr;
 internal sealed record MplString(string Value) : MplExpr;
-internal sealed record MplInteger(int Value) : MplExpr;
+internal sealed record MplInteger(int Value, bool Unsigned = false) : MplExpr;
 internal sealed record MplReal(double Value) : MplExpr;
 internal sealed record MplArray(IReadOnlyList<MplExpr> Items) : MplExpr;
 internal sealed record MplField(MplExpr Receiver, string Name) : MplExpr;
@@ -1913,14 +2146,14 @@ internal static class MplExpressionParser
         {
             _source = source;
             _tokens = Regex.Matches(source,
-                    """==|!=|:=|->|\?\?|\*\.|/\.|[\p{L}_$][\p{L}\p{N}\p{S}\p{C}_.$'#·']*|[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|"[^"]*"|\[|\]|\(|\)|,|;|\||:|=""")
+                    """==|!=|:=|->|\?\?|\*\.|/\.|[\p{L}_$][\p{L}\p{N}\p{S}_.$'#·']*|[0-9]+(?:[uU])?(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|"[^"]*"|\[|\]|\(|\)|,|;|\||:|\.|=""")
                 .Select(match => match.Value).ToArray();
         }
 
         public MplExpr Parse()
         {
             var expression = ParseExpression();
-            if (_position != _tokens.Length) throw new InvalidDataException("Trailing tokens in Mpl expression.");
+            if (_position != _tokens.Length) throw new InvalidDataException($"Trailing token in Mpl expression at {_position}: {_tokens[_position]}; source: {_source}");
             return expression;
         }
 
@@ -2096,6 +2329,7 @@ internal static class MplExpressionParser
             {
                 var expression = ParseExpression();
                 Expect(")");
+                if (Take(".")) return new MplField(expression, ReadIdentifier());
                 return expression;
             }
             if (Take("["))
@@ -2108,10 +2342,11 @@ internal static class MplExpressionParser
             if (Take("null")) return new MplNull();
             if (_position < _tokens.Length && _tokens[_position].StartsWith('"'))
                 return new MplString(_tokens[_position++][1..^1]);
-            if (_position < _tokens.Length && int.TryParse(_tokens[_position], out var integer))
+            if (_position < _tokens.Length && int.TryParse(_tokens[_position].TrimEnd('u', 'U'), out var integer))
             {
+                var unsigned = _tokens[_position].EndsWith('u') || _tokens[_position].EndsWith('U');
                 _position++;
-                return new MplInteger(integer);
+                return new MplInteger(integer, unsigned);
             }
             if (_position < _tokens.Length && double.TryParse(_tokens[_position], NumberStyles.Float,
                 CultureInfo.InvariantCulture, out var real))
@@ -2137,7 +2372,7 @@ internal static class MplExpressionParser
 
         private string ReadIdentifier()
         {
-            if (_position >= _tokens.Length || !Regex.IsMatch(_tokens[_position], @"\A[\p{L}_$][\p{L}\p{N}\p{S}\p{C}_.$'#·']*\z"))
+            if (_position >= _tokens.Length || !Regex.IsMatch(_tokens[_position], @"\A[\p{L}_$][\p{L}\p{N}\p{S}_.$'#·']*\z"))
                 throw new InvalidDataException($"Expected an identifier in Mpl expression at token {_position}: "
                     + (_position < _tokens.Length ? _tokens[_position] : "<end>") + "; tokens: "
                     + string.Join(" | ", _tokens) + "; source: " + _source);
@@ -2168,6 +2403,8 @@ internal static class MplCompilerContext
     public static Dictionary<string, string> TypeMapImportedTypes { get; } =
         new Dictionary<string, string>(StringComparer.Ordinal);
     public static Dictionary<string, Type[]> ImportedFunctionSignatures { get; } = new(StringComparer.Ordinal);
+    public static Dictionary<string, string> ImportedSourceReturnTypes { get; } = new(StringComparer.Ordinal);
+    public static Dictionary<string, string> SourceTypeAliases { get; } = new(StringComparer.Ordinal);
     public static IReadOnlyDictionary<string, Type> SourceTypeHints { get; set; } =
         new Dictionary<string, Type>(StringComparer.Ordinal);
 }
