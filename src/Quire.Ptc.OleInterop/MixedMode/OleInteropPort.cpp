@@ -239,10 +239,28 @@ namespace Quire::PtcOleInterop
         virtual property bool IsEditing
         {
             bool get() { return _isEditing; }
-            [Quire::Mirror::MirrorStubAttribute]
             void set(bool value)
             {
-                throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsEditing.set"));
+                if (_isEditing == value)
+                {
+                    return;
+                }
+
+                _isEditing = value;
+                // The explicit comparison preserves Mathcad's ldc.i4.1/bne.un branch shape.
+                if (value == true)
+                {
+                    if (_editingStarted != nullptr)
+                    {
+                        _editingStarted();
+                    }
+                }
+                else if (_editingEnded != nullptr)
+                {
+                    _editingEnded();
+                }
+
+                GC::KeepAlive(this);
             }
         }
 
