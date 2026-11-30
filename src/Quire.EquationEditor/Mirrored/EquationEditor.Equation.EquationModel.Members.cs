@@ -1279,6 +1279,57 @@ public partial class EquationModel
         new e_(this, closure.a, string.Format("insert function {0} ({1} arguments", closure.b, closure.c)).a();
     }
 
+    private bool a(ref string mathNodeName)
+    {
+        if (Mode == EquationEditModeEnum.Scope)
+        {
+            if (EquationSExpression == ScopedSExpression && !EquationRoot.IsEvaluatable)
+            {
+                return false;
+            }
+            mathNodeName = "ARGUMENT_SEPARATOR";
+            return false;
+        }
+        if (Mode == EquationEditModeEnum.Typeover)
+        {
+            return false;
+        }
+        MathNode current = CurrentModeNavigatorState.Current;
+        int? caretPosition = CurrentModeNavigatorState.CaretPosition;
+        if (current.GetNearestAncestor("ARGUMENT_LIST") != null || current.GetNearestAncestor("GROUPING") != null || current.GetNearestAncestor("MATRIX_INDEX") != null || current.GetNearestAncestor("SYMBOLIC_KEYWORD_STACK") != null || (current.GetNearestAncestor("GRADIENT") != null && current.IndexInParent == 0) || current.Parent.DescriptorName == "ARGUMENT_SEPARATOR")
+        {
+            mathNodeName = "ARGUMENT_SEPARATOR";
+            return false;
+        }
+        if (current.GetNearestAncestor("RANGE") != null && (caretPosition.HasValue || (current.Parent.DescriptorName == "RANGE" && current.IsPlaceholder && current.IndexInParent == 0)))
+        {
+            new e_(this, w, "insert StepRange").a();
+            return true;
+        }
+        return false;
+    }
+
+    public void ProcessEqualsKey()
+    {
+        int undoDepth = CommandBuffer.UndoStackDepth;
+        InsertOperator("LOCAL_RANGE_VAR_DEF");
+        if (undoDepth < CommandBuffer.UndoStackDepth)
+        {
+            return;
+        }
+        int undoDepthAfterOperator = CommandBuffer.UndoStackDepth;
+        bool isEvaluation = EvaluationRoot != null && EvaluationRoot.DescriptorName == "EVALUATION";
+        if (!AllowExpressionsOnly && !isEvaluation)
+        {
+            DelegateFunction0<bool> insert = d;
+            new e_(this, insert, "Insert Evaluation").a();
+        }
+        if (((undoDepthAfterOperator >= CommandBuffer.UndoStackDepth) | isEvaluation) && RequestEvaluation != null)
+        {
+            RequestEvaluation(this);
+        }
+    }
+
     private sealed partial class s_
     {
         [MirrorName("a")]
