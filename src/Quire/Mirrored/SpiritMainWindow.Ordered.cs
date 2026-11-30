@@ -4406,6 +4406,8 @@ public partial class SpiritMainWindow
     }
     protected override void OnClosing(global::System.ComponentModel.CancelEventArgs e) => base.OnClosing(e);
     private void SaveWindowState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: structure matches the Mathcad body but the branch offset before the key switch differs by one byte and the switch temp local is one slot lower (Mathcad has an extra local); body kept at the scratch file")]
     private bool AskToSaveDocument(global::Quire.Controls.Core.IEngineeringDocument doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public global::Quire.FindUserProperties FindProperties => _findProperties;
     private bool HandleFindNext()
