@@ -520,10 +520,10 @@ field mc_sec
 field mc_m
 field mc_kg
 field system
-static $$4m_84fe9b40 = Mpl.Run.DelegateFunction.make (delegate $$4m_84fe9b4) 1
-static $$4n_84fea701 = Mpl.Run.DelegateFunction.make (delegate $$4n_84fea70) 1
-static $$4k_84fb7b02 = Mpl.Run.DelegateFunction.make (delegate $$4k_84fb7b0) 1
-static $$4l_84fe8983 = Mpl.Run.DelegateFunction.make (delegate $$4l_84fe898) 1
+static $$4m_84fe9b40 = delegate $$4m_84fe9b4
+static $$4n_84fea701 = delegate $$4n_84fea70
+static $$4k_84fb7b02 = delegate $$4k_84fb7b0
+static $$4l_84fe8983 = delegate $$4l_84fe898
 update = mc_σ#CONSTANT := McdRun.values.dnum McdStaticUnitSystemSI.mc_σ "Value {Mass 60000 Temperature-240000 Time-180000}";
     mc_Φ₊0₊#CONSTANT#UNIT := McdRun.values.dnum McdStaticUnitSystemSI.mc_Φ_2E_0 "Value {Current-60000 Length 120000 Mass 60000 Time-120000}";
     mc_Φ_2E_0#CONSTANT#UNIT := McdRun.values.dnum McdStaticUnitSystemSI.mc_Φ_2E_0 "Value {Current-60000 Length 120000 Mass 60000 Time-120000}";
