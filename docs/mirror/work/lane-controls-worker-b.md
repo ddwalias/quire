@@ -25,9 +25,8 @@
 ## Remaining mismatches / open (Quire.Calculation)
 
 - `CalculationController..ctor` (IsLong=0, 284 bytes, lambdas `<HandleEngineBusy>` display class): not attempted yet.
-- `ProcessResult` (`IAutomationValue`, try/catch, `_ = results["%result"] is string;`): not attempted.
-- `ProcessIdBoundLabels`: IL keeps the `Regex.Match` result on the stack across three `Groups` reads (`dup`) and builds `ResolvedId` through a temp local; no source form tried yet.
-- `HandleWaitForCalculationIdle`: notes say a store-order mismatch in the `!_evaluatingEnabled` branch.
+- `CalculationController..ctor`: parked. Mathcad runs the field initializers and then calls `object::.ctor` at IL 0x7c; Roslyn always emits the base call first.
+- Done in batch 4: `ProcessResult`, `ProcessIdBoundLabels`, `HandleWaitForCalculationIdle` (see below).
 - Already parked with reasons elsewhere: `Dispose` (closure ordinal), IsLong handle members (`HandleCalculateNow`, `HandleUnitSystemUpdated`, `HandleCalculatable*`, `AddCalculatableChild`, `HandleGetValueOfIdentifierBefore`, `HandleTreatCalculatableAsUpToDate`).
 
 ## Batch 2 — Quire.Controls.Plots, PlotControl (exact)
@@ -43,3 +42,9 @@
 
 - Exact: `PlotLegendPropertyChanged` (`if (!(sender is PlotLegendViewModel)) return;` then the property-name test), `UpdatePlotLegendPlaceholderVisibility` (`if (!(PlotLegend != null && PlotLegendPositions != null)) return;`: Mathcad branches the second null test with brtrue and places the return before the body).
 - Release IL: Quire.Controls.Plots PASS (4774 checked, 0 failures) (`.mirror-cache/release-il-83284d6eaedd/release-il.json`).
+
+## Batch 4 — Quire.Calculation (exact)
+
+- Exact: `HandleWaitForCalculationIdle` (local declaration order `flag3` before `flag`/`flag2` gives Mathcad's local slots; the `!_evaluatingEnabled` branch is an if/else so Mathcad stores `flag3 = flag = true` inline), `ProcessResult` (`_ = results["%result"] is string ? 1 : 0;` keeps the `isinst; pop` that Roslyn drops for a bare discarded `is`), `ProcessIdBoundLabels` (positive `if (results.Contains("%labels"))` form).
+- Parked: `CalculationController..ctor` (see above).
+- Release IL: Quire.Calculation PASS (246 checked, 0 failures) (`.mirror-cache/release-il-65f6f7e50c04/release-il.json`).

@@ -290,7 +290,49 @@ partial class CalculationController
             _engine.StartWorkers();
         }
     }
-    private void HandleWaitForCalculationIdle(int seconds, global::System.Windows.Threading.DispatcherPriority eventsProcessingPriority) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleWaitForCalculationIdle(int seconds, global::System.Windows.Threading.DispatcherPriority eventsProcessingPriority)
+    {
+        if (!_engine.GetAutoCalc() && !_engine.IsBusy)
+        {
+            return;
+        }
+        global::System.DateTime? dateTime = ((seconds < 0) ? ((global::System.DateTime?)null) : new global::System.DateTime?(global::System.DateTime.Now + global::System.TimeSpan.FromSeconds(seconds)));
+        global::System.Threading.WaitHandle[] waitHandles = new global::System.Threading.WaitHandle[2] { _waitForCalc, _interruptWaitForCalc };
+        bool flag3;
+        bool flag = false;
+        bool flag2 = false;
+        do
+        {
+            if (_waitForCalc.WaitOne(0) || _interruptWaitForCalc.WaitOne(0))
+            {
+                _interruptWaitForCalc.Reset();
+                WpfUtils.DoEvents(_contextThreadDispatcher, _waitForCalc.WaitOne(0) ? eventsProcessingPriority : WaitForCalculationInterruptPriority_Send);
+            }
+            if (!_evaluatingEnabled)
+            {
+                flag3 = flag = true;
+            }
+            else
+            {
+                flag3 = _waitForCalc.WaitOne(0) && !_interruptWaitForCalc.WaitOne(0);
+            }
+            if (!flag3)
+            {
+                global::System.Threading.Thread.Sleep(0);
+                int millisecondsTimeout = ((!dateTime.HasValue) ? (-1) : global::System.Math.Max(0, (int)(dateTime.Value - global::System.DateTime.Now).TotalMilliseconds));
+                flag3 = (flag2 = global::System.Threading.WaitHandle.WaitAny(waitHandles, millisecondsTimeout, exitContext: false) == 258);
+            }
+        }
+        while (!flag3);
+        if (flag)
+        {
+            throw new CalculationDisabledException("Calculation is disabled");
+        }
+        if (flag2)
+        {
+            throw new global::System.TimeoutException("The wait for calculation has timed out");
+        }
+    }
     private void HandleCalculatableAdded(global::Quire.Calculation.Core.ICalculatableContainer container, global::Quire.Calculation.Core.ICalculatable arg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void AddCalculatableChild(global::Quire.Calculation.Core.ICalculatable parent, global::Quire.Calculation.Core.ICalculatable child) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void HandleCalculatableMoved(global::Quire.Calculation.Core.ICalculatable arg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

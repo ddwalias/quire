@@ -11,8 +11,6 @@ namespace Quire.Calculation;
 [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController, Ptc.Calculation")]
 public partial class CalculationController
 {
-    [global::Quire.Mirror.MirrorStub]
-    public CalculationController(global::Quire.Calculation.Core.ICalculatableContext context, global::Quire.Engine.IEngine engine, int importRequestHandle, int initialHandle) { }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Calculation.CalculationController+CalculatableMapInfo, Ptc.Calculation")]
     private partial struct CalculatableMapInfo

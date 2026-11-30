@@ -10,6 +10,10 @@ namespace Quire.Calculation;
 
 public partial class CalculationController
 {
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad runs the field initializers and then calls object::.ctor (IL 0x7c, in the middle of the body); Roslyn always emits the base call first, so the ctor cannot match")]
+    public CalculationController(global::Quire.Calculation.Core.ICalculatableContext context, global::Quire.Engine.IEngine engine, int importRequestHandle, int initialHandle) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public static bool PreserveEngineBuilder { get; set; }
 
     private partial struct CalculatableMapInfo

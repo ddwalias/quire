@@ -1,11 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows.Threading;
+using Quire.Automation;
 using Quire.Calculation.Core;
 using Quire.Engine;
+using Quire.Services;
 
 namespace Quire.Calculation;
 
@@ -334,9 +337,76 @@ public partial class CalculationController
         [global::Quire.Mirror.MirrorBlocked("IEngine calls take an int handle that Mathcad emits with the IsLong modopt (C++/CLI-originated); C# cannot emit that modopt")]
         public virtual void SetResult(int handle, IEngine engine, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-        protected virtual void ProcessResult(int handle, IEngine engine, IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        protected virtual void ProcessResult(int handle, IEngine engine, IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap)
+        {
+            if (results.Contains("%result") && results["%result"] != null)
+            {
+                IDictionary dictionary = ParentGlobalErrorResultsDictionary(handle, engine, handleToICalculatableMap);
+                if (dictionary != null)
+                {
+                    ErrorHandle(dictionary, handleToICalculatableMap);
+                    return;
+                }
+                if (results["%result"] is IAutomationValue v)
+                {
+                    try
+                    {
+                        SimpleResultNode synchronizedWithResultNoError = (SimpleResultNode)_engineOptions.ResultsTransform.Transform(v);
+                        SetSynchronizedWithResultNoError(synchronizedWithResultNoError);
+                        return;
+                    }
+                    catch (Exception ex)
+                    {
+                        DebugTools.FailAssertion(ex.Message);
+                        return;
+                    }
+                }
+                SetSynchronizedWithResultNoError(_emptyResult);
+                // Release IL keeps the isinst here; a discarded `is` test alone is dropped, so the test is wrapped in a conditional.
+                _ = results["%result"] is string ? 1 : 0;
+            }
+            else if (results.Contains("%errors-new") && results["%errors-new"] != null)
+            {
+                ErrorHandle(results, handleToICalculatableMap);
+            }
+            else
+            {
+                SetSynchronizedNoResultNoError();
+            }
+        }
 
-        protected virtual void ProcessIdBoundLabels(int handle, IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        protected virtual void ProcessIdBoundLabels(int handle, IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap)
+        {
+            if (results.Contains("%labels"))
+            {
+                IDictionary<ResolvedId, string[]> dictionary = new Dictionary<ResolvedId, string[]>();
+                foreach (DictionaryEntry item in (IDictionary)results["%labels"])
+                {
+                    Match match = _resolvedIdRegEx.Match((string)item.Key);
+                    string value = match.Groups["name"].Value;
+                    int num = int.Parse(match.Groups["tag"].Value, NumberStyles.HexNumber);
+                    int num2 = int.Parse(match.Groups["handle"].Value, NumberStyles.HexNumber);
+                    ICalculatable value2 = null;
+                    handleToICalculatableMap.TryGetValue(num2, out value2);
+                    if (value2 != null)
+                    {
+                        ResolvedId key = new ResolvedId
+                        {
+                            Name = value,
+                            Tag = num,
+                            Calculatable = value2
+                        };
+                        dictionary.Add(key, (string[])item.Value);
+                    }
+                    else
+                    {
+                        IApplicationLogger service = AppServiceRegistry.GetService<IApplicationLogger>();
+                        service.WriteToLog("CalcControllerWarning", string.Format("resolved region handle {0} for id: '{1}:0x{2:x4}' from region handle {3} does not map to a calculatable.\n", num2, value, num, handle));
+                    }
+                }
+                SetIdentifierLabels(dictionary);
+            }
+        }
 
         protected virtual void ProcessAlgorithms(IDictionary results, Dictionary<int, ICalculatable> handleToICalculatableMap)
         {
