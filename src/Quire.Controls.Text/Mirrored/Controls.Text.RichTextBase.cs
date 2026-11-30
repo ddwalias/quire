@@ -158,7 +158,54 @@ public partial class RichTextBase
         }
     }
 
-    private static void ContextMenuOpened(object sender, global::System.Windows.RoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void ContextMenuOpened(object sender, global::System.Windows.RoutedEventArgs args)
+    {
+        if (!_contextMenuOpening)
+        {
+            return;
+        }
+        global::System.Windows.Controls.ContextMenu contextMenu = global::Quire.Controls.Core.CustomInsertedMenuItemsHelper.ContextMenuOpened(sender, args);
+        if (contextMenu == null)
+        {
+            return;
+        }
+        if (contextMenu.PlacementTarget is global::Quire.FindReplaceRichTextBox)
+        {
+            return;
+        }
+        global::System.Windows.ResourceDictionary richTextContextMenuItemsDictionary = global::Quire.Services.AppServiceRegistry.GetService<global::Quire.Controls.Core.IResourceProviderService>().RichTextContextMenuItemsDictionary;
+        foreach (object value in global::System.Enum.GetValues(typeof(global::Quire.Controls.Text.TextMenuItemCommands)))
+        {
+            if (richTextContextMenuItemsDictionary[value] is global::Quire.Controls.Core.ModifiedTextMenuItem { Command: { } command } modifiedTextMenuItem)
+            {
+                global::System.Windows.Controls.MenuItem menuItemWithCommand = global::Quire.Controls.Core.CustomInsertedMenuItemsHelper.GetMenuItemWithCommand(contextMenu.Items, command);
+                if (menuItemWithCommand != null && modifiedTextMenuItem.Header.IsNotEmpty())
+                {
+                    menuItemWithCommand.Header = modifiedTextMenuItem.Header;
+                }
+            }
+        }
+        global::System.Type[] array = new global::System.Type[4]
+        {
+            typeof(global::Quire.Controls.Text.SpellCheckMenuItemsKeys),
+            typeof(global::Quire.Controls.Text.HyperlinkMenuItemsKeys),
+            typeof(global::Quire.Controls.Text.AxisTitleContextMenuItems),
+            typeof(global::Quire.Controls.Text.TextStyleMenuItemCommands)
+        };
+        foreach (global::System.Type enumType in array)
+        {
+            bool flag = false;
+            foreach (object value2 in global::System.Enum.GetValues(enumType))
+            {
+                int num = global::Quire.Controls.Core.CustomInsertedMenuItemsHelper.TryInsertMenuItemByKey(contextMenu, richTextContextMenuItemsDictionary, value2);
+                if (!flag && num > 0 && num == contextMenu.Items.Count - 1)
+                {
+                    contextMenu.Items.Insert(num, new global::Quire.Controls.Core.CustomInsertedContextMenuSeparator());
+                    flag = true;
+                }
+            }
+        }
+    }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Text.RichTextBase+BlockedSelectionDirection, Ptc.Controls.Text")]
     [global::System.Flags]
@@ -1142,6 +1189,7 @@ public partial class RichTextBase
 
     private static global::Quire.Undo.CommandScope _isInCopyUndesiredCommandScope;
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad compiles the nested for/if(flag)break loop with a long br to the condition and the if(flag) test first; Roslyn emits br.s and reorders the loop header")]
     private bool WasScriptElementDeletedOnChangeEvent(global::System.Windows.Controls.TextChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private readonly global::System.Collections.Generic.Queue<double> _splitData;
@@ -1914,8 +1962,42 @@ public partial class RichTextBase
         }
     }
 
-    private double CalculateBaseline() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private double CalculateBaseline()
+    {
+        bool flag = true;
+        double num = 0.0;
+        double num2 = 0.0;
+        global::System.Windows.Documents.TextPointer textPointer = Document.ContentStart;
+        while (textPointer != null && textPointer.GetTextRunLength(global::System.Windows.Documents.LogicalDirection.Forward) == 0)
+        {
+            textPointer = textPointer.GetNextContextPosition(global::System.Windows.Documents.LogicalDirection.Forward);
+        }
+        if (textPointer != null)
+        {
+            global::System.Windows.Documents.TextRange startToCaret = new global::System.Windows.Documents.TextRange(Document.ContentStart, textPointer);
+            if (!startToCaret.Text.Contains("\r"))
+            {
+                while (flag && textPointer != null)
+                {
+                    if (textPointer.GetPointerContext(global::System.Windows.Documents.LogicalDirection.Backward) == global::System.Windows.Documents.TextPointerContext.ElementStart && textPointer.GetAdjacentElement(global::System.Windows.Documents.LogicalDirection.Backward) is global::System.Windows.Documents.TextElement textElement)
+                    {
+                        flag = false;
+                        num2 = textElement.FontSize;
+                        num = textElement.FontFamily.Baseline;
+                    }
+                    textPointer = textPointer.GetNextContextPosition(global::System.Windows.Documents.LogicalDirection.Backward);
+                }
+            }
+        }
+        if (flag)
+        {
+            num = Document.FontFamily.Baseline;
+            num2 = Document.FontSize;
+        }
+        return num * num2;
+    }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the TransformToAncestor receiver on the evaluation stack across the Padding.Top and Baseline reads (no named local for obj); C# always stores the ternary in a local")]
     public virtual double VerticalAlignmentOffset { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
     public bool IsNotEmpty => !IsEmpty;
