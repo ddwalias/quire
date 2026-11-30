@@ -316,7 +316,36 @@ public partial class MatrixResizeWidget : global::System.Windows.Controls.UserCo
     {
         MatrixFormat.FormatChanged -= HandleMatrixFormatChanged;
     }
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+        _contentLoaded = true;
+        global::System.Uri resourceLocator = new global::System.Uri("/<self>;component/controladorners/matrixresizewidget.xaml", global::System.UriKind.Relative);
+        global::System.Windows.Application.LoadComponent(this, resourceLocator);
+    }
+    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                TheControl = (global::Quire.Controls.ControlAdorners.MatrixResizeWidget)target;
+                break;
+            case 2:
+                OuterBorder = (global::System.Windows.Controls.Border)target;
+                break;
+            case 3:
+                InnerBorder = (global::System.Windows.Controls.Border)target;
+                break;
+            case 4:
+                ExitButton = (global::System.Windows.Controls.Button)target;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
+    }
 
 }

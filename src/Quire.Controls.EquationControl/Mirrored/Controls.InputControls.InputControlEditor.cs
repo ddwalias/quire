@@ -183,9 +183,74 @@ public partial class InputControlEditor
         }
     }
 
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void InitializeComponent()
+    {
+        if (_contentLoaded)
+        {
+            return;
+        }
+        _contentLoaded = true;
+        global::System.Uri resourceLocator = new global::System.Uri("/<self>;component/inputcontrols/editor/inputcontroleditor.xaml", global::System.UriKind.Relative);
+        global::System.Windows.Application.LoadComponent(this, resourceLocator);
+    }
 
-    void System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    void System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target)
+    {
+        switch (connectionId)
+        {
+            case 1:
+                ((global::Quire.Controls.InputControls.InputControlEditor)target).Closing += InputControlEditor_OnClosing;
+                break;
+            case 2:
+                TabControl = (global::System.Windows.Controls.TabControl)target;
+                break;
+            case 3:
+                ((global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target).Click += ButtonUndo_OnClick;
+                break;
+            case 4:
+                ((global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target).Click += ButtonRedo_OnClick;
+                break;
+            case 5:
+                ((global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target).Click += ButtonFileOpen_OnClick;
+                break;
+            case 6:
+                ((global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target).Click += ButtonFileSave_OnClick;
+                break;
+            case 7:
+                ((global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target).Click += ButtonFontSizeIncrease_OnClick;
+                break;
+            case 8:
+                ((global::Quire.DevComponents.WpfRibbon.ButtonDropDown)target).Click += ButtonFontSizeDecrease_OnClick;
+                break;
+            case 9:
+                cbLanguage = (global::System.Windows.Controls.ComboBox)target;
+                break;
+            case 10:
+                tbScript = (global::System.Windows.Controls.TextBox)target;
+                tbScript.TextChanged += TbScript_OnTextChanged;
+                tbScript.PreviewKeyUp += TbScript_OnPreviewKeyDown;
+                tbScript.PreviewMouseUp += TbScript_OnPreviewKeyDown;
+                break;
+            case 11:
+                ((global::System.Windows.Controls.Button)target).Click += InfoMsgHide;
+                break;
+            case 12:
+                gridPropertyEditor = (global::System.Windows.Controls.Grid)target;
+                break;
+            case 13:
+                ((global::System.Windows.Controls.Button)target).Click += OnOkButtonClick;
+                break;
+            case 14:
+                ((global::System.Windows.Controls.Button)target).Click += OnCancelButtonClick;
+                break;
+            case 15:
+                ((global::System.Windows.Controls.Button)target).Click += OnApplyButtonClick;
+                break;
+            default:
+                _contentLoaded = true;
+                break;
+        }
+    }
 
     private bool _contentLoaded;
 }
