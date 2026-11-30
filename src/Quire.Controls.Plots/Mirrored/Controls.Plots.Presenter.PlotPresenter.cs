@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using Quire.Controls.Core;
+using Quire.Calculation.Core;
 using Quire.Calculation.Core.Trace2DResults;
 using Quire.Undo;
 
@@ -12,13 +13,18 @@ internal partial class PlotPresenter
 {
     private readonly global::Quire.Controls.Plots.Presenter.IPlotView _view;
     private readonly global::Quire.Controls.Plots.Presenter.IPlotModel _model;
-    private readonly global::System.Collections.Generic.Dictionary<global::Quire.Controls.Plots.Presenter.IAxisModel, global::Quire.Controls.Plots.Presenter.IPlotAxisView> _axesMap;
-    private readonly global::System.Collections.Generic.Dictionary<global::Quire.Controls.Plots.Presenter.ITraceModel, global::Quire.Controls.Plots.Presenter.IPlotTrace> _tracesMap;
-    private readonly global::Quire.Controls.Plots.Presenter.TraceStyleSelector _traceStyleSelector;
+    private readonly Dictionary<IAxisModel, IPlotAxisView> _axesMap = new Dictionary<IAxisModel, IPlotAxisView>();
+    private readonly Dictionary<ITraceModel, IPlotTrace> _tracesMap = new Dictionary<ITraceModel, IPlotTrace>();
+    private readonly TraceStyleSelector _traceStyleSelector = new TraceStyleSelector();
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("constructor body follows the field layout; not yet mirrored")]
-    public PlotPresenter(global::Quire.Controls.Plots.Presenter.IPlotView view, global::Quire.Controls.Plots.Presenter.IPlotModel model) { }
+    public PlotPresenter(IPlotView view, IPlotModel model)
+    {
+        _view = view;
+        _model = model;
+        BoundToEvents();
+        _axesMap[_model.rangeAxis] = _view.RangeAxis;
+        _axesMap[_model.PrimaryResultAxis] = _view.PrimaryResultAxis;
+    }
 
     private void BoundToEvents()
     {
@@ -129,69 +135,105 @@ internal partial class PlotPresenter
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Presenter.PlotPresenter+AddItemCommand, Ptc.Controls.Plots")]
-    private partial class AddItemCommand : global::Quire.Undo.IUndoableCommand
+    private partial class AddItemCommand : IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.PlotPresenter _presenter;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.IAxisModel _axis;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.IAxisModel _otherAxis;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.IPlotLegendModel _plotLegend;
-        [global::Quire.Mirror.MirrorStub]
+        private readonly PlotPresenter _presenter;
+        private readonly IAxisModel _axis;
+        private readonly IAxisModel _otherAxis;
+        private readonly IPlotLegendModel _plotLegend;
         private readonly int _index;
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Plots.Presenter.ITraceModel _trace;
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Plots.Presenter.IEquationListItem _item;
-        [global::Quire.Mirror.MirrorStub]
+        private ITraceModel _trace;
+        private IEquationListItem _item;
         private readonly int _previousIndex;
-        [global::Quire.Mirror.MirrorStub]
-        public string Name { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public AddItemCommand(global::Quire.Controls.Plots.Presenter.PlotPresenter presenter, global::Quire.Controls.Plots.Presenter.IAxisModel axis, global::Quire.Controls.Plots.Presenter.IAxisModel otherAxis, global::Quire.Controls.Plots.Presenter.IPlotLegendModel plotLegend, int index, int previousIndex) { }
-        [global::Quire.Mirror.MirrorStub]
-        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Undo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Redo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        public AddItemCommand(PlotPresenter presenter, IAxisModel axis, IAxisModel otherAxis, IPlotLegendModel plotLegend, int index, int previousIndex)
+        {
+            _presenter = presenter;
+            _axis = axis;
+            _otherAxis = otherAxis;
+            _plotLegend = plotLegend;
+            _index = index;
+            _previousIndex = previousIndex;
+        }
+
+        public bool Do()
+        {
+            _item = _presenter.GetViewAxis(_axis).AddEquation(_index);
+            _axis.AddEquation(_item.Equation, _index);
+            _trace = _presenter.HandleEquationAdded(_axis, _otherAxis, _plotLegend, null, _index);
+            return true;
+        }
+
+        public void Undo()
+        {
+            IEquationItem eq_item = _axis.Equations.FirstOrDefault(item => item.Equation == _item.Equation);
+            _presenter.GetViewAxis(_axis).RemoveEquation(_index, _previousIndex, Direction.Indeterminate);
+            _presenter.HandleEquationRemoved(_plotLegend, eq_item, _axis.Type, _otherAxis.Type);
+        }
+
+        public void Redo()
+        {
+            _item.ClearTraces();
+            _presenter.GetViewAxis(_axis).AddEquation(_index, _item);
+            _axis.AddEquation(_item.Equation, _index);
+            _presenter.HandleEquationAdded(_axis, _otherAxis, _plotLegend, _trace, _index);
+        }
+
+        public string Name => "AddItemCommand";
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Presenter.PlotPresenter+RemoveItemCommand, Ptc.Controls.Plots")]
-    private partial class RemoveItemCommand : global::Quire.Undo.IUndoableCommand
+    private partial class RemoveItemCommand : IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.PlotPresenter _presenter;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.IAxisModel _axis;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.IAxisModel _otherAxis;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.IPlotLegendModel _plotLegend;
-        [global::Quire.Mirror.MirrorStub]
+        private readonly PlotPresenter _presenter;
+        private readonly IAxisModel _axis;
+        private readonly IAxisModel _otherAxis;
+        private readonly IPlotLegendModel _plotLegend;
         private readonly int _index;
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Plots.Presenter.ITraceModel _trace;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Plots.Presenter.IPlotEquation _equation;
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Plots.Presenter.IEquationListItem _item;
-        [global::Quire.Mirror.MirrorStub]
+        private ITraceModel _trace;
+        private readonly IPlotEquation _equation;
+        private IEquationListItem _item;
         private readonly int _previousItemIndex;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Direction _direction;
-        [global::Quire.Mirror.MirrorStub]
-        public string Name { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        public RemoveItemCommand(global::Quire.Controls.Plots.Presenter.PlotPresenter presenter, global::Quire.Controls.Plots.Presenter.IAxisModel axis, global::Quire.Controls.Plots.Presenter.IAxisModel otherAxis, global::Quire.Controls.Plots.Presenter.IPlotLegendModel plotLegend, int index, global::Quire.Controls.Plots.Presenter.IPlotEquation equation, int priviousItemIndex, global::Quire.Direction direction) { }
-        [global::Quire.Mirror.MirrorStub]
-        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Undo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void Redo() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private readonly Direction _direction;
+
+        public RemoveItemCommand(PlotPresenter presenter, IAxisModel axis, IAxisModel otherAxis, IPlotLegendModel plotLegend, int index, IPlotEquation equation, int priviousItemIndex, Direction direction)
+        {
+            _presenter = presenter;
+            _axis = axis;
+            _otherAxis = otherAxis;
+            _plotLegend = plotLegend;
+            _index = index;
+            _equation = equation;
+            _previousItemIndex = priviousItemIndex;
+            _direction = direction;
+        }
+
+        public bool Do()
+        {
+            IEquationItem eq_item = _axis.Equations.FirstOrDefault(item => item.Equation == _equation);
+            _item = _presenter.GetViewAxis(_axis).RemoveEquation(_index, _previousItemIndex, _direction);
+            _trace = _presenter.HandleEquationRemoved(_plotLegend, eq_item, _axis.Type, _otherAxis.Type);
+            return true;
+        }
+
+        public void Undo()
+        {
+            _item.ClearTraces();
+            _presenter.GetViewAxis(_axis).AddEquation(_index, _item);
+            _axis.AddEquation(_item.Equation, _index);
+            _presenter.HandleEquationAdded(_axis, _otherAxis, _plotLegend, _trace, _index);
+            if (_trace != null)
+            {
+                ResultManager.DispatchResult(_trace);
+            }
+        }
+
+        public void Redo()
+        {
+            Do();
+        }
+
+        public string Name => "RemoveItemCommand";
     }
 
     private void PrimaryYAxis_EquationAdded(int index, int previousIndex)
@@ -236,7 +278,9 @@ internal partial class PlotPresenter
         CommandBuffer.Execute(new RemoveItemCommand(this, _model.PrimaryResultAxis, _model.rangeAxis, _model.PlotLegendModel, deletedItemIndex, equation, previousItemIndex, direction));
     }
 
-    private global::Quire.Controls.Plots.Presenter.ITraceModel HandleEquationAdded(global::Quire.Controls.Plots.Presenter.IAxisModel axis1, global::Quire.Controls.Plots.Presenter.IAxisModel axis2, global::Quire.Controls.Plots.Presenter.IPlotLegendModel plotLegendModel, global::Quire.Controls.Plots.Presenter.ITraceModel trace, int index) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad compares the trace count with ceq/brfalse where every idiomatic equality (== or !(!=)) emits bne.un; closure display class otherwise matches")]
+    private ITraceModel HandleEquationAdded(IAxisModel axis1, IAxisModel axis2, IPlotLegendModel plotLegendModel, ITraceModel trace, int index) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private ITraceModel AddTrace(IAxisModel axis1, IEquationItem equation1, IAxisModel axis2, IEquationItem equation2)
     {
@@ -257,7 +301,54 @@ internal partial class PlotPresenter
         _view.SelectedTraces = list;
     }
 
-    private global::Quire.Controls.Plots.Presenter.ITraceModel HandleEquationRemoved(global::Quire.Controls.Plots.Presenter.IPlotLegendModel plotLegendModel, global::Quire.Controls.Plots.Presenter.IEquationItem eq_item, global::Quire.Controls.Plots.Presenter.AxesType eqAxis, global::Quire.Controls.Plots.Presenter.AxesType otherAxis) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private ITraceModel HandleEquationRemoved(IPlotLegendModel plotLegendModel, IEquationItem eq_item, AxesType eqAxis, AxesType otherAxis)
+    {
+        IAxisModel axis = eq_item.Traces.First().GetAxis(AxesTypeToIndex.Index(eqAxis));
+        int equationIndex = axis.Equations.ToList().IndexOf(eq_item);
+        ITraceModel firstTrace = _model.FirstTraceInAppearanceOrder();
+        axis.RemoveEquation(eq_item);
+        IAxisModel otherAxisModel = eq_item.Traces.First().GetAxis(AxesTypeToIndex.Index(otherAxis));
+        if (_model.Traces.Count() > otherAxisModel.Equations.Count())
+        {
+            ITraceModel trace = eq_item.Traces.First();
+            trace.AnalyzedDataChanged -= SetCommonRange;
+            eq_item.RemoveTrace(0);
+            IEquationItem equationItem = otherAxisModel.Equations.First(eq => eq.Equation == trace.GetEquation(AxesTypeToIndex.Index(otherAxis)));
+            int traceIndex = equationItem.Traces.ToList().IndexOf(trace);
+            RemoveTraceFromEquation(traceIndex, equationItem, otherAxisModel);
+            RemovePlotLegendItemFromPlotLegend(plotLegendModel, trace);
+            _model.RemoveTrace(trace);
+            SetCommonRange(trace);
+            _view.RemoveTrace(GetViewTrace(trace));
+            _view.FireCalculatableRemoved(trace);
+            ITraceModel newFirstTrace = _model.FirstTraceInAppearanceOrder();
+            if (firstTrace != newFirstTrace && AxesTypeToIndex.Index(eqAxis) == AxesIndex.Range)
+            {
+                newFirstTrace.RecalculateResultOnPlotTypeChange();
+            }
+            RearrangeTraces(otherAxisModel);
+            return trace;
+        }
+        List<IEquationItem> equations = axis.Equations.ToList();
+        IEquationItem replacement = equations[equationIndex >= equations.Count ? equations.Count - 1 : equationIndex];
+        foreach (ITraceModel eqTrace in eq_item.Traces)
+        {
+            eqTrace.SetEquation(AxesTypeToIndex.Index(eqAxis), replacement);
+            GetViewTrace(eqTrace).SetEquation(eqAxis, replacement.Equation);
+            if (equationIndex >= equations.Count)
+            {
+                replacement.AddTrace(eqTrace);
+                GetViewAxis(eqTrace.GetAxis(AxesTypeToIndex.Index(eqAxis))).AddTraceToEquation(GetViewTrace(eqTrace), replacement.Equation);
+            }
+            else
+            {
+                replacement.AddTrace(eqTrace, 0);
+                GetViewAxis(eqTrace.GetAxis(AxesTypeToIndex.Index(eqAxis))).AddTraceToEquation(GetViewTrace(eqTrace), replacement.Equation, 0);
+            }
+        }
+        RearrangeTraces(axis);
+        return null;
+    }
 
     private void RemovePlotLegendItemFromPlotLegend(IPlotLegendModel plotLegendModel, ITraceModel trace)
     {
@@ -468,6 +559,31 @@ internal partial class PlotPresenter
         axis.SetRange(start, end);
     }
 
-    private void CheckTraceVsPlotType(global::Quire.Controls.Plots.Presenter.ITraceModel traceModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void CheckTraceVsPlotType(ITraceModel traceModel)
+    {
+        ITraceModel firstTrace = _model.FirstTraceInAppearanceOrder();
+        if (firstTrace == null)
+        {
+            return;
+        }
+        if (firstTrace != traceModel)
+        {
+            if ((firstTrace.XIsDiscrete && _model.rangeAxis.Equations.Count() > 1) || (firstTrace.YIsDiscrete && _model.PrimaryResultAxis.Equations.Count() > 1))
+            {
+                throw new PlotInvalidResultException("PlotControl.Error.ShouldHaveOnlyOneLabelVector");
+            }
+            return;
+        }
+        if (firstTrace.XIsDiscrete ^ _model.rangeAxis.IsDiscrete || firstTrace.YIsDiscrete ^ _model.PrimaryResultAxis.IsDiscrete)
+        {
+            foreach (ITraceModel trace in _model.Traces)
+            {
+                if (firstTrace != trace)
+                {
+                    trace.RecalculateResultOnPlotTypeChange();
+                }
+            }
+        }
+    }
 }
 
