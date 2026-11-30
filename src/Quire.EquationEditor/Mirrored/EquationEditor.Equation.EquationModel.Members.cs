@@ -1596,4 +1596,134 @@ public partial class EquationModel
         }
         return false;
     }
+
+    private partial class d_
+    {
+        [MirrorName("a")]
+        private EquationModel a_;
+
+        private b_ b;
+
+        private TypeoverState c;
+
+        private NavigatorState d;
+
+        private readonly IMemento e;
+
+        [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+        public d_(EquationModel model)
+        {
+            a_ = model;
+            b = a_.o;
+            c = a_.p;
+            d = a_.q;
+            e = a_.g__.d();
+        }
+
+        [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+        public void a()
+        {
+            a_.o = b;
+            a_.p = c;
+            a_.q = d;
+            a_.g__.a(e);
+        }
+    }
+
+    private sealed partial class l_
+    {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        [MirrorName("b")]
+        public CompoundCommand b_;
+
+        public bool c;
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls non-virtual EquationModel members with call on the closure model field; Roslyn emits callvirt")]
+        internal bool b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        internal void a()
+        {
+            b_.Undo();
+            if (a_.EquationChanged != null)
+            {
+                a_.EquationChanged(obj: true);
+            }
+        }
+    }
+
+    private sealed partial class af_
+    {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public int b;
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls non-virtual EquationModel members with call on the closure model field; Roslyn emits callvirt")]
+        internal bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    }
+
+    private sealed partial class ai_
+    {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        public MathNode b;
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls non-virtual EquationModel members with call on the closure model field; Roslyn emits callvirt")]
+        internal void a(string propertyName, object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    }
+
+    public void Clear(bool attachToCurrentUndo)
+    {
+        l_ closure = new l_();
+        closure.a_ = this;
+        closure.c = attachToCurrentUndo;
+        if (!IsEvaluatable)
+        {
+            return;
+        }
+        closure.b_ = new CompoundCommand();
+        DelegateFunction0<bool> clear = closure.b;
+        Delegate0 undo = closure.a;
+        if (closure.c)
+        {
+            clear();
+        }
+        else
+        {
+            CommandBuffer.Execute("clear", clear, undo);
+        }
+    }
+
+    private DelegateFunction0<bool> a(int historyIndex)
+    {
+        af_ closure = new af_();
+        closure.a_ = this;
+        closure.b = historyIndex;
+        return closure.a;
+    }
+
+    public void RestoreFromHistory(int historyIndex)
+    {
+        e_ command = new e_(this, a(historyIndex), "RestoreFromHistory");
+        command.a(true);
+        command.a();
+    }
+
+    public void HookupMatrixFormatChanged(MathNode matrix)
+    {
+        ai_ closure = new ai_();
+        closure.a_ = this;
+        closure.b = matrix;
+        if ((closure.b.DescriptorName != "MATRIX" && closure.b.DescriptorName != "ScriptableControl") || closure.b.IsInNumericPartOfEvaluationResult)
+        {
+            return;
+        }
+        ((MatrixNodeInfo)closure.b.NodeInfo).MatrixFormat.FormatChanged += closure.a;
+    }
 }
