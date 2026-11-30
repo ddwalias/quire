@@ -4928,4 +4928,12 @@ internal partial class RemoveItemCommand
             }
         }
     }
+
+    private partial class MoveItemsCommandWithSideEffects
+    {
+        public MoveItemsCommandWithSideEffects(IWorksheetViewModel viewModel, Vector offset, IEnumerable<IWhiteboardItem> itemsToMove)
+            : base(viewModel, offset, itemsToMove)
+        {
+        }
+    }
 }

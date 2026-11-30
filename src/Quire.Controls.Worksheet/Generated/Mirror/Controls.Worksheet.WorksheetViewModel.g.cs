@@ -193,8 +193,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+MoveItemsCommandWithSideEffects, Ptc.Controls.Worksheet")]
     private partial class MoveItemsCommandWithSideEffects : global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand, global::Quire.Undo.IUndoableCommandWithSideEffects, global::Quire.Undo.IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        public MoveItemsCommandWithSideEffects(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel, global::System.Windows.Vector offset, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemsToMove) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Windows.Vector>)) { }
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+IAffectsPagebreaksCommand, Ptc.Controls.Worksheet")]
