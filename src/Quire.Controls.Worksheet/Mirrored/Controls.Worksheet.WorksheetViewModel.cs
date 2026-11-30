@@ -4891,6 +4891,44 @@ internal partial class RemoveItemCommand
         }
     }
 
+    internal partial class RemoveAnnotationCommand
+    {
+        private readonly global::System.Collections.Generic.Dictionary<global::System.Windows.UIElement, global::Quire.Controls.Core.Serialization.AnnotationTypeList> _annotationsRemoved = new();
+
+        internal RemoveAnnotationCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel)
+            : base(viewModel, "Remove Annotations")
+        {
+            global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> source = new global::Quire.Controls.Worksheet.IWorksheetSection[3]
+            {
+                viewModel.Header,
+                viewModel.Footer,
+                viewModel.WorksheetContent
+            }.SelectMany(section => section.WhiteboardItems);
+
+            source.OfType<global::System.Windows.UIElement>()
+                .Where(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.HasConversionAnnotations)
+                .Concat(source.OfType<global::Quire.Controls.Core.Serialization.IHasRegionsWithConverterAnnotations>()
+                    .SelectMany(item => item.RegionsWithConverterAnnotations))
+                .Each(region => _annotationsRemoved.Add(region, global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.GetConversionAnnotations(region)));
+        }
+
+        public override bool Do()
+        {
+            _annotationsRemoved.Keys.Each(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.ClearConversionAnnotations);
+            return true;
+        }
+
+        public override void Undo()
+        {
+            _annotationsRemoved.Each(pair => global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.SetConversionAnnotations(pair.Key, pair.Value));
+        }
+
+        public override void Redo()
+        {
+            Do();
+        }
+    }
+
     internal partial class InsertSpaceCommand
     {
         public partial class CreationInfo

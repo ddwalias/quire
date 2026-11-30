@@ -253,16 +253,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveAnnotationCommand, Ptc.Controls.Worksheet")]
     internal partial class RemoveAnnotationCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommand, global::Quire.Undo.IUndoableCommandWithSideEffects, global::Quire.Undo.IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Collections.Generic.Dictionary<global::System.Windows.UIElement, global::Quire.Controls.Core.Serialization.AnnotationTypeList> _annotationsRemoved;
-        [global::Quire.Mirror.MirrorStub]
-        internal RemoveAnnotationCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel) : base(default(global::Quire.Controls.Worksheet.IWorksheetViewModel), default(string)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override bool Do() => base.Do();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => base.Undo();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Redo() => base.Redo();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+SeparateOverlappedItemsCommand, Ptc.Controls.Worksheet")]
