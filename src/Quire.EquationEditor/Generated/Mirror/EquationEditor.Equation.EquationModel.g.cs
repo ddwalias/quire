@@ -44,54 +44,15 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
     internal abstract partial class b_
     {
         [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        protected readonly global::Quire.EquationEditor.Equation.EquationModel a_;
-        [global::Quire.Mirror.MirrorStub]
-        protected b_(global::Quire.EquationEditor.Equation.EquationModel A_0) { }
-        [global::Quire.Mirror.MirrorStub]
         public abstract global::Quire.EquationEditor.EquationEditModeEnum e();
-        [global::Quire.Mirror.MirrorStub]
-        protected virtual global::Quire.EquationEditor.Equation.EquationModel.b_ av() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        protected global::Quire.EquationEditor.Equation.EquationModel.b_ @as() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        protected global::Quire.EquationEditor.Equation.EquationModel.b_ ar() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        protected global::Quire.EquationEditor.Equation.EquationModel.b_ aq() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         [global::Quire.Mirror.MirrorStub]
         public abstract global::Quire.EquationEditor.Tree.Navigation.NavigatorState f();
         [global::Quire.Mirror.MirrorStub]
-        public virtual global::Quire.Native.PtcEquationEditor.r a3() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        internal global::Quire.Native.PtcEquationEditor.ax al() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.Navigation.NavigatorState ag() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public void c(global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
         private void ac() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        protected global::Quire.EquationEditor.Tree.Scoping.TypeoverState ab() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        protected void a(global::Quire.EquationEditor.Tree.Scoping.TypeoverState A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        internal global::Quire.Native.PtcEquationEditor.ak aa() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public virtual global::Quire.EquationEditor.Tree.Scoping.ScopedNodes az() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public virtual global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode> bb() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         [global::Quire.Mirror.MirrorStub]
         protected abstract global::Quire.EquationEditor.Tree.MathNode g();
         [global::Quire.Mirror.MirrorStub]
-        public virtual bool a0() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
         public abstract void t();
-        [global::Quire.Mirror.MirrorStub]
-        public virtual void a1() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public virtual void h() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        public virtual void i() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         [global::Quire.Mirror.MirrorStub]
         public abstract void k(global::Quire.Direction A_0);
         [global::Quire.Mirror.MirrorStub]

@@ -1726,4 +1726,105 @@ public partial class EquationModel
         }
         ((MatrixNodeInfo)closure.b.NodeInfo).MatrixFormat.FormatChanged += closure.a;
     }
+
+    internal abstract partial class b_
+    {
+        [MirrorName("a")]
+        protected readonly EquationModel a_;
+
+        protected b_(EquationModel model)
+        {
+            a_ = model;
+        }
+
+        protected virtual b_ av()
+        {
+            return a_.o;
+        }
+
+        protected b_ @as()
+        {
+            return a_.l__;
+        }
+
+        protected b_ ar()
+        {
+            return a_.m__;
+        }
+
+        protected b_ aq()
+        {
+            return a_.n;
+        }
+
+        public virtual global::Quire.Native.PtcEquationEditor.r a3()
+        {
+            return a_.h__;
+        }
+
+        internal global::Quire.Native.PtcEquationEditor.ax al()
+        {
+            return a_.i__;
+        }
+
+        public NavigatorState ag()
+        {
+            return a_.q;
+        }
+
+        public void c(NavigatorState navigatorState)
+        {
+            a_.q = navigatorState;
+        }
+
+        protected TypeoverState ab()
+        {
+            return a_.p;
+        }
+
+        protected void a(TypeoverState typeoverState)
+        {
+            a_.p = typeoverState;
+        }
+
+        internal ak aa()
+        {
+            return a_.g__;
+        }
+
+        public virtual ScopedNodes az()
+        {
+            return new ScopedNodes(new List<IList<MathNode>>());
+        }
+
+        public virtual IList<MathNode> bb()
+        {
+            return new MathNode[0];
+        }
+
+        [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+        public virtual bool a0()
+        {
+            if (f().Current != null && f().Current.NodeInfo is IdentifierNodeInfo)
+            {
+                return !a_.ResolvedLabelOverridesIdLabel(f().Current);
+            }
+            return false;
+        }
+
+        public virtual void a1()
+        {
+            a_.o = @as();
+        }
+
+        public virtual void h()
+        {
+            a_.o = ar();
+        }
+
+        public virtual void i()
+        {
+            a_.o = aq();
+        }
+    }
 }
