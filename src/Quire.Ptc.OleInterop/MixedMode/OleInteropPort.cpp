@@ -606,8 +606,11 @@ namespace Quire::PtcOleInterop
         virtual void SetOleContainerPath(String^ containerPath)
         {
             IntPtr path = Marshal::StringToHGlobalUni(containerPath);
-            POleSite* site = _pSite;
-            site->SetOleContainerPath(static_cast<wchar_t*>(path.ToPointer()));
+            if (_pSite != nullptr)
+            {
+                POleSite* site = _pSite;
+                site->SetOleContainerPath(static_cast<wchar_t*>(path.ToPointer()));
+            }
             Marshal::FreeHGlobal(path);
             GC::KeepAlive(this);
         }
