@@ -1239,6 +1239,46 @@ public partial class EquationModel
         return true;
     }
 
+    private bool a(Direction direction)
+    {
+        ae_ closure = new ae_();
+        closure.a_ = this;
+        closure.b = direction;
+        if (t())
+        {
+            new e_(this, closure.a, "Traverse").a();
+            return true;
+        }
+        return false;
+    }
+
+    [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
+    public void CanInsertFunction(ref bool canInsertFunction)
+    {
+        canInsertFunction = !IsReadonly && o is global::Quire.Native.PtcEquationEditor.l && (q.Current.ChildCount <= 0 || q.CaretSide != Direction.Indeterminate);
+    }
+
+    public void InsertFunction(FormattedString functionName, int numberOfArguments, IdLabels? label)
+    {
+        ag_ closure = new ag_();
+        closure.a_ = this;
+        closure.b = functionName;
+        closure.c = numberOfArguments;
+        closure.d = label;
+        new e_(this, closure.a, string.Format("insert function {0}({1} arguments)", closure.b, closure.c)).a();
+    }
+
+    public void InsertFunctionWithArgs(FormattedString functionName, int numArgs, IdLabels? label, string[] args)
+    {
+        ah_ closure = new ah_();
+        closure.a_ = this;
+        closure.b = functionName;
+        closure.c = numArgs;
+        closure.d = label;
+        closure.e = args;
+        new e_(this, closure.a, string.Format("insert function {0} ({1} arguments", closure.b, closure.c)).a();
+    }
+
     private sealed partial class s_
     {
         [MirrorName("a")]
