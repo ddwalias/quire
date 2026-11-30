@@ -5,10 +5,12 @@ using System.Linq;
 using System.Windows;
 using System.Xml;
 using Quire.Calculation.Core;
+using Quire.Mirror;
 using Quire.Calculation.Core.Support;
 using Quire.Controls.Core;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Navigation;
+using Quire.EquationEditor.Tree.Parsing;
 using Quire.EquationEditor.Tree.Scoping;
 using Quire.EquationEditor.Tree.Transform;
 using Quire.EquationEditor.View;
@@ -344,10 +346,6 @@ public partial class EquationModel
     {
         RequestRestoreInsertionPoint?.Invoke(this, e);
     }
-
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad calls e::a() with callvirt on a newobj receiver")]
-    private void a(DelegateFunction0<bool> command, string name, MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Warnings lambda <.ctor>b__ ordinal binds to an unfinished closure; wait for ctor-ordinal binding")]
@@ -1009,5 +1007,254 @@ public partial class EquationModel
             return CurrentModeNavigatorState.Current.GetNearestAncestor("ScriptableControl") != null;
         }
         return true;
+    }
+
+    private void a(DelegateFunction0<bool> command, string name, MathNode node)
+    {
+        new e_(this, command, name, node).a();
+    }
+
+    public void Replace(FindReplaceQuery findReplaceQuery)
+    {
+        new e_(this, () => o.a4(findReplaceQuery), "Replace").a();
+    }
+
+    public void InsertMatrix(TableSize? matrixSize)
+    {
+        s_ closure = new s_();
+        closure.a_ = this;
+        if (!e("MATRIX"))
+        {
+            return;
+        }
+        if (!matrixSize.HasValue)
+        {
+            InsertOperator("MATRIX");
+            return;
+        }
+        closure.b_ = matrixSize.Value.Rows;
+        closure.c = matrixSize.Value.Columns;
+        new e_(this, closure.b, string.Format("insert {0}x{1} matrix", closure.b_, closure.c)).a();
+    }
+
+    public void InsertModifier(string sExpression)
+    {
+        if (sExpression.IsNullOrEmpty())
+        {
+            return;
+        }
+        MathNode modifier = SExpressionToMathNodeTransform.Default.Transform(sExpression);
+        new e_(this, () => o.ac(modifier), "insert modifier").a();
+    }
+
+    public void InsertUnitMonomial(IEnumerable<Unit> unitMonomial)
+    {
+        if (unitMonomial.IsNullOrEmpty())
+        {
+            return;
+        }
+        MathNode monomial = k__.FormatUnitMonomial(unitMonomial);
+        new e_(this, () => o.w(monomial), "insert unit monomial").a();
+    }
+
+    public void InsertRow(Direction direction)
+    {
+        new e_(this, () => o.a(direction), "insert row").a();
+    }
+
+    public void InsertColumn(Direction direction)
+    {
+        new e_(this, () => o.bg(direction), "insert matrix row").a();
+    }
+
+    public void DeleteRow()
+    {
+        new e_(this, i, "delete row").a();
+    }
+
+    public void DeleteColumn()
+    {
+        new e_(this, h, "delete matrix column").a();
+    }
+
+    public void DeleteContents(MathNode mathNode)
+    {
+        new e_(this, g, "delete matrix contents", mathNode).a();
+    }
+
+    public void ClearCells()
+    {
+        new e_(this, f, "clear matrix cells").a();
+    }
+
+    public void SplitLinearNaryLine()
+    {
+        new e_(this, e, "split linear nary line").a();
+    }
+
+    private bool s()
+    {
+        if (CurrentModeNavigatorState.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+        return CurrentModeNavigatorState.Current.GetNearestAncestor(OperatorFamily.Program) != null;
+    }
+
+    private bool r()
+    {
+        if (IsReadonly)
+        {
+            return false;
+        }
+        if (CurrentModeNavigatorState.Current == null && IsScriptableControl)
+        {
+            return false;
+        }
+        if (CurrentModeNavigatorState.Current.GetNearestAncestor("ScriptableControl") != null)
+        {
+            return false;
+        }
+        if (CurrentModeNavigatorState.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+        return CurrentModeNavigatorState.Current.GetNearestNaryAncestor() != null;
+    }
+
+    private void a(FormattedString text)
+    {
+        if (IsReadonly)
+        {
+            return;
+        }
+        new e_(this, () => o.x(text), "insert value").a();
+    }
+
+    public void InsertId(FormattedString name, IdLabels? label)
+    {
+        if (IsReadonly)
+        {
+            return;
+        }
+        new e_(this, () => o.a(name, label), "insert ID").a();
+    }
+
+    public void InsertKeyword(string sExpression)
+    {
+        if (!CanInsertKeyword())
+        {
+            return;
+        }
+        if (sExpression.IsNullOrEmpty())
+        {
+            return;
+        }
+        MathNode keyword = SExpressionToMathNodeTransform.Default.Transform(sExpression);
+        new e_(this, () => o.ab(keyword), "insert keyword").a();
+    }
+
+    public void InsertSymbolicEvaluation()
+    {
+        if (AllowExpressionsOnly)
+        {
+            return;
+        }
+        DelegateFunction0<bool> insert = c;
+        new e_(this, insert, "Insert symbolic evaluation.").a();
+    }
+
+    public void ClearContent()
+    {
+        new e_(this, b, "clear content").a();
+    }
+
+    public void SetIdLabel(IdLabels label)
+    {
+        new e_(this, () => o.@as(label), "Set ID Label").a();
+    }
+
+    public void UnsetIdLabel()
+    {
+        new e_(this, a, "Unset ID Label").a();
+    }
+
+    public double GetRealResult()
+    {
+        if (u__ != null && u__ is w realResult)
+        {
+            return realResult.Value;
+        }
+        return double.NaN;
+    }
+
+    private static MathNode b(string sExpression)
+    {
+        if (string.IsNullOrEmpty(sExpression))
+        {
+            return null;
+        }
+        try
+        {
+            using (new CommandScope(new CompoundCommand()))
+            {
+                return SExpressionToMathNodeTransform.Default.Transform(sExpression);
+            }
+        }
+        catch (InvalidSExpression)
+        {
+            return global::Quire.Native.PtcEquationEditor.r.a_.a(sExpression);
+        }
+    }
+
+    private bool d()
+    {
+        bool inserted = o.a(DefaultDescriptorTable.Default["EVALUATION"]);
+        if (inserted && RequestEvaluation != null)
+        {
+            RequestEvaluation(this);
+        }
+        return inserted;
+    }
+
+    private bool c()
+    {
+        bool inserted = o.be();
+        if (inserted && RequestEvaluation != null)
+        {
+            RequestEvaluation(this);
+        }
+        return inserted;
+    }
+
+    private bool b()
+    {
+        MathNode placeholder = h__.c();
+        MathNode.Utilities.ReplaceNode(EquationRoot, placeholder);
+        NavigatorState navigatorState = new NavigatorState(placeholder);
+        FireExpressionValueChanged(navigatorState);
+        NavigatorState = navigatorState;
+        return true;
+    }
+
+    private sealed partial class s_
+    {
+        [MirrorName("a")]
+        public EquationModel a_;
+
+        [MirrorName("b")]
+        public int b_;
+
+        public int c;
+
+        internal bool b()
+        {
+            return a_.o.v(a);
+        }
+
+        internal MathNode a()
+        {
+            return a_.h__.a(b_, c);
+        }
     }
 }

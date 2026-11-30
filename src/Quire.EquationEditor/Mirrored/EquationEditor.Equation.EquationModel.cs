@@ -658,8 +658,18 @@ public partial class EquationModel
         new e_(this, o.a7, "Cut").a();
     }
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public bool Paste() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public bool Paste()
+    {
+        try
+        {
+            Mouse.OverrideCursor = Cursors.Wait;
+            return new e_(this, o.aw, "Paste").a();
+        }
+        finally
+        {
+            Mouse.OverrideCursor = null;
+        }
+    }
 
     public void CloseParen()
     {
@@ -714,11 +724,52 @@ public partial class EquationModel
         new e_(this, () => o.y(inputControlType), "insert input control").a();
     }
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public void Delete(Direction deleteDirection) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Delete(Direction deleteDirection)
+    {
+        if (IsEmpty)
+        {
+            if (RequestRemoveEquation != null)
+            {
+                RequestRemoveEquation(deleteDirection);
+            }
+            return;
+        }
+        new e_(this, () => o.j(deleteDirection), "Delete").a();
+    }
 
-    [MirrorStub, MirrorBlocked("IL calls e::a() with callvirt on the new e instance; Roslyn emits call for a new expression")]
-    public void InsertOperator(string mathNodeName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void InsertOperator(string mathNodeName)
+    {
+        if (!DefaultDescriptorTable.Default.ContainsKey(mathNodeName))
+        {
+            KeyValuePair<string, MathNodeDescriptor> descriptor = DefaultDescriptorTable.Default.FirstOrDefault((KeyValuePair<string, MathNodeDescriptor> entry) => entry.Value.OperatorSExpName == mathNodeName);
+            if (descriptor.Key != null)
+            {
+                mathNodeName = descriptor.Key;
+            }
+        }
+        if (!e(mathNodeName))
+        {
+            return;
+        }
+        if (AllowExpressionsOnly && (mathNodeName == "DEFINITION" || mathNodeName == "GLOBAL_DEFINITION"))
+        {
+            if (CurrentOperatorMayBeReplaced)
+            {
+                PrevStepForMultiKeyOpFailed = true;
+            }
+            return;
+        }
+        if (mathNodeName == "STEPRANGE" && a(ref mathNodeName))
+        {
+            return;
+        }
+        if (mathNodeName == "SYMBOLIC_EVALUATION")
+        {
+            InsertSymbolicEvaluation();
+            return;
+        }
+        new e_(this, () => o.u(mathNodeName), "insert operator").a();
+    }
 
     partial class j_
     {
