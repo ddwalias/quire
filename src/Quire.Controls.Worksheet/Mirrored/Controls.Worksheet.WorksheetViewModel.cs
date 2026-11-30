@@ -1727,7 +1727,7 @@ public IWorksheetPageBreak CreatePageBreakControl()
 [global::Quire.Mirror.MirrorStub]
 private bool CanMoveInDirection(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-[global::Quire.Mirror.MirrorStub]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad switches one byte earlier with no offset initializer; C# definite assignment forces an initobj for Vector offset = default")]
 private void DirectionalMoveHandler(global::Quire.Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 [global::Quire.Mirror.MirrorStub]
