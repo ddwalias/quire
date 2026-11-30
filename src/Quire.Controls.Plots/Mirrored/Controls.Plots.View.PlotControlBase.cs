@@ -1717,7 +1717,7 @@ public abstract partial class PlotControlBase
         }
         set
         {
-            if (value == _deserializeMathFormat)
+            if (_deserializeMathFormat == value)
             {
                 return;
             }
@@ -1747,7 +1747,7 @@ public abstract partial class PlotControlBase
         }
         set
         {
-            if (value == _deserializeLabeledIdFormat)
+            if (_deserializeLabeledIdFormat == value)
             {
                 return;
             }
