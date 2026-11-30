@@ -7065,6 +7065,7 @@
         "Quire.Engine",
         "Quire.Engine.Utl",
         "Quire.EngutilsMgd",
+        "Quire.Mcdepman",
         "Quire.Mpl",
         "Quire.Mpl.Emit",
         "Quire.Msclr"

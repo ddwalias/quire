@@ -61,7 +61,7 @@
     <QuireEnginePath Condition="'$(QuireEnginePath)' == ''">$(QuireDependenciesOutDir)Quire.Engine.dll</QuireEnginePath>
     <QuireEngineUtlPath Condition="'$(QuireEngineUtlPath)' == ''">$(QuireDependenciesOutDir)Quire.Engine.Utl.dll</QuireEngineUtlPath>
     <QuireMsclrPath Condition="'$(QuireMsclrPath)' == ''">$(QuireDependenciesOutDir)Quire.Msclr.dll</QuireMsclrPath>
-    <QuireMcdPath Condition="'$(QuireMcdPath)' == ''">$(QuireDependenciesOutDir)Quire.Mcd.dll</QuireMcdPath>
+    <QuireMcdepmanPath Condition="'$(QuireMcdepmanPath)' == ''">$(QuireDependenciesOutDir)Quire.Mcdepman.dll</QuireMcdepmanPath>
     <QuireEngutilsMgdPath Condition="'$(QuireEngutilsMgdPath)' == ''">$(QuireDependenciesOutDir)Quire.EngutilsMgd.dll</QuireEngutilsMgdPath>
     <QuireMplPath Condition="'$(QuireMplPath)' == ''">$(QuireDependenciesOutDir)Quire.Mpl.dll</QuireMplPath>
     <QuireMplEmitPath Condition="'$(QuireMplEmitPath)' == ''">$(QuireDependenciesOutDir)Quire.Mpl.Emit.dll</QuireMplEmitPath>
@@ -74,7 +74,7 @@
   </Target>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <ForcedUsingFiles>$(QuireMirrorPath);$(QuireEngineUtlPath);$(QuireEnginePath);$(QuireMsclrPath);$(QuireMcdPath);$(QuireEngutilsMgdPath);$(QuireMplPath);$(QuireMplEmitPath);%(ForcedUsingFiles)</ForcedUsingFiles>
+      <ForcedUsingFiles>$(QuireMirrorPath);$(QuireEngineUtlPath);$(QuireEnginePath);$(QuireMsclrPath);$(QuireMcdepmanPath);$(QuireEngutilsMgdPath);$(QuireMplPath);$(QuireMplEmitPath);%(ForcedUsingFiles)</ForcedUsingFiles>
     </ClCompile>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
