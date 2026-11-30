@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dc="clr-namespace:Quire.DevComponents.WpfDock">
+  <Style x:Key="{x:Type dc:DockWindowInfo}" TargetType="{x:Type dc:DockWindowInfo}">
+    <Style.Setters>
+      <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+      <Setter Property="Border.BorderThickness" Value="1" />
+      <Setter Property="Border.BorderBrush" Value="#00FFFFFF" />
+      <Setter Property="Control.Padding" Value="1" />
+      <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type dc:DockWindowInfo}">
+            <Border Background="{TemplateBinding Panel.Background}" BorderBrush="{TemplateBinding Border.BorderBrush}" BorderThickness="{TemplateBinding Border.BorderThickness}" SnapsToDevicePixels="True">
+              <Border.Child>
+                <DockPanel LastChildFill="True" Margin="{TemplateBinding Control.Padding}">
+                  <DockPanel.Children>
+                    <ContentPresenter Name="TabImage" ContentSource="Image" Margin="1" DockPanel.Dock="Left" VerticalAlignment="Center" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Content="{TemplateBinding dc:DockWindowInfo.Image}" />
+                    <ContentPresenter Name="PART_HeaderContentHost" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="Center" Content="{TemplateBinding dc:DockWindowInfo.Header}">
+                      <ContentPresenter.ContentTemplate>
+                        <DataTemplate>
+                          <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding}" />
+                        </DataTemplate>
+                      </ContentPresenter.ContentTemplate>
+                    </ContentPresenter>
+                  </DockPanel.Children>
+                </DockPanel>
+              </Border.Child>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="dc:DockWindowInfo.IsSelected" Value="True">
+                <Trigger.Setters>
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:DockSite, ResourceId={x:Static dc:DockColors.DockWindowInfoBackground}}}" Property="Panel.Background" />
+                  <Setter Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly=dc:DockSite, ResourceId={x:Static dc:DockColors.DockWindowInfoBorder}}}" Property="Border.BorderBrush" />
+                </Trigger.Setters>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style.Setters>
+  </Style>
+</ResourceDictionary>
