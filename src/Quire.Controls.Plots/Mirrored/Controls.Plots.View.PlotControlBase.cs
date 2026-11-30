@@ -98,22 +98,20 @@ public abstract partial class PlotControlBase
         List<IFindRestrictor> list = new List<IFindRestrictor>();
         if (findInMath)
         {
-            list.AddRange(
-                (from equation in BuildEquationList()
+            list.AddRange(((IEnumerable<IFindRestrictor>)(from equation in BuildEquationList()
                  select WhiteboardItemSearchRestrictor.CreateFindRestrictor(equation, this) into restrictor
                  where restrictor != null
-                 select restrictor).ToList());
+                 select restrictor)).ToList());
         }
         if (findInText)
         {
             List<RichTextTitle> labels = BuildLabelsList();
             if (labels != null)
             {
-                list.AddRange(
-                    (from text in labels
+                list.AddRange(((IEnumerable<IFindRestrictor>)(from text in labels
                      select WhiteboardItemSearchRestrictor.CreateFindRestrictor(text, this) into restrictor
                      where restrictor != null
-                     select restrictor).ToList());
+                     select restrictor)).ToList());
             }
         }
         return SortRegionsByLocation(list);
@@ -646,13 +644,9 @@ public abstract partial class PlotControlBase
 
     private void HandleGotFocus(object sender, RoutedEventArgs e)
     {
-        if (e.Handled)
+        if (e.Handled && (CanBlockFocusUtils.TryFindICanBlockFocusAncestorUntilGivenAncestorIsReached(e, this)?.BlockFocus ?? false))
         {
-            ICanBlockFocus canBlockFocus = CanBlockFocusUtils.TryFindICanBlockFocusAncestorUntilGivenAncestorIsReached(e, this);
-            if (canBlockFocus != null && canBlockFocus.BlockFocus)
-            {
-                return;
-            }
+            return;
         }
         HandleGotFocusOverride(e.OriginalSource as DependencyObject);
         OnGotFocusEvent(this);
@@ -809,7 +803,11 @@ public abstract partial class PlotControlBase
         get
         {
             ICalculationErrorOwner errorOwner = WpfUtils.GetFocusedAncestorOfTypeElement<EquationControl>(this);
-            return errorOwner?.CurrentError;
+            if (errorOwner != null)
+            {
+                return errorOwner.CurrentError;
+            }
+            return null;
         }
     }
 
@@ -1426,18 +1424,7 @@ public abstract partial class PlotControlBase
         {
             string errorCode = error.ErrorCode;
             result = Resources[errorCode] as string;
-            string text;
-            if (!string.IsNullOrEmpty(result))
-            {
-                string format = result;
-                object[] array = error.ErrorMessageArguments.ToArray();
-                text = string.Format(format, (ReadOnlySpan<object>)array);
-            }
-            else
-            {
-                text = error.ResourceString;
-            }
-            result = text;
+            result = string.IsNullOrEmpty(result) ? error.ResourceString : string.Format(result, (ReadOnlySpan<object>)error.ErrorMessageArguments.ToArray());
         }
         return result;
     }
@@ -1605,7 +1592,11 @@ public abstract partial class PlotControlBase
 
     private void HandleApplyTextStyleCommand(object sender, ExecutedRoutedEventArgs e)
     {
-        if (!_isExecutingApplyTextStyleCommand && ActiveRichTextTitle != null)
+        if (_isExecutingApplyTextStyleCommand)
+        {
+            return;
+        }
+        if (ActiveRichTextTitle != null)
         {
             try
             {
@@ -1726,14 +1717,15 @@ public abstract partial class PlotControlBase
         }
         set
         {
-            if (_deserializeMathFormat != value)
+            if (value == _deserializeMathFormat)
             {
-                _deserializeMathFormat = value;
-                GetPlotEquations().Each(equation =>
-                {
-                    equation.DeserializeMathFormat = value;
-                });
+                return;
             }
+            _deserializeMathFormat = value;
+            GetPlotEquations().Each(equation =>
+            {
+                equation.DeserializeMathFormat = value;
+            });
         }
     }
 
@@ -1755,14 +1747,15 @@ public abstract partial class PlotControlBase
         }
         set
         {
-            if (_deserializeLabeledIdFormat != value)
+            if (value == _deserializeLabeledIdFormat)
             {
-                _deserializeLabeledIdFormat = value;
-                GetPlotEquations().Each(equation =>
-                {
-                    equation.DeserializeLabeledIdFormat = value;
-                });
+                return;
             }
+            _deserializeLabeledIdFormat = value;
+            GetPlotEquations().Each(equation =>
+            {
+                equation.DeserializeLabeledIdFormat = value;
+            });
         }
     }
 
@@ -1776,14 +1769,15 @@ public abstract partial class PlotControlBase
         }
         set
         {
-            if (value != _inCustomInitialization)
+            if (value == _inCustomInitialization)
             {
-                _inCustomInitialization = value;
-                GetPlotEquations().Each(equation =>
-                {
-                    equation.InCustomInitialization = value;
-                });
+                return;
             }
+            _inCustomInitialization = value;
+            GetPlotEquations().Each(equation =>
+            {
+                equation.InCustomInitialization = value;
+            });
         }
     }
 
