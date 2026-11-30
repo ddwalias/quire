@@ -174,7 +174,7 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
                     break;
                 case OperandType.InlineField:
                     var fieldToken = MetadataTokens.EntityHandle(il.ReadInt32());
-                    operand = $"{Field(fieldToken, handle)} : {Render(FieldType(fieldToken))}{InitialData(fieldToken)}";
+                    operand = FieldOperand(fieldToken, handle);
                     fields.Add($"{code.Name} {operand}");
                     break;
                 case OperandType.InlineType:
@@ -182,7 +182,7 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
                     var token = MetadataTokens.EntityHandle(il.ReadInt32());
                     if (code == OpCodes.Ldtoken && IsField(token))
                     {
-                        operand = $"{Field(token, handle)} : {Render(FieldType(token))}{InitialData(token)}";
+                        operand = FieldOperand(token, handle);
                         fields.Add($"ldtoken {operand}");
                     }
                     else if (code == OpCodes.Ldtoken && token.Kind is HandleKind.MethodDefinition or HandleKind.MemberReference or HandleKind.MethodSpecification)
@@ -392,6 +392,27 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
     private static string InlineArrayHelper(string call) => System.Text.RegularExpressions.Regex.Replace(call,
         @"^\[[^\]]*\](?:<PrivateImplementationDetails>|[^:<>.\[\]]+)::(?:InlineArrayElementRef|a)`2\(!!0&,System\.Int32\)->!!1&$|^\[[^\]]*\](?:<PrivateImplementationDetails>|[^:<>.\[\]]+)::(?:InlineArrayAsReadOnlySpan|b)`2\(!!0&,System\.Int32\)->System\.ReadOnlySpan`1<!!1>$",
         m => m.Value.Contains("ReadOnlySpan") ? "<inline-array-helper>::AsReadOnlySpan`2(!!0&,System.Int32)->System.ReadOnlySpan`1<!!1>" : "<inline-array-helper>::ElementRef`2(!!0&,System.Int32)->!!1&");
+
+    /// <summary>A field operand with its type and initial data. A static array's data field (what Roslyn's
+    /// <c>RuntimeHelpers.InitializeArray</c> and span initialisers load) sits in the module's own top-level
+    /// <c>&lt;PrivateImplementationDetails&gt;</c> under a name that is the data's hash, typed by a size struct nested in
+    /// that holder; an obfuscator renames the holder, the field and the struct. The bytes (their hash) are the
+    /// identity, so such a field reads as the data alone.</summary>
+    private string FieldOperand(EntityHandle token, MethodDefinitionHandle handle)
+    {
+        if (token.Kind == HandleKind.FieldDefinition && InitialData(token) is { Length: > 0 } data)
+        {
+            var field = md.GetFieldDefinition((FieldDefinitionHandle)token);
+            var holder = field.GetDeclaringType();
+            var blob = md.GetBlobReader(field.Signature);
+            blob.ReadSignatureHeader();
+            if (md.GetTypeDefinition(holder).GetDeclaringType().IsNil && blob.ReadSignatureTypeCode() == SignatureTypeCode.TypeHandle
+                && blob.ReadTypeHandle() is { Kind: HandleKind.TypeDefinition } type
+                && md.GetTypeDefinition((TypeDefinitionHandle)type).GetDeclaringType() == holder)
+                return "<static-data>" + data;
+        }
+        return $"{Field(token, handle)} : {Render(FieldType(token))}{InitialData(token)}";
+    }
 
     private string Method(EntityHandle handle)
     {

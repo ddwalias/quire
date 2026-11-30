@@ -14,10 +14,4 @@ public partial class SExpressionUtility
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("a")]
     private static readonly char[] a_;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Text.RegularExpressions.Regex b;
-    [global::Quire.Mirror.MirrorStub]
-    public static string EscapeIdValue(string str) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static string CleanWhitespace(string unclean) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
