@@ -39,8 +39,6 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
         internal readonly global::System.Collections.Generic.List<global::Quire.EquationEditor.Tree.MathNode> a___;
         [global::Quire.Mirror.MirrorStub]
         internal global::Quire.EquationEditor.Tree.MathNode b;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a(global::Quire.EquationEditor.Tree.MathNode A_0, int A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.MathNode+a+a, Ptc.EquationEditor")]
         private sealed partial class a__
@@ -153,10 +151,7 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("f")]
         private global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode> f_;
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.IDisposable.Dispose() { }
-        [global::Quire.Mirror.MirrorStub]
-        bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.MathNode+h, Ptc.EquationEditor")]
@@ -179,10 +174,7 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("f")]
         private global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode> f_;
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.IDisposable.Dispose() { }
-        [global::Quire.Mirror.MirrorStub]
-        bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
         [global::Quire.Mirror.MirrorStub]
         global::Quire.EquationEditor.Tree.MathNode global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode>.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     }
@@ -207,9 +199,6 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("f")]
         private global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode> f_;
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.IDisposable.Dispose() { }
-        [global::Quire.Mirror.MirrorStub]
-        bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     }
 }

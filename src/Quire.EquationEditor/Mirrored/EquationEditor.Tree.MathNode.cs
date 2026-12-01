@@ -1705,7 +1705,7 @@ public partial class MathNode
             }
 
             [MirrorStub]
-            [MirrorBlocked("IL calls a(int) on captured collection field c; Roslyn emits callvirt even when the receiver is copied to a local")]
+            [MirrorBlocked("Mathcad calls a(int) on captured collection field c, while Roslyn emits callvirt for this reference receiver; see docs/mirror/work/equationeditor-callvirt-finding.md and docs/mirror/work/dotfuscator-evidence.md")]
             internal void a() => throw MirrorStub.NotImplemented();
             [MirrorVerified("Release IL")]
             public a__() { }
@@ -1808,6 +1808,10 @@ public partial class MathNode
 {
     private sealed partial class a_
     {
+        [MirrorStub]
+        [MirrorBlocked("Mathcad stores the creator-bound a__ closure in a local before its first field assignment; Release Roslyn keeps the closure on the evaluation stack with dup, and no source-only form found here reproduces the local spill (first IL difference #1)")]
+        internal void a(MathNode node, int index) => throw MirrorStub.NotImplemented();
+
         public a_(MathNode parent, params MathNode[] children)
         {
             b = parent;
@@ -2410,6 +2414,43 @@ public partial class MathNode
 
     private sealed partial class g_
     {
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls MathNode.get_Children on captured field d with call; Roslyn emits callvirt for the reference receiver; see docs/mirror/work/equationeditor-callvirt-finding.md and docs/mirror/work/dotfuscator-evidence.md")]
+        bool System.Collections.IEnumerator.MoveNext() => throw MirrorStub.NotImplemented();
+
+        void System.IDisposable.Dispose()
+        {
+            int state = a_;
+            if (unchecked((uint)(state - -4)) <= 1u || state == 2)
+            {
+                try
+                {
+                    if (state != -4 && state != 2)
+                    {
+                        // The IL leaves past the inner finally for states other than -4 and 2.
+                        goto Clear; // lint-ok: Mathcad leaves past the inner finally for intermediate states.
+                    }
+
+                    try
+                    {
+                    }
+                    finally
+                    {
+                        a();
+                    }
+                }
+                finally
+                {
+                    b();
+                }
+            }
+
+        Clear: // lint-ok: Mathcad resets the iterator after both cleanup finally blocks.
+            e = null;
+            f_ = null;
+            a_ = -2;
+        }
+
         [System.Diagnostics.DebuggerHidden]
         public g_(int state)
         {
@@ -2484,6 +2525,43 @@ public partial class MathNode
 
     private sealed partial class h_
     {
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls MathNode.get_Children on captured field d with call; Roslyn emits callvirt for the reference receiver; see docs/mirror/work/equationeditor-callvirt-finding.md and docs/mirror/work/dotfuscator-evidence.md")]
+        bool System.Collections.IEnumerator.MoveNext() => throw MirrorStub.NotImplemented();
+
+        void System.IDisposable.Dispose()
+        {
+            int state = a_;
+            if (unchecked((uint)(state - -4)) <= 1u || state == 2)
+            {
+                try
+                {
+                    if (state != -4 && state != 2)
+                    {
+                        // The IL leaves past the inner finally for states other than -4 and 2.
+                        goto Clear; // lint-ok: Mathcad leaves past the inner finally for intermediate states.
+                    }
+
+                    try
+                    {
+                    }
+                    finally
+                    {
+                        a();
+                    }
+                }
+                finally
+                {
+                    b();
+                }
+            }
+
+        Clear: // lint-ok: Mathcad resets the iterator after both cleanup finally blocks.
+            e = null;
+            f_ = null;
+            a_ = -2;
+        }
+
         [System.Diagnostics.DebuggerHidden]
         public h_(int state)
         {
@@ -2555,6 +2633,43 @@ public partial class MathNode
 
     private sealed partial class i_
     {
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls MathNode.get_Children on captured field d with call; Roslyn emits callvirt for this reference receiver; see docs/mirror/work/equationeditor-callvirt-finding.md and docs/mirror/work/dotfuscator-evidence.md")]
+        bool System.Collections.IEnumerator.MoveNext() => throw MirrorStub.NotImplemented();
+
+        void System.IDisposable.Dispose()
+        {
+            int state = a_;
+            if (unchecked((uint)(state - -4)) <= 1u || state == 2)
+            {
+                try
+                {
+                    if (state != -4 && state != 2)
+                    {
+                        // The IL leaves past the inner finally for states other than -4 and 2.
+                        goto Clear; // lint-ok: Mathcad leaves past the inner finally for intermediate states.
+                    }
+
+                    try
+                    {
+                    }
+                    finally
+                    {
+                        a();
+                    }
+                }
+                finally
+                {
+                    b();
+                }
+            }
+
+        Clear: // lint-ok: Mathcad resets the iterator after both cleanup finally blocks.
+            e = null;
+            f_ = null;
+            a_ = -2;
+        }
+
         [System.Diagnostics.DebuggerHidden]
         public i_(int state)
         {

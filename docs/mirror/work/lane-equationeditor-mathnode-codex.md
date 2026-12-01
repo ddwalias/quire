@@ -33,7 +33,16 @@
 - `MathNode+a_+a__::a()`: the Mathcad call to `MathNode+a::a(int32)` uses the captured `c` field receiver; the Quire method is non-virtual, but Roslyn emits `callvirt` for that field receiver.
 - `MathNode+h_::System.Collections.Generic.IEnumerator<MathNode>.get_Current()`: MethodAudit reports exactly: no Mathcad counterpart: Ptc.EquationEditor Ptc.EquationEditor.Tree.MathNode+h has no member named System.Collections.Generic.IEnumerator`1<Ptc.EquationEditor.Tree.MathNode>.get_Current.
 
-The generated declarations for the remaining blocked members were replaced by handwritten `[MirrorStub]` / `[MirrorBlocked]` placeholders so MirrorGen will preserve the explicit blockers. Other unfinished MathNode members remain generated stubs.
+Generated declarations for blocked members are replaced by handwritten `[MirrorStub]` / `[MirrorBlocked]` placeholders so MirrorGen will preserve the explicit blockers.
+
+## Parked MathNode members
+
+- `MathNode+a_+a__::a()`: Mathcad calls `a(int)` through captured collection field `c`; Roslyn emits `callvirt` for that class reference. See `equationeditor-callvirt-finding.md` and `dotfuscator-evidence.md`.
+- `MathNode+a_::a(MathNode, int)`: Mathcad spills its creator-bound `a__` closure to a local before assigning fields, while Release Roslyn keeps the closure on the evaluation stack with `dup`; first IL difference is instruction #1. No source form found reproduced the local spill.
+- `MathNode+g_::MoveNext`, `MathNode+h_::MoveNext`, and `MathNode+i_::MoveNext`: each Mathcad body calls `MathNode.get_Children` through captured root field `d` with `call`; Roslyn emits `callvirt` for that class reference. The corresponding original IL call sites are at lines 3076, 3482, and 3928 of the cached MathNode IL listing; see the two callvirt evidence documents above.
+- `MathNode+h_::IEnumerator<MathNode>.get_Current()`: product-only member with no Mathcad counterpart, as reported by MethodAudit.
+
+`TreeList`, `HasNonLabeledIdDescendants`, and `IsNonLabeledId` remain product-only and unchanged.
 
 ## Current batch: identifier validation helpers
 
@@ -63,3 +72,11 @@ The generated declarations for the remaining blocked members were replaced by ha
 - Implemented `IEnumerable.GetEnumerator()` for `g_`, `h_`, and `i_`, removing only those three generated stubs. Each calls a same-class `h()` factory directly so Roslyn emits Mathcad's `call` opcode; casting to `IEnumerable<MathNode>` emitted a mismatching `callvirt`.
 - Release IL report: `.mirror-cache/release-il-360cc53f7cbc/release-il.json` — PASS, 3,215 checked; all three selected accessors matched.
 - The separate `g_`, `h_`, and `i_` `MoveNext` methods remain generated stubs for a follow-up batch; `h_::IEnumerator<MathNode>.Current` remains product-only as directed.
+
+## Current batch: iterator cleanup and remaining MathNode stubs
+
+- Rebased on `origin/main` at `03d930eb7` before this batch.
+- Implemented `g_`, `h_`, and `i_` `IDisposable.Dispose`; all three match Release IL. Their nested-finally shape includes a labeled leave because Mathcad bypasses the inner cleanup for intermediate states.
+- Parked `g_`, `h_`, and `i_` `IEnumerator.MoveNext`: Mathcad calls `MathNode.get_Children` through captured root field `d`, while Roslyn emits `callvirt` for the class reference. The exact call sites are at cached IL lines 3076, 3482, and 3928; evidence is in `equationeditor-callvirt-finding.md` and `dotfuscator-evidence.md`.
+- Tried `MathNode+a_::a(MathNode, int)`, but Release IL still differs at instruction #1: Roslyn retains the creator-bound `a__` closure on the evaluation stack with `dup`, while Mathcad spills it to a local. It remains an explicit `[MirrorStub]` / `[MirrorBlocked]` placeholder; its generated stub declaration was removed.
+- Lint passed. Release IL report: `.mirror-cache/release-il-2b5c632c65b3/release-il.json` — PASS, 3,218 checked; the implemented Dispose methods and all previously exact MathNode members match.
