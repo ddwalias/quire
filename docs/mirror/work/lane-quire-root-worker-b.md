@@ -41,3 +41,8 @@
 - `AutomationSpiritInputs` and `AutomationSpiritOutputs`: explicit `IMathcadPrimeInputs`/`IMathcadPrimeOutputs` `Count` and `GetAliasByIndex` moved to the hand-written partials; their four generated stub lines are removed from the `.g.cs` files in the same change.
 - Release IL: PASS (`--project Quire`), 3270 checked, 0 failures.
 - Remaining open stubs (`openstubs.py`): `SpiritMainWindow.Ordered.cs` (15), `App.g.cs` (11), `AutomationSpiritInputsOutputsStates` (6), `IClassFactory`/`IClassFactory2` (7), the License view-model constants and fields (6), `AutomationSpiritSetValueResults` (3), `AutomationSpiritValuesSetter` (2), `AutomationSpiritMatrix` (2), the `CMathcadPrimeWorksheets` Item/DoGetOpenItemByIndex in both EngNote variants (4), the `CMathcadPrimeWorksheetReadonlyOptions` constructors (3), class-factory constructors (4), and a few XAML/field items.
+
+## Batch 7 — Automation spirit families
+
+- `AutomationSpiritSetValueResults` (`Count`, `GetResultByIndex`, `GetResultByAlias`), `AutomationSpiritValuesSetter` (`SetValues`, `DoSetValues`), `AutomationSpiritMatrix` (`SetMatrixElement`, `GetMatrixElement`), `AutomationSpiritInputsOutputsStates` (six scalar-state members): bodies from the EngNote template partials, explicit interface names mapped to `global::Quire.Automation`; stub lines removed from the `.g.cs` files in the same change.
+- Release IL: PASS (`--project Quire`), 3285 checked, 0 failures.

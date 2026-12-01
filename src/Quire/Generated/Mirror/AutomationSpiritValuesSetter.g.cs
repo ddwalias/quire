@@ -11,8 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.AutomationSpiritValuesSetter, MathcadPrime")]
 public partial class AutomationSpiritValuesSetter : global::Quire.Automation.IMathcadPrimeValuesSetter
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Automation.IMathcadPrimeSetValueResults SetValues(int secondsArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Core.IORegions.ISetValueResults DoSetValues(int seconds) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

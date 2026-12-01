@@ -1,4 +1,6 @@
 using System.Linq;
+using Quire.Controls.Core.IORegions;
+
 namespace Quire;
 
 public partial class AutomationSpiritInputsOutputsStates
@@ -71,5 +73,107 @@ public partial class AutomationSpiritInputsOutputsStates
         }
 
         return _outputAliasToItemStatesMap[alias];
+    }
+
+    public int ScalarInputsCount
+    {
+        get
+        {
+            try
+            {
+                return (_itemsWithStates != null && _itemsWithStates.InputItems != null) ? _itemsWithStates.InputItems.Count : 0;
+            }
+            catch
+            {
+            }
+
+            return 0;
+        }
+    }
+
+    public int ScalarOutputsCount
+    {
+        get
+        {
+            try
+            {
+                return (_itemsWithStates != null && _itemsWithStates.OutputItems != null) ? _itemsWithStates.OutputItems.Count : 0;
+            }
+            catch
+            {
+            }
+
+            return 0;
+        }
+    }
+
+    public int GetInputScalarStateByIndex(int indexArg, out string aliasArg, out double valueArg, out string unitsArg)
+    {
+        IOManagerErrorCode result;
+        try
+        {
+            result = GetInputItem(indexArg, out aliasArg).GetScalarState(out valueArg, out unitsArg);
+        }
+        catch
+        {
+            result = IOManagerErrorCode.UnknownError;
+            aliasArg = null;
+            valueArg = double.NaN;
+            unitsArg = null;
+        }
+
+        return (int)result;
+    }
+
+    public int GetOutputScalarStateByIndex(int indexArg, out string aliasArg, out double valueArg, out string unitsArg)
+    {
+        IOManagerErrorCode result;
+        try
+        {
+            result = GetOutputItem(indexArg, out aliasArg).GetScalarState(out valueArg, out unitsArg);
+        }
+        catch
+        {
+            result = IOManagerErrorCode.UnknownError;
+            aliasArg = null;
+            valueArg = double.NaN;
+            unitsArg = null;
+        }
+
+        return (int)result;
+    }
+
+    public int GetInputScalarStateByAlias(string aliasArg, out double valueArg, out string unitsArg)
+    {
+        IOManagerErrorCode result;
+        try
+        {
+            result = GetInputItem(aliasArg).GetScalarState(out valueArg, out unitsArg);
+        }
+        catch
+        {
+            result = IOManagerErrorCode.UnknownError;
+            valueArg = double.NaN;
+            unitsArg = null;
+        }
+
+        return (int)result;
+    }
+
+    public int GetOutputScalarStateByAlias(string aliasArg, out double valueArg, out string unitsArg)
+    {
+        IOManagerErrorCode result;
+        try
+        {
+            result = GetOutputItem(aliasArg).GetScalarState(out valueArg, out unitsArg);
+        }
+        catch
+        {
+            result = IOManagerErrorCode.UnknownError;
+            valueArg = double.NaN;
+            unitsArg = null;
+        }
+
+        return (int)result;
     }
 }

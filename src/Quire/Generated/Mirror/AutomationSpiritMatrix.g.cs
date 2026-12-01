@@ -11,8 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.AutomationSpiritMatrix, MathcadPrime")]
 public partial class AutomationSpiritMatrix : global::Quire.Automation.IMathcadPrimeMatrix
 {
-    [global::Quire.Mirror.MirrorStub]
-    public int SetMatrixElement(int rowIndexArg, int columnIndexArg, double valueArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public int GetMatrixElement(int rowIndexArg, int columnIndexArg, out double valueArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
