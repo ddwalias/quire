@@ -117,3 +117,13 @@
   - `ToggleAxisTitleVisibilityCanExecute`: the body with the Mathcad `(… ) ? true : false` branch and the `(uint)(titleType - 1) <= 1u` range test still differs in instruction count (Quire 51, Mathcad 56). The IL diff tool printed no output for this member.
 - Release IL: Quire.Controls.Plots PASS (4833 checked, 0 failures) (`.mirror-cache/release-il-fe9107430f6b/release-il.json`).
 - Remaining PlotControl placeholder stubs: 55 lines containing NotImplemented in the hand-written file (includes parked members).
+
+## Batch 15 — PlotControl min-gap handlers and text propagators (3 exact, 1 parked)
+
+- Exact: `XMinGapPropertyChanged`, `YMinGapPropertyChanged`, `PropagateTextStyleChangedHandler`. The last one needed its legend block as a positive `if (_plotLegend != null) { … }`; the early `if (_plotLegend == null) return;` put a branch on the wrong side.
+- Parked: `PropagateInitialTextFormat` (`[MirrorStub, MirrorBlocked]`). Three source shapes failed, each with the same first difference: Mathcad calls `PlotTitle.get_Title` (and `RichTextTitle.ApplyInitialTextFormat`) with `call`, Roslyn emits `callvirt`.
+  1. `_plotTitle?.Title?.ApplyInitialTextFormat(…)` (null-conditional chain): first diff at #13, the Apply call.
+  2. `if (_plotTitle != null && _plotTitle.Title != null) { … }` (explicit checks): first diff at #2, `get_Title`.
+  3. `if (_plotTitle is { Title: { } plotTitle }) { plotTitle.ApplyInitialTextFormat(…); }` (pattern binding): first diff at #2, `get_Title`.
+- Release IL: Quire.Controls.Plots PASS (4842 checked, 0 failures) (`.mirror-cache/release-il-1b71233ba920/release-il.json`).
+- Remaining PlotControl placeholder stubs: 52 lines containing NotImplemented in the hand-written file (includes parked members).

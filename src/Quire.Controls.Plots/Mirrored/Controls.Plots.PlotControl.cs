@@ -1499,9 +1499,21 @@ public partial class PlotControl
 
     public static readonly global::System.Windows.DependencyProperty PlotYMinGapProperty;
 
-    private void XMinGapPropertyChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void XMinGapPropertyChanged(object sender, DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs)
+    {
+        if (sender is IPlotTrace)
+        {
+            PlotXMinGap = Traces.Where(trace => trace.Type == ((IPlotTrace)sender).Type).Min(trace => trace.XMinGap);
+        }
+    }
 
-    private void YMinGapPropertyChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void YMinGapPropertyChanged(object sender, DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs)
+    {
+        if (sender is IPlotTrace)
+        {
+            PlotYMinGap = Traces.Where(trace => trace.Type == ((IPlotTrace)sender).Type).Min(trace => trace.YMinGap);
+        }
+    }
 
     private static void SnapToGridChanged(global::System.Windows.DependencyObject obj, global::System.Windows.DependencyPropertyChangedEventArgs args) {
 		((PlotControl)(object)obj).UpdatePlaceholders();
@@ -2463,8 +2475,40 @@ public partial class PlotControl
 
     public override bool InCustomInitialization { get => base.InCustomInitialization; set => base.InCustomInitialization = value; }
 
-    protected override void PropagateTextStyleChangedHandler() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void PropagateTextStyleChangedHandler()
+    {
+        base.PropagateTextStyleChangedHandler();
+        ITextStyleChangedHandler textStyleChangedHandler = TextStyleChangedHandler;
+        if (textStyleChangedHandler == null)
+        {
+            return;
+        }
+        if (_plotTitle?.Title != null)
+        {
+            _plotTitle.Title.TextStyleChangedHandler = textStyleChangedHandler;
+        }
+        if (XAxisTitle?.Title != null)
+        {
+            XAxisTitle.Title.TextStyleChangedHandler = textStyleChangedHandler;
+        }
+        if (YAxisTitle?.Title != null)
+        {
+            YAxisTitle.Title.TextStyleChangedHandler = textStyleChangedHandler;
+        }
+        if (_plotLegend != null)
+        {
+            _plotLegend.TextStyleChangedHandler = textStyleChangedHandler;
+            foreach (IPlotLegendItem item in _plotLegend.PlotLegendListEnumerable)
+            {
+                if (item is PlotLegendItem { LegendLabel: not null } plotLegendItem)
+                {
+                    plotLegendItem.LegendLabel.TextStyleChangedHandler = textStyleChangedHandler;
+                }
+            }
+        }
+    }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad calls PlotTitle.get_Title and RichTextTitle.ApplyInitialTextFormat with call; Roslyn emits callvirt for the ?. chain, explicit null checks and pattern binding alike")]
     protected override void PropagateInitialTextFormat() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [DebuggerNonUserCode]
