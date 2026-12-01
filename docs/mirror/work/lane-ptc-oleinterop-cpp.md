@@ -16,4 +16,4 @@
 
 ## Follow-up batch: `feature/codex-oleinterop-6`
 
-- After the prior source-order attempts, two more `get_IsOutOfPlaceActive` forms preserved native-call-before-`IsEditing` ordering but still emitted 30 IL entries with `bgt.s 4` where Mathcad emits 31 entries with `bgt.s 7` (`.mirror-cache/release-il-a4e41335f287/release-il.json`, `.mirror-cache/release-il-941dfe6c0cc3/release-il.json`). A `bool` local form emitted 35 entries (`.mirror-cache/release-il-ec18ae308511/release-il.json`), so the getter remains parked. Other member groups remain to be attempted.
+- After the prior source-order attempts, two more `get_IsOutOfPlaceActive` forms preserved native-call-before-`IsEditing` ordering but still emitted 30 IL entries with `bgt.s 4` where Mathcad emits 31 entries with `bgt.s 7` (`.mirror-cache/release-il-a4e41335f287/release-il.json`, `.mirror-cache/release-il-941dfe6c0cc3/release-il.json`). A `bool` local form emitted 35 entries (`.mirror-cache/release-il-ec18ae308511/release-il.json`), so the getter remains parked. Full default Release IL report `.mirror-cache/release-il-f0ab99160bda/release-il.json` passes (107 checked; 15 stubs not verified).
