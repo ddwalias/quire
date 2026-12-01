@@ -47,7 +47,7 @@ struct POleSite
     virtual long ActivatePrimary() = 0;
     virtual void slot20() = 0;
     virtual void slot21() = 0;
-    virtual bool SetExtent(int* extent) = 0;
+    virtual bool SetExtent(int* const extent) = 0;
     virtual void slot23() = 0;
     virtual void slot24() = 0;
     virtual void slot25() = 0;
@@ -426,10 +426,16 @@ namespace PtcOleInterop
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames"));
         }
-        [Quire::Mirror::MirrorStubAttribute]
         virtual bool SetExtent(int width, int height)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetExtent"));
+            Run();
+            int extent[2];
+            extent[0] = width;
+            extent[1] = height;
+            POleSite* site = _pSite;
+            bool result = site->SetExtent(extent);
+            GC::KeepAlive(this);
+            return result;
         }
         virtual void GetExtent([Runtime::InteropServices::Out] int% width, [Runtime::InteropServices::Out] int% height)
         {
