@@ -3433,8 +3433,6 @@ static void EmitValue(MplExpr expression,
                 : null;
             argumentTypes ??= creation.Arguments.Select(argument =>
                 InferCallArgumentType(argument, locals, typeAliases, install)).ToArray();
-            foreach (var argument in creation.Arguments)
-                EmitValue(argument, il, locals, arguments, methods, typeAliases, install);
             var constructor = MplCompilerContext.Constructors.TryGetValue(creation.TypeName, out var emittedConstructor)
                 ? emittedConstructor
                 : type.GetConstructors(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
@@ -3443,6 +3441,15 @@ static void EmitValue(MplExpr expression,
                         .All(pair => pair.First == pair.Second || pair.First == typeof(object)
                             || pair.First.IsAssignableFrom(pair.Second)))
                     ?? throw new MissingMethodException($"No constructor on {type.FullName} accepts source argument types {string.Join(",", argumentTypes.Select(argument => argument.FullName))}.");
+            var parameters = constructor.GetParameters();
+            for (var index = 0; index < creation.Arguments.Count; index++)
+            {
+                // A value-type argument bound to an object field is boxed, as a call to an object parameter is.
+                var argument = creation.Arguments[index];
+                EmitValue(argument, il, locals, arguments, methods, typeAliases, install);
+                if (parameters[index].ParameterType == typeof(object))
+                    BoxValueIfNeeded(argument, il, locals, typeAliases);
+            }
             il.Emit(OpCodes.Newobj, constructor);
             return;
         }
