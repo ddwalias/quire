@@ -4638,8 +4638,32 @@ private void InsertPageBreak(Point location)
         command.Execute();
     }
 
-[global::Quire.Mirror.MirrorStub]
-private void RemovePageBreakForPageResize(global::Quire.Controls.Core.IWorksheetPageBreak pageBreak) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private void RemovePageBreakForPageResize(global::Quire.Controls.Core.IWorksheetPageBreak pageBreak)
+{
+    DebugTools.LogData("Worksheet.RemovePageBreakForPageResize: Enter");
+    Point location = WorksheetContent.GetItemLocation(pageBreak);
+    IWhiteboardItem previousItem = WorksheetItems
+        .OrderByDescending(item => WorksheetContent.GetItemLocation(item).Y)
+        .FirstOrDefault(item => WorksheetContent.GetItemLocation(item).Y < location.Y);
+    Vector offset = previousItem == null
+        ? new Vector(0.0, -location.Y)
+        : new Vector(0.0, WorksheetContent.GetItemLocation(previousItem).Y - location.Y + PageLayout.GridCellSize.Height);
+
+    IWorksheetPageBreak nextPageBreak = PageBreaks.FirstOrDefault(item => WorksheetContent.GetItemLocation(item).Y > location.Y);
+    Point upperBound = nextPageBreak == null
+        ? new Point(0.0, double.PositiveInfinity)
+        : WorksheetContent.GetItemLocation(nextPageBreak);
+    foreach (IWhiteboardItem item in WorksheetItems.ToList())
+    {
+        Point itemLocation = WorksheetContent.GetItemLocation(item);
+        if (itemLocation.Y >= location.Y && itemLocation.Y < upperBound.Y)
+        {
+            ItemManager.SetItemWorksheetLocation(item, new Point(itemLocation.X + offset.X, itemLocation.Y + offset.Y));
+        }
+    }
+
+    PageBreaks.Remove(pageBreak);
+}
 
 private void HandlePagebreaksChanged(object sender, NotifyCollectionChangedEventArgs e)
     {
