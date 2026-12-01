@@ -677,7 +677,34 @@ public partial class PlotControl
         }
     }
 
-    private void MakeSureYEquationsNotOutsidePlot(global::Quire.Controls.Plots.PlotItemPlaceholder equationPlaceholder, global::Quire.Controls.Plots.EquationList equations) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void MakeSureYEquationsNotOutsidePlot(PlotItemPlaceholder equationPlaceholder, EquationList equations)
+    {
+        if (_plotGrid == null)
+        {
+            return;
+        }
+        if (!IsLoaded)
+        {
+            return;
+        }
+        int row = Grid.GetRow(equationPlaceholder);
+        int rowSpan = Grid.GetRowSpan(equationPlaceholder);
+        double rowsHeight = 0.0;
+        for (int i = 0; i < rowSpan; i++)
+        {
+            rowsHeight += _plotGrid.RowDefinitions[row + i].ActualHeight;
+        }
+        double overflowHeight = equations.ActualHeight - rowsHeight + equations.Margin.Top + equations.Margin.Bottom + equationPlaceholder.Padding.Top + equationPlaceholder.Padding.Bottom;
+        DebugTools.DevAssert(equationPlaceholder.Margin.Top == equationPlaceholder.Margin.Bottom && equationPlaceholder.Margin.Top == 0.0, null);
+        if (_doubleComparer.Compare(overflowHeight, 0.0) <= 0)
+        {
+            return;
+        }
+        if (equations.ActualHeight > overflowHeight)
+        {
+            Height += overflowHeight;
+        }
+    }
 
 	private void GraphSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -845,7 +872,48 @@ public partial class PlotControl
         }
     }
 
-    internal void UpdateStaticXPlaceholdersVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    internal void UpdateStaticXPlaceholdersVisibility()
+    {
+        if (_rangeLegendsPositions == null || _plotTitlePositions == null || _plotTitle == null)
+        {
+            return;
+        }
+        bool showTitle = _plotTitleViewModel.ShowTitle;
+        int[] placeholderIndexes = new int[2] { 0, 1 };
+        LegendPositions.PlotTitlePosition position = _plotTitleModel.Position;
+        if (!showTitle)
+        {
+            foreach (int index in placeholderIndexes)
+            {
+                _rangeLegendsPositions[index].ClearValue(UIElement.VisibilityProperty);
+            }
+            return;
+        }
+        // Mathcad copies the position into a temporary before the switch; a plain switch on the local does not.
+        switch (position switch { var value => value })
+        {
+            case LegendPositions.PlotTitlePosition.PlotBoundaryTop:
+                if (_rangeLegendPositionIndex != 1)
+                {
+                    _rangeLegendsPositions[1].Visibility = Visibility.Collapsed;
+                    _rangeLegendsPositions[0].ClearValue(UIElement.VisibilityProperty);
+                    return;
+                }
+                break;
+            case LegendPositions.PlotTitlePosition.PlotBoundaryBottom:
+                if (_rangeLegendPositionIndex != 0)
+                {
+                    _rangeLegendsPositions[0].Visibility = Visibility.Collapsed;
+                    _rangeLegendsPositions[1].ClearValue(UIElement.VisibilityProperty);
+                    return;
+                }
+                break;
+        }
+        foreach (int index in placeholderIndexes)
+        {
+            _rangeLegendsPositions[index].ClearValue(UIElement.VisibilityProperty);
+        }
+    }
 
     private void UpdatePlotTitlePlaceholderVisibility()
     {
@@ -1010,7 +1078,15 @@ public partial class PlotControl
 
     private const string PlotTitleDataObjectPropertyName = "PlotTitleDataObject";
 
-    protected override void Commit() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void Commit()
+    {
+        InternalCalculatables.Each((ICalculatable calc) =>
+        {
+            calc.Commit();
+        });
+        CommitAllEquationListWithoutEvent(_resultEquations);
+        CommitAllEquationListWithoutEvent(_rangeEquations);
+    }
 
     private static void CommitAllEquationListWithoutEvent(EquationList equationList)
     {
@@ -1020,7 +1096,22 @@ public partial class PlotControl
         }
     }
 
-    private void OnRequestMoveAndResize(object sender, global::Quire.Controls.Core.ResizeEventMouseArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void OnRequestMoveAndResize(object sender, global::Quire.Controls.Core.ResizeEventMouseArgs args)
+    {
+        DragMode dragMode = args.DragMode;
+        UIElement sourceElement = args.SourceElement;
+        Point startPosition = sourceElement.TranslatePoint(args.StartPoint, this);
+        if (sourceElement == this)
+        {
+            return;
+        }
+        PlotDragger resizer = new PlotDragger(this, startPosition, dragMode, sourceElement, args.Automation);
+        if (args.Automation)
+        {
+            args.Resizer = resizer;
+        }
+        args.Handled = true;
+    }
 
     private static bool TraceCanIncrease(IPlotTrace trace)
     {
@@ -1425,7 +1516,7 @@ public partial class PlotControl
 		}
 	}
 
-    private global::System.Func<global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel, global::System.Windows.DependencyObject> GetMarkerView { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    private global::System.Func<global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel, global::System.Windows.DependencyObject> GetMarkerView => (BaseMarkerViewModel baseMarkerViewModel) => _markersControl.ItemContainerGenerator.ContainerFromItem(baseMarkerViewModel);
 
     private IEnumerable<DependencyObject> GetElementsForAxis(AxesType axisType, bool useEquations)
     {
@@ -2533,7 +2624,19 @@ public partial class PlotControl
 
     public global::Quire.Calculation.Core.EngineResult[] EngineResults
     {
-        get => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        get
+        {
+            Func<global::Quire.Calculation.Core.ICalculatableResultOwner, global::Quire.Calculation.Core.EngineResult> selector = (global::Quire.Calculation.Core.ICalculatableResultOwner wrapper) =>
+            {
+                if (!(wrapper is global::Quire.Calculation.Core.IResultOwnerWithSerializableEngineResult resultOwnerWithSerializableEngineResult))
+                {
+                    return wrapper.EngineResult;
+                }
+                return resultOwnerWithSerializableEngineResult.EngineResultForSerialization;
+            };
+            _engineResults = ResultOwners.Select(selector).ToArray();
+            return _engineResults;
+        }
         set
         {
             _engineResults = value;
@@ -2596,7 +2699,20 @@ public partial class PlotControl
 
     private static readonly global::System.Windows.RoutedEvent _changedEvent;
 
-    private void AssertPlotDataXml(global::Quire.PersistentDataObjects.plotType dummyPlotType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [Conditional("DEBUG")]
+    private void AssertPlotDataXml(global::Quire.PersistentDataObjects.plotType dummyPlotType)
+    {
+        global::System.Xml.XmlNode node = ConvertToWorkseetXmlDocumentAndValidate(global::Quire.PlotDataObjects.PlotDataObjectCreator.CreatePlotDataObject(this, _model), withOverrides: false);
+        global::System.Xml.XmlNode node2 = ConvertToWorkseetXmlDocumentAndValidate(dummyPlotType, withOverrides: true);
+        try
+        {
+            CompareXmls(node, node2);
+        }
+        catch (Exception ex)
+        {
+            DebugTools.DevAssert(false, string.Format("Plot data object serialization assertion: {0}", ex.Message));
+        }
+    }
 
     private static void CompareXmls(global::System.Xml.XmlNode node1, global::System.Xml.XmlNode node2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -2618,7 +2734,18 @@ public partial class PlotControl
 
     protected virtual bool SetGraphSize(int numCells) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void ForceMc14GraphSize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ForceMc14GraphSize()
+    {
+        double eps = 1E-05;
+        double widthDifference = _model.GraphSize.Width - Graph.ActualWidth + ActualWidth - Width;
+        double heightDifference = _model.GraphSize.Height - Graph.ActualHeight + ActualHeight - Height;
+        if (widthDifference.IsEqualTo(0.0, eps) && heightDifference.IsEqualTo(0.0, eps))
+        {
+            return;
+        }
+        Width += widthDifference;
+        Height += heightDifference;
+    }
 
     private static global::System.Xml.XmlNode BuildPlotXmlNodeFromChildren(string nodeName, global::System.Xml.XmlNode[] nodes, global::System.Xml.XmlNamespaceManager namespaceManager)
     {
