@@ -426,6 +426,9 @@ emitExprsDelimited format expressions separator = case format of Axiom | MuPad |
 emit_quoted action = tail eTwo (emitString "'") action
 emitExprsDelimited_spec expression expressions separator = tail eThree (emit_quoted (emitExpr EfiSymbolicsLexer.Axiom.singleton expression)) (emitString separator) (eDelimited (MplPrelude.map ((EfiSymbolicsEmitter.values.emitExpr125).Call_1(EfiSymbolicsLexer.Axiom.singleton)) expressions) (emitString separator))
 emitGenericFunctionCall_spec expression format arguments = tail eTwo (emitExpr EfiSymbolicsLexer.Axiom.singleton expression) (emitParenthesized (emitExprsDelimited_spec format arguments ","))
+emitXMLLam expression = case expression of EfiSymbolicsParser.NLam(lambda_fn, variables) -> tail emitLam EfiSymbolicsLexer.XML.singleton variables (let saved_lambda : Mpl.Object = lambda_fn in saved_lambda.Call_1(variables)) | EfiSymbolicsParser.SLam(variables, body) -> tail emitLam EfiSymbolicsLexer.XML.singleton variables body | _ -> tail emitExpr EfiSymbolicsLexer.XML.singleton expression
+stripParens expression = case expression of EfiSymbolicsParser.Parens(inner) -> inner | _ -> expression
+emit_mv action = tail eBracketed (emitString "mv(") action (emitString ")")
 emitCloseTag tag = let saved : Mpl.Object = tag in tail eBind (emitString "</") (Mpl.Run.Function.closure $$4tn_8ef413c81 saved 2)
 $$4tn_8ef413c :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4tn_8ef413c tag ignored = tail eBind (emitString tag) $$4to_8ef41fc80

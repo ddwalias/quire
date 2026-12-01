@@ -557,23 +557,32 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         foreach (var constructor in ParseDeclaredDataConstructors(payload)
             .Where(constructor => constructor.Tagged))
         {
+            var runtimeAssembly = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
+            var runtimeConstructorTypeName = ResolveImportedDataConstructorType(
+                constructor.DisplayName, install);
+            var runtimeConstructorType = runtimeAssembly.GetType(
+                runtimeConstructorTypeName, throwOnError: false);
+            var importedConstructorType = importedAssembly.GetType(
+                importedType[..^".values".Length] + "." + constructor.DisplayName,
+                throwOnError: false);
+            var constructorTypeName = runtimeConstructorType?.FullName
+                ?? importedConstructorType?.FullName
+                ?? runtimeConstructorTypeName;
             MplCompilerContext.DataConstructorTags.TryAdd(constructor.DisplayName, constructor.TagValue);
             MplCompilerContext.DataConstructorTypes.TryAdd(constructor.DisplayName,
-                ResolveImportedDataConstructorType(constructor.DisplayName, install));
+                constructorTypeName);
             MplCompilerContext.DataConstructorGroups.TryAdd(constructor.DisplayName,
                 importedType[..^7] + "." + constructor.TagGroupName);
             var qualifiedConstructor = importedType[..importedType.LastIndexOf('.')]
                 + "." + constructor.DisplayName;
             MplCompilerContext.DataConstructorTags.TryAdd(qualifiedConstructor, constructor.TagValue);
             MplCompilerContext.DataConstructorTypes.TryAdd(qualifiedConstructor,
-                ResolveImportedDataConstructorType(constructor.DisplayName, install));
+                constructorTypeName);
             MplCompilerContext.DataConstructorGroups.TryAdd(qualifiedConstructor,
                 importedType[..importedType.LastIndexOf('.')] + "." + constructor.TagGroupName);
-            var runtimeAssembly = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
-            var runtimeConstructorType = runtimeAssembly.GetType(
-                ResolveImportedDataConstructorType(constructor.DisplayName, install), throwOnError: false);
-            if (runtimeConstructorType is null) continue;
-            var runtimeConstructors = runtimeConstructorType
+            var resolvedConstructorType = runtimeConstructorType ?? importedConstructorType;
+            if (resolvedConstructorType is null) continue;
+            var runtimeConstructors = resolvedConstructorType
                 .GetConstructors(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
                 .Where(candidate => candidate.GetParameters().Length == constructor.ArgumentTypes.Count)
                 .ToArray();
@@ -1673,7 +1682,7 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
     var exhaustive = groupTags.All(tag => expression.Arms.Any(arm =>
         MplCompilerContext.DataConstructorTags[arm.Constructor] == tag));
     var omitExhaustiveMatchFailure = exhaustive && expression.Default is MplMatchFailure;
-    var defaultAfterArms = expression.Default is MplNull or MplMatchFailure
+    var defaultAfterArms = expression.Default is MplNull or MplMatchFailure or MplVariable
         || expression.Default is MplTail && !expression.Arms.Any(arm => arm.AlternativeGroup != 0);
     var alternativeLabels = new Dictionary<int, System.Reflection.Emit.Label>();
     var labelsByTag = expression.Arms.ToDictionary(
