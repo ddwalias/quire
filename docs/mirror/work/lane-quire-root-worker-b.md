@@ -92,3 +92,9 @@
 - `InitializeDocument(EngineeringDocument)` in `src/Quire/Mirrored/SpiritMainWindow.Ordered.cs`: exact. Namespace notes for the type map: `WorksheetControl` is `Quire.Controls.Worksheet`, `CalculationOptions` is `Quire.Controls`, `MetadataModel` is `Quire.Controls.Core.Serialization`.
 - Release IL: PASS (`--project Quire`), 3319 checked, 0 failures.
 - Still open in `SpiritMainWindow.Ordered.cs`: `GenerateInputOutputStatesOnSave`, `TrySaveFile`, `AskToSaveDocument`.
+
+## Batch 15 — TrySaveFile park (no code change landed)
+
+- `SpiritMainWindow.TrySaveFile` stays a placeholder. A full port compiles and matches everywhere except the first branch: Release IL differs at instruction 53 (Quire 322 entries, Mathcad 328). The Mathcad compile materializes the `if` condition `(filePath.IsNotEmpty() && GetFullPath(filePath) == GetFullPath(fileName)) || (filePath.IsNullOrEmpty() && FileManager.IsPrimeExtension(...))` as a bool (`ldc.i4.1` / `ldc.i4.0` with `br.s`, offsets 0xE3–0xE7), then branches on it. Roslyn emits direct jumps for the same condition. One variant was tried (the lambda ternary polarity, which then matched); the condition shape was not changed. Next step: find a source form that makes Roslyn materialize the condition the same way, or record the shape as an accepted difference.
+- The lambda `<>c__DisplayClass285_0` in `TrySaveFile` matches after the ternary polarity fix (`needsFinalMessage == InfoMessage ? None : Exclamation`).
+- Still open in `SpiritMainWindow.Ordered.cs`: `GenerateInputOutputStatesOnSave`, `AskToSaveDocument`, and `TrySaveFile` (parked above). The `EnsureLicenseManagerInstance` and `LastCustomMarginValueSetting` setter parks from batch 11 still stand.
