@@ -528,7 +528,26 @@ public partial class PlotControl
 
     public static readonly global::System.Windows.DependencyProperty IsDropTargetProperty;
 
-    private void SwitchExpressionsVisibility(global::System.Windows.Visibility visibility) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void SwitchExpressionsVisibility(global::System.Windows.Visibility visibility)
+    {
+        _expressionVisibilityChangeInProgress = _resultEquations.Visibility != visibility || _rangeEquations.Visibility != visibility;
+        if (_expressionVisibilityChangeInProgress)
+        {
+            _expressionHorizontalExtentBeforeChange = GetExpressionHorizontalExtent();
+        }
+        _resultEquations.Visibility = visibility;
+        _rangeEquations.Visibility = visibility;
+        if (_rangeLegendsPositions != null && _resultLegendsPositions != null)
+        {
+            _rangeLegendsPositions[_rangeLegendPositionIndex].Visibility = visibility;
+            _resultLegendsPositions[_resultLegendPositionIndex].Visibility = visibility;
+            WpfUtils.ExecuteOnLoad(this, () =>
+            {
+                _plotStrategy.SetMinWidthHeight(this);
+            });
+        }
+        ShowHidePseudoErrorFrame(visibility);
+    }
 
     private void ShowHidePseudoErrorFrame(global::System.Windows.Visibility equationVisibility) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -670,7 +689,17 @@ public partial class PlotControl
 
 	private void KeepGraphMinSize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private double GetExpressionHorizontalExtent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private double GetExpressionHorizontalExtent()
+    {
+        double num = 0.0;
+        PlotItemPlaceholder plotItemPlaceholder = null;
+        if (_resultLegendsPositions != null && _resultLegendPositionIndex < _resultLegendsPositions.Length)
+        {
+            plotItemPlaceholder = _resultLegendsPositions[_resultLegendPositionIndex];
+            num += plotItemPlaceholder?.ActualWidth ?? 0.0;
+        }
+        return num;
+    }
 
     private void PlotControlSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 

@@ -83,3 +83,10 @@
 - Release IL: Quire.Controls.Plots PASS (4800 checked, 0 failures) (`.mirror-cache/release-il-cc5808f2169e/release-il.json`).
 - Remaining PlotControl stubs: 70, including `UpdateStaticXPlaceholdersVisibility` (switch on the title position).
 
+
+## Batch 10 — PlotControl visibility/extent (2 exact, 1 blocked)
+
+- Exact: `SwitchExpressionsVisibility`, `GetExpressionHorizontalExtent`. The extent helper keeps the element in a local and reads `ActualWidth` through `?.`; the unused local is dropped by Roslyn, so no dead-null shape is needed.
+- Blocked: `PreserveGraphHeightAfterShowingBelowLegend` (stays a placeholder stub). Mathcad emits an inline `bgt.s L; ret` for each `if (x <= 0) return;` inside the `MinHeight > 0` block. Roslyn redirects those returns to the shared epilogue (`ble.s`) when they are nested in a positive `if`. A combined `if (!(A && B && C)) return;` and the nested positive form both fail at the same instruction (IL #25). Evidence: `tools/worker-kit/ildiff.py . Ptc.Controls.Plots Ptc.Controls.Plots.PlotControl Quire.Controls.Plots.PlotControl PreserveGraphHeightAfterShowingBelowLegend`. The outer top-level early returns (`IsNaN`, the null/index guard) match.
+- Release IL: Quire.Controls.Plots PASS (4803 checked, 0 failures) (`.mirror-cache/release-il-ec4a9fb9dd93/release-il.json`).
+- Remaining PlotControl stubs: 68 (including the blocked one).
