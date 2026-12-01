@@ -172,7 +172,7 @@ def strip_stub(b):
 mblocks = split_blocks('\n'.join(mbody))
 gblocks = split_blocks('\n'.join(gbody))
 items = []  # (kind,key,block,source)
-nested_m = []  # nested types written in the hand-written partial: first, and they take no ordinal
+nested_m = []  # nested types written in the hand-written partial: they sit first and count one ordinal each
 for b in mblocks:
     k, key = classify(b)
     if k == 'type':
@@ -281,7 +281,8 @@ def forced(i):
 req = {}
 for key, N in anchors.items():
     i = idx_of[key]
-    req[i] = N - i - forced(i)
+    # a nested type of the partial (an enum, say) counts one ordinal like a field, and sits before every anchor
+    req[i] = N - i - forced(i) - len(nested_m)
 print('required explicit fields before anchors', sorted(req.items()))
 
 out_items = []
