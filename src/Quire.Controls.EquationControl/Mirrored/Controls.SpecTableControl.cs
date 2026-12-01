@@ -37,7 +37,7 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
     private readonly global::Quire.Calculation.Core.Support.CalculatableChildHider _childHider;
     internal readonly global::Quire.Controls.SpecTableView View;
     internal readonly global::Quire.EquationEditor.SpecTable.ISpecTableModel Model;
-    internal readonly global::Quire.EquationEditor.SpecTable.SpecTableCellMap Map;
+    internal readonly global::Quire.EquationEditor.SpecTable.SpecTableCellMap Map = new global::Quire.EquationEditor.SpecTable.SpecTableCellMap();
     private global::Quire.Controls.EquationControl _currentCell;
     public static readonly RoutedEvent ChangedEvent;
     private global::System.Nullable<global::Quire.Controls.Core.IdLabels> _currentDisplayIdLabel;
@@ -57,8 +57,8 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatableContainer, global::Quire.Calculation.Core.ICalculatable> CalculatableAdded;
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> CalculatableRemoved;
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> CalculatableMoved;
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnGotFocusEvent;
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Direction> RequestRemove;
+    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnGotFocusEvent = delegate { };
+    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Direction> RequestRemove = delegate { };
     public double VerticalAlignmentOffset => View.VerticalAlignmentOffset;
     public bool IsEmpty => false;
     public void Activate(bool isActive)
@@ -181,7 +181,34 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
 
         return new SpecTableControl(model);
     }
-    internal SpecTableControl(global::Quire.EquationEditor.SpecTable.ISpecTableModel model) { }
+    internal SpecTableControl(global::Quire.EquationEditor.SpecTable.ISpecTableModel model)
+    {
+        MathFormat = new MathFormat(this);
+        Focusable = false;
+        if (CommandBuffer.CurrentInstance == null)
+        {
+            CommandBuffer.CurrentInstance = new CommandBuffer();
+        }
+        Model = model;
+        Model.ColumnAdded += HandleNewColumn;
+        Model.ColumnRemoved += HandleRemovedColumn;
+        Model.RequestRemove += FireRequestRemove;
+        View = new SpecTableView(model.IsRestrictedReadOnly);
+        View.MathFormat.SetPropertiesFrom(MathFormat);
+        BindCommands();
+        HookUpAllViewEventsToContentChanged(View);
+        EquationTriadBuilder triadBuilder = new EquationTriadBuilder();
+        new SpecTablePresenter(Model, View, triadBuilder, Map);
+        _childHider = new global::Quire.Calculation.Core.Support.CalculatableChildHider(Model.GetWrappedColumns().Cast<object>(), FireCalculatableAdded, FireCalculatableRemoved, null, adoptCalculatableContainerChildren: false);
+        foreach (ISpecTableColumn column in Model.Columns)
+        {
+            HandleNewColumn(column, addToHider: false);
+        }
+        Content = View;
+        AddHandler(CommonRoutedEvents.TraversedFocusEvent, new CustomRoutedEventHandler<FocusNavigationDirection>(OnTraversedFocusEvent), handledEventsToo: true);
+        AddHandler(UIElement.GotFocusEvent, new RoutedEventHandler(HandleGotFocus), handledEventsToo: true);
+        View.RequestCopySelection += HandleCopySelection;
+    }
 
     global::Quire.Controls.Core.IUIElementArrangeInfoProvider global::Quire.Controls.Core.IHasChildArrangeInfoProvider.ChildArrangeInfoProvider => HasUIElementArrangeInfoProviderExtension.ArrangeInfoProvider;
     private void BindCommands()
@@ -763,7 +790,7 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
         HideFromCalculationContext = !HideFromCalculationContext;
         e.Handled = true;
     }
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged = delegate { };
     private void FirePropertyChanged(string propertyName)
     {
         if (PropertyChanged != null)
