@@ -39,6 +39,13 @@
 - Release IL: PASS, 5157 checked, 0 failures. Unfinished: 100.
 - Still open: `AutomateKeypress`, `FireCanSwitchToLineBreakOperator`, the `.cctor` (static DependencyProperty initialization), the two constructors (placeholders), the five parked members, and the EquationControl placeholders.
 
+## Batch 6: parked members re-diffed with the fixed ildiff.py
+
+- Exact now: `SetWarnings` and `FireCanInsertInputControl` (the message string and the `ref` argument are scoped in their own blocks to match the original local slots).
+- Parked again (throw body, `MirrorBlocked`): `HandleLostFocus` (brtrue sense at #19), `SetError(IEngineError, IList)` (brfalse sense at #81), `RecursiveRemoveOfEditors` (pattern temporary and enumeration locals; the original stores `IVisualMathNodeWithMathChildren` in slot 0 and `mathChildren` as an array).
+- Release IL: PASS, 5159 checked, 0 failures. Unfinished: 98.
+- Still open: `AutomateKeypress` (string concat shape), `FireCanSwitchToLineBreakOperator` (interface namespace), `.cctor` (static DependencyProperty initialization), the two constructors (placeholders), the three parked members above, and the EquationControl placeholders.
+
 ## Stopped here: remaining work and blockers
 
 - Project state on `main` (29e53f856): Release IL gate PASS, 5127 exact, 111 unfinished.

@@ -653,9 +653,35 @@ internal partial class VisualMathRegionNode
         requestRestoreInsertionPointEventArgs.RequestHandled = routedEventArgs.Handled;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Roslyn gives the foreach variable local slot 0 where the original keeps RubberBandHighlighter there (stloc.1 vs stloc.0)")]
-    public void SetWarnings(IList<(RedefinitionWarning, IVisualMathNode)> warnings) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetWarnings(IList<(RedefinitionWarning, IVisualMathNode)> warnings)
+    {
+        RemoveWarnings();
+        if (warnings.IsNullOrEmpty())
+        {
+            return;
+        }
+        WarningTuples = new List<(RubberBandHighlighter, NodeMessageAdorner)>(warnings.Count());
+        foreach (var warning in warnings)
+        {
+            RubberBandHighlighter item = new RubberBandHighlighter(RootNode as UIElement, new List<UIElement> { warning.Item2 as UIElement })
+            {
+                Color = Colors.Transparent,
+                CornerStyle = HighlightCornerStyle.RoundedWithBorder,
+                BorderColor = Colors.LimeGreen
+            };
+            WarningTuples.Add((item, null));
+        }
+        if (warnings.Count == 1)
+        {
+            VisibleWarningMessage = new NodeMessageAdorner(this, warnings[0].Item1.MessageText, NodeMessageAdornerType.Warning);
+            return;
+        }
+        // The original scopes this string in its own block, which keeps the foreach temporaries in the same local slots.
+        {
+            string value = ((ResourceString)ResourceProvider<RedefinitionWarningsDictionary>.Instance["MultipleGeneric"]).Value;
+            VisibleWarningMessage = new NodeMessageAdorner(this, value, NodeMessageAdornerType.Warning);
+        }
+    }
 
     public event System.Action VisibleWarningMessageChanged;
 
@@ -1143,9 +1169,20 @@ internal partial class VisualMathRegionNode
         InsertInputControl?.Invoke(inputControlType);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("pattern-variable local slot order: the original keeps the bool in slot 2 (stloc.3 vs stloc.2)")]
-    public void FireCanInsertInputControl(object sender, CanExecuteRoutedEventArgs canExecuteRoutedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void FireCanInsertInputControl(object sender, CanExecuteRoutedEventArgs canExecuteRoutedEventArgs)
+    {
+        if (sender is EquationControl equationControl && (equationControl.ProhibitInputControl || equationControl.AllowExpressionsOnly) && canExecuteRoutedEventArgs.Parameter is InputControlTypes inputControlTypes && inputControlTypes != InputControlTypes.ComboBoxControl)
+        {
+            canExecuteRoutedEventArgs.CanExecute = false;
+            return;
+        }
+        // The original keeps the ref argument in a nested block, which orders the pattern temporary before it.
+        {
+            bool arg = false;
+            CanInsertInputControl?.Invoke(ref arg, canExecuteRoutedEventArgs.Parameter as InputControlTypes?);
+            canExecuteRoutedEventArgs.CanExecute = arg;
+        }
+    }
 
     public void FireInsertInputControl(Quire.Controls.Core.InputControlTypes inputControlType)
     {
@@ -1564,7 +1601,7 @@ internal partial class VisualMathRegionNode
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("loop and enumeration local slots differ from the original for the Children loop (stloc.s 9 vs stloc.2)")]
+    [global::Quire.Mirror.MirrorBlocked("the pattern temporary and enumeration locals differ from the original (stloc.s 9 vs stloc.2)")]
     private void RecursiveRemoveOfEditors(Panel visual) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void FireRestoreFromHistory(int index)
