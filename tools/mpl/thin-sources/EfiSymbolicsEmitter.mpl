@@ -481,6 +481,7 @@ $$4uv_8f47eec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4uv_8f47eec values rest = let saved_rest : Mpl.Object = rest in tail pe_bind (pe_seq values) (Mpl.Run.Function.closure $$4v0_8f47fac26 saved_rest 2)
 $$4v0_8f47fac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4v0_8f47fac value rest = tail pe_return (new Mpl.Run.Cons(value, rest))
+-- [MirrorBlocked] Release MethodAudit still diverges for this nested match: Mathcad's shared path prepares the $$4v4 closure and recursively calls _preemit before the common pe_bind tail call, while current compiler lowering emits the pe_bind join at method entry. The case target count matches (688); the source-level match and shared-tail variants tried do not reproduce this setup/closure factoring. The module .cctor also awaits $not_Null_or_hidden_8f028b834, and Update remains unfinished.
 _preemit format expression = case expression of
     EfiSymbolicsParser.Literal literal -> case literal.Field1 of
         EfiSymbolicsLexer.T_UMINUS -> tail preemitXApp format (new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_UMINUS.singleton)) (new Mpl.Run.Cons(new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_INFINITY.singleton), null))

@@ -376,6 +376,7 @@ static void CompileThinModule(string sourcePath, string outputPath, string insta
     if (project != "Quire." + moduleName)
         throw new InvalidDataException($"Source module {moduleName} does not map to output project {project}.");
     MplCompilerContext.CurrentModuleName = moduleName;
+    MplCompilerContext.InstallDirectory = install;
 
     var bindings = new List<(string Name, string[] Args, string Expression)>();
     foreach (var raw in parts[1].Split('\n'))
@@ -484,6 +485,7 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     if (project != "Quire." + moduleName)
         throw new InvalidDataException($"Source module {moduleName} does not map to output project {project}.");
     MplCompilerContext.CurrentModuleName = moduleName;
+    MplCompilerContext.InstallDirectory = install;
 
     var signatures = ParseMplSignatures(interfaceText);
     var sourceSignatures = ParseMplSourceSignatures(interfaceText);
@@ -694,7 +696,10 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
                 }
                 if (next.StartsWith("field ", StringComparison.Ordinal)
                     || next.StartsWith("static ", StringComparison.Ordinal)
-                    || (next.Contains(" :: ", StringComparison.Ordinal) && !next.Contains(" = ", StringComparison.Ordinal)))
+                    || (next.Contains(" :: ", StringComparison.Ordinal) && !next.Contains(" = ", StringComparison.Ordinal))
+                    || (next.Contains(" = ", StringComparison.Ordinal)
+                        && signatures.ContainsKey(next[..next.IndexOf(" = ", StringComparison.Ordinal)]
+                            .Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "")))
                     break;
                 expression.Append('\n').Append(next);
                 lineIndex++;
@@ -1237,7 +1242,7 @@ static string ParseInterfaceModuleName(string interfaceText)
             && !line.StartsWith("data ", StringComparison.Ordinal)
             && !line.StartsWith("type ", StringComparison.Ordinal)
             && !line.StartsWith("dimension ", StringComparison.Ordinal)
-            && !Regex.IsMatch(line, @"\A(?:infix(?:l|r)?|inline)\s+[0-9]+\s+.+;\z", RegexOptions.CultureInvariant)
+            && !Regex.IsMatch(line, @"\A(?:infix(?:l|r)?|inline|suffix)\s+[0-9]+\s+.+;\z", RegexOptions.CultureInvariant)
             && !line.StartsWith("|", StringComparison.Ordinal)
             && !line.Contains(" :: ", StringComparison.Ordinal))
             throw new InvalidDataException("Interface-only sources support imports, data declarations, and signatures only.");
@@ -1479,6 +1484,27 @@ static void EmitReturningExpression(MplExpr expression,
         case MplCaseTag tagCase:
             EmitDataConstructorSwitch(tagCase, il, locals, arguments, methods, typeAliases, install, methodName);
             return;
+        case MplCaseType typeCase when typeCase.TypeName.Contains('.', StringComparison.Ordinal):
+        {
+            var type = typeAliases.TryGetValue(typeCase.TypeName, out var aliasedType)
+                ? aliasedType : ResolveImportedType(typeCase.TypeName, install);
+            var typeLabel = il.DefineLabel();
+            var typeValue = il.DeclareLocal(typeof(object));
+            EmitValue(typeCase.Value, il, locals, arguments, methods, typeAliases, install);
+            il.Emit(OpCodes.Isinst, type);
+            il.Emit(OpCodes.Dup);
+            il.Emit(OpCodes.Brtrue, typeLabel);
+            il.Emit(OpCodes.Pop);
+            EmitReturningExpression(typeCase.WhenOther, il, locals, arguments, methods,
+                typeAliases, install, methodName, returnType);
+            il.MarkLabel(typeLabel);
+            il.Emit(OpCodes.Stloc, typeValue);
+            locals[typeCase.BoundName] = typeValue;
+            EmitReturningExpression(typeCase.WhenType, il, locals, arguments, methods,
+                typeAliases, install, methodName, returnType);
+            locals.Remove(typeCase.BoundName);
+            return;
+        }
         case MplLet let:
             EmitValue(let.Value, il, locals, arguments, methods, typeAliases, install);
             var localType = let.TypeName is not null
@@ -2353,7 +2379,8 @@ static void EmitStatement(MplExpr expression,
         if (!MplCompilerContext.Fields.TryGetValue(setField.Name, out var field))
             throw new MissingFieldException("Mpl module values", setField.Name);
         EmitValue(setField.Value, il, locals, arguments, methods, typeAliases, install);
-        BoxValueIfNeeded(setField.Value, il, locals, typeAliases);
+        if (field.FieldType == typeof(object))
+            BoxValueIfNeeded(setField.Value, il, locals, typeAliases);
         il.Emit(OpCodes.Stsfld, field);
         return;
     }
@@ -3262,7 +3289,7 @@ static void EmitValue(MplExpr expression,
                 return;
             }
             EmitValue(field.Receiver, il, locals, arguments, methods, typeAliases, install);
-            var receiverType = ExpressionType(field.Receiver, locals, typeAliases);
+            var receiverType = InferCallArgumentType(field.Receiver, locals, typeAliases, install);
             var fieldName = MplCompilerContext.RecordFieldAliases.TryGetValue(receiverType.Name,
                 out var recordAliases) && recordAliases.TryGetValue(field.Name, out var mappedField)
                 ? mappedField : field.Name;
@@ -3387,6 +3414,11 @@ static Type ExpressionType(MplExpr expression,
         MplCall { Function: MplVariable { Name: "object_array" } } => typeof(object[]),
         MplCall { Function: MplVariable { Name: "mpl_bool" } } => typeof(object),
         MplNew creation when typeAliases.TryGetValue(creation.TypeName, out var constructedType) => constructedType,
+        MplNew creation when MplCompilerContext.SourceTypeAliases.TryGetValue(creation.TypeName, out var sourceAlias)
+            => ResolveImportedType(sourceAlias, MplCompilerContext.InstallDirectory),
+        MplNew creation => ResolveImportedType(
+            MplCompilerContext.DataConstructorTypes.GetValueOrDefault(creation.TypeName, creation.TypeName),
+            MplCompilerContext.InstallDirectory),
         MplIsType typeTest when typeAliases.TryGetValue(typeTest.TypeName, out var testedType) => testedType,
         MplIndex => typeof(object),
         _ => typeof(object),
@@ -3959,6 +3991,7 @@ internal static class MplExpressionParser
 internal static class MplCompilerContext
 {
     public static string CurrentModuleName { get; set; } = "";
+    public static string InstallDirectory { get; set; } = "";
     public static Dictionary<string, ConstructorInfo> Constructors { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, System.Reflection.Emit.Quire.Mpl.FieldBuilder> Fields { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, string> ImportedTypes { get; set; } =
