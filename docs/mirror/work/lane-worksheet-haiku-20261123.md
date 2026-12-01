@@ -366,3 +366,8 @@
 
 - Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `GetPageBreaksToRemove` and `LimitOffsetBasedOnItems` after matching the closure captures and local slot order.
 - Release IL report `.mirror-cache/release-il-e3e879e32deb/release-il.json`: PASS, 2,982 checked. Lint and `git diff --check` pass; the remaining `InsertSpaceCommand`/`RemoveSpaceCommand` constructor and helper mismatches remain parked for the next group.
+
+### Batch 5 follow-up — space command constructors
+
+- Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented the four-argument `InsertSpaceCommand` constructor and `RemoveSpaceCommand` constructor; initialized `InsertSpaceCommand._movedItems` in its generated field declaration to preserve Mathcad's pre-base-constructor initialization order.
+- Release IL report `.mirror-cache/release-il-1e07a755fb64/release-il.json`: PASS, 2,999 checked. Lint scan and `git diff --check` pass; no constructor mismatches remain in this batch.

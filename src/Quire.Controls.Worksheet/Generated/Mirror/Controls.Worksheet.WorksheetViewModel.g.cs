@@ -29,8 +29,7 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+InsertSpaceCommand, Ptc.Controls.Worksheet")]
     internal partial class InsertSpaceCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommandThatAffectsPageBreaks
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Collections.Generic.List<global::Quire.Controls.Core.IWhiteboardItem> _movedItems;
+        private readonly global::System.Collections.Generic.List<global::Quire.Controls.Core.IWhiteboardItem> _movedItems = new global::System.Collections.Generic.List<global::Quire.Controls.Core.IWhiteboardItem>();
         [global::Quire.Mirror.MirrorStub]
         private readonly global::System.Windows.Point _referencePoint;
         [global::Quire.Mirror.MirrorStub]

@@ -18,10 +18,61 @@ internal partial class WorksheetViewModel
         {
         }
 
-        [global::Quire.Mirror.MirrorStub]
         public InsertSpaceCommand(IWorksheetViewModel viewModel, int numberOfLines, bool pushInsertionPoint, CreationInfo creationInfo)
             : base(viewModel, "InsertSpaceCommand")
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        {
+            WorksheetPageLayout pageLayout;
+
+            _pushInsertionPoint = pushInsertionPoint;
+            _referencePoint = creationInfo.ReferencePoint ?? _viewModel.InsertionPoint;
+            _ignoreIfEncounteredPagBreakBeforeItem = creationInfo.IgnoreIfEncounteredPageBreakBeforeItem;
+            _itemsIgnored = creationInfo.ItemsIgnored ?? new List<IWhiteboardItem>();
+
+            Func<double, double, bool> itemsBeforePageBreakComparer = (first, second) =>
+                creationInfo.IncludeReferenceLine
+                    ? first.IsGreaterThanOrEqual(second)
+                    : first.IsGreaterThan(second);
+            pageLayout = _viewModel.PageLayout;
+            _offset = new Vector(0.0, numberOfLines * pageLayout.GridCellSize.Height);
+            _passedPageBreak = GetPassedPageBreak();
+
+            GetItemsBeforePageBreak(_referencePoint)
+                .Except(_itemsIgnored)
+                .Where(item => itemsBeforePageBreakComparer(
+                    _viewModel.WorksheetContent.GetItemLocation(item).Y,
+                    _referencePoint.Y))
+                .Each(_movedItems.Add);
+
+            if (_passedPageBreak != null)
+            {
+                IEnumerable<IWhiteboardItem> itemsAfterPageBreak = _viewModel.WorksheetItems
+                    .Except(_itemsIgnored)
+                    .Where(item =>
+                    {
+                        double itemY = _viewModel.WorksheetContent.GetItemLocation(item).Y;
+                        return itemY.IsGreaterThan(_referencePoint.Y) && !_movedItems.Contains(item);
+                    });
+                double pageBreakY = _viewModel.WorksheetContent.GetItemLocation(_passedPageBreak).Y;
+                double boundary = pageBreakY - 0.0001;
+                double movedItemsBottom = _movedItems.Any()
+                    ? _movedItems.Max(item => _viewModel.WorksheetContent.GetItemLocation(item).Y)
+                    : _referencePoint.Y;
+                movedItemsBottom += _offset.Y;
+                _pushPageBreakPageCount = (int)((movedItemsBottom - boundary) / pageLayout.PageBodyHeight).Floor() + 1;
+                if (itemsAfterPageBreak.Any())
+                {
+                    _moveItemsAfterPageBreakCommand = new MoveItemsCommand(
+                        _viewModel,
+                        new Vector(0.0, pageLayout.PageBodyHeight * _pushPageBreakPageCount),
+                        itemsAfterPageBreak);
+                }
+            }
+
+            if (_movedItems.Any())
+            {
+                _moveCommand = new MoveItemsCommand(_viewModel, _offset, _movedItems);
+            }
+        }
         public override bool Do()
         {
             ShowWaitCursor(() =>
@@ -137,10 +188,91 @@ internal partial class WorksheetViewModel
 
     internal partial class RemoveSpaceCommand
     {
-        [global::Quire.Mirror.MirrorStub]
         public RemoveSpaceCommand(IWorksheetViewModel viewModel, int numberOfLines, Direction direction, Point? referencePoint = null)
             : base(viewModel, "RemoveSpaceCommand")
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        {
+            double height;
+            IEnumerable<IWhiteboardItem> items;
+            IEnumerable<IWhiteboardItem> itemsAfterPageBreak;
+            double pageBodyHeight;
+
+            DebugTools.DevAssert(
+                direction == Direction.Up || direction == Direction.Down,
+                "Direction should always be Above or Below when removing spaces.");
+            _useInsertionPoint = !referencePoint.HasValue;
+            _referencePoint = referencePoint ?? _viewModel.InsertionPoint;
+            _direction = direction;
+            height = _viewModel.PageLayout.GridCellSize.Height;
+            _offset = new Vector(0.0, -((double)numberOfLines * height));
+            _pageBreaksToRemove = GetPageBreaksToRemove();
+
+            items = _viewModel.WorksheetItems;
+            itemsAfterPageBreak = new List<IWhiteboardItem>();
+            double yReferencePoint = _referencePoint.Y;
+            if (_pageBreaksToRemove.Any())
+            {
+                yReferencePoint = _pageBreaksToRemove.Max(pageBreak =>
+                    _viewModel.WorksheetContent.GetItemLocation(pageBreak).Y);
+            }
+
+            _nextPageBreak = ViewModel.PageBreaks
+                .OrderBy(pageBreak => _viewModel.WorksheetContent.GetItemLocation(pageBreak).Y)
+                .FirstOrDefault(pageBreak =>
+                    _viewModel.WorksheetContent.GetItemLocation(pageBreak).Y.IsGreaterThan(yReferencePoint));
+            if (_nextPageBreak != null)
+            {
+                Point nextPageBreakLocation = _viewModel.WorksheetContent.GetItemLocation(_nextPageBreak);
+                items = _viewModel.WorksheetItems.Where(item =>
+                    _viewModel.WorksheetContent.GetItemLocation(item).Y.IsLessThan(nextPageBreakLocation.Y, 0.0001));
+                itemsAfterPageBreak = _viewModel.WorksheetItems.Except(items);
+            }
+
+            _movedItems = _direction == Direction.Down
+                ? items.Where(item =>
+                    _viewModel.WorksheetContent.GetItemLocation(item).Y.IsGreaterThan(_referencePoint.Y))
+                : items.Where(item =>
+                    _viewModel.WorksheetContent.GetItemLocation(item).Y.IsGreaterThanOrEqual(_referencePoint.Y));
+
+            if (_useInsertionPoint)
+            {
+                if (numberOfLines > 1)
+                {
+                    _offset.Y = LimitOffsetBasedOnItems();
+                }
+                if (numberOfLines == 1 && _pageBreaksToRemove.Any())
+                {
+                    _referencePointOffset = _offset.Y = GetOffsetForPageBreakRemoval();
+                }
+                if (_direction == Direction.Up)
+                {
+                    _referencePointOffset = _offset.Y = Math.Max(-_referencePoint.Y, _offset.Y);
+                }
+            }
+
+            pageBodyHeight = viewModel.PageLayout.PageBodyHeight;
+            if (_nextPageBreak != null)
+            {
+                double movedItemsBottom = _movedItems.Any()
+                    ? _movedItems.Max(item => _viewModel.WorksheetContent.GetItemLocation(item).Y)
+                    : _referencePoint.Y;
+                double movedItemsBottomAfterOffset = movedItemsBottom + _offset.Y;
+                int originalPage = (int)(movedItemsBottom / pageBodyHeight).Floor() + 1;
+                int movedPage = (int)(movedItemsBottomAfterOffset / pageBodyHeight).Floor() + 1;
+                _pullPageBreakPageCount = originalPage - movedPage;
+            }
+
+            if (itemsAfterPageBreak.Any() && _pullPageBreakPageCount > 0)
+            {
+                _moveItemsAfterPageBreakCommand = new MoveItemsCommand(
+                    _viewModel,
+                    new Vector(0.0, -(pageBodyHeight * _pullPageBreakPageCount)),
+                    itemsAfterPageBreak);
+            }
+            if (_movedItems.Any())
+            {
+                _moveCommand = new MoveItemsCommand(_viewModel, _offset, _movedItems);
+            }
+        }
         public override bool Do()
         {
             base.Do();
