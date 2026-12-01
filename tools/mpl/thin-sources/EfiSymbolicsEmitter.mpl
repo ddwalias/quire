@@ -677,3 +677,7 @@ emitXMLNumToken emitter token = case token of EfiSymbolicsLexer.ITok integerToke
 emitPiecewiseXMLPrimeElse expressions = tail emitPiecewiseXMLPrimeMore null expressions
 pfunc value = let result : Mpl.Object = value in result
 emitPiecewiseXMLPrimeAlso expressions = tail emitPiecewiseXMLPrimeMore Mpl.Run.True.singleton expressions
+genvar expression ignored = tail gensymFor expression "mc_x"
+emitRangeAccum0 lambda = new Cons(emitXMLLam lambda, null)
+emitRangeSum variable bounds = tail emitRangeAccumInternal "ml:summation" variable bounds
+emitRangeProd variable bounds = tail emitRangeAccumInternal "ml:product" variable bounds
