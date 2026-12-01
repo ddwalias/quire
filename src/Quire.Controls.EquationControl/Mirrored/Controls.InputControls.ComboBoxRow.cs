@@ -37,7 +37,8 @@ public abstract partial class ComboBoxRow
 
     public IEnumerable<ICellData> AllCells => _cells;
 
-    // Parked compiler difference: Roslyn in Release mode eliminates the stloc.0/ldloc.0 return shape emitted by Mathcad's compiler.
+    // Parked: Mathcad keeps the Skip result in a local (stloc.0; ldloc.0; ret) after the DevAssert guard. Release IL from Roslyn
+    // drops that pair in all three shapes tried: a named local returned directly, a nested block, and "return x = ...".
     protected IEnumerable<ICellData> AllButFirstCell => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public int CellCount => _cells.Count;

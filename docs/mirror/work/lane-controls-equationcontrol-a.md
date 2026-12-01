@@ -58,6 +58,14 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 22: AllButFirstCell retry (parked again)
+
+- Original IL after the `DevAssert(CellCount > 0)` guard: `ldarg.0; ldfld _cells; ldc.i4.1; Skip<CellData>; stloc.0; ldloc.0; ret`.
+- Shape 1 (local declared, assigned in one statement, then returned): Quire `ret`, Mathcad `stloc.0` at #15 (gate 1).
+- Shape 2 (same statements inside a nested block after the guard): same difference at #15 (gate 2).
+- Shape 3 (`return allButFirst = _cells.Skip(1);`): same difference at #15 (gate 3). Roslyn never emits the store-then-load pair for a return.
+- Still parked as an unmarked placeholder. Release IL: 5184 exact, 81 unfinished, 0 failures.
+
 ## Batch 21: PlaceholderColorProperty field and VisualBinaryOperatorNodeEditor
 
 - `PlaceholderColorProperty` is declared in the hand-written partial and its generated field stub is removed. Fields are not counted by the gate, so this changes no count.
