@@ -189,8 +189,57 @@ static WorksheetViewModel() => throw global::Quire.Mirror.MirrorStub.NotImplemen
 public global::Quire.Controls.Worksheet.IWorksheetPage ActivePage
     {
         get => _activePage;
-        [global::Quire.Mirror.MirrorStub]
-        private set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private set
+        {
+            if (_activePage == value || value == null)
+            {
+                return;
+            }
+
+            IWorksheetPage previousPage = _activePage;
+            _activePage = value;
+            CollapseIfPresent(_activePage.HeaderZombie);
+            CollapseIfPresent(_activePage.FooterZombie);
+            CollapseIfPresent(_activePage.FirstPageHeaderZombie);
+            CollapseIfPresent(_activePage.FirstPageFooterZombie);
+            CurrentPageNumber = _activePage.PageNumber;
+            Pages.Each(page =>
+            {
+                ResetVisualBrushIfPresent(page.HeaderZombie);
+                ResetVisualBrushIfPresent(page.FooterZombie);
+                ResetVisualBrushIfPresent(page.FirstPageHeaderZombie);
+                ResetVisualBrushIfPresent(page.FirstPageFooterZombie);
+            });
+            // The original materializes the page-number comparison as a bool before the test (ceq, not bne.un).
+            bool isFirstPage = _activePage.PageNumber == 1;
+            if (isFirstPage && IsFirstPageHeaderFooterDifferent)
+            {
+                _activePage.Header = FirstPageHeader;
+                _activePage.Footer = FirstPageFooter;
+            }
+            else
+            {
+                _activePage.Header = Header;
+                _activePage.Footer = Footer;
+            }
+            RestoreVisualBrushForAllPages();
+            if (previousPage != null)
+            {
+                previousPage.Activate(isActive: false);
+                bool isFirstPageHeaderFooter = previousPage.PageNumber == 1 && IsFirstPageHeaderFooterDifferent;
+                ShowZombiesOnPage(previousPage, createIfNeeded: false);
+                if (isFirstPageHeaderFooter)
+                {
+                    ShowIfPresent(previousPage.FirstPageHeaderZombie);
+                    ShowIfPresent(previousPage.FirstPageFooterZombie);
+                }
+                else
+                {
+                    ShowIfPresent(previousPage.HeaderZombie);
+                    ShowIfPresent(previousPage.FooterZombie);
+                }
+            }
+        }
     }
 
 private void CollapseIfPresent(IHeaderFooterZombie zombie)
