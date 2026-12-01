@@ -681,3 +681,6 @@ genvar expression ignored = tail gensymFor expression "mc_x"
 emitRangeAccum0 lambda = new Cons(emitXMLLam lambda, null)
 emitRangeSum variable bounds = tail emitRangeAccumInternal "ml:summation" variable bounds
 emitRangeProd variable bounds = tail emitRangeAccumInternal "ml:product" variable bounds
+emitExpression format expression = tail emitExpr format (preemit format expression)
+emitXMLConvolveLinear expression function = tail emitXMLConvolveAnyTwo expression function 0
+emitXMLConvolveCircular expression function = tail emitXMLConvolveAnyTwo expression function 1
