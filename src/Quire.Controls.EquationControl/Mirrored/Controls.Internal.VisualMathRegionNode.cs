@@ -7,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Quire.Calculation.Core;
 using Quire.Controls.Core;
+using Quire.Undo;
 using Quire.EquationEditor;
 using Quire.EquationEditor.View;
 using System.Linq;
@@ -219,6 +220,19 @@ internal partial class VisualMathRegionNode
 
     private System.Collections.Generic.IDictionary<Quire.Controls.Core.IdLabels, int> _previousLabeledIdFormatRevisionNumber;
 
+    public void RefreshView()
+    {
+        InvalidateMeasure();
+        ((DependencyObject)this).GetVisualDescendantsBreadthFirstOfType<UIElement>().Each((UIElement elem) =>
+        {
+            elem.InvalidateMeasure();
+        });
+        ((DependencyObject)this).GetVisualDescendantsBreadthFirstOfType<IVisualVariantLineBinaryOperatorNode>().Each((IVisualVariantLineBinaryOperatorNode node) =>
+        {
+            node.ResetOffsets();
+        });
+    }
+
     public void EnsureFocus()
     {
         if (DebugTools.DevAssert(IsLogicalFocusWithin, null).Passed && !IsFocused)
@@ -343,6 +357,14 @@ internal partial class VisualMathRegionNode
     }
 
     public event Quire.Delegate0 Evaluate;
+
+    protected void SetupCommands()
+    {
+        CommandBindings.Add(new CommandBinding(ApplicationCommands.Copy, FireCopy, FireCanCopy));
+        CommandBindings.Add(new CommandBinding(ApplicationCommands.Paste, FirePaste, FireCanPaste));
+        CommandBindings.Add(new CommandBinding(ApplicationCommands.Cut, FireCut, FireCanCut));
+        CommandBindings.Add(new CommandBinding(EquationCommands.RegionHistory, FireShowRegionHistory, FireCanShowRegionHistory));
+    }
 
     public void OnDragCommitElement(System.Windows.Vector offset)
     {
@@ -650,6 +672,45 @@ internal partial class VisualMathRegionNode
     private Quire.Controls.Core.NodeMessageAdorner _visibleWarningMessage;
 
     private System.Windows.Visibility _lhsOfDefinitionVisibility;
+
+    private void HandleGotFocus(object sender, RoutedEventArgs e)
+    {
+        ICanBlockFocus canBlockFocus = CanBlockFocusUtils.TryFindICanBlockFocusAncestorUntilGivenAncestorIsReached(e, (DependencyObject)this);
+        _isLogicalFocusWithinScriptableControl = canBlockFocus is VisualInputScriptableControlNode visualInputScriptableControlNode && visualInputScriptableControlNode.ViewModel.HasKeyboard;
+        if (e.Handled && DebugTools.AssertNotNull(canBlockFocus, null).Passed)
+        {
+            RequestToAllowContextMenu?.Invoke(obj: true);
+            if (canBlockFocus.BlockFocus)
+            {
+                return;
+            }
+        }
+        UIElement sourceElem;
+        if (this != e.Source)
+        {
+            object source = e.Source;
+            sourceElem = source as UIElement;
+            if (sourceElem != null)
+            {
+                sourceElem.LostFocus += OnLostFocus;
+            }
+            else
+            {
+                DebugTools.FailAssertion(e.Source?.GetType().Name);
+            }
+        }
+        if (IsLogicalFocusWithin)
+        {
+            return;
+        }
+        FireActivated(setLogicalFocus: true);
+        e.Handled = true;
+        void OnLostFocus(object obj, RoutedEventArgs e2)
+        {
+            sourceElem.LostFocus -= OnLostFocus;
+            HandleLostFocus(sender, e);
+        }
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("the ICanBlockFocus conditional and the local layout differ from the original (brtrue sense at #19)")]
@@ -1193,6 +1254,31 @@ internal partial class VisualMathRegionNode
         }
     }
 
+    private void BuildAndExecPasteCmd()
+    {
+        CompoundCommand cmd = new CompoundCommand();
+        DelegateFunction0<bool> doMethod = () =>
+        {
+            bool pasted;
+            using (new CommandScope(cmd))
+            {
+                pasted = Paste();
+            }
+            return pasted;
+        };
+        Delegate0 undoMethod = () =>
+        {
+            cmd.Undo();
+            Focus();
+        };
+        Delegate0 redoMethod = () =>
+        {
+            cmd.Redo();
+            Focus();
+        };
+        CommandBuffer.Execute("Paste", doMethod, undoMethod, redoMethod);
+    }
+
     public void FireCanPaste(object sender, CanExecuteRoutedEventArgs e)
     {
         bool canPaste = false;
@@ -1249,6 +1335,30 @@ internal partial class VisualMathRegionNode
         {
             BuildAndExecCutCmd();
         }
+    }
+
+    private void BuildAndExecCutCmd()
+    {
+        CompoundCommand cmd = new CompoundCommand();
+        DelegateFunction0<bool> doMethod = () =>
+        {
+            using (new CommandScope(cmd))
+            {
+                Cut();
+            }
+            return true;
+        };
+        Delegate0 undoMethod = () =>
+        {
+            cmd.Undo();
+            Focus();
+        };
+        Delegate0 redoMethod = () =>
+        {
+            cmd.Redo();
+            Focus();
+        };
+        CommandBuffer.Execute("Cut", doMethod, undoMethod, redoMethod);
     }
 
     public void FireCanCut(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
@@ -1398,6 +1508,20 @@ internal partial class VisualMathRegionNode
     {
         ErrorMessage = null;
         ErrorHighlighter = null;
+    }
+
+    public void RemoveWarnings()
+    {
+        if (WarningTuples.IsNotEmpty())
+        {
+            WarningTuples.Each(((RubberBandHighlighter highlighter, NodeMessageAdorner message) warning) =>
+            {
+                warning.highlighter.Remove();
+            });
+            WarningTuples.Clear();
+        }
+        VisibleWarningMessage?.Remove();
+        VisibleWarningMessage = null;
     }
 
     private System.Windows.Documents.Adorner[] GetAdorners(UIElement visual)
@@ -1634,6 +1758,21 @@ internal partial class VisualMathRegionNode
     public void HandleLabeledIdFormatChanged(System.Windows.DependencyPropertyChangedEventArgs args)
     {
         FireLabeledIdFormatChanged();
+    }
+
+    private void BackUpLabeledIdDictionary(IDictionary<IdLabels, ExtendedFont> labeledIdDictionary)
+    {
+        _previousLabeledIdFormat = labeledIdDictionary;
+        _previousLabeledIdFormatRevisionNumber = labeledIdDictionary.ToDictionary((KeyValuePair<IdLabels, ExtendedFont> dictionaryPair) => dictionaryPair.Key, (KeyValuePair<IdLabels, ExtendedFont> dictionaryPair) => dictionaryPair.Value.RevisionNumber);
+    }
+
+    private bool IsLabeledIdDictionaryEqualToBackUp(IDictionary<IdLabels, ExtendedFont> labeledIdDictionary)
+    {
+        if (_previousLabeledIdFormatRevisionNumber != null)
+        {
+            return !labeledIdDictionary.Keys.Any((IdLabels labelId) => IsExtendedFontEqualsToBackUp(labelId, labeledIdDictionary[labelId]));
+        }
+        return false;
     }
 
     private bool IsExtendedFontEqualsToBackUp(IdLabels labelID, ExtendedFont extendedFont)

@@ -32,6 +32,13 @@
 - Release IL: PASS, 5130 checked, 0 failures. Unfinished in the project: 108.
 - Still open: closure members (`RefreshView`, `SetupCommands`, `HandleGotFocus`, `BuildAndExecPasteCmd`, `BuildAndExecCutCmd`, `RemoveWarnings`, `BackUpLabeledIdDictionary`, `IsLabeledIdDictionaryEqualToBackUp`), `AutomateKeypress` (string concat form), `FireCanSwitchToLineBreakOperator`, constructors and `.cctor` fields.
 
+## Batch 5: VisualMathRegionNode closure members (layout applied)
+
+- Ran `layout.py` (dry first) on the partial: members are in Mathcad order; the static fields moved into the partial; constructors are blocked placeholders (`MirrorStub` + `MirrorBlocked`, non-throwing body).
+- Exact now: `RefreshView`, `SetupCommands`, `BuildAndExecPasteCmd` (the `using` lambda stores its result in a `bool` before the block), `BuildAndExecCutCmd`, `RemoveWarnings`, `BackUpLabeledIdDictionary`, `IsLabeledIdDictionaryEqualToBackUp`, `HandleGotFocus` (early return on `IsLogicalFocusWithin`).
+- Release IL: PASS, 5157 checked, 0 failures. Unfinished: 100.
+- Still open: `AutomateKeypress`, `FireCanSwitchToLineBreakOperator`, the `.cctor` (static DependencyProperty initialization), the two constructors (placeholders), the five parked members, and the EquationControl placeholders.
+
 ## Stopped here: remaining work and blockers
 
 - Project state on `main` (29e53f856): Release IL gate PASS, 5127 exact, 111 unfinished.
