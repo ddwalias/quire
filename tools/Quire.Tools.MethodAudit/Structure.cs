@@ -651,6 +651,11 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
         var bound = bind?.Invoke(assembly, type)
             ?? (nest > 0 && bind?.Invoke(assembly, type[..nest]) is [var outer, var at] ? [outer + type[nest..], at] : null);
         string name = bound?[0] ?? type, scope = (bound?[1] ?? assembly).ToLowerInvariant();
+        // A C++/CLI module's own native types (POleBitmapHND_st, HBITMAP__) are not mirrored by name: they belong to the
+        // module, which on the Mathcad side is the original's assembly, so they read as its own rather than as Quire's.
+        if (bound == null && assembly == self && !type.StartsWith('<') && type.IndexOf('.') < 0
+            && bind?.Invoke(assembly, "<Module>") is [_, var moduleAssembly])
+            scope = moduleAssembly.ToLowerInvariant();
         return (bound != null || products?.Contains(scope) == true ? $"[{scope}]" : "") + name;
     }
 }
