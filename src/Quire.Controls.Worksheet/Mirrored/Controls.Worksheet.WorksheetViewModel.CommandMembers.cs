@@ -12,6 +12,12 @@ internal partial class WorksheetViewModel
 {
     internal partial class MoveItemsCommand
     {
+        private readonly WorksheetControlContent.MoveItemsCommand _contentMoveCommand;
+        private readonly ICollection<IWhiteboardItem> _itemsToMove;
+        private Vector _offset;
+        private readonly PageLayoutMode _layout;
+        private readonly bool _bringItemsIntoView;
+
         public bool AssertOnRestrictedItemLocations
         {
             get => _contentMoveCommand.AssertOnRestrictedItemLocations;

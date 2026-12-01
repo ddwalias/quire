@@ -74,11 +74,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+MoveItemsCommand, Ptc.Controls.Worksheet")]
     internal partial class MoveItemsCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommand
     {
-        private readonly global::Quire.Controls.Worksheet.WorksheetControlContent.MoveItemsCommand _contentMoveCommand;
-        private readonly global::System.Collections.Generic.ICollection<global::Quire.Controls.Core.IWhiteboardItem> _itemsToMove;
-        private global::System.Windows.Vector _offset;
-        private readonly global::Quire.Controls.Core.PageLayoutMode _layout;
-        private readonly bool _bringItemsIntoView;
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+MoveItemsCommandWithSideEffects, Ptc.Controls.Worksheet")]
