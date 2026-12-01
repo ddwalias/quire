@@ -1519,6 +1519,7 @@ public partial class PlotControl
 		new ChangPlotLegendPositionCommand(this, moveToIndex).Execute();
 	}
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: three guard shapes (early return, positive if, nested if) each leave the body one instruction short (Quire 57, Mathcad 58); see docs/mirror/work/lane-controls-worker-b.md")]
     private void HandleActiveEquationChanged(global::Quire.Controls.Plots.Presenter.IPlotEquation equationControl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override void ChangeOriginPositioning(bool newValue) {
@@ -2525,13 +2526,21 @@ public partial class PlotControl
 		}
 	}
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: three source shapes failed (direct && in the Set case, explicit ternary, if that sets flag): the Set path keeps two extra instructions (Mathcad 61, Quire 56-59) and branch counts differ; see docs/mirror/work/lane-controls-worker-b.md")]
     public void UpdateTraceNumOfPoints(global::Quire.Controls.Plots.PlotControl.NumberOfPointsAction action, int num) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
 
     protected global::System.Action _postInitializeResizeEventsCallback;
 
-    private void UpdateSelectedTracesNumOfPoints(global::Quire.Controls.Plots.PlotControl.NumberOfPointsAction action, global::Quire.Pair<int, bool> numberOfPointsData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void UpdateSelectedTracesNumOfPoints(NumberOfPointsAction action, Pair<int, bool> numberOfPointsData)
+    {
+        TraceCommands command = new TraceSetNumberOfPointsCommand(SelectedTraces, numberOfPointsData, () =>
+        {
+            Activate(isActive: true);
+        }, action);
+        command.Execute();
+    }
 
     private void UpdateSelectedTracesNumOfPointsProperty() {
 		IsNumberOfPointsAvailableBase = IsNumberOfPointsAvailable;

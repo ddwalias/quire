@@ -146,3 +146,11 @@
 - Failed shape, kept for the record: `GetSelectedTracesCommonValueForProperty` with `if (obj == null) break;` at the top of the loop body (first diff at #27: Quire `brfalse.s` inside the body, Mathcad has none). Matching shape: the null test is in the loop condition, `for (…; num < SelectedTraces.Count && obj != null; num++)`.
 - Release IL: Quire.Controls.Plots PASS (4857 checked, 0 failures) (`.mirror-cache/release-il-dfa886086369/release-il.json`).
 - Remaining PlotControl placeholder stubs: 45 lines containing NotImplemented in the hand-written file (includes parked members).
+
+## Batch 18 — point-count updaters (1 exact, 2 parked)
+
+- Exact: `UpdateSelectedTracesNumOfPoints` (command held in a `TraceCommands` local before `Execute()`; the `new X(…).Execute()` form emits `call` where Mathcad has `callvirt`).
+- Parked: `UpdateTraceNumOfPoints`. Three source shapes failed: (1) `flag = … && num >= NumberOfPointsMin;` direct in the Set case (Quire 59 vs Mathcad 61 instructions, the Set path is short by a branch pair); (2) explicit ternary `(num >= NumberOfPointsMin ? true : false)`, same counts; (3) `if (… && num >= NumberOfPointsMin) { flag = true; }` (branch count 6 vs 5).
+- Parked: `HandleActiveEquationChanged`. Three guard shapes failed: (1) early return on the null/equal test (Quire 57 vs Mathcad 58 instructions); (2) positive `if (equationControl != null && ActivePlotEquation != equationControl)`; (3) nested `if (equationControl != null) { if (ActivePlotEquation != equationControl) { … } }`. The body differs by one instruction in every shape, so the guard is not the cause; the `foreach`/`Where` closure part is the next thing to check.
+- Release IL: Quire.Controls.Plots PASS (4859 checked, 0 failures) (`.mirror-cache/release-il-e6b41016c408/release-il.json`).
+- Remaining PlotControl stub-marked lines: 44 (includes parked members).
