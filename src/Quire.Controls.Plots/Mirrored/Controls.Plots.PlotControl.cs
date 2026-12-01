@@ -1150,11 +1150,48 @@ public partial class PlotControl
 		}
 	}
 
-    private static void TraceSymbolLineCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args, global::System.Func<object, bool> isTypeAlwaysAllowed) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void TraceSymbolLineCommandCanExecute(object sender, CanExecuteRoutedEventArgs args, Func<object, bool> isTypeAlwaysAllowed)
+    {
+        if (sender is PlotControl plotControl)
+        {
+            args.CanExecute = plotControl.TraceCommandGenCheck() && !plotControl.AnySelectedTraceIsForcedToDensityPoints();
+            if (args.CanExecute)
+            {
+                if (args.Parameter == null)
+                {
+                    args.CanExecute = plotControl.AllSelectedTracesSupportDensityPoints() || !plotControl.AnySelectedTraceIsRestrictedToDensityPointsOrSolidLine();
+                }
+                else
+                {
+                    args.CanExecute = isTypeAlwaysAllowed(args.Parameter) || !plotControl.AnySelectedTraceIsRestrictedToDensityPointsOrSolidLine();
+                }
+            }
+        }
+    }
 
-    protected static void TraceSymbolCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected static void TraceSymbolCommandCanExecute(object sender, CanExecuteRoutedEventArgs args)
+    {
+        Func<object, bool> isTypeAlwaysAllowed = (object parameter) => parameter is global::Quire.Controls.Plots.Presenter.TraceSymbol traceSymbol && (traceSymbol == global::Quire.Controls.Plots.Presenter.TraceSymbol.none || traceSymbol == global::Quire.Controls.Plots.Presenter.TraceSymbol.point);
+        TraceSymbolLineCommandCanExecute(sender, args, isTypeAlwaysAllowed);
+    }
 
-    protected static void TraceLineStyleCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected static void TraceLineStyleCommandCanExecute(object sender, CanExecuteRoutedEventArgs args)
+    {
+        Func<object, bool> isTypeAlwaysAllowed = (object parameter) =>
+        {
+            if (args.Parameter is global::Quire.Controls.Plots.Presenter.LineStyle)
+            {
+                global::Quire.Controls.Plots.Presenter.LineStyle lineStyle = (global::Quire.Controls.Plots.Presenter.LineStyle)args.Parameter;
+                if (lineStyle != global::Quire.Controls.Plots.Presenter.LineStyle.None)
+                {
+                    return lineStyle == global::Quire.Controls.Plots.Presenter.LineStyle.Solid;
+                }
+                return true;
+            }
+            return false;
+        };
+        TraceSymbolLineCommandCanExecute(sender, args, isTypeAlwaysAllowed);
+    }
 
     public static void ChangeTraceColorCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) {
 		PlotControl plotControl = sender as PlotControl;

@@ -182,3 +182,10 @@
 - Open: `GraphMinWidth` (unmarked placeholder). First shape (nested `if` blocks reading `_plotTitleViewModel` and `XAxisTitle.ViewModel` into locals): Mathcad calls `PlotTitleViewModel.get_ShowTitle` with `call`, Roslyn `callvirt`, and its locals start two slots later (first diff at #2, `stloc.0` vs `stloc.2`). Two more shapes still to try.
 - Release IL: Quire.Controls.Plots PASS (4869 checked, 0 failures) (`.mirror-cache/release-il-f4e30cae2bc3/release-il.json`).
 - Remaining PlotControl stub-marked lines: 39 (includes parked members and the open placeholder).
+
+## Batch 22 — trace command CanExecute handlers (3 exact)
+
+- Exact: `TraceSymbolLineCommandCanExecute` (positive `if (sender is PlotControl plotControl) { … }`; the decompiled `!(… is …) return;` form compiled to a branch to the end, so the early return does not match), `TraceSymbolCommandCanExecute`, `TraceLineStyleCommandCanExecute` (lambdas capturing `args`).
+- Failed shape, kept for the record: `if (!(sender is PlotControl plotControl)) return;` (first diff at #4, `brtrue.s` vs `brfalse.s` to the end).
+- Release IL: Quire.Controls.Plots PASS (4875 checked, 0 failures) (`.mirror-cache/release-il-8c15d45b52ff/release-il.json`).
+- Remaining PlotControl stub-marked lines: 36 (includes parked members and the open GraphMinWidth placeholder).
