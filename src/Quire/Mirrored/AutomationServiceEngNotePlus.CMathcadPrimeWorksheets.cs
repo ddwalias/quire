@@ -40,4 +40,39 @@ public partial class CMathcadPrimeWorksheets
 
         return 0;
     }
+
+    public global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheet2 Item(int indexArg)
+    {
+        try
+        {
+            DelegateFunction0<global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheet2> getItem = () => DoGetOpenItemByIndex(indexArg);
+            return MathcadPrimeComServerManager.Instance.InvokeDelegate(getItem, DispatcherPriority.Normal) as global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheet2;
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
+
+    private global::Quire.EngNotebookPlus.Automation.IMathcadPrimeWorksheet2 DoGetOpenItemByIndex(int index)
+    {
+        try
+        {
+            if (index >= 0 && MathcadPrimeComServerManager.Instance.PrimeWindow.OpenDocumentsList != null
+                && MathcadPrimeComServerManager.Instance.PrimeWindow.OpenDocumentsList.Count > index)
+            {
+                global::Quire.Controls.Core.IEngineeringDocument document = MathcadPrimeComServerManager.Instance.PrimeWindow.OpenDocumentsList[index];
+                if (document != null)
+                {
+                    return new CMathcadPrimeWorksheet(document, _isUiInteractiveModeDisabled);
+                }
+            }
+        }
+        catch
+        {
+        }
+
+        return null;
+    }
 }

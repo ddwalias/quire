@@ -11,8 +11,4 @@ namespace Quire.AutomationServiceEngNote;
 [global::Quire.Mirror.MirrorOf("Spirit.AutomationServiceEngNote.CMathcadPrimeWorksheets, MathcadPrime")]
 public partial class CMathcadPrimeWorksheets : global::Quire.EngNotebook.Automation.IMathcadPrimeWorksheets
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EngNotebook.Automation.IMathcadPrimeWorksheet2 Item(int indexArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.EngNotebook.Automation.IMathcadPrimeWorksheet2 DoGetOpenItemByIndex(int index) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

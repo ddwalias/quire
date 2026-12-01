@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.CMathcadPrimeWorksheetReadonlyOptions, MathcadPrime")]
 internal partial class CMathcadPrimeWorksheetReadonlyOptions : global::Quire.Automation.IMathcadPrimeWorksheetReadonlyOptions, global::Quire.IConvertableToDocumentReadonlyOptions
 {
-    [global::Quire.Mirror.MirrorStub]
-    public int SetOptionValue(global::Quire.Automation.WorksheetReadonlyOptionNames optionNameArg, object optionValueArg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

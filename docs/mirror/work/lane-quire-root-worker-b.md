@@ -53,3 +53,10 @@
 - `LicenseErrorViewModel.PropertyNames` (three consts) and `LicenseOptionsPageViewModel` (static `_licenseManager`, static `_isLicenseDataModified`, `PropertyNames.IsLicenseDataModified`) written in `src/Quire/Mirrored/License.ViewModels.cs`; their stub lines are removed from the License `.g.cs` files.
 - Release IL: PASS (`--project Quire`), 3292 checked, 0 failures.
 - Still open in this file group: `App.g.cs`, `SpiritMainWindow.Ordered.cs`, `CMathcadPrimeWorksheets` Item/DoGetOpenItemByIndex (EngNote variants), `CMathcadPrimeWorksheetReadonlyOptions.SetOptionValue` (root), and the class-factory and readonly-options constructors, which already have hand-written bodies.
+
+## Batch 9 — readonly-options SetOptionValue, EngNote worksheet collections
+
+- Root `CMathcadPrimeWorksheetReadonlyOptions.SetOptionValue` in `src/Quire/Mirrored/CMathcadPrimeWorksheetReadonlyOptions.cs`. It keeps the shared `status` exit from the EngNote template because the root Release IL has one `int` local returned at the end; an early-return form compiled to a different local layout (checked by the gate). One-line comment in the code.
+- `Item` and `DoGetOpenItemByIndex` for `AutomationServiceEngNote.CMathcadPrimeWorksheets` and `AutomationServiceEngNotePlus.CMathcadPrimeWorksheets` in their hand-written partials; the four stub lines are removed from the two `.g.cs` files in the same change.
+- Release IL: PASS (`--project Quire`), 3294 checked, 0 failures.
+- Remaining open: `App.g.cs` (11 members; the bodies are in the Spirit.App reference IL and need the `Quire` service types) and `SpiritMainWindow.Ordered.cs` (15).
