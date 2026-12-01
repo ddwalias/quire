@@ -73,12 +73,10 @@ internal partial class VisualMathRegionNode
 
     private Thickness RootPadding => (Thickness)GetValue(RootPaddingProperty);
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("constructor placeholder kept in Mathcad order until its closure ordinal is calibrated")]
-    internal VisualMathRegionNode() { }
+    internal VisualMathRegionNode() : this(new GestureManager(), EngineErrorMessages.GetDisplayMessage) { }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("constructor placeholder kept in Mathcad order until its closure ordinal is calibrated")]
+    [global::Quire.Mirror.MirrorBlocked("the original stores _isSymbolicEvalKeywordsShown and _previouseKeys before the base VisualMathNode constructor call; C# always calls the base constructor first")]
     internal VisualMathRegionNode(global::Quire.Controls.Internal.GestureManager gestureManager, global::Quire.DelegateFunction1<string, global::Quire.Calculation.Core.EngineError> getErrorDisplayTextDelegate) { }
 
     public event Quire.Delegate1<char> KeyGesture;

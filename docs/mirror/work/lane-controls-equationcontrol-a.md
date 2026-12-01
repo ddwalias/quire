@@ -58,6 +58,12 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 12: VisualMathRegionNode parameterless constructor
+
+- Exact now: `internal VisualMathRegionNode() : this(new GestureManager(), EngineErrorMessages.GetDisplayMessage) { }`. The method-group delegate cache (`<>O`) matches the original's cached-delegate shape.
+- Still parked: the `(GestureManager, DelegateFunction1)` constructor. The original stores `_isSymbolicEvalKeywordsShown` and `_previouseKeys` before the base `VisualMathNode` constructor call; C# always calls the base constructor first, so the reason text now says that.
+- Release IL: PASS, 5165 checked, 5165 exact, 0 failures. Unfinished: 93.
+
 ## Batch 11: VisualMathRegionNode.SetError(IEngineError, IList)
 
 - Exact now, first attempt. The body is the early `RemoveError` return, the `elements` list filled in a `foreach` with an `as UIElement` and `AssertNotNull`, then the `ErrorHighlighter` initializer, `message` with the `GetErrorDisplayText` and `ScriptingError` overrides, and the `ErrorMessage` early return.
