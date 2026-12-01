@@ -173,7 +173,7 @@ internal abstract partial class Fence
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad stores the second ink box into the same Rect local it reads Top from while the first Top waits on the stack; Roslyn uses a fresh temporary")]
+    [MirrorBlocked("Mathcad's ldstr names Ptc.Controls.Core for the font pack URI; Quire's font resource is in Quire.Controls.Core, and a URI naming another assembly is compared as written (decision needed)")]
     protected Point CalculateGlyphGap(ExtendedFont font) => throw MirrorStub.NotImplemented();
 
     private GlyphGap CalculateGlyphGap(char c, ExtendedFont font)

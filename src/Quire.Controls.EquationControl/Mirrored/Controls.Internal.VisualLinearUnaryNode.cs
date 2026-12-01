@@ -133,6 +133,6 @@ internal partial class VisualLinearUnaryNode
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad numbers the property-pattern locals (visualSymbolNode, symbolBounds) ahead of the left/right doubles; Roslyn numbers declared locals first, which changes every later local encoding")]
+    [MirrorBlocked("Mathcad numbers the SymbolBounds Rect local between the Point and the GeneralTransform; Roslyn numbers a block-scoped local after every method-level local, and cannot declare it earlier because it is assigned before the Point")]
     internal override HitTestResult GetNodeAtPoint(Point hitPoint) => throw MirrorStub.NotImplemented();
 }

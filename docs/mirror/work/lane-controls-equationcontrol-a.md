@@ -61,9 +61,16 @@
 ## Batch 23: RubberBandHighlighter
 
 - Exact: `GetChildRect` (idiomatic `new Rect` with inline `child.RenderSize`/`DesiredSize`; `Rect val = Rect.Empty` before the branch, as Mathcad calls `get_Empty` there).
-- Exact: `get_IsParentVisibilitySensitive`/`get_ResizableParentNode` were re-tried in the idiomatic decompiled form and parked again. Evidence: the `ble.s` vs `ble` encoding (Mathcad's long form at the first early exit) and the second pattern temp slot (stloc.0 in Mathcad, stloc.2 in Roslyn).
+- Parked again (no exact form): `get_IsParentVisibilitySensitive` and `get_ResizableParentNode` were re-tried in the idiomatic decompiled form. Evidence: the `ble.s` vs `ble` encoding (Mathcad's long form at the first early exit) and the second pattern temp slot (stloc.0 in Mathcad, stloc.2 in Roslyn).
 - Parked again: `AreLinesRectanglesNotIntersect_DEBUG` (Mathcad materializes the second `ContainsStepRange` test as a bool with `ldc.i4.1; brtrue`), `OnRender` (Mathcad emits a three-target switch for the two-case CornerStyle switch; Roslyn emits an if chain).
 - Release IL: PASS, 5185 checked, 5185 exact, 0 failures. Unfinished: 80.
+
+## Batch 24: Fence and VisualLinearUnaryNode parks with corrected evidence
+
+- `Fence.CalculateGlyphGap(ExtendedFont)` (protected Point): the body matches Mathcad except one `ldstr`. Mathcad names `Ptc.Controls.Core` in the font pack URI; Quire's resource is in `Quire.Controls.Core`, and a URI that names another assembly is compared as written, so the literal cannot match without pointing Quire at an assembly it does not load. Kept parked with `throw`. Decision needed: `VerticalFence` calls this overload (`CalculateGlyphGap(Font).Y`), so it throws `NotImplemented` at runtime on main.
+- `VisualLinearUnaryNode.GetNodeAtPoint`: shape matches through the symbol test and the `Point`. The `SymbolBounds` Rect local is numbered after `generalTransform` in Roslyn (block-scoped locals follow the method-level ones), while Mathcad numbers it between the `Point` and `generalTransform`. Parked with that reason.
+- Earlier evidence for the `Fence` park (the second ink box reusing a Rect local) was wrong: the real blocker is the URI literal.
+- Gate: PASS on the earlier batch; this batch changes park-reason text only.
 
 ## Batch 22: AllButFirstCell retry (parked again)
 
