@@ -5034,11 +5034,98 @@ private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnum
 [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad caches the method group in <>O slot 2 after two earlier delegate caches; Roslyn numbers the cache from 0 with no way to reserve those slots")]
 private void HandlePageWideSizablePasted(IEnumerable<IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-[global::Quire.Mirror.MirrorStub]
-private double PushDownPageWideSizableToAvoidOverlap(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> foregroundItems, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> backgroundItems) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private double PushDownPageWideSizableToAvoidOverlap(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> foregroundItems, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> backgroundItems)
+{
+    IWhiteboardItem firstPastedItem = foregroundItems.FirstOrDefault();
+    if (IsPageWideSizablePredicate(firstPastedItem))
+    {
+        IEnumerable<IWhiteboardItem> source = WorksheetItems.Where(whiteboardItem =>
+        {
+            if (whiteboardItem != firstPastedItem)
+            {
+                Point worksheetSectionItemLocation = GetWorksheetSectionItemLocation(whiteboardItem);
+                double value = worksheetSectionItemLocation.Y;
+                Rect itemRect = GetItemRect(firstPastedItem);
+                if (value.IsLessThanOrEqual(itemRect.Top))
+                {
+                    itemRect = GetItemRect(whiteboardItem);
+                    double bottom = itemRect.Bottom;
+                    itemRect = GetItemRect(firstPastedItem);
+                    return bottom.IsGreaterThanOrEqual(itemRect.Top);
+                }
+            }
+            return false;
+        });
+        if (source.Any())
+        {
+            Point itemLocation = GetWorksheetSectionItemLocation(firstPastedItem);
+            double maxBottom = source.Max(item =>
+            {
+                Rect itemRect = ItemManager.GetItemRect(item);
+                return itemRect.Bottom;
+            }) - firstPastedItem.VerticalAlignmentOffset;
+            double offset;
+            Point nearestIntersection = _worksheetGrid.GetNearestIntersectionInDirection(new Point(itemLocation.X, maxBottom), Direction.Down);
+            maxBottom = nearestIntersection.Y;
+            offset = maxBottom - itemLocation.Y;
+            if (!offset.IsEqualTo(0.0))
+            {
+                IEnumerable<IWhiteboardItem> itemsToOffset = foregroundItems.Union(backgroundItems.Where(item =>
+                    GetWorksheetSectionItemLocation(item).Y.IsGreaterThan(itemLocation.Y)));
+                OffsetItemsVertically(offset, itemsToOffset);
+                return offset;
+            }
+        }
+    }
+    return 0.0;
+}
 
-[global::Quire.Mirror.MirrorStub]
-private void PushDownOverlappedBackgroundItems(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> foregroundPageWideSizables, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> backgroundItems) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private void PushDownOverlappedBackgroundItems(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> foregroundPageWideSizables, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> backgroundItems)
+{
+    double firstPastedPageWideSizableTop = foregroundPageWideSizables.Min(item =>
+    {
+        Rect itemRect = GetItemRect(item);
+        return itemRect.Top;
+    });
+    double lastPastedPageWideSizableBottom = foregroundPageWideSizables.Max(item =>
+    {
+        Rect itemRect = GetItemRect(item);
+        return itemRect.Bottom;
+    });
+    IEnumerable<IWhiteboardItem> source = backgroundItems.Where(item =>
+    {
+        Rect itemRect = GetItemRect(item);
+        if (!itemRect.Top.IsBetween(firstPastedPageWideSizableTop, lastPastedPageWideSizableBottom))
+        {
+            itemRect = GetItemRect(item);
+            if (!itemRect.Bottom.IsBetween(firstPastedPageWideSizableTop, lastPastedPageWideSizableBottom))
+            {
+                itemRect = GetItemRect(item);
+                if (itemRect.Top.IsLessThanOrEqual(firstPastedPageWideSizableTop))
+                {
+                    itemRect = GetItemRect(item);
+                    return itemRect.Bottom.IsGreaterThanOrEqual(lastPastedPageWideSizableBottom);
+                }
+                return false;
+            }
+        }
+        return true;
+    });
+    if (source.Any())
+    {
+        double topMostItemEdge = source.Min(overlapItem =>
+        {
+            Rect itemRect = GetItemRect(overlapItem);
+            return itemRect.Top;
+        });
+        IEnumerable<IWhiteboardItem> itemsToOffset = backgroundItems.Where(item =>
+            GetWorksheetSectionItemLocation(item).Y.IsGreaterThanOrEqual(topMostItemEdge));
+        double overlap = lastPastedPageWideSizableBottom - topMostItemEdge;
+        double offset = ((overlap / _worksheetGrid.GridCellSize.Height).Floor() + 1.0)
+            * _worksheetGrid.GridCellSize.Height;
+        OffsetItemsVertically(offset, itemsToOffset);
+    }
+}
 
 private void OffsetItemsVertically(double offset, IEnumerable<IWhiteboardItem> itemsToOffset)
     {
@@ -5050,9 +5137,72 @@ private static bool IsPageWideSizablePredicate(IWhiteboardItem item)
         return item is IPageWideSizable;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL local slot differs at #17 after the active child pattern match")]
 private void UpdateCalculationButtonStatus()
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+{
+    if (!IsContentActive)
+    {
+        HideFromCalculationButtonEnabled = false;
+        HideFromCalculationButtonChecked = false;
+        return;
+    }
+
+    bool canHideFromCalculationContext = false;
+    List<ICalculationHideableChild> hideableItems = new();
+    bool hideFromCalculationButtonChecked;
+    IEnumerator<IWhiteboardItem> selectedItemsEnumerator;
+    ICalculationHideableChild child;
+    ICalculationHideableChild activeChild;
+    // Keep the enumerator in slot 3 before the cast local, as in Mathcad's Release IL.
+    {
+        selectedItemsEnumerator = SelectedItems.GetEnumerator();
+        try
+        {
+            while (selectedItemsEnumerator.MoveNext())
+            {
+                child = selectedItemsEnumerator.Current as ICalculationHideableChild;
+                if (child != null)
+                {
+                    canHideFromCalculationContext |= child.CanHideFromCalculationContext;
+                    if (child.CanHideFromCalculationContext)
+                    {
+                        hideableItems.Add(child);
+                    }
+                }
+            }
+        }
+        finally
+        {
+            if (selectedItemsEnumerator != null)
+            {
+                selectedItemsEnumerator.Dispose();
+            }
+        }
+    }
+    if (ActiveItem != null)
+    {
+        activeChild = ActiveItem as ICalculationHideableChild;
+        if (activeChild != null)
+        {
+            canHideFromCalculationContext |= activeChild.CanHideFromCalculationContext;
+            if (activeChild.CanHideFromCalculationContext)
+            {
+                hideableItems.Add(activeChild);
+            }
+        }
+    }
+
+    hideFromCalculationButtonChecked = hideableItems.Count > 0;
+    foreach (ICalculationHideableChild item in hideableItems)
+    {
+        if (!item.HideFromCalculationContext)
+        {
+            hideFromCalculationButtonChecked = false;
+            break;
+        }
+    }
+    HideFromCalculationButtonEnabled = canHideFromCalculationContext;
+    HideFromCalculationButtonChecked = hideFromCalculationButtonChecked;
+}
 
 private bool ErrorCanTraceBackward()
     {
@@ -5074,7 +5224,8 @@ private bool ErrorCanTraceForward()
 
 private bool RemoveAnnotationsCanExecute()
     {
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        return new IWorksheetSection[] { Header, Footer, FirstPageHeader, FirstPageFooter, WorksheetContent }
+            .Any(section => section.HasRegionsWithConverterAnnotations);
     }
 
 public void ImportData(string fileName)

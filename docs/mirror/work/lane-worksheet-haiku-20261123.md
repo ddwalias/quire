@@ -377,3 +377,9 @@
 - Implemented `CanSeparateOverlappedItems`, `HandleDragSelection`, `RecreateDocumentAfterPageSizeChange`, and `GetIORegions<T>`; calibrated the 14-field declaration block after `GetIORegions<T>` so its closure ordinal matches Mathcad.
 - Release IL report `.mirror-cache/release-il-530a6cfb7831/release-il.json`: PASS, 3,017 checked; lint and `git diff --check` pass.
 - Parked `HandleItemsOverlapWithPageWideSizables`: its method-group cache is `<>O::<0>__IsPageWideSizablePredicate` in Quire versus Mathcad's `<>O::<2>__IsPageWideSizablePredicate`, leaving 113 versus 114 instructions. Roslyn's generated cache slot cannot be set from C# source; the method remains a `MirrorBlocked` placeholder.
+
+### WorksheetViewModel overlap helper continuation
+
+- Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `PushDownPageWideSizableToAvoidOverlap`, `PushDownOverlappedBackgroundItems`, `UpdateCalculationButtonStatus`, and `RemoveAnnotationsCanExecute`.
+- Release IL report `.mirror-cache/release-il-8f64781bb2e9/release-il.json`: PASS, 3,039 checked against `15081b141`. Lint and `git diff --check` pass.
+- Remaining: unrelated open worksheet stubs are still to be inventoried in the subsequent command and worksheet-type batches; no changed-member mismatches remain from this group.
