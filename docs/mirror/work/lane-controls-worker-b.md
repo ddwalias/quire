@@ -48,3 +48,11 @@
 - Exact: `HandleWaitForCalculationIdle` (local declaration order `flag3` before `flag`/`flag2` gives Mathcad's local slots; the `!_evaluatingEnabled` branch is an if/else so Mathcad stores `flag3 = flag = true` inline), `ProcessResult` (`_ = results["%result"] is string ? 1 : 0;` keeps the `isinst; pop` that Roslyn drops for a bare discarded `is`), `ProcessIdBoundLabels` (positive `if (results.Contains("%labels"))` form).
 - Parked: `CalculationController..ctor` (see above).
 - Release IL: Quire.Calculation PASS (246 checked, 0 failures) (`.mirror-cache/release-il-65f6f7e50c04/release-il.json`).
+
+## Batch 5 — Quire.Controls.Plots, parked retries and iterator blocker
+
+- Retries of the two parks (scratch-project Release builds, IL inspected with ilspycmd; no product code changed):
+  - `GetMarkerEquation`: Roslyn keeps the `as`-result on the stack (`dup`) for a local read only by DevAssert and one member access. Declaring the locals first, or routing the value through an `object` temporary, still dups. Still parked.
+  - `get_TraceModels`: a named `IEnumerable` local returned directly is elided to a direct `ret` (Mathcad keeps `stloc.0; ldloc.0; ret`). Still parked.
+- Blocked, not attempted: iterators `GetElementsForAxis` (ordinal 227) and `get_InternalCalculatables` (ordinal 373). `tools/worker-kit/layout.py --dry` asserts on `Controls.Plots.PlotControl` because unplaced members remain (`NumberOfPointsAction` property, two `EquationList` ctors, three `PlotTitle` ctors, a `Dictionary` member, and the explicit `IComponentConnector.Connect`), and the tool does not place them. The shared tool needs a maintainer fix before ordinal placement can run; no hand edits were made to the member order.
+
