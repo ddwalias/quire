@@ -658,3 +658,9 @@ $$4u0_8ef47fc value ignored = tail eempty value
 $$4t4_8ef2fec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4t4_8ef2fec captures value = tail emit_seq captures
 emit_seq list = case list of null -> tail eempty null | Cons pair -> let rest = pair.Field2 in tail eBind pair.Field1 (Mpl.Run.Function.closure $$4t4_8ef2fec121 rest 2)
+apptok format token arguments = new App(new Literal(omaptok format token), arguments)
+uminus format expression = tail apptok format EfiSymbolicsLexer.T_UMINUS.singleton (new Cons(expression, null))
+div format left right = tail apptok format EfiSymbolicsLexer.T_DIVIDE.singleton (new Cons(left, new Cons(right, null)))
+mult format left right = tail apptok format EfiSymbolicsLexer.T_MULT.singleton (new Cons(left, new Cons(right, null)))
+plus format left right = tail apptok format EfiSymbolicsLexer.T_PLUS.singleton (new Cons(left, new Cons(right, null)))
+minus format left right = tail apptok format EfiSymbolicsLexer.T_MINUS.singleton (new Cons(left, new Cons(right, null)))
