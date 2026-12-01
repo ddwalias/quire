@@ -1561,8 +1561,7 @@ static void EmitReturningExpression(MplExpr expression,
                 EmitExternalStaticField(il, conditional.Value, install);
             else throw new KeyNotFoundException($"No local or argument named {conditional.Value}.");
             var retainConditionalValue = UsesVariable(conditional.WhenNull, conditional.Value)
-                || UsesVariable(conditional.WhenNonNull, conditional.Value)
-                || !IsNullBooleanTree(conditional.WhenNull) || !IsNullBooleanTree(conditional.WhenNonNull);
+                || UsesVariable(conditional.WhenNonNull, conditional.Value);
             if (retainConditionalValue) il.Emit(OpCodes.Dup);
             if (conditional.NonNullFirst)
             {

@@ -688,3 +688,5 @@ emitToXMLForClassic expression = tail emitToStringForClassic (emitExpression Efi
 emitToXMLForPrimeTwo expression = tail emitToStringForPrimeTwo (emitExpression EfiSymbolicsLexer.XML.singleton expression)
 emitToXMLForAny schema expression = tail emitToStringForAny schema (emitExpression EfiSymbolicsLexer.XML.singleton expression)
 hold expression = new App(EfiSymbolicsEmitter.values.id_hold, new Cons(expression, null))
+derivStyle style expression = if style == null then null else tail fDerivStyle expression
+derivType derivation = if derivation == null then "ml:partDerivative" else "ml:derivative"
