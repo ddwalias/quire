@@ -739,9 +739,32 @@ internal partial class VisualMathRegionNode
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("the ICanBlockFocus conditional and the local layout differ from the original (brtrue sense at #19)")]
-    private void HandleLostFocus(object sender, RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleLostFocus(object sender, RoutedEventArgs e)
+    {
+        ICanBlockFocus canBlockFocus = e.Handled ? CanBlockFocusUtils.TryFindICanBlockFocusAncestorUntilGivenAncestorIsReached(e, this) : null;
+        RequestToAllowContextMenu?.Invoke(false);
+        if (!IsLogicalFocusWithin)
+        {
+            if (e.Handled && DebugTools.AssertNotNull(canBlockFocus, null).Passed)
+            {
+                _ = canBlockFocus.BlockFocus;
+                // The original returns inside the block and again after it; the second return keeps Release IL's two ret instructions.
+                return;
+            }
+            return;
+        }
+        if (canBlockFocus != null && canBlockFocus.IsAdornerFocused)
+        {
+            return;
+        }
+        if (!IsKeyboardFocusWithin && !Activating)
+        {
+            IsLogicalFocusWithin = false;
+            ClearKeyStrokesCache();
+            FireDeactivated();
+            e.Handled = true;
+        }
+    }
 
     protected override void OnLostMouseCapture(System.Windows.Input.MouseEventArgs e)
     {

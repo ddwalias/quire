@@ -58,6 +58,11 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 10: VisualMathRegionNode.HandleLostFocus
+
+- Exact now. The condition is `if (!IsLogicalFocusWithin) { if (e.Handled && AssertNotNull(...).Passed) { _ = BlockFocus; return; } return; }`, then `if (canBlockFocus != null && IsAdornerFocused) return;`, then `if (!IsKeyboardFocusWithin && !Activating) { ... }`. The two returns in the first block keep Release IL's two `ret`s; the `!a && !b` form gives the shared-exit branch layout.
+- Release IL: PASS, 5163 checked, 5163 exact, 0 failures. Unfinished: 95.
+
 ## Batch 9: EquationControl.ToggleAlgorithmOption
 
 - Exact now: `if (!IsAlgorithmSupportOptions()) { DevAssert(false); return; }`, then a `string` switch with `multiStart` and `optimize` cases, then `FireAlgorithmChanged()`.
