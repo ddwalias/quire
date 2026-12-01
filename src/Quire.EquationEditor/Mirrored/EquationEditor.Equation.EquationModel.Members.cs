@@ -366,9 +366,58 @@ public partial class EquationModel
         RequestRestoreInsertionPoint?.Invoke(this, e);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Warnings lambda <.ctor>b__ ordinal binds to an unfinished closure; wait for ctor-ordinal binding")]
-    private EquationModel(EquationModel source) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private EquationModel(EquationModel source)
+    {
+        using (new CommandScope(new CompoundCommand()))
+        {
+            ReplaceDirectionForMultiKeyOp = source.ReplaceDirectionForMultiKeyOp;
+            h__ = global::Quire.Native.PtcEquationEditor.r.a_;
+            i__ = global::Quire.Native.PtcEquationEditor.ax.a__;
+            j__ = a__;
+            k__ = (IResultTreeFormatter)source.k__.Clone();
+            aw = source.CalculatingStatus;
+            ab();
+            Root.Descriptor = source.Root.Descriptor;
+            Root[0] = source.Root[0].Clone();
+            HookupDescendantsMatrixFormatChanged();
+            global::Quire.Native.PtcEquationEditor.s currentNode = new global::Quire.Native.PtcEquationEditor.s(source.q.Current);
+            q = source.q.ChangeCurrent(currentNode.b(Root));
+            if (source.p != null)
+            {
+                p = source.p.CloneForNewTree(Root);
+            }
+            g__ = source.g__.c(Root);
+            if (source.o == source.m__)
+            {
+                o = m__;
+            }
+            else if (source.o == source.n)
+            {
+                o = n;
+            }
+            r__ = source.r__;
+            u__ = source.u__;
+            CalculationError = source.CalculationError;
+            if (source.x__ != null)
+            {
+                global::Quire.Native.PtcEquationEditor.s errorNode = new global::Quire.Native.PtcEquationEditor.s(source.x__);
+                x__ = errorNode.b(Root);
+            }
+            a(source.bd?.Select(a).ToList());
+            if (source.v__ != null)
+            {
+                v__ = source.v__.Clone();
+            }
+            w__ = source.w__;
+            if (source.ab__ != null)
+            {
+                ab__ = source.ab__.Clone();
+            }
+            ac__ = source.ac__;
+            ad__ = source.ad__;
+            bf = source.VisibleLhsOfDefinition;
+        }
+    }
 
     [System.Runtime.CompilerServices.SkipLocalsInit] // Mathcad emits this method with .initlocals off
     private void ab()
