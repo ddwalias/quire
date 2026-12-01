@@ -1,0 +1,5 @@
+LIBRARY coretools_sh.dll
+EXPORTS
+    ?POleBitmapCreateHNDFromSite@@YAPEAUPOleBitmapHND_st@@PEAUHDC__@@PEBUPOleSite@@IIH@Z
+    ?POleBitmapGetHBitmap@@YAPEAUHBITMAP__@@PEAUPOleBitmapHND_st@@@Z
+    POleBitmapDisposeHND

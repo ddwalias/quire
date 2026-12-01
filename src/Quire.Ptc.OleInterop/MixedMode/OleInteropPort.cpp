@@ -67,20 +67,27 @@ struct POleSite
     virtual void SetHostNames(wchar_t const* appName, wchar_t const* objName) = 0;
     virtual void slot40() = 0;
     virtual void SetEventCallback(POleEventCallback callback, void* data1, void* data2) = 0;
-    virtual void slot42() = 0;
+    virtual void ClearEventCallback(POleEventCallback callback, void* data1, void* data2) = 0;
     virtual void slot43() = 0;
     virtual void slot44() = 0;
     virtual void slot45() = 0;
     virtual void slot46() = 0;
     virtual bool UpdateStorage() = 0;
     virtual long Run() = 0;
-    virtual bool Save(wchar_t* filename, wchar_t** excludeElementsNames, unsigned __int64 count) = 0;
+    virtual bool Save(wchar_t const* filename, wchar_t** excludeElementsNames, unsigned __int64 count) = 0;
     virtual void SetOleContainerPath(wchar_t const* containerPath) = 0;
 };
 struct POleBitmapHND_st;
 struct HDC__;
 struct HBITMAP__;
 struct _GUID;
+struct HWND__;
+
+__declspec(dllimport) POleBitmapHND_st* __cdecl POleBitmapCreateHNDFromSite(HDC__* hdc, POleSite const* site, unsigned int width, unsigned int height, int flags);
+__declspec(dllimport) HBITMAP__* __cdecl POleBitmapGetHBitmap(POleBitmapHND_st* bitmap);
+extern "C" __declspec(dllimport) void __cdecl POleBitmapDisposeHND(POleBitmapHND_st* bitmap);
+extern "C" __declspec(dllimport) HDC__* __stdcall GetDC(HWND__* window);
+extern "C" __declspec(dllimport) int __stdcall ReleaseDC(HWND__* window, HDC__* dc);
 
 namespace Quire
 {
@@ -194,15 +201,17 @@ namespace PtcOleInterop
     public ref class OleSite : Quire::OLE::IOleSiteManager
     {
     private:
-        static List<WeakReference^>^ _instances = gcnew List<WeakReference^>();
-        static int _flags = 7;
-        static int NextId = 0;
+        static List<WeakReference^>^ _instances;
+        static int _flags;
+        static int NextId;
         int _id;
         bool _isEditing;
         POleSite* _pSite;
         POleBitmapHND_st* _pole_img_hnd;
         System::Windows::Threading::Dispatcher^ _dispatcher;
         PSiteDestructor^ _pSiteDestructor;
+        delegate int POleEventDelegate(pole_event_data* eventData, void* data1, void* data2);
+        POleEventDelegate^ _OnPOleEventCB;
         OleEventDelegate^ _onOleEvent;
         Action^ _shown;
         Action^ _hidden;
@@ -214,13 +223,39 @@ namespace PtcOleInterop
         Action^ _editingEnded;
 
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Static initializer field ordering remains different; const_cast assignment is rejected because C++/CLI requires the const static field initializer")]
+        [Quire::Mirror::MirrorBlockedAttribute("Four cctor/field forms tried: declared initializer fields reorder `_flags` first; explicit mutable-field cctor has only the missing IsConst modifier; const initializer plus const_cast adds a duplicate 7 assignment; const_cast without an initializer fails C++/CLI. Reports release-il-e3a6ee95b57e, release-il-oleinterop-9-cctor-explicit, -cctor-constcast, release-il-a60ff81a53ff")]
         static OleSite()
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"OleSite::.cctor"));
         }
 
-        [Quire::Mirror::MirrorStubAttribute] __declspec(noinline) void ReleaseResources() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ReleaseResources")); }
+        __declspec(noinline) HBITMAP__* CreateHBitmapForDC(System::Windows::Int32Rect newRect, HDC__* hdc)
+        {
+            int width = newRect.Width;
+            int height = newRect.Height;
+            POleBitmapHND_st* oldBitmap = _pole_img_hnd;
+            if (oldBitmap != nullptr)
+            {
+                POleBitmapDisposeHND(oldBitmap);
+                _pole_img_hnd = nullptr;
+            }
+
+            POleBitmapHND_st* bitmap = POleBitmapCreateHNDFromSite(hdc, _pSite, static_cast<unsigned int>(width), static_cast<unsigned int>(height), 0);
+            _pole_img_hnd = bitmap;
+            if (bitmap != nullptr)
+            {
+                HBITMAP__* handle = POleBitmapGetHBitmap(bitmap);
+                GC::KeepAlive(this);
+                return handle;
+            }
+
+            GC::KeepAlive(this);
+            return nullptr;
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Three native-callback source forms tried: virtual call with site local (65 vs 63 IL), explicit raw vtable slot cast (65 vs 63), and inline virtual call (64 vs 63); native struct owner also needs MethodAudit fix. Reports release-il-oleinterop-9-release-resources.json, -direct.json, -inline.json")]
+        __declspec(noinline) void ReleaseResources() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ReleaseResources")); }
         [Quire::Mirror::MirrorStubAttribute]
         [Quire::Mirror::MirrorBlockedAttribute("Three callback call forms tried; the vtable function pointer spill adds 2 IL entries (46 vs 44), and `pole_event_data*` owner identity also needs the MethodAudit native-module name fix; reports release-il-oleinterop-8-initialize-slots, -direct, -calli")]
         void Initialize()
@@ -440,11 +475,8 @@ namespace PtcOleInterop
         [Quire::Mirror::MirrorBlockedAttribute("Three `_flags` declarations tried: static int loses IsConst, static const inlines 7, and explicit modopt declaration fails C3646; reports release-il-oleinterop-7-create-site-retry, -const, -modopt")]
         virtual bool CreateSiteFromProgID(String^ progID, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromProgID")); }
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Save call-site locals still differ and depend on blocked PrepareArrayOfStrings; report release-il-5958fdadf3ab")]
-        virtual bool Save(String^ filename, array<String^>^ excludeElementsNames)
-        {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Save"));
-        }
+        [Quire::Mirror::MirrorBlockedAttribute("Three Save source shapes tried: idiomatic locals (88 vs 84 IL), Mathcad local declaration order (90 vs 84), and inline native vtable call (87 vs 84); call-site local ordering still differs and PrepareArrayOfStrings remains blocked. Reports release-il-oleinterop-9-save-attempt1.json, -attempt2.json, -attempt3.json")]
+        virtual bool Save(String^ filename, array<String^>^ excludeElementsNames) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Save")); }
         virtual bool UpdateStorage()
         {
             POleSite* site = _pSite;
@@ -544,7 +576,16 @@ namespace PtcOleInterop
             }
             return oleResult;
         }
-        [Quire::Mirror::MirrorStubAttribute] virtual IntPtr CreateHBitmap(System::Windows::Int32Rect newRect, IntPtr hwndPtr) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateHBitmap")); }
+        virtual IntPtr CreateHBitmap(System::Windows::Int32Rect newRect, IntPtr hwndPtr)
+        {
+            HWND__* hwnd = static_cast<HWND__*>(hwndPtr.ToPointer());
+            HDC__* dc = GetDC(hwnd);
+            HBITMAP__* bitmap = CreateHBitmapForDC(newRect, dc);
+            ReleaseDC(hwnd, dc);
+            IntPtr result = bitmap == nullptr ? IntPtr::Zero : IntPtr(bitmap);
+            GC::KeepAlive(this);
+            return result;
+        }
         virtual Object^ GetOleObject(bool forceRun)
         {
             Object^ oleObject = PtcOleInteropHelper::GetOleObject(_pSite, forceRun, false);
