@@ -213,3 +213,9 @@
 - Tooling note: `reference.py` needs `PYTHONUTF8=1` on Windows, and an empty `.il` cache file from an interrupted run has to be regenerated with `--force`.
 - Release IL: Quire.Controls.Plots PASS (4895 checked, 0 failures) (`.mirror-cache/release-il-c853d245e24e/release-il.json`).
 - Remaining PlotControl stub lines: 23 (includes the parked members and unmarked placeholders not yet attempted).
+
+## Batch 27 — worksheet XML conversion and region persistence (3 exact)
+
+- Exact: `ConvertToWorkseetXmlDocumentAndValidate` (`using` around a try/catch, then a second try/catch on `XmlSchemaValidationException`; `string.Format` in the assertions), `GetRegionPersistentData` (the `BackgroundType` `TryParse` assertion first, then the positive null-checked assignments; the `plotType` object initializer with the XY/polar ternary), `SetRegionPersistentData` (`data is plotType` positive block with the `throw` after it).
+- Release IL: Quire.Controls.Plots PASS (4898 checked, 0 failures) (`.mirror-cache/release-il-e6b3ac1b4ed4/release-il.json`).
+- Remaining PlotControl stub lines: 20 (includes the parked members and unmarked placeholders not yet attempted).

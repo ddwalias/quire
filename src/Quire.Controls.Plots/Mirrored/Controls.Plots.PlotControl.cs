@@ -2852,7 +2852,39 @@ public partial class PlotControl
         }
     }
 
-    private static global::System.Xml.XmlNode ConvertToWorkseetXmlDocumentAndValidate(global::Quire.PersistentDataObjects.plotType plotType, bool withOverrides) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static global::System.Xml.XmlNode ConvertToWorkseetXmlDocumentAndValidate(global::Quire.PersistentDataObjects.plotType plotType, bool withOverrides)
+    {
+        global::System.Xml.XmlDocument xmlDocument = new global::System.Xml.XmlDocument();
+        xmlDocument.AppendChild(xmlDocument.CreateElement("worksheet", "http://schemas.mathsoft.com/worksheet50"));
+        global::System.Xml.XmlElement xmlElement = xmlDocument.CreateElement("regions", "http://schemas.mathsoft.com/worksheet50");
+        global::Quire.PersistentDataObjects.worksheetRegionType regionData = new global::Quire.PersistentDataObjects.worksheetRegionType
+        {
+            regionid = "0",
+            Item = plotType
+        };
+        using (global::Quire.Xml.XmlNodeWriter xmlWriter = new global::Quire.Xml.XmlNodeWriter(xmlElement))
+        {
+            try
+            {
+                global::Quire.PersistentDataObjects.worksheetRegionType.GetXmlSerializer(withOverrides).Serialize(xmlWriter, regionData);
+            }
+            catch (Exception ex)
+            {
+                DebugTools.DevAssert(false, string.Format("Plot data object serialization assertion: {0}", ex.Message));
+            }
+        }
+        xmlDocument.FirstChild.AppendChild(xmlElement);
+        global::Quire.Serialization.SpiritResolver.InitializeDocument(xmlDocument, global::Quire.Xml.SchemasManager.Worksheet50);
+        try
+        {
+            xmlDocument.Validate(null);
+        }
+        catch (global::System.Xml.Schema.XmlSchemaValidationException ex2)
+        {
+            DebugTools.DevAssert(false, string.Format("Plot data object serialization assertion: {0}", ex2.Message));
+        }
+        return xmlElement.FirstChild.FirstChild;
+    }
 
     private static readonly global::System.Windows.RoutedEvent _changedEvent;
 
@@ -2914,9 +2946,78 @@ public partial class PlotControl
         return xmlElement;
     }
 
-    public global::System.Collections.Generic.IList<global::Quire.Serialization.IRegionPersistentData> SetRegionPersistentData(global::Quire.Serialization.IDeS11NProvider d11NProvider, object data) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::System.Collections.Generic.IList<global::Quire.Serialization.IRegionPersistentData> SetRegionPersistentData(global::Quire.Serialization.IDeS11NProvider d11NProvider, object data)
+    {
+        if (data is global::Quire.PersistentDataObjects.plotType plotType2)
+        {
+            if (_model.PlotTitleModel != null)
+            {
+                _model.PlotTitleModel.DeS11NProvider = d11NProvider;
+            }
+            if (_model.PlotLegendModel != null)
+            {
+                _model.PlotLegendModel.DeS11NProvider = d11NProvider;
+            }
+            if (_model.rangeAxis.AxisTitleModel != null && _model.PrimaryResultAxis.AxisTitleModel != null)
+            {
+                _model.rangeAxis.AxisTitleModel.DeS11NProvider = d11NProvider;
+                _model.PrimaryResultAxis.AxisTitleModel.DeS11NProvider = d11NProvider;
+            }
+            DebugTools.DevAssert(Enum.TryParse<global::Quire.Controls.Core.BackgroundTypeE>(plotType2.backgroundtype.ToString(), ignoreCase: true, out var result), "failed to parse 2Dplot background");
+            _model.BackgroundType = result;
+            HasOriginPositioning = plotType2.originpositioning;
+            ShowAxisExpressions = plotType2.showaxisexpressions;
+            _model.PlotXmlNode = (PlotType == PlotType.XY)
+                ? BuildPlotXmlNodeFromChildren(global::Quire.Xml.xmlWorksheetNodeNames.xyPlot, (plotType2.Item as global::Quire.PersistentDataObjects.xyPlotType).InnerXml, d11NProvider.NameSpaceManager)
+                : BuildPlotXmlNodeFromChildren(global::Quire.Xml.xmlWorksheetNodeNames.polarPlot, (plotType2.Item as global::Quire.PersistentDataObjects.polarPlotType).InnerXml, d11NProvider.NameSpaceManager);
+            HideFromCalculationContext = plotType2.disablecalc;
+            ViewModel.UpdateFromModel();
+            SetGraphSize(1);
+            if (_rangeAxis != null)
+            {
+                _rangeAxis.IsLinearizedRangeAssertEnabled = true;
+            }
+            if (_primaryResultAxis != null)
+            {
+                _primaryResultAxis.IsLinearizedRangeAssertEnabled = true;
+            }
+            return null;
+        }
+        throw new ArgumentException("should be of plotType");
+    }
 
-    public object GetRegionPersistentData(global::Quire.Serialization.IS11NProvider s11NProvider) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public object GetRegionPersistentData(global::Quire.Serialization.IS11NProvider s11NProvider)
+    {
+        DebugTools.DevAssert(Enum.TryParse<global::Quire.PersistentDataObjects.BackgroundType>(_model.BackgroundType.ToString(), ignoreCase: true, out var result), "failed to parse 2Dplot background");
+        if (_model.PlotTitleModel != null)
+        {
+            _model.PlotTitleModel.S11NProvider = s11NProvider;
+        }
+        if (_model.PlotLegendModel != null)
+        {
+            _model.PlotLegendModel.S11NProvider = s11NProvider;
+        }
+        if (_model.rangeAxis.AxisTitleModel != null && _model.PrimaryResultAxis.AxisTitleModel != null)
+        {
+            _model.rangeAxis.AxisTitleModel.S11NProvider = s11NProvider;
+            _model.PrimaryResultAxis.AxisTitleModel.S11NProvider = s11NProvider;
+        }
+        global::System.Xml.XmlNode[] innerXml = _model.PlotXmlNode.ChildNodes.Cast<global::System.Xml.XmlNode>().ToArray();
+        return new global::Quire.PersistentDataObjects.plotType
+        {
+            originpositioning = HasOriginPositioning,
+            showaxisexpressions = ShowAxisExpressions,
+            backgroundtype = result,
+            disablecalc = HideFromCalculationContext,
+            Item = (PlotType == PlotType.XY) ? ((global::Quire.PersistentDataObjects.plotBaseType)new global::Quire.PersistentDataObjects.xyPlotType
+            {
+                InnerXml = innerXml
+            }) : ((global::Quire.PersistentDataObjects.plotBaseType)new global::Quire.PersistentDataObjects.polarPlotType
+            {
+                InnerXml = innerXml
+            })
+        };
+    }
 
     private void ChangeNumOfPointsCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) {
 		if (sender is PlotControl && e.Parameter != null)
