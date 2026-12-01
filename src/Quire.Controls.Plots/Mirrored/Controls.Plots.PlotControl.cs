@@ -36,7 +36,6 @@ namespace Quire.Controls.Plots;
 
 public partial class PlotControl
 {
-
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.PlotControl+NumberOfPointsAction, Ptc.Controls.Plots")]
         public enum NumberOfPointsAction
         {
@@ -45,101 +44,172 @@ public partial class PlotControl
             Set = 2,
         }
 
+    public global::Quire.Controls.Plots.PlotTitle PlotTitle => _plotTitle;
+
+    internal global::System.Windows.Visibility ResultEquationsVisibility => _resultEquations.Visibility;
+
+    internal global::System.Windows.Visibility RangeEquationsVisibility => _rangeEquations.Visibility;
+
     internal const string x0 = "PART_X0";
+
     internal const string y0 = "PART_Y0";
+
     internal const string partPlotGraph = "PART_PlotGraph";
+
     internal const string x1 = "PART_X1";
+
     internal const string sharedY1 = "PART_SharedY1";
+
     internal const string y1 = "PART_Y1";
+
     internal const string x2 = "PART_X2";
+
     internal const string x3 = "PART_X3";
+
     internal const string x4 = "PART_X4";
+
     internal const string x5 = "PART_X5";
+
     internal const string y2 = "PART_Y2";
+
     internal const string y3 = "PART_Y3";
+
     internal const string y4 = "PART_Y4";
+
     internal const string y5 = "PART_Y5";
+
     internal const string xSplitter = "PART_xSplitter";
+
     internal const string ySplitter = "PART_ySplitter";
+
     internal const string RadialAxis = "PART_PlotGraphRadialAxis";
+
     internal const string AngularAxis = "PART_PlotGraphAngularAxis";
+
     internal const string TitleTop = "PART_TitleTop";
+
     internal const string TitleBottom = "PART_TitleBottom";
+
     internal const string xAxisTitle = "PART_XAxisTitle";
+
     internal const string yAxisTitle = "PART_YAxisTitle";
+
     internal const string InitialPlotTitleText = "Plot Title";
+
     internal const string InitialXAxisTitleText = "X-axis Title";
+
     internal const string InitialYAxisTitleText = "Y-axis Title";
+
     internal const string LegendBelow = "PART_PlotLegendBelow";
+
     internal const string LegendTopLeft = "PART_PlotLegendTopLeft";
+
     internal const string LegendTopRight = "PART_PlotLegendTopRight";
+
     internal const string LegendBottomLeft = "PART_PlotLegendBottomLeft";
+
     internal const string LegendBottomRight = "PART_PlotLegendBottomRight";
+
     protected const string PlotGrid = "plotGrid";
+
     private const string MarkersControl = "PART_MarkersControl";
+
     public const int NumOfPoints_Step = 100;
+
     public const int NumberOfPoints_Min = 100;
+
     public const int NumberOfPoints_Max = 3000;
+
     private static readonly global::Quire.DoubleComparer _doubleComparer;
+
     private readonly global::Quire.Controls.Plots.EquationList _resultEquations = new EquationList();
+
     private readonly global::Quire.Controls.Plots.EquationList _rangeEquations = new EquationList();
+
     internal readonly global::Quire.Controls.Plots.PlotTitle _plotTitle = new PlotTitle(PlotTitleType.Plot);
+
     private readonly global::Quire.Controls.Plots.IPlotTitleModel _plotTitleModel;
+
     private readonly global::Quire.Controls.Plots.ViewModel.PlotTitleViewModel _plotTitleViewModel;
+
     internal readonly global::Quire.Controls.Plots.PlotTitle XAxisTitle = new PlotTitle(PlotTitleType.XAxis);
+
     internal readonly global::Quire.Controls.Plots.PlotTitle YAxisTitle = new PlotTitle(PlotTitleType.YAxis);
+
     private readonly global::System.Collections.Generic.Dictionary<string, global::Quire.Controls.Plots.Presenter.IPlotAxisView> _subregionMap = new Dictionary<string, IPlotAxisView>();
+
     private readonly global::Quire.Controls.Plots.Presenter.IPlotModel _model;
+
     private readonly global::Quire.Controls.Plots.ViewModel.PlotViewModel _viewModel;
+
     private readonly global::Quire.Controls.Plots.IPlotStrategy _plotStrategy;
+
     private readonly global::Quire.Calculation.Core.Support.CalculatableChildHider _childHider;
+
     private global::Quire.Controls.Plots.PlotLegend _plotLegend;
+
     private global::Quire.Controls.Plots.PlotItemAdorner _plotItemAdorner;
+
     private global::Quire.Controls.Plots.PlotItemPlaceholder[] _rangeLegendsPositions;
+
     private global::Quire.Controls.Plots.PlotItemPlaceholder[] _resultLegendsPositions;
+
     private global::Quire.Controls.Plots.PlotItemPlaceholder[] _plotTitlePositions;
+
     private global::Quire.Controls.Plots.PlotItemPlaceholder _sharedResultLegendPosition;
+
     private global::Quire.Controls.Plots.PlotItemPlaceholder[] _plotLegendPositions;
+
     protected global::System.Windows.Controls.Grid _plotGrid;
+
     private global::System.Windows.Controls.ItemsControl _markersControl;
+
     private global::System.Windows.Controls.ContentControl _graphPlaceholder;
+
     private global::Quire.Controls.Plots.PlotGraphAxis _rangeAxis;
+
     private global::Quire.Controls.Plots.PlotGraphAxis _primaryResultAxis;
+
     private int _rangeLegendPositionIndex;
+
     private int _resultLegendPositionIndex;
+
     private int _plotTitlePositionIndex;
+
     private int _plotLegendPositionIndex;
+
     private bool _plotSizeChanging;
+
     private global::System.Windows.Size _referenceSizeForPostUnfixate = Size.Empty;
+
     private int _numCells;
+
     private global::System.Nullable<bool> _xEquationSizeChangingDueToPlotSizeChanged;
+
     private global::System.Windows.Controls.ContentControl _dropTarget;
+
     private bool _resizeInProgress;
+
     private bool _expressionVisibilityChangeInProgress;
+
     private bool _isActivationPending;
+
     private bool _resizeEventsInitialized;
+
     private double _expressionHorizontalExtentBeforeChange;
+
     private double _graphHeightBeforeShowingLegendBelow = double.NaN;
+
     private static readonly global::System.Type _typeOfThis;
+
     private global::System.Action _attachGraphSizeChangedOnApplyTemplate;
+
     public static readonly global::System.Windows.DependencyProperty PlotTypeProperty;
+
     private static readonly global::System.Windows.Visibility HiddenExpressionsVisibility;
-    private const string XAxisEquationDataObjectsPropertyName = "XAxisEquationDataObjects";
-    private const string PrimaryYAxisEquationDataObjectsPropertyName = "PrimaryYAxisEquationDataObjects";
-    private static void HandleContainedInCollapsedWhiteboardChanged(global::System.Windows.DependencyObject sender, global::System.Windows.DependencyPropertyChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private static void HandleMinWidthChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
-    {
-        ((PlotControl)obj).HandleMinWidthChanged();
-    }
+    internal bool IsExpressionVisibilityChangeInProgress => _expressionVisibilityChangeInProgress;
 
-    private static void HandleMinHeightChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
-    {
-        ((PlotControl)obj).HandleMinHeightChanged();
-    }
-    public static readonly global::System.Windows.DependencyProperty IsInPrintingProperty;
-    public static readonly global::System.Windows.DependencyProperty IsDropTargetProperty;
-    public static readonly global::System.Windows.Input.RoutedCommand ToggleTicks;
     static PlotControl()
         {
             _doubleComparer = DoubleComparer.DefaultDoubleComparer;
@@ -182,10 +252,23 @@ public partial class PlotControl
             AttachedProperties.ContainedInCollapsedWhiteboardProperty.OverrideMetadata(_typeOfThis, new FrameworkPropertyMetadata(HandleContainedInCollapsedWhiteboardChanged));
         }
 
+    private static void HandleContainedInCollapsedWhiteboardChanged(global::System.Windows.DependencyObject sender, global::System.Windows.DependencyPropertyChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private static void HandleMinWidthChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
+    {
+        ((PlotControl)obj).HandleMinWidthChanged();
+    }
+
+    private static void HandleMinHeightChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
+    {
+        ((PlotControl)obj).HandleMinHeightChanged();
+    }
+
     public PlotControl()
             : this(PlotType.XY, new XYPlotStrategy())
         {
         }
+
     internal PlotControl(PlotType type, IPlotStrategy strategy)
         {
             EventHandler layoutUpdatedEventHandler = null;
@@ -282,6 +365,10 @@ public partial class PlotControl
             Axes = new PlotGraphAxis[2] { _rangeAxis, _primaryResultAxis };
         }
 
+    public override global::Quire.Controls.Core.IMathFormat DeserializeMathFormat { get => base.DeserializeMathFormat; set => base.DeserializeMathFormat = value; }
+
+    public override global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IdLabels, global::Quire.Controls.Core.ExtendedFont> DeserializeLabeledIdFormat { get => base.DeserializeLabeledIdFormat; set => base.DeserializeLabeledIdFormat = value; }
+
     private void HandleMinHeightChanged()
     {
         if (Height < MinHeight)
@@ -314,6 +401,8 @@ public partial class PlotControl
         AttachedProperties.SetContainedInCollapsedWhiteboard(newTrace, AttachedProperties.GetContainedInCollapsedWhiteboard(this));
     }
 
+    protected bool IsResizing => ResizableElementAttachedProperties.GetIsResizing(this);
+
     private static void IsResizingChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         if (!(sender is PlotControl plotControl))
@@ -325,13 +414,23 @@ public partial class PlotControl
             plotControl.Graph.SetIsResizing(plotControl.IsResizing);
         }
     }
+
     private void PlotControlLoaded() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void SelectAllTraces() {
 		SelectedTraces = new List<IPlotTrace>(Traces);
 	}
-    private const string PlotTitleDataObjectPropertyName = "PlotTitleDataObject";
-    private const string TracesPropertyName = "Traces";
+
+    public override Size PlotGraphSize
+    {
+        get
+        {
+            return _model.GraphSize;
+        }
+    }
+
     private void InitializeResizeEventsAfterLoading() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     protected virtual void PostInitializeResizeEventsAfterLoading() {
 		_rangeAxis.SetLegendWidthWhenLayoutReady();
 		_primaryResultAxis.SetLegendWidthWhenLayoutReady();
@@ -342,12 +441,14 @@ public partial class PlotControl
 		}
 		_postInitializeResizeEventsCallback = null;
 	}
+
     private void OnPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) {
 		if (e.PropertyName == "GridCellSize")
 		{
 			UpdatePlaceholders();
 		}
 	}
+
     protected override void BindCommands() {
 		CommandBindings.Add(new CommandBinding(PlotControlBase.addRowCommand, AddRowCommandExecute, TraceCommandCanExecute));
 		CommandBindings.Add(new CommandBinding(PlotControlBase.DeleteTraceCommand, DeleteTraceCommandExecute, TraceCommandCanExecute));
@@ -367,22 +468,38 @@ public partial class PlotControl
 		CommandBindings.Add(new CommandBinding(TogglePlotTitleVisibilityCommand, TogglePlotTitleCommandExecute, TogglePlotTitleCommandCanExecute));
 		CommandBindings.Add(new CommandBinding(PlotControlBase.TogglePlotLegendVisibilityCommand, TogglePlotLegendVisibilityExecuted, TogglePlotLegendVisibilityCanExecute));
 	}
+
     protected override global::System.Collections.Generic.List<global::Quire.Controls.EquationControl> BuildEquationList() {
 		List<EquationControl> list = new List<EquationControl>();
 		AddEquationsFromList(_resultEquations, list);
 		AddEquationsFromList(_rangeEquations, list);
 		return list;
 	}
+
     protected override global::System.Collections.Generic.List<global::Quire.Controls.Text.RichTextTitle> BuildLabelsList() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     protected override global::System.Collections.Generic.List<global::Quire.Controls.EquationControl> CreateTickMarksAndMarkersList() {
 		return _plotStrategy.BuildEditableAxisRelatedElements(this);
 	}
+
     protected override void OnTraversedFocusEvent(object sender, global::Quire.Wpf.CustomRoutedEventArgs<global::System.Windows.Input.FocusNavigationDirection> args) {
 		ActivePlotEquation = (((int)args.Parameter == 0) ? _resultEquations[0] : _rangeEquations[_rangeEquations.EquationCount - 1]);
 		ActivePlotEquation.DelegateFocus();
 		CustomRoutedEventArgs<FocusNavigationDirection> e2 = new CustomRoutedEventArgs<FocusNavigationDirection>(args.RoutedEvent, args.Parameter);
 		ActivePlotEquation.RaiseEvent(e2);
 	}
+
+    public override PlotType PlotType
+    {
+        get
+        {
+            return (PlotType)GetValue(PlotTypeProperty);
+        }
+        protected set
+        {
+            SetValue(PlotTypeProperty, value);
+        }
+    }
 
     private static void HandleShowAxisExpressionsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -402,14 +519,19 @@ public partial class PlotControl
             plotControl.SwitchExpressionsVisibility(Visibility.Visible);
         }
     }
-    public static readonly global::System.Windows.Input.RoutedCommand ToggleNumbered;
-    public static readonly global::System.Windows.Input.RoutedCommand ChangeTraceTypeCommand;
-    public static readonly global::System.Windows.Input.RoutedCommand ToggleAxisScalingCommand;
-    public static readonly global::System.Windows.Input.RoutedUICommand TogglePlotTitleVisibilityCommand;
-    public static readonly global::System.Windows.Input.RoutedUICommand ToggleAxisTitleVisibilityCommand;
-    public static readonly global::System.Windows.Input.RoutedUICommand AddVerticalMarkerCommand;
-    public static readonly global::System.Windows.Input.RoutedUICommand AddHorizontalMarkerCommand;
+
+    private const string XAxisEquationDataObjectsPropertyName = "XAxisEquationDataObjects";
+
+    private const string PrimaryYAxisEquationDataObjectsPropertyName = "PrimaryYAxisEquationDataObjects";
+
+    public static readonly global::System.Windows.DependencyProperty IsInPrintingProperty;
+
+    public static readonly global::System.Windows.DependencyProperty IsDropTargetProperty;
+
+    public static readonly global::System.Windows.Input.RoutedCommand ToggleTicks;
+
     private void SwitchExpressionsVisibility(global::System.Windows.Visibility visibility) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void ShowHidePseudoErrorFrame(global::System.Windows.Visibility equationVisibility) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void CanNavigateToYEquationList(object sender, CanExecuteRoutedEventArgs e)
@@ -465,640 +587,12 @@ public partial class PlotControl
             MakeSureYEquationsNotOutsidePlot(_resultLegendsPositions[_resultLegendPositionIndex], _resultEquations);
         }
     }
+
     private void PreserveGraphHeightAfterShowingBelowLegend() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void MakeSurePlotLegendNotOutsidePlot(bool changePlotSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void MakeSureXEquationsNotOutsidePlot(bool changePlotSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void MakeSureYEquationsNotOutsidePlot(global::Quire.Controls.Plots.PlotItemPlaceholder equationPlaceholder, global::Quire.Controls.Plots.EquationList equations) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-	private void GraphSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-	private void OnLayoutUpdated(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void CorrectHeightIfXEquationSizeIsChanged(double verticalChange) {
-		if (_xEquationSizeChangingDueToPlotSizeChanged.HasValue)
-		{
-			if (_doubleComparer.Compare(verticalChange, 0.0) < 0 && _xEquationSizeChangingDueToPlotSizeChanged.Value)
-			{
-				Height -= verticalChange;
-			}
-			if (_doubleComparer.Compare(verticalChange, 0.0) > 0 && !_xEquationSizeChangingDueToPlotSizeChanged.Value && DebugTools.DevAssert(Height - verticalChange > 0.0, "Trying to set negative value in Height property.").Passed)
-			{
-				Height -= verticalChange;
-			}
-			_xEquationSizeChangingDueToPlotSizeChanged = null;
-		}
-	}
-	private void KeepGraphMinSize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private double GetExpressionHorizontalExtent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void PlotControlSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public static readonly global::System.Windows.Input.RoutedCommand AddPointMarkerCommand;
-    public static readonly global::System.Windows.Input.RoutedUICommand DeleteMarkerCommand;
-    public static readonly global::System.Windows.DependencyProperty IsCalculatingProperty;
-    public static readonly global::System.Windows.DependencyPropertyKey PlotXMinGapPropertyKey;
-    private void PlaceholderSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void InitializeAxes() {
-		_plotStrategy.InitializeAxes(XAxisTitle, YAxisTitle, _plotTitle, _rangeEquations, _resultEquations, out _rangeAxis, out _primaryResultAxis);
-	}
-    private void InitializePlotLegend() {
-		_plotLegend = new PlotLegend(PlotType, new PlotLegendViewModel(_model.PlotLegendModel));
-		_plotLegend.Header = _plotLegend.Resources["PlotLegend.Header"] as string;
-	}
-    private void PlotItemDragEnded(global::Quire.Controls.Plots.PlotItem plotItem) {
-		PlotItemPlaceholder[] array;
-		int num;
-		if (plotItem == _rangeEquations)
-		{
-			array = XLegendsPositions;
-			num = XLegendPositionIndex;
-		}
-		else if (plotItem == _resultEquations)
-		{
-			array = YLegendsPositions;
-			num = YLegendPositionIndex;
-		}
-		else if (plotItem == _plotLegend)
-		{
-			array = PlotLegendPositions;
-			num = PlotLegendPositionIndex;
-		}
-		else
-		{
-			array = PlotTitlePositions;
-			num = PlotTitlePositionIndex;
-		}
-		for (int positionIndex = 0; positionIndex < array.Length; positionIndex++)
-		{
-			if (num != positionIndex)
-			{
-				((DependencyObject)array[positionIndex]).ClearValue(UIElement.VisibilityProperty);
-			}
-		}
-		RemovePlotItemAdorner();
-		UpdateStaticXPlaceholdersVisibility();
-	}
-    private void PlotItemDragStarted(global::Quire.Controls.Plots.PlotItem plotItem) {
-		PlotItemPlaceholder[] array;
-		int num;
-		if (plotItem == _rangeEquations)
-		{
-			array = XLegendsPositions;
-			num = XLegendPositionIndex;
-			CreatePlotItemAdorner(_rangeEquations);
-		}
-		else if (plotItem == _resultEquations)
-		{
-			array = YLegendsPositions;
-			num = YLegendPositionIndex;
-			CreatePlotItemAdorner(_resultEquations);
-		}
-		else if (plotItem == _plotLegend)
-		{
-			array = PlotLegendPositions;
-			num = PlotLegendPositionIndex;
-			CreatePlotItemAdorner(_plotLegend);
-		}
-		else
-		{
-			array = PlotTitlePositions;
-			num = PlotTitlePositionIndex;
-			if (_plotTitle != null)
-			{
-				CreatePlotItemAdorner(_plotTitle);
-			}
-		}
-		for (int positionIndex = 0; positionIndex < array.Length; positionIndex++)
-		{
-			if (num != positionIndex)
-			{
-				array[positionIndex].Visibility = Visibility.Visible;
-			}
-		}
-	}
-    private void PlotTitlePropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void PlotLegendPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e)
-    {
-        if (!(sender is PlotLegendViewModel))
-        {
-            return;
-        }
-        if (e.PropertyName == "ShowPlotLegend")
-        {
-            UpdatePlotLegendPlaceholderVisibility();
-        }
-    }
-    internal void UpdateStaticXPlaceholdersVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void UpdatePlotTitlePlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void UpdatePlotLegendPlaceholderVisibility()
-    {
-        if (!(PlotLegend != null && PlotLegendPositions != null))
-        {
-            // Mathcad branches on the second null test with brtrue and returns on the fall-through.
-            return;
-        }
-        PlotLegendPositions[_plotLegendPositionIndex].Visibility = PlotLegend.ViewModel.ShowPlotLegend ? Visibility.Visible : Visibility.Collapsed;
-    }
-    internal void UpdateStaticYPlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public void UpdateAxisTitlePlaceholderVisibility(global::Quire.Controls.Plots.ViewModel.PlotTitleViewModel axisTitleViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void CreatePlotItemAdorner(global::Quire.Controls.Plots.PlotItem plotItem) {
-		RemovePlotItemAdorner();
-		AdornerLayer adornerLayer = AdornerLayer.GetAdornerLayer(this);
-		UIElement visualBrushRectangle = plotItem.VisualBrushRectangle;
-		_plotItemAdorner = new PlotItemAdorner(visualBrushRectangle, this);
-		adornerLayer.Add(_plotItemAdorner);
-	}
-
-    private void RemovePlotItemAdorner()
-    {
-        if (_plotItemAdorner != null)
-        {
-            AdornerLayer.GetAdornerLayer(this).Remove(_plotItemAdorner);
-            _plotItemAdorner = null;
-        }
-    }
-
-    public static void SetIsDropTarget(UIElement element, bool value)
-    {
-        ((DependencyObject)element).SetValue(IsDropTargetProperty, value);
-    }
-
-    public static bool GetIsDropTarget(UIElement element)
-    {
-        return (bool)((DependencyObject)element).GetValue(IsDropTargetProperty);
-    }
-    private void PlotControlPreviewDragOver(object sender, global::System.Windows.DragEventArgs e) {
-		if (_plotItemAdorner != null)
-		{
-			Point position = e.GetPosition(this);
-			_plotItemAdorner.Left = position.X;
-			_plotItemAdorner.Top = position.Y;
-			PlotItem plotItem = e.Data.GetData(typeof(PlotItem).Name, autoConvert: true) as PlotItem;
-			DropTarget = GetClosestPlaceholder(position, plotItem);
-			e.Handled = true;
-		}
-	}
-    private global::System.Windows.Controls.ContentControl GetClosestPlaceholder(global::System.Windows.Point position, global::Quire.Controls.Plots.PlotItem plotItem) {
-		bool flag = false;
-		ContentControl[] array;
-		int num;
-		ContentControl[] xLegendsPositions;
-		if (plotItem == _rangeEquations)
-		{
-			xLegendsPositions = XLegendsPositions;
-			array = xLegendsPositions;
-			num = XLegendPositionIndex;
-		}
-		else if (plotItem == _resultEquations)
-		{
-			xLegendsPositions = YLegendsPositions;
-			array = xLegendsPositions;
-			num = YLegendPositionIndex;
-		}
-		else if (plotItem == _plotLegend)
-		{
-			xLegendsPositions = PlotLegendPositions;
-			array = xLegendsPositions;
-			num = PlotLegendPositionIndex;
-		}
-		else
-		{
-			xLegendsPositions = PlotTitlePositions;
-			array = xLegendsPositions;
-			num = PlotTitlePositionIndex;
-		}
-		ContentControl contentControl = null;
-		Vector val = default;
-		xLegendsPositions = array;
-		foreach (ContentControl contentControl2 in xLegendsPositions)
-		{
-			if (!flag || contentControl2 != _sharedResultLegendPosition)
-			{
-				Rect placeholderBounds = contentControl2.TransformToAncestor(this).TransformBounds(new Rect(0.0, 0.0, contentControl2.ActualWidth, contentControl2.ActualHeight));
-				Vector centerOffset = placeholderBounds.TopLeft + (placeholderBounds.BottomRight - placeholderBounds.TopLeft) / 2.0 - position;
-				if (contentControl == null || centerOffset.Length < val.Length)
-				{
-					contentControl = contentControl2;
-					val = centerOffset;
-				}
-			}
-		}
-		if (contentControl == array[num])
-		{
-			return null;
-		}
-		return contentControl;
-	}
-    public static readonly global::System.Windows.DependencyPropertyKey PlotYMinGapPropertyKey;
-    public static readonly global::System.Windows.DependencyProperty PlotXMinGapProperty;
-    protected override void Commit() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    private static void CommitAllEquationListWithoutEvent(EquationList equationList)
-    {
-        for (int i = 0; i < equationList.EquationCount; i++)
-        {
-            equationList[i].Commit(fireEvent: false);
-        }
-    }
-    private void OnRequestMoveAndResize(object sender, global::Quire.Controls.Core.ResizeEventMouseArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    private static bool TraceCanIncrease(IPlotTrace trace)
-    {
-        if (trace.IsNumOfPointsMutable)
-        {
-            return trace.NumberOfPoints < 3000;
-        }
-        return false;
-    }
-
-    private static bool TraceCanDecrease(IPlotTrace trace)
-    {
-        if (trace.IsNumOfPointsMutable)
-        {
-            return trace.NumberOfPoints > 100;
-        }
-        return false;
-    }
-
-    private bool AnySelectedTrace(Func<IPlotTrace, bool> predicate)
-    {
-        if (SelectedTraces != null)
-        {
-            return SelectedTraces.Any(predicate);
-        }
-        return false;
-    }
-
-    private void TogglePlotTitleCommandCanExecute(object sender, CanExecuteRoutedEventArgs e)
-    {
-        e.CanExecute = _plotTitle != null;
-    }
-    public static readonly global::System.Windows.DependencyProperty PlotYMinGapProperty;
-    public static readonly global::System.Windows.DependencyProperty SnapToGridProperty;
-    public static readonly global::System.Windows.DependencyProperty ShowCalloutsProperty;
-    public static readonly global::System.Windows.DependencyProperty TraceLineStyleProperty;
-    public static readonly global::System.Windows.DependencyProperty TraceLineWeightProperty;
-    public static readonly global::System.Windows.DependencyProperty TraceColorProperty;
-    public static readonly global::System.Windows.DependencyProperty TraceSymbolProperty;
-    private static readonly global::System.Windows.DependencyProperty SelectedTraceTypeProperty;
-    public static readonly global::System.Windows.DependencyProperty SelectedTracesProperty;
-    private global::Quire.PersistentDataObjects.plotEquation[] _xEquationsToAdd;
-    private void TogglePlotTitleCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    private void AddRowCommandExecute(object sender, ExecutedRoutedEventArgs e)
-    {
-        EquationCommands.InsertRow.Execute(null, ActivePlotEquation);
-    }
-
-    private void DeleteTraceCommandExecute(object sender, ExecutedRoutedEventArgs e)
-    {
-        EquationList equationList = ActivePlotEquation == _rangeEquations.SelectedItem.Equation ? _rangeEquations : _resultEquations;
-        equationList.RequestRemoveItem(equationList.SelectedItem, Direction.Right);
-    }
-
-    private void ChangeTraceTypeCommandExecute(object sender, ExecutedRoutedEventArgs e)
-    {
-        if (AssertionE.Failed == (AssertionE)DebugTools.DevAssert(e.Parameter is TraceType, null))
-        {
-            return;
-        }
-        TraceType traceType = (TraceType)e.Parameter;
-        SetTraceType(traceType);
-    }
-
-    private void ChangeTraceSymbolCommandExecute(object sender, ExecutedRoutedEventArgs e)
-    {
-        if (AssertionE.Failed == (AssertionE)DebugTools.DevAssert(e.Parameter is TraceSymbol, null))
-        {
-            return;
-        }
-        TraceSymbol traceSymbol = (TraceSymbol)e.Parameter;
-        SetTraceSymbol(traceSymbol);
-    }
-
-    private void ChangeTraceLineCommandExecute(object sender, ExecutedRoutedEventArgs e)
-    {
-        if (AssertionE.Failed == (AssertionE)DebugTools.DevAssert(e.Parameter is LineStyle, null))
-        {
-            return;
-        }
-        LineStyle lineStyle = (LineStyle)e.Parameter;
-        SetTraceLineStyle(lineStyle);
-    }
-
-    private void ChangeTraceWeightCommandExecute(object sender, ExecutedRoutedEventArgs e)
-    {
-        if ((AssertionE)DebugTools.DevAssert(e.Parameter is double, null) == AssertionE.Passed)
-        {
-            SetSelectedTracesLineWeight((double)e.Parameter);
-        }
-    }
-    protected static void TraceCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) {
-		if (sender is PlotControl plotControl)
-		{
-			args.CanExecute = plotControl.TraceCommandGenCheck();
-		}
-	}
-    private bool AnySelectedTraceIsForcedToDensityPoints() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private bool AnySelectedTraceIsRestrictedToDensityPointsOrSolidLine() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private bool AllSelectedTracesSupportDensityPoints() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private bool IsDensityUsedForAnySelectedTrace() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected static void TraceLineWeightCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) {
-		if (sender is PlotControl plotControl)
-		{
-			args.CanExecute = plotControl.TraceCommandGenCheck() && !plotControl.IsDensityUsedForAnySelectedTrace();
-		}
-	}
-    private static void TraceSymbolLineCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args, global::System.Func<object, bool> isTypeAlwaysAllowed) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected static void TraceSymbolCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected static void TraceLineStyleCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public static void ChangeTraceColorCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) {
-		PlotControl plotControl = sender as PlotControl;
-		SolidColorBrush solidColorBrush = e.Parameter as SolidColorBrush;
-		if (plotControl != null && solidColorBrush != null)
-		{
-			plotControl.SetTraceColor(solidColorBrush.Color);
-		}
-	}
-    protected bool TraceCommandGenCheck() {
-		if (IsActiveRegion)
-		{
-			if (SelectedTraces != null)
-			{
-				return SelectedTraces.Count > 0;
-			}
-			return false;
-		}
-		return true;
-	}
-    private static void TraceCommandCanExecuteByType(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) {
-		if (sender is PlotControl plotControl && e.Parameter is TraceType && plotControl.PlotType != PlotType.Polar)
-		{
-			TraceType traceType = (TraceType)e.Parameter;
-			e.CanExecute = plotControl.TraceCommandGenCheck() && plotControl.TraceCanChangeToType(traceType);
-		}
-	}
-    private bool TraceCanChangeToType(global::Quire.Calculation.Core.Trace2DResults.TraceType traceType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void ToggleAxisScalingExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs args) {
-		DebugTools.DevAssert(ActiveAxis != null, null);
-		AxisScaling axesScaling = ((ActiveAxis.Scaling == AxisScaling.Linear) ? AxisScaling.Logarithmic : AxisScaling.Linear);
-		new AxisSetScalingCommand(ActiveAxis, axesScaling).Execute();
-	}
-    private static void ToggleAxisScalingCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) {
-		if (sender is PlotControl plotControl)
-		{
-			e.CanExecute = plotControl.IsActiveRegion && plotControl.ActiveAxis != null;
-			if (e.CanExecute && plotControl.PlotType == PlotType.Polar)
-			{
-				e.CanExecute = plotControl.ActiveAxis != plotControl.RangeAxis;
-			}
-		}
-	}
-    private void ToggleAxisTitleVisibilityExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private static void ToggleAxisTitleVisibilityCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void TogglePlotLegendVisibilityExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void TogglePlotLegendVisibilityCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) {
-		if (sender is PlotControl plotControl)
-		{
-			e.CanExecute = plotControl.IsActiveRegion && (plotControl.PlotType == PlotType.XY || plotControl.PlotType == PlotType.Polar);
-		}
-	}
-    protected override void OnTemplateChanged(global::System.Windows.Controls.ControlTemplate oldTemplate, global::System.Windows.Controls.ControlTemplate newTemplate) {
-		base.OnTemplateChanged(oldTemplate, newTemplate);
-		UnRegisterLegendsToEvents(XLegendsPositions);
-		UnRegisterLegendsToEvents(YLegendsPositions);
-		UnRegisterLegendsToEvents(PlotTitlePositions);
-		UnRegisterLegendsToEvents(PlotLegendPositions);
-	}
-    protected void UpdatePlaceholders() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override void OnApplyTemplate() {
-		base.OnApplyTemplate();
-		using (new CommandScope(new CompoundCommand()))
-		{
-			_plotStrategy.ApplyPlotTemplate(this);
-			_plotStrategy.InitializeLegendPositions(this, out _rangeLegendsPositions, out _resultLegendsPositions, out _plotTitlePositions, out _plotLegendPositions);
-			_sharedResultLegendPosition = _resultLegendsPositions[1];
-			XLegendPositionIndex = _rangeLegendPositionIndex;
-			YLegendPositionIndex = _resultLegendPositionIndex;
-			PlotTitlePositionIndex = _plotTitlePositionIndex;
-			PlotLegendPositionIndex = _plotLegendPositionIndex;
-			DebugTools.DevAssert(_graphPlaceholder == null, null);
-			_graphPlaceholder = Template.FindName("PART_PlotGraph", this) as ContentControl;
-			if (DebugTools.AssertNotNull(_graphPlaceholder, null).Passed)
-			{
-				_graphPlaceholder.Content = Graph;
-				if (_attachGraphSizeChangedOnApplyTemplate != null)
-				{
-					_attachGraphSizeChangedOnApplyTemplate();
-				}
-				_attachGraphSizeChangedOnApplyTemplate = null;
-			}
-			_plotGrid = Template.FindName("plotGrid", this) as Grid;
-			_markersControl = Template.FindName("PART_MarkersControl", this) as ItemsControl;
-			DebugTools.DevAssert(_markersControl == null == (ViewModel.Markers == null), null);
-		}
-		RegisterLegendsToEvents(XLegendsPositions);
-		RegisterLegendsToEvents(YLegendsPositions);
-		RegisterLegendsToEvents(PlotTitlePositions);
-		RegisterLegendsToEvents(PlotLegendPositions);
-		if (XAxisTitlePlaceholder != null && YAxisTitlePlaceholder != null)
-		{
-			RegisterLegendsToEvents(new PlotItemPlaceholder[1] { XAxisTitlePlaceholder });
-			RegisterLegendsToEvents(new PlotItemPlaceholder[1] { YAxisTitlePlaceholder });
-		}
-		if (!ShowAxisExpressions)
-		{
-			SwitchExpressionsVisibility(HiddenExpressionsVisibility);
-		}
-		if (IsLoaded || HasWorksheetProperties)
-		{
-			UpdatePlaceholders();
-			UpdateStaticXPlaceholdersVisibility();
-			UpdateStaticYPlaceholderVisibility();
-		}
-	}
-    private global::Quire.Calculation.Core.EngineResult[] _engineResults;
-    private static readonly global::System.Windows.RoutedEvent _changedEvent;
-    private global::System.Collections.Generic.IEnumerable<global::System.Windows.DependencyObject> GetElementsForAxis(global::Quire.Controls.Plots.Presenter.AxesType axisType, bool useEquations) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    protected override void HandleLostFocus(DependencyObject oldFocused, DependencyObject newFocused)
-    {
-        SetActiveTitleForTextFormat(null);
-        ObservableCollection<AxisMarkerViewModel> axisMarkers = ((ViewModel.Markers != null) ? ViewModel.Markers.VerticalMarkers : null);
-        IEnumerable<DependencyObject> elementsForAxis = GetElementsForAxis(AxesType.X, useEquations: false);
-        if (_rangeAxis.HandleAncestorLostFocus(oldFocused, newFocused, elementsForAxis, axisMarkers))
-        {
-            return;
-        }
-        ObservableCollection<AxisMarkerViewModel> axisMarkers2 = ((ViewModel.Markers != null) ? ViewModel.Markers.HorizontalMarkers : null);
-        IEnumerable<DependencyObject> elementsForAxis2 = GetElementsForAxis(AxesType.Y, useEquations: false);
-        _primaryResultAxis.HandleAncestorLostFocus(oldFocused, newFocused, elementsForAxis2, axisMarkers2);
-    }
-    protected override void HandleGotFocusOverride(DependencyObject newFocused)
-    {
-        bool flag = newFocused == this;
-        if (flag)
-        {
-            return;
-        }
-        ActiveAxis = null;
-        ActivePlotItem = null;
-        ActiveRichTextTitle = null;
-        global::Quire.Controls.Text.RichTextTitle richTextTitle = FindRichTextTitleAncestor(newFocused);
-        if (richTextTitle != null)
-        {
-            SetActiveTitleForTextFormat(richTextTitle);
-            PlotItem plotItem = ((DependencyObject)richTextTitle).TryFindVisualAncestor<PlotItem>();
-            if (plotItem != null)
-            {
-                ActivePlotItem = plotItem;
-                SelectedTraces = null;
-            }
-            if (!ShowAxisExpressions)
-            {
-                SwitchExpressionsVisibility(Visibility.Visible);
-            }
-            flag = true;
-        }
-        if (!flag && WpfUtils.FindParentInGroup(newFocused, GetElementsForAxis(AxesType.X, useEquations: true)) != null)
-        {
-            flag = true;
-            ActiveAxis = _rangeAxis;
-        }
-        if (!flag && WpfUtils.FindParentInGroup(newFocused, GetElementsForAxis(AxesType.Y, useEquations: true)) != null)
-        {
-            flag = true;
-            ActiveAxis = _primaryResultAxis;
-        }
-        if (flag)
-        {
-            UpdateTargetAxes();
-            // Mathcad emits a separate ret for the fall-through path; a plain trailing if merges it.
-            return;
-        }
-    }
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the second and third as-locals; Roslyn keeps the value on the stack (dup) when the local has only two reads (DevAssert and one member access). Declaring the locals first or going through an object temporary still dups")]
-    internal global::Quire.Controls.EquationControl GetMarkerEquation(global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel baseMarkerViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    internal void HandlePlotGridSplitterMouseDown(object sender, global::System.Windows.Input.MouseButtonEventArgs e) {
-		if (!IsKeyboardFocusWithin)
-		{
-			DelegateFocus();
-		}
-	}
-    protected virtual void RegisterLegendsToEvents(global::System.Collections.Generic.IEnumerable<global::System.Windows.Controls.ContentControl> legendsPositionsArray) {
-		if (legendsPositionsArray == null)
-		{
-			return;
-		}
-		foreach (ContentControl item in legendsPositionsArray)
-		{
-			item.SizeChanged += PlaceholderSizeChanged;
-		}
-	}
-    protected void UnRegisterLegendsToEvents(global::System.Collections.Generic.IEnumerable<global::System.Windows.Controls.ContentControl> legendsPositionsArray) {
-		if (legendsPositionsArray == null)
-		{
-			return;
-		}
-		foreach (ContentControl item in legendsPositionsArray)
-		{
-			item.SizeChanged -= PlaceholderSizeChanged;
-		}
-	}
-    private void ContentControlDrop(object sender, global::System.Windows.DragEventArgs e) {
-		if (e.Data.GetDataPresent(typeof(PlotItem).Name))
-		{
-			PlotItem plotItem = e.Data.GetData(typeof(PlotItem).Name, autoConvert: true) as PlotItem;
-			ContentControl dropTarget = DropTarget;
-			if (dropTarget != null)
-			{
-				int moveToIndex = int.Parse(dropTarget.Tag.ToString(), CultureInfo.InvariantCulture);
-				if (plotItem == _rangeEquations)
-				{
-					MoveLegendXToIndex(moveToIndex);
-				}
-				else if (plotItem == _resultEquations)
-				{
-					MoveLegendYToIndex(moveToIndex);
-				}
-				else if (plotItem == _plotLegend)
-				{
-					if (PlotLegendPositionIndex != 0 && Graph != null && _doubleComparer.Compare(Graph.ActualHeight, 0.0) > 0)
-					{
-						_graphHeightBeforeShowingLegendBelow = Graph.ActualHeight;
-					}
-					MovePlotLegendToIndex(moveToIndex);
-					if (PlotLegendPositionIndex == 0)
-					{
-						PreserveGraphHeightAfterShowingBelowLegend();
-					}
-				}
-				else
-				{
-					MovePlotTitleToIndex(moveToIndex);
-				}
-				DropTarget = null;
-			}
-		}
-		e.Handled = true;
-	}
-    public void MoveLegendXToIndex(int moveToIndex) {
-		new ChangeXLegendPositionCommand(this, moveToIndex).Execute();
-	}
-    public void MoveLegendYToIndex(int moveToIndex) {
-		new ChangeYLegendPositionCommand(this, moveToIndex).Execute();
-	}
-    public void MovePlotTitleToIndex(int moveToIndex) {
-		new ChangePlotTitlePositionCommand(this, moveToIndex).Execute();
-	}
-    public void MovePlotLegendToIndex(int moveToIndex) {
-		new ChangPlotLegendPositionCommand(this, moveToIndex).Execute();
-	}
-    private void HandleActiveEquationChanged(global::Quire.Controls.Plots.Presenter.IPlotEquation equationControl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override void ChangeOriginPositioning(bool newValue) {
-		base.ChangeOriginPositioning(newValue);
-		PlotControlBase.UpdateHasOriginPositioningOfAxes(newValue, _rangeAxis, _primaryResultAxis);
-	}
-    private static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
-    protected global::System.Action _postInitializeResizeEventsCallback;
-    private bool _contentLoaded;
-
-    protected bool IsResizing => ResizableElementAttachedProperties.GetIsResizing(this);
-
-    public override Size PlotGraphSize
-    {
-        get
-        {
-            return _model.GraphSize;
-        }
-    }
-    private void XMinGapPropertyChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void YMinGapPropertyChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private static void SnapToGridChanged(global::System.Windows.DependencyObject obj, global::System.Windows.DependencyPropertyChangedEventArgs args) {
-		((PlotControl)(object)obj).UpdatePlaceholders();
-	}
-    public static bool GetShowCallouts(global::System.Windows.UIElement uiElement) {
-		return (bool)((DependencyObject)uiElement).GetValue(ShowCalloutsProperty);
-	}
-    public static void SetShowCallouts(global::System.Windows.UIElement uiElement, bool value) {
-		((DependencyObject)uiElement).SetValue(ShowCalloutsProperty, (object)value);
-	}
-    public void SetTraceColor(global::System.Windows.Media.Color color)
-    {
-        if (SelectedTraces.Count > 0)
-        {
-            global::Quire.Controls.Plots.PlotCommands.TraceColorCommand command = new TraceColorCommand(SelectedTraces, color);
-            command.Execute();
-            TraceColor = GetSelectedTracesCommonColor();
-        }
-    }
-
-    public override PlotType PlotType
-    {
-        get
-        {
-            return (PlotType)GetValue(PlotTypeProperty);
-        }
-        protected set
-        {
-            SetValue(PlotTypeProperty, value);
-        }
-    }
 
     private EquationList RightMostEquationList
     {
@@ -1155,7 +649,715 @@ public partial class PlotControl
         }
     }
 
+    private void MakeSureYEquationsNotOutsidePlot(global::Quire.Controls.Plots.PlotItemPlaceholder equationPlaceholder, global::Quire.Controls.Plots.EquationList equations) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+	private void GraphSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+	private void OnLayoutUpdated(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void CorrectHeightIfXEquationSizeIsChanged(double verticalChange) {
+		if (_xEquationSizeChangingDueToPlotSizeChanged.HasValue)
+		{
+			if (_doubleComparer.Compare(verticalChange, 0.0) < 0 && _xEquationSizeChangingDueToPlotSizeChanged.Value)
+			{
+				Height -= verticalChange;
+			}
+			if (_doubleComparer.Compare(verticalChange, 0.0) > 0 && !_xEquationSizeChangingDueToPlotSizeChanged.Value && DebugTools.DevAssert(Height - verticalChange > 0.0, "Trying to set negative value in Height property.").Passed)
+			{
+				Height -= verticalChange;
+			}
+			_xEquationSizeChangingDueToPlotSizeChanged = null;
+		}
+	}
+
+	private void KeepGraphMinSize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private double GetExpressionHorizontalExtent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void PlotControlSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public bool IsInPrinting => (bool)GetValue(IsInPrintingProperty);
+
+    private const string PlotTitleDataObjectPropertyName = "PlotTitleDataObject";
+
+    private void PlaceholderSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void InitializeAxes() {
+		_plotStrategy.InitializeAxes(XAxisTitle, YAxisTitle, _plotTitle, _rangeEquations, _resultEquations, out _rangeAxis, out _primaryResultAxis);
+	}
+
+    private void InitializePlotLegend() {
+		_plotLegend = new PlotLegend(PlotType, new PlotLegendViewModel(_model.PlotLegendModel));
+		_plotLegend.Header = _plotLegend.Resources["PlotLegend.Header"] as string;
+	}
+
+    private void PlotItemDragEnded(global::Quire.Controls.Plots.PlotItem plotItem) {
+		PlotItemPlaceholder[] array;
+		int num;
+		if (plotItem == _rangeEquations)
+		{
+			array = XLegendsPositions;
+			num = XLegendPositionIndex;
+		}
+		else if (plotItem == _resultEquations)
+		{
+			array = YLegendsPositions;
+			num = YLegendPositionIndex;
+		}
+		else if (plotItem == _plotLegend)
+		{
+			array = PlotLegendPositions;
+			num = PlotLegendPositionIndex;
+		}
+		else
+		{
+			array = PlotTitlePositions;
+			num = PlotTitlePositionIndex;
+		}
+		for (int positionIndex = 0; positionIndex < array.Length; positionIndex++)
+		{
+			if (num != positionIndex)
+			{
+				((DependencyObject)array[positionIndex]).ClearValue(UIElement.VisibilityProperty);
+			}
+		}
+		RemovePlotItemAdorner();
+		UpdateStaticXPlaceholdersVisibility();
+	}
+
+    private void PlotItemDragStarted(global::Quire.Controls.Plots.PlotItem plotItem) {
+		PlotItemPlaceholder[] array;
+		int num;
+		if (plotItem == _rangeEquations)
+		{
+			array = XLegendsPositions;
+			num = XLegendPositionIndex;
+			CreatePlotItemAdorner(_rangeEquations);
+		}
+		else if (plotItem == _resultEquations)
+		{
+			array = YLegendsPositions;
+			num = YLegendPositionIndex;
+			CreatePlotItemAdorner(_resultEquations);
+		}
+		else if (plotItem == _plotLegend)
+		{
+			array = PlotLegendPositions;
+			num = PlotLegendPositionIndex;
+			CreatePlotItemAdorner(_plotLegend);
+		}
+		else
+		{
+			array = PlotTitlePositions;
+			num = PlotTitlePositionIndex;
+			if (_plotTitle != null)
+			{
+				CreatePlotItemAdorner(_plotTitle);
+			}
+		}
+		for (int positionIndex = 0; positionIndex < array.Length; positionIndex++)
+		{
+			if (num != positionIndex)
+			{
+				array[positionIndex].Visibility = Visibility.Visible;
+			}
+		}
+	}
+
+    private void PlotTitlePropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void PlotLegendPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (!(sender is PlotLegendViewModel))
+        {
+            return;
+        }
+        if (e.PropertyName == "ShowPlotLegend")
+        {
+            UpdatePlotLegendPlaceholderVisibility();
+        }
+    }
+
+    internal void UpdateStaticXPlaceholdersVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void UpdatePlotTitlePlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void UpdatePlotLegendPlaceholderVisibility()
+    {
+        if (!(PlotLegend != null && PlotLegendPositions != null))
+        {
+            // Mathcad branches on the second null test with brtrue and returns on the fall-through.
+            return;
+        }
+        PlotLegendPositions[_plotLegendPositionIndex].Visibility = PlotLegend.ViewModel.ShowPlotLegend ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    internal void UpdateStaticYPlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public void UpdateAxisTitlePlaceholderVisibility(global::Quire.Controls.Plots.ViewModel.PlotTitleViewModel axisTitleViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void CreatePlotItemAdorner(global::Quire.Controls.Plots.PlotItem plotItem) {
+		RemovePlotItemAdorner();
+		AdornerLayer adornerLayer = AdornerLayer.GetAdornerLayer(this);
+		UIElement visualBrushRectangle = plotItem.VisualBrushRectangle;
+		_plotItemAdorner = new PlotItemAdorner(visualBrushRectangle, this);
+		adornerLayer.Add(_plotItemAdorner);
+	}
+
+    private void RemovePlotItemAdorner()
+    {
+        if (_plotItemAdorner != null)
+        {
+            AdornerLayer.GetAdornerLayer(this).Remove(_plotItemAdorner);
+            _plotItemAdorner = null;
+        }
+    }
+
+    private global::System.Windows.Controls.ContentControl DropTarget
+    {
+        get => _dropTarget;
+        set
+        {
+            if (_dropTarget != null)
+            {
+                ((global::System.Windows.DependencyObject)_dropTarget).ClearValue(IsDropTargetProperty);
+            }
+            _dropTarget = value;
+            if (_dropTarget != null)
+            {
+                SetIsDropTarget(_dropTarget, value: true);
+            }
+        }
+    }
+
+    public static void SetIsDropTarget(UIElement element, bool value)
+    {
+        ((DependencyObject)element).SetValue(IsDropTargetProperty, value);
+    }
+
+    public static bool GetIsDropTarget(UIElement element)
+    {
+        return (bool)((DependencyObject)element).GetValue(IsDropTargetProperty);
+    }
+
+    private void PlotControlPreviewDragOver(object sender, global::System.Windows.DragEventArgs e) {
+		if (_plotItemAdorner != null)
+		{
+			Point position = e.GetPosition(this);
+			_plotItemAdorner.Left = position.X;
+			_plotItemAdorner.Top = position.Y;
+			PlotItem plotItem = e.Data.GetData(typeof(PlotItem).Name, autoConvert: true) as PlotItem;
+			DropTarget = GetClosestPlaceholder(position, plotItem);
+			e.Handled = true;
+		}
+	}
+
+    private global::System.Windows.Controls.ContentControl GetClosestPlaceholder(global::System.Windows.Point position, global::Quire.Controls.Plots.PlotItem plotItem) {
+		bool flag = false;
+		ContentControl[] array;
+		int num;
+		ContentControl[] xLegendsPositions;
+		if (plotItem == _rangeEquations)
+		{
+			xLegendsPositions = XLegendsPositions;
+			array = xLegendsPositions;
+			num = XLegendPositionIndex;
+		}
+		else if (plotItem == _resultEquations)
+		{
+			xLegendsPositions = YLegendsPositions;
+			array = xLegendsPositions;
+			num = YLegendPositionIndex;
+		}
+		else if (plotItem == _plotLegend)
+		{
+			xLegendsPositions = PlotLegendPositions;
+			array = xLegendsPositions;
+			num = PlotLegendPositionIndex;
+		}
+		else
+		{
+			xLegendsPositions = PlotTitlePositions;
+			array = xLegendsPositions;
+			num = PlotTitlePositionIndex;
+		}
+		ContentControl contentControl = null;
+		Vector val = default;
+		xLegendsPositions = array;
+		foreach (ContentControl contentControl2 in xLegendsPositions)
+		{
+			if (!flag || contentControl2 != _sharedResultLegendPosition)
+			{
+				Rect placeholderBounds = contentControl2.TransformToAncestor(this).TransformBounds(new Rect(0.0, 0.0, contentControl2.ActualWidth, contentControl2.ActualHeight));
+				Vector centerOffset = placeholderBounds.TopLeft + (placeholderBounds.BottomRight - placeholderBounds.TopLeft) / 2.0 - position;
+				if (contentControl == null || centerOffset.Length < val.Length)
+				{
+					contentControl = contentControl2;
+					val = centerOffset;
+				}
+			}
+		}
+		if (contentControl == array[num])
+		{
+			return null;
+		}
+		return contentControl;
+	}
+
+    private const string TracesPropertyName = "Traces";
+
+    protected override void Commit() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private static void CommitAllEquationListWithoutEvent(EquationList equationList)
+    {
+        for (int i = 0; i < equationList.EquationCount; i++)
+        {
+            equationList[i].Commit(fireEvent: false);
+        }
+    }
+
+    private void OnRequestMoveAndResize(object sender, global::Quire.Controls.Core.ResizeEventMouseArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private static bool TraceCanIncrease(IPlotTrace trace)
+    {
+        if (trace.IsNumOfPointsMutable)
+        {
+            return trace.NumberOfPoints < 3000;
+        }
+        return false;
+    }
+
+    private static bool TraceCanDecrease(IPlotTrace trace)
+    {
+        if (trace.IsNumOfPointsMutable)
+        {
+            return trace.NumberOfPoints > 100;
+        }
+        return false;
+    }
+
+    private bool AnySelectedTrace(Func<IPlotTrace, bool> predicate)
+    {
+        if (SelectedTraces != null)
+        {
+            return SelectedTraces.Any(predicate);
+        }
+        return false;
+    }
+
+    private void TogglePlotTitleCommandCanExecute(object sender, CanExecuteRoutedEventArgs e)
+    {
+        e.CanExecute = _plotTitle != null;
+    }
+
+    public static readonly global::System.Windows.Input.RoutedCommand ToggleNumbered;
+
+    public static readonly global::System.Windows.Input.RoutedCommand ChangeTraceTypeCommand;
+
+    public static readonly global::System.Windows.Input.RoutedCommand ToggleAxisScalingCommand;
+
+    public static readonly global::System.Windows.Input.RoutedUICommand TogglePlotTitleVisibilityCommand;
+
+    public static readonly global::System.Windows.Input.RoutedUICommand ToggleAxisTitleVisibilityCommand;
+
+    public static readonly global::System.Windows.Input.RoutedUICommand AddVerticalMarkerCommand;
+
+    public static readonly global::System.Windows.Input.RoutedUICommand AddHorizontalMarkerCommand;
+
+    public static readonly global::System.Windows.Input.RoutedCommand AddPointMarkerCommand;
+
+    public static readonly global::System.Windows.Input.RoutedUICommand DeleteMarkerCommand;
+
+    public static readonly global::System.Windows.DependencyProperty IsCalculatingProperty;
+
+    private void TogglePlotTitleCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void AddRowCommandExecute(object sender, ExecutedRoutedEventArgs e)
+    {
+        EquationCommands.InsertRow.Execute(null, ActivePlotEquation);
+    }
+
+    private void DeleteTraceCommandExecute(object sender, ExecutedRoutedEventArgs e)
+    {
+        EquationList equationList = ActivePlotEquation == _rangeEquations.SelectedItem.Equation ? _rangeEquations : _resultEquations;
+        equationList.RequestRemoveItem(equationList.SelectedItem, Direction.Right);
+    }
+
+    private void ChangeTraceTypeCommandExecute(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (AssertionE.Failed == (AssertionE)DebugTools.DevAssert(e.Parameter is TraceType, null))
+        {
+            return;
+        }
+        TraceType traceType = (TraceType)e.Parameter;
+        SetTraceType(traceType);
+    }
+
+    private void ChangeTraceSymbolCommandExecute(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (AssertionE.Failed == (AssertionE)DebugTools.DevAssert(e.Parameter is TraceSymbol, null))
+        {
+            return;
+        }
+        TraceSymbol traceSymbol = (TraceSymbol)e.Parameter;
+        SetTraceSymbol(traceSymbol);
+    }
+
+    private void ChangeTraceLineCommandExecute(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (AssertionE.Failed == (AssertionE)DebugTools.DevAssert(e.Parameter is LineStyle, null))
+        {
+            return;
+        }
+        LineStyle lineStyle = (LineStyle)e.Parameter;
+        SetTraceLineStyle(lineStyle);
+    }
+
+    private void ChangeTraceWeightCommandExecute(object sender, ExecutedRoutedEventArgs e)
+    {
+        if ((AssertionE)DebugTools.DevAssert(e.Parameter is double, null) == AssertionE.Passed)
+        {
+            SetSelectedTracesLineWeight((double)e.Parameter);
+        }
+    }
+
+    protected static void TraceCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) {
+		if (sender is PlotControl plotControl)
+		{
+			args.CanExecute = plotControl.TraceCommandGenCheck();
+		}
+	}
+
+    private bool AnySelectedTraceIsForcedToDensityPoints() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private bool AnySelectedTraceIsRestrictedToDensityPointsOrSolidLine() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private bool AllSelectedTracesSupportDensityPoints() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private bool IsDensityUsedForAnySelectedTrace() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    protected static void TraceLineWeightCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) {
+		if (sender is PlotControl plotControl)
+		{
+			args.CanExecute = plotControl.TraceCommandGenCheck() && !plotControl.IsDensityUsedForAnySelectedTrace();
+		}
+	}
+
+    private static void TraceSymbolLineCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args, global::System.Func<object, bool> isTypeAlwaysAllowed) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    protected static void TraceSymbolCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    protected static void TraceLineStyleCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public static void ChangeTraceColorCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) {
+		PlotControl plotControl = sender as PlotControl;
+		SolidColorBrush solidColorBrush = e.Parameter as SolidColorBrush;
+		if (plotControl != null && solidColorBrush != null)
+		{
+			plotControl.SetTraceColor(solidColorBrush.Color);
+		}
+	}
+
+    protected bool TraceCommandGenCheck() {
+		if (IsActiveRegion)
+		{
+			if (SelectedTraces != null)
+			{
+				return SelectedTraces.Count > 0;
+			}
+			return false;
+		}
+		return true;
+	}
+
+    private static void TraceCommandCanExecuteByType(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) {
+		if (sender is PlotControl plotControl && e.Parameter is TraceType && plotControl.PlotType != PlotType.Polar)
+		{
+			TraceType traceType = (TraceType)e.Parameter;
+			e.CanExecute = plotControl.TraceCommandGenCheck() && plotControl.TraceCanChangeToType(traceType);
+		}
+	}
+
+    private bool TraceCanChangeToType(global::Quire.Calculation.Core.Trace2DResults.TraceType traceType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void ToggleAxisScalingExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs args) {
+		DebugTools.DevAssert(ActiveAxis != null, null);
+		AxisScaling axesScaling = ((ActiveAxis.Scaling == AxisScaling.Linear) ? AxisScaling.Logarithmic : AxisScaling.Linear);
+		new AxisSetScalingCommand(ActiveAxis, axesScaling).Execute();
+	}
+
+    private static void ToggleAxisScalingCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) {
+		if (sender is PlotControl plotControl)
+		{
+			e.CanExecute = plotControl.IsActiveRegion && plotControl.ActiveAxis != null;
+			if (e.CanExecute && plotControl.PlotType == PlotType.Polar)
+			{
+				e.CanExecute = plotControl.ActiveAxis != plotControl.RangeAxis;
+			}
+		}
+	}
+
+    private void ToggleAxisTitleVisibilityExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private static void ToggleAxisTitleVisibilityCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void TogglePlotLegendVisibilityExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void TogglePlotLegendVisibilityCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) {
+		if (sender is PlotControl plotControl)
+		{
+			e.CanExecute = plotControl.IsActiveRegion && (plotControl.PlotType == PlotType.XY || plotControl.PlotType == PlotType.Polar);
+		}
+	}
+
+    public new global::System.Windows.Input.CommandBindingCollection CommandBindings => base.CommandBindings;
+
+    protected override void OnTemplateChanged(global::System.Windows.Controls.ControlTemplate oldTemplate, global::System.Windows.Controls.ControlTemplate newTemplate) {
+		base.OnTemplateChanged(oldTemplate, newTemplate);
+		UnRegisterLegendsToEvents(XLegendsPositions);
+		UnRegisterLegendsToEvents(YLegendsPositions);
+		UnRegisterLegendsToEvents(PlotTitlePositions);
+		UnRegisterLegendsToEvents(PlotLegendPositions);
+	}
+
+    protected void UpdatePlaceholders() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public override void OnApplyTemplate() {
+		base.OnApplyTemplate();
+		using (new CommandScope(new CompoundCommand()))
+		{
+			_plotStrategy.ApplyPlotTemplate(this);
+			_plotStrategy.InitializeLegendPositions(this, out _rangeLegendsPositions, out _resultLegendsPositions, out _plotTitlePositions, out _plotLegendPositions);
+			_sharedResultLegendPosition = _resultLegendsPositions[1];
+			XLegendPositionIndex = _rangeLegendPositionIndex;
+			YLegendPositionIndex = _resultLegendPositionIndex;
+			PlotTitlePositionIndex = _plotTitlePositionIndex;
+			PlotLegendPositionIndex = _plotLegendPositionIndex;
+			DebugTools.DevAssert(_graphPlaceholder == null, null);
+			_graphPlaceholder = Template.FindName("PART_PlotGraph", this) as ContentControl;
+			if (DebugTools.AssertNotNull(_graphPlaceholder, null).Passed)
+			{
+				_graphPlaceholder.Content = Graph;
+				if (_attachGraphSizeChangedOnApplyTemplate != null)
+				{
+					_attachGraphSizeChangedOnApplyTemplate();
+				}
+				_attachGraphSizeChangedOnApplyTemplate = null;
+			}
+			_plotGrid = Template.FindName("plotGrid", this) as Grid;
+			_markersControl = Template.FindName("PART_MarkersControl", this) as ItemsControl;
+			DebugTools.DevAssert(_markersControl == null == (ViewModel.Markers == null), null);
+		}
+		RegisterLegendsToEvents(XLegendsPositions);
+		RegisterLegendsToEvents(YLegendsPositions);
+		RegisterLegendsToEvents(PlotTitlePositions);
+		RegisterLegendsToEvents(PlotLegendPositions);
+		if (XAxisTitlePlaceholder != null && YAxisTitlePlaceholder != null)
+		{
+			RegisterLegendsToEvents(new PlotItemPlaceholder[1] { XAxisTitlePlaceholder });
+			RegisterLegendsToEvents(new PlotItemPlaceholder[1] { YAxisTitlePlaceholder });
+		}
+		if (!ShowAxisExpressions)
+		{
+			SwitchExpressionsVisibility(HiddenExpressionsVisibility);
+		}
+		if (IsLoaded || HasWorksheetProperties)
+		{
+			UpdatePlaceholders();
+			UpdateStaticXPlaceholdersVisibility();
+			UpdateStaticYPlaceholderVisibility();
+		}
+	}
+
+    private global::System.Func<global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel, global::System.Windows.DependencyObject> GetMarkerView { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    private global::System.Collections.Generic.IEnumerable<global::System.Windows.DependencyObject> GetElementsForAxis(global::Quire.Controls.Plots.Presenter.AxesType axisType, bool useEquations) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    protected override void HandleLostFocus(DependencyObject oldFocused, DependencyObject newFocused)
+    {
+        SetActiveTitleForTextFormat(null);
+        ObservableCollection<AxisMarkerViewModel> axisMarkers = ((ViewModel.Markers != null) ? ViewModel.Markers.VerticalMarkers : null);
+        IEnumerable<DependencyObject> elementsForAxis = GetElementsForAxis(AxesType.X, useEquations: false);
+        if (_rangeAxis.HandleAncestorLostFocus(oldFocused, newFocused, elementsForAxis, axisMarkers))
+        {
+            return;
+        }
+        ObservableCollection<AxisMarkerViewModel> axisMarkers2 = ((ViewModel.Markers != null) ? ViewModel.Markers.HorizontalMarkers : null);
+        IEnumerable<DependencyObject> elementsForAxis2 = GetElementsForAxis(AxesType.Y, useEquations: false);
+        _primaryResultAxis.HandleAncestorLostFocus(oldFocused, newFocused, elementsForAxis2, axisMarkers2);
+    }
+
+    protected override void HandleGotFocusOverride(DependencyObject newFocused)
+    {
+        bool flag = newFocused == this;
+        if (flag)
+        {
+            return;
+        }
+        ActiveAxis = null;
+        ActivePlotItem = null;
+        ActiveRichTextTitle = null;
+        global::Quire.Controls.Text.RichTextTitle richTextTitle = FindRichTextTitleAncestor(newFocused);
+        if (richTextTitle != null)
+        {
+            SetActiveTitleForTextFormat(richTextTitle);
+            PlotItem plotItem = ((DependencyObject)richTextTitle).TryFindVisualAncestor<PlotItem>();
+            if (plotItem != null)
+            {
+                ActivePlotItem = plotItem;
+                SelectedTraces = null;
+            }
+            if (!ShowAxisExpressions)
+            {
+                SwitchExpressionsVisibility(Visibility.Visible);
+            }
+            flag = true;
+        }
+        if (!flag && WpfUtils.FindParentInGroup(newFocused, GetElementsForAxis(AxesType.X, useEquations: true)) != null)
+        {
+            flag = true;
+            ActiveAxis = _rangeAxis;
+        }
+        if (!flag && WpfUtils.FindParentInGroup(newFocused, GetElementsForAxis(AxesType.Y, useEquations: true)) != null)
+        {
+            flag = true;
+            ActiveAxis = _primaryResultAxis;
+        }
+        if (flag)
+        {
+            UpdateTargetAxes();
+            // Mathcad emits a separate ret for the fall-through path; a plain trailing if merges it.
+            return;
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the second and third as-locals; Roslyn keeps the value on the stack (dup) when the local has only two reads (DevAssert and one member access). Declaring the locals first or going through an object temporary still dups")]
+    internal global::Quire.Controls.EquationControl GetMarkerEquation(global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel baseMarkerViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    internal void HandlePlotGridSplitterMouseDown(object sender, global::System.Windows.Input.MouseButtonEventArgs e) {
+		if (!IsKeyboardFocusWithin)
+		{
+			DelegateFocus();
+		}
+	}
+
+    protected virtual void RegisterLegendsToEvents(global::System.Collections.Generic.IEnumerable<global::System.Windows.Controls.ContentControl> legendsPositionsArray) {
+		if (legendsPositionsArray == null)
+		{
+			return;
+		}
+		foreach (ContentControl item in legendsPositionsArray)
+		{
+			item.SizeChanged += PlaceholderSizeChanged;
+		}
+	}
+
+    protected void UnRegisterLegendsToEvents(global::System.Collections.Generic.IEnumerable<global::System.Windows.Controls.ContentControl> legendsPositionsArray) {
+		if (legendsPositionsArray == null)
+		{
+			return;
+		}
+		foreach (ContentControl item in legendsPositionsArray)
+		{
+			item.SizeChanged -= PlaceholderSizeChanged;
+		}
+	}
+
+    private void ContentControlDrop(object sender, global::System.Windows.DragEventArgs e) {
+		if (e.Data.GetDataPresent(typeof(PlotItem).Name))
+		{
+			PlotItem plotItem = e.Data.GetData(typeof(PlotItem).Name, autoConvert: true) as PlotItem;
+			ContentControl dropTarget = DropTarget;
+			if (dropTarget != null)
+			{
+				int moveToIndex = int.Parse(dropTarget.Tag.ToString(), CultureInfo.InvariantCulture);
+				if (plotItem == _rangeEquations)
+				{
+					MoveLegendXToIndex(moveToIndex);
+				}
+				else if (plotItem == _resultEquations)
+				{
+					MoveLegendYToIndex(moveToIndex);
+				}
+				else if (plotItem == _plotLegend)
+				{
+					if (PlotLegendPositionIndex != 0 && Graph != null && _doubleComparer.Compare(Graph.ActualHeight, 0.0) > 0)
+					{
+						_graphHeightBeforeShowingLegendBelow = Graph.ActualHeight;
+					}
+					MovePlotLegendToIndex(moveToIndex);
+					if (PlotLegendPositionIndex == 0)
+					{
+						PreserveGraphHeightAfterShowingBelowLegend();
+					}
+				}
+				else
+				{
+					MovePlotTitleToIndex(moveToIndex);
+				}
+				DropTarget = null;
+			}
+		}
+		e.Handled = true;
+	}
+
+    public void MoveLegendXToIndex(int moveToIndex) {
+		new ChangeXLegendPositionCommand(this, moveToIndex).Execute();
+	}
+
+    public void MoveLegendYToIndex(int moveToIndex) {
+		new ChangeYLegendPositionCommand(this, moveToIndex).Execute();
+	}
+
+    public void MovePlotTitleToIndex(int moveToIndex) {
+		new ChangePlotTitlePositionCommand(this, moveToIndex).Execute();
+	}
+
+    public void MovePlotLegendToIndex(int moveToIndex) {
+		new ChangPlotLegendPositionCommand(this, moveToIndex).Execute();
+	}
+
+    private void HandleActiveEquationChanged(global::Quire.Controls.Plots.Presenter.IPlotEquation equationControl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public override void ChangeOriginPositioning(bool newValue) {
+		base.ChangeOriginPositioning(newValue);
+		PlotControlBase.UpdateHasOriginPositioningOfAxes(newValue, _rangeAxis, _primaryResultAxis);
+	}
+
+    public static readonly global::System.Windows.DependencyPropertyKey PlotXMinGapPropertyKey;
+
+    public static readonly global::System.Windows.DependencyPropertyKey PlotYMinGapPropertyKey;
+
+    public static readonly global::System.Windows.DependencyProperty PlotXMinGapProperty;
+
+    public static readonly global::System.Windows.DependencyProperty PlotYMinGapProperty;
+
+    public static readonly global::System.Windows.DependencyProperty SnapToGridProperty;
+
+    private void XMinGapPropertyChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void YMinGapPropertyChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private static void SnapToGridChanged(global::System.Windows.DependencyObject obj, global::System.Windows.DependencyPropertyChangedEventArgs args) {
+		((PlotControl)(object)obj).UpdatePlaceholders();
+	}
+
+    public static bool GetShowCallouts(global::System.Windows.UIElement uiElement) {
+		return (bool)((DependencyObject)uiElement).GetValue(ShowCalloutsProperty);
+	}
+
+    public static void SetShowCallouts(global::System.Windows.UIElement uiElement, bool value) {
+		((DependencyObject)uiElement).SetValue(ShowCalloutsProperty, (object)value);
+	}
+
+    public global::System.Windows.Media.SolidColorBrush TraceColor
+    {
+        get => (global::System.Windows.Media.SolidColorBrush)((global::System.Windows.DependencyObject)this).GetValue(TraceColorProperty);
+        set => ((global::System.Windows.DependencyObject)this).SetValue(TraceColorProperty, value);
+    }
+
+    protected global::Quire.Controls.Plots.PlotGraphControl Graph { get; set; }
 
     public double PlotXMinGap
     {
@@ -1225,6 +1427,10 @@ public partial class PlotControl
 
     internal PlotItemPlaceholder[] PlotLegendPositions => _plotLegendPositions;
 
+    internal PlotItemPlaceholder XAxisTitlePlaceholder { get; set; }
+
+    internal PlotItemPlaceholder YAxisTitlePlaceholder { get; set; }
+
     public int TraceCount => Graph.Count;
 
     public string TraceLineStyle
@@ -1251,6 +1457,28 @@ public partial class PlotControl
         }
     }
 
+    public void SetTraceColor(global::System.Windows.Media.Color color)
+    {
+        if (SelectedTraces.Count > 0)
+        {
+            global::Quire.Controls.Plots.PlotCommands.TraceColorCommand command = new TraceColorCommand(SelectedTraces, color);
+            command.Execute();
+            TraceColor = GetSelectedTracesCommonColor();
+        }
+    }
+
+    public static readonly global::System.Windows.DependencyProperty ShowCalloutsProperty;
+
+    public static readonly global::System.Windows.DependencyProperty TraceLineStyleProperty;
+
+    public static readonly global::System.Windows.DependencyProperty TraceLineWeightProperty;
+
+    public static readonly global::System.Windows.DependencyProperty TraceColorProperty;
+
+    public static readonly global::System.Windows.DependencyProperty TraceSymbolProperty;
+
+    private global::System.Windows.Media.SolidColorBrush GetSelectedTracesCommonColor() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public string TraceSymbol
     {
         get
@@ -1262,6 +1490,18 @@ public partial class PlotControl
             SetValue(TraceSymbolProperty, value);
         }
     }
+
+    private object GetSelectedTracesCommonValueForProperty(global::Quire.DelegateFunction1<object, global::Quire.Controls.Plots.Presenter.IPlotTrace> getPropertyForTrace) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private static readonly global::System.Windows.DependencyProperty SelectedTraceTypeProperty;
+
+    private string GetSelectedTracesSymbol() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public string SelectedTracesLineStyle { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    public static readonly global::System.Windows.DependencyProperty SelectedTracesProperty;
+
+    private global::System.Nullable<global::Quire.Calculation.Core.Trace2DResults.TraceType> GetSelectedTracesType() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public global::Quire.Calculation.Core.Trace2DResults.TraceType? SelectedTraceType
     {
@@ -1276,6 +1516,27 @@ public partial class PlotControl
     }
 
     private List<IPlotTrace> SelectedTracesClone => new List<IPlotTrace>(SelectedTraces);
+
+    public void SetTraceLineStyle(global::Quire.Controls.Plots.Presenter.LineStyle lineStyle) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public void SetTraceSymbol(global::Quire.Controls.Plots.Presenter.TraceSymbol symbol) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void SetSelectedTracesLineWeight(double value)
+    {
+        global::Quire.Controls.Plots.PlotCommands.TraceWeightCommand command = new TraceWeightCommand(SelectedTraces, value);
+        command.Execute();
+        TraceLineWeight = GetSelectedTracesLineWeight();
+    }
+
+    private global::System.Nullable<double> GetSelectedTracesLineWeight() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public void SetTraceType(global::Quire.Calculation.Core.Trace2DResults.TraceType traceType)
+    {
+        global::Quire.Controls.Plots.PlotCommands.TraceTypeCommand command = new TraceTypeCommand(SelectedTraces, traceType);
+        command.Execute();
+        SelectedTraceType = GetSelectedTracesType();
+        TraceSymbol = GetSelectedTracesSymbol();
+    }
 
     public int XLegendPositionIndex
     {
@@ -1338,140 +1599,6 @@ public partial class PlotControl
         }
     }
 
-    public bool IsCalculating
-    {
-        get
-        {
-            return (bool)GetValue(IsCalculatingProperty);
-        }
-        set
-        {
-            SetValue(IsCalculatingProperty, value);
-        }
-    }
-
-    public IPlotAxisView RangeAxis => _rangeAxis;
-    private global::System.Windows.Media.SolidColorBrush GetSelectedTracesCommonColor() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private object GetSelectedTracesCommonValueForProperty(global::Quire.DelegateFunction1<object, global::Quire.Controls.Plots.Presenter.IPlotTrace> getPropertyForTrace) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    public IPlotAxisView PrimaryResultAxis => _primaryResultAxis;
-
-    public IPlotLegend PlotLegend => _plotLegend;
-    private string GetSelectedTracesSymbol() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    public List<IPlotTrace> SelectedTraces
-    {
-        get
-        {
-            return (List<IPlotTrace>)GetValue(SelectedTracesProperty);
-        }
-        set
-        {
-            SetValue(SelectedTracesProperty, value);
-        }
-    }
-
-    internal double GraphMinHeight
-    {
-        get
-        {
-            double num = GridCellSize.Height * 4.0;
-            if (_plotLegend == null || !PlotLegend.ViewModel.ShowPlotLegend)
-            {
-                return num;
-            }
-            int plotLegendPositionIndex = _plotLegendPositionIndex;
-            if (plotLegendPositionIndex < 1 || plotLegendPositionIndex > 4)
-            {
-                return num;
-            }
-            return Math.Max(num, _plotLegend.MinHeight + _plotLegend.Margin.Top + _plotLegend.Margin.Bottom);
-        }
-    }
-    private global::System.Nullable<global::Quire.Calculation.Core.Trace2DResults.TraceType> GetSelectedTracesType() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    internal IPlotModel Model => _model;
-
-    internal Quire.Controls.Plots.ViewModel.PlotViewModel ViewModel => _viewModel;
-    public void SetTraceLineStyle(global::Quire.Controls.Plots.Presenter.LineStyle lineStyle) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public void SetTraceSymbol(global::Quire.Controls.Plots.Presenter.TraceSymbol symbol) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void SetSelectedTracesLineWeight(double value)
-    {
-        global::Quire.Controls.Plots.PlotCommands.TraceWeightCommand command = new TraceWeightCommand(SelectedTraces, value);
-        command.Execute();
-        TraceLineWeight = GetSelectedTracesLineWeight();
-    }
-    private global::System.Nullable<double> GetSelectedTracesLineWeight() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public void SetTraceType(global::Quire.Calculation.Core.Trace2DResults.TraceType traceType)
-    {
-        global::Quire.Controls.Plots.PlotCommands.TraceTypeCommand command = new TraceTypeCommand(SelectedTraces, traceType);
-        command.Execute();
-        SelectedTraceType = GetSelectedTracesType();
-        TraceSymbol = GetSelectedTracesSymbol();
-    }
-    private void TraceErrorChanged(global::Quire.Controls.Plots.Presenter.IPlotTrace trace) {
-		ShowHideErrorFrame();
-		ShowHideErrorMessage();
-	}
-
-    public override int NumberOfPointsMin => 100;
-
-    public override int NumberOfPointsMax => 3000;
-    public global::Quire.Controls.Plots.PlotTitle PlotTitle => _plotTitle;
-    internal global::System.Windows.Visibility ResultEquationsVisibility => _resultEquations.Visibility;
-    internal global::System.Windows.Visibility RangeEquationsVisibility => _rangeEquations.Visibility;
-    private void HandleTraceCalculatingStatusChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    internal bool IsExpressionVisibilityChangeInProgress => _expressionVisibilityChangeInProgress;
-    public static global::Quire.Controls.Internal.RubberBandHighlighter CreateErrorFrame(global::System.Windows.UIElement element) {
-		return new RubberBandHighlighter(element, new List<UIElement>())
-		{
-			Color = Colors.Transparent,
-			CornerStyle = HighlightCornerStyle.RoundedWithBorder
-		};
-	}
-    public override void DelegateFocus() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void RetryDelegateFocusAfterResizeEventsInitialized(object sender, global::System.EventArgs e)
-    {
-        if (!_resizeEventsInitialized)
-        {
-            return;
-        }
-        LayoutUpdated -= RetryDelegateFocusAfterResizeEventsInitialized;
-        DelegateFocus();
-    }
-    private int IndexByX(global::Quire.Controls.Plots.Presenter.ITraceModel traceModel) {
-		return _rangeAxis.EquationList.IndexOf(traceModel.GetEquation(AxesIndex.Range));
-	}
-    private int IndexByY(global::Quire.Controls.Plots.Presenter.ITraceModel traceModel) {
-		return _primaryResultAxis.EquationList.IndexOf(traceModel.GetEquation(AxesIndex.Result));
-	}
-    public override global::Quire.Controls.Core.IMathFormat DeserializeMathFormat { get => base.DeserializeMathFormat; set => base.DeserializeMathFormat = value; }
-    public override global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IdLabels, global::Quire.Controls.Core.ExtendedFont> DeserializeLabeledIdFormat { get => base.DeserializeLabeledIdFormat; set => base.DeserializeLabeledIdFormat = value; }
-    private global::System.Windows.Controls.ContentControl DropTarget
-    {
-        get => _dropTarget;
-        set
-        {
-            if (_dropTarget != null)
-            {
-                ((global::System.Windows.DependencyObject)_dropTarget).ClearValue(IsDropTargetProperty);
-            }
-            _dropTarget = value;
-            if (_dropTarget != null)
-            {
-                SetIsDropTarget(_dropTarget, value: true);
-            }
-        }
-    }
-    public new global::System.Windows.Input.CommandBindingCollection CommandBindings => base.CommandBindings;
-    private global::System.Func<global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel, global::System.Windows.DependencyObject> GetMarkerView { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    public global::System.Windows.Media.SolidColorBrush TraceColor
-    {
-        get => (global::System.Windows.Media.SolidColorBrush)((global::System.Windows.DependencyObject)this).GetValue(TraceColorProperty);
-        set => ((global::System.Windows.DependencyObject)this).SetValue(TraceColorProperty, value);
-    }
-    protected global::Quire.Controls.Plots.PlotGraphControl Graph { get; set; }
-    public string SelectedTracesLineStyle { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     public int PlotLegendPositionIndex
     {
         get => _plotLegendPositionIndex;
@@ -1509,8 +1636,88 @@ public partial class PlotControl
             EquationListOrPlotLegendSizeChanged();
         }
     }
+
+    private void TraceErrorChanged(global::Quire.Controls.Plots.Presenter.IPlotTrace trace) {
+		ShowHideErrorFrame();
+		ShowHideErrorMessage();
+	}
+
     protected override bool ErrorIsNotNull { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    private void HandleTraceCalculatingStatusChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     protected override string ErrorMessage { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    public static global::Quire.Controls.Internal.RubberBandHighlighter CreateErrorFrame(global::System.Windows.UIElement element) {
+		return new RubberBandHighlighter(element, new List<UIElement>())
+		{
+			Color = Colors.Transparent,
+			CornerStyle = HighlightCornerStyle.RoundedWithBorder
+		};
+	}
+
+    protected override global::Quire.Controls.Core.IWhiteboardItem LastChildItem { get => base.LastChildItem; }
+
+    protected override global::Quire.Controls.Core.IWhiteboardItem FirstChildItem { get => base.FirstChildItem; }
+
+    public override void DelegateFocus() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void RetryDelegateFocusAfterResizeEventsInitialized(object sender, global::System.EventArgs e)
+    {
+        if (!_resizeEventsInitialized)
+        {
+            return;
+        }
+        LayoutUpdated -= RetryDelegateFocusAfterResizeEventsInitialized;
+        DelegateFocus();
+    }
+
+    public event global::Quire.Delegate1<int> XLegendPositionsIndexChanged;
+
+    public event global::Quire.Delegate1<int> YLegendPositionsIndexChanged;
+
+    public event global::Quire.Delegate1<global::Quire.Controls.Plots.LegendPositions.PlotTitlePosition> PlotTitlePositionsIndexChanged;
+
+    public event global::Quire.Delegate1<int> PlotLegendPositionsIndexChanged;
+
+    public bool IsCalculating
+    {
+        get
+        {
+            return (bool)GetValue(IsCalculatingProperty);
+        }
+        set
+        {
+            SetValue(IsCalculatingProperty, value);
+        }
+    }
+
+    private int IndexByX(global::Quire.Controls.Plots.Presenter.ITraceModel traceModel) {
+		return _rangeAxis.EquationList.IndexOf(traceModel.GetEquation(AxesIndex.Range));
+	}
+
+    private int IndexByY(global::Quire.Controls.Plots.Presenter.ITraceModel traceModel) {
+		return _primaryResultAxis.EquationList.IndexOf(traceModel.GetEquation(AxesIndex.Result));
+	}
+
+    private global::System.Func<global::Quire.Controls.Plots.Presenter.ITraceModel, int> VisualOrder { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the OrderBy result in an IEnumerable local before its ret; Roslyn elides a named local returned directly (checked with a named local: still a direct ret), so the branch offsets differ")]
+    private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.ITraceModel> TraceModels { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    public global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatableResultOwner> ResultOwners => InternalCalculatables.OfType<global::Quire.Calculation.Core.ICalculatableResultOwner>();
+
+    private global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> InternalCalculatables { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    public override global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> CalculatableChildren { get => base.CalculatableChildren; }
+
+    public IPlotAxisView RangeAxis => _rangeAxis;
+
+    public IPlotAxisView PrimaryResultAxis => _primaryResultAxis;
+
+    public IPlotLegend PlotLegend => _plotLegend;
+
     private static void SelectedTracesChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e)
     {
         PlotControl plotControl = d as PlotControl;
@@ -1537,6 +1744,19 @@ public partial class PlotControl
         plotControl.ShowHideErrorMessage();
         plotControl.UpdateSelectedTracesNumOfPointsProperty();
     }
+
+    public List<IPlotTrace> SelectedTraces
+    {
+        get
+        {
+            return (List<IPlotTrace>)GetValue(SelectedTracesProperty);
+        }
+        set
+        {
+            SetValue(SelectedTracesProperty, value);
+        }
+    }
+
     protected override bool ShouldSerializeProperty(global::System.Windows.DependencyProperty dp)
     {
         if (dp == SelectedTracesProperty)
@@ -1545,6 +1765,9 @@ public partial class PlotControl
         }
         return base.ShouldSerializeProperty(dp);
     }
+
+    public PlotViewType Type { get; set; }
+
     public global::Quire.Controls.Plots.Presenter.IPlotTrace AddTrace()
     {
         PlotTrace plotTrace = Graph.AddTrace();
@@ -1555,12 +1778,15 @@ public partial class PlotControl
         DependencyPropertyChangeManager.AddPropertyChangedHandler(PlotTrace.HasEquationErrorProperty, plotTrace, HasEquationErrorPropertyChanged);
         return plotTrace;
     }
+
     private void HasEquationErrorPropertyChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs) {
 		ShowHidePseudoErrorFrame(_resultEquations.Visibility);
 	}
+
     public void RemoveTrace(global::Quire.Controls.Plots.Presenter.IPlotTrace trace) {
 		Graph.RemoveTrace(trace);
 	}
+
     public void FireCalculatableAdded(global::Quire.Calculation.Core.ICalculatable calculatable) {
 		if (calculatable is ICalculationHideableChild calculationHideableChild)
 		{
@@ -1568,33 +1794,39 @@ public partial class PlotControl
 		}
 		_childHider.ChildAdded(calculatable);
 	}
+
     public void FireCalculatableRemoved(global::Quire.Calculation.Core.ICalculatable calculatable) {
 		_childHider.ChildRemoved(calculatable);
 	}
+
     private void FireXLegendPositionsIndexChanged() {
 		if (XLegendPositionsIndexChanged != null)
 		{
 			XLegendPositionsIndexChanged(XLegendPositionIndex);
 		}
 	}
+
     private void FireYLegendPositionsIndexChanged() {
 		if (YLegendPositionsIndexChanged != null)
 		{
 			YLegendPositionsIndexChanged(YLegendPositionIndex);
 		}
 	}
+
     private void FirePlotTitlePositionsIndexChanged() {
 		if (PlotTitlePositionsIndexChanged != null)
 		{
 			PlotTitlePositionsIndexChanged((LegendPositions.PlotTitlePosition)PlotTitlePositionIndex);
 		}
 	}
+
     private void FirePlotLegendPositionsIndexChanged() {
 		if (PlotLegendPositionsIndexChanged != null)
 		{
 			PlotLegendPositionsIndexChanged(PlotLegendPositionIndex);
 		}
 	}
+
     public void AddEquations(global::Quire.Controls.Plots.XyEquation xyEquation)
     {
         if (xyEquation != null && xyEquation.XsExpression != null && xyEquation.YsExpression != null)
@@ -1607,6 +1839,7 @@ public partial class PlotControl
             DebugTools.DevAssert(false, null);
         }
     }
+
     public int ErrorCount() {
 		int errorCount = 0;
 		for (int index = 0; index < Graph.Count; index++)
@@ -1618,6 +1851,7 @@ public partial class PlotControl
 		}
 		return errorCount;
 	}
+
     public string Error() {
 		for (int num = 0; num < Graph.Count; num++)
 		{
@@ -1628,6 +1862,7 @@ public partial class PlotControl
 		}
 		return string.Empty;
 	}
+
     internal string ErrorText() {
 		for (int num = 0; num < Graph.Count; num++)
 		{
@@ -1662,18 +1897,13 @@ public partial class PlotControl
             SelectAllTraces();
         }
     }
-    protected override global::Quire.Controls.Core.IWhiteboardItem LastChildItem { get => base.LastChildItem; }
-    protected override global::Quire.Controls.Core.IWhiteboardItem FirstChildItem { get => base.FirstChildItem; }
-    private global::System.Func<global::Quire.Controls.Plots.Presenter.ITraceModel, int> VisualOrder { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the OrderBy result in an IEnumerable local before its ret; Roslyn elides a named local returned directly (checked with a named local: still a direct ret), so the branch offsets differ")]
-    private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.ITraceModel> TraceModels { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    public global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatableResultOwner> ResultOwners => InternalCalculatables.OfType<global::Quire.Calculation.Core.ICalculatableResultOwner>();
-    private global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> InternalCalculatables { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    public override global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> CalculatableChildren { get => base.CalculatableChildren; }
-    public global::Quire.Controls.Plots.Presenter.IPlotTrace[] Traces { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    private global::Quire.PersistentDataObjects.plotEquation[] _xEquationsToAdd;
+
     protected override global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.IPlotEquation> GetPlotEquations() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public override bool HideFromCalculationContext { get => CalcIsDisabled; set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    public global::Quire.Controls.Plots.Presenter.IPlotTrace[] Traces { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
     public void UpdateAxisOriginPositions(bool modelHasOriginPositioning) {
 		HasOriginPositioning = modelHasOriginPositioning;
 		if (HasOriginPositioning)
@@ -1682,6 +1912,32 @@ public partial class PlotControl
 			_primaryResultAxis.UpdateAxisOriginPositions();
 		}
 	}
+
+    public override bool HideFromCalculationContext { get => CalcIsDisabled; set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    private static global::Quire.PersistentDataObjects.plotEquation[] GetPlotEquationDataObjects(global::Quire.Controls.Plots.Presenter.IPlotAxisView axisView) {
+		plotEquation[] array = new plotEquation[axisView.EquationCount];
+		for (int num = 0; num < axisView.EquationCount; num++)
+		{
+			array[num] = axisView[num].GetDataObject();
+		}
+		return array;
+	}
+
+    private static void SetPlotEquationDataObjects(global::Quire.Controls.Plots.Presenter.IPlotAxisView axisView, global::Quire.PersistentDataObjects.plotEquation[] dataObjects) {
+		for (int num = 0; num < dataObjects.Length; num++)
+		{
+			axisView[num].SetDataObject(dataObjects[num]);
+		}
+	}
+
+    private static void AddEquations(global::Quire.Controls.Plots.Presenter.IPlotAxisView axisView, int count) {
+		for (int num = 0; num < count; num++)
+		{
+			axisView.AddEquation(string.Empty);
+		}
+	}
+
     public global::Quire.PersistentDataObjects.plotEquation[] PrimaryYAxisEquationDataObjects
     {
         get => GetPlotEquationDataObjects(PrimaryResultAxis);
@@ -1693,63 +1949,7 @@ public partial class PlotControl
             SetPlotEquationDataObjects(RangeAxis, _xEquationsToAdd);
         }
     }
-    private static global::Quire.PersistentDataObjects.plotEquation[] GetPlotEquationDataObjects(global::Quire.Controls.Plots.Presenter.IPlotAxisView axisView) {
-		plotEquation[] array = new plotEquation[axisView.EquationCount];
-		for (int num = 0; num < axisView.EquationCount; num++)
-		{
-			array[num] = axisView[num].GetDataObject();
-		}
-		return array;
-	}
-    private static void SetPlotEquationDataObjects(global::Quire.Controls.Plots.Presenter.IPlotAxisView axisView, global::Quire.PersistentDataObjects.plotEquation[] dataObjects) {
-		for (int num = 0; num < dataObjects.Length; num++)
-		{
-			axisView[num].SetDataObject(dataObjects[num]);
-		}
-	}
-    private static void AddEquations(global::Quire.Controls.Plots.Presenter.IPlotAxisView axisView, int count) {
-		for (int num = 0; num < count; num++)
-		{
-			axisView.AddEquation(string.Empty);
-		}
-	}
-    private static global::Quire.PersistentDataObjects.textType[] GetPlotLegendItemsDataObjects(global::Quire.Controls.Plots.PlotLegend plotLegend)
-    {
-        global::Quire.PersistentDataObjects.textType[] dataObjects = new global::Quire.PersistentDataObjects.textType[plotLegend.PlotLegendItemsCount];
-        global::Quire.Controls.Plots.Presenter.IPlotLegendItem[] items = plotLegend.PlotLegendListEnumerable.ToArray();
-        for (int index = 0; index < plotLegend.PlotLegendItemsCount; index++)
-        {
-            dataObjects[index] = items[index].GetDataObject(null);
-        }
-        return dataObjects;
-    }
 
-    private void SetPlotLegendItemsDataObjects(global::Quire.Controls.Plots.PlotLegend plotLegend, global::Quire.PersistentDataObjects.textType[] legendlabelitems)
-    {
-        global::Quire.Controls.Plots.Presenter.IPlotLegendItem[] items = plotLegend.PlotLegendListEnumerable.ToArray();
-        DebugTools.DevAssert(items.Length == legendlabelitems.Length, "The number of children of PlotLegend does not match the value.");
-        for (int index = 0; index < legendlabelitems.Length; index++)
-        {
-            items[index].SetDataObject(null, legendlabelitems[index]);
-        }
-    }
-    public virtual void SetGraphSizeForXamlSerialization() {
-	}
-    public override void EndInit() {
-		base.EndInit();
-		if (ViewModel != null)
-		{
-			ViewModel.UpdateFromModel();
-		}
-		if (_engineResults != null)
-		{
-			ResultManager.DispatchResults(_engineResults, ResultOwners);
-		}
-		if (InCustomInitialization)
-		{
-			InCustomInitialization = false;
-		}
-	}
     public global::Quire.PersistentDataObjects.plotEquation[] XAxisEquationDataObjects
     {
         get => GetPlotEquationDataObjects(RangeAxis);
@@ -1783,6 +1983,27 @@ public partial class PlotControl
             {
                 SetPlotLegendItemsDataObjects(_plotLegend, value.legendlabelitems);
             }
+        }
+    }
+
+    private static global::Quire.PersistentDataObjects.textType[] GetPlotLegendItemsDataObjects(global::Quire.Controls.Plots.PlotLegend plotLegend)
+    {
+        global::Quire.PersistentDataObjects.textType[] dataObjects = new global::Quire.PersistentDataObjects.textType[plotLegend.PlotLegendItemsCount];
+        global::Quire.Controls.Plots.Presenter.IPlotLegendItem[] items = plotLegend.PlotLegendListEnumerable.ToArray();
+        for (int index = 0; index < plotLegend.PlotLegendItemsCount; index++)
+        {
+            dataObjects[index] = items[index].GetDataObject(null);
+        }
+        return dataObjects;
+    }
+
+    private void SetPlotLegendItemsDataObjects(global::Quire.Controls.Plots.PlotLegend plotLegend, global::Quire.PersistentDataObjects.textType[] legendlabelitems)
+    {
+        global::Quire.Controls.Plots.Presenter.IPlotLegendItem[] items = plotLegend.PlotLegendListEnumerable.ToArray();
+        DebugTools.DevAssert(items.Length == legendlabelitems.Length, "The number of children of PlotLegend does not match the value.");
+        for (int index = 0; index < legendlabelitems.Length; index++)
+        {
+            items[index].SetDataObject(null, legendlabelitems[index]);
         }
     }
 
@@ -1848,6 +2069,30 @@ public partial class PlotControl
             SetGraphSizeForXamlSerialization();
         }
     }
+
+    public virtual void SetGraphSizeForXamlSerialization() {
+	}
+
+    public override void EndInit() {
+		base.EndInit();
+		if (ViewModel != null)
+		{
+			ViewModel.UpdateFromModel();
+		}
+		if (_engineResults != null)
+		{
+			ResultManager.DispatchResults(_engineResults, ResultOwners);
+		}
+		if (InCustomInitialization)
+		{
+			InCustomInitialization = false;
+		}
+	}
+
+    private global::Quire.Calculation.Core.EngineResult[] _engineResults;
+
+    private static readonly global::System.Windows.RoutedEvent _changedEvent;
+
     public global::Quire.Calculation.Core.EngineResult[] EngineResults
     {
         get => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -1856,9 +2101,31 @@ public partial class PlotControl
             _engineResults = value;
         }
     }
+
     internal double GraphMinWidth { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    private bool IsNumberOfPointsAvailable { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    public override bool InCustomInitialization { get => base.InCustomInitialization; set => base.InCustomInitialization = value; }
+
+    internal double GraphMinHeight
+    {
+        get
+        {
+            double num = GridCellSize.Height * 4.0;
+            if (_plotLegend == null || !PlotLegend.ViewModel.ShowPlotLegend)
+            {
+                return num;
+            }
+            int plotLegendPositionIndex = _plotLegendPositionIndex;
+            if (plotLegendPositionIndex < 1 || plotLegendPositionIndex > 4)
+            {
+                return num;
+            }
+            return Math.Max(num, _plotLegend.MinHeight + _plotLegend.Margin.Top + _plotLegend.Margin.Bottom);
+        }
+    }
+
+    internal IPlotModel Model => _model;
+
+    internal Quire.Controls.Plots.ViewModel.PlotViewModel ViewModel => _viewModel;
+
     public override void Dispose()
     {
         for (int num = Traces.Length - 1; num > -1; num--)
@@ -1885,11 +2152,15 @@ public partial class PlotControl
             _plotLegend.SizeChanged -= PlotLegendSizeChanged;
         }
     }
+
     private static global::System.Xml.XmlNode ConvertToWorkseetXmlDocumentAndValidate(global::Quire.PersistentDataObjects.plotType plotType, bool withOverrides) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
+
     private void AssertPlotDataXml(global::Quire.PersistentDataObjects.plotType dummyPlotType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    internal PlotItemPlaceholder XAxisTitlePlaceholder { get; set; }
     private static void CompareXmls(global::System.Xml.XmlNode node1, global::System.Xml.XmlNode node2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private static bool CompareDouble(double d1, double d2, int digits)
     {
         if (d1.CompareTo(d2) == 0)
@@ -1905,8 +2176,11 @@ public partial class PlotControl
         double tolerance = global::System.Math.Pow(10.0, firstLogMagnitude - (double)digits);
         return global::System.Math.Abs(d1 - d2) < tolerance;
     }
+
     protected virtual bool SetGraphSize(int numCells) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void ForceMc14GraphSize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private static global::System.Xml.XmlNode BuildPlotXmlNodeFromChildren(string nodeName, global::System.Xml.XmlNode[] nodes, global::System.Xml.XmlNamespaceManager namespaceManager)
     {
         global::System.Xml.XmlElement xmlElement = nodes[0].OwnerDocument.CreateElement(nodeName, namespaceManager.DefaultNamespace);
@@ -1916,8 +2190,11 @@ public partial class PlotControl
         }
         return xmlElement;
     }
+
     public global::System.Collections.Generic.IList<global::Quire.Serialization.IRegionPersistentData> SetRegionPersistentData(global::Quire.Serialization.IDeS11NProvider d11NProvider, object data) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public object GetRegionPersistentData(global::Quire.Serialization.IS11NProvider s11NProvider) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void ChangeNumOfPointsCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) {
 		if (sender is PlotControl && e.Parameter != null)
 		{
@@ -1930,20 +2207,37 @@ public partial class PlotControl
 			}
 		}
 	}
+
     public void UpdateTraceNumOfPoints(global::Quire.Controls.Plots.PlotControl.NumberOfPointsAction action, int num) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public event global::Quire.Delegate1<int> XLegendPositionsIndexChanged;
+
+    protected global::System.Action _postInitializeResizeEventsCallback;
+
+    private bool _contentLoaded;
+
     private void UpdateSelectedTracesNumOfPoints(global::Quire.Controls.Plots.PlotControl.NumberOfPointsAction action, global::Quire.Pair<int, bool> numberOfPointsData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void UpdateSelectedTracesNumOfPointsProperty() {
 		IsNumberOfPointsAvailableBase = IsNumberOfPointsAvailable;
 		SelectedTracesNumOfPoints = ((SelectedTraces == null) ? (-1) : CalculateNumberOfPointsInSelectedTraces());
 	}
+
     private int CalculateNumberOfPointsInSelectedTraces() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private bool IsNumberOfPointsAvailable { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+
+    public override int NumberOfPointsMin => 100;
+
+    public override int NumberOfPointsMax => 3000;
 
     public override void DeserializeEpilog()
     {
         _model.DeserializeEpilog(SerializationHelperUtils.IsConvertedFromMathcad14((global::System.Windows.DependencyObject)this));
     }
+
+    public override bool InCustomInitialization { get => base.InCustomInitialization; set => base.InCustomInitialization = value; }
+
     protected override void PropagateTextStyleChangedHandler() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     protected override void PropagateInitialTextFormat() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [DebuggerNonUserCode]
@@ -1973,11 +2267,5 @@ public partial class PlotControl
     {
         _contentLoaded = true;
     }
-    public event global::Quire.Delegate1<int> YLegendPositionsIndexChanged;
-    public event global::Quire.Delegate1<global::Quire.Controls.Plots.LegendPositions.PlotTitlePosition> PlotTitlePositionsIndexChanged;
-    public event global::Quire.Delegate1<int> PlotLegendPositionsIndexChanged;
 
-    internal PlotItemPlaceholder YAxisTitlePlaceholder { get; set; }
-
-    public PlotViewType Type { get; set; }
 }

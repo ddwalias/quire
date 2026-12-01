@@ -56,3 +56,11 @@
   - `get_TraceModels`: a named `IEnumerable` local returned directly is elided to a direct `ret` (Mathcad keeps `stloc.0; ldloc.0; ret`). Still parked.
 - Blocked, not attempted: iterators `GetElementsForAxis` (ordinal 227) and `get_InternalCalculatables` (ordinal 373). `tools/worker-kit/layout.py --dry` asserts on `Controls.Plots.PlotControl` because unplaced members remain (`NumberOfPointsAction` property, two `EquationList` ctors, three `PlotTitle` ctors, a `Dictionary` member, and the explicit `IComponentConnector.Connect`), and the tool does not place them. The shared tool needs a maintainer fix before ordinal placement can run; no hand edits were made to the member order.
 
+## Batch 6 — Quire.Controls.Plots, PlotControl layout (stubs, gate PASS)
+
+- `tools/worker-kit/layout.py` (fixed on origin/main 496ed5180) rewrote `Mirrored/Controls.Plots.PlotControl.cs` into Mathcad member order; the generated partial has no members. Release IL: PASS (4774 checked, 0 failures) (`.mirror-cache/release-il-d895b932e157/release-il.json`). Both iterators are still placeholder stubs.
+- Iterator attempts (bodies written from source, then reverted to stubs before landing):
+  - `GetElementsForAxis` compiled as `<GetElementsForAxis>d__228` (Mathcad 227), with `castclass DependencyObject` emitted for the `(DependencyObject)(object)` casts Mathcad does not have.
+  - `get_InternalCalculatables` compiled as `<get_InternalCalculatables>d__374` (Mathcad 373).
+- Evidence: the method sequence through `get_GetMarkerView` matches Mathcad exactly, and both iterators are +1 from Mathcad. So one non-method member (field, property or event) is counted before row 116 in Quire that Mathcad does not count there. The layout tool calibrates fields by anchor (req 96 before row 116); the cause is not identified. A single-field move experiment would settle it, but every top-of-class field shifts verified closures, so it needs a targeted build.
+
