@@ -58,6 +58,11 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 13: EquationControl.InputControlOnEquationActivated
+
+- Exact now, first attempt. `InputControlTypes? inputControlType = param as InputControlTypes?`, then the `!_view.IsVisible && param != null` assertion, then a `switch` on `GetValueOrDefault()`: the `ComboBoxControl` case builds the self-removing `handlePostActivated` closure, and the other six types share the `MoveLeft` and `FireInsertOperator("DEFINITION")` block.
+- Release IL: PASS, 5168 checked, 5168 exact, 0 failures. Unfinished: 92.
+
 ## Batch 12: VisualMathRegionNode parameterless constructor
 
 - Exact now: `internal VisualMathRegionNode() : this(new GestureManager(), EngineErrorMessages.GetDisplayMessage) { }`. The method-group delegate cache (`<>O`) matches the original's cached-delegate shape.

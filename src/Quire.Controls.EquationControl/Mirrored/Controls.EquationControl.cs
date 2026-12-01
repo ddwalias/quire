@@ -2805,7 +2805,41 @@ public partial class EquationControl
             visualComboBoxControlNode.OpenEditingOnComboBoxIsVisible();
         }
     }
-    public void InputControlOnEquationActivated(object param) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void InputControlOnEquationActivated(object param)
+    {
+        InputControlTypes? inputControlType = param as InputControlTypes?;
+        if (DebugTools.DevAssert(!_view.IsVisible && param != null).Failed)
+        {
+            return;
+        }
+        if (inputControlType.HasValue)
+        {
+            switch (inputControlType.GetValueOrDefault())
+            {
+                case InputControlTypes.ComboBoxControl:
+                {
+                    Action<FocusChangeLevel> handlePostActivated = null;
+                    handlePostActivated = focusChangeLevel =>
+                    {
+                        DebugTools.DevAssert(_view.IsVisible);
+                        _postActivated -= handlePostActivated;
+                        OpenComboBoxEditingMode(_model.CurrentModeNavigatorState.Current);
+                    };
+                    _postActivated += handlePostActivated;
+                    break;
+                }
+                case InputControlTypes.ListBoxScriptableControl:
+                case InputControlTypes.SliderScriptableControl:
+                case InputControlTypes.ButtonScriptableControl:
+                case InputControlTypes.TextBoxScriptableControl:
+                case InputControlTypes.CheckBoxScriptableControl:
+                case InputControlTypes.RadioButtonScriptableControl:
+                    _model.MoveLeft();
+                    _view.FireInsertOperator("DEFINITION");
+                    break;
+            }
+        }
+    }
     private void OnInsertInputControl(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (e.Parameter is InputControlTypes inputControlTypes)
