@@ -73,3 +73,9 @@
 - Parked: `EnsureLicenseManagerInstance` (placeholder). Its Mathcad body constructs `LicenseImpl`; no `LicenseImpl` type is mirrored in `src/Quire`, and the reference tool does not resolve `Spirit.LicenseImpl` or `Spirit.License.LicenseImpl`. Next step: find where Mathcad defines that class and mirror it.
 - Parked: `LastCustomMarginValueSetting` setter (placeholder; getter is hand-written). The Mathcad setter copies `_lastCustomMarginValueSetting` and `value` into locals before the lifted `Nullable<Thickness>` comparison and uses one shared return. Two source shapes did not match: the combined condition (field access `ldflda` vs `stfld` at IL 2) and a nested `ref` local (branch polarity at IL 22). Next step: match the local copies and the shared return.
 - Still open in this file: `HandleWindowLoaded`, `OnFunctionalityServiceLicenseTypeChanged` (the two-argument placeholder), `GenerateInputOutputStatesOnSave`, `TrySaveFile`, `InitializeDocument`, `AskToSaveDocument`, and the `EnsureLicenseManagerInstance` park above.
+
+## Batch 12 — SpiritMainWindow HandleWindowLoaded
+
+- `HandleWindowLoaded(bool)` in `src/Quire/Mirrored/SpiritMainWindow.Ordered.cs` ported from the reference body (no lambdas; the license-changed subscription is a method group). The registry path string keeps its escaped backslashes in C#.
+- Release IL: PASS (`--project Quire`), 3312 checked, 0 failures.
+- Still open in this file: `GenerateInputOutputStatesOnSave`, `TrySaveFile`, `InitializeDocument`, `AskToSaveDocument`. `OnFunctionalityServiceLicenseTypeChanged(object, EventArgs)` stays `[MirrorBlocked]` (existing evidence: lambda ordinal placement). `EnsureLicenseManagerInstance` and the `LastCustomMarginValueSetting` setter stay parked (batch 11).

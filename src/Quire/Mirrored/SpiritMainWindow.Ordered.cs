@@ -1055,7 +1055,64 @@ public partial class SpiritMainWindow
     }
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: structure matches Mathcad; the open-file branch body is one byte longer than Mathcad's, before the Equals call, and the cause is not located")]
-    private void HandleWindowLoaded(bool isEmbedding) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleWindowLoaded(bool isEmbedding)
+    {
+        HookupLicense(isEmbedding);
+        InitializeTemplatesLocations();
+        global::Quire.Controls.Core.IEngineeringDocument engineeringDocument = string.IsNullOrEmpty(App.OpenFileName) ? NewDocument() : NewDocument(incrementCounter: false, null, System.IO.Path.GetExtension(App.OpenFileName).Equals(".mctx", StringComparison.OrdinalIgnoreCase));
+        MainDockWindowGroup.SelectionChanged += ActiveTabChanged;
+        global::Quire.EnumHelper.EnumHelperSettings settings = new global::Quire.EnumHelper.EnumHelperSettings
+        {
+            IgnoreCase = true,
+            AssertOnParseFailure = true
+        };
+        global::Quire.EnumHelper.TryParse<WarningsTypesToShow>(global::Quire.Properties.Settings.Default.DisplayWarningsFilter, out var enumValue, settings);
+        DisplayWarningsFilter = enumValue;
+        IsShowWarningsEnabled = FunctionalityService.Instance.IsFunctionalityEnabled(EnumFunctionalityKey.ToggleRedefinitionWarningsCommand) && global::Quire.Properties.Settings.Default.IsShowWarningsEnabled;
+        if (global::Quire.Properties.Settings.Default.CWD == "DEFAULT")
+        {
+            string text = Microsoft.Win32.Registry.GetValue("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders", "Personal", null) as string;
+            global::Quire.Properties.Settings.Default.CWD = text;
+            global::Quire.Properties.Settings.Default.Save();
+            engineeringDocument.DocCalculationVariables.CurrentWorkingDirectory = text;
+        }
+
+        string openFileName = App.OpenFileName;
+        if (!string.IsNullOrEmpty(openFileName))
+        {
+            openFileName = Addons.CallAddonsToGetResolvedFileNameForOpen(openFileName);
+            if (!string.IsNullOrEmpty(openFileName))
+            {
+                if (System.IO.File.Exists(openFileName))
+                {
+                    TryOpenFileInDocument(engineeringDocument, openFileName);
+                }
+                else
+                {
+                    OpenFileExceptionHandler(openFileName, new System.IO.FileNotFoundException(string.Empty, openFileName));
+                }
+            }
+        }
+
+        try
+        {
+            _defaultQuickAccessToolbarLayoutValue = RibbonControl.QuickAccessToolbarLayout;
+            RibbonControl.QuickAccessToolbarLayout = global::Quire.Properties.Settings.Default.QuickAccessToolbarLayout;
+        }
+        catch (SystemException)
+        {
+        }
+
+        RibbonControl.BeforeAddToQat += OnRibbonControlBeforeAddToQat;
+        FunctionalityServiceWrapper.Instance.FunctionalityServiceLicenseTypeChanged += OnFunctionalityServiceLicenseTypeChanged;
+        if (OpenDocumentsList.Contains(engineeringDocument))
+        {
+            engineeringDocument.IsDirty = false;
+        }
+
+        HookupWndProc();
+        OnFunctionalityServiceLicenseTypeChanged();
+    }
     public const string InUseByAnotherResourceKey = "Application.InUseByAnother";
     public const string FileIsReadonlyResourceKey = "Application.FileIsReadOnly";
     private void OnFunctionalityServiceLicenseTypeChanged()
