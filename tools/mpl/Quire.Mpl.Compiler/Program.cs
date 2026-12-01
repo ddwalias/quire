@@ -832,6 +832,23 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
             .ToDictionary(pair => pair.name, pair => pair.Type, StringComparer.Ordinal);
         var il = method.GetILGenerator();
         var body = MplExpressionParser.Parse(function.Body);
+        var sharedArgumentReturn = signature[^1] == typeof(object)
+            && CaseReturnCount(body, function.Args.FirstOrDefault() ?? "") > 1
+            && CaseTailCalls(body).Any(call => call.Function is MplVariable target && target.Name == function.Name)
+            ? function.Args[0] : null;
+        if (sharedArgumentReturn is not null)
+        {
+            var entry = il.DefineLabel();
+            var sharedReturn = il.DefineLabel();
+            il.Emit(OpCodes.Br, entry);
+            il.MarkLabel(sharedReturn);
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Ret);
+            il.MarkLabel(entry);
+            MplCompilerContext.SharedArgumentReturnSlot = il.DeclareLocal(typeof(object));
+            MplCompilerContext.SharedArgumentReturn = sharedArgumentReturn;
+            MplCompilerContext.SharedArgumentReturnLabel = sharedReturn;
+        }
         var repeatedTail = FindRepeatedTailCall(body);
         if (repeatedTail is { } shared)
         {
@@ -893,6 +910,9 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         MplCompilerContext.SharedNullReturn = null;
         MplCompilerContext.SharedNullReturnSlot = null;
         MplCompilerContext.SharedNullReturnUsesSlotForCases = false;
+        MplCompilerContext.SharedArgumentReturn = null;
+        MplCompilerContext.SharedArgumentReturnLabel = null;
+        MplCompilerContext.SharedArgumentReturnSlot = null;
         MplCompilerContext.SharedTailCall = null;
         MplCompilerContext.SharedTailJoin = null;
     }
@@ -1651,8 +1671,9 @@ static void EmitReturningExpression(MplExpr expression,
             if (!pattern.EmptyFirst)
             {
                 il.Emit(OpCodes.Pop);
-                EmitReturningExpression(pattern.WhenEmpty, il, locals, arguments, methods, typeAliases, install,
-                    methodName, returnType);
+                if (!EmitSharedArgumentReturn(pattern.WhenEmpty, il))
+                    EmitReturningExpression(pattern.WhenEmpty, il, locals, arguments, methods, typeAliases, install,
+                        methodName, returnType);
             }
             if (!pattern.EmptyFirst) il.MarkLabel(consLabel);
             if (pattern.Name == "_")
@@ -1665,7 +1686,10 @@ static void EmitReturningExpression(MplExpr expression,
                 il.Emit(OpCodes.Stloc, consLocal);
                 locals.Add(pattern.Name, consLocal);
             }
-            if (MplCompilerContext.SharedNullReturnUsesSlotForCases && pattern.WhenCons is MplNull)
+            if (EmitSharedArgumentReturn(pattern.WhenCons, il))
+            {
+            }
+            else if (MplCompilerContext.SharedNullReturnUsesSlotForCases && pattern.WhenCons is MplNull)
                 EmitTailValue(pattern.WhenCons, il, locals, arguments, methods, typeAliases, install,
                     methodName, returnType);
             else
@@ -1676,7 +1700,10 @@ static void EmitReturningExpression(MplExpr expression,
             {
                 il.MarkLabel(emptyLabel);
                 il.Emit(OpCodes.Pop);
-                if (MplCompilerContext.SharedNullReturnUsesSlotForCases && pattern.WhenEmpty is MplNull)
+                if (EmitSharedArgumentReturn(pattern.WhenEmpty, il))
+                {
+                }
+                else if (MplCompilerContext.SharedNullReturnUsesSlotForCases && pattern.WhenEmpty is MplNull)
                     EmitTailValue(pattern.WhenEmpty, il, locals, arguments, methods, typeAliases, install,
                         methodName, returnType);
                 else
@@ -1980,6 +2007,15 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
             }
             il.Emit(OpCodes.Br, nullReturn);
         }
+        else if (expression.Default is MplVariable { Name: var defaultReturnName }
+            && MplCompilerContext.SharedArgumentReturn == defaultReturnName
+            && MplCompilerContext.SharedArgumentReturnLabel is { } sharedArgumentReturn
+            && MplCompilerContext.SharedArgumentReturnSlot is { } sharedArgumentReturnSlot)
+        {
+            il.Emit(OpCodes.Ldnull);
+            il.Emit(OpCodes.Stloc, sharedArgumentReturnSlot);
+            il.Emit(OpCodes.Br, sharedArgumentReturn);
+        }
         else
             EmitReturningExpression(expression.Default, il, locals, arguments, methods,
                 typeAliases, install, methodName);
@@ -2056,6 +2092,20 @@ static void EmitPatternMatchException(System.Reflection.Emit.Quire.Mpl.ILGenerat
     il.Emit(OpCodes.Ldstr, "pattern match exception");
     il.Emit(OpCodes.Newobj, constructor);
     il.Emit(OpCodes.Throw);
+}
+
+static bool EmitSharedArgumentReturn(MplExpr expression,
+    System.Reflection.Emit.Quire.Mpl.ILGenerator il)
+{
+    if (expression is not MplVariable { Name: var returnName }
+        || MplCompilerContext.SharedArgumentReturn != returnName
+        || MplCompilerContext.SharedArgumentReturnLabel is not { } sharedArgumentReturn
+        || MplCompilerContext.SharedArgumentReturnSlot is not { } sharedArgumentReturnSlot)
+        return false;
+    il.Emit(OpCodes.Ldnull);
+    il.Emit(OpCodes.Stloc, sharedArgumentReturnSlot);
+    il.Emit(OpCodes.Br, sharedArgumentReturn);
+    return true;
 }
 
 static void EmitFoldVectorAndReturn(MplFoldVector fold,
@@ -2398,6 +2448,31 @@ static int CountNullReturns(MplExpr expression) => expression switch
     MplIfNull conditional => CountNullReturns(conditional.WhenNull) + CountNullReturns(conditional.WhenNonNull),
     MplIfTruthy conditional => CountNullReturns(conditional.WhenTrue) + CountNullReturns(conditional.WhenFalse),
     MplTryCatch caught => CountNullReturns(caught.Body) + CountNullReturns(caught.Handler),
+    _ => 0,
+};
+
+static int CaseReturnCount(MplExpr expression, string returnName) => expression switch
+{
+    MplVariable { Name: var name } when name == returnName => 1,
+    MplLet let => CaseReturnCount(let.Body, returnName),
+    MplCaseTag tagged => tagged.Arms.Sum(arm => CaseReturnCount(arm.Body, returnName))
+        + CaseReturnCount(tagged.Default, returnName),
+    MplCaseType typed => CaseReturnCount(typed.WhenType, returnName)
+        + CaseReturnCount(typed.WhenOther, returnName),
+    MplCaseCons cons => CaseReturnCount(cons.WhenCons, returnName)
+        + CaseReturnCount(cons.WhenEmpty, returnName),
+    MplCaseJust just => CaseReturnCount(just.WhenJust, returnName)
+        + CaseReturnCount(just.WhenNothing, returnName),
+    MplCaseZero zero => CaseReturnCount(zero.WhenZero, returnName)
+        + CaseReturnCount(zero.WhenOther, returnName),
+    MplCaseNull nullable => CaseReturnCount(nullable.WhenNull, returnName)
+        + CaseReturnCount(nullable.WhenOther, returnName),
+    MplIfNull conditional => CaseReturnCount(conditional.WhenNull, returnName)
+        + CaseReturnCount(conditional.WhenNonNull, returnName),
+    MplIfTruthy conditional => CaseReturnCount(conditional.WhenTrue, returnName)
+        + CaseReturnCount(conditional.WhenFalse, returnName),
+    MplTryCatch caught => CaseReturnCount(caught.Body, returnName)
+        + CaseReturnCount(caught.Handler, returnName),
     _ => 0,
 };
 
@@ -4238,6 +4313,9 @@ internal static class MplCompilerContext
     public static System.Reflection.Emit.Label? SharedNullReturn { get; set; }
     public static System.Reflection.Emit.Quire.Mpl.LocalBuilder? SharedNullReturnSlot { get; set; }
     public static bool SharedNullReturnUsesSlotForCases { get; set; }
+    public static string? SharedArgumentReturn { get; set; }
+    public static System.Reflection.Emit.Label? SharedArgumentReturnLabel { get; set; }
+    public static System.Reflection.Emit.Quire.Mpl.LocalBuilder? SharedArgumentReturnSlot { get; set; }
     public static bool EmitRawDelegate { get; set; }
 }
 
