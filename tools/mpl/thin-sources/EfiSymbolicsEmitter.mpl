@@ -715,6 +715,9 @@ field $$4t7_8ef04ac119
 static $$4t7_8ef04ac119 : System.Delegate = delegate $$4t7_8ef04ac
 field $$4t8_8ef056c120
 static $$4t8_8ef056c120 : Mpl.Object = delegate $$4t8_8ef056c
+-- [MirrorBlocked] Mathcad factors identical default arms into one block emitted before the match behind a br; the current lowering repeats them inline, so the IL differs.
 expand_labels labels expression = case labels of null -> expression | Cons pair -> case pair.Field2 of null -> tail expand_lab pair.Field1 (make_scope (new Cons(pair.Field1, null))) expression | _ -> expression
 map_spec predicate list = case list of Cons pair -> if appDepth predicate pair.Field1 != null then Mpl.Run.True.singleton else tail map_spec predicate pair.Field2 | null -> null
 emitAsId format text = case format of Axiom | MuPad | RL | Mathcad -> tail emitString text | _ -> if EfiSymbolicsLabels.values.labels_in_symbolics(null) != null then tail emitTaggedInl "ml:id" (new Cons(object_array(["labels", "*"]), null)) (emitString text) else tail emitAsXMLIdUnlabeled text
+-- [MirrorBlocked] Mathcad factors identical default arms into one block emitted before the match behind a br; the current lowering repeats them inline, so the IL differs.
+emitMuPadRange2 range = case range of null -> tail AppException.Raise "illegal range" | Cons first -> case first.Field2 of null -> tail AppException.Raise "illegal range" | Cons second -> case second.Field2 of null -> tail emitParenthesized (eThree (emitExpr EfiSymbolicsLexer.MuPad.singleton first.Field1) (emitString "..") (emitExpr EfiSymbolicsLexer.MuPad.singleton second.Field1)) | Cons third -> tail AppException.Raise "illegal range"
