@@ -20,13 +20,6 @@ namespace Quire.Controls.ExcelComponent.Model;
 
 public partial class ExcelContainerModel
 {
-    [global::Quire.Mirror.MirrorStub]
-    public ExcelContainerModel()
-        : base(new global::Quire.PtcOleInterop.OleSite(), false)
-    {
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    }
-
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ExcelContainerModel+DisconnectedHResult, Ptc.Controls.ExcelComponent")]
     private enum DisconnectedHResult : uint
     {
@@ -64,6 +57,18 @@ public partial class ExcelContainerModel
     public event global::System.Action RequestEvaluation;
 
     public QueryAttachedInputsOrOutputsHandler QueryAttachedInputsOrOutputs { get; set; }
+
+    public ExcelContainerModel()
+        : base(new global::Quire.PtcOleInterop.OleSite(), false)
+    {
+        OleShownSync += OnOleShownSync;
+        OleClosedSync += () => AppEvents = null;
+        _appBehaviorOptions = global::Quire.Services.AppServiceRegistry.GetService<global::Quire.Services.IApplicationBehaviorOptions>();
+        _postOleClosedTimer = new global::System.Windows.Threading.DispatcherTimer(
+            global::System.Windows.Threading.DispatcherPriority.Send,
+            Dispatcher);
+        _postOleClosedTimer.Tick += PostOleClosed;
+    }
 
     public bool? GetExcelVersionInstalled(bool forceRun)
     {
@@ -158,7 +163,6 @@ public partial class ExcelContainerModel
         // The (object) cast keeps the call static: an embedded interop member returns dynamic.
         return ConvertToIValue((object)range.get_Value(Type.Missing), () => (string)(dynamic)range.Text);
     }
-
 
     public override void Commit()
     {
