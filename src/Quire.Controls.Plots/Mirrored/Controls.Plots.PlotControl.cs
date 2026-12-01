@@ -778,7 +778,19 @@ public partial class PlotControl
 
     internal void UpdateStaticXPlaceholdersVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void UpdatePlotTitlePlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void UpdatePlotTitlePlaceholderVisibility()
+    {
+        if (!(_plotTitle != null && PlotTitlePositions != null))
+        {
+            return;
+        }
+        PlotTitlePositions[_plotTitlePositionIndex].Visibility = _plotTitleViewModel.ShowTitle ? Visibility.Visible : Visibility.Collapsed;
+        UpdateStaticXPlaceholdersVisibility();
+        WpfUtils.ExecuteOnLoad(this, () =>
+        {
+            _plotStrategy.SetMinWidthHeight(this);
+        }, HasWorksheetProperties);
+    }
 
     private void UpdatePlotLegendPlaceholderVisibility()
     {
@@ -790,9 +802,34 @@ public partial class PlotControl
         PlotLegendPositions[_plotLegendPositionIndex].Visibility = PlotLegend.ViewModel.ShowPlotLegend ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    internal void UpdateStaticYPlaceholderVisibility() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    internal void UpdateStaticYPlaceholderVisibility()
+    {
+        if (!(_resultLegendsPositions != null && YAxisTitlePlaceholder != null && YAxisTitle != null))
+        {
+            return;
+        }
+        if (!YAxisTitle.ViewModel.ShowTitle)
+        {
+            ((DependencyObject)_resultLegendsPositions[0]).ClearValue(UIElement.VisibilityProperty);
+        }
+        else if (_resultLegendPositionIndex != 0)
+        {
+            _resultLegendsPositions[0].Visibility = Visibility.Collapsed;
+        }
+    }
 
-    public void UpdateAxisTitlePlaceholderVisibility(global::Quire.Controls.Plots.ViewModel.PlotTitleViewModel axisTitleViewModel) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void UpdateAxisTitlePlaceholderVisibility(global::Quire.Controls.Plots.ViewModel.PlotTitleViewModel axisTitleViewModel)
+    {
+        if (!(axisTitleViewModel != null && XAxisTitlePlaceholder != null && YAxisTitlePlaceholder != null))
+        {
+            return;
+        }
+        ((axisTitleViewModel.TitleType == PlotTitleType.XAxis) ? XAxisTitlePlaceholder : YAxisTitlePlaceholder).Visibility = axisTitleViewModel.ShowTitle ? Visibility.Visible : Visibility.Collapsed;
+        if (axisTitleViewModel.TitleType == PlotTitleType.YAxis)
+        {
+            UpdateStaticYPlaceholderVisibility();
+        }
+    }
 
     private void CreatePlotItemAdorner(global::Quire.Controls.Plots.PlotItem plotItem) {
 		RemovePlotItemAdorner();

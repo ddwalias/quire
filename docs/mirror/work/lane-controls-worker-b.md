@@ -77,3 +77,9 @@
 - Release IL: Quire.Controls.Plots PASS (4796 checked, 0 failures) (`.mirror-cache/release-il-8b28ff4c5e0a/release-il.json`).
 - Remaining: about 70 PlotControl stubs.
 
+## Batch 9 — PlotControl placeholder updaters (exact)
+
+- Exact: `UpdateStaticYPlaceholderVisibility`, `UpdateAxisTitlePlaceholderVisibility`, `UpdatePlotTitlePlaceholderVisibility`. Two shapes were needed: the guard is `if (!(A && B && C)) { return; }` (the positive `if (A && B)` block does not match), and the visibility ternary is written `ShowTitle ? Visible : Collapsed` (the negated `(!ShowTitle) ? Collapsed : Visible` compiles to the other branch sense).
+- Release IL: Quire.Controls.Plots PASS (4800 checked, 0 failures) (`.mirror-cache/release-il-cc5808f2169e/release-il.json`).
+- Remaining PlotControl stubs: 70, including `UpdateStaticXPlaceholdersVisibility` (switch on the title position).
+
