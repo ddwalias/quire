@@ -58,6 +58,11 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 19: EquationControl.Clone
+
+- Exact with a named `isInPasting` local declared right after `isInPrinting`, and the `isInPasting | isInPrinting` check in the natural place. The original's evaluation-stack residency of `GetIsInPasting(this)` (the earlier parking reason) does not block the gate; the named-local form passes. The one-shape-before attempt, with `GetIsInPasting` in the final condition, differed at IL #2 and was not kept.
+- Release IL: PASS, 5178 checked, 5178 exact, 0 failures. Unfinished: 86.
+
 ## Batch 18: VisualMathRegionNode (GestureManager, DelegateFunction1) constructor
 
 - Exact now. The two fields the original stores first, `_isSymbolicEvalKeywordsShown` and `_previouseKeys`, are declared with initializers (`true` and `string.Empty`), and the constructor body follows the original order: the text-element and IME calls, the gesture managers and bindings, `SetupCommands`, `Focusable`, `FocusVisualStyle`, the visual factory, the error-display delegate, `Loaded`, and the event handlers. The earlier parking reason (stores before the base call) was wrong for this constructor; the gate passes with the initializer form.

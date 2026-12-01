@@ -790,7 +790,53 @@ public partial class EquationControl
         return Clone();
     }
 
-    public global::Quire.Controls.EquationControl Clone() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::Quire.Controls.EquationControl Clone()
+    {
+        bool isInPrinting = DocumentAttachedProperties.GetIsInPrinting(this);
+        bool isInPasting = DocumentAttachedProperties.GetIsInPasting(this);
+        IEquationModel model = (IEquationModel)((ICloneable)_model).Clone();
+        model.InCustomInitialization = true;
+        EquationControl clone = new EquationControl(model)
+        {
+            _rl = _rl,
+            _syncStatus = _syncStatus,
+        };
+        _calculatableChildren.Each(childCalc => clone._calculatableChildren.Add(childCalc.Clone(clone)));
+        if (!ReadLocalValue(ResultMatrixFormatProperty).Equals(DependencyProperty.UnsetValue))
+        {
+            clone.ResultMatrixFormat = ResultMatrixFormat.Clone();
+        }
+        if (!ReadLocalValue(DisplayNumberFormatProperty).Equals(DependencyProperty.UnsetValue))
+        {
+            clone.DisplayNumberFormat = DisplayNumberFormat.Clone();
+        }
+        IOTag.SetIOTag(clone, IOTag.GetIOTag(this));
+        BookmarkTag.SetBookmarkTag(clone, BookmarkTag.GetBookmarkTag(this));
+        if (WhiteboardDependencyProperties.GetIsRegionBorderVisible(this))
+        {
+            WhiteboardDependencyProperties.SetIsRegionBorderVisible(clone, true);
+        }
+        clone.IsWithinSolveBlock = false;
+        if (!ReadLocalValue(CalcIsDisabledProperty).Equals(DependencyProperty.UnsetValue))
+        {
+            clone.CalcIsDisabled = CalcIsDisabled;
+        }
+        WhiteboardDependencyProperties.SetShowResizeIndicator(clone, WhiteboardDependencyProperties.GetShowResizeIndicator(this));
+        WhiteboardDependencyProperties.SetUserResizable(clone, WhiteboardDependencyProperties.GetUserResizable(this));
+        clone.Width = Width;
+        clone.SymbolicEvalKeywordsVisibilityState = SymbolicEvalKeywordsVisibilityState || ErrorCount > 0;
+        if (isInPasting | isInPrinting)
+        {
+            clone.ReadDeserializationFormatsForPaste();
+        }
+        if (isInPrinting)
+        {
+            clone.Resources.Add("InactiveMoveDraggerVisibility", CopyDictionary.Instance["InactiveMoveDraggerVisibility"]);
+        }
+        MathFormat.CopyTo(clone.MathFormat, false);
+        model.InCustomInitialization = false;
+        return clone;
+    }
 
     private void OnTraversedFocusEvent(object sender, global::Quire.Wpf.CustomRoutedEventArgs<global::System.Windows.Input.FocusNavigationDirection> args)
     {
