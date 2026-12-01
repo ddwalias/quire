@@ -2576,8 +2576,50 @@ private bool CanDeleteActiveOrSelectedItems()
         return !ActiveOrSelectedItems.IsNullOrEmpty();
     }
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the PageMargin struct temp in slot 5 with Point and Size after it; Roslyn allocates the temp after the method locals")]
-private bool CanTogglePageLayout(object param) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private bool CanTogglePageLayout(object param)
+{
+    if (param is PageLayoutMode requestedLayout && requestedLayout != PageLayoutMode.PageMode)
+    {
+        return true;
+    }
+
+    IWhiteboardItem activeItem;
+    double rightEdge;
+    double itemX;
+    ICollapsibleAreaControl collapsibleArea;
+
+    if (ActiveItem != null)
+    {
+        if (ActiveItem is IParagraphControl)
+        {
+            return true;
+        }
+
+        activeItem = ActiveItem;
+        rightEdge = PageLayout.PageBodyWidth + PageLayout.PageMargin.Right;
+        itemX = GetWorksheetSectionItemLocation(activeItem).X;
+        collapsibleArea = ActiveItem as ICollapsibleAreaControl;
+        if (collapsibleArea != null)
+        {
+            if (collapsibleArea.ActiveItem == null)
+            {
+                return true;
+            }
+
+            activeItem = collapsibleArea.ActiveItem;
+            itemX = collapsibleArea.GetItemLocation(activeItem).X;
+        }
+
+        if (itemX.IsGreaterThan(rightEdge))
+        {
+            return true;
+        }
+
+        return (itemX + ItemManager.GetDesiredSize(activeItem).Width).IsLessThan(rightEdge);
+    }
+
+    return true;
+}
 
 private void DeleteActiveOrSelectedItems()
     {

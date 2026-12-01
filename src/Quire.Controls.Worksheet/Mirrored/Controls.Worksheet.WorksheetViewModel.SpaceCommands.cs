@@ -215,7 +215,7 @@ internal partial class WorksheetViewModel
             return true;
         }
 
-        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn writes captured boundary fields in each branch; Mathcad keeps the closure receiver across the branch and stores once after the merge.")]
         private IList<IWorksheetPageBreak> GetPageBreaksToRemove() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         private double GetOffsetForPageBreakRemoval()
         {

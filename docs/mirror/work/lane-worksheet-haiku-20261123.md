@@ -355,3 +355,9 @@
 
 - Implemented `InsertSpaceCommand.GetPassedPageBreak` after aligning the source shape: reassign the filtered sequence into `items` to keep Mathcad's local 1 store/reload, and avoid duplicate explicit Point/Vector locals so the foreach closure and return slots line up. Release IL report `.mirror-cache/release-il-f0b29c34adc7/release-il.json`: PASS, 2,963 checked; one exact transition after rebasing on current `origin/main`.
 - Attempted `RemoveSpaceCommand.GetPageBreaksToRemove` and restored its placeholder after Release IL report `.mirror-cache/release-il-8b583626b6d1/release-il.json`: first method diff #32, `beq.s 13` vs `beq.s 14`, 108 vs 114 entries; closure lambda first diff #6, `stloc.1` vs `stloc.0`, 27 vs 26 entries.
+
+### WorksheetViewModel continuation — CanTogglePageLayout
+
+- Implemented `CanTogglePageLayout` with the Mathcad local ordering: the enum pattern occupies slot 0, followed by the active item and boundary locals; Point, Thickness, and Size temporaries then land in slots 6, 5, and 7. Release IL report `.mirror-cache/release-il-e911ac7f093d/release-il.json` has no mismatch for this member. `SetEqResizable` landed on `origin/main` during this run and was not included in this branch's change.
+- The targeted report still lists `WorksheetMouseDownHandler.HandleContentClicked` as a generated stub mismatch; it belongs to `codex-worksheetvm-2` and was not changed here.
+- `GetPageBreaksToRemove` remains parked: first Release IL trial differed at #3 (`stfld upperBoundary` vs `ldfld _referencePoint`, 127 vs 114 entries); Roslyn stores the captured boundary within each branch, while Mathcad keeps the closure receiver on the stack and stores after the merge. Its lambda body matches at 82 entries. The placeholder is marked `MirrorBlocked` for this source-shape difference.
