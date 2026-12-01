@@ -126,11 +126,11 @@ public partial class RubberBandHighlighter
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad's property-pattern locals are numbered in a different order, which changes the ldloc/stloc encodings and branch sizes")]
+    [MirrorBlocked("Mathcad encodes the early exit at the Count > 0 test as the long ble form; Roslyn emits ble.s for the same branch")]
     private bool IsParentVisibilitySensitive => throw MirrorStub.NotImplemented();
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad's property-pattern locals are numbered in a different order from Roslyn's")]
+    [MirrorBlocked("Mathcad gives the second property-pattern temporary its own slot 0 after the first block; Roslyn reuses slot 2")]
     private VisualMathNode ResizableParentNode => throw MirrorStub.NotImplemented();
 
     private static void OnColorChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
@@ -353,9 +353,32 @@ public partial class RubberBandHighlighter
         return new Rect(new Point(left - 0.0, top), new Point(right + 0.0, bottom));
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad keeps the TransformToVisual result on the evaluation stack across the next statements instead of in a local")]
-    private Rect GetChildRect(UIElement child) => throw MirrorStub.NotImplemented();
+    private Rect GetChildRect(UIElement child)
+    {
+        GeneralTransform generalTransform = child.TransformToVisual(AdornedElement);
+        var geometryProvider = child as IGeometryProvider;
+        var binaryOperator = geometryProvider == null ? null : child.GetVisualParent() as IVisualBinaryOperatorNode;
+        Rect rect;
+        Rect val = Rect.Empty;
+        if (binaryOperator != null && (binaryOperator.CoreElements.Contains(child) || binaryOperator.CoreElementsTopLine.Contains(child)))
+        {
+            val = geometryProvider.Geometry.Bounds;
+            if (val != Rect.Empty)
+            {
+                rect = new Rect(0.0, val.Top, child.RenderSize.Width, val.Height);
+            }
+            else
+            {
+                rect = new Rect(0.0, 0.0, child.DesiredSize.Width, 1.0);
+            }
+        }
+        else
+        {
+            rect = new Rect(child.DesiredSize);
+        }
+
+        return generalTransform.TransformBounds(rect);
+    }
 
     private void SetBrush(System.Windows.Media.Color color)
     {

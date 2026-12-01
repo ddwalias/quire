@@ -58,6 +58,13 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 23: RubberBandHighlighter
+
+- Exact: `GetChildRect` (idiomatic `new Rect` with inline `child.RenderSize`/`DesiredSize`; `Rect val = Rect.Empty` before the branch, as Mathcad calls `get_Empty` there).
+- Exact: `get_IsParentVisibilitySensitive`/`get_ResizableParentNode` were re-tried in the idiomatic decompiled form and parked again. Evidence: the `ble.s` vs `ble` encoding (Mathcad's long form at the first early exit) and the second pattern temp slot (stloc.0 in Mathcad, stloc.2 in Roslyn).
+- Parked again: `AreLinesRectanglesNotIntersect_DEBUG` (Mathcad materializes the second `ContainsStepRange` test as a bool with `ldc.i4.1; brtrue`), `OnRender` (Mathcad emits a three-target switch for the two-case CornerStyle switch; Roslyn emits an if chain).
+- Release IL: PASS, 5185 checked, 5185 exact, 0 failures. Unfinished: 80.
+
 ## Batch 22: AllButFirstCell retry (parked again)
 
 - Original IL after the `DevAssert(CellCount > 0)` guard: `ldarg.0; ldfld _cells; ldc.i4.1; Skip<CellData>; stloc.0; ldloc.0; ret`.
