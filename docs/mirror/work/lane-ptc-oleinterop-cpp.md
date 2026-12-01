@@ -56,3 +56,15 @@
 - Not retried in this batch, with the blocker that the local form cannot address: `Initialize` also needs `OnPOleEvent`, which the port does not implement; `CreateSiteWithDialog`, `CreateSiteFromFile`, `CreateSiteFromProgID` and `.cctor` are blocked on the `_flags` `IsConst` field modifier (and the `POleCreateSite*` imports are not in the `.def`); `Save` and `Load` depend on the `PrepareArrayOfStrings` `new[]` helper (68 vs 60 bytes), and `PrepareArrayOfStrings` is that helper.
 - Full project Release IL: `.mirror-cache/release-il-f7e4ec12ff96/release-il.json` PASS, 115 checked, 13 generated stubs not verified. The earlier types-bound report counted 119 on its branch; the 4-member difference is not explained.
 - Remaining mismatches: the same 13 members, all recorded parks.
+
+## Follow-up batch: optimize pragma, placeholders and blockers (`feature/haiku-oleinterop`)
+
+- `SetHostNames` and `SetOleContainerPath` are exact. Their bodies are defined out of line under `#pragma optimize("", off)`. The `/O2` build spills a native virtual call's target into an `int64` local when its arguments call `ToPointer()`; Mathcad loads the target after them. A standalone `cl` test confirmed the spill is removed only with optimization off, and that the global `g` option controls it.
+- The same switch cannot be applied class-wide: it changed previously exact members (`IsEditing`, `Deactivate`, `CreateHBitmap`, the constructor), so it is kept per member.
+- `ReleaseResources` and `Initialize` have Mathcad's call order under the pragma, but optimization off zero-initializes their handle locals at entry, which Mathcad does not do. The two options are coupled (no option removes one without the other), so both remain unfinished.
+- `OnPOleEvent` is a throwing placeholder in Mathcad order (unfinished markers). It lets `Initialize` bind its delegate.
+- Activation getters (`IsInPlaceActive`, `IsOutOfPlaceActive`): `_pSite->GetActivationState()` loads the field twice in both modes, where Mathcad loads it once and uses `dup`. Parked again as stubs.
+- `_flags`: a `static const int` initialized with a non-constant expression gives `int32 modopt(IsConst)` with no metadata default, and reads stay `ldsfld`. The `.cctor` then stores `ldc.i4.7`, which requires an expression the front end inlines to 7. No existing member provides one, and a new helper member would fail the gate. `.cctor` and the three `CreateSite*` members stay parked, and the `POleCreateSite*` imports are still missing from the `.def`.
+- `Save`, `Load` and `PrepareArrayOfStrings`: the object file references only `operator new[]`, so `<Module>::new[]` is emitted at link time. Its 68-byte body is link-generated (D25); this stays a park.
+- Checked count: at `862e8e476` with its parent as base, the gate reports 115 as well. The two lists differ by two in each direction (`OleSite::.ctor` and `CreateHBitmap` are checked on main; `POleEventDelegate` `Invoke` and `BeginInvoke` were checked there). The earlier 119 report cannot be reproduced from this cache.
+- Release IL: `.mirror-cache/release-il-9834e89acad1/release-il.json` PASS, 117 checked, 12 generated stubs unverified, no failures.

@@ -276,14 +276,17 @@ namespace PtcOleInterop
         }
 
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Named-local form (site, callback pointer, BeginInvoke branch) matches the ClearEventCallback call sequence except that C++/CLI spills the calli target into an int64 local when its arguments call GetFunctionPointerForDelegate/ToPointer; Mathcad loads the target after them. Earlier forms: 65/63, 64/63 IL entries.")]
-        __declspec(noinline) void ReleaseResources() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ReleaseResources")); }
+        [Quire::Mirror::MirrorBlockedAttribute("Body matches Mathcad's calli order only with the optimize pragma off (/O2 spills the calli target into an int64 local); the pragma off then zero-initializes the handle local for noArguments at entry, which Mathcad does not do.")]
+        __declspec(noinline) void ReleaseResources();
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Three callback call forms tried; the vtable function pointer spill adds 2 IL entries (46 vs 44), and `pole_event_data*` owner identity also needs the MethodAudit native-module name fix; reports release-il-oleinterop-8-initialize-slots, -direct, -calli")]
-        void Initialize()
+        [Quire::Mirror::MirrorBlockedAttribute("OnPOleEvent placeholder kept in Mathcad order so Initialize can bind its delegate.")]
+        int OnPOleEvent(pole_event_data* eventData, void* data1, void* data2)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Initialize"));
+            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"OnPOleEvent"));
         }
+        [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Body is the named-local form. Under /O2 C++/CLI spills the vtable target; with the optimize pragma off the spill is gone but the delegate handle local is zero-initialized at entry, which Mathcad does not do.")]
+        void Initialize();
         Quire::OLE::OleResult ConvertOleResult(long hr)
         {
             Quire::OLE::OleResult result;
@@ -531,9 +534,7 @@ namespace PtcOleInterop
         [Quire::Mirror::MirrorStubAttribute]
         [Quire::Mirror::MirrorBlockedAttribute("Three Load source shapes tried: native new _GUID[count] (generated new[] body 68 vs 60; Load 124 vs 133 IL), explicit operator new[] (same native helper mismatch), and pinned managed Guid arrays (122 vs 133; enumerator moves ahead of allocation). `_flags` IsConst and blocked Initialize remain additional IL differences. Reports release-il-oleinterop-9-load-attempt1c.json, -attempt2.json, and -attempt3.json")]
         virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
-        [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Named-local form has Mathcad's local layout (site, object pointer, app pointer) but C++/CLI spills the calli target into an extra int64 local because the arguments call ToPointer; Mathcad loads the target after them (33 vs 31 IL entries).")]
-        virtual void SetHostNames(String^ appName, String^ objName) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames")); }
+        virtual void SetHostNames(String^ appName, String^ objName);
         virtual bool SetExtent(int width, int height)
         {
             Run();
@@ -672,9 +673,7 @@ namespace PtcOleInterop
             }
             return oleResult;
         }
-        [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Named-local form has Mathcad's local layout (site, container pointer) but C++/CLI spills the calli target into an extra int64 local because the argument calls ToPointer; Mathcad loads the target after them.")]
-        virtual void SetOleContainerPath(String^ containerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetOleContainerPath")); }
+        virtual void SetOleContainerPath(String^ containerPath);
 
         !OleSite()
         {
@@ -687,5 +686,76 @@ namespace PtcOleInterop
             ReleaseResources();
         }
     };
+
+    #pragma optimize("", off) // Mathcad loads each calli target after its arguments; /O2 spills it into an int64 local.
+    void OleSite::ReleaseResources()
+    {
+        if (_pSite != nullptr)
+        {
+            IntPtr callbackPointer = Marshal::GetFunctionPointerForDelegate(_OnPOleEventCB);
+            POleSite* site = _pSite;
+            site->ClearEventCallback(static_cast<POleEventCallback>(callbackPointer.ToPointer()), nullptr, nullptr);
+            _pSite = nullptr;
+            if (_dispatcher->CheckAccess())
+            {
+                _pSiteDestructor->Release();
+            }
+            else
+            {
+                array<Object^>^ noArguments;
+                noArguments = gcnew array<Object^>(0);
+                _dispatcher->BeginInvoke(gcnew Action(_pSiteDestructor, &PSiteDestructor::Release), noArguments);
+            }
+        }
+
+        POleBitmapHND_st* bitmap = _pole_img_hnd;
+        if (bitmap != nullptr)
+        {
+            POleBitmapDisposeHND(bitmap);
+            _pole_img_hnd = nullptr;
+        }
+    }
+
+    void OleSite::Initialize()
+    {
+        if (_pSite != nullptr)
+        {
+            POleEventDelegate^ const eventCallback = gcnew POleEventDelegate(this, &OleSite::OnPOleEvent);
+            _OnPOleEventCB = eventCallback;
+            IntPtr callbackPointer = Marshal::GetFunctionPointerForDelegate(eventCallback);
+            POleSite* site = _pSite;
+            site->SetEventCallback(static_cast<POleEventCallback>(callbackPointer.ToPointer()), nullptr, nullptr);
+            _pSiteDestructor = gcnew PSiteDestructor(_pSite);
+            _dispatcher = System::Windows::Threading::Dispatcher::CurrentDispatcher;
+        }
+
+        GC::KeepAlive(this);
+    }
+
+    void OleSite::SetHostNames(String^ appName, String^ objName)
+    {
+        IntPtr appNamePointer = Marshal::StringToHGlobalUni(appName);
+        IntPtr objNamePointer = Marshal::StringToHGlobalUni(objName);
+        POleSite* site = _pSite;
+        site->SetHostNames(static_cast<wchar_t const*>(appNamePointer.ToPointer()), static_cast<wchar_t const*>(objNamePointer.ToPointer()));
+        Marshal::FreeHGlobal(appNamePointer);
+        Marshal::FreeHGlobal(objNamePointer);
+        GC::KeepAlive(this);
+    }
+
+    void OleSite::SetOleContainerPath(String^ containerPath)
+    {
+        IntPtr containerPointer = Marshal::StringToHGlobalUni(containerPath);
+        if (_pSite != nullptr)
+        {
+            POleSite* site = _pSite;
+            site->SetOleContainerPath(static_cast<wchar_t const*>(containerPointer.ToPointer()));
+        }
+
+        Marshal::FreeHGlobal(containerPointer);
+        GC::KeepAlive(this);
+    }
+    #pragma optimize("", on)
+
 }
 }
