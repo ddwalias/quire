@@ -684,3 +684,7 @@ emitRangeProd variable bounds = tail emitRangeAccumInternal "ml:product" variabl
 emitExpression format expression = tail emitExpr format (preemit format expression)
 emitXMLConvolveLinear expression function = tail emitXMLConvolveAnyTwo expression function 0
 emitXMLConvolveCircular expression function = tail emitXMLConvolveAnyTwo expression function 1
+emitToXMLForClassic expression = tail emitToStringForClassic (emitExpression EfiSymbolicsLexer.XML.singleton expression)
+emitToXMLForPrimeTwo expression = tail emitToStringForPrimeTwo (emitExpression EfiSymbolicsLexer.XML.singleton expression)
+emitToXMLForAny schema expression = tail emitToStringForAny schema (emitExpression EfiSymbolicsLexer.XML.singleton expression)
+hold expression = new App(EfiSymbolicsEmitter.values.id_hold, new Cons(expression, null))
