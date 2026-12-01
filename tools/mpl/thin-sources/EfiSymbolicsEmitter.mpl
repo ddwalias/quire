@@ -374,6 +374,12 @@ $$4ti_8ef0d4c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4ti_8ef0d4c captures delimiter = let emitter : Mpl.Object = captures[1] in tail emitter.Call_1(captures[0])
 eDelimitedMap function list delimiter = case list of null -> tail eempty null | Cons pair -> let captures : Mpl.ObjectArray = object_array([function,delimiter]) in let emitter : Mpl.Object = function in tail eTwo (emitter.Call_1(pair.Field1)) (emit_seq_map (Mpl.Run.Function.closure $$4th_8ef0c8c78 captures 2) pair.Field2)
 eDelimited list delimiter = tail eDelimitedMap identity66 list delimiter
+delimiter format = case format of RL -> tail emitString " " | XML -> EfiSymbolicsEmitter.values.emitNewline | Axiom | MuPad | Mathcad -> tail emitString "," | _ -> match_failure
+emitSequence format operations = tail eDelimited operations (delimiter format)
+emitParenthesized action = tail eBracketed (emitString "(") action (emitString ")")
+emitWrapped prefix action = tail emitParenthesized (eThree (emitString prefix) (emitString " ") action)
+emitSquareBracketed action = tail eBracketed (emitString "[") action (emitString "]")
+emitList format operations = case format of XML -> tail emitTagged "ml:sequence" null (emitSequence EfiSymbolicsLexer.XML.singleton operations) | Axiom | MuPad | Mathcad -> tail emitSquareBracketed (emitSequence format operations) | _ -> tail emitWrapped "list" (emitSequence EfiSymbolicsLexer.RL.singleton operations)
 $$4t4_8ef2fec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4t4_8ef2fec captures value = tail emit_seq captures
 emit_seq list = case list of null -> tail eempty null | Cons pair -> let rest = pair.Field2 in tail eBind pair.Field1 (Mpl.Run.Function.closure $$4t4_8ef2fec121 rest 2)

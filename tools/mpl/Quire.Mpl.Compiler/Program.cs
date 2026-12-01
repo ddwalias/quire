@@ -541,6 +541,7 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         if (File.Exists(Path.Combine(install, moduleAssembly + ".dll")))
             MplCompilerContext.ImportedTypes.TryAdd(importedModule + ".values", moduleAssembly);
     }
+    MplCompilerContext.ImportedTypes[moduleName + ".values"] = moduleName;
     MplCompilerContext.ImportedSourceReturnTypes.Clear();
     var moduleInterfaceAttributeType = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
         .GetType("Mpl.Run.ModuleInterfaceAttribute", throwOnError: true)!;
@@ -1669,35 +1670,49 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
     var groupTags = MplCompilerContext.DataConstructorTags
         .Where(pair => MplCompilerContext.DataConstructorGroups[pair.Key] == groupName)
         .Select(pair => pair.Value).ToArray();
+    var exhaustive = groupTags.All(tag => expression.Arms.Any(arm =>
+        MplCompilerContext.DataConstructorTags[arm.Constructor] == tag));
+    var omitExhaustiveMatchFailure = exhaustive && expression.Default is MplMatchFailure;
+    var defaultAfterArms = expression.Default is MplNull or MplMatchFailure
+        || expression.Default is MplTail && !expression.Arms.Any(arm => arm.AlternativeGroup != 0);
+    var alternativeLabels = new Dictionary<int, System.Reflection.Emit.Label>();
     var labelsByTag = expression.Arms.ToDictionary(
-        arm => MplCompilerContext.DataConstructorTags[arm.Constructor], _ => il.DefineLabel());
+        arm => MplCompilerContext.DataConstructorTags[arm.Constructor],
+        arm => arm.AlternativeGroup != 0
+            ? alternativeLabels.TryGetValue(arm.AlternativeGroup, out var alternativeLabel)
+                ? alternativeLabel
+                : alternativeLabels[arm.AlternativeGroup] = il.DefineLabel()
+            : il.DefineLabel());
     var maxTag = groupTags.DefaultIfEmpty(0).Max();
     var switchLabels = Enumerable.Range(0, maxTag + 1)
         .Select(tag => labelsByTag.TryGetValue(tag, out var label) ? label : defaultLabel).ToArray();
-    var exhaustive = groupTags.All(tag => labelsByTag.ContainsKey(tag));
-    var omitExhaustiveMatchFailure = exhaustive && expression.Default is MplMatchFailure;
-    var defaultAfterArms = expression.Default is MplNull or MplMatchFailure or MplTail;
+    exhaustive = groupTags.All(tag => labelsByTag.ContainsKey(tag));
+    var keepScrutinee = !expression.Arms.Any(arm => arm.AlternativeGroup != 0)
+        || expression.Arms.Any(arm => arm.BoundFields.Any(binder => binder is not null));
 
     if (!valueOnStack) EmitValue(expression.Value, il, locals, arguments, methods, typeAliases, install);
-    il.Emit(OpCodes.Dup);
+    if (keepScrutinee) il.Emit(OpCodes.Dup);
     il.Emit(OpCodes.Ldfld, tagField);
     il.Emit(OpCodes.Switch, switchLabels);
     if (!defaultAfterArms && !omitExhaustiveMatchFailure)
     {
         il.MarkLabel(defaultLabel);
-        il.Emit(OpCodes.Pop);
+        if (keepScrutinee) il.Emit(OpCodes.Pop);
         EmitReturningExpression(expression.Default, il, locals, arguments, methods, typeAliases, install, methodName);
     }
 
+    var emittedArmLabels = new HashSet<System.Reflection.Emit.Label>();
     for (var armIndex = 0; armIndex < expression.Arms.Count; armIndex++)
     {
         var arm = expression.Arms[armIndex];
+        var armLabel = labelsByTag[MplCompilerContext.DataConstructorTags[arm.Constructor]];
+        if (!emittedArmLabels.Add(armLabel)) continue;
         if (ownsTailJoin)
             MplCompilerContext.SharedTailJoin = MplCompilerContext.SharedTailJoin! with
             {
                 FallThrough = omitExhaustiveMatchFailure && armIndex == expression.Arms.Count - 1,
             };
-        il.MarkLabel(labelsByTag[MplCompilerContext.DataConstructorTags[arm.Constructor]]);
+        il.MarkLabel(armLabel);
         if (arm.BoundFields.Any(binder => binder is not null))
         {
             var constructorType = ResolveImportedType(
@@ -1759,13 +1774,13 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
             foreach (var binder in aliases) MplCompilerContext.FieldAliases.Remove(binder);
             continue;
         }
-        il.Emit(OpCodes.Pop);
+        if (keepScrutinee) il.Emit(OpCodes.Pop);
         EmitReturningExpression(arm.Body, il, locals, arguments, methods, typeAliases, install, methodName);
     }
     if (defaultAfterArms && !omitExhaustiveMatchFailure)
     {
         il.MarkLabel(defaultLabel);
-        il.Emit(OpCodes.Pop);
+        if (keepScrutinee) il.Emit(OpCodes.Pop);
         if (expression.Default is MplMatchFailure)
             EmitPatternMatchException(il, install);
         else if (MplCompilerContext.SharedNullReturn is { } nullReturn)
@@ -3292,7 +3307,8 @@ internal sealed record MplCaseCons(MplExpr Value, string Name, MplExpr WhenCons,
     bool EmptyFirst = false) : MplExpr;
 internal sealed record MplCaseJust(MplExpr Value, string Name, MplExpr WhenJust, MplExpr WhenNothing) : MplExpr;
 internal sealed record MplCaseTag(MplExpr Value, IReadOnlyList<MplTagCaseArm> Arms, MplExpr Default) : MplExpr;
-internal sealed record MplTagCaseArm(string Constructor, IReadOnlyList<string?> BoundFields, MplExpr Body);
+internal sealed record MplTagCaseArm(string Constructor, IReadOnlyList<string?> BoundFields, MplExpr Body,
+    int AlternativeGroup = 0);
 internal sealed record MplTail(MplExpr Expression) : MplExpr;
 internal sealed record MplNew(string TypeName, IReadOnlyList<MplExpr> Arguments) : MplExpr;
 internal sealed record MplIsType(MplExpr Value, string TypeName) : MplExpr;
@@ -3321,6 +3337,7 @@ internal static class MplExpressionParser
         private readonly string[] _tokens;
         private readonly string _source;
         private int _position;
+        private int _alternativeGroup;
 
         public Parser(string source)
         {
@@ -3420,9 +3437,20 @@ internal static class MplExpressionParser
                     var nextName = constructorName;
                     while (true)
                     {
+                        var alternatives = new List<string> { nextName };
+                        while (_position + 2 < _tokens.Length && _tokens[_position] == "|"
+                            && MplCompilerContext.DataConstructorTags.ContainsKey(_tokens[_position + 1])
+                            && _tokens[_position + 2] is "|" or "->")
+                        {
+                            _position++;
+                            alternatives.Add(ReadIdentifier());
+                        }
+                        var alternativeGroup = alternatives.Count > 1 ? ++_alternativeGroup : 0;
                         var boundFields = ParseConstructorBinders();
                         Expect("->");
-                        arms.Add(new MplTagCaseArm(nextName, boundFields, ParseExpression()));
+                        var body = ParseExpression();
+                        foreach (var alternative in alternatives)
+                            arms.Add(new MplTagCaseArm(alternative, boundFields, body, alternativeGroup));
                         Expect("|");
                         var next = ReadIdentifier();
                         if (next == "_")
