@@ -214,6 +214,7 @@ namespace PtcOleInterop
         Action^ _editingEnded;
 
         [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Static initializer field ordering remains different; const_cast assignment is rejected because C++/CLI requires the const static field initializer")]
         static OleSite()
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"OleSite::.cctor"));
@@ -248,7 +249,7 @@ namespace PtcOleInterop
         }
         [Quire::Mirror::MirrorStubAttribute]
         [Quire::Mirror::MirrorBlockedAttribute("Release IL matches for new wchar_t*[count], but generated <Module>::new[] is 68 bytes versus Mathcad's 60 after source-shape and switch probes")]
-        void PrepareArrayOfStrings(array<String^>^ values, int count, wchar_t**% strings, array<IntPtr>^% pointers)
+        __declspec(noinline) void PrepareArrayOfStrings(array<String^>^ values, int count, wchar_t**% strings, array<IntPtr>^% pointers)
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"PrepareArrayOfStrings"));
         }
@@ -329,6 +330,7 @@ namespace PtcOleInterop
         virtual property bool IsOutOfPlaceActive
         {
             [Quire::Mirror::MirrorStubAttribute]
+            [Quire::Mirror::MirrorBlockedAttribute("Native activation state call is reordered against the IsEditing property call in C++/CLI; reports release-il-d664bf6870d0, release-il-702bae4731fc, and release-il-1d4cb22a320e")]
             bool get()
             {
                 throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsOutOfPlaceActive.get"));
@@ -338,6 +340,7 @@ namespace PtcOleInterop
         virtual property bool IsInPlaceActive
         {
             [Quire::Mirror::MirrorStubAttribute]
+            [Quire::Mirror::MirrorBlockedAttribute("Native pointer and branch IL match, but C++/CLI omits Mathcad's final conv.u1 before ret; explicit integer and byte conversions also diverged")]
             bool get()
             {
                 throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsInPlaceActive.get"));
@@ -430,6 +433,7 @@ namespace PtcOleInterop
         [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteFromFile(String^ filePath, bool link, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromFile")); }
         [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteFromProgID(String^ progID, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromProgID")); }
         [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Save call-site locals still differ and depend on blocked PrepareArrayOfStrings; report release-il-5958fdadf3ab")]
         virtual bool Save(String^ filename, array<String^>^ excludeElementsNames)
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Save"));
@@ -442,7 +446,12 @@ namespace PtcOleInterop
             return result;
         }
         [Quire::Mirror::MirrorStubAttribute] virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual void SetHostNames(String^ appName, String^ objName) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames")); }
+        [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Two-argument native virtual call adds an extra local; report release-il-1deb58108518")]
+        virtual void SetHostNames(String^ appName, String^ objName)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames"));
+        }
         virtual bool SetExtent(int width, int height)
         {
             Run();
@@ -573,6 +582,7 @@ namespace PtcOleInterop
             return oleResult;
         }
         [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("C++/CLI virtual-call evaluation introduces an extra native local; reports release-il-664833dc4a50 and release-il-680b61e821fa")]
         virtual void SetOleContainerPath(String^ containerPath)
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetOleContainerPath"));
