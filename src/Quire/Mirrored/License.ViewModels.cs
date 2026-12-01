@@ -4,6 +4,13 @@ namespace Quire.License.ViewModel;
 
 public partial class LicenseErrorViewModel
 {
+    public static partial class PropertyNames
+    {
+        public const string HasValidLicense = "HasValidLicense";
+        public const string DaysLeft = "DaysLeft";
+        public const string LicenseType = "LicenseType";
+    }
+
     private readonly global::Quire.License.ILicenseManager _licenseManager;
     private global::System.Windows.Input.ICommand _activateLicenseCommand;
     public static string UpgradeLicenseSiteUrl
@@ -62,6 +69,14 @@ public partial class LicenseErrorViewModel
 
 internal partial class LicenseOptionsPageViewModel
 {
+    private static global::Quire.License.ILicenseManager _licenseManager;
+    private static bool _isLicenseDataModified;
+
+    public static partial class PropertyNames
+    {
+        public const string IsLicenseDataModified = "IsLicenseDataModified";
+    }
+
     public bool IsLicenseDataModified
     {
         get => _isLicenseDataModified;

@@ -14,11 +14,5 @@ public partial class LicenseErrorViewModel : global::Quire.Controls.Core.ViewMod
     [global::Quire.Mirror.MirrorOf("Spirit.License.ViewModel.LicenseErrorViewModel+PropertyNames, MathcadPrime")]
     public static partial class PropertyNames
     {
-        [global::Quire.Mirror.MirrorStub]
-        public const string HasValidLicense = "HasValidLicense";
-        [global::Quire.Mirror.MirrorStub]
-        public const string DaysLeft = "DaysLeft";
-        [global::Quire.Mirror.MirrorStub]
-        public const string LicenseType = "LicenseType";
     }
 }

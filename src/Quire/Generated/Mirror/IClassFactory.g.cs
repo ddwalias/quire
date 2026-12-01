@@ -11,8 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.IClassFactory, MathcadPrime")]
 internal partial interface IClassFactory
 {
-    [global::Quire.Mirror.MirrorStub]
-    int CreateInstance(nint pUnkOuter, ref global::System.Guid riid, out nint ppvObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    int LockServer(bool fLock) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

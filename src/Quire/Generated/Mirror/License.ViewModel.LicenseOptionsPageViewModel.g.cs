@@ -11,14 +11,8 @@ namespace Quire.License.ViewModel;
 [global::Quire.Mirror.MirrorOf("Spirit.License.ViewModel.LicenseOptionsPageViewModel, MathcadPrime")]
 internal partial class LicenseOptionsPageViewModel : global::Quire.Controls.Core.ViewModelBase, global::Quire.License.ViewModel.ILicenseOptionsPageViewModel
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.License.ILicenseManager _licenseManager;
-    [global::Quire.Mirror.MirrorStub]
-    private static bool _isLicenseDataModified;
     [global::Quire.Mirror.MirrorOf("Spirit.License.ViewModel.LicenseOptionsPageViewModel+PropertyNames, MathcadPrime")]
     public static partial class PropertyNames
     {
-        [global::Quire.Mirror.MirrorStub]
-        public const string IsLicenseDataModified = "IsLicenseDataModified";
     }
 }

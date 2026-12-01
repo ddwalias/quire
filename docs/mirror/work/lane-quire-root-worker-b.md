@@ -46,3 +46,10 @@
 
 - `AutomationSpiritSetValueResults` (`Count`, `GetResultByIndex`, `GetResultByAlias`), `AutomationSpiritValuesSetter` (`SetValues`, `DoSetValues`), `AutomationSpiritMatrix` (`SetMatrixElement`, `GetMatrixElement`), `AutomationSpiritInputsOutputsStates` (six scalar-state members): bodies from the EngNote template partials, explicit interface names mapped to `global::Quire.Automation`; stub lines removed from the `.g.cs` files in the same change.
 - Release IL: PASS (`--project Quire`), 3285 checked, 0 failures.
+
+## Batch 8 — class-factory interfaces, License view-model constants and fields
+
+- `IClassFactory` and `IClassFactory2`: abstract interface declarations in `src/Quire/Mirrored/IClassFactory.cs` and `IClassFactory2.cs`, matching the reference IL (`abstract virtual`, no bodies). Their stub pairs are removed from the `.g.cs` files.
+- `LicenseErrorViewModel.PropertyNames` (three consts) and `LicenseOptionsPageViewModel` (static `_licenseManager`, static `_isLicenseDataModified`, `PropertyNames.IsLicenseDataModified`) written in `src/Quire/Mirrored/License.ViewModels.cs`; their stub lines are removed from the License `.g.cs` files.
+- Release IL: PASS (`--project Quire`), 3292 checked, 0 failures.
+- Still open in this file group: `App.g.cs`, `SpiritMainWindow.Ordered.cs`, `CMathcadPrimeWorksheets` Item/DoGetOpenItemByIndex (EngNote variants), `CMathcadPrimeWorksheetReadonlyOptions.SetOptionValue` (root), and the class-factory and readonly-options constructors, which already have hand-written bodies.
