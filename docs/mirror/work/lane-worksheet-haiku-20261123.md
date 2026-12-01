@@ -395,3 +395,10 @@
 - Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `RegionFactory.ConvertToIRegionType`, `DirectRenderingAlignmentGridBorder.BuildTileDrawingGeometry`, and the two direct-rendering pen fields.
 - Release IL report `.mirror-cache/release-il-9417177b2405/release-il.json`: PASS, 3,053 checked against current `origin/main`; lint and `git diff --check` pass.
 - Parked `RegionPersistentData.Accept`: Mathcad branches from `isinst` while retaining the failed value on the evaluation stack before throwing; current Roslyn emits an extra `pop`. The placeholder has a `MirrorBlocked` reason.
+
+### WorksheetVisiblePages batch
+
+- Owner: Codex worker; branch `feature/codex-worksheet-vm-visiblepages`. Implemented `PageWhiteboardItemsCollectionChanged` and kept `UpdatePageItemsVisibility` as a blocked placeholder.
+- Release IL report `.mirror-cache/release-il-861bbf19b523/release-il.json`: PASS, 3,054 checked, zero failures; lint and `git diff --check` pass. `PageWhiteboardItemsCollectionChanged` is exact.
+- The comparison found the nested lambdas emitted under `<>c__DisplayClass24_0`, while Mathcad requires `<>c__DisplayClass23_0`. Moving the adjacent `IsVisiblePagesLoaded` property and nested range partial did not change the compiler ordinal, so the method remains parked with a `MirrorBlocked` reason.
+- Next type in scope is `XmlSpreadsheetPasteHandler.ProcessXmlSpreadsheet`.

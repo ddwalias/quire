@@ -11,52 +11,6 @@ namespace Quire.Controls.Worksheet;
 
 public partial class WorksheetVisiblePages
 {
-    private partial class WorksheetVisiblePagesRange
-    {
-        private const int InitialFirstIndex = 0;
-
-        private const int InitialLastIndex = -1;
-
-        internal int First { get; private set; }
-
-        internal int Last { get; private set; }
-
-        public WorksheetVisiblePagesRange()
-        {
-            Reset();
-        }
-
-        public void Update(int firstVisiblePageIndex, int lastVisiblePageIndex)
-        {
-            First = firstVisiblePageIndex;
-            Last = lastVisiblePageIndex;
-        }
-
-        public bool IsIndexInVisibleRange(int index)
-        {
-            if (index >= First)
-            {
-                return index <= Last;
-            }
-            return false;
-        }
-
-        public bool IsAnyIndexOfRangeInVisibleRange(int firstIndex, int lastIndex)
-        {
-            if (firstIndex <= Last)
-            {
-                return lastIndex >= First;
-            }
-            return false;
-        }
-
-        public void Reset()
-        {
-            First = 0;
-            Last = -1;
-        }
-    }
-
     private readonly ObservableRangeCollection<IWorksheetPage> _pages;
 
     private readonly WorksheetVisiblePagesRange _visiblePagesRange = new WorksheetVisiblePagesRange();
@@ -68,8 +22,6 @@ public partial class WorksheetVisiblePages
     public int FirstVisiblePageIndex => _visiblePagesRange.First;
 
     public int LastVisiblePageIndex => _visiblePagesRange.Last;
-
-    public bool IsVisiblePagesLoaded { get; private set; }
 
     public WorksheetVisiblePages(ObservableRangeCollection<IWorksheetPage> pages)
     {
@@ -188,6 +140,27 @@ public partial class WorksheetVisiblePages
         return pageHeight * (double)FirstVisiblePageIndex;
     }
 
+    public bool IsVisiblePagesLoaded { get; private set; }
+
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn emits closure ordinal <>c__DisplayClass24_0 for this method while Mathcad requires <>c__DisplayClass23_0, despite source-order adjustments to the adjacent property and nested type")]
+    private void UpdatePageItemsVisibility(IWorksheetPage page, bool isPageVisible) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private static void PageWhiteboardItemsCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        IList newItems = e.NewItems;
+        if (newItems != null)
+        {
+            foreach (IWhiteboardItem whiteboardItem in newItems)
+            {
+                WorksheetViewModel.ItemManager.SetItemIsOnVisiblePage(whiteboardItem, true);
+            }
+        }
+        else
+        {
+            DebugTools.AssertNotNull(e.OldItems, null, Array.Empty<object>());
+        }
+    }
+
     private void AddToEnd(int pageIndex)
     {
         IWorksheetPage worksheetPage = _pages[pageIndex];
@@ -268,6 +241,52 @@ public partial class WorksheetVisiblePages
         else
         {
             DebugTools.AssertNotNull(visibleWorksheetControl, "WorksheetControl should not be null.");
+        }
+    }
+
+    private partial class WorksheetVisiblePagesRange
+    {
+        private const int InitialFirstIndex = 0;
+
+        private const int InitialLastIndex = -1;
+
+        internal int First { get; private set; }
+
+        internal int Last { get; private set; }
+
+        public WorksheetVisiblePagesRange()
+        {
+            Reset();
+        }
+
+        public void Update(int firstVisiblePageIndex, int lastVisiblePageIndex)
+        {
+            First = firstVisiblePageIndex;
+            Last = lastVisiblePageIndex;
+        }
+
+        public bool IsIndexInVisibleRange(int index)
+        {
+            if (index >= First)
+            {
+                return index <= Last;
+            }
+            return false;
+        }
+
+        public bool IsAnyIndexOfRangeInVisibleRange(int firstIndex, int lastIndex)
+        {
+            if (firstIndex <= Last)
+            {
+                return lastIndex >= First;
+            }
+            return false;
+        }
+
+        public void Reset()
+        {
+            First = 0;
+            Last = -1;
         }
     }
 }

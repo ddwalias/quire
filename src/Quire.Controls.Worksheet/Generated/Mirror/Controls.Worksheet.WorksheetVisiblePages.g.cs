@@ -11,11 +11,6 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetVisiblePages, Ptc.Controls.Worksheet")]
 public partial class WorksheetVisiblePages : global::Quire.Controls.Worksheet.IWorksheetVisiblePages, global::System.IDisposable
 {
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdatePageItemsVisibility(global::Quire.Controls.Worksheet.IWorksheetPage page, bool isPageVisible) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void PageWhiteboardItemsCollectionChanged(object sender, global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetVisiblePages+WorksheetVisiblePagesRange, Ptc.Controls.Worksheet")]
     private partial class WorksheetVisiblePagesRange
     {
