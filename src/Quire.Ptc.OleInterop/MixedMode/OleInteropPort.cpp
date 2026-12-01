@@ -276,7 +276,7 @@ namespace PtcOleInterop
         }
 
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Three native-callback source forms tried: virtual call with site local (65 vs 63 IL), explicit raw vtable slot cast (65 vs 63), and inline virtual call (64 vs 63); native struct owner also needs MethodAudit fix. Reports release-il-oleinterop-9-release-resources.json, -direct.json, -inline.json")]
+        [Quire::Mirror::MirrorBlockedAttribute("Named-local form (site, callback pointer, BeginInvoke branch) matches the ClearEventCallback call sequence except that C++/CLI spills the calli target into an int64 local when its arguments call GetFunctionPointerForDelegate/ToPointer; Mathcad loads the target after them. Earlier forms: 65/63, 64/63 IL entries.")]
         __declspec(noinline) void ReleaseResources() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ReleaseResources")); }
         [Quire::Mirror::MirrorStubAttribute]
         [Quire::Mirror::MirrorBlockedAttribute("Three callback call forms tried; the vtable function pointer spill adds 2 IL entries (46 vs 44), and `pole_event_data*` owner identity also needs the MethodAudit native-module name fix; reports release-il-oleinterop-8-initialize-slots, -direct, -calli")]
@@ -410,7 +410,7 @@ namespace PtcOleInterop
         virtual property bool IsOutOfPlaceActive
         {
             [Quire::Mirror::MirrorStubAttribute]
-            [Quire::Mirror::MirrorBlockedAttribute("Native activation-state branch remains 30 IL entries versus Mathcad's 31; candidate bgt.s offset is 4 versus Mathcad's 7. Reports release-il-a4e41335f287 and release-il-941dfe6c0cc3; a bool-local form expands to 35 entries in release-il-ec18ae308511")]
+            [Quire::Mirror::MirrorBlockedAttribute("Named bool-local form with a short-circuit IsRunning/state branch and IsEditing fallback uses ble.s and a callvirt IsEditing where Mathcad uses bgt.s and a 31-entry body; the earlier forms gave 30 and 35 entries.")]
             bool get()
             {
                 throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsOutOfPlaceActive.get"));
@@ -420,7 +420,7 @@ namespace PtcOleInterop
         virtual property bool IsInPlaceActive
         {
             [Quire::Mirror::MirrorStubAttribute]
-            [Quire::Mirror::MirrorBlockedAttribute("Native pointer and branch IL match, but C++/CLI omits Mathcad's final conv.u1 before ret; explicit integer and byte conversions also diverged")]
+            [Quire::Mirror::MirrorBlockedAttribute("Named int-local form: the return compiles to a != 0 compare and the local is initialized before Run's IsRunning branch. Bool-local form: ceq/conv.u1 into a bool local. Mathcad uses an int32 local, bne.un branch and a conv.u1 return.")]
             bool get()
             {
                 throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsInPlaceActive.get"));
@@ -532,7 +532,7 @@ namespace PtcOleInterop
         [Quire::Mirror::MirrorBlockedAttribute("Three Load source shapes tried: native new _GUID[count] (generated new[] body 68 vs 60; Load 124 vs 133 IL), explicit operator new[] (same native helper mismatch), and pinned managed Guid arrays (122 vs 133; enumerator moves ahead of allocation). `_flags` IsConst and blocked Initialize remain additional IL differences. Reports release-il-oleinterop-9-load-attempt1c.json, -attempt2.json, and -attempt3.json")]
         virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Three call shapes tried: direct vtable call, saved function pointer, and inlined vtable call all spill one native local (33 IL entries vs 31); reports release-il-oleinterop-7-sethostnames, -direct, -inline")]
+        [Quire::Mirror::MirrorBlockedAttribute("Named-local form has Mathcad's local layout (site, object pointer, app pointer) but C++/CLI spills the calli target into an extra int64 local because the arguments call ToPointer; Mathcad loads the target after them (33 vs 31 IL entries).")]
         virtual void SetHostNames(String^ appName, String^ objName) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames")); }
         virtual bool SetExtent(int width, int height)
         {
@@ -673,7 +673,7 @@ namespace PtcOleInterop
             return oleResult;
         }
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Four call/local ordering forms tried; the direct call emits an extra native local and reordering source locals grows IL to 29 vs 27 entries; reports release-il-664833dc4a50, -680b61e821fa, -oleinterop-7-containerpath, -containerpath-retry")]
+        [Quire::Mirror::MirrorBlockedAttribute("Named-local form has Mathcad's local layout (site, container pointer) but C++/CLI spills the calli target into an extra int64 local because the argument calls ToPointer; Mathcad loads the target after them.")]
         virtual void SetOleContainerPath(String^ containerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetOleContainerPath")); }
 
         !OleSite()
