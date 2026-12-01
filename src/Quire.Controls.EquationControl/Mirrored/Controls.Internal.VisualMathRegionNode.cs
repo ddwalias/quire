@@ -1933,6 +1933,30 @@ internal partial class VisualMathRegionNode
 
     public bool Activating { get; set; }
 
+    static VisualMathRegionNode()
+    {
+        TypeOfThis = typeof(VisualMathRegionNode);
+        var rootNodeMetadata = new FrameworkPropertyMetadata
+        {
+            DefaultValue = null,
+            AffectsArrange = true,
+            AffectsRender = true,
+            AffectsMeasure = true,
+            AffectsParentMeasure = true,
+            PropertyChangedCallback = OnRootNodePropertyChanged,
+        };
+        RootNodeProperty = DependencyProperty.Register("EquationRoot", typeof(IVisualMathNode), TypeOfThis, rootNodeMetadata);
+        var locationMetadata = new FrameworkPropertyMetadata
+        {
+            DefaultValue = new Point(0.0, 0.0),
+            AffectsParentArrange = true,
+        };
+        LocationProperty = DependencyProperty.Register("Location", typeof(Point), TypeOfThis, locationMetadata);
+        RootPaddingProperty = EquationControl.RootPaddingProperty.AddOwner(typeof(VisualMathRegionNode));
+        AttachedProperties.ProhibitMouseClickProperty.OverrideMetadata(TypeOfThis, new FrameworkPropertyMetadata(HandleProhibitMouseClickPropertyChanged));
+        AttachedProperties.WarningDisplayFilterProperty.OverrideMetadata(TypeOfThis, new FrameworkPropertyMetadata(HandleWarningDisplayFilterChanged));
+    }
+
     private static readonly global::System.Type TypeOfThis;
 
     private static readonly global::System.Windows.DependencyProperty RootNodeProperty;

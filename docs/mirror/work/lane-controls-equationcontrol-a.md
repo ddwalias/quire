@@ -52,6 +52,12 @@
 - Release IL: PASS, 5160 checked, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress` (the original keeps a `List<string>` on the evaluation stack across the whole method; no natural C# form found yet), `.cctor`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 8: VisualMathRegionNode static constructor
+
+- Exact now. Hand-written `static VisualMathRegionNode()` in the partial: `TypeOfThis`, the `EquationRoot` and `Location` registrations (object initializers for the metadata), `RootPaddingProperty` as `AddOwner`, and the `ProhibitMouseClick` / `WarningDisplayFilter` overrides with the static handlers.
+- Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
+- Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
+
 ## Stopped here: remaining work and blockers
 
 - Project state on `main` (29e53f856): Release IL gate PASS, 5127 exact, 111 unfinished.
