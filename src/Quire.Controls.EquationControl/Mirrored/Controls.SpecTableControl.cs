@@ -113,7 +113,11 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
     {
         Activate(true);
     }
-    protected override void OnPreviewGotKeyboardFocus(global::System.Windows.Input.KeyboardFocusChangedEventArgs e) => base.OnPreviewGotKeyboardFocus(e);
+    protected override void OnPreviewGotKeyboardFocus(global::System.Windows.Input.KeyboardFocusChangedEventArgs e)
+    {
+        base.OnPreviewGotKeyboardFocus(e);
+        _currentCell = null;
+    }
     public event global::System.Windows.RoutedEventHandler Changed
     {
         add => AddHandler(ChangedEvent, value);
@@ -155,9 +159,18 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
         CalcIsDisabledProperty = AttachedProperties.CalcIsDisabledProperty.AddOwner(_typeOfThis, new FrameworkPropertyMetadata(HandleCalcIsDisabledChanged));
         ChangedEvent = CommonRoutedEvents.ContentChangedEvent.AddOwner(_typeOfThis);
     }
-    public SpecTableControl() { }
-    public SpecTableControl(int rows, int columns) { }
-    public SpecTableControl(string[,] data) { }
+    public SpecTableControl()
+        : this(new SpecTableModel())
+    {
+    }
+    public SpecTableControl(int rows, int columns)
+        : this(new SpecTableModel(rows, columns))
+    {
+    }
+    public SpecTableControl(string[,] data)
+        : this(new SpecTableModel(data))
+    {
+    }
     public static Quire.Controls.SpecTableControl DefinitionListToSpecTable(System.Collections.Generic.List<Quire.EquationEditor.Tree.MathNode> definionsList)
     {
         ISpecTableModel model = SpecTableModel.DefinitionsListToSpecTableModel(definionsList);
@@ -560,7 +573,15 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
             SetRegionPersistentData(null, value);
         }
     }
-    public override void EndInit() => base.EndInit();
+    public override void EndInit()
+    {
+        base.EndInit();
+        ResultManager.DispatchResults(_engineResults, Model.GetWrappedColumns().Cast<ICalculatableResultOwner>());
+        if (InCustomInitialization)
+        {
+            InCustomInitialization = false;
+        }
+    }
     private global::Quire.Calculation.Core.EngineResult[] _engineResults;
 
     public global::Quire.Calculation.Core.EngineResult[] EngineResults
@@ -750,7 +771,18 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
             PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
         }
     }
-    protected override void OnLostKeyboardFocus(global::System.Windows.Input.KeyboardFocusChangedEventArgs e) => base.OnLostKeyboardFocus(e);
+    protected override void OnLostKeyboardFocus(global::System.Windows.Input.KeyboardFocusChangedEventArgs e)
+    {
+        if (!IsKeyboardFocusWithin)
+        {
+            EquationControl equationControl = SpecTableView.FindCellFromDecendent(e.OldFocus as FrameworkElement);
+            if (equationControl != null)
+            {
+                _currentCell = equationControl;
+            }
+        }
+        base.OnLostKeyboardFocus(e);
+    }
     protected override void OnMouseDown(MouseButtonEventArgs e)
     {
         DelegateFocus();
