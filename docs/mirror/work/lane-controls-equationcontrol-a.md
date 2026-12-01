@@ -58,6 +58,12 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 14: EquationControl.CollectSizes_ForTestsOnly
+
+- Exact now. The original assigns `size.Height = size.Height - (...)` rather than a compound `-=`, which Roslyn emits with `dup`; the explicit form matches. The `DoubleComparer.DefaultDoubleComparer` checks and the `OfType` loop with the recursive call and the first-error-wins `result` match.
+- Release IL: PASS, 5169 checked, 5169 exact, 0 failures. Unfinished: 91.
+- Parked after trying: `ConvertAnyFormattedMatrixToDisplayMatrix` (three shapes tried; the if-chain differs only in the local slot of `matrixValue`, which the original reuses from the first `as` local; a switch moves the closure allocation; a mixed shape puts the closure in the wrong slot). `Clone` (the original keeps `GetIsInPasting(this)` on the evaluation stack across the body, the same residency as `AutomateKeypress`).
+
 ## Batch 13: EquationControl.InputControlOnEquationActivated
 
 - Exact now, first attempt. `InputControlTypes? inputControlType = param as InputControlTypes?`, then the `!_view.IsVisible && param != null` assertion, then a `switch` on `GetValueOrDefault()`: the `ComboBoxControl` case builds the self-removing `handlePostActivated` closure, and the other six types share the `MoveLeft` and `FireInsertOperator("DEFINITION")` block.

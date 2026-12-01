@@ -3894,7 +3894,27 @@ public partial class EquationControl
         DebugTools.DevAssert(text == null, string.Format("Sexpr: {0} has wrong measure: {1}", EquationSExpression, text));
         return list;
     }
-    private static string CollectSizes_ForTestsOnly(global::Quire.Controls.Internal.VisualMathNode node, global::System.Collections.Generic.List<global::System.Windows.Size> output) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static string CollectSizes_ForTestsOnly(global::Quire.Controls.Internal.VisualMathNode node, global::System.Collections.Generic.List<global::System.Windows.Size> output)
+    {
+        string result = null;
+        Size size = node.DesiredSize;
+        if (node is VisualExponentSymbolNode)
+        {
+            size.Height = size.Height - (node.Margin.Top + node.Margin.Bottom);
+            size.Width = size.Width - (node.Margin.Left + node.Margin.Right);
+        }
+        DebugTools.DevAssert(DoubleComparer.DefaultDoubleComparer.Compare(size.Height, node.RenderSize.Height) == 0 && DoubleComparer.DefaultDoubleComparer.Compare(size.Width, node.RenderSize.Width) == 0);
+        output.Add(node.RenderSize);
+        foreach (VisualMathNode child in global::System.Linq.Enumerable.OfType<VisualMathNode>(node.Children))
+        {
+            if (result == null && (child.DesiredSize.Height > node.DesiredSize.Height || child.DesiredSize.Width > node.DesiredSize.Width))
+            {
+                result = string.Format("Subnode's size {0} exceeds parent's bounds {1}", child.DesiredSize, node.DesiredSize);
+            }
+            CollectSizes_ForTestsOnly(child, output);
+        }
+        return result;
+    }
     public IBookmarksManager BookmarksManager { get; set; }
     private static readonly global::System.Type _typeOfThis;
     public static readonly global::System.Windows.DependencyProperty SynchronizationStatusProperty;
