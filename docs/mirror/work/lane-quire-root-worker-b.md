@@ -123,3 +123,11 @@
 - The lambda inside `TrySaveFile` matches once its ternary polarity is `needsFinalMessage == InfoMessage ? None : Exclamation`, so the difference is only in the condition.
 - Not tried: the local-function form. It would emit a call Mathcad does not make, so it cannot match.
 - Release IL for the rest of the partial is unchanged (batch 17 landed as `21d44d692a85`).
+
+## Batch 19 — re-test of parked members (gate 38), both still parked
+
+- Re-tested with the coordinator's forms: named local held across statements, bool-local condition, and nested shared local.
+- `TrySaveFile`: named local `isDetachedCopy` (`bool isDetachedCopy = options.IsDetachedCopy;`) read in the nested bool condition. Gate 38: conditional branches 31 vs 32, 330 vs 328 entries, first difference at instruction 53 (`brfalse 234` vs `brfalse 232`). Still parked. Shapes now seven: batch 18's six plus this named-local form.
+- `LastCustomMarginValueSetting` setter: named copies `currentValue` and `newValue` for the first check, `ref` local for the nested check. Gate 38: 53 vs 51 entries, first difference at instruction 4 (Quire `ldloc.0`, Mathcad `stloc.1`). Still parked. Shapes now five: batch 16's three plus the named-copies form and a combined lifted check.
+- `EnsureLicenseManagerInstance`: blocked by the unmirrored `LicenseImpl` (`Ptc.License.Plpf.dll`); source shape cannot change the result. Stays parked.
+- Gate 38 totals: 3337 checked, 2 failures (both parked members above). Other members unchanged.
