@@ -256,3 +256,4 @@ last values = case values of Cons pair -> if pair.Field2 then tail last pair.Fie
 init values = case values of Cons pair -> if pair.Field2 then new Cons(pair.Field1, init pair.Field2) else null | null -> tail AppException.Raise "MplPrelude.init: empty list"
 filter predicate values = case values of Cons pair -> let saved_predicate : Mpl.Object = predicate in if saved_predicate.Call_1(pair.Field1) != null then new Cons(pair.Field1, filter predicate pair.Field2) else tail filter predicate pair.Field2 | null -> null
 map function values = case values of Cons pair -> let saved_function : Mpl.Object = function in new Cons(saved_function.Call_1(pair.Field1), map function pair.Field2) | null -> null
+foldl function seed values = case values of Cons pair -> tail foldl function (let saved_function : Mpl.Object = function in saved_function.Call_2(seed, pair.Field1)) pair.Field2 | null -> seed
