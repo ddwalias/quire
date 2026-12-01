@@ -184,3 +184,12 @@
 - Release IL: PASS, 5185 checked, 5185 exact, 0 failures. Unfinished: 80 (55 generated stub, 25 unchanged and never matched, 7 no Quire pair).
 - Remaining open groups for the next pass: the 25 unchanged-unmatched members (EquationControl overrides, SpecTableControl constructors and EndInit, EquationControlChildCalculatable), and the 55 generated stubs (EditableComboBoxVisualTable, VisualMatrixNode, RubberBandHighlighter, the three InputControlEngine* classes, the layout managers' FindClosestChild, HorizontalFence, MatrixResizeAdorner). `Fence.CalculateGlyphGap` remains parked for its URI literal.
 - `tools/worker-kit/openstubs.py` reads `Generated/Mirror/*.g.cs`, which this project does not have, so it lists only `ComboBoxRow`. Use the gate's `unfinished` count and skipped list instead.
+
+## Batch 27: unmatched members (25 to 3)
+
+- Exact now (Release IL PASS): EquationControl `OnTemplateChanged`, `OnContextMenuClosing`, `OnGotFocus`, `OnGotKeyboardFocus` (guard-return form `if (e.NewFocus != this) return;`), `OnTextInput`, `EndInit`, `MeasureOverride`, `ShouldSerializeContent`, `ShouldSerializeProperty`; SpecTableControl `OnPreviewGotKeyboardFocus`, the three chaining constructors, `EndInit`, `OnLostKeyboardFocus`; the nested `EquationControlChildCalculatable` constructor and the six `Set*` overrides.
+- Still unmatched, left as they were on main (a changed body that does not match fails the gate, so they stay as the main forwarders or empty body):
+  - `OnKeyDown`: Mathcad keeps `ldc.i4 155; pop` (a discarded constant); Roslyn Release drops it.
+  - `OnContextMenuOpening`: Mathcad's string switch has its case blocks in a different IL order (its `numol` compare sits after `minimize`; `SetContextMenu` sections are reordered); the goto-label form still differs.
+  - `SpecTableControl(ISpecTableModel)`: Mathcad runs the field initializers (`Map`, `OnGotFocusEvent`, the `PropertyChanged` handler) before the `ContentControl` constructor call, which C# initializers cannot express.
+- Release IL: PASS, 5207 checked, 5207 exact, 0 failures. Unfinished: 58 (55 generated stubs, 3 unmatched as above).

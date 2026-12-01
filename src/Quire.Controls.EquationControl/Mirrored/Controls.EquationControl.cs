@@ -28,7 +28,10 @@ public partial class EquationControl
     private partial class EquationControlChildCalculatable : global::Quire.Calculation.Core.Support.SimpleCalculatable
     {
         private global::Quire.Controls.EquationControl _parent;
-        public EquationControlChildCalculatable(global::Quire.Controls.EquationControl parent) { }
+        public EquationControlChildCalculatable(global::Quire.Controls.EquationControl parent)
+        {
+            _parent = parent;
+        }
         public global::Quire.Controls.EquationControl.EquationControlChildCalculatable Clone(global::Quire.Controls.EquationControl newParent)
         {
             EquationControlChildCalculatable equationControlChildCalculatable = new EquationControlChildCalculatable(newParent);
@@ -38,12 +41,35 @@ public partial class EquationControl
             equationControlChildCalculatable.SetCalculatingStatus(CalculatingStatus);
             return equationControlChildCalculatable;
         }
-        public override void SetSynchronizationStatus(global::Quire.Calculation.Core.SynchronizationStatus syncStatus) => base.SetSynchronizationStatus(syncStatus);
-        public override void SetCalculatingStatus(global::Quire.Calculation.Core.CalculatingStatus computingStatus) => base.SetCalculatingStatus(computingStatus);
-        public override void SetResult(global::Quire.Calculation.Core.IResultNode result) => base.SetResult(result);
-        public override void SetError(global::Quire.Calculation.Core.EngineError error) => base.SetError(error);
-        public override void SetIdentifierLabels(global::System.Collections.Generic.IDictionary<global::Quire.Calculation.Core.ResolvedId, string[]> idLabelMap) => base.SetIdentifierLabels(idLabelMap);
-        public override void SetAutoSelectAlgorithm(global::System.Collections.Generic.IDictionary<int, string> autoAlgorithmMap) => base.SetAutoSelectAlgorithm(autoAlgorithmMap);
+        public override void SetSynchronizationStatus(global::Quire.Calculation.Core.SynchronizationStatus syncStatus)
+        {
+            base.SetSynchronizationStatus(syncStatus);
+            _parent.UpdateSynchronizationStatus();
+        }
+        public override void SetCalculatingStatus(global::Quire.Calculation.Core.CalculatingStatus computingStatus)
+        {
+            base.SetCalculatingStatus(computingStatus);
+            _parent.UpdateCalculatingStatus(computingStatus);
+        }
+        public override void SetResult(global::Quire.Calculation.Core.IResultNode result)
+        {
+            base.SetResult(result);
+            _parent.SetMatrixOrigin(SystemOrigin);
+            _parent._model.SetResult(RlIndex, result);
+        }
+        public override void SetError(global::Quire.Calculation.Core.EngineError error)
+        {
+            base.SetError(error);
+            _parent._model.HandleError(error, RlIndex);
+        }
+        public override void SetIdentifierLabels(global::System.Collections.Generic.IDictionary<global::Quire.Calculation.Core.ResolvedId, string[]> idLabelMap)
+        {
+            _parent._model.SetIdentifierLabels(idLabelMap);
+        }
+        public override void SetAutoSelectAlgorithm(global::System.Collections.Generic.IDictionary<int, string> autoAlgorithmMap)
+        {
+            _parent._model.SetAutoSelectAlgorithm(autoAlgorithmMap);
+        }
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+SizeList2String, Ptc.Controls.EquationControl")]
