@@ -60,3 +60,9 @@
 - `Item` and `DoGetOpenItemByIndex` for `AutomationServiceEngNote.CMathcadPrimeWorksheets` and `AutomationServiceEngNotePlus.CMathcadPrimeWorksheets` in their hand-written partials; the four stub lines are removed from the two `.g.cs` files in the same change.
 - Release IL: PASS (`--project Quire`), 3294 checked, 0 failures.
 - Remaining open: `App.g.cs` (11 members; the bodies are in the Spirit.App reference IL and need the `Quire` service types) and `SpiritMainWindow.Ordered.cs` (15).
+
+## Batch 10 — App members
+
+- `App` (`src/Quire/Mirrored/App.cs`): `_appInstanceMutex`, `openFileName`, `_contentLoaded`, `PrimeStartup`, `ConnectToExistingAppOrInitializeNewWithMutex`, `AttemptOpeningFileInAnotherAppInstance`, `ShowWindowAndInitializeComServer`, `SetupServiceProviders`, `ShowSplashScreen`, `SetupCultureInfo`; their stub lines are removed from `App.g.cs`. `ShowWindowAndInitializeComServer` builds the splash name with `string.Format`, which the Release IL requires (commented in code).
+- Blocked: `ShowSplashScreenOnDispatcherThread` stays a generated stub. It needs Mathcad's `SplashScreen` type, which has no mirror in `src/Quire` and no reference IL in the cache. Evidence: the cache has no `Spirit.SplashScreen` IL and no mirror file declares the type. Next step is a type mirror for that class.
+- Release IL: PASS (`--project Quire`), 3311 checked, 0 failures.

@@ -12,25 +12,5 @@ namespace Quire;
 public partial class App : global::System.Windows.Application
 {
     [global::Quire.Mirror.MirrorStub]
-    private global::System.Threading.Mutex _appInstanceMutex;
-    [global::Quire.Mirror.MirrorStub]
-    private const string openFileName = "OpenFileName";
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    private void PrimeStartup(object sender, global::System.Windows.StartupEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ConnectToExistingAppOrInitializeNewWithMutex(bool isEmbedding, bool isEmbeddingObsolete, bool isEmbeddingEngNote, bool isEmbeddingEngNotePlus, out bool shouldExit) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool AttemptOpeningFileInAnotherAppInstance() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private bool ShowWindowAndInitializeComServer(bool isEmbedding, bool isEmbeddingObsolete, bool isEmbeddingEngNote, bool isEmbeddingEngNotePlus) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void SetupServiceProviders() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private void ShowSplashScreenOnDispatcherThread(string imagename) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ShowSplashScreen(string imagename) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void SetupCultureInfo(string culture) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
