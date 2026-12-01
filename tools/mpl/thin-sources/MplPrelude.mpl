@@ -247,3 +247,4 @@ abs' value = if value <. 0.0 then tail neg' value else value
 min' left right = if left <. right then left else right
 max' left right = if left >. right then left else right
 xor left right = if left == null then if right != null then True.singleton else null else if right == null then True.singleton else null
+drop_while predicate values = case values of Cons pair -> let saved_predicate : Mpl.Object = predicate in if saved_predicate.Call_1(pair.Field1) then tail drop_while predicate pair.Field2 else values | null -> null
