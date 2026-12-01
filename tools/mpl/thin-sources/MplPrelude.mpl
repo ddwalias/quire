@@ -227,9 +227,10 @@ module MplPrelude (Mpl.Real(..),Mpl.Bool(False),Mpl.Bool(..),Mpl.Bool(True),Mpl.
  import Mpl;
 }
 -- implementation
--- [MirrorBlocked] The values source for the remaining exported helpers is in progress. Update/.cctor still require generated delegate fields; the Assign `:=` type currently fails MirrorOf identity.
+-- [MirrorBlocked] `either` still needs a duplicated runtime type test: Mathcad begins `ldarg.2; dup; isinst MplPrelude.Left; brfalse`, while the attempted `if option is Left` emits `ldarg.2; isinst; brfalse`. Update/.cctor still require generated delegate fields; the Assign `:=` type currently fails MirrorOf identity.
 id value = value
 const value ignored = value
+as_type_of value ignored = value
 head values = case values of Cons pair -> pair.Field1 | null -> tail AppException.Raise "MplPrelude.head: empty list"
 tail values = case values of Cons pair -> pair.Field2 | null -> tail AppException.Raise "MplPrelude.tail: empty list"
 fst pair = let tuple : Mpl.ObjectArray = pair in tuple[0]
@@ -237,3 +238,7 @@ snd pair = let tuple : Mpl.ObjectArray = pair in tuple[1]
 null values = case values of Cons _ -> null | null -> True.singleton
 not value = if value then null else True.singleton
 maybe fallback function option = case option of null -> fallback | Just value -> tail function.Call_1(value)
+swap pair = let tuple : Mpl.ObjectArray = pair in object_array([tuple[1], tuple[0]])
+uncurry function pair = let tuple : Mpl.ObjectArray = pair in let saved_function : Mpl.Object = function in tail saved_function.Call_2(tuple[0], tuple[1])
+curry function first second = let saved_function : Mpl.Object = function in tail saved_function.Call_1(object_array([first, second]))
+flip function second first = let saved_function : Mpl.Object = function in tail saved_function.Call_2(first, second)
