@@ -199,10 +199,12 @@ internal partial class WorksheetViewModel
         {
         }
 
-        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn emits a spill local for the null branch of the conditional Where result; Mathcad leaves the sequence on the evaluation stack through the merge")]
         public PageBreakCommand(IWorksheetViewModel viewModel, Point location)
             : base(viewModel, "WorksheetPageBreakCommand")
-            => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        {
+            throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        }
 
         public override bool Do()
         {
