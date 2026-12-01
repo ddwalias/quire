@@ -344,8 +344,22 @@ field $$4ts_8ef44fc86
 static $$4ts_8ef44fc86 : System.Delegate = delegate $$4ts_8ef44fc
 field $$4tt_8ef45bc85
 static $$4tt_8ef45bc85 : Mpl.Object = delegate $$4tt_8ef45bc
+field $$4tu_8ef467c84
+static $$4tu_8ef467c84 : System.Delegate = delegate $$4tu_8ef467c
+field $$4tv_8ef473c83
+static $$4tv_8ef473c83 : Mpl.Object = delegate $$4tv_8ef473c
+field $$4u0_8ef47fc82
+static $$4u0_8ef47fc82 : System.Delegate = delegate $$4u0_8ef47fc
 field emitAttr90
 static emitAttr90 : Mpl.Object = delegate EfiSymbolicsEmitter.values.emitAttr
+field $$4u1_8ef48bc104
+static $$4u1_8ef48bc104 : System.Delegate = delegate $$4u1_8ef48bc
+field $$4u2_8ef497c103
+static $$4u2_8ef497c103 : System.Delegate = delegate $$4u2_8ef497c
+field $$4u3_8ef4a3c102
+static $$4u3_8ef4a3c102 : Mpl.Object = delegate $$4u3_8ef4a3c
+field $$4u4_8ef4afc101
+static $$4u4_8ef4afc101 : Mpl.Object = delegate $$4u4_8ef4afc
 field identity66
 static identity66 : Mpl.Object = delegate Mpl.Run.Primitive.identity
 field $$4t4_8ef2fec121
@@ -432,6 +446,22 @@ $$4ts_8ef44fc :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4ts_8ef44fc value ignored = tail eBind (emitQuoted (emitString value)) $$4tt_8ef45bc85
 $$4tt_8ef45bc :: Mpl.Object->Mpl.Object;
 $$4tt_8ef45bc ignored = tail eempty null
+emitEmptyTag tag attributes = let captures : Mpl.ObjectArray = object_array([tag,attributes]) in tail eBind (emitString "<") (Mpl.Run.Function.closure $$4u1_8ef48bc104 captures 2)
+$$4u1_8ef48bc :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4u1_8ef48bc captures ignored = let saved_attributes = captures[1] in tail eBind (emitString captures[0]) (Mpl.Run.Function.closure $$4u2_8ef497c103 saved_attributes 2)
+$$4u2_8ef497c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4u2_8ef497c attributes ignored = tail eBind (emit_seq_map emitAttr90 attributes) $$4u3_8ef4a3c102
+$$4u3_8ef4a3c :: Mpl.Object->Mpl.Object;
+$$4u3_8ef4a3c ignored = tail eBind (emitString "/>") $$4u4_8ef4afc101
+$$4u4_8ef4afc :: Mpl.Object->Mpl.Object;
+$$4u4_8ef4afc ignored = tail eempty null
+emitQuoted text = let saved : Mpl.Object = text in tail eBind (emitString "\"") (Mpl.Run.Function.closure $$4tu_8ef467c84 saved 2)
+$$4tu_8ef467c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4tu_8ef467c value ignored = tail eBind value $$4tv_8ef473c83
+$$4tv_8ef473c :: Mpl.Object->Mpl.Object;
+$$4tv_8ef473c value = let saved : Mpl.Object = value in tail eBind (emitString "\"") (Mpl.Run.Function.closure $$4u0_8ef47fc82 saved 2)
+$$4u0_8ef47fc :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4u0_8ef47fc value ignored = tail eempty value
 $$4t4_8ef2fec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4t4_8ef2fec captures value = tail emit_seq captures
 emit_seq list = case list of null -> tail eempty null | Cons pair -> let rest = pair.Field2 in tail eBind pair.Field1 (Mpl.Run.Function.closure $$4t4_8ef2fec121 rest 2)
