@@ -19,8 +19,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
         private readonly global::Quire.Controls.Worksheet.WorksheetViewModel _worksheetViewModel;
         [global::Quire.Mirror.MirrorStub]
         public WorksheetMouseDownHandler(global::Quire.Controls.Worksheet.WorksheetViewModel worksheetViewModel) { }
-        [global::Quire.Mirror.MirrorStub]
-        public void HandlePreviewMouseDown(object originalSource, global::System.Windows.Point position, bool mouseDoubleClicked, bool rightButton, out bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveItemCommand, Ptc.Controls.Worksheet")]

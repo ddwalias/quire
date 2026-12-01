@@ -5172,6 +5172,70 @@ public void RequestNavigateHandler(IWorksheetControl worksheetControl, global::S
 
 private partial class WorksheetMouseDownHandler
     {
+        public bool HandlePreviewMouseUp(object originalSource)
+        {
+            IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
+            if (whiteboardItem != null && !ItemManager.GetIsBringToView(whiteboardItem))
+            {
+                ItemManager.SetIsBringToView(whiteboardItem, value: true);
+            }
+
+            return false;
+        }
+
+        public bool HandleMouseUp(object originalSource, bool rightButton)
+        {
+            if (!rightButton)
+            {
+                return false;
+            }
+
+            IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
+            IWhiteboardItem topAncestor = GetWhiteboardItemTopAncestor(whiteboardItem);
+            if (topAncestor != null &&
+                (!_worksheetViewModel.IsHeaderActive ||
+                    (!_worksheetViewModel.Header.WhiteboardItems.Contains(topAncestor) &&
+                     !_worksheetViewModel.FirstPageHeader.WhiteboardItems.Contains(topAncestor))) &&
+                (!_worksheetViewModel.IsFooterActive ||
+                    (!_worksheetViewModel.Footer.WhiteboardItems.Contains(topAncestor) &&
+                     !_worksheetViewModel.FirstPageFooter.WhiteboardItems.Contains(topAncestor))) &&
+                !_worksheetViewModel.IsContentActive)
+            {
+                return true;
+            }
+
+            if (whiteboardItem == null || ItemManager.IsItemSelected(whiteboardItem) || ItemManager.GetItemHandlesContextMenus(whiteboardItem))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("Roslyn does not cache the captured Where delegate on this display class; Mathcad requires its <>9__0 cache field")]
+        public void HandlePreviewMouseDown(object originalSource, Point position, bool mouseDoubleClicked, bool rightButton, out bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+        public void HandleBlockedPreviewMouseButton(object originalSource)
+        {
+            ResetBringIntoViewOfParentItem(originalSource);
+        }
+
+        public bool HandleMouseDown(object originalSource, bool alreadyHandled)
+        {
+            ResetBringIntoViewOfParentItem(originalSource);
+            return true;
+        }
+
+        public void ResetBringIntoViewOfParentItem(object originalSource)
+        {
+            IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
+            if (whiteboardItem != null)
+            {
+                ItemManager.SetIsBringToView(whiteboardItem, value: true);
+            }
+        }
+
         private void HandleDoubleClick(UIElement originalUIElement, IWhiteboardItem item, Point position, IWorksheetPage worksheetPage, IWorksheetPageSection worksheetPageSection)
         {
             bool firstPage = worksheetPage?.PageNumber == 1;
@@ -5340,64 +5404,9 @@ private partial class WorksheetMouseDownHandler
             return true;
         }
 
-        public bool HandlePreviewMouseUp(object originalSource)
+        private Point GetInsertionPoint(Point position, IWorksheetPage page)
         {
-            IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
-            if (whiteboardItem != null && !ItemManager.GetIsBringToView(whiteboardItem))
-            {
-                ItemManager.SetIsBringToView(whiteboardItem, value: true);
-            }
-
-            return false;
-        }
-
-        public bool HandleMouseUp(object originalSource, bool rightButton)
-        {
-            if (!rightButton)
-            {
-                return false;
-            }
-
-            IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
-            IWhiteboardItem topAncestor = GetWhiteboardItemTopAncestor(whiteboardItem);
-            if (topAncestor != null &&
-                (!_worksheetViewModel.IsHeaderActive ||
-                    (!_worksheetViewModel.Header.WhiteboardItems.Contains(topAncestor) &&
-                     !_worksheetViewModel.FirstPageHeader.WhiteboardItems.Contains(topAncestor))) &&
-                (!_worksheetViewModel.IsFooterActive ||
-                    (!_worksheetViewModel.Footer.WhiteboardItems.Contains(topAncestor) &&
-                     !_worksheetViewModel.FirstPageFooter.WhiteboardItems.Contains(topAncestor))) &&
-                !_worksheetViewModel.IsContentActive)
-            {
-                return true;
-            }
-
-            if (whiteboardItem == null || ItemManager.IsItemSelected(whiteboardItem) || ItemManager.GetItemHandlesContextMenus(whiteboardItem))
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        public bool HandleMouseDown(object originalSource, bool alreadyHandled)
-        {
-            ResetBringIntoViewOfParentItem(originalSource);
-            return true;
-        }
-
-        public void HandleBlockedPreviewMouseButton(object originalSource)
-        {
-            ResetBringIntoViewOfParentItem(originalSource);
-        }
-
-        public void ResetBringIntoViewOfParentItem(object originalSource)
-        {
-            IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
-            if (whiteboardItem != null)
-            {
-                ItemManager.SetIsBringToView(whiteboardItem, value: true);
-            }
+            return new Point(position.X, position.Y + _worksheetViewModel.PageLayout.PageBodyHeight * (double)_worksheetViewModel.Pages.IndexOf(page));
         }
 
         private IWhiteboardItem GetWhiteboardItem(object originalSource)
@@ -5405,19 +5414,14 @@ private partial class WorksheetMouseDownHandler
             return _worksheetViewModel.VisualHelper.FindWhiteboardItemAncestorIncludingSelf(originalSource);
         }
 
-        private IWhiteboardItem GetWhiteboardItemTopAncestor(IWhiteboardItem item)
-        {
-            return _worksheetViewModel.VisualHelper.FindTopWhiteboardItemAncestorIncludingSelf(item);
-        }
-
         private Point GetTranslatedPoint(object originalSource, object target, Point position)
         {
             return ItemManager.TranslatePoint(originalSource, target, position);
         }
 
-        private Point GetInsertionPoint(Point position, IWorksheetPage page)
+        private IWhiteboardItem GetWhiteboardItemTopAncestor(IWhiteboardItem item)
         {
-            return new Point(position.X, position.Y + _worksheetViewModel.PageLayout.PageBodyHeight * (double)_worksheetViewModel.Pages.IndexOf(page));
+            return _worksheetViewModel.VisualHelper.FindTopWhiteboardItemAncestorIncludingSelf(item);
         }
     }
 
