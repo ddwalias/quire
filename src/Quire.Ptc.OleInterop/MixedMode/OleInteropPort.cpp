@@ -460,10 +460,12 @@ namespace PtcOleInterop
             }
             return activated;
         }
-        [Quire::Mirror::MirrorStubAttribute]
         virtual bool ActivatePrimary()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivatePrimary"));
+            POleSite* site = _pSite;
+            bool activated = site->ActivatePrimary() == 0;
+            GC::KeepAlive(this);
+            return activated;
         }
         [Quire::Mirror::MirrorStubAttribute]
         virtual void Deactivate()
