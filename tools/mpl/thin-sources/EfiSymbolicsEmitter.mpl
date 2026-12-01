@@ -429,6 +429,30 @@ emitGenericFunctionCall_spec expression format arguments = tail eTwo (emitExpr E
 emitXMLLam expression = case expression of EfiSymbolicsParser.NLam(lambda_fn, variables) -> tail emitLam EfiSymbolicsLexer.XML.singleton variables (let saved_lambda : Mpl.Object = lambda_fn in saved_lambda.Call_1(variables)) | EfiSymbolicsParser.SLam(variables, body) -> tail emitLam EfiSymbolicsLexer.XML.singleton variables body | _ -> tail emitExpr EfiSymbolicsLexer.XML.singleton expression
 stripParens expression = case expression of EfiSymbolicsParser.Parens(inner) -> inner | _ -> expression
 emit_mv action = tail eBracketed (emitString "mv(") action (emitString ")")
+emitToString emitter = tail emitToStringForClassic emitter
+emitToStringForClassic emitter = tail emitToStringForAny 40 emitter
+emitToStringForPrimeTwo emitter = tail emitToStringForAny 50 emitter
+showOutput format text = tail showOutputForClassic format text
+showOutputForClassic format text = tail showOutputForAny 40 format text
+showOutputForPrimeTwo format text = tail showOutputForAny 50 format text
+showXML text = tail showXMLForClassic text
+showXMLForClassic text = tail showOutputForClassic EfiSymbolicsLexer.XML.singleton text
+showXMLForPrimeTwo text = tail showOutputForPrimeTwo EfiSymbolicsLexer.XML.singleton text
+showXMLForAny level text = tail showOutputForAny level EfiSymbolicsLexer.XML.singleton text
+showMuPad text = tail showOutputForClassic EfiSymbolicsLexer.MuPad.singleton text
+showRL text = tail showOutputForClassic EfiSymbolicsLexer.RL.singleton text
+mcshowOutput format text = tail mcshowOutputForClassic format text
+mcshowOutputForClassic format text = tail mcshowOutputForAny 40 format text
+mcshowOutputForPrimeTwo format text = tail mcshowOutputForAny 50 format text
+mcshowXML text = tail mcshowOutputForClassic EfiSymbolicsLexer.XML.singleton text
+mcshowMuPad text = tail mcshowOutputForClassic EfiSymbolicsLexer.MuPad.singleton text
+mcshowRL text = tail mcshowOutputForClassic EfiSymbolicsLexer.RL.singleton text
+showAnyOutput input_format output_format text = tail showAnyOutputForClassic input_format output_format text
+showAnyOutputForClassic input_format output_format text = tail showAnyOutputForAny 40 input_format output_format text
+showAnyOutputForPrimeTwo input_format output_format text = tail showAnyOutputForAny 50 input_format output_format text
+sshowAnyOutput format input_format text = tail sshowAnyOutputForClassic format input_format text
+sshowAnyOutputForClassic format input_format text = tail sshowAnyOutputForAny 40 format input_format text
+sshowAnyOutputForPrimeTwo format input_format text = tail sshowAnyOutputForAny 50 format input_format text
 emitCloseTag tag = let saved : Mpl.Object = tag in tail eBind (emitString "</") (Mpl.Run.Function.closure $$4tn_8ef413c81 saved 2)
 $$4tn_8ef413c :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4tn_8ef413c tag ignored = tail eBind (emitString tag) $$4to_8ef41fc80
