@@ -136,11 +136,14 @@ def header_line(b):
 def classify(b):
     h = header_line(b)
     s = h.strip()
-    if re.match(r'(public|internal|protected|private)?\s*(static )?(sealed |abstract )?(partial )?class ', s):
-        return 'type', simple(re.search(r'class (\w+)', s).group(1))
+    if re.match(r'(public|internal|protected|private)?\s*(static )?(sealed |abstract )?(partial )?(class|enum|struct|interface) ', s):
+        return 'type', simple(re.search(r'(?:class|enum|struct|interface) (\w+)', s).group(1))
     if re.match(r'(public|protected|private|internal)( static| virtual| abstract| override)* event ', s):
         return 'event', re.search(r'event\s+.*?(\w+)\s*(=|;|$|\{)', s).group(1)
     first = s.split('=>')[0]
+    before_call = first.split('(')[0]
+    if '=' in before_call and '{' not in before_call and s.endswith(';') and '=>' not in before_call:
+        return 'field', re.search(r'(\w+)\s*=', before_call).group(1)
     if '(' in first.split('{')[0]:
         # method / ctor / cctor
         m = re.search(r'([\w.]+)\s*(<[^>(]*>)?\s*\(', first)
@@ -169,8 +172,12 @@ def strip_stub(b):
 mblocks = split_blocks('\n'.join(mbody))
 gblocks = split_blocks('\n'.join(gbody))
 items = []  # (kind,key,block,source)
+nested_m = []  # nested types written in the hand-written partial: first, and they take no ordinal
 for b in mblocks:
     k, key = classify(b)
+    if k == 'type':
+        nested_m.append(b)
+        continue
     items.append([k, key, b, 'm'])
 moved = []
 kept_g = []
@@ -305,6 +312,9 @@ print('fields placed before final', placed, 'trailing', len(pending))
 
 # nested types stay in generated file
 res = list(mhead)
+for b in nested_m:
+    res.extend(b)
+    res.append('')
 for n, it in enumerate(out_items):
     if n:
         res.append('')
