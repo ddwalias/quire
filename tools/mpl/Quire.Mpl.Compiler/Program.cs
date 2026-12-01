@@ -1584,6 +1584,23 @@ static void EmitReturningExpression(MplExpr expression,
         }
         case MplIfTruthy conditional:
         {
+            if (InferCallArgumentType(conditional.Condition, locals, typeAliases, install) == typeof(object)
+                && ReturnsByTailCall(conditional.WhenTrue) && !ReturnsByTailCall(conditional.WhenFalse)
+                && TailCallUsesArgument(conditional.WhenTrue, conditional.Condition))
+            {
+                var trueBranch = il.DefineLabel();
+                EmitValue(conditional.Condition, il, locals, arguments, methods, typeAliases, install);
+                il.Emit(OpCodes.Dup);
+                il.Emit(OpCodes.Brtrue, trueBranch);
+                il.Emit(OpCodes.Pop);
+                EmitReturningExpression(conditional.WhenFalse, il, locals, arguments, methods,
+                    typeAliases, install, methodName, returnType);
+                il.MarkLabel(trueBranch);
+                il.Emit(OpCodes.Pop);
+                EmitReturningExpression(conditional.WhenTrue, il, locals, arguments, methods,
+                    typeAliases, install, methodName, returnType);
+                return;
+            }
             if (conditional.WhenFalse is MplNull)
             {
                 var trueBranch = il.DefineLabel();
@@ -2299,14 +2316,17 @@ static void EmitTailValue(MplExpr expression,
     if (expression is MplCall tailCall)
     {
         EmitCall(tailCall, il, locals, arguments, methods, typeAliases, install, tail: false);
-        var callType = InferCallArgumentType(expression, locals, typeAliases, install);
+        var callType = tailCall.Function is MplVariable function && methods.TryGetValue(function.Name, out var localMethod)
+            ? localMethod.ReturnType : InferCallArgumentType(expression, locals, typeAliases, install);
         if (IsMplValueType(callType) && (returnType is null || returnType == typeof(object)))
             il.Emit(OpCodes.Box, callType);
         il.Emit(OpCodes.Ret);
         return;
     }
     EmitValue(expression, il, locals, arguments, methods, typeAliases, install);
-    var valueType = InferCallArgumentType(expression, locals, typeAliases, install);
+    var valueType = expression is MplCall { Function: MplVariable fallbackFunction }
+        && methods.TryGetValue(fallbackFunction.Name, out var fallbackMethod)
+        ? fallbackMethod.ReturnType : InferCallArgumentType(expression, locals, typeAliases, install);
     if (IsMplValueType(valueType) && (returnType is null || returnType == typeof(object)))
         il.Emit(OpCodes.Box, valueType);
     il.Emit(OpCodes.Ret);
@@ -2320,6 +2340,13 @@ static bool ReturnsByTailCall(MplExpr expression) => expression switch
 {
     MplTail => true,
     MplLet let => ReturnsByTailCall(let.Body),
+    _ => false,
+};
+
+static bool TailCallUsesArgument(MplExpr expression, MplExpr argument) => expression switch
+{
+    MplTail { Expression: MplCall call } => call.Arguments.Contains(argument),
+    MplLet let => TailCallUsesArgument(let.Body, argument),
     _ => false,
 };
 

@@ -112,6 +112,7 @@ module MplPrelude (Mpl.Real(..),Mpl.Bool(False),Mpl.Bool(..),Mpl.Bool(True),Mpl.
  init :: [a]->[a] @ "MplPrelude.init";
  null :: [a]->Mpl.Bool @ "MplPrelude.null";
  length :: [a]->Mpl.Int @ "MplPrelude.length";
+ $length'_8505280 :: Mpl.Object->Mpl.I4->Mpl.I4;
  (!!) :: [a]->Mpl.Int->a @ "MplPrelude.!!";
  foldl :: (a->b->a)->a->[b]->a @ "MplPrelude.foldl";
  foldl0 :: (Mpl.I4->b->Mpl.I4)->Mpl.I4->[b]->Mpl.I4 @ "MplPrelude.foldl0";
@@ -249,3 +250,6 @@ max' left right = if left >. right then left else right
 xor left right = if left == null then if right != null then True.singleton else null else if right == null then True.singleton else null
 drop_while predicate values = case values of Cons pair -> let saved_predicate : Mpl.Object = predicate in if saved_predicate.Call_1(pair.Field1) then tail drop_while predicate pair.Field2 else values | null -> null
 take_while predicate values = case values of Cons pair -> let saved_predicate : Mpl.Object = predicate in if saved_predicate.Call_1(pair.Field1) != null then new Cons(pair.Field1, take_while predicate pair.Field2) else null | null -> null
+length values = $length'_8505280 values 0
+$length'_8505280 values count = case values of Cons pair -> tail $length'_8505280 pair.Field2 (count +. 1) | null -> count
+last values = case values of Cons pair -> if pair.Field2 then tail last pair.Field2 else pair.Field1 | null -> tail AppException.Raise "MplPrelude.last: empty list"
