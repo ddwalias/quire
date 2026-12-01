@@ -152,11 +152,12 @@ static IReadOnlyList<MplDataConstructor> ParseDeclaredDataConstructors(string in
             var (name, argumentText) = ReadConstructor(variants[ordinal]);
             if (name is "[]" or "") continue;
             var argumentTypes = ParseTypeArguments(argumentText).Select(MapMplType).ToArray();
+            var recordFields = ReadRecordFieldNames(variants[ordinal]);
             constructors.Add(new MplDataConstructor(name == ":" ? "_colon" : name, name,
                 argumentTypes, Singleton: argumentTypes.Length == 0,
                 UnitAware: argumentText.Contains("Mpl.F8", StringComparison.Ordinal),
                 Tagged: variants.Length > 1, TagValue: ordinal,
-                TagGroupName: declaration.Groups[1].Value));
+                TagGroupName: declaration.Groups[1].Value, FieldNames: recordFields));
         }
     }
     return constructors;
@@ -164,6 +165,18 @@ static IReadOnlyList<MplDataConstructor> ParseDeclaredDataConstructors(string in
 
 static (string Name, string Arguments) ReadConstructor(string text)
 {
+    var recordStart = text.IndexOf('{');
+    if (recordStart > 0 && text.EndsWith('}'))
+    {
+        var fields = SplitTopLevel(text[(recordStart + 1)..^1], ',');
+        var arguments = fields.Select(field =>
+        {
+            var separator = field.IndexOf("::", StringComparison.Ordinal);
+            if (separator < 1) throw new InvalidDataException($"Malformed Mpl record field: {field}");
+            return "(" + field[(separator + 2)..].Trim() + ")";
+        });
+        return (text[..recordStart].Trim(), string.Join(' ', arguments));
+    }
     if (text.StartsWith('('))
     {
         var end = text.IndexOf(')');
@@ -172,6 +185,52 @@ static (string Name, string Arguments) ReadConstructor(string text)
     }
     var space = text.IndexOf(' ');
     return space < 0 ? (text.TrimEnd(';'), "") : (text[..space], text[(space + 1)..].Trim());
+}
+
+static IReadOnlyList<string> ReadRecordFieldNames(string text)
+{
+    var recordStart = text.IndexOf('{');
+    if (recordStart < 0 || !text.EndsWith('}')) return [];
+    return SplitTopLevel(text[(recordStart + 1)..^1], ',').Select(field =>
+    {
+        var separator = field.IndexOf("::", StringComparison.Ordinal);
+        if (separator < 1) throw new InvalidDataException($"Malformed Mpl record field: {field}");
+        return field[..separator].Trim();
+    }).ToArray();
+}
+
+static IReadOnlyList<string> SplitTopLevel(string text, char separator)
+{
+    var parts = new List<string>();
+    var start = 0;
+    var parens = 0;
+    var brackets = 0;
+    var braces = 0;
+    for (var index = 0; index < text.Length; index++)
+    {
+        switch (text[index])
+        {
+            case '(': parens++; break;
+            case ')': parens--; break;
+            case '[': brackets++; break;
+            case ']': brackets--; break;
+            case '{': braces++; break;
+            case '}': braces--; break;
+            default:
+                if (text[index] == separator && parens == 0 && brackets == 0 && braces == 0)
+                {
+                    parts.Add(text[start..index].Trim());
+                    start = index + 1;
+                }
+                break;
+        }
+        if (parens < 0 || brackets < 0 || braces < 0)
+            throw new InvalidDataException($"Unbalanced Mpl declaration: {text}");
+    }
+    if (parens != 0 || brackets != 0 || braces != 0)
+        throw new InvalidDataException($"Unbalanced Mpl declaration: {text}");
+    if (start < text.Length) parts.Add(text[start..].Trim());
+    return parts;
 }
 
 static IReadOnlyList<string> ParseTypeArguments(string text)
@@ -206,7 +265,7 @@ static IReadOnlyList<string> ParseTypeArguments(string text)
 static Type MapMplType(string type) => type.StartsWith("Mpl.F8", StringComparison.Ordinal) ? typeof(double)
     : type == "Mpl.I4" ? typeof(int) : typeof(object);
 
-static void DefineDataConstructorType(MplModuleBuilder module, string typeNamespace, string moduleName,
+static Type DefineDataConstructorType(MplModuleBuilder module, string typeNamespace, string moduleName,
     MplDataConstructor constructor, string install)
 {
     var fullName = typeNamespace + "." + constructor.TypeName;
@@ -228,6 +287,7 @@ static void DefineDataConstructorType(MplModuleBuilder module, string typeNamesp
     var instanceConstructor = type.DefineConstructor(MethodAttributes.Public | MethodAttributes.HideBySig
         | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName, CallingConventions.Standard,
         constructor.ArgumentTypes.ToArray());
+    MplCompilerContext.Constructors[constructor.TypeName] = instanceConstructor;
     var constructorIl = instanceConstructor.GetILGenerator();
     constructorIl.Emit(OpCodes.Ldarg_0);
     if (constructor.Tagged)
@@ -296,7 +356,7 @@ static void DefineDataConstructorType(MplModuleBuilder module, string typeNamesp
         initializerIl.Emit(OpCodes.Stsfld, singleton!);
         initializerIl.Emit(OpCodes.Ret);
     }
-    type.CreateType();
+    return type.CreateType();
 }
 
 static void CompileThinModule(string sourcePath, string outputPath, string install, string project)
@@ -431,6 +491,9 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     foreach (Match alias in Regex.Matches(interfaceText,
         @"(?m)^\s*type\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+);\s*$"))
         MplCompilerContext.SourceTypeAliases[alias.Groups[1].Value] = alias.Groups[2].Value.Trim();
+    foreach (Match representation in Regex.Matches(parts[1],
+        @"(?m)^\s*representation\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([A-Za-z_][A-Za-z0-9_.]*)\s*;\s*$"))
+        MplCompilerContext.SourceTypeAliases[representation.Groups[1].Value] = representation.Groups[2].Value;
     MplCompilerContext.ImportedFunctionSignatures.Clear();
     foreach (var line in interfaceText.Split('\n'))
     {
@@ -460,6 +523,9 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     MplCompilerContext.DataConstructorTypes.Clear();
     MplCompilerContext.DataConstructorGroups.Clear();
     MplCompilerContext.DataConstructorArgumentTypes.Clear();
+    MplCompilerContext.Constructors.Clear();
+    MplCompilerContext.GeneratedTypes.Clear();
+    MplCompilerContext.RecordFieldAliases.Clear();
     foreach (var constructor in dataConstructors.Where(constructor => constructor.Tagged))
     {
         MplCompilerContext.DataConstructorTags[constructor.DisplayName] = constructor.TagValue;
@@ -558,6 +624,9 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     {
         var line = implementationLines[lineIndex].Trim();
         if (line.Length == 0 || line.StartsWith("--", StringComparison.Ordinal)) continue;
+        if (Regex.IsMatch(line,
+            @"\Arepresentation\s+[A-Za-z_][A-Za-z0-9_]*\s*=\s*[A-Za-z_][A-Za-z0-9_.]*;\z",
+            RegexOptions.CultureInvariant)) continue;
         if (line == "cctor-before-functions")
         {
             cctorBeforeFunctions = true;
@@ -713,6 +782,19 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     {
         ["ObjectArray"] = typeof(object[]),
     };
+    var declaredOriginalTypes = FindOriginalModuleTypes(sourcePath, moduleName);
+    foreach (var constructor in dataConstructors.Where(constructor =>
+        declaredOriginalTypes.Contains(moduleName + "." + constructor.TypeName)))
+    {
+        var generatedType = DefineDataConstructorType(module, "Quire." + moduleName, moduleName,
+            constructor, install);
+        MplCompilerContext.GeneratedTypes[constructor.TypeName] = generatedType;
+        noAliases[constructor.TypeName] = generatedType;
+        if (constructor.FieldNames is { Count: > 0 } recordFields)
+            MplCompilerContext.RecordFieldAliases[constructor.TypeName] = recordFields
+                .Select((fieldName, index) => (fieldName, MemberName: "Field" + (index + 1)))
+                .ToDictionary(pair => pair.fieldName, pair => pair.MemberName, StringComparer.Ordinal);
+    }
     if (updateBody is not null)
         EmitUpdateStatements(updateBody, updateIl, noLocals, methods, noAliases, install);
     else foreach (var global in globals.Where(global => !global.Static))
@@ -783,8 +865,6 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     initializerIl.Emit(OpCodes.Call, update);
     initializerIl.Emit(OpCodes.Ret);
     values.CreateType();
-    foreach (var constructor in dataConstructors)
-        DefineDataConstructorType(module, "Quire." + moduleName, moduleName, constructor, install);
     Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
     assembly.Save(outputPath);
 }
@@ -799,6 +879,19 @@ static string? FindRepoTypeMap(DirectoryInfo? directory)
     return null;
 }
 
+static HashSet<string> FindOriginalModuleTypes(string sourcePath, string moduleName)
+{
+    var typeMap = FindRepoTypeMap(new DirectoryInfo(Path.GetDirectoryName(sourcePath)!));
+    if (typeMap is null) return new(StringComparer.Ordinal);
+    var assemblyName = moduleName.ToLowerInvariant() + ".dll";
+    return File.ReadLines(typeMap).Skip(1)
+        .Select(line => line.Split(','))
+        .Where(columns => columns.Length > 1
+            && Path.GetFileName(columns[0].Trim()).Equals(assemblyName, StringComparison.OrdinalIgnoreCase))
+        .Select(columns => columns[1].Trim())
+        .ToHashSet(StringComparer.Ordinal);
+}
+
 static Type MapGlobalFieldType(string? sourceType, string install)
 {
     if (sourceType == "System.Delegate") return typeof(Delegate);
@@ -810,6 +903,20 @@ static Type MapGlobalFieldType(string? sourceType, string install)
 
 static Type ResolveImportedType(string typeName, string install) => ResolveImportedTypes(typeName, install)
     .Distinct().SingleOrDefault() ?? throw new TypeLoadException($"Imported type {typeName} did not match an @-mapped import.");
+
+static MethodInfo ResolveUnqualifiedImportedFunction(string methodName, int argumentCount, string install)
+{
+    var candidates = MplCompilerContext.ImportedTypes
+        .Where(pair => pair.Key.EndsWith(".values", StringComparison.Ordinal))
+        .Select(pair => Assembly.LoadFrom(Path.Combine(install, pair.Value + ".dll"))
+            .GetType(pair.Key, throwOnError: false))
+        .Where(type => type is not null)
+        .SelectMany(type => type!.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static))
+        .Where(method => method.Name == methodName && method.GetParameters().Length == argumentCount)
+        .ToArray();
+    return candidates.Length == 1 ? candidates[0]
+        : throw new MissingMethodException($"Unqualified imported Mpl function {methodName}/{argumentCount} resolved to {candidates.Length} candidates: {string.Join("; ", candidates.Select(candidate => candidate.ToString()))}");
+}
 
 static string ResolveImportedDataConstructorType(string constructorName, string install)
 {
@@ -865,6 +972,8 @@ static Dictionary<string, string[]> ParseMplSourceSignatures(string interfaceTex
 static Type MapMplCompileTimeType(string sourceType, string install)
 {
     var aliasName = sourceType[(sourceType.LastIndexOf('.') + 1)..];
+    if (MplCompilerContext.GeneratedTypes.TryGetValue(aliasName, out var generatedType))
+        return generatedType;
     if (MplCompilerContext.SourceTypeAliases.TryGetValue(aliasName, out var alias) && alias != sourceType)
         return MapMplCompileTimeType(alias, install);
     if (sourceType is "Mcd.MatVal" or "Mcd.NumVal" or "Mcd.DimVal")
@@ -879,6 +988,9 @@ static Type MapMplCompileTimeType(string sourceType, string install)
     if (imported.Length == 1) return imported[0];
     return MapPrimitiveMplType(sourceType);
 }
+
+static bool IsMplValueType(Type type) =>
+    type is not System.Reflection.Emit.Quire.Mpl.TypeBuilder && type.IsValueType;
 
 static Type ResolveMplLocalType(string sourceType, IReadOnlyDictionary<string, Type> aliases, string install)
 {
@@ -1278,7 +1390,8 @@ static void AddMirrorOf(System.Reflection.Emit.Quire.Mpl.TypeBuilder type, strin
     var constructor = attributeType.GetConstructor([typeof(string)])
         ?? throw new MissingMethodException(attributeType.FullName, ".ctor(string)");
     var text = Encoding.UTF8.GetBytes(originalType);
-    if (text.Length >= 0x80) throw new InvalidOperationException("prototype MirrorOf string is too long");
+    if (text.Length >= 0x80) throw new InvalidOperationException(
+        $"prototype MirrorOf string is too long ({text.Length} UTF-8 bytes): {originalType}");
     var blob = new byte[text.Length + 5];
     blob[0] = 1;
     blob[2] = (byte)text.Length;
@@ -1347,18 +1460,18 @@ static void EmitReturningExpression(MplExpr expression,
                 var endLabel = il.DefineLabel();
                 il.Emit(OpCodes.Brfalse, nullLabel);
                 il.Emit(OpCodes.Pop);
-                EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName);
+                EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
                 il.Emit(OpCodes.Br, endLabel);
                 il.MarkLabel(nullLabel);
                 il.Emit(OpCodes.Pop);
-                EmitTailValue(conditional.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName);
+                EmitTailValue(conditional.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
                 il.MarkLabel(endLabel);
                 return;
             }
             var elseLabel = il.DefineLabel();
             il.Emit(OpCodes.Brtrue, elseLabel);
             il.Emit(OpCodes.Pop);
-            EmitTailValue(conditional.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(conditional.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             il.MarkLabel(elseLabel);
             if (argument >= 0 && !locals.ContainsKey(conditional.Value)
                 && UsesVariable(conditional.WhenNonNull, conditional.Value))
@@ -1366,13 +1479,13 @@ static void EmitReturningExpression(MplExpr expression,
                 var value = il.DeclareLocal(typeof(object));
                 il.Emit(OpCodes.Stloc, value);
                 locals.Add(conditional.Value, value);
-                EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName);
+                EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
                 locals.Remove(conditional.Value);
             }
             else
             {
                 il.Emit(OpCodes.Pop);
-                EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName);
+                EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             }
             return;
         case MplIfTruthy conditional:
@@ -1466,10 +1579,10 @@ static void EmitReturningExpression(MplExpr expression,
             else
                 il.Emit(OpCodes.Brtrue, other);
             il.Emit(OpCodes.Pop);
-            EmitTailValue(pattern.WhenZero, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(pattern.WhenZero, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             il.MarkLabel(other);
             il.Emit(OpCodes.Pop);
-            EmitTailValue(pattern.WhenOther, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(pattern.WhenOther, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             return;
         }
         case MplCaseNull pattern:
@@ -1479,10 +1592,10 @@ static void EmitReturningExpression(MplExpr expression,
             il.Emit(OpCodes.Dup);
             il.Emit(OpCodes.Brtrue, other);
             il.Emit(OpCodes.Pop);
-            EmitTailValue(pattern.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(pattern.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             il.MarkLabel(other);
             il.Emit(OpCodes.Pop);
-            EmitTailValue(pattern.WhenOther, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(pattern.WhenOther, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             return;
         }
         case MplCaseNonNull pattern:
@@ -1508,12 +1621,12 @@ static void EmitReturningExpression(MplExpr expression,
         default:
             if (expression is MplCall or MplTail)
             {
-                EmitTailValue(expression, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(expression, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
                 return;
             }
             EmitValue(expression, il, locals, arguments, methods, typeAliases, install);
             var valueType = InferCallArgumentType(expression, locals, typeAliases, install);
-            if (valueType.IsValueType && valueType != returnType) il.Emit(OpCodes.Box, valueType);
+            if (IsMplValueType(valueType) && valueType != returnType) il.Emit(OpCodes.Box, valueType);
             il.Emit(OpCodes.Ret);
             return;
     }
@@ -1775,7 +1888,7 @@ static void EmitTailValue(MplExpr expression,
     System.Reflection.Emit.Quire.Mpl.ILGenerator il,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.LocalBuilder> locals, string[] arguments,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods,
-    IReadOnlyDictionary<string, Type> typeAliases, string install, string methodName)
+    IReadOnlyDictionary<string, Type> typeAliases, string install, string methodName, Type? returnType = null)
 {
     if (expression is MplTail { Expression: MplCall sharedCall }
         && MplCompilerContext.SharedTailCall is { } shared
@@ -1795,7 +1908,7 @@ static void EmitTailValue(MplExpr expression,
         var local = il.DeclareLocal(localType);
         locals.Add(let.Name, local);
         il.Emit(OpCodes.Stloc, local);
-        EmitTailValue(let.Body, il, locals, arguments, methods, typeAliases, install, methodName);
+        EmitTailValue(let.Body, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         locals.Remove(let.Name);
         return;
     }
@@ -1804,9 +1917,9 @@ static void EmitTailValue(MplExpr expression,
         var elseLabel = il.DefineLabel();
         EmitValue(conditional.Condition, il, locals, arguments, methods, typeAliases, install);
         il.Emit(OpCodes.Brfalse, elseLabel);
-        EmitTailValue(conditional.WhenTrue, il, locals, arguments, methods, typeAliases, install, methodName);
+        EmitTailValue(conditional.WhenTrue, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         il.MarkLabel(elseLabel);
-        EmitTailValue(conditional.WhenFalse, il, locals, arguments, methods, typeAliases, install, methodName);
+        EmitTailValue(conditional.WhenFalse, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         return;
     }
     if (expression is MplIfNull conditionalNull)
@@ -1826,11 +1939,11 @@ static void EmitTailValue(MplExpr expression,
             var endLabel = il.DefineLabel();
             il.Emit(OpCodes.Brfalse, nullLabel);
             il.Emit(OpCodes.Pop);
-            EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             il.Emit(OpCodes.Br, endLabel);
             il.MarkLabel(nullLabel);
             il.Emit(OpCodes.Pop);
-            EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             il.MarkLabel(endLabel);
             return;
         }
@@ -1848,17 +1961,17 @@ static void EmitTailValue(MplExpr expression,
                 locals.Add(conditionalNull.Value, nonNullValue);
             }
             else il.Emit(OpCodes.Pop);
-            EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             if (nonNullValue is not null) locals.Remove(conditionalNull.Value);
             il.MarkLabel(nullLabel);
             il.Emit(OpCodes.Pop);
-            EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             return;
         }
         var nonNullLabel = il.DefineLabel();
         il.Emit(OpCodes.Brtrue, nonNullLabel);
         il.Emit(OpCodes.Pop);
-        EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName);
+        EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         il.MarkLabel(nonNullLabel);
         if (argument >= 0 && !locals.ContainsKey(conditionalNull.Value)
             && UsesVariable(conditionalNull.WhenNonNull, conditionalNull.Value))
@@ -1866,13 +1979,13 @@ static void EmitTailValue(MplExpr expression,
             var value = il.DeclareLocal(typeof(object));
             il.Emit(OpCodes.Stloc, value);
             locals.Add(conditionalNull.Value, value);
-            EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             locals.Remove(conditionalNull.Value);
         }
         else
         {
             il.Emit(OpCodes.Pop);
-            EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName);
+            EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         }
         return;
     }
@@ -1893,14 +2006,16 @@ static void EmitTailValue(MplExpr expression,
     if (expression is MplCall tailCall)
     {
         EmitCall(tailCall, il, locals, arguments, methods, typeAliases, install, tail: false);
-        if (InferCallArgumentType(expression, locals, typeAliases, install).IsValueType)
-            il.Emit(OpCodes.Box, InferCallArgumentType(expression, locals, typeAliases, install));
+        var callType = InferCallArgumentType(expression, locals, typeAliases, install);
+        if (IsMplValueType(callType) && (returnType is null || returnType == typeof(object)))
+            il.Emit(OpCodes.Box, callType);
         il.Emit(OpCodes.Ret);
         return;
     }
     EmitValue(expression, il, locals, arguments, methods, typeAliases, install);
-    if (InferCallArgumentType(expression, locals, typeAliases, install).IsValueType)
-        il.Emit(OpCodes.Box, InferCallArgumentType(expression, locals, typeAliases, install));
+    var valueType = InferCallArgumentType(expression, locals, typeAliases, install);
+    if (IsMplValueType(valueType) && (returnType is null || returnType == typeof(object)))
+        il.Emit(OpCodes.Box, valueType);
     il.Emit(OpCodes.Ret);
 }
 
@@ -2075,6 +2190,8 @@ static Type CallReturnType(MplCall call,
         return target.ReturnType;
     }
     var name = ((MplVariable)call.Function).Name;
+    if (!name.Contains('.', StringComparison.Ordinal))
+        return ResolveUnqualifiedImportedFunction(name, call.Arguments.Count, install).ReturnType;
     var dot = name.LastIndexOf('.');
     var assemblyName = name[..dot];
     var methodName = name[(dot + 1)..];
@@ -2165,6 +2282,14 @@ static void EmitCall(MplCall call,
         }
         if (tail) il.Emit(OpCodes.Tailcall);
         il.Emit(OpCodes.Call, localMethod);
+        return;
+    }
+    if (!function.Name.Contains('.', StringComparison.Ordinal) && function.Name != "length")
+    {
+        var imported = ResolveUnqualifiedImportedFunction(function.Name, call.Arguments.Count, install);
+        EmitImportedArguments(imported, call.Arguments, il, locals, arguments, methods, typeAliases, install);
+        if (tail) il.Emit(OpCodes.Tailcall);
+        il.Emit(OpCodes.Call, imported);
         return;
     }
     if (function.Name == "length")
@@ -2383,6 +2508,9 @@ static Type InferCallArgumentType(MplExpr expression,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.LocalBuilder> locals,
     IReadOnlyDictionary<string, Type> typeAliases, string install)
 {
+    if (expression is MplVariable { Name: "True.singleton" })
+        return Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
+            .GetType("Mpl.Run.True", throwOnError: true)!;
     if (expression is MplVariable { Name: var staticFieldName } && staticFieldName.Contains('.', StringComparison.Ordinal))
         return ResolveExternalField(staticFieldName, install).FieldType;
     if (expression is MplCall { Function: MplVariable operation } operatorCall && IsMplOperator(operation.Name))
@@ -2740,7 +2868,9 @@ static void EmitValue(MplExpr expression,
         {
             var typeName = MplCompilerContext.DataConstructorTypes.GetValueOrDefault(creation.TypeName,
                 creation.TypeName);
-            var type = typeAliases.TryGetValue(typeName, out var aliasedType)
+            var type = MplCompilerContext.GeneratedTypes.TryGetValue(creation.TypeName, out var generatedType)
+                ? generatedType
+                : typeAliases.TryGetValue(typeName, out var aliasedType)
                 ? aliasedType : ResolveImportedType(typeName, install);
             var argumentTypes = MplCompilerContext.DataConstructorArgumentTypes.GetValueOrDefault(creation.TypeName)
                 ?? creation.Arguments.Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray();
@@ -2860,14 +2990,17 @@ static void EmitValue(MplExpr expression,
         case MplField field:
             EmitValue(field.Receiver, il, locals, arguments, methods, typeAliases, install);
             var receiverType = ExpressionType(field.Receiver, locals, typeAliases);
-            var reflectedField = receiverType.GetField(field.Name,
+            var fieldName = MplCompilerContext.RecordFieldAliases.TryGetValue(receiverType.Name,
+                out var recordAliases) && recordAliases.TryGetValue(field.Name, out var mappedField)
+                ? mappedField : field.Name;
+            var reflectedField = receiverType.GetField(fieldName,
                 BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
             if (reflectedField is not null) il.Emit(OpCodes.Ldfld, reflectedField);
             else
             {
-                var getter = receiverType.GetProperty(field.Name,
+                var getter = receiverType.GetProperty(fieldName,
                     BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static)?.GetMethod
-                    ?? throw new MissingFieldException(receiverType.FullName, field.Name);
+                    ?? throw new MissingFieldException(receiverType.FullName, fieldName);
                 il.Emit(getter.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, getter);
             }
             return;
@@ -3035,7 +3168,8 @@ static void EmitInteger(int value, System.Reflection.Emit.Quire.Mpl.ILGenerator 
 
 internal sealed record MplModule(string Module, Dictionary<string, string> Functions);
 internal sealed record MplDataConstructor(string TypeName, string DisplayName, IReadOnlyList<Type> ArgumentTypes,
-    bool Singleton, bool UnitAware, bool Tagged = false, int TagValue = 0, string? TagGroupName = null);
+    bool Singleton, bool UnitAware, bool Tagged = false, int TagValue = 0, string? TagGroupName = null,
+    IReadOnlyList<string>? FieldNames = null);
 
 internal abstract record MplExpr;
 internal sealed record MplVariable(string Name) : MplExpr;
@@ -3517,6 +3651,8 @@ internal static class MplCompilerContext
     public static Dictionary<string, Type[]> ImportedFunctionSignatures { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, string> ImportedSourceReturnTypes { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, string> SourceTypeAliases { get; } = new(StringComparer.Ordinal);
+    public static Dictionary<string, Type> GeneratedTypes { get; } = new(StringComparer.Ordinal);
+    public static Dictionary<string, Dictionary<string, string>> RecordFieldAliases { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, int> DataConstructorTags { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, string> DataConstructorTypes { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, string> DataConstructorGroups { get; } = new(StringComparer.Ordinal);
