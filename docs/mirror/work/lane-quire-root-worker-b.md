@@ -79,3 +79,10 @@
 - `HandleWindowLoaded(bool)` in `src/Quire/Mirrored/SpiritMainWindow.Ordered.cs` ported from the reference body (no lambdas; the license-changed subscription is a method group). The registry path string keeps its escaped backslashes in C#.
 - Release IL: PASS (`--project Quire`), 3312 checked, 0 failures.
 - Still open in this file: `GenerateInputOutputStatesOnSave`, `TrySaveFile`, `InitializeDocument`, `AskToSaveDocument`. `OnFunctionalityServiceLicenseTypeChanged(object, EventArgs)` stays `[MirrorBlocked]` (existing evidence: lambda ordinal placement). `EnsureLicenseManagerInstance` and the `LastCustomMarginValueSetting` setter stay parked (batch 11).
+
+## Batch 13 — App splash screen; LicenseImpl evidence
+
+- `App.ShowSplashScreenOnDispatcherThread` (`src/Quire/Mirrored/App.cs`) is exact. The earlier "missing SplashScreen type" note was wrong: the reference resolves Mathcad's `SplashScreen` to the framework type `System.Windows.SplashScreen` in WindowsBase (see `Spirit.App` IL). No mirror is needed. Its stub is removed from `App.g.cs`; the `App` generated file now has no private stubs.
+- Release IL: PASS (`--project Quire`), 3317 checked, 0 failures.
+- `EnsureLicenseManagerInstance` stays parked. Coordinator finding: `LicenseImpl` is `PtcLicensePlpf.LicenseImpl` in `Ptc.License.Plpf.dll`, a unit in `docs/mirror/assembly-map.json` with no type-map rows and no project yet. It can only be exact after Plpf is mirrored; owner is whoever takes `Ptc.License.Plpf`.
+- Still open in `SpiritMainWindow.Ordered.cs`: `GenerateInputOutputStatesOnSave`, `TrySaveFile`, `InitializeDocument`, `AskToSaveDocument`.

@@ -11,6 +11,4 @@ namespace Quire;
 [global::Quire.Mirror.MirrorOf("Spirit.App, MathcadPrime")]
 public partial class App : global::System.Windows.Application
 {
-    [global::Quire.Mirror.MirrorStub]
-    private void ShowSplashScreenOnDispatcherThread(string imagename) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

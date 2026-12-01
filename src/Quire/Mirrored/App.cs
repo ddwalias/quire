@@ -3,6 +3,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
+using System.Windows.Threading;
 using Quire.Calculation;
 using Quire.Controls;
 using Quire.Controls.Core;
@@ -224,6 +225,30 @@ public partial class App
         AppServiceRegistry.AddService<IRegionCollectionWithPropertyCreator>(new RegionCollectionWithPropertyCreator());
         AppServiceRegistry.AddService<IHashAlgorithmProvider>(new HashAlgorithmProvider());
         AppServiceRegistry.AddService<IResourceProviderService>(new ResourceProviderService());
+    }
+
+    private void ShowSplashScreenOnDispatcherThread(string imagename)
+    {
+        SplashScreen screen = new SplashScreen(imagename);
+        screen.Show(false);
+        Delegate0 close = () =>
+        {
+            try
+            {
+                screen.Close(TimeSpan.FromSeconds(0.3));
+            }
+            catch
+            {
+                try
+                {
+                    screen.Close(TimeSpan.Zero);
+                }
+                catch
+                {
+                }
+            }
+        };
+        Dispatcher.BeginInvoke((DispatcherPriority)2, (Delegate)close);
     }
 
     private void ShowSplashScreen(string imagename)
