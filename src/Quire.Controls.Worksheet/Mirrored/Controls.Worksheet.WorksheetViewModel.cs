@@ -3757,6 +3757,7 @@ private void SetActivePage(IWhiteboardItem activeItem)
     }
 
 [global::Quire.Mirror.MirrorStub]
+[global::Quire.Mirror.MirrorBlocked("Roslyn allocates DisplayClass530_1 after area.ActiveItem; Mathcad allocates it before the getter, shifting local slots and lambda ownership")]
 private void ChangePageLayoutAndGridAreaIfNeeded(global::Quire.Controls.Core.IWhiteboardItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
  private void RemoveActiveSectionItemAndRestoreInsertionPoint(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point insertionPoint)
