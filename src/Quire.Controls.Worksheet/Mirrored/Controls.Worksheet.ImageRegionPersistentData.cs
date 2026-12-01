@@ -4,6 +4,16 @@ namespace Quire.Controls.Worksheet;
 
 public partial class ImageRegionPersistentData : RegionPersistentData
 {
+    public override object Accept(global::Quire.IVisitor visitor)
+    {
+        IVisitorFuncOfRegionPersistentData visitorFunc = visitor as IVisitorFuncOfRegionPersistentData;
+        if (visitorFunc == null)
+        {
+            throw new global::System.ArgumentException("Unknown visitor type to ImageRegionPersistentData");
+        }
+        return visitorFunc.Visit(this);
+    }
+
     public ImageRegionPersistentData(ImageControl image)
         : base(image)
     {

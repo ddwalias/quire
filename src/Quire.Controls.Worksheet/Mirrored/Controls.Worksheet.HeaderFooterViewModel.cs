@@ -16,6 +16,11 @@ namespace Quire.Controls.Worksheet;
 
 internal partial class HeaderFooterViewModel
 {
+    public static partial class PropertyNames
+    {
+        public const string Margin = "Margin";
+    }
+
     private Thickness _margin;
 
     public WhiteboardItemsCollection CommonItems { get; private set; }

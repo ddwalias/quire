@@ -14,7 +14,5 @@ internal partial class HeaderFooterViewModel : global::Quire.Controls.Whiteboard
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.HeaderFooterViewModel+PropertyNames, Ptc.Controls.Worksheet")]
     public static partial class PropertyNames
     {
-        [global::Quire.Mirror.MirrorStub]
-        public const string Margin = "Margin";
     }
 }

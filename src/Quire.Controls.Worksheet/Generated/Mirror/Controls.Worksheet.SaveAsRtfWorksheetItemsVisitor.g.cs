@@ -11,6 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.SaveAsRtfWorksheetItemsVisitor, Ptc.Controls.Worksheet")]
 public partial class SaveAsRtfWorksheetItemsVisitor : global::Quire.Controls.Worksheet.MultiWorksheetItemRtfCopyVisitorBase
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly string _fileName;
 }

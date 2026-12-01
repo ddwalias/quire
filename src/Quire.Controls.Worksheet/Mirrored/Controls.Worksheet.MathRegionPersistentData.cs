@@ -2,6 +2,16 @@ namespace Quire.Controls.Worksheet;
 
 public partial class MathRegionPersistentData : RegionPersistentData
 {
+    public override object Accept(global::Quire.IVisitor visitor)
+    {
+        IVisitorFuncOfRegionPersistentData visitorFunc = visitor as IVisitorFuncOfRegionPersistentData;
+        if (visitorFunc == null)
+        {
+            throw new global::System.ArgumentException("Unknown visitor type to MathRegionPersistentData");
+        }
+        return visitorFunc.Visit(this);
+    }
+
     private readonly EquationControl _equationControl;
 
     public MathRegionPersistentData(EquationControl equationControl)

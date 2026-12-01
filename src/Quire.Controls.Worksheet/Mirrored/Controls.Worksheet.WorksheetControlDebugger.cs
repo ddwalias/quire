@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -12,6 +13,13 @@ namespace Quire.Controls.Worksheet;
 
 public partial class WorksheetControlDebugger
 {
+    public const string VisibleObjectsCommand = "Visible Objects Debugging Command";
+    public const string WorksheetControlUICommand = "WorksheetControl UI Debugging Command";
+
+    private static WorksheetControlDebugger _instance;
+    private WorksheetControlUI _worksheetControlUI;
+    private VisibleObjects _visibleObjects;
+
     private readonly bool _isDebugMode = global::Quire.DebugTools.IsDebug;
 
     public static WorksheetControlDebugger Instance => _instance ?? (_instance = new WorksheetControlDebugger());
@@ -112,7 +120,20 @@ public partial class WorksheetControlDebugger
 
     private abstract partial class DebuggedObject
     {
+        private bool _isDebuggingEnabled;
+        protected WorksheetControl WorksheetControlInst;
+        protected WorksheetViewModel WorksheetViewModelInst;
+        protected ScrollViewer ScrollViewerInst;
+        private DependencyProperty _activeDocumentProperty;
+        private DependencyObject _spiritMainWindowDependencyObject;
+
         public event CloseInstance AskedCloseInstance;
+
+        protected abstract void DestructUI();
+
+        protected abstract void SubscribeEvents();
+
+        protected abstract void UnSubscribeEvents();
 
         protected DebuggedObject(object spiritMainWindow, DependencyProperty activeDocumentProperty)
         {
@@ -203,6 +224,9 @@ public partial class WorksheetControlDebugger
 
     private sealed partial class WorksheetControlUI
     {
+        private Window _win;
+        private Grid _grid;
+
         private readonly int _propertyNameEnumCount = global::System.Enum.GetNames(typeof(PropertyName)).Count();
         private readonly int _coordinateSystemNameEnumCount = global::System.Enum.GetNames(typeof(CoordinateSystemName)).Count();
 
@@ -586,6 +610,10 @@ public partial class WorksheetControlDebugger
 
     private sealed partial class VisibleObjects
     {
+        private readonly StatusBar _statusBar;
+        private TextBlock _indicationTextBlock;
+        private StatusBarItem _indicationStatusBarItem;
+
         private string _textPages = string.Empty;
         private string _textVisiblePages = string.Empty;
 
@@ -1228,6 +1256,9 @@ public partial class WorksheetControlDebugger
 
         private partial class IndicationVisibilityAdorner
         {
+            private readonly bool _toBeClipped;
+            private UIElement _child;
+
             public IndicationVisibilityAdorner(
                 global::System.Windows.UIElement adornedElement,
                 global::System.Windows.Controls.ScrollViewer scrollViewerInst,

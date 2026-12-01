@@ -17,8 +17,15 @@ namespace Quire.Controls.Worksheet;
 
 public partial class RegionPersistentData
 {
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Pattern matching stores the isinst result in a local; Mathcad uses dup before brtrue.s")]
-    public virtual object Accept(IVisitor visitor) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public virtual object Accept(global::Quire.IVisitor visitor)
+    {
+        IVisitorFuncOfRegionPersistentData visitorFunc = visitor as IVisitorFuncOfRegionPersistentData;
+        if (visitorFunc == null)
+        {
+            throw new global::System.ArgumentException("Unknown visitor type to RegionPersistentData");
+        }
+        return visitorFunc.Visit(this);
+    }
 
     public RegionPersistentData(UIElement element)
     {

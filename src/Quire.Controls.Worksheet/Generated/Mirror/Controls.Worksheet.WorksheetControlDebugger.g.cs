@@ -11,38 +11,10 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlDebugger, Ptc.Controls.Worksheet")]
 public partial class WorksheetControlDebugger : global::Quire.Controls.Worksheet.IWorksheetControlDebugger
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.Controls.Worksheet.WorksheetControlDebugger _instance;
-    [global::Quire.Mirror.MirrorStub]
-    public const string VisibleObjectsCommand = "Visible Objects Debugging Command";
-    [global::Quire.Mirror.MirrorStub]
-    public const string WorksheetControlUICommand = "WorksheetControl UI Debugging Command";
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Worksheet.WorksheetControlDebugger.WorksheetControlUI _worksheetControlUI;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Controls.Worksheet.WorksheetControlDebugger.VisibleObjects _visibleObjects;
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlDebugger+DebuggedObject, Ptc.Controls.Worksheet")]
     private abstract partial class DebuggedObject : global::System.IDisposable
     {
-        [global::Quire.Mirror.MirrorStub]
-        private bool _isDebuggingEnabled;
-        [global::Quire.Mirror.MirrorStub]
-        protected global::Quire.Controls.Worksheet.WorksheetControl WorksheetControlInst;
-        [global::Quire.Mirror.MirrorStub]
-        protected global::Quire.Controls.Worksheet.WorksheetViewModel WorksheetViewModelInst;
-        [global::Quire.Mirror.MirrorStub]
-        protected global::System.Windows.Controls.ScrollViewer ScrollViewerInst;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.DependencyProperty _activeDocumentProperty;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.DependencyObject _spiritMainWindowDependencyObject;
-        [global::Quire.Mirror.MirrorStub]
-        protected abstract void DestructUI();
-        [global::Quire.Mirror.MirrorStub]
-        protected abstract void SubscribeEvents();
-        [global::Quire.Mirror.MirrorStub]
-        protected abstract void UnSubscribeEvents();
 
         [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlDebugger+DebuggedObject+CloseInstance, Ptc.Controls.Worksheet")]
         public delegate void CloseInstance();
@@ -51,10 +23,6 @@ public partial class WorksheetControlDebugger : global::Quire.Controls.Worksheet
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlDebugger+WorksheetControlUI, Ptc.Controls.Worksheet")]
     private sealed partial class WorksheetControlUI : global::Quire.Controls.Worksheet.WorksheetControlDebugger.DebuggedObject
     {
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.Window _win;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.Controls.Grid _grid;
         [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlDebugger+WorksheetControlUI+PropertyName, Ptc.Controls.Worksheet")]
         private enum PropertyName
         {
@@ -117,20 +85,10 @@ public partial class WorksheetControlDebugger : global::Quire.Controls.Worksheet
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlDebugger+VisibleObjects, Ptc.Controls.Worksheet")]
     private sealed partial class VisibleObjects : global::Quire.Controls.Worksheet.WorksheetControlDebugger.DebuggedObject
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Windows.Controls.Primitives.StatusBar _statusBar;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.Controls.TextBlock _indicationTextBlock;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.Controls.Primitives.StatusBarItem _indicationStatusBarItem;
 
         [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetControlDebugger+VisibleObjects+IndicationVisibilityAdorner, Ptc.Controls.Worksheet")]
         private partial class IndicationVisibilityAdorner : global::System.Windows.Documents.Adorner
         {
-            [global::Quire.Mirror.MirrorStub]
-            private readonly bool _toBeClipped;
-            [global::Quire.Mirror.MirrorStub]
-            private global::System.Windows.UIElement _child;
         }
     }
 }

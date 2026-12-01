@@ -14,9 +14,5 @@ public partial class TemplatedTextBox : global::System.Windows.Controls.TextBox,
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.TemplatedTextBox+PropertyNames, Ptc.Controls.Worksheet")]
     public static partial class PropertyNames
     {
-        [global::Quire.Mirror.MirrorStub]
-        public const string VerticalAlignmentOffsetPropertyName = "VerticalAlignmentOffset";
-        [global::Quire.Mirror.MirrorStub]
-        public const string TemplateFormatPropertyName = "TemplateFormat";
     }
 }

@@ -21,6 +21,12 @@ namespace Quire.Controls.Worksheet;
 
 public partial class TemplatedTextBox
 {
+    public static partial class PropertyNames
+    {
+        public const string VerticalAlignmentOffsetPropertyName = "VerticalAlignmentOffset";
+        public const string TemplateFormatPropertyName = "TemplateFormat";
+    }
+
     private double? _baseline;
 
     private const int TemplateTextBoxMinWidth = 20;

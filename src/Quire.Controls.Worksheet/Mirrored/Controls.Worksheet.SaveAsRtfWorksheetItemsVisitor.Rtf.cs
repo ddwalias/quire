@@ -11,6 +11,8 @@ namespace Quire.Controls.Worksheet;
 
 public partial class SaveAsRtfWorksheetItemsVisitor
 {
+    private readonly string _fileName;
+
     public SaveAsRtfWorksheetItemsVisitor(string fileName, RtfItemWrapperHelper helper)
         : base(helper)
     {

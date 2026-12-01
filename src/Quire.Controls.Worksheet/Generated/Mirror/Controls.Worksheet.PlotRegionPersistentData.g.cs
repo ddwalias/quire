@@ -11,6 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.PlotRegionPersistentData, Ptc.Controls.Worksheet")]
 public partial class PlotRegionPersistentData : global::Quire.Controls.Worksheet.RegionPersistentData
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override object Accept(global::Quire.IVisitor visitor) => base.Accept(visitor);
 }

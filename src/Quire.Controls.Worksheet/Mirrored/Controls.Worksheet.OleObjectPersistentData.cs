@@ -8,6 +8,16 @@ namespace Quire.Controls.Worksheet;
 
 public partial class OleObjectPersistentData : RegionPersistentData
 {
+    public override object Accept(global::Quire.IVisitor visitor)
+    {
+        IVisitorFuncOfRegionPersistentData visitorFunc = visitor as IVisitorFuncOfRegionPersistentData;
+        if (visitorFunc == null)
+        {
+            throw new global::System.ArgumentException("Unknown visitor type to OleObjectPersistentData");
+        }
+        return visitorFunc.Visit(this);
+    }
+
     public OleObjectPersistentData(OleObjectControl oleObject)
         : base(oleObject)
     {

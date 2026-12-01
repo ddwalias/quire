@@ -11,6 +11,8 @@ namespace Quire.Controls.Worksheet;
 
 public partial class MultiWorksheetItemCopyVisitor
 {
+    private readonly DataObject _dataObject;
+
     public MultiWorksheetItemCopyVisitor(DataObject dataObject, RtfItemWrapperHelper helper, bool copyAsImage)
         : base(helper)
     {

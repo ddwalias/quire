@@ -11,6 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.MultiWorksheetItemCopyVisitor, Ptc.Controls.Worksheet")]
 public partial class MultiWorksheetItemCopyVisitor : global::Quire.Controls.Worksheet.MultiWorksheetItemRtfCopyVisitorBase
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Windows.DataObject _dataObject;
 }

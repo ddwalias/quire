@@ -240,7 +240,35 @@ partial class WorksheetModel
         }
     }
     private global::Quire.Controls.CalculationOptions _docCalculationOptions;
-    public global::Quire.Controls.CalculationOptions DocCalculationOptions { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::Quire.Controls.CalculationOptions DocCalculationOptions
+    {
+        get => _docCalculationOptions;
+        set
+        {
+            if (_docCalculationOptions == value)
+            {
+                return;
+            }
+            if (_docCalculationOptions != null)
+            {
+                _docCalculationOptions.CalculationOptionChanged -= FireCalculationOptionUpdated;
+                _docCalculationOptions.BinOctHexModeOptionChanged -= FireBinOctHexModeOptionUpdated;
+            }
+            _docCalculationOptions = value;
+            _docCalculationOptions.CalculationOptionChanged += FireCalculationOptionUpdated;
+            FireCalculationOptionUpdated("strict_comparisons", _docCalculationOptions.StrictComparisions);
+            FireCalculationOptionUpdated("strings_indexed_from_origin", _docCalculationOptions.StringsIndexedFromOrigin);
+            FireCalculationOptionUpdated("strict_singularity_checking", _docCalculationOptions.StrictSingularityChecking);
+            FireCalculationOptionUpdated("units_and_constants_in_symbolics", _docCalculationOptions.UnitsAndConstantsInSymbolics);
+            FireCalculationOptionUpdated("number_of_threads", _docCalculationOptions.NumberOfWorkerThreads);
+            FireCalculationOptionUpdated("restricted_mode", _docCalculationOptions.RestrictedMode);
+            FireCalculationOptionUpdated("symbolic_result_maximum_size", _docCalculationOptions.SymbolicResultMaximumSize);
+            FireBinOctHexModeOptionUpdated("bin_oct_hex_mode", _docCalculationOptions.BinOctHexMode);
+            _docCalculationOptions.BinOctHexModeOptionChanged += FireBinOctHexModeOptionUpdated;
+            IsAutoCalcOn = _docCalculationOptions.IsAutoCalcOn;
+            IsCalculationsEnabled = true;
+        }
+    }
     private void FireBinOctHexModeOptionUpdated(string binOctHexMode, object value)
     {
         global::Quire.EquationEditor.Tree.DefaultDescriptorTable.Default["NUMERIC"].BinOctHexModeOn = (bool)value;
@@ -250,7 +278,30 @@ partial class WorksheetModel
         CalculationOptionUpdated?.Invoke(name, value);
     }
     private global::Quire.Controls.CalculationVariables _docCalculationVariables;
-    public global::Quire.Controls.CalculationVariables DocCalculationVariables { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::Quire.Controls.CalculationVariables DocCalculationVariables
+    {
+        get => _docCalculationVariables;
+        set
+        {
+            if (_docCalculationVariables == value)
+            {
+                return;
+            }
+            if (_docCalculationVariables != null)
+            {
+                _docCalculationVariables.CalculationVariableChanged -= FireSystemVariableUpdated;
+            }
+            _docCalculationVariables = value;
+            _docCalculationVariables.CalculationVariableChanged += FireSystemVariableUpdated;
+            FireSystemVariableUpdated("mc_TOL", _docCalculationVariables.Tol);
+            FireSystemVariableUpdated("mc_CTOL", _docCalculationVariables.CTol);
+            FireSystemVariableUpdated("mc_ORIGIN", _docCalculationVariables.IndexOrigin);
+            FireSystemVariableUpdated("mc_PRNCOLWIDTH", _docCalculationVariables.PRNColWidth);
+            FireSystemVariableUpdated("mc_PRNPRECISION", _docCalculationVariables.PRNPrecision);
+            FireSystemVariableUpdated("mc_CWD", global::Quire.Controls.CalculationVariables.EscapeDirectory(_docCalculationVariables.CurrentWorkingDirectory));
+            FireSystemVariableUpdated("rand_seed", _docCalculationVariables.RandSeed);
+        }
+    }
     private void FireSystemVariableUpdated(string name, object value)
     {
         if (SystemVariableUpdated != null)
@@ -259,7 +310,19 @@ partial class WorksheetModel
         }
     }
     private global::Quire.Calculation.Core.UnitSystems _defaultUnitSystem;
-    public global::Quire.Calculation.Core.UnitSystems DefaultUnitSystem { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::Quire.Calculation.Core.UnitSystems DefaultUnitSystem
+    {
+        get => _defaultUnitSystem;
+        set
+        {
+            if (_defaultUnitSystem == value && value != global::Quire.Calculation.Core.UnitSystems.Custom)
+            {
+                return;
+            }
+            _defaultUnitSystem = value;
+            HandleUnitSystemUpdated();
+        }
+    }
     private global::Quire.Calculation.Core.UnitSystems _customBaseUnitSystem;
     public global::Quire.Calculation.Core.UnitSystems CustomBaseUnitSystem
     {
@@ -350,7 +413,14 @@ partial class WorksheetModel
                 FireStopAutoCalc();
         }
     }
-    public global::Quire.Controls.Worksheet.SymbolicEngine SymbolicEngine { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::Quire.Controls.Worksheet.SymbolicEngine SymbolicEngine
+    {
+        get
+        {
+            global::System.Enum.TryParse(GetEngineOption("symbolic_engine").ToString(), true, out global::Quire.Controls.Worksheet.SymbolicEngine symbolicEngine);
+            return symbolicEngine;
+        }
+    }
     public void FireRecalculateAll()
     {
         if (RecalculateAllRequested != null)
@@ -419,7 +489,22 @@ partial class WorksheetModel
     public global::Quire.Controls.Core.ITextStylesManager TextStylesManager { get; set; }
     public global::Quire.Wpf.ObservableRangeCollection<global::Quire.Controls.Core.IWorksheetPageBreak> PageBreaks { get; private set; }
     private global::Quire.Controls.Core.IORegions.IIORegionManager _inputOutputRegionManager;
-    public global::Quire.Controls.Core.IORegions.IIORegionManager InputOutputRegionManager { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::Quire.Controls.Core.IORegions.IIORegionManager InputOutputRegionManager
+    {
+        get => _inputOutputRegionManager;
+        set
+        {
+            if (_inputOutputRegionManager != null)
+            {
+                _inputOutputRegionManager.ShadowCalculationsChangedNotifier.CollectionChanged -= HandleShadowCalculatableCollectionChanged;
+            }
+            _inputOutputRegionManager = value;
+            if (_inputOutputRegionManager != null)
+            {
+                _inputOutputRegionManager.ShadowCalculationsChangedNotifier.CollectionChanged += HandleShadowCalculatableCollectionChanged;
+            }
+        }
+    }
     public global::Quire.Controls.Core.BookmarkTags.IBookmarksManager BookmarksManager { get; set; }
     private void HandleShadowCalculatableCollectionChanged(object sender, global::System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
     {
