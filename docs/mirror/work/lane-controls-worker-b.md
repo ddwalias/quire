@@ -108,3 +108,12 @@
 - Exact: `VisualOrder`, `TraceModels`, `GetPlotEquations`. Both trace properties keep the `RangeAxis`/`PrimaryResultAxis` null-check shape; `GetPlotEquations` captures the list in a closure with `Axes.Each`.
 - Release IL: Quire.Controls.Plots PASS (4826 checked, 0 failures) (`.mirror-cache/release-il-c0943362680f/release-il.json`).
 - Remaining PlotControl stubs: 57.
+
+## Batch 14 — PlotControl trace type and axis-title toggle (2 exact, 2 parked)
+
+- Exact: `TraceCanChangeToType`, `ToggleAxisTitleVisibilityExecuted`.
+- Parked (left as placeholder stubs, with evidence):
+  - `TogglePlotLegendVisibilityExecuted`: Mathcad loads the captured display-class local (`ldloc.1`) after computing `firstLegendItem`; Roslyn emits the load before the computation for a captured declaration. No source shape found that gives the Mathcad order.
+  - `ToggleAxisTitleVisibilityCanExecute`: the body with the Mathcad `(… ) ? true : false` branch and the `(uint)(titleType - 1) <= 1u` range test still differs in instruction count (Quire 51, Mathcad 56). The IL diff tool printed no output for this member.
+- Release IL: Quire.Controls.Plots PASS (4833 checked, 0 failures) (`.mirror-cache/release-il-fe9107430f6b/release-il.json`).
+- Remaining PlotControl placeholder stubs: 55 lines containing NotImplemented in the hand-written file (includes parked members).

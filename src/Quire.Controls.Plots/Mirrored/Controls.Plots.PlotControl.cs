@@ -1154,7 +1154,28 @@ public partial class PlotControl
 		}
 	}
 
-    private bool TraceCanChangeToType(global::Quire.Calculation.Core.Trace2DResults.TraceType traceType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool TraceCanChangeToType(global::Quire.Calculation.Core.Trace2DResults.TraceType traceType)
+    {
+        if (PrimaryResultAxis.IsDiscrete)
+        {
+            if (traceType != TraceType.Bars)
+            {
+                return traceType == TraceType.Lines;
+            }
+            return true;
+        }
+        if (traceType != TraceType.Bars && traceType != TraceType.Columns)
+        {
+            return true;
+        }
+        if (SelectedTraces == null)
+        {
+            return true;
+        }
+        IEnumerable<IPlotTrace> source = Traces.Except(SelectedTraces);
+        TraceType typeTofind = ((traceType == TraceType.Bars) ? TraceType.Columns : TraceType.Bars);
+        return source.All(trace => trace.Type != typeTofind);
+    }
 
     private void ToggleAxisScalingExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs args) {
 		DebugTools.DevAssert(ActiveAxis != null, null);
@@ -1173,7 +1194,30 @@ public partial class PlotControl
 		}
 	}
 
-    private void ToggleAxisTitleVisibilityExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ToggleAxisTitleVisibilityExecuted(object sender, ExecutedRoutedEventArgs e)
+    {
+        DebugTools.DevAssert(ActiveAxis != null || ActivePlotItem != null, null);
+        PlotTitle activeAxis = ((ActiveAxis != null) ? ActiveAxis.AxisTitle : (ActivePlotItem as PlotTitle));
+        DebugTools.AssertNotNullDoNotThrow(activeAxis, null);
+        new ToggleAxisTitleVisibilityCommand(activeAxis).Execute();
+        if (activeAxis.ViewModel.ShowTitle)
+        {
+            WpfUtils.ExecuteOnLoad(activeAxis.Title, () =>
+            {
+                activeAxis.Title.Focus();
+                activeAxis.Title.SelectAll();
+            });
+        }
+        else
+        {
+            DelegateFocus();
+        }
+        WpfUtils.ExecuteOnLoad(this, () =>
+        {
+            _plotStrategy.SetMinWidthHeight(this);
+        }, HasWorksheetProperties);
+        RaiseEvent(new RoutedEventArgs(ContentChangedEvent));
+    }
 
     private static void ToggleAxisTitleVisibilityCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
