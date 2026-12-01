@@ -100,8 +100,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+WorksheetCommandThatAffectsPageBreaks, Ptc.Controls.Worksheet")]
     internal partial class WorksheetCommandThatAffectsPageBreaks : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommand, global::Quire.Controls.Worksheet.WorksheetViewModel.IAffectsPagebreaksCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        protected const double CustomEpsilon = 0.0001d;
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+PageBreakCommand, Ptc.Controls.Worksheet")]

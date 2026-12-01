@@ -113,6 +113,8 @@ internal partial class WorksheetViewModel
 
     internal partial class WorksheetCommandThatAffectsPageBreaks
     {
+        protected const double CustomEpsilon = 0.0001d;
+
         public WorksheetCommandThatAffectsPageBreaks(IWorksheetViewModel viewModel, string name)
             : base(viewModel, name)
         {
