@@ -24,13 +24,73 @@ namespace Quire.Controls;
 
 public partial class EquationControl
 {
-    private string _rl = string.Empty;
-    private global::Quire.Calculation.Core.SynchronizationStatus _syncStatus;
-    private readonly List<EquationControlChildCalculatable> _calculatableChildren = new List<EquationControlChildCalculatable>();
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+EquationControlChildCalculatable, Ptc.Controls.EquationControl")]
+    private partial class EquationControlChildCalculatable : global::Quire.Calculation.Core.Support.SimpleCalculatable
+    {
+        private global::Quire.Controls.EquationControl _parent;
+        public EquationControlChildCalculatable(global::Quire.Controls.EquationControl parent) { }
+        public global::Quire.Controls.EquationControl.EquationControlChildCalculatable Clone(global::Quire.Controls.EquationControl newParent)
+        {
+            EquationControlChildCalculatable equationControlChildCalculatable = new EquationControlChildCalculatable(newParent);
+            equationControlChildCalculatable.RlIndex = RlIndex;
+            equationControlChildCalculatable.Rl = Rl;
+            equationControlChildCalculatable.SetSynchronizationStatus(SynchronizationStatus);
+            equationControlChildCalculatable.SetCalculatingStatus(CalculatingStatus);
+            return equationControlChildCalculatable;
+        }
+        public override void SetSynchronizationStatus(global::Quire.Calculation.Core.SynchronizationStatus syncStatus) => base.SetSynchronizationStatus(syncStatus);
+        public override void SetCalculatingStatus(global::Quire.Calculation.Core.CalculatingStatus computingStatus) => base.SetCalculatingStatus(computingStatus);
+        public override void SetResult(global::Quire.Calculation.Core.IResultNode result) => base.SetResult(result);
+        public override void SetError(global::Quire.Calculation.Core.EngineError error) => base.SetError(error);
+        public override void SetIdentifierLabels(global::System.Collections.Generic.IDictionary<global::Quire.Calculation.Core.ResolvedId, string[]> idLabelMap) => base.SetIdentifierLabels(idLabelMap);
+        public override void SetAutoSelectAlgorithm(global::System.Collections.Generic.IDictionary<int, string> autoAlgorithmMap) => base.SetAutoSelectAlgorithm(autoAlgorithmMap);
+    }
+
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+SizeList2String, Ptc.Controls.EquationControl")]
+    internal static partial class SizeList2String
+    {
+        public static string WriteWrappedSizesToString(List<Size> sizeData, int numDecimalPlaces = -1)
+        {
+            Func<Size, Size> doRound = size => numDecimalPlaces < 0 ? size : new Size(Math.Round(size.Width, numDecimalPlaces), Math.Round(size.Height, numDecimalPlaces));
+            return string.Join(", ", sizeData.Select(sizeItem => string.Format("{{{0}}}", doRound(sizeItem))).ToList());
+        }
+        public static global::System.Collections.Generic.List<global::System.Windows.Size> ReadWrappedSizesFromString(string sizesString)
+        {
+            return sizesString.Trim('{', '}').Split(new[] { "}, {" }, StringSplitOptions.RemoveEmptyEntries).Select(Size.Parse).ToList();
+        }
+    }
+
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+PropertyNames, Ptc.Controls.EquationControl")]
+    public static partial class PropertyNames
+    {
+        public const string CurrentNumberFormat = "CurrentNumberFormat";
+        public const string CurrentMatrixFormat = "CurrentMatrixFormat";
+        public const string CurrentIdLabel = "CurrentIdLabel";
+        public const string CurrentDisplayIdLabel = "CurrentDisplayIdLabel";
+        public const string IsCommitted = "IsCommitted";
+    }
+
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+TestHelper, Ptc.Controls.EquationControl")]
+    internal partial class TestHelper
+    {
+    }
+
+    internal partial class TestHelper
+    {
+        public static void SetEquationXmlNode(EquationControl eq, global::System.Xml.XmlNode xmlNode)
+        {
+            eq.EquationXmlNode = xmlNode;
+        }
+        public TestHelper()
+        {
+        }
+    }
+
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> RequestEvaluation;
+
     public event global::System.Func<global::Quire.Calculation.Core.ICalculatable, string, global::Quire.Calculation.Core.IResultNode> GetValueOfIdentifierBefore;
+
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> TreatAsUpToDate;
-    private global::Quire.Calculation.Core.IResultNode _evaluationResult;
 
     public string Rl
     {
@@ -40,7 +100,6 @@ public partial class EquationControl
             {
                 return MathNodeToRlTransformer.Default.SetRlidAndTransform(_model.EquationRoot);
             }
-
             return _rl;
         }
     }
@@ -49,6 +108,7 @@ public partial class EquationControl
     {
         FireRequestEvaluation();
     }
+
     public void SetStatusSynchronized()
     {
         // The IL reads the event field twice (null check, then invoke); "?.Invoke" reads it once.
@@ -58,22 +118,27 @@ public partial class EquationControl
         }
         _calculatableChildren.Each(child => child.SetStatusSynchronized());
     }
+
     public void SetSynchronizationStatus(global::Quire.Calculation.Core.SynchronizationStatus syncStatus)
     {
         _syncStatus = syncStatus;
         UpdateSynchronizationStatus();
     }
+
     public void SetCalculatingStatus(global::Quire.Calculation.Core.CalculatingStatus calculatingStatus)
     {
         UpdateCalculatingStatus(calculatingStatus);
     }
+
     public void SetResult(global::Quire.Calculation.Core.IResultNode result)
     {
     }
+
     public void SetError(global::Quire.Calculation.Core.EngineError error)
     {
         _model.HandleError(error);
     }
+
     public void SetScriptingEngineError(string error)
     {
         _model.HandleScriptingEngineError(error);
@@ -89,18 +154,25 @@ public partial class EquationControl
     {
         _model.SetIdentifierLabels(idLabelMap);
     }
+
     public void SetAutoSelectAlgorithm(global::System.Collections.Generic.IDictionary<int, string> autoAlgorithmMap)
     {
         _model.SetAutoSelectAlgorithm(autoAlgorithmMap);
     }
+
     public void SetRedefinitionWarnings(global::System.Collections.Generic.IList<global::Quire.Calculation.Core.EngineRedefInfo> warnings)
     {
         _model.SetRedefinitionWarnings(warnings);
     }
+
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatableContainer, global::Quire.Calculation.Core.ICalculatable> CalculatableAdded;
+
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> CalculatableRemoved;
+
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> CalculatableMoved;
+
     public IEnumerable<ICalculatable> CalculatableChildren => _calculatableChildren;
+
     private void FireCalculatableAdded(global::Quire.Calculation.Core.ICalculatable calc)
     {
         if (CalculatableAdded != null)
@@ -108,6 +180,7 @@ public partial class EquationControl
             CalculatableAdded(this, calc);
         }
     }
+
     private void FireCalculatableRemoved(global::Quire.Calculation.Core.ICalculatable calc)
     {
         if (CalculatableRemoved != null)
@@ -115,6 +188,7 @@ public partial class EquationControl
             CalculatableRemoved(calc);
         }
     }
+
     private void FireCalculatableMoved(global::Quire.Calculation.Core.ICalculatable calc)
     {
         if (CalculatableMoved != null)
@@ -122,11 +196,17 @@ public partial class EquationControl
             CalculatableMoved(calc);
         }
     }
+
     public SynchronizationStatus SynchronizationStatus => (SynchronizationStatus)GetValue(SynchronizationStatusProperty);
+
     public CalculatingStatus CalculatingStatus => (CalculatingStatus)GetValue(CalculatingStatusProperty);
+
     public bool IsCommitted => !_model.IsExpressionValueModified;
+
     public EngineError Error => _model.CalculationError;
+
     public IResultNode Result => null;
+
     public IList<EngineRedefInfo> EngineWarnings => _model.EngineWarnings;
 
     public int ErrorCount
@@ -137,7 +217,6 @@ public partial class EquationControl
             {
                 return _model.ScriptingError?.ResourceString != null ? 1 : 0;
             }
-
             return 1;
         }
     }
@@ -150,7 +229,6 @@ public partial class EquationControl
             {
                 return _model.CalculationError.ErrorCode;
             }
-
             return "";
         }
     }
@@ -163,7 +241,6 @@ public partial class EquationControl
             {
                 return string.Concat(GetErrorDisplayText(_model.CalculationError), _model.ScriptingError?.ResourceString);
             }
-
             return ErrorCode;
         }
     }
@@ -176,12 +253,12 @@ public partial class EquationControl
             {
                 return _model.ErrorNode.SExpression;
             }
-
             return "";
         }
     }
 
     public bool CanHideFromCalculationContext => true;
+
     public bool HideFromCalculationContext
     {
         get => CalcIsDisabled;
@@ -205,6 +282,7 @@ public partial class EquationControl
             }
         }
     }
+
     private void UpdateSynchronizationStatus()
     {
         SynchronizationStatus synchronizationStatus = SynchronizationStatus.Synchronized;
@@ -215,6 +293,7 @@ public partial class EquationControl
         SetValue(SynchronizationStatusProperty, synchronizationStatus);
         UpdateEngineResult(synchronizationStatus);
     }
+
     private void SetMatrixOrigin(global::Quire.Calculation.Core.RealSimpleResultNode result = default)
     {
         if (result == null)
@@ -229,6 +308,7 @@ public partial class EquationControl
             }
         }
     }
+
     private void UpdateCalculatingStatus(global::Quire.Calculation.Core.CalculatingStatus calculatingStatus)
     {
         if (_calculatableChildren.Any(child => child.CalculatingStatus == CalculatingStatus.Calculating))
@@ -250,7 +330,6 @@ public partial class EquationControl
         {
             return;
         }
-
         var engineResult = EngineResult;
         EngineResult = new EngineResult(engineResult, result);
     }
@@ -262,7 +341,6 @@ public partial class EquationControl
         {
             clone = error.Clone();
         }
-
         var engineResult = EngineResult;
         EngineResult = new EngineResult(engineResult, clone);
     }
@@ -326,13 +404,13 @@ public partial class EquationControl
         }
         return updatesNeeded;
     }
+
     public IDataExchangeModel DataExchangeModel => _model.DataExchangeModel;
+
     public int? ComponentHandle { get; set; }
-    public int ComponentCookieMultiThreaded { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    internal readonly global::Quire.EquationEditor.IMathNodeToVisualNodeMap _map;
-    internal readonly global::Quire.EquationEditor.IEquationModel _model;
-    private const string FirstPropertyForXamlSerializationPropertyName = "FirstPropertyForXamlSerialization";
-    internal readonly global::Quire.Controls.Internal.VisualMathRegionNode _view;
+
+    public int ComponentCookieMultiThreaded { get; }
+
     public int IncrementComponentCookieMultiThreaded(bool isAutoCalc = false)
     {
         if (ComponentHandle.HasValue && DataExchangeModel is IDataExchangeScriptingModel dataExchangeScriptingModel)
@@ -341,10 +419,8 @@ public partial class EquationControl
         }
         return 0;
     }
+
     public event global::Quire.Delegate1<global::Quire.Controls.Core.IEquationControl> ChangeToTextBox;
-    private bool _isSymbolicEvalKeywordsShown = true;
-    public const double RecommendedSymbolicResultsWidthInInches = 5d;
-    public static readonly double RecommendedSymbolicResultsWidth;
 
     public static bool WasSuspendedRegenerate
     {
@@ -377,7 +453,6 @@ public partial class EquationControl
         {
             return;
         }
-
         DeserializeMathFormat = MathFormatForPaste.Instance.DocumentMathFormat;
         DeserializeLabeledIdFormat = MathFormatForPaste.Instance.DocumentLabeledIdFormat;
     }
@@ -391,10 +466,12 @@ public partial class EquationControl
     }
 
     public AlgorithmOptions AlgorithmOptions => CurrentNode?.AlgorithmOptions;
+
     public void FireAlgorithmChanged()
     {
         _model.FireAlgorithmChanged();
     }
+
     public bool IsSelected => WhiteboardDependencyProperties.GetIsSelected(this);
 
     public bool InCustomInitialization
@@ -402,6 +479,18 @@ public partial class EquationControl
         get => _model.InCustomInitialization;
         set => _model.InCustomInitialization = value;
     }
+
+    private string _rl = string.Empty;
+
+    private global::Quire.Calculation.Core.SynchronizationStatus _syncStatus;
+
+    private readonly List<EquationControlChildCalculatable> _calculatableChildren = new List<EquationControlChildCalculatable>();
+
+    private global::Quire.Calculation.Core.IResultNode _evaluationResult;
+
+    internal readonly global::Quire.EquationEditor.IMathNodeToVisualNodeMap _map;
+
+    internal readonly global::Quire.EquationEditor.IEquationModel _model;
 
     public bool SubstituteAndCommitInputValue(string sExpr, string valueSExpr, string scalingSExpr)
     {
@@ -422,10 +511,12 @@ public partial class EquationControl
         };
         return CommandBuffer.Execute(new UndoableCommand("CommitEquationScalarValue", doMethod, undoMethod));
     }
+
     public bool IsSuitableForInputTaggingPrivate()
     {
         return _model.IsSuitableForInputTagging();
     }
+
     public bool IsSuitableForOutputTaggingPrivate()
     {
         if (EquationType != EquationTypes.Evaluation)
@@ -434,15 +525,18 @@ public partial class EquationControl
         }
         return true;
     }
+
     public void ActivateAndScopeIdentifierPrivate(string idSExpr)
     {
         _model.ScopeIdentifier(idSExpr);
         Activate(isActive: true);
     }
+
     public string GetDefinitionSExpression(string idSExpr)
     {
         return _model.GetDefinitionSExpression(idSExpr);
     }
+
     public global::Quire.Undo.UndoableCommand CreateToggleInputCommand(global::System.Action<global::Quire.Controls.Core.IORegions.IInputRegion, bool> toggleInputTag, bool setTag)
     {
         string undoSExpr = EquationSExpression;
@@ -475,6 +569,7 @@ public partial class EquationControl
         };
         return new UndoableCommand("EquationPreSetInput", doMethod, undoMethod, redoMethod);
     }
+
     private void ToggleInput(bool setTag, string sExpr, global::System.Action<global::Quire.Controls.Core.IORegions.IInputRegion, bool> toggleInputTag)
     {
         if (!setTag)
@@ -503,75 +598,39 @@ public partial class EquationControl
             {
                 return indicatorColumn.ActualWidth;
             }
-
             return 0.0;
         }
     }
 
-    private readonly global::Quire.DelegateFunction1<string, global::Quire.Calculation.Core.EngineError> GetErrorDisplayText;
+    private bool _isSymbolicEvalKeywordsShown = true;
+
     public event Action<IWhiteboardItem, Direction> RequestRemove = delegate { };
+
     public event global::System.Action RootNodeChanged;
+
     public event global::System.Action MeasureOverideCompleted;
+
     public event Action<IWhiteboardItem> OnGotFocusEvent = delegate { };
+
     public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnLostFocusEvent;
+
     public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+
     public event global::System.Action<object, global::System.Windows.RoutedEventArgs> OnAdornedElementReady;
+
     public event global::System.Windows.RoutedEventHandler Changed
     {
         add => AddHandler(ChangedEvent, value);
         remove => RemoveHandler(ChangedEvent, value);
     }
 
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+EquationControlChildCalculatable, Ptc.Controls.EquationControl")]
-    private partial class EquationControlChildCalculatable : global::Quire.Calculation.Core.Support.SimpleCalculatable
-    {
-        private global::Quire.Controls.EquationControl _parent;
-        public EquationControlChildCalculatable(global::Quire.Controls.EquationControl parent) { }
-        public global::Quire.Controls.EquationControl.EquationControlChildCalculatable Clone(global::Quire.Controls.EquationControl newParent)
-        {
-            EquationControlChildCalculatable equationControlChildCalculatable = new EquationControlChildCalculatable(newParent);
-            equationControlChildCalculatable.RlIndex = RlIndex;
-            equationControlChildCalculatable.Rl = Rl;
-            equationControlChildCalculatable.SetSynchronizationStatus(SynchronizationStatus);
-            equationControlChildCalculatable.SetCalculatingStatus(CalculatingStatus);
-            return equationControlChildCalculatable;
-        }
-        public override void SetSynchronizationStatus(global::Quire.Calculation.Core.SynchronizationStatus syncStatus) => base.SetSynchronizationStatus(syncStatus);
-        public override void SetCalculatingStatus(global::Quire.Calculation.Core.CalculatingStatus computingStatus) => base.SetCalculatingStatus(computingStatus);
-        public override void SetResult(global::Quire.Calculation.Core.IResultNode result) => base.SetResult(result);
-        public override void SetError(global::Quire.Calculation.Core.EngineError error) => base.SetError(error);
-        public override void SetIdentifierLabels(global::System.Collections.Generic.IDictionary<global::Quire.Calculation.Core.ResolvedId, string[]> idLabelMap) => base.SetIdentifierLabels(idLabelMap);
-        public override void SetAutoSelectAlgorithm(global::System.Collections.Generic.IDictionary<int, string> autoAlgorithmMap) => base.SetAutoSelectAlgorithm(autoAlgorithmMap);
-    }
+    private const string FirstPropertyForXamlSerializationPropertyName = "FirstPropertyForXamlSerialization";
 
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+SizeList2String, Ptc.Controls.EquationControl")]
-    internal static partial class SizeList2String
-    {
-        public static string WriteWrappedSizesToString(List<Size> sizeData, int numDecimalPlaces = -1)
-        {
-            Func<Size, Size> doRound = size => numDecimalPlaces < 0 ? size : new Size(Math.Round(size.Width, numDecimalPlaces), Math.Round(size.Height, numDecimalPlaces));
-            return string.Join(", ", sizeData.Select(sizeItem => string.Format("{{{0}}}", doRound(sizeItem))).ToList());
-        }
-        public static global::System.Collections.Generic.List<global::System.Windows.Size> ReadWrappedSizesFromString(string sizesString)
-        {
-            return sizesString.Trim('{', '}').Split(new[] { "}, {" }, StringSplitOptions.RemoveEmptyEntries).Select(Size.Parse).ToList();
-        }
-    }
+    internal readonly global::Quire.Controls.Internal.VisualMathRegionNode _view;
 
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+PropertyNames, Ptc.Controls.EquationControl")]
-    public static partial class PropertyNames
-    {
-        public const string CurrentNumberFormat = "CurrentNumberFormat";
-        public const string CurrentMatrixFormat = "CurrentMatrixFormat";
-        public const string CurrentIdLabel = "CurrentIdLabel";
-        public const string CurrentDisplayIdLabel = "CurrentDisplayIdLabel";
-        public const string IsCommitted = "IsCommitted";
-    }
+    public const double RecommendedSymbolicResultsWidthInInches = 5d;
 
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.EquationControl+TestHelper, Ptc.Controls.EquationControl")]
-    internal partial class TestHelper
-    {
-    }
+    public static readonly double RecommendedSymbolicResultsWidth;
 
     internal EquationControl(IEquationModel model)
     {
@@ -617,29 +676,34 @@ public partial class EquationControl
         SetupInputGestures();
     }
 
-    public static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
     private void SetupInputGestures()
     {
         InputBindings.Add(new global::System.Windows.Input.KeyBinding(global::System.Windows.Documents.EditingCommands.MoveDownByPage, global::Quire.Wpf.Gestures.PageDown));
         InputBindings.Add(new global::System.Windows.Input.KeyBinding(global::System.Windows.Documents.EditingCommands.MoveUpByPage, global::Quire.Wpf.Gestures.PageUp));
     }
+
     protected override void OnContextMenuClosing(global::System.Windows.Controls.ContextMenuEventArgs e) => base.OnContextMenuClosing(e);
+
     private void SetContextMenu(string contextMenuKey)
     {
         ContextMenu = (ContextMenu)FindResource(contextMenuKey);
         ContextMenu.DataContext = this;
     }
+
     protected override void OnContextMenuOpening(global::System.Windows.Controls.ContextMenuEventArgs e) => base.OnContextMenuOpening(e);
+
     private void HandleRequestChangeToTextBox()
     {
         ChangeToTextBox?.Invoke(this);
     }
+
     public bool IsChangeToTextBoxReady()
     {
         return ChangeToTextBox != null;
     }
+
     public bool IsWithinSolveBlock { get; set; }
-    private global::Quire.Controls.Core.MatrixFormat _currentMatrixFormat;
+
     private void ActivateEquationForComboBoxNode(object sender, global::System.Windows.RoutedEventArgs e)
     {
         if (e.Source is global::Quire.EquationEditor.View.IVisualInputControlNode visual)
@@ -660,11 +724,13 @@ public partial class EquationControl
             DebugTools.FailAssertion(e.Source?.GetType().Name);
         }
     }
+
     private void OnViewDeActivated()
     {
         AnimateHide();
         UpdateLhsVisibleOnView();
     }
+
     private void OnViewOnActivated(bool skipAnimation = false)
     {
         if (!skipAnimation)
@@ -674,6 +740,7 @@ public partial class EquationControl
         UpdateLhsVisibleOnView();
         OnGotFocusEvent(this);
     }
+
     private void HandleRequestToAllowContextMenu(bool allow)
     {
         if (allow)
@@ -685,6 +752,7 @@ public partial class EquationControl
             AttachedProperties.ClearHandlesContextMenu(this);
         }
     }
+
     private void HandleRequestNavigateOutOfInputControlNode(object sender, global::Quire.Wpf.CustomRoutedEventArgs<global::System.Windows.Input.RoutedUICommand> args)
     {
         global::System.Windows.Input.RoutedCommand parameter = args.Parameter;
@@ -694,6 +762,7 @@ public partial class EquationControl
             parameter.Execute(null, this);
         }
     }
+
     private void FireMeasureOverideCompleted()
     {
         if (MeasureOverideCompleted != null)
@@ -701,11 +770,13 @@ public partial class EquationControl
             MeasureOverideCompleted();
         }
     }
+
     private void OnRootNodeChanged()
     {
         ExecuteOnRootLoaded(OnRootLoaded);
         FireRootNodeChanged();
     }
+
     private void FireRootNodeChanged()
     {
         if (RootNodeChanged != null)
@@ -713,11 +784,14 @@ public partial class EquationControl
             RootNodeChanged();
         }
     }
+
     object global::System.ICloneable.Clone()
     {
         return Clone();
     }
+
     public global::Quire.Controls.EquationControl Clone() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private void OnTraversedFocusEvent(object sender, global::Quire.Wpf.CustomRoutedEventArgs<global::System.Windows.Input.FocusNavigationDirection> args)
     {
         if ((int)args.Parameter == 0)
@@ -729,6 +803,7 @@ public partial class EquationControl
             NavigateRegionEnd();
         }
     }
+
     private void HandleExpressionValueChanged(global::Quire.Controls.Core.IEquationControl equation)
     {
         if (EquationType == EquationTypes.Evaluation || EquationType == EquationTypes.DefinitionToEvaluatedResult)
@@ -741,6 +816,7 @@ public partial class EquationControl
         }
         FirePropertyChanged(new global::System.ComponentModel.PropertyChangedEventArgs("IsCommitted"));
     }
+
     public EquationControl() : this((Quire.EquationEditor.IEquationModel)null) { }
 
     public EquationControl(string sExpression) : this()
@@ -778,7 +854,9 @@ public partial class EquationControl
         }
         return null;
     }
+
     public double TextBaselineY => _view.TextBaselineY;
+
     public bool AtLeftEdge => _model.AtLeftEdge();
 
     public double ActiveElementOpacity
@@ -793,7 +871,6 @@ public partial class EquationControl
         {
             return;
         }
-
         if (OnAdornedElementReady != null)
         {
             OnAdornedElementReady(this, null);
@@ -809,7 +886,6 @@ public partial class EquationControl
             {
                 return WpfUtils.GetVisualParent(view) != null;
             }
-
             return false;
         }
     }
@@ -835,8 +911,7 @@ public partial class EquationControl
     }
 
     private bool IsResizingMatrix { get; set; }
-    private global::System.Nullable<global::Quire.Controls.Core.IdLabels> _currentIdLabel;
-    private global::System.Nullable<global::Quire.Controls.Core.IdLabels> _currentDisplayIdLabel;
+
     public void StartResizingMatrix(global::Quire.EquationEditor.View.IVisualMatrixNode visualMatrix)
     {
         IsResizingMatrix = true;
@@ -851,6 +926,7 @@ public partial class EquationControl
             CreateTemporaryResultMatrixFormat();
         }
     }
+
     public void StopResizingMatrix()
     {
         IsResizingMatrix = false;
@@ -878,7 +954,6 @@ public partial class EquationControl
             {
                 _currentIdLabel = null;
             }
-
             FirePropertyChanged(new System.ComponentModel.PropertyChangedEventArgs("CurrentIdLabel"));
         }
     }
@@ -893,14 +968,24 @@ public partial class EquationControl
             {
                 _currentDisplayIdLabel = null;
             }
-
             FirePropertyChanged(new System.ComponentModel.PropertyChangedEventArgs("CurrentDisplayIdLabel"));
         }
     }
 
     public double VerticalAlignmentOffset => -TextBaselineOffset;
+
     public bool IsEmpty => _model.IsEmpty;
+
     private event global::System.Action<global::Quire.Controls.Core.FocusChangeLevel> _postActivated;
+
+    private readonly global::Quire.DelegateFunction1<string, global::Quire.Calculation.Core.EngineError> GetErrorDisplayText;
+
+    public static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
+
+    private global::Quire.Controls.Core.MatrixFormat _currentMatrixFormat;
+
+    private global::System.Nullable<global::Quire.Controls.Core.IdLabels> _currentIdLabel;
+
     public void Activate(bool isActive)
     {
         if (isActive)
@@ -937,6 +1022,7 @@ public partial class EquationControl
             }
         }
     }
+
     public global::System.Nullable<global::System.Windows.Vector> NavigateIntoItem(global::Quire.Direction direction)
     {
         Activate(isActive: true);
@@ -953,6 +1039,7 @@ public partial class EquationControl
         }
         return null;
     }
+
     public void SimulateMouseClick(global::System.Windows.Point location, int numberOfClicks)
     {
         Activate(isActive: true);
@@ -961,16 +1048,19 @@ public partial class EquationControl
             _view.SimulateMouseClick(location, numberOfClicks);
         });
     }
+
     public bool CanNavigate(global::Quire.Direction direction)
     {
         return _model.CanNavigate(direction);
     }
+
     public bool CanReturn()
     {
         bool canPerform = false;
         _model.CanPerformLinearNaryOperations(ref canPerform);
         return canPerform;
     }
+
     public bool CanTraverse(global::System.Windows.Input.FocusNavigationDirection direction)
     {
         bool canTraverse = false;
@@ -992,7 +1082,9 @@ public partial class EquationControl
     }
 
     public bool IsScriptableControl => _model.IsScriptableControl;
+
     protected override void OnGotFocus(global::System.Windows.RoutedEventArgs e) => base.OnGotFocus(e);
+
     private void FocusViewAndUpdateNavigatorStateIfNeeded()
     {
         bool navigatorStateWasChanged = false;
@@ -1004,12 +1096,12 @@ public partial class EquationControl
             _model.FireNavigatorStateChanged();
         }
         _postActivated?.Invoke(FocusChangeLevel.Keyboard);
-
         void OnNavigatorStateChangedMarkStateChanged(NavigatorStateChangeEventArgs _)
         {
             navigatorStateWasChanged = true;
         }
     }
+
     private void ViewOnIsVisibleChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs e)
     {
         if (DebugTools.DevAssert(_view.IsVisible, null).Passed)
@@ -1018,8 +1110,11 @@ public partial class EquationControl
             FocusViewAndUpdateNavigatorStateIfNeeded();
         }
     }
+
     protected override void OnGotKeyboardFocus(global::System.Windows.Input.KeyboardFocusChangedEventArgs e) => base.OnGotKeyboardFocus(e);
+
     protected override void OnKeyDown(global::System.Windows.Input.KeyEventArgs e) => base.OnKeyDown(e);
+
     public global::System.Windows.Point GetImeWindowPosition()
     {
         global::System.Windows.Point position = new global::System.Windows.Point(0.0, 0.0);
@@ -1056,7 +1151,9 @@ public partial class EquationControl
         }
         return position;
     }
+
     protected override void OnTextInput(global::System.Windows.Input.TextCompositionEventArgs e) => base.OnTextInput(e);
+
     protected void AnimateShow()
     {
         Duration duration = new Duration(new TimeSpan(0, 0, 0, 0, 25));
@@ -1071,6 +1168,7 @@ public partial class EquationControl
         Storyboard.SetTargetProperty(doubleAnimation2, new PropertyPath(ActiveNonNavigatableElementOpacityProperty));
         storyboard.Begin(this);
     }
+
     protected void AnimateHide()
     {
         Duration duration = new Duration(new TimeSpan(0, 0, 0, 0, 25));
@@ -1085,12 +1183,19 @@ public partial class EquationControl
         Storyboard.SetTargetProperty(doubleAnimation2, new PropertyPath(ActiveNonNavigatableElementOpacityProperty));
         storyboard.Begin(this);
     }
+
     internal MathNode CurrentNode => _model.NavigatorState.Current;
+
     public EquationEditModeEnum Mode => _model.Mode;
+
     public override void EndInit() => base.EndInit();
+
     public EngineResult EngineResult { get; set; }
+
     public bool InterceptAndUpdateResult => false;
+
     public bool UseICalculatableToRestoreResult => false;
+
     public void RestoreResult()
     {
         if (EngineResult.IsEmpty())
@@ -1128,9 +1233,13 @@ public partial class EquationControl
         }
         UpdateSynchronizationStatus();
     }
+
     public event global::System.Action<string> SExpressionChanging;
+
     public event global::System.Action<global::Quire.Controls.Core.IEquationControl> ExpressionValueChanged;
+
     public EquationTypes EquationType => _model.EquationType;
+
     public global::System.Windows.Media.ScaleTransform GetTransformBasedOnNumericNodeHeight(double desiredHeight)
     {
         return _view.GetTransformBasedOnNumericNodeHeight(desiredHeight);
@@ -1188,7 +1297,9 @@ public partial class EquationControl
             }
         }
     }
+
     public string EquationSExpressionWithResolvedLabels => _model.EquationSExpressionWithResolvedLabels;
+
     public string RegionType => "equation";
 
     public System.Xml.XmlNode EquationXmlNode
@@ -1219,6 +1330,7 @@ public partial class EquationControl
             }
         }
     }
+
     private void CreateFakeEngineResults()
     {
         global::Quire.Calculation.Core.IResultNode resultNode = null;
@@ -1292,7 +1404,6 @@ public partial class EquationControl
             {
                 return !IsEmbedded;
             }
-
             return false;
         }
     }
@@ -1313,13 +1424,11 @@ public partial class EquationControl
             {
                 return 0.0;
             }
-
             var node = _model.EvaluationRoot;
             while (node[0].DescriptorName == "SYMBOLIC_EVALUATION")
             {
                 node = node[0];
             }
-
             var symbolicNode = node[2];
             var visualNode = _map.AssociateNode(symbolicNode) as VisualMathNode;
             var origin = visualNode.TranslatePoint(new Point(0, 0), _view);
@@ -1336,7 +1445,6 @@ public partial class EquationControl
             {
                 return root.DescriptorName == "SYMBOLIC_EVALUATION" || root[0].DescriptorName == "SYMBOLIC_EVALUATION";
             }
-
             return false;
         }
     }
@@ -1365,6 +1473,7 @@ public partial class EquationControl
             global::Quire.Services.AppServiceRegistry.GetService<IFrameworkElementFacade>().ExecuteOnLoad(_view.RootNode as global::System.Windows.FrameworkElement, action);
         }
     }
+
     private void ExecuteOnRootSizeChanged(global::System.Action action)
     {
         if (_view.RootNode is FrameworkElement frameworkElement)
@@ -1375,7 +1484,7 @@ public partial class EquationControl
             };
         }
     }
-    public static global::System.Windows.RoutedEvent ChangedEvent;
+
     public void SetRegionXmlNode(global::System.Xml.XmlNode value)
     {
         bool flag = false;
@@ -1395,6 +1504,7 @@ public partial class EquationControl
             CreateFakeEngineResults();
         }
     }
+
     public global::System.Xml.XmlNode GetRegionXmlNode()
     {
         DebugTools.DevAssert(_isForEngineCalculation, null);
@@ -1423,6 +1533,7 @@ public partial class EquationControl
         }
         return xmlElement;
     }
+
     public global::System.Collections.Generic.IList<global::Quire.Serialization.IRegionPersistentData> SetRegionPersistentData(global::Quire.Serialization.IDeS11NProvider d11NProvider, object data)
     {
         if (data is global::Quire.PersistentDataObjects.mathType mathType2)
@@ -1467,6 +1578,7 @@ public partial class EquationControl
         }
         throw new ArgumentException("should be of mathType");
     }
+
     public object GetRegionPersistentData(global::Quire.Serialization.IS11NProvider s11NProvider)
     {
         int num = global::Quire.Calculation.Core.ResultManager.Instance.CreateResultRefId(this);
@@ -1490,7 +1602,9 @@ public partial class EquationControl
         mathType2.symbolicEvalKeywordsVisibilityState = SymbolicEvalKeywordsVisibilityState;
         return mathType2;
     }
+
     public string TypeoverSExpression => _model.TypeoverSExpression;
+
     public string[] History
     {
         get
@@ -1499,10 +1613,12 @@ public partial class EquationControl
             return history.ToArray();
         }
     }
+
     public int GetRegionHistoryCount()
     {
         return History.Length;
     }
+
     public void Restore(int historyIndex)
     {
         _model.RestoreFromHistory(historyIndex);
@@ -1516,7 +1632,6 @@ public partial class EquationControl
             {
                 return _model.NavigatorState.Current.Label;
             }
-
             return null;
         }
     }
@@ -1537,7 +1652,6 @@ public partial class EquationControl
             {
                 return _view.TextBaselineY;
             }
-
             // Release IL builds the point in a local before the call; a plain new Point(...) argument does not match.
             Point point;
             return _view.TransformToVisual(this).Transform(point = new Point(0, _view.TextBaselineY)).Y;
@@ -1548,26 +1662,31 @@ public partial class EquationControl
     {
         EditNodeOnCaretSide(label, global::Quire.Direction.Indeterminate);
     }
+
     public void EditNode(string label, int caretPosition)
     {
         MathNode node = _model.Root.FindDescendant(label);
         _model.EditNode(node, caretPosition);
     }
+
     public void EditNodeOnCaretSide(string label, global::Quire.Direction caretSide)
     {
         MathNode node = _model.Root.FindDescendant(label);
         _model.EditNode(node, caretSide, Direction.Indeterminate);
     }
+
     public void EditNodeOnNodeSide(string label, global::Quire.Direction nodeSide)
     {
         MathNode node = _model.Root.FindDescendant(label);
         _model.EditNode(node, Direction.Indeterminate, nodeSide);
     }
+
     public void ScopeTo(string label, global::Quire.Direction direction)
     {
         MathNode node = _model.Root.FindDescendant(label);
         _model.SelectTo(node, Direction.Indeterminate, direction);
     }
+
     public void ScopeLhs()
     {
         MathNode mathNode = _model.Root?.Children?[0]?.Children?[0];
@@ -1576,28 +1695,51 @@ public partial class EquationControl
             _model.SelectTo(mathNode, Direction.Indeterminate, Direction.Left);
         }
     }
+
     public void Cut() => _view.FireCut();
+
     public void Copy() => _view.FireCopy();
+
     public void Paste() => _view.FirePaste();
+
     public void Backspace() => _view.FireDeleteLeft();
+
     public void Delete() => _view.FireDeleteRight();
+
     public void ContractScope() => _view.FireContractScope();
+
     public void ExpandScope() => _view.FireExpandScope();
+
     public void ExpandScopeLeft() => _view.FireScopeLeft();
+
     public void ExpandScopeRight() => _view.FireScopeRight();
+
     public void ExitGroupOnRight() => _view.FireExitGroupRight();
+
     public void FullyExpandScope() => _view.FireFullyExpandScope();
+
     public void FullyContractScope() => _view.FireFullyContractScope();
+
     public void TransformCharacter() => _view.FireGreek();
+
     public void NavigateLeft() => _view.FireMoveLeft();
+
     public void NavigateLeftByTerm() => _view.FireMoveLeftByTerm();
+
     public void NavigateRight() => _view.FireMoveRight();
+
     public void NavigateRightByTerm() => _view.FireMoveRightByTerm();
+
     public void NavigateUp() => _view.FireMoveUp();
+
     public void NavigateDown() => _view.FireMoveDown();
+
     public void NavigateRegionEnd() => _view.FireMoveToRegionEnd();
+
     public void NavigateRegionStart() => _view.FireMoveToRegionStart();
+
     public void Pi() => _view.AutomateKeypress('π');
+
     public void Keypress(string s)
     {
         foreach (char key in s)
@@ -1625,9 +1767,13 @@ public partial class EquationControl
     }
 
     public void ScopeHome() => _view.FireMoveToStart();
+
     public void ScopeEnd() => _view.FireMoveToEnd();
+
     public int CurrentNodeCaretPosition => _model.CurrentModeNavigatorState.CaretPosition.GetValueOrDefault(-1);
+
     public CaretInsertionTypes CurrentNodeCaretInsertionType => _model.CurrentModeNavigatorState.CaretInsertionType;
+
     public string[] HighlightedOperands
     {
         get
@@ -1654,11 +1800,17 @@ public partial class EquationControl
             return sExpressions;
         }
     }
+
     public bool CurrentNodeIsIdentifier => _model.CurrentModeNavigatorState.Current.DescriptorName == "IDENTIFIER";
+
     public bool CurrentNodeIsNumeric => _model.CurrentModeNavigatorState.Current.DescriptorName == "NUMERIC";
+
     public bool IsReadonly => _model.IsReadonly;
+
     public bool IsScoped => _model.Mode == EquationEditModeEnum.Scope;
+
     public bool IsTypeover => _model.Mode == EquationEditModeEnum.Typeover;
+
     public Direction CurrentNodeNodeSide
     {
         get
@@ -1671,6 +1823,7 @@ public partial class EquationControl
             return _model.ScopeSide;
         }
     }
+
     public int CurrentNodeOperatorPartIndex
     {
         get
@@ -1684,6 +1837,7 @@ public partial class EquationControl
             return operatorPartIndex ?? -1;
         }
     }
+
     public Direction CurrentNodeCaretSide
     {
         get
@@ -1696,6 +1850,7 @@ public partial class EquationControl
             return _model.ScopeSide;
         }
     }
+
     public Direction ScopeDirection => _model.ScopeSide;
 
     public string SelectedOperator
@@ -1707,7 +1862,6 @@ public partial class EquationControl
             {
                 current = current.Parent;
             }
-
             return current.OperatorSExpName;
         }
     }
@@ -1732,6 +1886,7 @@ public partial class EquationControl
             return mathNode.SExpression;
         }
     }
+
     public TableCoordinate ActiveMatrixCell
     {
         get
@@ -1750,6 +1905,7 @@ public partial class EquationControl
             return result;
         }
     }
+
     public int MatrixRows
     {
         get
@@ -1762,6 +1918,7 @@ public partial class EquationControl
             return ((MatrixNodeInfo)matrix.NodeInfo).ViewportSize.Rows;
         }
     }
+
     public int MatrixColumns
     {
         get
@@ -1774,6 +1931,7 @@ public partial class EquationControl
             return ((MatrixNodeInfo)matrix.NodeInfo).ViewportSize.Columns;
         }
     }
+
     public void GetResultMatrixHeadingIndices(out string[] rowIndices, out string[] columnIndices)
     {
         global::Quire.EquationEditor.View.IVisualMathNode visualMathNode = null;
@@ -1797,18 +1955,21 @@ public partial class EquationControl
             columnIndices = new string[0];
         }
     }
+
     public void SetResultMatrixSize(int rows, int columns)
     {
         MatrixFormat matrixFormat = _model.ResultMatrixFormat.Clone();
         matrixFormat.Size = new TableSize(rows, columns);
         SetValue(ResultMatrixFormatProperty, matrixFormat);
     }
+
     public void SetResultMatrixOffset(int rows, int columns)
     {
         MatrixFormat matrixFormat = _model.ResultMatrixFormat.Clone();
         matrixFormat.Offset = new TableCoordinate(rows, columns);
         SetValue(ResultMatrixFormatProperty, matrixFormat);
     }
+
     public bool IsResultMatrixFormatIndexVisible()
     {
         global::Quire.EquationEditor.View.IVisualMathNode visualMathNode = null;
@@ -1826,6 +1987,7 @@ public partial class EquationControl
         }
         return false;
     }
+
     public global::System.Windows.Rect GetLabeledScreenInkBounds(string nodeLabel)
     {
         global::System.Windows.Rect result = global::System.Windows.Rect.Empty;
@@ -1874,6 +2036,7 @@ public partial class EquationControl
         _model.ContentChanged -= FireContentChangedEvents;
         _model.VisibleLhsOfDefinitionChanged -= HandleVisibleLhsOfDefinitionChanged;
     }
+
     public void DetachFromModel()
     {
         _view.Dispose();
@@ -1897,6 +2060,8 @@ public partial class EquationControl
         UpdateLhsVisibleOnView();
     }
 
+    private global::System.Nullable<global::Quire.Controls.Core.IdLabels> _currentDisplayIdLabel;
+
     private void HandleWarningOccured()
     {
         UpdateEngineResult(_model.Warnings?.CollectAsList(((RedefinitionWarning parsedWarning, MathNode warningNode) tuple) => tuple.parsedWarning.Original));
@@ -1914,11 +2079,9 @@ public partial class EquationControl
             {
                 CurrentNestedResultMatrixPosition = null;
             }
-
             MathNode commonAncestor = MathNode.Utilities.FindCommonAncestor(arg.State.LeftNode, arg.State.RightNode);
             CurrentMatrixFormat = GetFormatForMatrix(commonAncestor);
         }
-
         BringCurrentNodeIntoView(arg.State.NavState.Current);
     }
 
@@ -1992,7 +2155,6 @@ public partial class EquationControl
                 CurrentDisplayIdLabel = MathNode.Utilities.DisplayIdLabelOfNode(currentNode);
             }
         }
-
         if (!IsResizingMatrix)
         {
             IList<TableCoordinate> nestedPosition = GetNestedPositionForMatrix(arg.NavigatorState.Current);
@@ -2000,10 +2162,8 @@ public partial class EquationControl
             {
                 CurrentNestedResultMatrixPosition = nestedPosition;
             }
-
             CurrentMatrixFormat = GetFormatForMatrix(arg.NavigatorState.Current);
         }
-
         BringCurrentNodeIntoView(arg.NavigatorState.Current);
         CurrentCaretInsertionType = arg.NavigatorState.CaretInsertionType;
         IncreaseEquationWidthIfNessessary(arg.NavigatorState);
@@ -2015,7 +2175,6 @@ public partial class EquationControl
         {
             return;
         }
-
         VisualMathRegionNode view = _view;
         view.Clip = IsShrunk ? new global::System.Windows.Media.RectangleGeometry(new Rect(0.0, 0.0, ViewClippedWidth, _view.DesiredSize.Height)) : null;
         if (!double.IsNaN(Width) && e.WidthChanged)
@@ -2026,7 +2185,9 @@ public partial class EquationControl
             }
         }
     }
+
     protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
+
     private void FixCaretToRightMostPositionAfterClipping()
     {
         global::System.Nullable<double> midY = MidYFromCurrentMathNode(_model.NavigatorState);
@@ -2039,6 +2200,7 @@ public partial class EquationControl
             SimulateMouseClick(new global::System.Windows.Point(ViewClippedWidth - 1.0, (double)midY.Value), 1);
         }
     }
+
     private void NavigateLeftIfNeccessary()
     {
         if (!ContainsSymbolicEvaluation)
@@ -2054,6 +2216,7 @@ public partial class EquationControl
             FixCaretToRightMostPositionAfterClipping();
         }
     }
+
     private void IncreaseEquationWidthIfNessessary(NavigatorState navigatorState)
     {
         Action action = () =>
@@ -2072,6 +2235,7 @@ public partial class EquationControl
         };
         ExecuteOnRootLoaded(action);
     }
+
     private double XFromNavigatorState(global::Quire.EquationEditor.Tree.Navigation.NavigatorState navigatorState)
     {
         MathNode current = navigatorState.Current;
@@ -2085,23 +2249,20 @@ public partial class EquationControl
             {
                 x += characterWidths[i + offset];
             }
-
             return visualMathNode.TranslatePoint(new Point(x, 0.0), _view).X;
         }
-
         if (navigatorState.OperatorPartIndex.HasValue)
         {
             VisualMathNode operatorPart = visualMathNode.NavigatableParts[navigatorState.OperatorPartIndex.Value] as VisualMathNode;
             return operatorPart.TranslatePoint(new Point(operatorPart.ActualWidth, 0.0), _view).X;
         }
-
         if (navigatorState.CaretSide == Direction.Left)
         {
             return visualMathNode.TranslatePoint(new Point(0.0, 0.0), _view).X;
         }
-
         return visualMathNode.TranslatePoint(new Point(visualMathNode.ActualWidth, 0.0), _view).X;
     }
+
     private global::System.Nullable<double> MidYFromCurrentMathNode(global::Quire.EquationEditor.Tree.Navigation.NavigatorState navigatorState)
     {
         global::Quire.EquationEditor.Tree.MathNode current = navigatorState.Current;
@@ -2112,6 +2273,7 @@ public partial class EquationControl
         }
         return null;
     }
+
     private void UpdateWidth(bool widthNotSet)
     {
         if (!IsArrangeValid)
@@ -2160,8 +2322,11 @@ public partial class EquationControl
             Width = double.NaN;
         }
     }
+
     internal double ViewFullWidth => _view.ActualWidth;
+
     internal double ViewClippedWidth => _view.DesiredSize.Width;
+
     private void BringCurrentNodeIntoView(MathNode currentNode)
     {
         if (IsKeyboardFocusWithin)
@@ -2180,6 +2345,7 @@ public partial class EquationControl
             }
         }
     }
+
     private void OnRootLoaded()
     {
         RemoveMatrixResizeAdornerIfNotNeeded();
@@ -2193,7 +2359,9 @@ public partial class EquationControl
             UpdateWidth(widthNotSet);
         });
     }
+
     private void _model_EquationChanged() => RaiseEvent(new RoutedEventArgs(ChangedEvent));
+
     private void RemoveMatrixResizeAdorner()
     {
         if (_matrixResizeAdorner != null)
@@ -2202,6 +2370,7 @@ public partial class EquationControl
             _matrixResizeAdorner = null;
         }
     }
+
     private void RemoveMatrixResizeAdornerIfNotNeeded()
     {
         bool flag = true;
@@ -2219,11 +2388,15 @@ public partial class EquationControl
             RemoveMatrixResizeAdorner();
         }
     }
+
+    public event global::System.Action RequestFocus;
+
+    public static global::System.Windows.RoutedEvent ChangedEvent;
+
     // Placed after BringCurrentNodeIntoView: closure ordinals in Release IL count this field there.
     private global::Quire.Controls.Core.NumberFormat _currentNumberFormat;
-    public event global::System.Action RequestFocus;
+
     private global::System.Windows.Input.CommandBindingCollection _nonEditableCommandBindings;
-    private global::System.Windows.Input.CommandBindingCollection _editableCommandBindings;
 
     private void FocusWhenAble(IEquationModel notUsed)
     {
@@ -2297,14 +2470,18 @@ public partial class EquationControl
     }
 
     public void InsertUnitMonomial(System.Collections.Generic.IEnumerable<Quire.Calculation.Core.Unit> unitMonomial) => _view.FireInsertUnitMonomial(unitMonomial);
+
     public override bool ShouldSerializeContent() => base.ShouldSerializeContent();
+
     protected override bool ShouldSerializeProperty(global::System.Windows.DependencyProperty dp) => base.ShouldSerializeProperty(dp);
+
     internal void SetNavigatorStateFromLabel(string label, global::Quire.Direction caretSide, global::Quire.Direction nodeSide)
     {
         global::Quire.EquationEditor.Tree.MathNode current = _model.Root.FindDescendant(label);
         global::Quire.EquationEditor.Tree.Navigation.NavigatorState navigatorState = new global::Quire.EquationEditor.Tree.Navigation.NavigatorState(current, caretSide, nodeSide);
         _model.NavigatorState = navigatorState;
     }
+
     internal void SetNavigatorStateFromLabel(string label, int caretPosition)
     {
         MathNode current = _model.Root.FindDescendant(label);
@@ -2415,8 +2592,6 @@ public partial class EquationControl
     {
         e.CanExecute = !IOTag.IsIOTagged(this) && _model.CanToggleVisibleLhsOfDefinition();
     }
-    private readonly bool _isForEngineCalculation = true;
-    private global::Quire.Controls.ControlAdorners.MatrixResizeAdorner _matrixResizeAdorner;
 
     private void BindEditingCommands() => CommandBindings.AddRange(EditableCommandBindings);
 
@@ -2434,10 +2609,12 @@ public partial class EquationControl
         ResetAlgorithmOptionIfNeeded();
         FireAlgorithmChanged();
     }
+
     private bool IsAlgorithmSupportOptions()
     {
         return EquationControlConstants.EnabledAlgorithmsForOptions.Contains(Algorithm);
     }
+
     private void ResetAlgorithmOptionIfNeeded()
     {
         if (!IsAlgorithmSupportOptions())
@@ -2445,6 +2622,7 @@ public partial class EquationControl
             AlgorithmOptions.Reset();
         }
     }
+
     private void ToggleAlgorithmOption(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (!IsAlgorithmSupportOptions())
@@ -2464,6 +2642,11 @@ public partial class EquationControl
         }
         FireAlgorithmChanged();
     }
+
+    private global::System.Windows.Input.CommandBindingCollection _editableCommandBindings;
+
+    private readonly bool _isForEngineCalculation = true;
+
     private void SymbolicEvalKeywordsStateUndoRedoSupport()
     {
         DelegateFunction0<bool> doMethod = () => true;
@@ -2474,12 +2657,14 @@ public partial class EquationControl
         };
         CommandBuffer.Execute("SymbolicEvalKeywordsVisibilityState", doMethod, undoMethod, undoMethod);
     }
+
     private void ToggleSymbolicKeywordsVisibility(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         SymbolicEvalKeywordsVisibilityState = !SymbolicEvalKeywordsVisibilityState;
         SymbolicEvalKeywordsStateUndoRedoSupport();
         FireContentChangedEvents();
     }
+
     private void UpdateSymbolicEvalKeywordsVisibility(bool showHideKeywords)
     {
         if (!ContainsSymbolicEvaluation)
@@ -2500,10 +2685,12 @@ public partial class EquationControl
             }
         }
     }
+
     private void SymbolicEvalKeywordsRegionActivatedEventHandler()
     {
         UpdateSymbolicEvalKeywordsVisibility(showHideKeywords: true);
     }
+
     private void SymbolicEvalKeywordsRegionDeactivatedEventHandler()
     {
         if (ErrorCount <= 0)
@@ -2511,6 +2698,7 @@ public partial class EquationControl
             UpdateSymbolicEvalKeywordsVisibility(showHideKeywords: false);
         }
     }
+
     private void HandleSymCalculationErrorChanged(global::Quire.Wpf.PropertyChangedEventArgs<global::Quire.Calculation.Core.EngineError> eventArgs)
     {
         if (eventArgs.NewValue != null)
@@ -2525,6 +2713,7 @@ public partial class EquationControl
         }
         FireContentChangedEvents();
     }
+
     public bool SymbolicEvalKeywordsVisibilityState
     {
         get
@@ -2552,52 +2741,64 @@ public partial class EquationControl
             }
         }
     }
+
     private void ExecuteClearMathFormat(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         MathFormat.ClearFormat();
     }
+
     private void ExecuteIncreaseFontSize(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         MathFormat.IncreaseFontSize();
     }
+
     private void ExecuteDecreaseFontSize(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         MathFormat.DecreaseFontSize();
     }
+
     private void ExecuteChangeFontColor(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         MathFormat.ChangeFontColor((global::System.Windows.Media.Color)e.Parameter);
     }
+
     private void ExecuteChangeHighlightColor(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         MathFormat.ChangeHighlightColor((global::System.Windows.Media.Color?)e.Parameter);
     }
+
     private void CanNavigateUp(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = _model.CanNavigate(Direction.Up);
     }
+
     private void CanNavigateDown(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = _model.CanNavigate(Direction.Down);
     }
+
     private void CanNavigateRight(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = _model.CanNavigate(Direction.Right);
     }
+
     private void CanNavigateLeft(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = _model.CanNavigate(Direction.Left);
     }
+
     private void CanClearResultFormat(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args)
     {
         args.CanExecute = global::Quire.Wpf.WpfUtils.HasLocalValue(this, DisplayNumberFormatProperty);
         args.Handled = true;
     }
+
     private void CanClearMathFormat(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args)
     {
         args.CanExecute = CurrentMathFormat.AreAnyPropertiesSet;
         args.Handled = true;
     }
+
     private void OnSetNumberFormatField(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs args)
     {
         if (((global::System.Windows.DependencyObject)this).ReadLocalValue(DisplayNumberFormatProperty).Equals(global::System.Windows.DependencyProperty.UnsetValue))
@@ -2634,7 +2835,6 @@ public partial class EquationControl
                 }
                 // Mathcad keeps increment as a distinct branch target.
                 goto IncreaseNumberFormatValue;
-
             // Mathcad shares the property write after both adjustment blocks.
             DecreaseNumberFormatValue:
                 value = isDecimalPlaces ? global::Quire.Controls.Core.NumberFormat.CoerceDecimalPlaces(value, -1) : value - 1;
@@ -2654,6 +2854,7 @@ public partial class EquationControl
             }
         }
     }
+
     private void OnSetMatrixFormatField(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs args)
     {
         if (((global::System.Windows.DependencyObject)this).ReadLocalValue(ResultMatrixFormatProperty).Equals(global::System.Windows.DependencyProperty.UnsetValue))
@@ -2663,64 +2864,82 @@ public partial class EquationControl
         global::Quire.Controls.Core.SetPropertyValueCommandParameter setPropertyValueCommandParameter = (global::Quire.Controls.Core.SetPropertyValueCommandParameter)args.Parameter;
         ((global::Quire.Controls.Core.MatrixFormat)setPropertyValueCommandParameter.TargetObject).SetPropertyValueWithCommand(setPropertyValueCommandParameter);
     }
+
     private void OnToggleUnitIdLabel(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireToggleUnitIdLabel();
     }
+
     private void OnToggleIdLabel(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireToggleIdLabel();
     }
+
     private void OnUnsetIdLabel(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireUnsetIdLabel();
     }
+
     private void OnSetIdLabel(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireSetIdLabel((IdLabels)e.Parameter);
     }
+
     private void CanPerformIdLabelOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e) => _view.FireCanPerformIdLabelOperations(sender, e);
+
     private void OnToggleHideFromCalculationContext(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         HideFromCalculationContext = !HideFromCalculationContext;
     }
+
     private void OnInsertPi(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.OnPiCommand();
     }
+
     private void OnInsertInfinity(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.OnInfinityCommand();
     }
+
     private void OnCopy(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireCopy();
     }
+
     private void OnCut(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireCut();
     }
+
     private void OnPaste(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FirePaste();
     }
+
     private void CanCopy(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e) => _view.FireCanCopy(sender, e);
+
     private void CanCut(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e) => _view.FireCanCut(sender, e);
+
     private void CanPaste(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e) => _view.FireCanPaste(sender, e);
+
     private void OnBackspace(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireDeleteLeft();
         PostDeleteNodeAction();
     }
+
     private void OnContractScope(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireContractScope();
     }
+
     private void OnDelete(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireDeleteRight();
         PostDeleteNodeAction();
     }
+
     private void PostDeleteNodeAction()
     {
         if (!IsScriptableControl && IsResizableInputControl)
@@ -2728,26 +2947,32 @@ public partial class EquationControl
             IsResizableInputControl = false;
         }
     }
+
     private void CanReplace(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = _view.FireCanPerformReplace(e.Parameter as FindReplaceQuery);
     }
+
     private void OnReplace(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireReplace(e.Parameter as FindReplaceQuery);
     }
+
     private void OnExpandScope(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireExpandScope();
     }
+
     private void OnFullyContractScope(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireFullyContractScope();
     }
+
     private void OnFullyExpandScope(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireFullyExpandScope();
     }
+
     private void OnInsertOperator(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (!(e.Parameter is string nodeName))
@@ -2756,22 +2981,27 @@ public partial class EquationControl
         }
         _view.FireInsertOperator(nodeName);
     }
+
     private void OnSwitchToLineBreakOperator(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs executedRoutedEventArgs)
     {
         _view.FireSwitchLineBreakOperator();
     }
+
     private void CanSwitchToLineBreakOperator(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         _view.FireCanSwitchToLineBreakOperator(sender, e);
     }
+
     private void OnInsertEvaluation(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireInsertEvaluation();
     }
+
     private void OnInsertSymbolicEvaluation(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireInsertSymbolicEvaluation();
     }
+
     private void OnInsertValue(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (!(e.Parameter is string text))
@@ -2783,6 +3013,7 @@ public partial class EquationControl
             _view.FireKeypress(character);
         }
     }
+
     private void OnInsertId(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (!(e.Parameter is InsertIdCommandParameter insertIdCommandParameter) || insertIdCommandParameter.Name == null)
@@ -2791,11 +3022,13 @@ public partial class EquationControl
         }
         _view.FireInsertId(insertIdCommandParameter.Name, insertIdCommandParameter.Label);
     }
+
     private void OnInsertString(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         string text = e.Parameter as string;
         _view.FireInsertString(text ?? string.Empty);
     }
+
     private void OpenComboBoxEditingMode(global::Quire.EquationEditor.Tree.MathNode mathNode)
     {
         DebugTools.DevAssert(mathNode == _model.CurrentModeNavigatorState.Current, null);
@@ -2805,6 +3038,7 @@ public partial class EquationControl
             visualComboBoxControlNode.OpenEditingOnComboBoxIsVisible();
         }
     }
+
     public void InputControlOnEquationActivated(object param)
     {
         InputControlTypes? inputControlType = param as InputControlTypes?;
@@ -2840,6 +3074,7 @@ public partial class EquationControl
             }
         }
     }
+
     private void OnInsertInputControl(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (e.Parameter is InputControlTypes inputControlTypes)
@@ -2852,15 +3087,18 @@ public partial class EquationControl
             }
         }
     }
+
     private void CanInsertInputControl(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         _view.FireCanInsertInputControl(sender, e);
     }
+
     private void OnInsertMatrix(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         TableSize? matrixSize = global::System.ComponentModel.TypeDescriptor.GetConverter(typeof(TableSize)).ConvertFrom(e.Parameter) as TableSize?;
         _view.FireInsertMatrix(matrixSize);
     }
+
     private void OnInsertFunction(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         InsertFunctionCommandParameter insertFunctionCommandParameter = e.Parameter as InsertFunctionCommandParameter;
@@ -2877,10 +3115,12 @@ public partial class EquationControl
             _view.FireInsertFunction(insertFunctionCommandParameter.Name, insertFunctionCommandParameter.ArgsCount, insertFunctionCommandParameter.Label);
         }
     }
+
     private void CanInsertFunction(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs eArgs)
     {
         _view.FireCanInsertFunction(sender, eArgs);
     }
+
     private void OnInsertKeyword(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         string text = e.Parameter as string;
@@ -2890,10 +3130,12 @@ public partial class EquationControl
         }
         _view.FireInsertKeyword(text);
     }
+
     private void CanInsertKeywordOrModifier(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         _view.FireCanInsertKeyword(sender, e);
     }
+
     private void OnInsertModifier(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         string text = e.Parameter as string;
@@ -2903,11 +3145,14 @@ public partial class EquationControl
         }
         _view.FireInsertModifier(text);
     }
+
     private void CanPerformColumnOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e) => _view.FireCanPerformColumnOperations(sender, e);
+
     private void CanPerformCearCellsOperation(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         _view.FireCanPerformCearCellsOperation(sender, e);
     }
+
     private void OnInsertRow(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         Direction direction = Direction.Indeterminate;
@@ -2917,6 +3162,7 @@ public partial class EquationControl
         }
         _view.FireInsertRow(direction);
     }
+
     private void OnInsertMatrixColumn(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         Direction direction = Direction.Indeterminate;
@@ -2926,20 +3172,26 @@ public partial class EquationControl
         }
         _view.FireInsertMatrixColumn(direction);
     }
+
     private void OnDeleteRow(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireDeleteRow();
     }
+
     private void OnDeleteMatrixColumn(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireDeleteMatrixColumn();
     }
+
     private void OnClearCells(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireClearCells();
     }
+
     private void CanPerformLinearNaryOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e) => _view.FireCanPerformLinearNaryOperations(sender, e);
+
     private void CanPerformRowOperations(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e) => _view.FireCanPerformRowOperations(sender, e);
+
     private void OnSplitLinearNaryLine(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (FunctionalityServiceWrapper.Instance.IsFunctionalityEnabled(global::Quire.FunctionalitiesLimitation.EnumFunctionalityKey.ProgrammingOperatorsSplitLinearNaryLineCommand))
@@ -2947,71 +3199,89 @@ public partial class EquationControl
             _view.FireSplitLinearNaryLine();
         }
     }
+
     private void OnNavigateUp(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireNavigateUp();
     }
+
     private void OnNavigateDown(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireNavigateDown();
     }
+
     private void OnNavigateLeft(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveLeft();
     }
+
     private void OnNavigateLeftByTerm(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveLeftByTerm();
     }
+
     private void OnNavigateRight(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveRight();
     }
+
     private void OnNavigateRightByTerm(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveRightByTerm();
     }
+
     private void OnNavigateToEndOfScope(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveToEnd();
     }
+
     private void CanNavigateToOppositeOfScope(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e) => _view.FireCanNavigateToOppositeOfScope(sender, e);
+
     private void OnNavigateToOppositeOfScope(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveToOpposite();
     }
+
     private void OnNavigateToEquationEnd(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveToRegionEnd();
     }
+
     private void OnNavigateToEquationStart(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveToRegionStart();
     }
+
     private void OnNavigateToStartOfScope(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireMoveToStart();
     }
+
     private void OnRegionHistory(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireShowRegionHistory(sender, e);
     }
+
     private void OnScopeLeft(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireScopeLeft();
     }
+
     private void OnScopeRight(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireScopeRight();
     }
+
     private void OnTransformCharacter(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireGreek();
     }
+
     private void OnToggleSubscript(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireToggleSubscript();
     }
+
     private void OnToggleVisibleLhsOfDefinition(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (e.Parameter is Visibility paramVisibility)
@@ -3069,10 +3339,12 @@ public partial class EquationControl
         }
         ReApplyBackground();
     }
+
     private void OnConvertToOperator(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         _view.FireConvertToOperator();
     }
+
     private void OnCommit(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         if (e.Parameter is EquationCommands.CommitCommandParameter { IsAsynchronous: not false } commitCommandParameter)
@@ -3095,85 +3367,108 @@ public partial class EquationControl
             Commit();
         }
     }
+
     private void CanTraverseForward(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         _view.FireCanTraverse(e, (FocusNavigationDirection)0);
     }
+
     private void CanTraverseBackward(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         _view.FireCanTraverse(e, (FocusNavigationDirection)1);
     }
+
     private void OnTraverseForward(object sender, System.Windows.Input.ExecutedRoutedEventArgs e) => OnTraverse(e, Direction.Right);
+
     private void OnTraverseBackward(object sender, System.Windows.Input.ExecutedRoutedEventArgs e) => OnTraverse(e, Direction.Left);
+
     private void OnTraverse(System.Windows.Input.ExecutedRoutedEventArgs e, Direction direction) => _view.FireTraversalRequest(e, direction);
+
     protected void OnClearResultFormat(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
         ClearResultFormat();
     }
+
     public global::System.TypeCode GetTypeCode()
     {
         return global::System.TypeCode.Object;
     }
+
     public bool ToBoolean(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public char ToChar(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public sbyte ToSByte(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public byte ToByte(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public short ToInt16(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public ushort ToUInt16(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public int ToInt32(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public uint ToUInt32(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public long ToInt64(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public ulong ToUInt64(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public float ToSingle(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public double ToDouble(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public decimal ToDecimal(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public global::System.DateTime ToDateTime(global::System.IFormatProvider provider)
     {
         throw new NotImplementedException();
     }
+
     public string ToString(global::System.IFormatProvider provider)
     {
         return EquationSExpression;
     }
+
     public object ToType(global::System.Type conversionType, global::System.IFormatProvider provider)
     {
         if (conversionType == _model.GetType())
@@ -3186,6 +3481,7 @@ public partial class EquationControl
         }
         return null;
     }
+
     public void ClearKeyStrokesCache()
     {
         _view.ClearKeyStrokesCache();
@@ -3194,6 +3490,7 @@ public partial class EquationControl
             _model.FireNavigatorStateChanged();
         }
     }
+
     public void ClearResultFormat()
     {
         global::Quire.Controls.Core.NumberFormat oldValue = DisplayNumberFormat.Clone();
@@ -3208,10 +3505,12 @@ public partial class EquationControl
         };
         CommandBuffer.Execute("Clear DisplayNumberFormat - EQUATION CONTROL", doMethod, undoMethod);
     }
+
     public bool HighlightAll(string text, global::Quire.Controls.Core.FindOptions options)
     {
         throw new NotImplementedException();
     }
+
     public bool FindOncePrivate(string text, bool startFromCaret, global::System.Windows.Documents.LogicalDirection direction, global::Quire.Controls.Core.FindOptions options, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> subscriptPositions)
     {
         if (!options.HasFlag(global::Quire.Controls.Core.FindOptions.FindInMath))
@@ -3227,6 +3526,7 @@ public partial class EquationControl
         }
         return found;
     }
+
     public virtual string GetHelpContext()
     {
         string text = "EquationControl.";
@@ -3248,6 +3548,7 @@ public partial class EquationControl
         }
         return text;
     }
+
     public string GetCurrentNodeIdentifier()
     {
         if (!_model.CurrentModeNavigatorState.Current.IsIdentifier)
@@ -3258,17 +3559,21 @@ public partial class EquationControl
         DebugTools.AssertNotNull(helpContext.StartsWith(EquationControlConstants.GetEquationIdentifierHelpContext()), null);
         return helpContext.Substring(EquationControlConstants.GetEquationIdentifierHelpContext().Length + 1);
     }
+
     internal global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.View.IVisualComboBoxControlNode> GetAllComboBoxControlsFromEquation()
     {
         return _map.AllVisualNodesOfType<global::Quire.EquationEditor.View.IVisualComboBoxControlNode>();
     }
+
     public int WarningsCount => _model.Warnings?.Count ?? 0;
+
     internal List<(RedefinitionWarning parsedWarning, MathNode warningNode, global::Quire.EquationEditor.View.IVisualMathNode visualMathNode)> Warnings => _model.Warnings?.Select(((RedefinitionWarning parsedWarning, MathNode warningNode) warning) => (parsedWarning: warning.parsedWarning, warningNode: warning.warningNode, _map.AssociateNode(warning.warningNode))).ToList();
 
     internal global::Quire.EquationEditor.View.IVisualMathNode CurrentVisualMathNode()
     {
         return _map.AssociateNode(CurrentNode);
     }
+
     public bool ContainsError(global::Quire.Calculation.Core.EngineError error)
     {
         if (!Equals(error.ErrorSource))
@@ -3277,6 +3582,7 @@ public partial class EquationControl
         }
         return true;
     }
+
     public void ShowError(global::Quire.Calculation.Core.EngineError error)
     {
         if (!IsKeyboardFocusWithin)
@@ -3298,7 +3604,9 @@ public partial class EquationControl
             }
         }
     }
+
     public EngineError CurrentError => Error;
+
     public bool IsMatrixResized
     {
         get
@@ -3319,6 +3627,7 @@ public partial class EquationControl
             throw new InvalidOperationException("Property is valid only for Matrices!");
         }
     }
+
     public int[] VisibleMatrixCellRange
     {
         get
@@ -3362,10 +3671,12 @@ public partial class EquationControl
     {
         return _model.GetDefinedIdentifierSExpressions(includeFunctions: true);
     }
+
     public string GetEvalIdentifierSExpression()
     {
         return string.Empty;
     }
+
     public event global::System.Action<global::Quire.Calculation.Core.IResultNode> ResultChanged;
 
     private void HandleNumericResultChanged(IResultNode resultValue)
@@ -3378,20 +3689,25 @@ public partial class EquationControl
     {
         return _model.GetRealResult();
     }
+
     public double GetRealUnitedResult(string unitsOfResult)
     {
         throw new NotImplementedException();
     }
+
     public void ActivateAndScopeResultPrivate()
     {
         _model.ScopeResult();
         Activate(isActive: true);
     }
+
     public string GetEvaluationSExp(bool getDefineForDefineEval)
     {
         return _model.GetEvaluationSExp(getDefineForDefineEval);
     }
+
     public event global::System.Action<global::System.Windows.DependencyObject, global::Quire.Controls.Core.IORegions.IORegionChangeType> IORegionChanged;
+
     public global::System.Windows.FrameworkElement GetAdornedElement()
     {
         return _view;
@@ -3414,20 +3730,17 @@ public partial class EquationControl
                     matrixNode = ancestor;
                 }
             }
-
             if (matrixNode != null)
             {
                 return ((MatrixNodeInfo)matrixNode.NodeInfo).MatrixFormat;
             }
         }
-
         MatrixFormat format = ResultMatrixFormat;
         IList<TableCoordinate> nestedPosition = GetNestedPositionForMatrix(node);
         if (nestedPosition == null)
         {
             return format;
         }
-
         foreach (TableCoordinate position in nestedPosition)
         {
             MatrixFormat parentFormat = format;
@@ -3437,7 +3750,6 @@ public partial class EquationControl
                 return parentFormat;
             }
         }
-
         return format;
     }
 
@@ -3446,6 +3758,7 @@ public partial class EquationControl
         global::Quire.EquationEditor.Tree.MathNode node = _map.AssociateNode(visualMatrix);
         return GetFormatForMatrix(node);
     }
+
     internal void SetMatrixForResizeAdorner(global::Quire.EquationEditor.View.IVisualMatrixNode matrix)
     {
         if (!IsScriptableControl && DebugTools.DevAssert(_view.LhsOfDefinitionVisibility == Visibility.Visible, null).Failed)
@@ -3468,6 +3781,7 @@ public partial class EquationControl
             _matrixResizeAdorner.VisualMatrix = visualMatrixNode;
         }
     }
+
     internal void UpdateMatrixForResizeAdorner(global::Quire.EquationEditor.View.IVisualMatrixNode matrix)
     {
         if (_matrixResizeAdorner == null)
@@ -3491,12 +3805,10 @@ public partial class EquationControl
         {
             return true;
         }
-
         if (oneNestedMatrixPosition == null || theOtherNestedMatrixPosition == null)
         {
             return false;
         }
-
         if (oneNestedMatrixPosition.Count != theOtherNestedMatrixPosition.Count)
         {
             areEqual = false;
@@ -3512,7 +3824,6 @@ public partial class EquationControl
                 }
             }
         }
-
         return areEqual;
     }
 
@@ -3528,7 +3839,6 @@ public partial class EquationControl
         {
             return nestedPosition;
         }
-
         if (_model.EvaluationRoot == null
             || _model.EvaluationRoot.DescriptorName != "EVALUATION"
             || _model.EvaluationRoot[1].DescriptorName != "RSCALE"
@@ -3536,24 +3846,20 @@ public partial class EquationControl
         {
             return nestedPosition;
         }
-
         MathNode matrix = node.DescriptorName == "MATRIX" ? node : node.GetNearestAncestor("MATRIX");
         if (matrix == null)
         {
             return nestedPosition;
         }
-
         MathNode entry = _model.EvaluationRoot[1][0];
         if (matrix == entry)
         {
             return nestedPosition;
         }
-
         if (!matrix.IsDescendentOf(entry))
         {
             return nestedPosition;
         }
-
         nestedPosition = new List<TableCoordinate>();
         MathNode current = entry;
         do
@@ -3570,12 +3876,10 @@ public partial class EquationControl
             }
         }
         while (current != matrix);
-
         if (nestedPosition.Count != 0)
         {
             return nestedPosition;
         }
-
         return null;
     }
 
@@ -3584,6 +3888,7 @@ public partial class EquationControl
         global::Quire.EquationEditor.Tree.MathNode node = _map.AssociateNode(visualMatrix);
         return GetNestedPositionForMatrix(node);
     }
+
     private void CreateOrClearTemporaryResultMatrixFormat(bool create)
     {
         if (create)
@@ -3595,6 +3900,7 @@ public partial class EquationControl
             ClearTemporaryResultMatrixFormat();
         }
     }
+
     private void ClearTemporaryResultMatrixFormat()
     {
         if (!_temporaryResultMatrixFormatShouldClear)
@@ -3619,6 +3925,7 @@ public partial class EquationControl
             }
         }
     }
+
     private void CreateTemporaryResultMatrixFormat()
     {
         if (ResultMatrixFormat == null)
@@ -3672,6 +3979,7 @@ public partial class EquationControl
             }
         }
     }
+
     public void SetVisibleMatrixCellRange(int startRow, int startCol, int endRow, int endCol)
     {
         global::Quire.EquationEditor.Tree.MathNode mathNode = _model.CurrentModeNavigatorState.Current;
@@ -3698,6 +4006,7 @@ public partial class EquationControl
         }
         throw new InvalidOperationException("Property is valid only for Matrices!");
     }
+
     public global::Quire.Calculation.Core.EngineResult EngineResultForSerialization
     {
         get
@@ -3720,6 +4029,12 @@ public partial class EquationControl
             EngineResult = value;
         }
     }
+
+    private global::Quire.Controls.ControlAdorners.MatrixResizeAdorner _matrixResizeAdorner;
+
+    // Measured: closure ordinals count these fields after ConvertAnyFormattedMatrixToDisplayMatrix, not before ShowError.
+    private bool _temporaryResultMatrixFormatShouldClear;
+
     private static bool IsUnitedMatrixUniform(global::Quire.Calculation.Core.IUnitedValueResultNode unitedElement)
     {
         if (unitedElement.Value is LazyMatrixSimpleResultNode lazyMatrixSimpleResultNode)
@@ -3728,10 +4043,9 @@ public partial class EquationControl
         }
         return false;
     }
+
     private static global::Quire.Calculation.Core.IResultNode ConvertAnyFormattedMatrixToDisplayMatrix(global::Quire.Calculation.Core.IResultNode resultNode, global::Quire.Controls.Core.MatrixFormat matrixFormat, bool useEagerMatrixForSmallMatrix) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    // Measured: closure ordinals count these fields after ConvertAnyFormattedMatrixToDisplayMatrix, not before ShowError.
-    private bool _temporaryResultMatrixFormatShouldClear;
-    private global::System.Collections.Generic.IList<global::Quire.TableCoordinate> _nestedMatrixPositionWhichFormatShouldClear;
+
     private static global::Quire.Calculation.Core.IMatrixResultNode ConvertToDisplayMatrix(global::Quire.Calculation.Core.IMatrixResultNode originalMatrix, global::Quire.Controls.Core.MatrixFormat matrixFormat, bool useEagerMatrixForSmallMatrix)
     {
         if (useEagerMatrixForSmallMatrix)
@@ -3774,6 +4088,7 @@ public partial class EquationControl
         }
         return displayMatrixResultNode;
     }
+
     private static global::Quire.Calculation.Core.IResultNode GetDisplayMatrixCell(global::Quire.Calculation.Core.IMatrixResultNode matrix, global::Quire.Controls.Core.MatrixFormat matrixFormat, int r, int c, bool useEagerMatrixForSmallMatrix)
     {
         global::Quire.Calculation.Core.IResultNode resultNode = matrix[r, c];
@@ -3784,6 +4099,7 @@ public partial class EquationControl
         }
         return resultNode;
     }
+
     private static global::Quire.Calculation.Core.IMatrixResultNode ConvertToEagerMatrix(global::Quire.Calculation.Core.IMatrixResultNode originalMatrix, global::Quire.Controls.Core.MatrixFormat matrixFormat, bool useEagerMatrixForSmallMatrix)
     {
         global::Quire.Calculation.Core.IEagerMatrixResultNode eagerMatrixResultNode = new global::Quire.Calculation.Core.SimpleResultNodeFactory().CreateEagerMatrixResultNode(originalMatrix.Rows, originalMatrix.Columns);
@@ -3797,6 +4113,7 @@ public partial class EquationControl
         }
         return eagerMatrixResultNode;
     }
+
     public void HandleMathFormatChanged(global::System.Windows.DependencyPropertyChangedEventArgs e)
     {
         if (e.Property == global::Quire.Controls.Core.MathFormatAttachedProperties.FontColorProperty && IsMathFormatHandledLocally)
@@ -3818,6 +4135,7 @@ public partial class EquationControl
         FirePropertyChanged(new global::System.ComponentModel.PropertyChangedEventArgs(e.Property.Name));
         FireContentChangedEvents();
     }
+
     private void ReApplyBackground()
     {
         Background = _view.LhsOfDefinitionVisibility == global::System.Windows.Visibility.Visible
@@ -3825,6 +4143,7 @@ public partial class EquationControl
             : global::System.Windows.Media.Brushes.Transparent;
         ((global::System.Windows.Freezable)Background).Freeze();
     }
+
     public MathFormat MathFormat { get; private set; }
 
     public StaticMathFormat LocalMathFormatForXamlSerialization
@@ -3847,7 +4166,6 @@ public partial class EquationControl
             {
                 return;
             }
-
             _view.MathFormat.SetPropertiesFrom(value, true);
         }
     }
@@ -3861,7 +4179,6 @@ public partial class EquationControl
             {
                 return;
             }
-
             view.SetValue(AttachedProperties.LabeledIdFormatProperty, value);
         }
     }
@@ -3876,14 +4193,17 @@ public partial class EquationControl
     {
         return WpfClipboard.CopySExpressionToDataObject(dataObject, _model.EquationSExpression);
     }
+
     public void Accept(global::Quire.ISpecialCopyVisitor visitor)
     {
         visitor.Visit(this);
     }
+
     public string GetEquationSizesAsString_ForTestsOnly(int numDecimalPlaces)
     {
         return SizeList2String.WriteWrappedSizesToString(GetEquationSizes_ForTestsOnly(), numDecimalPlaces);
     }
+
     public global::System.Collections.Generic.List<global::System.Windows.Size> GetEquationSizes_ForTestsOnly()
     {
         DebugTools.DevAssert(DesiredSize == RenderSize, null);
@@ -3894,6 +4214,7 @@ public partial class EquationControl
         DebugTools.DevAssert(text == null, string.Format("Sexpr: {0} has wrong measure: {1}", EquationSExpression, text));
         return list;
     }
+
     private static string CollectSizes_ForTestsOnly(global::Quire.Controls.Internal.VisualMathNode node, global::System.Collections.Generic.List<global::System.Windows.Size> output)
     {
         string result = null;
@@ -3915,21 +4236,9 @@ public partial class EquationControl
         }
         return result;
     }
+
     public IBookmarksManager BookmarksManager { get; set; }
-    private static readonly global::System.Type _typeOfThis;
-    public static readonly global::System.Windows.DependencyProperty SynchronizationStatusProperty;
-    public static readonly global::System.Windows.DependencyProperty CalculatingStatusProperty;
-    public static readonly global::System.Windows.DependencyProperty ActiveElementOpacityProperty;
-    public static readonly global::System.Windows.DependencyProperty ActiveNonNavigatableElementOpacityProperty;
-    public static readonly global::System.Windows.DependencyProperty IsEmbeddedProperty;
-    public static readonly global::System.Windows.DependencyProperty IsResizableInputControlProperty;
-    public static readonly global::System.Windows.DependencyProperty CalcIsDisabledProperty;
-    public static readonly global::System.Windows.DependencyProperty ResultMatrixFormatProperty;
-    public static readonly global::System.Windows.DependencyProperty DisplayNumberFormatProperty;
-    public static readonly global::System.Windows.DependencyProperty CurrentCaretInsertionTypeProperty;
-    private static readonly global::System.Windows.DependencyProperty CurrentNestedResultMatrixPositionProperty;
-    public static readonly global::System.Windows.DependencyProperty RootPaddingProperty;
-    private static string _unitLabel;
+
     private static void HandleCalcIsDisabledChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e)
     {
         if (d is EquationControl equationControl)
@@ -3972,18 +4281,22 @@ public partial class EquationControl
     {
         return (bool)obj.GetValue(MathFormatAttachedProperties.OverrideLabelColorProperty);
     }
+
     public static void SetOverrideLabelColor(global::System.Windows.DependencyObject obj, bool val)
     {
         obj.SetValue(MathFormatAttachedProperties.OverrideLabelColorProperty, (object)val);
     }
+
     public static void ClearOverrideLabelColor(global::System.Windows.DependencyObject obj)
     {
         obj.ClearValue(MathFormatAttachedProperties.OverrideLabelColorProperty);
     }
+
     public static global::System.Windows.Thickness GetRootPadding(global::System.Windows.DependencyObject obj)
     {
         return (global::System.Windows.Thickness)obj.GetValue(RootPaddingProperty);
     }
+
     public static void SetRootPadding(global::System.Windows.DependencyObject obj, object val)
     {
         obj.SetValue(RootPaddingProperty, val);
@@ -4038,6 +4351,7 @@ public partial class EquationControl
             equationControl._matrixResizeAdorner.CanActivate = (bool)e.NewValue;
         }
     }
+
     private static void HandleSynchronizationStatusChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs args)
     {
         if (d is EquationControl equationControl)
@@ -4045,6 +4359,7 @@ public partial class EquationControl
             equationControl.FirePropertyChanged(SyncStatusChangedEventArgs.GetArgs());
         }
     }
+
     private static void HandleCalculatingStatusChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs args)
     {
         if (d is EquationControl equationControl)
@@ -4052,6 +4367,7 @@ public partial class EquationControl
             equationControl.FirePropertyChanged(CalculatingStatusChangedEventArgs.GetArgs());
         }
     }
+
     private static void HandleDisplayNumberFormatChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs args)
     {
         global::Quire.Controls.Core.NumberFormat numberFormat = args.OldValue as global::Quire.Controls.Core.NumberFormat;
@@ -4073,6 +4389,7 @@ public partial class EquationControl
             }
         }
     }
+
     private void HandleResultFormattingChanged(string propertyName, object newValue)
     {
         global::Quire.Controls.Core.NumberFormat numberFormat = (global::Quire.Controls.Core.NumberFormat)((global::System.Windows.DependencyObject)this).GetValue(DisplayNumberFormatProperty);
@@ -4081,6 +4398,7 @@ public partial class EquationControl
             _model.ResultNumberFormat = numberFormat;
         }
     }
+
     private void HandleResultMatrixFormattingChanged(string propertyName, object newValue)
     {
         _temporaryResultMatrixFormatShouldClear = false;
@@ -4090,6 +4408,7 @@ public partial class EquationControl
             _model.ResultMatrixFormat = matrixFormat;
         }
     }
+
     private static void HandleResultMatrixFormatChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs args)
     {
         global::Quire.Controls.Core.MatrixFormat matrixFormat = args.OldValue as global::Quire.Controls.Core.MatrixFormat;
@@ -4111,10 +4430,12 @@ public partial class EquationControl
             equationControl.CurrentMatrixFormat = equationControl.ResultMatrixFormat;
         }
     }
+
     private static void HandleLabeledIdFormatChanged(global::System.Windows.DependencyObject depObj, global::System.Windows.DependencyPropertyChangedEventArgs args)
     {
         ((global::System.Windows.DependencyObject)((EquationControl)(object)depObj)._view).SetValue(args.Property, args.NewValue);
     }
+
     private static void HandleIOTagPropertyChanged(global::System.Windows.DependencyObject depObj, global::System.Windows.DependencyPropertyChangedEventArgs args)
     {
         global::Quire.Controls.Core.IORegions.IOTagType iOTagType = (global::Quire.Controls.Core.IORegions.IOTagType)args.OldValue;
@@ -4126,6 +4447,7 @@ public partial class EquationControl
             ((EquationControl)(object)depObj)._view.FireInputTagChanged(hasInputTag);
         }
     }
+
     private static void HandleCurrentNestedResultMatrixPositionChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e)
     {
         if (!(d is EquationControl equationControl))
@@ -4141,6 +4463,7 @@ public partial class EquationControl
             equationControl.CreateTemporaryResultMatrixFormat();
         }
     }
+
     private static void IsSelectedChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e)
     {
         if (d is EquationControl && e.NewValue is bool)
@@ -4148,6 +4471,7 @@ public partial class EquationControl
             (d as EquationControl).IsSelectedChanged((bool)e.NewValue);
         }
     }
+
     private static void IsActiveChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e)
     {
         if (d is EquationControl && e.NewValue is bool)
@@ -4155,24 +4479,45 @@ public partial class EquationControl
             (d as EquationControl).IsActiveChanged((bool)e.NewValue);
         }
     }
+
     private void IsSelectedChanged(bool isSelected)
     {
         CreateOrClearTemporaryResultMatrixFormat(isSelected);
     }
+
     private void IsActiveChanged(bool isActive)
     {
         CreateOrClearTemporaryResultMatrixFormat(isActive);
     }
 
-    internal partial class TestHelper
-    {
-        public static void SetEquationXmlNode(EquationControl eq, global::System.Xml.XmlNode xmlNode)
-        {
-            eq.EquationXmlNode = xmlNode;
-        }
+    private global::System.Collections.Generic.IList<global::Quire.TableCoordinate> _nestedMatrixPositionWhichFormatShouldClear;
 
-        public TestHelper()
-        {
-        }
-    }
+    private static readonly global::System.Type _typeOfThis;
+
+    public static readonly global::System.Windows.DependencyProperty SynchronizationStatusProperty;
+
+    public static readonly global::System.Windows.DependencyProperty CalculatingStatusProperty;
+
+    public static readonly global::System.Windows.DependencyProperty ActiveElementOpacityProperty;
+
+    public static readonly global::System.Windows.DependencyProperty ActiveNonNavigatableElementOpacityProperty;
+
+    public static readonly global::System.Windows.DependencyProperty IsEmbeddedProperty;
+
+    public static readonly global::System.Windows.DependencyProperty IsResizableInputControlProperty;
+
+    public static readonly global::System.Windows.DependencyProperty CalcIsDisabledProperty;
+
+    public static readonly global::System.Windows.DependencyProperty ResultMatrixFormatProperty;
+
+    public static readonly global::System.Windows.DependencyProperty DisplayNumberFormatProperty;
+
+    public static readonly global::System.Windows.DependencyProperty CurrentCaretInsertionTypeProperty;
+
+    private static readonly global::System.Windows.DependencyProperty CurrentNestedResultMatrixPositionProperty;
+
+    public static readonly global::System.Windows.DependencyProperty RootPaddingProperty;
+
+    private static string _unitLabel;
+
 }

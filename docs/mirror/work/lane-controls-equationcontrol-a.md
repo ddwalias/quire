@@ -58,6 +58,13 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 16: EquationControl layout and ComponentCookieMultiThreaded
+
+- layout.py (fixed upstream) ran on Controls.EquationControl.cs and reordered the partial into Mathcad order. Alone it moved the `.ctor` closure from `b__152` to `b__151`.
+- With the layout applied, `ComponentCookieMultiThreaded { get; }` is exact: the auto-property is right once the layout has put it in Mathcad order.
+- The constructor then failed at the first field store: Mathcad stores `_isSymbolicEvalKeywordsShown = true` before the `RequestRemove` delegate cache. Moving the field declaration above `RequestRemove` fixed it.
+- Release IL: PASS, 5171 checked, 5171 exact, 0 failures. Unfinished: 89.
+
 ## Batch 15: VisualMathRegionNode.RecursiveRemoveOfEditors
 
 - Exact now, first attempt with the natural form: a `foreach (Adorner adorner in adorners)` over the adorners array with the `VisualAdorner` removal test, a `foreach (object child in visual.Children)` recursion, and an `IVisualMathNodeWithMathChildren` pattern over `foreach (object mathChild in withChildren.MathChildren)`.
