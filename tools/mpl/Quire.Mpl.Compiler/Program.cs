@@ -1640,7 +1640,14 @@ static void EmitReturningExpression(MplExpr expression,
             var just = il.DeclareLocal(justType);
             EmitValue(pattern.Value, il, locals, arguments, methods, typeAliases, install);
             il.Emit(OpCodes.Dup);
-            il.Emit(OpCodes.Brfalse, nothingLabel);
+            il.Emit(pattern.NullFirst ? OpCodes.Brtrue : OpCodes.Brfalse, nothingLabel);
+            if (pattern.NullFirst)
+            {
+                il.Emit(OpCodes.Pop);
+                EmitReturningExpression(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install,
+                    methodName, returnType);
+                il.MarkLabel(nothingLabel);
+            }
             il.Emit(OpCodes.Stloc, just);
             var field = justType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
                 ?? throw new MissingFieldException(justType.FullName, "Field1");
@@ -1651,7 +1658,25 @@ static void EmitReturningExpression(MplExpr expression,
                         Function: MplField { Receiver: MplVariable { Name: var receiverName } },
                     },
                 } && receiverName == pattern.Name;
-            if (tailReceiver)
+            var capturedFunctionName = pattern.WhenJust is MplTail
+                {
+                    Expression: MplCall
+                    {
+                        Function: MplField { Receiver: MplVariable { Name: var functionName } },
+                        Arguments: [MplVariable { Name: var valueName }],
+                    },
+                } && valueName == pattern.Name && arguments.Contains(functionName, StringComparer.Ordinal)
+                    && !locals.ContainsKey(functionName)
+                ? functionName : null;
+            if (capturedFunctionName is not null)
+            {
+                EmitValue(new MplVariable(capturedFunctionName), il, locals, arguments, methods, typeAliases, install);
+                var capturedFunction = il.DeclareLocal(typeof(object));
+                il.Emit(OpCodes.Stloc, capturedFunction);
+                locals[capturedFunctionName] = capturedFunction;
+            }
+            var deferredField = capturedFunctionName is not null;
+            if (tailReceiver || deferredField)
                 MplCompilerContext.FieldAliases[pattern.Name] = (just, field);
             else
             {
@@ -1662,14 +1687,18 @@ static void EmitReturningExpression(MplExpr expression,
                 locals[pattern.Name] = function;
             }
             EmitReturningExpression(pattern.WhenJust, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            if (tailReceiver) MplCompilerContext.FieldAliases.Remove(pattern.Name);
+            if (tailReceiver || deferredField) MplCompilerContext.FieldAliases.Remove(pattern.Name);
             else locals.Remove(pattern.Name);
-            if (pattern.WhenJust is not MplTail) il.Emit(OpCodes.Br, endLabel);
-            il.MarkLabel(nothingLabel);
-            il.Emit(OpCodes.Pop);
-            EmitReturningExpression(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            if (pattern.WhenJust is not MplTail || pattern.WhenNothing is not MplTail)
-                il.MarkLabel(endLabel);
+            if (capturedFunctionName is not null) locals.Remove(capturedFunctionName);
+            if (!pattern.NullFirst)
+            {
+                if (pattern.WhenJust is not MplTail) il.Emit(OpCodes.Br, endLabel);
+                il.MarkLabel(nothingLabel);
+                il.Emit(OpCodes.Pop);
+                EmitReturningExpression(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
+                if (pattern.WhenJust is not MplTail || pattern.WhenNothing is not MplTail)
+                    il.MarkLabel(endLabel);
+            }
             return;
         }
         case MplCaseZero pattern:
@@ -3505,7 +3534,8 @@ internal sealed record MplArray(IReadOnlyList<MplExpr> Items) : MplExpr;
 internal sealed record MplField(MplExpr Receiver, string Name) : MplExpr;
 internal sealed record MplCaseCons(MplExpr Value, string Name, MplExpr WhenCons, MplExpr WhenEmpty,
     bool EmptyFirst = false) : MplExpr;
-internal sealed record MplCaseJust(MplExpr Value, string Name, MplExpr WhenJust, MplExpr WhenNothing) : MplExpr;
+internal sealed record MplCaseJust(MplExpr Value, string Name, MplExpr WhenJust, MplExpr WhenNothing,
+    bool NullFirst = false) : MplExpr;
 internal sealed record MplCaseTag(MplExpr Value, IReadOnlyList<MplTagCaseArm> Arms, MplExpr Default) : MplExpr;
 internal sealed record MplTagCaseArm(string Constructor, IReadOnlyList<string?> BoundFields, MplExpr Body,
     int AlternativeGroup = 0);
@@ -3583,6 +3613,13 @@ internal static class MplExpressionParser
                     {
                         Expect("->");
                         return new MplCaseNull(value, whenNull, ParseExpression());
+                    }
+                    if (Take("Just"))
+                    {
+                        var justName = ReadIdentifier();
+                        Expect("->");
+                        var whenJust = ParseExpression();
+                        return new MplCaseJust(value, justName, whenJust, whenNull, NullFirst: true);
                     }
                     Expect("Cons");
                     var consName = ReadIdentifier();

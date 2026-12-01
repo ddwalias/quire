@@ -236,3 +236,4 @@ fst pair = let tuple : Mpl.ObjectArray = pair in tuple[0]
 snd pair = let tuple : Mpl.ObjectArray = pair in tuple[1]
 null values = case values of Cons _ -> null | null -> True.singleton
 not value = if value then null else True.singleton
+maybe fallback function option = case option of null -> fallback | Just value -> tail function.Call_1(value)
