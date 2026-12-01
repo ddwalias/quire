@@ -302,6 +302,12 @@ module EfiSymbolicsEmitter (EfiSymbolicsEmitter.Builder(..),EfiSymbolicsEmitter.
 representation ParserLiteral = EfiSymbolicsParser.Literal;
 representation LexerITok = EfiSymbolicsLexer.ITok;
 representation Scope = utl_mgd.LabeledDictionary;
+field $$4sr_8ef292c2
+static $$4sr_8ef292c2 : System.Delegate = delegate $$4sr_8ef292c
+field $$4ss_8ef29ec1
+static $$4ss_8ef29ec1 : System.Delegate = delegate $$4ss_8ef29ec
+field $$4td_8ef098c75
+static $$4td_8ef098c75 : System.Delegate = delegate $$4td_8ef098c
 field $$4st_8ef2aac0
 static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
 epusher operation = let saved = operation in Mpl.Run.Function.closure $$4st_8ef2aac0 saved 2
@@ -321,3 +327,13 @@ assureLambda value ignored = value
 iExpr token = new ParserLiteral(new LexerITok(token))
 scope_contains name scope = case scope.Contains1(name) of 0 -> null | _ -> Mpl.Run.True.singleton
 efunc operation = let saved = operation in saved
+$$4ss_8ef29ec :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4ss_8ef29ec captured value = let saved = captured in tail efunc (saved.Call_1(value))
+$$4sr_8ef292c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4sr_8ef292c captures instructions = let continuation = captures[0] in let emitter = captures[1] in tail emitter.Call_1(new Mpl.Run.Cons(new OP_EM_BIND(Mpl.Run.Function.closure $$4ss_8ef29ec1 continuation 2), instructions))
+eBind emitter continuation = let saved = emitter in let captures : Mpl.ObjectArray = object_array([continuation,saved]) in Mpl.Run.Function.closure $$4sr_8ef292c2 captures 2
+$$4td_8ef098c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4td_8ef098c captured argument = captured
+eTwo first second = let saved = second in tail eBind first (Mpl.Run.Function.closure $$4td_8ef098c75 saved 2)
+eThree first second third = tail eTwo (eTwo first second) third
+eFour first second third fourth = tail eTwo (eThree first second third) fourth
