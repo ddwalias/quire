@@ -618,9 +618,143 @@ public partial class PlotControl
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four shapes failed: nested positive with an IsNaN early return; combined if (!(A && B && C)) return; positive MinHeight block with nested early returns; named bool locals for the two tests (Quire 66 vs Mathcad 64 instructions). Epilogue-redirected returns in the nested forms. See docs/mirror/work/lane-controls-worker-b.md")]
     private void PreserveGraphHeightAfterShowingBelowLegend() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void MakeSurePlotLegendNotOutsidePlot(bool changePlotSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void MakeSurePlotLegendNotOutsidePlot(bool changePlotSize)
+    {
+        if (_plotLegend == null || PlotLegendPositions == null || !PlotLegend.ViewModel.ShowPlotLegend)
+        {
+            return;
+        }
+        if (_plotGrid == null)
+        {
+            return;
+        }
+        if (!IsLoaded)
+        {
+            return;
+        }
+        PlotItemPlaceholder plotItemPlaceholder = PlotLegendPositions[_plotLegendPositionIndex];
+        int column = Grid.GetColumn(plotItemPlaceholder);
+        int columnSpan = Math.Max(Grid.GetColumnSpan(plotItemPlaceholder), 1);
+        double columnsWidth = 0.0;
+        for (int i = 0; i < columnSpan; i++)
+        {
+            columnsWidth += _plotGrid.ColumnDefinitions[column + i].ActualWidth;
+        }
+        int row = Grid.GetRow(plotItemPlaceholder);
+        int rowSpan = Math.Max(Grid.GetRowSpan(plotItemPlaceholder), 1);
+        double rowsHeight = 0.0;
+        for (int j = 0; j < rowSpan; j++)
+        {
+            rowsHeight += _plotGrid.RowDefinitions[row + j].ActualHeight;
+        }
+        double legendWidth = _plotLegend.ActualWidth + _plotLegend.Margin.Left + _plotLegend.Margin.Right + plotItemPlaceholder.Padding.Left + plotItemPlaceholder.Padding.Right;
+        double legendHeight = _plotLegend.ActualHeight + _plotLegend.Margin.Top + _plotLegend.Margin.Bottom + plotItemPlaceholder.Padding.Top + plotItemPlaceholder.Padding.Bottom;
+        double widthOverflow = legendWidth - columnsWidth;
+        double heightOverflow = legendHeight - rowsHeight;
+        if (_doubleComparer.Compare(widthOverflow, 0.0) <= 0 && _doubleComparer.Compare(heightOverflow, 0.0) <= 0)
+        {
+            return;
+        }
+        if (changePlotSize)
+        {
+            if (_doubleComparer.Compare(widthOverflow, 0.0) > 0)
+            {
+                Width += widthOverflow;
+            }
+            if (_doubleComparer.Compare(heightOverflow, 0.0) > 0)
+            {
+                Height += heightOverflow;
+            }
+        }
+        else
+        {
+            // Mathcad returns inline when the width does not overflow; an else-if would branch to the shared return.
+            if (_doubleComparer.Compare(widthOverflow, 0.0) <= 0)
+            {
+                return;
+            }
+            double newWidth = _plotLegend.Width - widthOverflow;
+            _plotLegend.Width = Math.Max(newWidth, _plotLegend.MinWidth);
+        }
+    }
 
-    private void MakeSureXEquationsNotOutsidePlot(bool changePlotSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void MakeSureXEquationsNotOutsidePlot(bool changePlotSize)
+    {
+        // One early return per condition: a combined || guard branches differently from Mathcad.
+        if (_expressionVisibilityChangeInProgress)
+        {
+            return;
+        }
+        if (_rangeLegendPositionIndex != 0 && _rangeLegendPositionIndex != 1)
+        {
+            return;
+        }
+        if (_plotGrid == null)
+        {
+            return;
+        }
+        if (!IsLoaded)
+        {
+            return;
+        }
+        PlotItemPlaceholder plotItemPlaceholder = XLegendsPositions[_rangeLegendPositionIndex];
+        int column = Grid.GetColumn(plotItemPlaceholder);
+        int columnSpan = Grid.GetColumnSpan(plotItemPlaceholder);
+        double columnsWidth = 0.0;
+        for (int i = 0; i < columnSpan; i++)
+        {
+            columnsWidth += _plotGrid.ColumnDefinitions[column + i].ActualWidth;
+        }
+        double overflowWidth = _rangeEquations.ActualWidth - columnsWidth + _rangeEquations.Margin.Left + _rangeEquations.Margin.Right + plotItemPlaceholder.Padding.Left + plotItemPlaceholder.Padding.Right;
+        DebugTools.DevAssert(plotItemPlaceholder.Margin.Left == plotItemPlaceholder.Margin.Right && plotItemPlaceholder.Margin.Left == 0.0, null);
+        if (_doubleComparer.Compare(overflowWidth, 0.0) <= 0)
+        {
+            return;
+        }
+        if (changePlotSize)
+        {
+            _xEquationSizeChangingDueToPlotSizeChanged = false;
+            Width += overflowWidth;
+            return;
+        }
+        else
+        {
+            // Mathcad allocates the two equation list locals after the loop index, which needs this nested block.
+            EquationList rightMostEquationList = RightMostEquationList;
+            EquationList leftMostEquationList = LeftMostEquationList;
+            if (_doubleComparer.Compare(rightMostEquationList.ActualWidth, rightMostEquationList.MinWidth) > 0)
+            {
+                if (rightMostEquationList == _rangeEquations)
+                {
+                    _xEquationSizeChangingDueToPlotSizeChanged = true;
+                }
+                if (overflowWidth < rightMostEquationList.Width)
+                {
+                    rightMostEquationList.Width -= overflowWidth;
+                }
+                else
+                {
+                    rightMostEquationList.Width = rightMostEquationList.MinWidth;
+                }
+            }
+            else if (_doubleComparer.Compare(leftMostEquationList.ActualWidth, leftMostEquationList.MinWidth) > 0)
+            {
+                if (leftMostEquationList == _rangeEquations)
+                {
+                    _xEquationSizeChangingDueToPlotSizeChanged = true;
+                }
+                if (overflowWidth < leftMostEquationList.Width)
+                {
+                    leftMostEquationList.Width -= overflowWidth;
+                }
+                else
+                {
+                    leftMostEquationList.Width = leftMostEquationList.MinWidth;
+        
+        }
+    }
+        }
+    }
 
     private EquationList RightMostEquationList
     {
@@ -1467,7 +1601,30 @@ public partial class PlotControl
 		UnRegisterLegendsToEvents(PlotLegendPositions);
 	}
 
-    protected void UpdatePlaceholders() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected void UpdatePlaceholders()
+    {
+        // Positive guard: Mathcad branches to one shared return, while a guard return here is emitted inline.
+        if (XLegendsPositions != null && YLegendsPositions != null)
+        {
+            IEnumerable<PlotItemPlaceholder> placeholders = XLegendsPositions.Concat(YLegendsPositions);
+            if (PlotTitlePositions != null)
+            {
+                placeholders = placeholders.Concat(PlotTitlePositions);
+            }
+            if (XAxisTitlePlaceholder != null && YAxisTitlePlaceholder != null)
+            {
+                placeholders = placeholders.Concat(new PlotItemPlaceholder[1] { XAxisTitlePlaceholder }).Concat(new PlotItemPlaceholder[1] { YAxisTitlePlaceholder });
+            }
+            if (PlotLegendPositions != null)
+            {
+                placeholders = placeholders.Concat(PlotLegendPositions);
+            }
+            foreach (PlotItemPlaceholder placeholder in placeholders)
+            {
+                placeholder.Update(GridCellSize, SnapToGrid);
+            }
+        }
+    }
 
     public override void OnApplyTemplate() {
 		base.OnApplyTemplate();
