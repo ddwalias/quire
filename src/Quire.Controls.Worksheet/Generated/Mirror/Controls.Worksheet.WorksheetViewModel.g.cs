@@ -15,10 +15,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+WorksheetMouseDownHandler, Ptc.Controls.Worksheet")]
     private partial class WorksheetMouseDownHandler
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Worksheet.WorksheetViewModel _worksheetViewModel;
-        [global::Quire.Mirror.MirrorStub]
-        public WorksheetMouseDownHandler(global::Quire.Controls.Worksheet.WorksheetViewModel worksheetViewModel) { }
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveItemCommand, Ptc.Controls.Worksheet")]

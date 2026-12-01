@@ -5602,6 +5602,13 @@ public void RequestNavigateHandler(IWorksheetControl worksheetControl, global::S
 
 private partial class WorksheetMouseDownHandler
     {
+        private readonly WorksheetViewModel _worksheetViewModel;
+
+        public WorksheetMouseDownHandler(WorksheetViewModel worksheetViewModel)
+        {
+            _worksheetViewModel = worksheetViewModel;
+        }
+
         public bool HandlePreviewMouseUp(object originalSource)
         {
             IWhiteboardItem whiteboardItem = GetWhiteboardItem(originalSource);
