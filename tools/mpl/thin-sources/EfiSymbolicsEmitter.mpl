@@ -320,6 +320,40 @@ field $$4uq_8f47b2c7
 static $$4uq_8f47b2c7 : System.Delegate = delegate $$4uq_8f47b2c
 field $$4up_8f47a6c8
 static $$4up_8f47a6c8 : System.Delegate = delegate $$4up_8f47a6c
+field $_pe_map_matrix_8e1605c9
+static $_pe_map_matrix_8e1605c9 : System.Delegate = delegate $_pe_map_matrix_8e1605c
+field $$4v1_8f4806c10
+static $$4v1_8f4806c10 : System.Delegate = delegate $$4v1_8f4806c
+field $$4uu_8f47e2c11
+static $$4uu_8f47e2c11 : System.Delegate = delegate $$4uu_8f47e2c
+field $$4ut_8f47d6c12
+static $$4ut_8f47d6c12 : System.Delegate = delegate $$4ut_8f47d6c
+field $$5fd_8e142fc13
+static $$5fd_8e142fc13 : Mpl.Object = delegate $$5fd_8e142fc
+field $$5ft_8e1511414
+static $$5ft_8e1511414 : Mpl.Object = delegate $$5ft_8e15114
+field $$5gd_8e16f6415
+static $$5gd_8e16f6415 : Mpl.Object = delegate $$5gd_8e16f64
+field $$4vi_8f4b9cc16
+static $$4vi_8f4b9cc16 : System.Delegate = delegate $$4vi_8f4b9cc
+field $$4vh_8f4b90c17
+static $$4vh_8f4b90c17 : System.Delegate = delegate $$4vh_8f4b90c
+field $$5gt_8ddabb418
+static $$5gt_8ddabb418 : Mpl.Object = delegate $$5gt_8ddabb4
+field $$4vl_8f4bc0c19
+static $$4vl_8f4bc0c19 : System.Delegate = delegate $$4vl_8f4bc0c
+field $$4vk_8f4bb4c20
+static $$4vk_8f4bb4c20 : System.Delegate = delegate $$4vk_8f4bb4c
+field $$4vj_8f4ba8c21
+static $$4vj_8f4ba8c21 : System.Delegate = delegate $$4vj_8f4ba8c
+field $$5hd_8de2a2422
+static $$5hd_8de2a2422 : Mpl.Object = delegate $$5hd_8de2a24
+field $$5ht_8de485c23
+static $$5ht_8de485c23 : Mpl.Object = delegate $$5ht_8de485c
+field $$4vn_8f4bd8c24
+static $$4vn_8f4bd8c24 : System.Delegate = delegate $$4vn_8f4bd8c
+field $$4vm_8f4bccc25
+static $$4vm_8f4bccc25 : System.Delegate = delegate $$4vm_8f4bccc
 field $$4td_8ef098c75
 static $$4td_8ef098c75 : System.Delegate = delegate $$4td_8ef098c
 field $$4te_8ef0a4c69
@@ -391,6 +425,43 @@ $$4uq_8f47b2c value pair = let pair_array : Mpl.ObjectArray = pair in object_arr
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4up_8f47a6c captures value = let saved_value : Mpl.ObjectArray = value in let function : Mpl.Object = captures[1] in tail function.Call_1(object_array([new Mpl.Run.Cons(captures[0], saved_value[0]), saved_value[1]]))
+pe_map function list = case list of null -> tail pe_return null | Cons pair -> let captures : Mpl.ObjectArray = object_array([pair.Field2,function]) in let saved_function : Mpl.Object = function in tail pe_bind (saved_function.Call_1(pair.Field1)) (Mpl.Run.Function.closure $$4ut_8f47d6c12 captures 2)
+$$4ut_8f47d6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4ut_8f47d6c captures value = let saved_value : Mpl.Object = value in tail pe_bind (pe_map captures[1] captures[0]) (Mpl.Run.Function.closure $$4uu_8f47e2c11 saved_value 2)
+$$4uu_8f47e2c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4uu_8f47e2c value rest = tail pe_return (new Mpl.Run.Cons(value, rest))
+pe_mapExpr function expression = case expression of EfiSymbolicsParser.Seq sequence -> tail_direct pe_bind (pe_map function sequence.Field1) $$5fd_8e142fc13 | EfiSymbolicsParser.Parens parens -> let saved_function : Mpl.Object = function in tail_direct pe_bind (saved_function.Call_1(parens.Field1)) $$5ft_8e1511414 | EfiSymbolicsParser.SMat matrix -> tail_direct pe_bind (pe_map_matrix function matrix.Field1) $$5gd_8e16f6415 | EfiSymbolicsParser.App(appFunction, appArguments) -> let captures : Mpl.ObjectArray = object_array([appArguments,function]) in let saved_function : Mpl.Object = function in tail_direct pe_bind (saved_function.Call_1(appFunction)) (Mpl.Run.Function.closure $$4vh_8f4b90c17 captures 2) | EfiSymbolicsParser.SList list -> tail_direct pe_bind (pe_map function list.Field1) $$5gt_8ddabb418 | EfiSymbolicsParser.SPiecewise piecewise -> let saved_function : Mpl.Object = function in tail_direct pe_bind (pe_map (Mpl.Run.Function.closure $$4vj_8f4ba8c21 saved_function 2) piecewise.Field1) $$5hd_8de2a2422 | EfiSymbolicsParser.Progn progn -> tail_direct pe_bind (pe_map function progn.Field1) $$5ht_8de485c23 | EfiSymbolicsParser.SVec(vectorFunction, vectorArguments) -> let captures : Mpl.ObjectArray = object_array([vectorArguments,function]) in let saved_function : Mpl.Object = function in tail_direct pe_bind (saved_function.Call_1(vectorFunction)) (Mpl.Run.Function.closure $$4vm_8f4bccc25 captures 2) | _ -> match_failure
+$$5fd_8e142fc :: Mpl.Object->Mpl.Object;
+$$5fd_8e142fc value = tail pe_return (new EfiSymbolicsParser.Seq(value))
+$$5ft_8e15114 :: Mpl.Object->Mpl.Object;
+$$5ft_8e15114 value = tail pe_return (new EfiSymbolicsParser.Parens(value))
+$$5gd_8e16f64 :: Mpl.Object->Mpl.Object;
+$$5gd_8e16f64 value = tail pe_return (new EfiSymbolicsParser.SMat(value))
+$$4vh_8f4b90c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4vh_8f4b90c captures value = let saved_value : Mpl.Object = value in tail pe_bind (pe_map captures[1] captures[0]) (Mpl.Run.Function.closure $$4vi_8f4b9cc16 saved_value 2)
+$$4vi_8f4b9cc :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4vi_8f4b9cc function argument = tail pe_return (new EfiSymbolicsParser.App(function, argument))
+$$5gt_8ddabb4 :: Mpl.Object->Mpl.Object;
+$$5gt_8ddabb4 value = tail pe_return (new EfiSymbolicsParser.SList(value))
+$$4vj_8f4ba8c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4vj_8f4ba8c function pair = let pair_array : Mpl.ObjectArray = pair in let captures : Mpl.ObjectArray = object_array([pair_array[1],function]) in let saved_function : Mpl.Object = function in tail pe_bind (saved_function.Call_1(pair_array[0])) (Mpl.Run.Function.closure $$4vk_8f4bb4c20 captures 2)
+$$4vk_8f4bb4c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4vk_8f4bb4c captures value = let saved_value : Mpl.Object = value in let saved_function : Mpl.Object = captures[1] in tail pe_bind (saved_function.Call_1(captures[0])) (Mpl.Run.Function.closure $$4vl_8f4bc0c19 saved_value 2)
+$$4vl_8f4bc0c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4vl_8f4bc0c first second = tail pe_return (object_array([first,second]))
+$$5hd_8de2a24 :: Mpl.Object->Mpl.Object;
+$$5hd_8de2a24 value = tail pe_return (new EfiSymbolicsParser.SPiecewise(value))
+$$5ht_8de485c :: Mpl.Object->Mpl.Object;
+$$5ht_8de485c value = tail pe_return (new EfiSymbolicsParser.Progn(value))
+$$4vm_8f4bccc :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4vm_8f4bccc captures value = let saved_value : Mpl.Object = value in tail pe_bind (pe_map captures[1] captures[0]) (Mpl.Run.Function.closure $$4vn_8f4bd8c24 saved_value 2)
+$$4vn_8f4bd8c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4vn_8f4bd8c value rest = tail pe_return (new EfiSymbolicsParser.SVec(value,rest))
+pe_map_matrix function matrix = let fixed : Mpl.Object = ((McdRun.values.as_matrix matrix) as Mcd.MatVal).Fix() in let cols : Mpl.I4 = (fixed as Mcd.MatVal).get_Cols() in let rows : Mpl.I4 = (fixed as Mcd.MatVal).get_Rows() in let dimensions : Mpl.ObjectArray = object_array([cols,fixed,rows]) in tail $_pe_map_matrix_8e1605c dimensions function 0 0 null
+$_pe_map_matrix_8e1605c :: Mpl.ObjectArray->Mpl.Object->Mpl.I4->Mpl.I4->Mpl.Object->Mpl.Object;
+$_pe_map_matrix_8e1605c dimensions function row column accumulated = if column ==. (dimensions[0] as Mpl.I4) then tail pe_return (McdRun.values.init_array' (dimensions[2] as Mpl.I4) (dimensions[0] as Mpl.I4) ((MplPrelude.values.reverse).Call_1(accumulated))) else if row ==. (dimensions[2] as Mpl.I4) then tail $_pe_map_matrix_8e1605c dimensions function 0 (column +. 1) accumulated else let captures : Mpl.ObjectArray = object_array([function,row,column,accumulated,Mpl.Run.Function.closure $_pe_map_matrix_8e1605c9 dimensions 5]) in let saved_function : Mpl.Object = function in tail pe_bind (saved_function.Call_1(((dimensions[1] as Mcd.MatVal).mcd_get_2(row as Mpl.U4,column as Mpl.U4)))) (Mpl.Run.Function.closure $$4v1_8f4806c10 captures 2)
+$$4v1_8f4806c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4v1_8f4806c captures value = tail (captures[4]).Call_4(captures[0], ((captures[1] as Mpl.I4) +. 1), (captures[2] as Mpl.I4), new Mpl.Run.Cons(value, captures[3]))
 eDoScopes transform = tail epusher (new OP_EM_DO_SCOPES(transform))
 eempty value = tail epusher (new OP_EM_RETURN(value))
 eDoSchema transform = tail epusher (new OP_EM_DO_SCHEMA(transform))

@@ -263,7 +263,7 @@ static IReadOnlyList<string> ParseTypeArguments(string text)
 }
 
 static Type MapMplType(string type) => type.StartsWith("Mpl.F8", StringComparison.Ordinal) ? typeof(double)
-    : type == "Mpl.I4" ? typeof(int) : typeof(object);
+    : type == "Mpl.I4" ? typeof(int) : type == "Mpl.U4" ? typeof(uint) : typeof(object);
 
 static Type DefineDataConstructorType(MplModuleBuilder module, string typeNamespace, string moduleName,
     MplDataConstructor constructor, string install)
@@ -1007,6 +1007,7 @@ static Type ResolveMplLocalType(string sourceType, IReadOnlyDictionary<string, T
 {
     if (aliases.TryGetValue(sourceType, out var alias)) return alias;
     if (sourceType is "Mpl.String" or "System.String") return typeof(string);
+    if (sourceType == "Mpl.U4") return typeof(uint);
     if (sourceType is "Mpl.String[]" or "System.String[]") return typeof(string[]);
     if (sourceType is "Mcd.MatVal" or "Mcd.NumVal" or "Mcd.DimVal")
         return Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
@@ -1109,6 +1110,7 @@ static Type MapPrimitiveMplType(string sourceType)
     return typeName switch
     {
         "Mpl.I4" => typeof(int),
+        "Mpl.U4" => typeof(uint),
         "Mpl.ObjectArray" => typeof(object[]),
         "Mpl.F8" => typeof(double),
         "McdRun.I" => typeof(int),
@@ -1467,6 +1469,7 @@ static void EmitReturningExpression(MplExpr expression,
             locals.Add(let.Name, local);
             il.Emit(OpCodes.Stloc, local);
             EmitReturningExpression(let.Body, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
+            locals.Remove(let.Name);
             return;
         case MplIfNull conditional:
             var argument = Array.IndexOf(arguments, conditional.Value);
@@ -1670,7 +1673,7 @@ static void EmitReturningExpression(MplExpr expression,
             EmitForList(loop, il, locals, arguments, methods, typeAliases, install);
             return;
         default:
-            if (expression is MplCall or MplTail)
+            if (expression is MplCall or MplTail or MplDirectTail)
             {
             EmitTailValue(expression, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
                 return;
@@ -1751,9 +1754,11 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
         il.MarkLabel(armLabel);
         if (arm.BoundFields.Any(binder => binder is not null))
         {
-            var constructorType = ResolveImportedType(
-                MplCompilerContext.DataConstructorTypes.GetValueOrDefault(arm.Constructor,
-                    MplCompilerContext.CurrentModuleName + "." + arm.Constructor), install);
+            var constructorTypeName = arm.Constructor.StartsWith("EfiSymbolicsParser.", StringComparison.Ordinal)
+                ? arm.Constructor
+                : MplCompilerContext.DataConstructorTypes.GetValueOrDefault(arm.Constructor,
+                    MplCompilerContext.CurrentModuleName + "." + arm.Constructor);
+            var constructorType = ResolveImportedType(constructorTypeName, install);
             var constructorLocal = il.DeclareLocal(constructorType);
             il.Emit(OpCodes.Stloc, constructorLocal);
             if (arm.Body is MplField
@@ -2011,6 +2016,12 @@ static void EmitTailValue(MplExpr expression,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods,
     IReadOnlyDictionary<string, Type> typeAliases, string install, string methodName, Type? returnType = null)
 {
+    if (expression is MplDirectTail { Expression: MplCall directCall })
+    {
+        EmitCall(directCall, il, locals, arguments, methods, typeAliases, install, tail: true);
+        il.Emit(OpCodes.Ret);
+        return;
+    }
     if (expression is MplTail { Expression: MplCall joinCall }
         && MplCompilerContext.SharedTailJoin is { } tailJoin
         && SameTailTarget(joinCall, tailJoin.Call))
@@ -2591,9 +2602,12 @@ static MethodInfo ResolveInstanceMethod(Type receiverType, string methodName, in
         0 => throw new MissingMethodException($"Instance method {receiverType.FullName}.{methodName}/{parameterCount} was not found."),
         _ => throw new AmbiguousMatchException($"Instance method {receiverType.FullName}.{methodName}/{parameterCount} is ambiguous."),
     };
-    return result.IsGenericMethodDefinition
-        ? result.MakeGenericMethod(Enumerable.Repeat(typeof(object), result.GetGenericArguments().Length).ToArray())
-        : result;
+    if (!result.IsGenericMethodDefinition) return result;
+    var genericArguments = methodName == "Call_4" && result.GetGenericArguments().Length == parameterCount + 1
+        && argumentTypes is not null
+        ? new[] { typeof(object) }.Concat(argumentTypes).ToArray()
+        : Enumerable.Repeat(typeof(object), result.GetGenericArguments().Length).ToArray();
+    return result.MakeGenericMethod(genericArguments);
 }
 
 static int InstanceCallArgumentsScore(MethodInfo method, IReadOnlyList<Type> argumentTypes)
@@ -2656,7 +2670,14 @@ static Type InferCallArgumentType(MplExpr expression,
     if (expression is MplVariable { Name: var staticFieldName } && staticFieldName.Contains('.', StringComparison.Ordinal))
         return ResolveExternalField(staticFieldName, install).FieldType;
     if (expression is MplCall { Function: MplVariable operation } operatorCall && IsMplOperator(operation.Name))
+    {
+        var argumentTypes = operatorCall.Arguments
+            .Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray();
+        if (argumentTypes.Length == 2 && argumentTypes.All(type => type == typeof(int))
+            && TryGetInt32Operator(operation.Name, out _, out var returnsBoolean))
+            return returnsBoolean ? typeof(object) : typeof(int);
         return ResolvePreludeOperator(operation.Name, operatorCall.Arguments, locals, typeAliases, install).ReturnType;
+    }
     if (expression is MplAsType cast)
         return ResolveMplLocalType(cast.TypeName, typeAliases, install);
     if (expression is MplCall { Function: MplVariable function } call && function.Name.Contains('.', StringComparison.Ordinal))
@@ -3008,8 +3029,10 @@ static void EmitValue(MplExpr expression,
         }
         case MplNew creation:
         {
-            var typeName = MplCompilerContext.DataConstructorTypes.GetValueOrDefault(creation.TypeName,
-                creation.TypeName);
+            var explicitlyQualified = creation.TypeName.StartsWith("EfiSymbolicsParser.", StringComparison.Ordinal);
+            var typeName = explicitlyQualified ? creation.TypeName
+                : MplCompilerContext.DataConstructorTypes.GetValueOrDefault(creation.TypeName,
+                    creation.TypeName);
             var type = MplCompilerContext.GeneratedTypes.TryGetValue(creation.TypeName, out var generatedType)
                 ? generatedType
                 : typeAliases.TryGetValue(typeName, out var aliasedType)
@@ -3017,8 +3040,11 @@ static void EmitValue(MplExpr expression,
                 : MplCompilerContext.SourceTypeAliases.TryGetValue(creation.TypeName, out var sourceTypeAlias)
                     ? ResolveImportedType(sourceTypeAlias, install)
                     : ResolveImportedType(typeName, install);
-            var argumentTypes = MplCompilerContext.DataConstructorArgumentTypes.GetValueOrDefault(creation.TypeName)
-                ?? creation.Arguments.Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray();
+            var argumentTypes = !explicitlyQualified
+                ? MplCompilerContext.DataConstructorArgumentTypes.GetValueOrDefault(creation.TypeName)
+                : null;
+            argumentTypes ??= creation.Arguments.Select(argument =>
+                InferCallArgumentType(argument, locals, typeAliases, install)).ToArray();
             foreach (var argument in creation.Arguments)
                 EmitValue(argument, il, locals, arguments, methods, typeAliases, install);
             var constructor = MplCompilerContext.Constructors.TryGetValue(creation.TypeName, out var emittedConstructor)
@@ -3042,8 +3068,16 @@ static void EmitValue(MplExpr expression,
         }
         case MplAsType cast:
         {
-            _ = ResolveMplLocalType(cast.TypeName, typeAliases, install);
             EmitValue(cast.Value, il, locals, arguments, methods, typeAliases, install);
+            var castType = ResolveMplLocalType(cast.TypeName, typeAliases, install);
+            if ((cast.TypeName == "Mpl.I4" || cast.TypeName == "Mpl.F8")
+                && (cast.Value is not MplVariable variable
+                    || !arguments.Contains(variable.Name, StringComparer.Ordinal))
+                && InferCallArgumentType(cast.Value, locals, typeAliases, install) == typeof(object))
+            {
+                il.Emit(OpCodes.Unbox, castType);
+                il.Emit(OpCodes.Ldobj, castType);
+            }
             return;
         }
         case MplCaseType typeCase:
@@ -3350,6 +3384,7 @@ internal sealed record MplCaseTag(MplExpr Value, IReadOnlyList<MplTagCaseArm> Ar
 internal sealed record MplTagCaseArm(string Constructor, IReadOnlyList<string?> BoundFields, MplExpr Body,
     int AlternativeGroup = 0);
 internal sealed record MplTail(MplExpr Expression) : MplExpr;
+internal sealed record MplDirectTail(MplExpr Expression) : MplExpr;
 internal sealed record MplNew(string TypeName, IReadOnlyList<MplExpr> Arguments) : MplExpr;
 internal sealed record MplIsType(MplExpr Value, string TypeName) : MplExpr;
 internal sealed record MplAsType(MplExpr Value, string TypeName) : MplExpr;
@@ -3408,6 +3443,7 @@ internal static class MplExpressionParser
             if (Take("foldr"))
                 return new MplFoldVector(ParseAtom(), ParseAtom(), ParseAtom());
             if (Take("tail")) return new MplTail(ParseExpression());
+            if (Take("tail_direct")) return new MplDirectTail(ParseExpression());
             if (Take("case"))
             {
                 var value = ParseApplication();
