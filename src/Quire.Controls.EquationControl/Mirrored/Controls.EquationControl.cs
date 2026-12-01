@@ -457,7 +457,16 @@ public partial class EquationControl
         DeserializeLabeledIdFormat = MathFormatForPaste.Instance.DocumentLabeledIdFormat;
     }
 
-    protected override void OnTemplateChanged(global::System.Windows.Controls.ControlTemplate oldTemplate, global::System.Windows.Controls.ControlTemplate newTemplate) => base.OnTemplateChanged(oldTemplate, newTemplate);
+    protected override void OnTemplateChanged(global::System.Windows.Controls.ControlTemplate oldTemplate, global::System.Windows.Controls.ControlTemplate newTemplate)
+    {
+        if (oldTemplate != null)
+        {
+            object content = Content;
+            Content = null;
+            Content = content;
+        }
+        base.OnTemplateChanged(oldTemplate, newTemplate);
+    }
 
     public string Algorithm
     {
@@ -682,7 +691,10 @@ public partial class EquationControl
         InputBindings.Add(new global::System.Windows.Input.KeyBinding(global::System.Windows.Documents.EditingCommands.MoveUpByPage, global::Quire.Wpf.Gestures.PageUp));
     }
 
-    protected override void OnContextMenuClosing(global::System.Windows.Controls.ContextMenuEventArgs e) => base.OnContextMenuClosing(e);
+    protected override void OnContextMenuClosing(global::System.Windows.Controls.ContextMenuEventArgs e)
+    {
+        ContextMenu = null;
+    }
 
     private void SetContextMenu(string contextMenuKey)
     {
@@ -1129,7 +1141,19 @@ public partial class EquationControl
 
     public bool IsScriptableControl => _model.IsScriptableControl;
 
-    protected override void OnGotFocus(global::System.Windows.RoutedEventArgs e) => base.OnGotFocus(e);
+    protected override void OnGotFocus(global::System.Windows.RoutedEventArgs e)
+    {
+        e.Handled = true;
+        base.OnGotFocus(e);
+        if (_view.IsVisible)
+        {
+            FocusViewAndUpdateNavigatorStateIfNeeded();
+        }
+        else
+        {
+            _view.IsVisibleChanged += ViewOnIsVisibleChanged;
+        }
+    }
 
     private void FocusViewAndUpdateNavigatorStateIfNeeded()
     {
@@ -1157,7 +1181,15 @@ public partial class EquationControl
         }
     }
 
-    protected override void OnGotKeyboardFocus(global::System.Windows.Input.KeyboardFocusChangedEventArgs e) => base.OnGotKeyboardFocus(e);
+    protected override void OnGotKeyboardFocus(global::System.Windows.Input.KeyboardFocusChangedEventArgs e)
+    {
+        base.OnGotKeyboardFocus(e);
+        if (e.NewFocus != this)
+        {
+            return;
+        }
+        ImeHandler.HandleImeFocus();
+    }
 
     protected override void OnKeyDown(global::System.Windows.Input.KeyEventArgs e) => base.OnKeyDown(e);
 
@@ -1198,7 +1230,10 @@ public partial class EquationControl
         return position;
     }
 
-    protected override void OnTextInput(global::System.Windows.Input.TextCompositionEventArgs e) => base.OnTextInput(e);
+    protected override void OnTextInput(global::System.Windows.Input.TextCompositionEventArgs e)
+    {
+        _view.RaiseEvent(e);
+    }
 
     protected void AnimateShow()
     {
@@ -1234,7 +1269,17 @@ public partial class EquationControl
 
     public EquationEditModeEnum Mode => _model.Mode;
 
-    public override void EndInit() => base.EndInit();
+    public override void EndInit()
+    {
+        base.EndInit();
+        ResultManager.DispatchResult(this);
+        if (InCustomInitialization)
+        {
+            InCustomInitialization = false;
+        }
+        CommandBindings.Clear();
+        BindCommands();
+    }
 
     public EngineResult EngineResult { get; set; }
 
@@ -2232,7 +2277,12 @@ public partial class EquationControl
         }
     }
 
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint) => base.MeasureOverride(constraint);
+    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size constraint)
+    {
+        global::System.Windows.Size result = base.MeasureOverride(constraint);
+        _view.RaiseEvent(new global::System.Windows.RoutedEventArgs(CommonRoutedEvents.WasMeasuredEvent));
+        return result;
+    }
 
     private void FixCaretToRightMostPositionAfterClipping()
     {
@@ -2517,9 +2567,19 @@ public partial class EquationControl
 
     public void InsertUnitMonomial(System.Collections.Generic.IEnumerable<Quire.Calculation.Core.Unit> unitMonomial) => _view.FireInsertUnitMonomial(unitMonomial);
 
-    public override bool ShouldSerializeContent() => base.ShouldSerializeContent();
+    public override bool ShouldSerializeContent()
+    {
+        return false;
+    }
 
-    protected override bool ShouldSerializeProperty(global::System.Windows.DependencyProperty dp) => base.ShouldSerializeProperty(dp);
+    protected override bool ShouldSerializeProperty(global::System.Windows.DependencyProperty dp)
+    {
+        if (dp.Name == "EquationXmlNode")
+        {
+            return false;
+        }
+        return base.ShouldSerializeProperty(dp);
+    }
 
     internal void SetNavigatorStateFromLabel(string label, global::Quire.Direction caretSide, global::Quire.Direction nodeSide)
     {
