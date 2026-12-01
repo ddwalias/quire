@@ -10,6 +10,15 @@ namespace Quire.Controls.Worksheet;
 
 internal partial class WorksheetViewModel
 {
+    internal partial interface IAffectsPagebreaksCommand
+    {
+        void MovePageBreakPositionsForward(IWorksheetPageBreak pageBreak, bool includeStart, int pageCount);
+
+        void MovePageBreakPositionsBackward(IWorksheetPageBreak pageBreak, bool includeStart, int pageCount);
+
+        IEnumerable<IWhiteboardItem> GetItemsBeforePageBreak(Point? referencePoint);
+    }
+
     internal partial class MoveItemsCommand
     {
         private readonly WorksheetControlContent.MoveItemsCommand _contentMoveCommand;

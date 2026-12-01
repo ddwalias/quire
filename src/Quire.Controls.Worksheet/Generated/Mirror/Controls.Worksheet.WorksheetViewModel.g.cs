@@ -80,12 +80,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+IAffectsPagebreaksCommand, Ptc.Controls.Worksheet")]
     internal partial interface IAffectsPagebreaksCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        void MovePageBreakPositionsForward(global::Quire.Controls.Core.IWorksheetPageBreak pageBreak, bool includeStart, int pageCount) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        void MovePageBreakPositionsBackward(global::Quire.Controls.Core.IWorksheetPageBreak pageBreak, bool includeStart, int pageCount) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> GetItemsBeforePageBreak(global::System.Nullable<global::System.Windows.Point> referencePoint) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+WorksheetCommandThatAffectsPageBreaks, Ptc.Controls.Worksheet")]
