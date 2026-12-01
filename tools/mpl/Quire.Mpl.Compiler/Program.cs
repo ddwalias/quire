@@ -2979,6 +2979,7 @@ static Type InferCallArgumentType(MplExpr expression,
 }
 
 static bool IsMplOperator(string name) => name is "mul" or "div" or "*." or "/." or "+." or "-."
+    or "+" or "-" or "*" or "/"
     or "==." or "!=." or ">." or "<." or ">=." or "<=." or "==" or "!=" or ">" or "<" or ">=" or "<=";
 
 static MethodInfo ResolvePreludeOperator(string sourceName, IReadOnlyList<MplExpr> arguments,
@@ -3716,7 +3717,7 @@ internal static class MplExpressionParser
         {
             _source = source;
             _tokens = Regex.Matches(source,
-                    """==\.|!=\.|>=\.|<=\.|>\.|<\.|\+\.|-\.|==|!=|:=|->|\?\?|\*\.|/\.|[\p{L}_$][\p{L}\p{N}\p{S}_.$#!'·'\u0086\u0087]*|[0-9]+(?:[uU])?(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|"(?:\\.|[^"\\])*"|\[|\]|\(|\)|,|;|\||:|\.|=""")
+                    """==\.|!=\.|>=\.|<=\.|>\.|<\.|\+\.|-\.|\*\.|/\.|>=|<=|==|!=|:=|->|\?\?|[+*/-]|[<>]|[\p{L}_$][\p{L}\p{N}\p{S}_.$#!'·'\u0086\u0087]*|[0-9]+(?:[uU])?(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|"(?:\\.|[^"\\])*"|\[|\]|\(|\)|,|;|\||:|\.|=""")
                 .Select(match => match.Value).ToArray();
         }
 
@@ -3869,23 +3870,23 @@ internal static class MplExpressionParser
             if (Take("if"))
             {
                 var condition = ParseApplication();
-                if (Take("==") || Take("!="))
+                if (Take("==") || Take("!=") || Take("<=") || Take(">=") || Take("<") || Take(">"))
                 {
-                    var isNotEqual = _tokens[_position - 1] == "!=";
+                    var operation = _tokens[_position - 1];
                     var right = ParseApplication();
                     Expect("then");
                     var nullTestWhenTrue = ParseExpression();
                     Expect("else");
                     var nullTestWhenFalse = ParseExpression();
-                    return right is MplNull
-                        ? isNotEqual
+                    return right is MplNull && operation is "==" or "!="
+                        ? operation == "!="
                             ? condition is MplVariable notNullVariable
                                 ? new MplIfNull(notNullVariable.Name, nullTestWhenFalse, nullTestWhenTrue, NonNullFirst: true)
                                 : new MplIfNullExpr(condition, nullTestWhenFalse, nullTestWhenTrue, NonNullFirst: true)
                             : condition is MplVariable nullVariable
                                 ? new MplIfNull(nullVariable.Name, nullTestWhenTrue, nullTestWhenFalse)
                                 : new MplIfNullExpr(condition, nullTestWhenTrue, nullTestWhenFalse, NonNullFirst: false)
-                        : new MplIfTruthy(new MplCall(new MplVariable(isNotEqual ? "!=" : "=="), [condition, right]),
+                        : new MplIfTruthy(new MplCall(new MplVariable(operation), [condition, right]),
                             nullTestWhenTrue, nullTestWhenFalse);
                 }
                 if (_position < _tokens.Length && _tokens[_position] is "==." or "!=." or ">." or "<." or ">=." or "<=.")
@@ -3921,7 +3922,8 @@ internal static class MplExpressionParser
         {
             var expression = ParseApplication();
             while (_position < _tokens.Length && _tokens[_position] is "*." or "/." or "+." or "-."
-                or "==." or "!=." or ">." or "<." or ">=." or "<=.")
+                or "==." or "!=." or ">." or "<." or ">=." or "<=." or "+" or "-" or "*" or "/"
+                or "==" or "!=" or ">" or "<" or ">=" or "<=")
             {
                 var operation = _tokens[_position++];
                 var right = ParseApplication();
@@ -3968,6 +3970,7 @@ internal static class MplExpressionParser
             var arguments = new List<MplExpr>();
             while (_position < _tokens.Length && _tokens[_position] is not ("in" or "of" or "then" or "else" or "==" or "!=" or "*." or "/."
                 or "+." or "-." or "==." or "!=." or ">." or "<." or ">=." or "<=."
+                or ">=" or "<=" or ">" or "<" or "+" or "-" or "*" or "/"
                 or "using" or "into" or "do" or "catch" or "as" or ")" or "]" or "," or ";" or "|"))
                 arguments.Add(ParseAtom());
             MplExpr result = arguments.Count == 0 ? function : new MplCall(function, arguments);

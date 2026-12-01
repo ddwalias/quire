@@ -257,3 +257,5 @@ init values = case values of Cons pair -> if pair.Field2 then new Cons(pair.Fiel
 filter predicate values = case values of Cons pair -> let saved_predicate : Mpl.Object = predicate in if saved_predicate.Call_1(pair.Field1) != null then new Cons(pair.Field1, filter predicate pair.Field2) else tail filter predicate pair.Field2 | null -> null
 map function values = case values of Cons pair -> let saved_function : Mpl.Object = function in new Cons(saved_function.Call_1(pair.Field1), map function pair.Field2) | null -> null
 foldl function seed values = case values of Cons pair -> tail foldl function (let saved_function : Mpl.Object = function in saved_function.Call_2(seed, pair.Field1)) pair.Field2 | null -> seed
+drop count values = if count <= 0 then values else case values of Cons pair -> tail drop (count - 1) pair.Field2 | null -> null
+take count values = if count <= 0 then null else case values of Cons pair -> new Cons(pair.Field1, take (count - 1) pair.Field2) | null -> null
