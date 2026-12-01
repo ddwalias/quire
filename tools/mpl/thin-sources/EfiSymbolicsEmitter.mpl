@@ -299,8 +299,22 @@ module EfiSymbolicsEmitter (EfiSymbolicsEmitter.Builder(..),EfiSymbolicsEmitter.
  import Hashtable;
 }
 -- implementation
+representation ParserLiteral = EfiSymbolicsParser.Literal;
+representation LexerITok = EfiSymbolicsLexer.ITok;
+field $$4st_8ef2aac0
+static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
+epusher operation = let saved = operation in Mpl.Run.Function.closure $$4st_8ef2aac0 saved 2
+$$4st_8ef2aac :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4st_8ef2aac operation captures = new Mpl.Run.Cons(operation, captures)
+eDoScopes transform = tail epusher (new OP_EM_DO_SCOPES(transform))
+eempty value = tail epusher (new OP_EM_RETURN(value))
+eDoSchema transform = tail epusher (new OP_EM_DO_SCHEMA(transform))
+eDoIndent transform = tail epusher (new OP_EM_DO_INDENT(transform))
+eDoCount transform = tail epusher (new OP_EM_DO_COUNT(transform))
+eDoWriter transform = tail epusher (new OP_EM_DO_WRITER(transform))
 runEmitter state = let working = state in case working.instructions of null -> state | Cons pair -> case pair.Field1 of OP_EM_BIND bind -> let bind_function = bind.Field1 in tail runEmitter (new EmitterState(bind_function.Call_2(head working.values, pair.Field2), working.values, working.writer, working.indent_level, working.token_count, working.schema, working.scopes)) | OP_EM_RETURN value -> tail runEmitter (new EmitterState(pair.Field2, new Mpl.Run.Cons(value, working.values), working.writer, working.indent_level, working.token_count, working.schema, working.scopes)) | OP_EM_DO_SCHEMA update -> let schema_function = update.Field1 in let schema_result = schema_function.Call_1(working.schema) in tail runEmitter (new EmitterState(pair.Field2, new Mpl.Run.Cons(schema_result, working.values), working.writer, working.indent_level, working.token_count, schema_result, working.scopes)) | OP_EM_DO_INDENT update -> let indent_function = update.Field1 in let indent_result = indent_function.Call_1(working.indent_level) in tail runEmitter (new EmitterState(pair.Field2, new Mpl.Run.Cons(indent_result, working.values), working.writer, indent_result, working.token_count, working.schema, working.scopes)) | OP_EM_DO_COUNT update -> let count_function = update.Field1 in let count_result = count_function.Call_1(working.token_count) in tail runEmitter (new EmitterState(pair.Field2, new Mpl.Run.Cons(count_result, working.values), working.writer, working.indent_level, count_result, working.schema, working.scopes)) | OP_EM_DO_WRITER update -> let writer_function = update.Field1 in let writer_result = writer_function.Call_1(working.writer) in tail runEmitter (new EmitterState(pair.Field2, new Mpl.Run.Cons(writer_result, working.values), writer_result, working.indent_level, working.token_count, working.schema, working.scopes)) | OP_EM_DO_SCOPES update -> let scopes_function = update.Field1 in let scopes_result = scopes_function.Call_1(working.scopes) in tail runEmitter (new EmitterState(pair.Field2, new Mpl.Run.Cons(scopes_result, working.values), working.writer, working.indent_level, working.token_count, working.schema, scopes_result)) | _ -> match_failure
 parseMuPad text = tail (EfiSymbolicsParser.values.parseMuPadString).Call_1 text
 parseMathcad text = tail (EfiSymbolicsParser.values.parseMathcadString).Call_1 text
 dbg_print value = value
 assureLambda value ignored = value
+iExpr token = new ParserLiteral(new LexerITok(token))

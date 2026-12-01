@@ -2952,7 +2952,10 @@ static void EmitValue(MplExpr expression,
             var type = MplCompilerContext.GeneratedTypes.TryGetValue(creation.TypeName, out var generatedType)
                 ? generatedType
                 : typeAliases.TryGetValue(typeName, out var aliasedType)
-                ? aliasedType : ResolveImportedType(typeName, install);
+                ? aliasedType
+                : MplCompilerContext.SourceTypeAliases.TryGetValue(creation.TypeName, out var sourceTypeAlias)
+                    ? ResolveImportedType(sourceTypeAlias, install)
+                    : ResolveImportedType(typeName, install);
             var argumentTypes = MplCompilerContext.DataConstructorArgumentTypes.GetValueOrDefault(creation.TypeName)
                 ?? creation.Arguments.Select(argument => InferCallArgumentType(argument, locals, typeAliases, install)).ToArray();
             foreach (var argument in creation.Arguments)
