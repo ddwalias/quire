@@ -453,6 +453,14 @@ showAnyOutputForPrimeTwo input_format output_format text = tail showAnyOutputFor
 sshowAnyOutput format input_format text = tail sshowAnyOutputForClassic format input_format text
 sshowAnyOutputForClassic format input_format text = tail sshowAnyOutputForAny 40 format input_format text
 sshowAnyOutputForPrimeTwo format input_format text = tail sshowAnyOutputForAny 50 format input_format text
+countForAny schema emitter = let state : EmitterState = emitAndGetState schema 0 emitter in state.token_count
+countForClassic emitter = tail countForAny 40 emitter
+countForPrimeTwo emitter = tail countForAny 50 emitter
+exprSizeForAny schema expression = tail countForAny schema (emitExpression EfiSymbolicsLexer.XML.singleton expression)
+exprSizeForClassic expression = tail countForClassic (emitExpression EfiSymbolicsLexer.XML.singleton expression)
+exprSizeForPrimeTwo expression = tail countForPrimeTwo (emitExpression EfiSymbolicsLexer.XML.singleton expression)
+exprSize expression = if EfiSymbolicsMacros.values.using_labels_in_symbolics 0 then tail exprSizeForPrimeTwo expression else tail exprSizeForClassic expression
+emitToRL expression = tail emitToStringForClassic (emitExpression EfiSymbolicsLexer.RL.singleton expression)
 emitCloseTag tag = let saved : Mpl.Object = tag in tail eBind (emitString "</") (Mpl.Run.Function.closure $$4tn_8ef413c81 saved 2)
 $$4tn_8ef413c :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4tn_8ef413c tag ignored = tail eBind (emitString tag) $$4to_8ef41fc80

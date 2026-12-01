@@ -1014,6 +1014,14 @@ static Type ResolveMplLocalType(string sourceType, IReadOnlyDictionary<string, T
     if (sourceType is "Function" or "Mpl.Run.Function")
         return Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"))
             .GetType("Mpl.Run.Function", throwOnError: true)!;
+    var shortName = sourceType[(sourceType.LastIndexOf('.') + 1)..];
+    if (MplCompilerContext.GeneratedTypes.TryGetValue(shortName, out var generatedType))
+        return generatedType;
+    if (MplCompilerContext.SourceTypeAliases.TryGetValue(shortName, out var sourceAlias)
+        && sourceAlias != sourceType)
+        return MapMplCompileTimeType(sourceAlias, install);
+    var importedTypes = ResolveImportedTypes(sourceType, install);
+    if (importedTypes.Length == 1) return importedTypes[0];
     return MapPrimitiveMplType(sourceType);
 }
 
