@@ -3732,7 +3732,7 @@ private void ChangePageLayoutAndGridAreaIfNeeded(global::Quire.Controls.Core.IWh
         ItemManager.ExecuteOnUnload(item, () => InsertionPoint = insertionPoint);
     }
 
-[global::Quire.Mirror.MirrorStub]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn caches captured handler delegates and changes the captured-field accesses; Mathcad constructs these delegates per invocation")]
 private void SetupDefaultPageLayout() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void SetupCommandBindings()
@@ -5125,6 +5125,78 @@ private partial class WorksheetMouseDownHandler
                 }
             }
             return false;
+        }
+
+        private bool HandleContentClicked(object originalSource, UIElement originalUIElement, IWhiteboardItem item, Point position, bool rightButton, IWorksheetPage worksheetPage)
+        {
+            if (item == null)
+            {
+                _worksheetViewModel.InsertionPoint = GetInsertionPoint(position, worksheetPage);
+                if (_worksheetViewModel.ActiveItem == null)
+                {
+                    if (!rightButton)
+                    {
+                        _worksheetViewModel.HandleDragSelection(originalUIElement, position);
+                    }
+                    return true;
+                }
+                item = _worksheetViewModel.ActiveItem;
+            }
+
+            if (rightButton)
+            {
+                return ItemManager.IsItemSelected(item);
+            }
+
+            bool shouldToggleSelect = _worksheetViewModel.VisualHelper.ShouldToggleSelect;
+            bool shouldContiguousSelect = _worksheetViewModel.VisualHelper.ShouldContiguousSelect;
+            if (!shouldToggleSelect && !shouldContiguousSelect)
+            {
+                return false;
+            }
+            IIncludeWorksheetControl includeControl;
+            if (shouldToggleSelect)
+            {
+                includeControl = item as IIncludeWorksheetControl;
+                if (includeControl != null && includeControl.IncludedFilePath != null)
+                {
+                    return false;
+                }
+            }
+
+            IRichTextWithEmbeddedItem richTextWithEmbeddedItem = item as IRichTextWithEmbeddedItem;
+            if (shouldToggleSelect && richTextWithEmbeddedItem != null && richTextWithEmbeddedItem.HasHyperlinkInMouseContext(originalSource))
+            {
+                return false;
+            }
+
+            IWhiteboardItem whiteboardItem = item;
+            while (whiteboardItem != null && !_worksheetViewModel.WorksheetItems.Contains(whiteboardItem))
+            {
+                whiteboardItem = _worksheetViewModel.VisualHelper.FindWhiteboardItemAncestor(whiteboardItem);
+                if (whiteboardItem is IWhiteboardControl)
+                {
+                    return false;
+                }
+            }
+            if (whiteboardItem == null)
+            {
+                return true;
+            }
+            if (!_worksheetViewModel.WorksheetItems.Contains(whiteboardItem))
+            {
+                return false;
+            }
+
+            if (shouldToggleSelect)
+            {
+                _worksheetViewModel.WorksheetContent.ToggleItemSelection(whiteboardItem, includeActiveItem: true);
+            }
+            else
+            {
+                _worksheetViewModel.WorksheetContent.SelectContiguous(whiteboardItem);
+            }
+            return true;
         }
 
         public bool HandlePreviewMouseUp(object originalSource)
