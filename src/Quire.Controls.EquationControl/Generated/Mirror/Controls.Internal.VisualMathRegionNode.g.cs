@@ -13,6 +13,4 @@ internal partial class VisualMathRegionNode : global::Quire.Controls.Internal.Vi
 {
     [global::Quire.Mirror.MirrorStub]
     public void AutomateKeypress(char key) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void FireCanSwitchToLineBreakOperator(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs canExecuteRoutedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

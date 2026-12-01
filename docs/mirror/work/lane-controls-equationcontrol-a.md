@@ -46,6 +46,12 @@
 - Release IL: PASS, 5159 checked, 0 failures. Unfinished: 98.
 - Still open: `AutomateKeypress` (string concat shape), `FireCanSwitchToLineBreakOperator` (interface namespace), `.cctor` (static DependencyProperty initialization), the two constructors (placeholders), the three parked members above, and the EquationControl placeholders.
 
+## Batch 7: FireCanSwitchToLineBreakOperator
+
+- Exact now. `IButtonCommandParameter` resolves through the `Quire.DevComponents.WpfRibbon` using (added to the partial).
+- Release IL: PASS, 5160 checked, 0 failures. Unfinished: 97.
+- Still open: `AutomateKeypress` (the original keeps a `List<string>` on the evaluation stack across the whole method; no natural C# form found yet), `.cctor`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
+
 ## Stopped here: remaining work and blockers
 
 - Project state on `main` (29e53f856): Release IL gate PASS, 5127 exact, 111 unfinished.

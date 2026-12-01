@@ -14,6 +14,7 @@ using System.Linq;
 using Quire.Wpf;
 using Quire.Controls.InputControls;
 using Quire.Matrices;
+using Quire.DevComponents.WpfRibbon;
 
 namespace Quire.Controls.Internal;
 
@@ -1181,6 +1182,23 @@ internal partial class VisualMathRegionNode
             bool arg = false;
             CanInsertInputControl?.Invoke(ref arg, canExecuteRoutedEventArgs.Parameter as InputControlTypes?);
             canExecuteRoutedEventArgs.CanExecute = arg;
+        }
+    }
+
+    public void FireCanSwitchToLineBreakOperator(object sender, CanExecuteRoutedEventArgs canExecuteRoutedEventArgs)
+    {
+        bool canExecute = false;
+        bool isChecked = false;
+        if (CanToggleLineBreakOperator != null)
+        {
+            canExecute = CanToggleLineBreakOperator(out isChecked);
+        }
+        IButtonCommandParameter parameter = canExecuteRoutedEventArgs.Parameter as IButtonCommandParameter;
+        canExecuteRoutedEventArgs.CanExecute = canExecute;
+        if (canExecute && parameter != null && parameter.IsChecked != isChecked)
+        {
+            parameter.ValueChanged = true;
+            parameter.IsChecked = !parameter.IsChecked;
         }
     }
 
