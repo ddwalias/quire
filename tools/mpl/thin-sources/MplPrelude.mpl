@@ -253,3 +253,6 @@ take_while predicate values = case values of Cons pair -> let saved_predicate : 
 length values = $length'_8505280 values 0
 $length'_8505280 values count = case values of Cons pair -> tail $length'_8505280 pair.Field2 (count +. 1) | null -> count
 last values = case values of Cons pair -> if pair.Field2 then tail last pair.Field2 else pair.Field1 | null -> tail AppException.Raise "MplPrelude.last: empty list"
+init values = case values of Cons pair -> if pair.Field2 then new Cons(pair.Field1, init pair.Field2) else null | null -> tail AppException.Raise "MplPrelude.init: empty list"
+filter predicate values = case values of Cons pair -> let saved_predicate : Mpl.Object = predicate in if saved_predicate.Call_1(pair.Field1) != null then new Cons(pair.Field1, filter predicate pair.Field2) else tail filter predicate pair.Field2 | null -> null
+map function values = case values of Cons pair -> let saved_function : Mpl.Object = function in new Cons(saved_function.Call_1(pair.Field1), map function pair.Field2) | null -> null
