@@ -318,6 +318,14 @@ field eTwo156
 static eTwo156 : Mpl.Object = delegate EfiSymbolicsEmitter.values.eTwo
 field $$4t3_8ef2f2c76
 static $$4t3_8ef2f2c76 : System.Delegate = delegate $$4t3_8ef2f2c
+field $$4th_8ef0c8c78
+static $$4th_8ef0c8c78 : System.Delegate = delegate $$4th_8ef0c8c
+field $$4ti_8ef0d4c77
+static $$4ti_8ef0d4c77 : System.Delegate = delegate $$4ti_8ef0d4c
+field identity66
+static identity66 : Mpl.Object = delegate Mpl.Run.Primitive.identity
+field $$4t4_8ef2fec121
+static $$4t4_8ef2fec121 : System.Delegate = delegate $$4t4_8ef2fec
 field $$4st_8ef2aac0
 static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
 epusher operation = let saved = operation in Mpl.Run.Function.closure $$4st_8ef2aac0 saved 2
@@ -360,3 +368,12 @@ ePrefixed prefixes delimiter = tail emit_seq_map (eTwo156.Call_1(delimiter)) pre
 $$4t3_8ef2f2c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4t3_8ef2f2c captures value = tail emit_seq_map captures[1] captures[0]
 emit_seq_map function list = case list of null -> tail eempty null | Cons pair -> let captures : Mpl.ObjectArray = object_array([pair.Field2,function]) in let emitter : Mpl.Object = function in tail eBind (emitter.Call_1(pair.Field1)) (Mpl.Run.Function.closure $$4t3_8ef2f2c76 captures 2)
+$$4th_8ef0c8c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4th_8ef0c8c captures value = let next : Mpl.ObjectArray = object_array([value,captures[0]]) in tail eBind captures[1] (Mpl.Run.Function.closure $$4ti_8ef0d4c77 next 2)
+$$4ti_8ef0d4c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4ti_8ef0d4c captures delimiter = let emitter : Mpl.Object = captures[1] in tail emitter.Call_1(captures[0])
+eDelimitedMap function list delimiter = case list of null -> tail eempty null | Cons pair -> let captures : Mpl.ObjectArray = object_array([function,delimiter]) in let emitter : Mpl.Object = function in tail eTwo (emitter.Call_1(pair.Field1)) (emit_seq_map (Mpl.Run.Function.closure $$4th_8ef0c8c78 captures 2) pair.Field2)
+eDelimited list delimiter = tail eDelimitedMap identity66 list delimiter
+$$4t4_8ef2fec :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4t4_8ef2fec captures value = tail emit_seq captures
+emit_seq list = case list of null -> tail eempty null | Cons pair -> let rest = pair.Field2 in tail eBind pair.Field1 (Mpl.Run.Function.closure $$4t4_8ef2fec121 rest 2)
