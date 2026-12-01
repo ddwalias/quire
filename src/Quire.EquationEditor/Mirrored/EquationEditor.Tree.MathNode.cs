@@ -2439,6 +2439,23 @@ public partial class MathNode
         void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
 
         [System.Diagnostics.DebuggerHidden]
+        IEnumerator<MathNode> IEnumerable<MathNode>.GetEnumerator()
+        {
+            g_ enumerator;
+            if (a_ == -2 && c_ == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                enumerator = this;
+            }
+            else
+            {
+                enumerator = new g_(0);
+                enumerator.d_ = d_;
+            }
+            return enumerator;
+        }
+
+        [System.Diagnostics.DebuggerHidden]
         MathNode System.Collections.Generic.IEnumerator<MathNode>.Current => b_;
 
         [System.Diagnostics.DebuggerHidden]
@@ -2476,6 +2493,23 @@ public partial class MathNode
         void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
 
         [System.Diagnostics.DebuggerHidden]
+        IEnumerator<MathNode> IEnumerable<MathNode>.GetEnumerator()
+        {
+            h_ enumerator;
+            if (a_ == -2 && c_ == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                enumerator = this;
+            }
+            else
+            {
+                enumerator = new h_(0);
+                enumerator.d_ = d_;
+            }
+            return enumerator;
+        }
+
+        [System.Diagnostics.DebuggerHidden]
         object System.Collections.IEnumerator.Current => b_;
     }
 
@@ -2507,6 +2541,23 @@ public partial class MathNode
         }
         [System.Diagnostics.DebuggerHidden]
         void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
+
+        [System.Diagnostics.DebuggerHidden]
+        IEnumerator<MathNode> IEnumerable<MathNode>.GetEnumerator()
+        {
+            i_ enumerator;
+            if (a_ == -2 && c_ == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                enumerator = this;
+            }
+            else
+            {
+                enumerator = new i_(0);
+                enumerator.d_ = d_;
+            }
+            return enumerator;
+        }
 
         [System.Diagnostics.DebuggerHidden]
         MathNode System.Collections.Generic.IEnumerator<MathNode>.Current => b_;

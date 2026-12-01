@@ -50,3 +50,9 @@ The generated declarations for the remaining blocked members were replaced by ha
 - Rebased on current `origin/main` before this batch.
 - Implemented `MathNode+g_::IEnumerator<MathNode>.Current` and `MathNode+i_::IEnumerator<MathNode>.Current` as direct reads of their yielded-node field, removing only those two generated stubs. Left `MathNode+h_::IEnumerator<MathNode>.Current` as a generated product-only member as directed.
 - Release IL report: `.mirror-cache/release-il-cb6deb4e9e43/release-il.json` — PASS, 3,204 checked; both selected accessors matched.
+
+## Current batch: iterator generic enumerator factories
+
+- Rebased on current `origin/main` before this batch.
+- Implemented `IEnumerable<MathNode>.GetEnumerator()` for `g_`, `h_`, and `i_`; their state/thread checks, reuse path, clone constructor, and captured root assignment match Mathcad. Removed only the three generated factory stubs.
+- Release IL report: `.mirror-cache/release-il-2dabfbb65bd3/release-il.json` — PASS, 3,208 checked; all three selected factories matched.
