@@ -16,6 +16,8 @@ namespace Quire.Controls.Internal;
 
 internal partial class VisualPlaceholderNode
 {
+    public static DependencyProperty PlaceholderColorProperty;
+
     private FormattedText _char;
 
     private Brush _strokeBrush;

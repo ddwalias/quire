@@ -58,6 +58,12 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 21: PlaceholderColorProperty field and VisualBinaryOperatorNodeEditor
+
+- `PlaceholderColorProperty` is declared in the hand-written partial and its generated field stub is removed. Fields are not counted by the gate, so this changes no count.
+- `VisualBinaryOperatorNodeEditor`: the `.cctor` (metadata with `AffectsRender` and a `PropertyChangedCallback +=`), `OperatorSelected` get/set, `OnOperatorSelectedPropertyChanged`, and `OnOperatorSelectedChanged` (the element's `Visibility` as `selected ? Hidden : Visible`, then each highlighter's `Visibility` as `selected ? Visible : Hidden`). The earlier `MirrorBlocked` reasons (`dup` on the receiver, the ternary) did not apply to the natural forms.
+- Release IL: PASS, 5184 checked, 5184 exact, 0 failures. Unfinished: 81.
+
 ## Batch 20: VisualMathRegionNode.AutomateKeypress
 
 - Exact now. The `List<string>` the original keeps on the evaluation stack is a named `operators` local created from the four named strings, and the stack-residency parking reason was the same mistake as for `Clone`: the named form matches. The `string.Concat(string, char)` calls resolve to `Concat(object, object)`, which is the IL's boxed-char overload.

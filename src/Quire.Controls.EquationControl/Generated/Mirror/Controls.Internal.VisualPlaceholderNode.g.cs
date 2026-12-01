@@ -11,6 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualPlaceholderNode, Ptc.Controls.EquationControl")]
 internal partial class VisualPlaceholderNode : global::Quire.Controls.Internal.VisualMathNode, global::Quire.EquationEditor.View.IVisualPlaceholderNode, global::Quire.EquationEditor.View.IVisualMathNode, global::Quire.EquationEditor.View.IVisualNode, global::Quire.Controls.Internal.IGeometryProvider
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Windows.DependencyProperty PlaceholderColorProperty;
 }

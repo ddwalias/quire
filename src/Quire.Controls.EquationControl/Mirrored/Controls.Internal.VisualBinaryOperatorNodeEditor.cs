@@ -16,6 +16,14 @@ internal partial class VisualBinaryOperatorNodeEditor
 {
     public static DependencyProperty OperatorSelectedProperty;
 
+    static VisualBinaryOperatorNodeEditor()
+    {
+        var metadata = new FrameworkPropertyMetadata();
+        metadata.AffectsRender = true;
+        metadata.PropertyChangedCallback += OnOperatorSelectedPropertyChanged;
+        OperatorSelectedProperty = DependencyProperty.Register("OperatorSelected", typeof(bool), typeof(VisualBinaryOperatorNodeEditor), metadata);
+    }
+
     protected bool _showOperatorHighlight;
 
     protected System.Windows.Media.Brush _caretBrush;
@@ -126,15 +134,23 @@ internal partial class VisualBinaryOperatorNodeEditor
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Depends on the static constructor, which is not yet mirrored (Mathcad uses a dup on the metadata receiver that Roslyn does not emit)")]
-    private bool OperatorSelected { get => throw MirrorStub.NotImplemented(); set => throw MirrorStub.NotImplemented(); }
+    private bool OperatorSelected
+    {
+        get => (bool)GetValue(OperatorSelectedProperty);
+        set => SetValue(OperatorSelectedProperty, value);
+    }
 
-    [MirrorStub]
-    [MirrorBlocked("Registered through the static constructor, which is not yet mirrored")]
-    private static void OnOperatorSelectedPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw MirrorStub.NotImplemented();
+    private static void OnOperatorSelectedPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((VisualBinaryOperatorNodeEditor)d).OnOperatorSelectedChanged((bool)e.NewValue);
+    }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad uses a dup on the highlighter visibility receiver that the ternary emit here does not reproduce")]
-    protected virtual void OnOperatorSelectedChanged(bool selected) => throw MirrorStub.NotImplemented();
+    protected virtual void OnOperatorSelectedChanged(bool selected)
+    {
+        EditNode.OperatorElement.Visibility = selected ? Visibility.Hidden : Visibility.Visible;
+        foreach (RubberBandHighlighter highlighter in _highlighters)
+        {
+            highlighter.Visibility = selected ? Visibility.Visible : Visibility.Hidden;
+        }
+    }
 }
