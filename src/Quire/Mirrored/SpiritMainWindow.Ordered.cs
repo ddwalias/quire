@@ -2811,7 +2811,115 @@ public partial class SpiritMainWindow
         return list;
     }
     private int _nextUntitledIndex;
-    private global::Quire.Controls.Core.IORegions.IInputOutputItemsStates GenerateInputOutputStatesOnSave(global::Quire.Controls.Core.IEngineeringDocument doc, string dlgTitle, out bool cancelSave, out global::Quire.SpiritMainWindow.SaveAndSyncFinalMessage needsFinalMessage) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.Core.IORegions.IInputOutputItemsStates GenerateInputOutputStatesOnSave(global::Quire.Controls.Core.IEngineeringDocument doc, string dlgTitle, out bool cancelSave, out SaveAndSyncFinalMessage needsFinalMessage)
+    {
+        global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult saveAndSyncDialogResult = global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult.SaveAndSync;
+        needsFinalMessage = (doc.InputOutputRegionManager.Inputs.Any() || doc.InputOutputRegionManager.Outputs.Any()) ? SaveAndSyncFinalMessage.InfoMessage : SaveAndSyncFinalMessage.NoMessage;
+        global::Quire.Controls.Core.IORegions.IInputOutputItemsStates inputOutputItemsStates;
+        if (doc.IsAutoCalcOn)
+        {
+            string waitForCalculationFinishedPrompt = (string)TryFindResource("Application.WaitForCalculationFinished");
+            string progressFormat = (string)TryFindResource("Application.CalculationProgress");
+            Func<INotifyProgress, bool> waitForCalculationStopped = (INotifyProgress notifier) =>
+            {
+                notifier.StartProgressTracking();
+                bool isIdle;
+                try
+                {
+                    doc.FireWaitForCalculationIdle(1, global::Quire.Calculation.Core.CalcResultsProcessingPriorities.ShadowResultsProcessingPriority_Send);
+                    if (notifier.IsTrackingInProgress)
+                    {
+                        isIdle = false;
+                        DebugTools.FailAssertion("Tracking hasn't finished!");
+                    }
+                    else
+                    {
+                        isIdle = true;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    isIdle = false;
+                    DebugTools.DevAssert(ex is TimeoutException, ex.Message);
+                }
+
+                if (!isIdle)
+                {
+                    saveAndSyncDialogResult = MessageDialogWithProgressBar.Show(this, waitForCalculationFinishedPrompt, dlgTitle, new ProgressBarData(progressFormat, notifier));
+                    isIdle = saveAndSyncDialogResult == global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult.SaveAndSync;
+                }
+
+                return isIdle;
+            };
+            inputOutputItemsStates = doc.InputOutputRegionManager.CollectScalarInputsOutputsStates(global::Quire.Controls.Core.IORegions.GetInputValueTypes.OverriddenValues, global::Quire.Controls.Core.IORegions.GetOutputValueTypes.OverriddenValues, waitForCalculationStopped);
+            DebugTools.DevAssert(inputOutputItemsStates != null == (saveAndSyncDialogResult == global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult.SaveAndSync), null);
+            if (inputOutputItemsStates != null)
+            {
+                global::Quire.Controls.Core.IORegions.IInputOutputItemsStates arg = inputOutputItemsStates;
+                global::Quire.Controls.IO.InputOutputItemsConflicts conflicts = new global::Quire.Controls.IO.InputOutputItemsConflicts();
+                if (doc.ReadonlyOptions.CaseInsensitiveAliasComparisonEnabled)
+                {
+                    arg = new global::Quire.Controls.IO.IOManager.InputOutputItemsStates(ExtractCaseInsensitiveDuplicates(inputOutputItemsStates.InputItems, out var duplicates), ExtractCaseInsensitiveDuplicates(inputOutputItemsStates.OutputItems, out var duplicates2));
+                    if (duplicates.Any() || duplicates2.Any())
+                    {
+                        string inputMessage = (string)TryFindResource("Application.InputAliasDuplicated");
+                        string outputMessage = (string)TryFindResource("Application.OutputAliasDuplicated");
+                        duplicates.Each((string duplicate) =>
+                        {
+                            conflicts.AddItemError(duplicate, inputMessage);
+                        });
+                        duplicates2.Each((string duplicate) =>
+                        {
+                            conflicts.AddItemError(duplicate, outputMessage);
+                        });
+                    }
+                }
+
+                if (conflicts.ItemErrors.IsNullOrEmpty())
+                {
+                    DocumentInputsOutputsStatesGeneratingBeforeSave(doc, arg, conflicts);
+                }
+
+                bool hasErrors = conflicts.GeneralErrors.Any() || conflicts.ItemErrors.Any();
+                bool hasWarnings = conflicts.GeneralWarnings.Any() || conflicts.ItemWarnings.Any();
+                if (hasErrors | hasWarnings)
+                {
+                    List<ErrorWarningTabData> dialogData = new List<ErrorWarningTabData>();
+                    if (hasErrors)
+                    {
+                        dialogData.Add(new ErrorWarningTabData(isError: true, conflicts.GeneralErrors, conflicts.ItemErrors));
+                    }
+
+                    if (hasWarnings)
+                    {
+                        dialogData.Add(new ErrorWarningTabData(isError: false, conflicts.GeneralWarnings, conflicts.ItemWarnings));
+                    }
+
+                    saveAndSyncDialogResult = ShowMessage((System.Windows.Window window, string title) => SaveAndSyncErrorWarningDialog.Show(this, dlgTitle, dialogData));
+                    needsFinalMessage = SaveAndSyncFinalMessage.NoMessage;
+                    if (saveAndSyncDialogResult != global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult.SaveAndSync)
+                    {
+                        inputOutputItemsStates = null;
+                    }
+                    else
+                    {
+                        DebugTools.DevAssert(!hasErrors, null);
+                    }
+                }
+            }
+        }
+        else
+        {
+            string valuesCouldNotBeSent = (string)TryFindResource("Application.ValuesCouldNotBeSync");
+            saveAndSyncDialogResult = ShowMessage((System.Windows.Window window, string title) => MessageDialogWithProgressBar.Show(this, valuesCouldNotBeSent, dlgTitle, null));
+            inputOutputItemsStates = null;
+            DebugTools.DevAssert(saveAndSyncDialogResult != global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult.SaveAndSync, null);
+            needsFinalMessage = SaveAndSyncFinalMessage.NoMessage;
+        }
+
+        cancelSave = saveAndSyncDialogResult == global::Quire.Controls.Core.Dialogs.SaveAndSyncDialogResult.Cancel;
+        return inputOutputItemsStates;
+    }
     private bool _useDocumentTabs = true;
     private bool TrySaveFile(global::Quire.Controls.Core.IEngineeringDocument doc, string fileName, global::Quire.Controls.Core.IDocumentSaveOptions options) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void OnCWDChanged(string directory)
@@ -4705,7 +4813,63 @@ public partial class SpiritMainWindow
     }
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: structure matches the Mathcad body but the branch offset before the key switch differs by one byte and the switch temp local is one slot lower (Mathcad has an extra local); body kept at the scratch file")]
-    private bool AskToSaveDocument(global::Quire.Controls.Core.IEngineeringDocument doc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool AskToSaveDocument(global::Quire.Controls.Core.IEngineeringDocument doc)
+    {
+        if (doc == null)
+        {
+            return true;
+        }
+
+        if (doc.IsPrinting && !AskCancelPrintInProgressDialog())
+        {
+            return false;
+        }
+
+        if (!doc.IsDirty)
+        {
+            return true;
+        }
+
+        string displayDocumentName = doc.DisplayDocumentName;
+        string prompt = !doc.CustomizedClosePrompt.IsNullOrEmpty() ? doc.CustomizedClosePrompt : string.Format((string)TryFindResource("Application.DoYouWantToSaveTheChanges"), displayDocumentName);
+        bool hasInputsOrOutputs = doc.InputOutputRegionManager.Inputs.Any() || doc.InputOutputRegionManager.Outputs.Any();
+        CheckBoxData[] checkBoxesData = (!hasInputsOrOutputs || !doc.ReadonlyOptions.GenerateInputsOutputsStatesOnSave) ? null : new CheckBoxData[1]
+        {
+            new CheckBoxData((string)TryFindResource("Application.SynchronizationEnabled"), isChecked: false)
+        };
+        bool isEngNbPlus = ApplicationVariant.IsEngNbPlus == true;
+        bool isEngNb = ApplicationVariant.IsEngNb == true;
+        string cancelButtonKey = (isEngNbPlus | isEngNb) ? null : "Cancel";
+        string[] keys = !(isEngNbPlus | isEngNb) ? new string[3] { "Save", "DoNotSave", "Cancel" } : new string[2] { "Save", "DoNotSave" };
+        int choice = ShowMessage((System.Windows.Window window, string title) => MessageBoxManager.ShowQuestionWithOptions(window, prompt, title, System.Windows.MessageBoxImage.Exclamation, checkBoxesData, keys, "Save", cancelButtonKey));
+        if (choice >= 0 && choice < keys.Length)
+        {
+            switch (keys[choice])
+            {
+                case "Save":
+                {
+                    CheckBoxData[] array = checkBoxesData;
+                    bool withStates = array != null && array[0].IsChecked;
+                    return SaveDocument(doc, withStates ? RegularSaveOptions.WithStatesGeneration : RegularSaveOptions.Empty);
+                }
+                case "DoNotSave":
+                    return true;
+                case "Cancel":
+                    return false;
+                default:
+                    DebugTools.FailAssertion(null, Array.Empty<object>());
+                    return true;
+            }
+        }
+
+        if (choice == -1)
+        {
+            return true;
+        }
+
+        DebugTools.FailAssertion(null, Array.Empty<object>());
+        return true;
+    }
     public global::Quire.FindUserProperties FindProperties => _findProperties;
     private bool HandleFindNext()
 
