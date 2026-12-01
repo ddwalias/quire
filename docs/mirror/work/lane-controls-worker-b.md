@@ -154,3 +154,11 @@
 - Parked: `HandleActiveEquationChanged`. Three guard shapes failed: (1) early return on the null/equal test (Quire 57 vs Mathcad 58 instructions); (2) positive `if (equationControl != null && ActivePlotEquation != equationControl)`; (3) nested `if (equationControl != null) { if (ActivePlotEquation != equationControl) { … } }`. The body differs by one instruction in every shape, so the guard is not the cause; the `foreach`/`Where` closure part is the next thing to check.
 - Release IL: Quire.Controls.Plots PASS (4859 checked, 0 failures) (`.mirror-cache/release-il-e6b41016c408/release-il.json`).
 - Remaining PlotControl stub-marked lines: 44 (includes parked members).
+
+## Batch 19 — size and title handlers (2 exact, 2 parked)
+
+- Exact: `PlotControlSizeChanged` (early `if (_resizeInProgress) return;`; Mathcad's `brfalse.s` over an inline `ret`), `PlaceholderSizeChanged` (early `if (!IsLoaded && IsInPrinting) return;`, then the `WpfUtils.ExecuteOnLoad` closure).
+- Parked: `ShowHidePseudoErrorFrame`. Four shapes failed: (1) original `if (flag && PlotErrorFrame == null)` with `else if` and a `break` scan; (2) early returns (`if (!flag) return;`, `return` after the create, early `ErrorCount() != 0 || PlotErrorFrame == null`): counts match, `brtrue` targets differ at #36; (3) `else { if … }` nesting; (4) loop-condition scan `num < traces.Length && !flag`. Shapes 1, 3 and 4 give `bne.un.s` at #2 with 57 vs 59 instructions.
+- Parked: `PlotTitlePropertyChanged`. Four shapes failed: (1) two early returns on the property name and the sender type (first diff at #1, `string.op_Inequality` vs Mathcad's `op_Equality`); (2) positive `&& sender is PlotTitleViewModel { TitleType: var titleType }`; (3) nested positive `if (e.PropertyName == "ShowTitle") { if (sender is … plotTitleViewModel) { switch … } }`; (4) `as` local with a null test. Shapes 2–4 fail at #4 (`brfalse.s` 27 vs 28): the switch body is one instruction short.
+- Release IL: Quire.Controls.Plots PASS (4863 checked, 0 failures) (`.mirror-cache/release-il-1d10456916c7/release-il.json`).
+- Remaining PlotControl stub-marked lines: 42 (includes parked members).

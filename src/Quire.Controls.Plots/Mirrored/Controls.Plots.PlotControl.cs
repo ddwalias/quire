@@ -549,6 +549,7 @@ public partial class PlotControl
         ShowHidePseudoErrorFrame(visibility);
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four source shapes failed: original if with else-if and break loop; early returns (counts match, brtrue targets differ at #36); else block with nested if; loop-condition scan. Three give bne.un at #2 with 57 vs 59 instructions. See docs/mirror/work/lane-controls-worker-b.md")]
     private void ShowHidePseudoErrorFrame(global::System.Windows.Visibility equationVisibility) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void CanNavigateToYEquationList(object sender, CanExecuteRoutedEventArgs e)
@@ -702,13 +703,41 @@ public partial class PlotControl
         return num;
     }
 
-    private void PlotControlSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void PlotControlSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (_resizeInProgress)
+        {
+            return;
+        }
+        if (!_expressionVisibilityChangeInProgress)
+        {
+            _plotSizeChanging = true;
+        }
+        MakeSureXEquationsNotOutsidePlot(changePlotSize: false);
+        MakeSurePlotLegendNotOutsidePlot(changePlotSize: false);
+        PreserveGraphHeightAfterShowingBelowLegend();
+    }
 
     public bool IsInPrinting => (bool)GetValue(IsInPrintingProperty);
 
     public static readonly global::System.Windows.Input.RoutedCommand ToggleTicks;
 
-    private void PlaceholderSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void PlaceholderSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (!IsLoaded && IsInPrinting)
+        {
+            return;
+        }
+        WpfUtils.ExecuteOnLoad(this, () =>
+        {
+            PlotItemPlaceholder plotItemPlaceholder = (PlotItemPlaceholder)sender;
+            Thickness padding = plotItemPlaceholder.Padding;
+            plotItemPlaceholder.AdjustPadding();
+            _plotStrategy.SetMinWidthHeight(this);
+            DebugTools.DevAssert(SnapToGrid == plotItemPlaceholder.SnapToGrid, null);
+            DebugTools.DevAssert(_doubleComparer.Compare(padding.Left, plotItemPlaceholder.Padding.Left) == 0 && _doubleComparer.Compare(padding.Right, plotItemPlaceholder.Padding.Right) == 0 && _doubleComparer.Compare(padding.Top, plotItemPlaceholder.Padding.Top) == 0 && _doubleComparer.Compare(padding.Bottom, plotItemPlaceholder.Padding.Bottom) == 0, null);
+        }, HasWorksheetProperties);
+    }
 
     private void InitializeAxes() {
 		_plotStrategy.InitializeAxes(XAxisTitle, YAxisTitle, _plotTitle, _rangeEquations, _resultEquations, out _rangeAxis, out _primaryResultAxis);
@@ -792,6 +821,7 @@ public partial class PlotControl
 		}
 	}
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four shapes failed: two early returns (op_Inequality), positive && pattern, nested positive is-pattern, as-local with null test; all leave the switch one instruction short (#4 target 27 vs 28). See docs/mirror/work/lane-controls-worker-b.md")]
     private void PlotTitlePropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void PlotLegendPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e)
