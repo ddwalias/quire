@@ -156,7 +156,7 @@ static IReadOnlyList<MplDataConstructor> ParseDeclaredDataConstructors(string in
             constructors.Add(new MplDataConstructor(name == ":" ? "_colon" : name, name,
                 argumentTypes, Singleton: argumentTypes.Length == 0,
                 UnitAware: argumentText.Contains("Mpl.F8", StringComparison.Ordinal),
-                Tagged: variants.Length > 1, TagValue: ordinal,
+                Tagged: variants.Length > 2, TagValue: ordinal,
                 TagGroupName: declaration.Groups[1].Value, FieldNames: recordFields));
         }
     }
@@ -1505,6 +1505,10 @@ static void EmitReturningExpression(MplExpr expression,
             locals.Remove(typeCase.BoundName);
             return;
         }
+        case MplCaseType typeCase when ReturnsByTailCall(typeCase.WhenType)
+            && ReturnsByTailCall(typeCase.WhenOther):
+            EmitValue(typeCase, il, locals, arguments, methods, typeAliases, install);
+            return;
         case MplLet let:
             EmitValue(let.Value, il, locals, arguments, methods, typeAliases, install);
             var localType = let.TypeName is not null
@@ -2250,6 +2254,13 @@ static void EmitTailValue(MplExpr expression,
 static bool IsSharedTailCall(MplExpr expression) => expression is MplTail { Expression: MplCall call }
     && MplCompilerContext.SharedTailCall is { } shared
     && TailCallKey(call) == shared.Key;
+
+static bool ReturnsByTailCall(MplExpr expression) => expression switch
+{
+    MplTail => true,
+    MplLet let => ReturnsByTailCall(let.Body),
+    _ => false,
+};
 
 static (string Key, MplCall Call)? FindRepeatedTailCall(MplExpr expression)
 {
@@ -3245,11 +3256,24 @@ static void EmitValue(MplExpr expression,
             locals[typeCase.BoundName] = local;
             EmitValue(typeCase.WhenType, il, locals, arguments, methods, typeAliases, install);
             locals.Remove(typeCase.BoundName);
-            if (typeCase.WhenType is not MplTail) il.Emit(OpCodes.Br, end);
+            if (!ReturnsByTailCall(typeCase.WhenType)) il.Emit(OpCodes.Br, end);
             il.MarkLabel(other);
-            il.Emit(OpCodes.Pop);
-            EmitValue(typeCase.WhenOther, il, locals, arguments, methods, typeAliases, install);
-            if (typeCase.WhenType is not MplTail) il.MarkLabel(end);
+            if (typeCase.WhenOther is MplLet { TypeName: not null } fallback
+                && fallback.Value == typeCase.Value)
+            {
+                var fallbackType = ResolveMplLocalType(fallback.TypeName, typeAliases, install);
+                var fallbackLocal = il.DeclareLocal(fallbackType);
+                il.Emit(OpCodes.Stloc, fallbackLocal);
+                locals.Add(fallback.Name, fallbackLocal);
+                EmitValue(fallback.Body, il, locals, arguments, methods, typeAliases, install);
+                locals.Remove(fallback.Name);
+            }
+            else
+            {
+                il.Emit(OpCodes.Pop);
+                EmitValue(typeCase.WhenOther, il, locals, arguments, methods, typeAliases, install);
+            }
+            if (!ReturnsByTailCall(typeCase.WhenType)) il.MarkLabel(end);
             return;
         }
         case MplCaseJust pattern:
