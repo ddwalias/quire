@@ -44,3 +44,9 @@ The generated declarations for the remaining blocked members were replaced by ha
 - `python tools/lint/lint.py --base origin/main` passed after the helper aliases were added.
 - `MathNode+b_::a()` and `MathNode+c_::a()` remain blocked on captured outer-instance receivers (`call` vs Roslyn `callvirt`). `MathNode+h_::IEnumerator<MathNode>.get_Current()` remains product-only with no Mathcad counterpart.
 - The five unrelated baseline failures in the earlier full project report are present on `origin/main` without this batch: `MathNode::get_TreeList`, `MathNode::b(Panacea&)`, `MathNode::a(Panacea&)`, `MathNode::get_HasNonLabeledIdDescendants`, and `MathNode::get_IsNonLabeledId`. The first three are generated or product-only entries; the last two properties have no Mathcad counterpart under those Quire names.
+
+## Current batch: iterator Current accessors
+
+- Rebased on current `origin/main` before this batch.
+- Implemented `MathNode+g_::IEnumerator<MathNode>.Current` and `MathNode+i_::IEnumerator<MathNode>.Current` as direct reads of their yielded-node field, removing only those two generated stubs. Left `MathNode+h_::IEnumerator<MathNode>.Current` as a generated product-only member as directed.
+- Release IL report: `.mirror-cache/release-il-cb6deb4e9e43/release-il.json` — PASS, 3,204 checked; both selected accessors matched.

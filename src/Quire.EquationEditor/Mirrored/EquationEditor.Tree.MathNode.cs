@@ -2439,6 +2439,9 @@ public partial class MathNode
         void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
 
         [System.Diagnostics.DebuggerHidden]
+        MathNode System.Collections.Generic.IEnumerator<MathNode>.Current => b_;
+
+        [System.Diagnostics.DebuggerHidden]
         object System.Collections.IEnumerator.Current => b_;
     }
 
@@ -2504,6 +2507,9 @@ public partial class MathNode
         }
         [System.Diagnostics.DebuggerHidden]
         void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
+
+        [System.Diagnostics.DebuggerHidden]
+        MathNode System.Collections.Generic.IEnumerator<MathNode>.Current => b_;
 
         [System.Diagnostics.DebuggerHidden]
         object System.Collections.IEnumerator.Current => b_;
