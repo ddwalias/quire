@@ -429,9 +429,15 @@ namespace PtcOleInterop
             void remove(OleEventDelegate^ value) { _onOleEvent = safe_cast<OleEventDelegate^>(Delegate::Remove(_onOleEvent, value)); GC::KeepAlive(this); }
         }
 
-        [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteWithDialog(IntPtr hwndPtr, String^ dlgTitle, String^ oleContainerPath, [Runtime::InteropServices::Out] bool% isNew, [Runtime::InteropServices::Out] bool% isLink, [Runtime::InteropServices::Out] bool% isCancelled) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteWithDialog")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteFromFile(String^ filePath, bool link, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromFile")); }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool CreateSiteFromProgID(String^ progID, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromProgID")); }
+        [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Three `_flags` declarations tried: static int loses IsConst, static const inlines 7, and explicit modopt declaration fails C3646; reports release-il-oleinterop-7-create-site-retry, -const, -modopt")]
+        virtual bool CreateSiteWithDialog(IntPtr hwndPtr, String^ dlgTitle, String^ oleContainerPath, [Runtime::InteropServices::Out] bool% isNew, [Runtime::InteropServices::Out] bool% isLink, [Runtime::InteropServices::Out] bool% isCancelled) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteWithDialog")); }
+        [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Three `_flags` declarations tried: static int loses IsConst, static const inlines 7, and explicit modopt declaration fails C3646; reports release-il-oleinterop-7-create-site-retry, -const, -modopt")]
+        virtual bool CreateSiteFromFile(String^ filePath, bool link, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromFile")); }
+        [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Three `_flags` declarations tried: static int loses IsConst, static const inlines 7, and explicit modopt declaration fails C3646; reports release-il-oleinterop-7-create-site-retry, -const, -modopt")]
+        virtual bool CreateSiteFromProgID(String^ progID, String^ oleContainerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"CreateSiteFromProgID")); }
         [Quire::Mirror::MirrorStubAttribute]
         [Quire::Mirror::MirrorBlockedAttribute("Save call-site locals still differ and depend on blocked PrepareArrayOfStrings; report release-il-5958fdadf3ab")]
         virtual bool Save(String^ filename, array<String^>^ excludeElementsNames)
@@ -447,11 +453,8 @@ namespace PtcOleInterop
         }
         [Quire::Mirror::MirrorStubAttribute] virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Two-argument native virtual call adds an extra local; report release-il-1deb58108518")]
-        virtual void SetHostNames(String^ appName, String^ objName)
-        {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames"));
-        }
+        [Quire::Mirror::MirrorBlockedAttribute("Three call shapes tried: direct vtable call, saved function pointer, and inlined vtable call all spill one native local (33 IL entries vs 31); reports release-il-oleinterop-7-sethostnames, -direct, -inline")]
+        virtual void SetHostNames(String^ appName, String^ objName) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames")); }
         virtual bool SetExtent(int width, int height)
         {
             Run();
@@ -582,11 +585,8 @@ namespace PtcOleInterop
             return oleResult;
         }
         [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("C++/CLI virtual-call evaluation introduces an extra native local; reports release-il-664833dc4a50 and release-il-680b61e821fa")]
-        virtual void SetOleContainerPath(String^ containerPath)
-        {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetOleContainerPath"));
-        }
+        [Quire::Mirror::MirrorBlockedAttribute("Four call/local ordering forms tried; the direct call emits an extra native local and reordering source locals grows IL to 29 vs 27 entries; reports release-il-664833dc4a50, -680b61e821fa, -oleinterop-7-containerpath, -containerpath-retry")]
+        virtual void SetOleContainerPath(String^ containerPath) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetOleContainerPath")); }
 
         !OleSite()
         {
