@@ -337,3 +337,4 @@ $$4td_8ef098c captured argument = captured
 eTwo first second = let saved = second in tail eBind first (Mpl.Run.Function.closure $$4td_8ef098c75 saved 2)
 eThree first second third = tail eTwo (eTwo first second) third
 eFour first second third fourth = tail eTwo (eThree first second third) fourth
+eWhen expected actual action = if mpl_bool(expected.Equals(actual)) then tail eTwo action (eempty null) else tail eempty null

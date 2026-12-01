@@ -2312,6 +2312,12 @@ static void EmitCall(MplCall call,
     }
     if (call.Function is not MplVariable function)
         throw new NotSupportedException($"Function values are not supported yet: {call.Function} in {call}.");
+    if (function.Name == "mpl_bool" && call.Arguments.Count == 1)
+    {
+        EmitValue(call.Arguments[0], il, locals, arguments, methods, typeAliases, install);
+        EmitMplBooleanFromI4(il, install);
+        return;
+    }
     if (function.Name is "mul" or "div" or "*." or "/." or "+." or "-." or "==." or "!=." or ">." or "<." or ">=." or "<=."
         or "==" or "!=" or ">" or "<" or ">=" or "<=")
     {
@@ -3203,6 +3209,7 @@ static Type ExpressionType(MplExpr expression,
         MplDelegate => typeof(Delegate),
         MplCall { Function: MplVariable { Name: "i4_array" } } => typeof(int[]),
         MplCall { Function: MplVariable { Name: "object_array" } } => typeof(object[]),
+        MplCall { Function: MplVariable { Name: "mpl_bool" } } => typeof(object),
         MplNew creation when typeAliases.TryGetValue(creation.TypeName, out var constructedType) => constructedType,
         MplIsType typeTest when typeAliases.TryGetValue(typeTest.TypeName, out var testedType) => testedType,
         MplIndex => typeof(object),
