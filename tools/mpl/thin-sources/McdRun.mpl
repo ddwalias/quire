@@ -323,7 +323,7 @@ module McdRun (Mpl.div_i4,Mpl.rem_i4,Mpl.cge_i4,Mpl.neg_f8,Mpl.Value(Mat),Mpl.Ra
  import Mpl;
 }
 -- implementation
--- [MirrorBlocked] The body batch below is exact, but the module .cctor still differs: Mathcad initializes the check_real delegate with ldftn/newobj/ldc.i4.2, while this compiler currently emits only a call to Update. Delegate field initialization remains to be authored and lowered.
+-- [MirrorBlocked] `to_matrix` currently lacks a source form that emits Mathcad's `isinst; stloc.0; ldloc.0; brfalse`; the closest case-pattern form emits `dup; brtrue` and the typed `as` form omits `isinst`. The module .cctor also differs: Mathcad initializes check_real with ldftn/newobj/ldc.i4.2, while this compiler currently emits only a call to Update.
 default_matrix' : System.Object = (new Mcd.MatVal(0)).Fix()
 dpol : System.Object = null
 gamma' : Mpl.F8 = 0.5772156649015329
@@ -340,6 +340,10 @@ is_int value = if is_i4 value then True.singleton else null
 is_string value = (value as Mcd.DimVal).get_IsString()
 is_vector value = case value of Mcd.MatVal matrix -> tail (matrix as Mcd.MatVal).get_IsVector() | _ -> null
 is_real_vector value = case value of Mcd.MatVal matrix -> tail (matrix as Mcd.MatVal).get_IsRealVector() | _ -> null
+-- [MirrorBlocked] See module note above: expected IL starts `ldarg.0; isinst Mcd.MatVal; stloc.0`.
+to_matrix value = let matrix : Mpl.Object = value as Mcd.MatVal in if matrix != null then matrix else default_matrix'
+getrow matrix index = ((as_matrix matrix) as Mcd.MatVal).Row((index as Mcd.DimVal).asDimlessInt())
+getcol matrix index = ((as_matrix matrix) as Mcd.MatVal).Column((index as Mcd.DimVal).asDimlessInt())
 as_range_m message value = tail McdRun.values.as_range_ma message 0 value
 as_real_vector_m message value = tail McdRun.values.as_real_vector_ma message 0 value
 as_vector_m message value = tail McdRun.values.as_vector_ma message 0 value
