@@ -30,23 +30,14 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
     internal partial class InsertSpaceCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommandThatAffectsPageBreaks
     {
         private readonly global::System.Collections.Generic.List<global::Quire.Controls.Core.IWhiteboardItem> _movedItems = new global::System.Collections.Generic.List<global::Quire.Controls.Core.IWhiteboardItem>();
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::System.Windows.Point _referencePoint;
-        [global::Quire.Mirror.MirrorStub]
         protected readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveCommand;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsAfterPageBreakCommand;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::System.Windows.Vector _offset;
-        [global::Quire.Mirror.MirrorStub]
         private readonly bool _pushInsertionPoint;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Core.IWorksheetPageBreak _passedPageBreak;
-        [global::Quire.Mirror.MirrorStub]
         private readonly int _pushPageBreakPageCount;
-        [global::Quire.Mirror.MirrorStub]
         private readonly bool _ignoreIfEncounteredPagBreakBeforeItem;
-        [global::Quire.Mirror.MirrorStub]
         private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> _itemsIgnored;
         [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+InsertSpaceCommand+CreationInfo, Ptc.Controls.Worksheet")]
         public partial class CreationInfo
@@ -62,27 +53,16 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveSpaceCommand, Ptc.Controls.Worksheet")]
     internal partial class RemoveSpaceCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommandThatAffectsPageBreaks
     {
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> _movedItems;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::System.Windows.Point _referencePoint;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveCommand;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsAfterPageBreakCommand;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::System.Windows.Vector _offset;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Direction _direction;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::System.Collections.Generic.IList<global::Quire.Controls.Core.IWorksheetPageBreak> _pageBreaksToRemove;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Core.IWorksheetPageBreak _nextPageBreak;
-        [global::Quire.Mirror.MirrorStub]
         private readonly int _pullPageBreakPageCount;
-        [global::Quire.Mirror.MirrorStub]
         private readonly double _referencePointOffset;
-        [global::Quire.Mirror.MirrorStub]
         private readonly bool _useInsertionPoint;
     }
 
@@ -94,15 +74,10 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+MoveItemsCommand, Ptc.Controls.Worksheet")]
     internal partial class MoveItemsCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommand
     {
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Worksheet.WorksheetControlContent.MoveItemsCommand _contentMoveCommand;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::System.Collections.Generic.ICollection<global::Quire.Controls.Core.IWhiteboardItem> _itemsToMove;
-        [global::Quire.Mirror.MirrorStub]
         private global::System.Windows.Vector _offset;
-        [global::Quire.Mirror.MirrorStub]
         private readonly global::Quire.Controls.Core.PageLayoutMode _layout;
-        [global::Quire.Mirror.MirrorStub]
         private readonly bool _bringItemsIntoView;
     }
 

@@ -6001,8 +6001,22 @@ internal partial class RemoveItemCommand
             }
         }
 
-        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps a return temp in slot 0 before the CommandScope local; return-in-using misses one slot and result-before-using misses one branch offset")]
-        public bool Do() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        public bool Do()
+        {
+            bool result;
+            if (HasCommandAction)
+            {
+                using (new CommandScope(_wrappingCommand))
+                {
+                    result = _commandAction();
+                }
+            }
+            else
+            {
+                result = HasRegions;
+            }
+            return result;
+        }
 
         public void Undo()
         {

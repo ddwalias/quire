@@ -383,3 +383,9 @@
 - Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `PushDownPageWideSizableToAvoidOverlap`, `PushDownOverlappedBackgroundItems`, `UpdateCalculationButtonStatus`, and `RemoveAnnotationsCanExecute`.
 - Release IL report `.mirror-cache/release-il-8f64781bb2e9/release-il.json`: PASS, 3,039 checked against `15081b141`. Lint and `git diff --check` pass.
 - Remaining: unrelated open worksheet stubs are still to be inventoried in the subsequent command and worksheet-type batches; no changed-member mismatches remain from this group.
+
+### WorksheetViewModel nested command fields and selection command
+
+- Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `ItemsCommandWithKeepSelection.Do` and cleared the stub markers for the 25 implemented fields in `InsertSpaceCommand`, `RemoveSpaceCommand`, and `MoveItemsCommand`.
+- Release IL report `.mirror-cache/release-il-c50f24736d18/release-il.json`: PASS, 3,047 checked against current `origin/main`. Lint and `git diff --check` pass.
+- Remaining WorksheetViewModel command stubs are in the page-break command base and other types; the page-break command and base are owned by `codex-worksheetvm-2`.
