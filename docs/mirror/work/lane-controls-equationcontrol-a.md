@@ -72,6 +72,13 @@
 - Earlier evidence for the `Fence` park (the second ink box reusing a Rect local) was wrong: the real blocker is the URI literal.
 - Gate: PASS on the earlier batch; this batch changes park-reason text only.
 
+## Batch 25: measure and switch members retried; parks with gate evidence
+
+- `VisualNthRootOperatorNode.MeasureStaticLayout` and `VisualDerivativeOperatorNodeBase.MeasureStaticLayout`: decompiled bodies gated; both fail at the first local store (Mathcad's array local is slot 3 with slots 0-2 assigned later; Roslyn gives the array slot 0). Parked again with that reason. The earlier NthRoot reason (`foreach` with no element local) was not what the gate showed.
+- `VisualOutfixNodeEditor.UpdateParens` and `VisualScoper.OnScoperModeChanged`: two-case (plus default) switches. Mathcad emits a switch opcode; Roslyn emits an if chain for two cases (same as `OnRender`). Not gated; the `UpdateParens` reason was corrected from an unverified local-order claim to the switch.
+- Not attempted this batch: `VisualMultiLineAligningBinaryOperatorNode.GetSymbolRectangle`, `VisualComboBoxControlNode.OnPreviewKeyDown`, `ComboBoxTableModel.GetColumnCells`, `VisualDerivativeOperatorNodeBase.ModifyChildMathFormat` (no Quire pair; investigate the base signature first). Their existing parks name specific compiler differences.
+- Gate: FAIL for the two gated bodies before revert; after revert the working tree is reason-only text. Unfinished: 80.
+
 ## Batch 22: AllButFirstCell retry (parked again)
 
 - Original IL after the `DevAssert(CellCount > 0)` guard: `ldarg.0; ldfld _cells; ldc.i4.1; Skip<CellData>; stloc.0; ldloc.0; ret`.

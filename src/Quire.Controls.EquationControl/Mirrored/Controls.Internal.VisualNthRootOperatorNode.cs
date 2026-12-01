@@ -172,7 +172,7 @@ internal partial class VisualNthRootOperatorNode
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad's foreach over the array keeps no element local (the element is consumed straight off the stack); Roslyn always declares one")]
+    [MirrorBlocked("Mathcad's first local store is slot 3 (slots 0-2 are assigned later in the body); Roslyn numbers the node-children array local first (gate: first difference at #2)")]
     protected override Size MeasureStaticLayout(Size availableSize) => throw MirrorStub.NotImplemented();
 
     protected override Size ArrangeStaticLayout(Size finalSize)

@@ -158,7 +158,7 @@ internal partial class VisualDerivativeOperatorNodeBase
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad keeps the LayoutItem array and symbol offset in different locals (first difference at #2); the local layout is not reproduced by any idiomatic form tried")]
+    [MirrorBlocked("Mathcad's first local store is slot 3 (slots 0-2 are assigned later in the body); Roslyn numbers the node-children array local first (gate: first difference at #2)")]
     protected override Size MeasureStaticLayout(Size availableSize) => throw MirrorStub.NotImplemented();
 
     protected override Size ArrangeStaticLayout(Size finalSize)

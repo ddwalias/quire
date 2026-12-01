@@ -271,7 +271,7 @@ internal partial class VisualOutfixNodeEditor
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad stores NodeChildren to a local in the middle of the constructor call, after pushing this and Region.RootNode; Roslyn evaluates a declared local before the statement")]
+    [MirrorBlocked("Mathcad lowers the Left/Right/default switch on direction as a switch opcode with three targets; Roslyn emits an if chain for two cases")]
     protected virtual void UpdateParens(Direction direction) => throw MirrorStub.NotImplemented();
 
     protected void BindHighlighterProperties(RubberBandHighlighter highlighter, EquationEditModeEnum mode)
