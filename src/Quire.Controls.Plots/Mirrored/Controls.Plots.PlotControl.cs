@@ -1690,7 +1690,15 @@ public partial class PlotControl
 
     public static readonly global::System.Windows.DependencyProperty TraceColorProperty;
 
-    private global::System.Windows.Media.SolidColorBrush GetSelectedTracesCommonColor() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private SolidColorBrush GetSelectedTracesCommonColor()
+    {
+        Color? color = GetSelectedTracesCommonValueForProperty(trace => trace.Color) as Color?;
+        if (color.HasValue)
+        {
+            return new SolidColorBrush(color.Value);
+        }
+        return null;
+    }
 
     public string TraceSymbol
     {
@@ -1704,13 +1712,35 @@ public partial class PlotControl
         }
     }
 
-    private object GetSelectedTracesCommonValueForProperty(global::Quire.DelegateFunction1<object, global::Quire.Controls.Plots.Presenter.IPlotTrace> getPropertyForTrace) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private object GetSelectedTracesCommonValueForProperty(DelegateFunction1<object, IPlotTrace> getPropertyForTrace)
+    {
+        if (DebugTools.DevAssert(SelectedTraces != null, null) != AssertionE.Passed)
+        {
+            return null;
+        }
+        object obj = null;
+        if (SelectedTraces.Count > 0)
+        {
+            obj = getPropertyForTrace(SelectedTraces[0]);
+            for (int num = 1; num < SelectedTraces.Count && obj != null; num++)
+            {
+                if (!obj.Equals(getPropertyForTrace(SelectedTraces[num])))
+                {
+                    obj = null;
+                }
+            }
+        }
+        return obj;
+    }
 
     public static readonly global::System.Windows.DependencyProperty TraceSymbolProperty;
 
-    private string GetSelectedTracesSymbol() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private string GetSelectedTracesSymbol()
+    {
+        return GetSelectedTracesCommonValueForProperty(trace => trace.TraceSymbol) as string;
+    }
 
-    public string SelectedTracesLineStyle { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public string SelectedTracesLineStyle => GetSelectedTracesCommonValueForProperty(trace => trace.TraceLineStyle) as string;
 
     private static readonly global::System.Windows.DependencyProperty SelectedTraceTypeProperty;
 

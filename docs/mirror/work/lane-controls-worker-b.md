@@ -139,3 +139,10 @@
   - `ToggleAxisTitleVisibilityCanExecute`, four shapes failed: (1) early-return guard on `sender is PlotControl` with the `flag` locals (first diff #4, `brtrue` vs `brfalse`); (2) positive `if (sender is PlotControl)` with `||` pattern (first diff at the second branch, 46 vs 48); (3) positive with `hasActiveAxis` and the `var titleType` range test (6 vs 5 conditional branches); (4) the same with the explicit `(… ) ? true : false` (51 vs 56 instructions).
 - Release IL: Quire.Controls.Plots PASS (4850 checked, 0 failures) (`.mirror-cache/release-il-46ab357d116a/release-il.json`).
 - Remaining PlotControl placeholder stubs: 49 lines containing NotImplemented in the hand-written file (includes parked members).
+
+## Batch 17 — selected-trace accessors (exact)
+
+- Exact: `GetSelectedTracesCommonColor`, `GetSelectedTracesCommonValueForProperty`, `GetSelectedTracesSymbol`, `SelectedTracesLineStyle`.
+- Failed shape, kept for the record: `GetSelectedTracesCommonValueForProperty` with `if (obj == null) break;` at the top of the loop body (first diff at #27: Quire `brfalse.s` inside the body, Mathcad has none). Matching shape: the null test is in the loop condition, `for (…; num < SelectedTraces.Count && obj != null; num++)`.
+- Release IL: Quire.Controls.Plots PASS (4857 checked, 0 failures) (`.mirror-cache/release-il-dfa886086369/release-il.json`).
+- Remaining PlotControl placeholder stubs: 45 lines containing NotImplemented in the hand-written file (includes parked members).
