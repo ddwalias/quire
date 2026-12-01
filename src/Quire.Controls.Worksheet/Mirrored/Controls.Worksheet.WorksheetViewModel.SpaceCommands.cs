@@ -215,8 +215,37 @@ internal partial class WorksheetViewModel
             return true;
         }
 
-        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn writes captured boundary fields in each branch; Mathcad keeps the closure receiver across the branch and stores once after the merge.")]
-        private IList<IWorksheetPageBreak> GetPageBreaksToRemove() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private IList<IWorksheetPageBreak> GetPageBreaksToRemove()
+        {
+            double upperBoundary = _direction == Direction.Up
+                ? _referencePoint.Y + _offset.Y
+                : _referencePoint.Y;
+            double lowerBoundary = _direction == Direction.Up
+                ? _referencePoint.Y
+                : _referencePoint.Y + -_offset.Y;
+
+            IWhiteboardItem item = ViewModel._model.FirstItemInDirection(
+                _viewModel.WorksheetItems,
+                _direction == Direction.Down ? Direction.Right : Direction.Left,
+                _referencePoint);
+            if (item != null)
+            {
+                if (_direction == Direction.Down)
+                {
+                    lowerBoundary = Math.Min(lowerBoundary, _viewModel.WorksheetContent.GetItemLocation(item).Y);
+                }
+                else
+                {
+                    upperBoundary = Math.Max(upperBoundary, _viewModel.WorksheetContent.GetItemLocation(item).Y);
+                }
+            }
+
+            return ViewModel.PageBreaks.Where(pageBreak =>
+            {
+                Point itemLocation = _viewModel.WorksheetContent.GetItemLocation(pageBreak);
+                return itemLocation.Y.IsGreaterThan(upperBoundary) && itemLocation.Y.IsLessThanOrEqual(lowerBoundary);
+            }).ToList();
+        }
         private double GetOffsetForPageBreakRemoval()
         {
             Func<IWhiteboardItem, double> itemBottom = item =>
@@ -241,8 +270,89 @@ internal partial class WorksheetViewModel
             }
             return -pageBodyHeight;
         }
-        [global::Quire.Mirror.MirrorStub]
-        private double LimitOffsetBasedOnItems() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private double LimitOffsetBasedOnItems()
+        {
+            double limitedOffset;
+            double movedItemBoundary;
+            double unmovedItemBoundary;
+            IEnumerable<IWhiteboardItem> items;
+            IEnumerable<IWhiteboardItem> itemsInDirection;
+            double height;
+            Vector offset;
+            Direction direction;
+            Point referencePoint;
+
+            offset = _offset;
+            limitedOffset = -offset.Y;
+            movedItemBoundary = 0.0;
+            unmovedItemBoundary = 0.0;
+            items = _viewModel.WorksheetItems.Except(_movedItems);
+            Func<IWhiteboardItem, Direction, double> getItemEdge = (item, direction) =>
+            {
+                double itemEdge = direction == Direction.Up
+                    ? ItemManager.GetItemTop(item)
+                    : ItemManager.GetItemBottom(item);
+                if (ItemManager.GetCanActivate(item))
+                {
+                    return itemEdge;
+                }
+
+                Point nearestIntersection = _viewModel.WorksheetGrid.GetNearestIntersectionInDirectionIgnoringRestrictedAreas(
+                    new Point(0.0, itemEdge), direction);
+                return nearestIntersection.Y;
+            };
+
+            direction = _direction;
+            switch (direction)
+            {
+                case Direction.Down:
+                {
+                    movedItemBoundary = _movedItems.Any()
+                        ? _movedItems.Min(item => getItemEdge(item, Direction.Up))
+                        : (referencePoint = _referencePoint).Y + limitedOffset;
+
+                    itemsInDirection = items.Where(item =>
+                    {
+                        double itemY = _viewModel.WorksheetContent.GetItemLocation(item).Y;
+                        return itemY.IsLessThanOrEqual(_referencePoint.Y);
+                    });
+                    unmovedItemBoundary = itemsInDirection.Any()
+                        ? Math.Max(
+                            (referencePoint = _referencePoint).Y,
+                            itemsInDirection.Max(item => getItemEdge(item, Direction.Down)))
+                        : (referencePoint = _referencePoint).Y;
+
+                    break;
+                }
+                case Direction.Up:
+                {
+                    movedItemBoundary = _movedItems.Any()
+                        ? Math.Min(
+                            (referencePoint = _referencePoint).Y,
+                            _movedItems.Min(item => getItemEdge(item, Direction.Up)))
+                        : (referencePoint = _referencePoint).Y;
+
+                    itemsInDirection = items.Where(item =>
+                    {
+                        double itemY = _viewModel.WorksheetContent.GetItemLocation(item).Y;
+                        return itemY.IsLessThan(_referencePoint.Y);
+                    });
+                    unmovedItemBoundary = itemsInDirection.Any()
+                        ? itemsInDirection.Max(item => getItemEdge(item, Direction.Down))
+                        : 0.0;
+                    break;
+                }
+            }
+
+            limitedOffset = Math.Min(limitedOffset, movedItemBoundary - unmovedItemBoundary);
+            if (limitedOffset.IsLessThan(0.0))
+            {
+                limitedOffset = 0.0;
+            }
+
+            height = _viewModel.PageLayout.GridCellSize.Height;
+            return -((limitedOffset / height).Floor() * height);
+        }
         private IWhiteboardItem GetItemAtLocation(Point location)
         {
             return _viewModel.WorksheetItems.FirstOrDefault(item =>

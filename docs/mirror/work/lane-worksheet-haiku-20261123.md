@@ -361,3 +361,8 @@
 - Implemented `CanTogglePageLayout` with the Mathcad local ordering: the enum pattern occupies slot 0, followed by the active item and boundary locals; Point, Thickness, and Size temporaries then land in slots 6, 5, and 7. Release IL report `.mirror-cache/release-il-e911ac7f093d/release-il.json` has no mismatch for this member. `SetEqResizable` landed on `origin/main` during this run and was not included in this branch's change.
 - The targeted report still lists `WorksheetMouseDownHandler.HandleContentClicked` as a generated stub mismatch; it belongs to `codex-worksheetvm-2` and was not changed here.
 - `GetPageBreaksToRemove` remains parked: first Release IL trial differed at #3 (`stfld upperBoundary` vs `ldfld _referencePoint`, 127 vs 114 entries); Roslyn stores the captured boundary within each branch, while Mathcad keeps the closure receiver on the stack and stores after the merge. Its lambda body matches at 82 entries. The placeholder is marked `MirrorBlocked` for this source-shape difference.
+
+### Batch 5 follow-up — RemoveSpaceCommand boundary helpers
+
+- Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `GetPageBreaksToRemove` and `LimitOffsetBasedOnItems` after matching the closure captures and local slot order.
+- Release IL report `.mirror-cache/release-il-e3e879e32deb/release-il.json`: PASS, 2,982 checked. Lint and `git diff --check` pass; the remaining `InsertSpaceCommand`/`RemoveSpaceCommand` constructor and helper mismatches remain parked for the next group.
