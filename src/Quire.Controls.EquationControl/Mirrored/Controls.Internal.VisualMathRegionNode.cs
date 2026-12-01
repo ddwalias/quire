@@ -75,9 +75,29 @@ internal partial class VisualMathRegionNode
 
     internal VisualMathRegionNode() : this(new GestureManager(), EngineErrorMessages.GetDisplayMessage) { }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("the original stores _isSymbolicEvalKeywordsShown and _previouseKeys before the base VisualMathNode constructor call; C# always calls the base constructor first")]
-    internal VisualMathRegionNode(global::Quire.Controls.Internal.GestureManager gestureManager, global::Quire.DelegateFunction1<string, global::Quire.Calculation.Core.EngineError> getErrorDisplayTextDelegate) { }
+    internal VisualMathRegionNode(GestureManager gestureManager, DelegateFunction1<string, EngineError> getErrorDisplayTextDelegate)
+    {
+        Quire.TextElementPropertiesBlocker.FixatePropertiesValues(this);
+        Quire.Controls.Core.ImeHandler.SetIsInputMethodSuspended(this);
+        _defaultGestureManager = gestureManager ?? new GestureManager();
+        GestureBinder.Bind(this, _defaultGestureManager);
+        _activeGestureManager = _defaultGestureManager;
+        _emptyGestureManager = new GestureManager();
+        _limitSideGestureManager = new GestureManager();
+        GestureBinder.LimitSideNodeGestureBind(this, _limitSideGestureManager);
+        SetupCommands();
+        Focusable = true;
+        FocusVisualStyle = null;
+        _visualFactory = new VisualFactory(this);
+        GetErrorDisplayText = getErrorDisplayTextDelegate;
+        Loaded += FireLoaded;
+        AddHandler(MouseDownEvent, new MouseButtonEventHandler(HandleMouseDown), true);
+        AddHandler(GotFocusEvent, new RoutedEventHandler(HandleGotFocus), true);
+        AddHandler(LostFocusEvent, new RoutedEventHandler(HandleLostFocus), true);
+        AddHandler(ComboBoxControl.ComboBoxEditingModeLostFocusEvent, new RoutedEventHandler(HandleLostFocus));
+        AddHandler(ScriptableInputControl.ScriptableEditingModeLostFocusEvent, new RoutedEventHandler(HandleLostFocus));
+        AddHandler(CommonRoutedEvents.RequestRestoreInsertionPointEvent, new RoutedEventHandler(HandleRequestRestoreInsertionPoint));
+    }
 
     public event Quire.Delegate1<char> KeyGesture;
 
@@ -185,7 +205,7 @@ internal partial class VisualMathRegionNode
 
     private bool _isLogicalFocusWithinScriptableControl;
 
-    private bool _isSymbolicEvalKeywordsShown;
+    private bool _isSymbolicEvalKeywordsShown = true;
 
     private Quire.Controls.Internal.GestureManager _activeGestureManager;
 
@@ -209,7 +229,7 @@ internal partial class VisualMathRegionNode
 
     private bool _isDragging;
 
-    private string _previouseKeys;
+    private string _previouseKeys = string.Empty;
 
     private Quire.Delegate0 _loadedEvent;
 

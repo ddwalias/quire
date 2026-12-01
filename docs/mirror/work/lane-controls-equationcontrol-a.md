@@ -58,6 +58,11 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 18: VisualMathRegionNode (GestureManager, DelegateFunction1) constructor
+
+- Exact now. The two fields the original stores first, `_isSymbolicEvalKeywordsShown` and `_previouseKeys`, are declared with initializers (`true` and `string.Empty`), and the constructor body follows the original order: the text-element and IME calls, the gesture managers and bindings, `SetupCommands`, `Focusable`, `FocusVisualStyle`, the visual factory, the error-display delegate, `Loaded`, and the event handlers. The earlier parking reason (stores before the base call) was wrong for this constructor; the gate passes with the initializer form.
+- Release IL: PASS, 5175 checked, 5175 exact, 0 failures. Unfinished: 87.
+
 ## Batch 17: EquationControl.ConvertAnyFormattedMatrixToDisplayMatrix
 
 - Exact now. One `matrix` local serves both the direct matrix and the united value's matrix, so the original's second matrix local reuses slot 0. The united-value branch is a nested `if`: `matrix = unitedValue.Value as IMatrixResultNode;` as its own statement, then `if (matrix != null && !IsUnitedMatrixUniform(unitedValue))`. An assignment inside the condition compiled to `dup` and did not match.
