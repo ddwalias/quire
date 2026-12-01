@@ -96,3 +96,9 @@
 - Exact: `AnySelectedTraceIsForcedToDensityPoints`, `AnySelectedTraceIsRestrictedToDensityPointsOrSolidLine`, `AllSelectedTracesSupportDensityPoints`, `IsDensityUsedForAnySelectedTrace`. Each is `SelectedTraces.Any/All(trace => …)`; the lambda closures match the Mathcad `<>c` ordinals (203, 204 and neighbours).
 - Release IL: Quire.Controls.Plots PASS (4813 checked, 0 failures) (`.mirror-cache/release-il-b92d2b1d3aba/release-il.json`).
 - Remaining PlotControl stubs: 64.
+
+## Batch 12 — PlotControl error, status and point-count members (exact)
+
+- Exact: `ErrorIsNotNull`, `HandleTraceCalculatingStatusChanged`, `CalculateNumberOfPointsInSelectedTraces`, `IsNumberOfPointsAvailable`. The Mathcad `CalculatingStatus.Computing` is Quire's `CalculatingStatus.Calculating`; the Release IL comparison confirms the same constant.
+- Release IL: Quire.Controls.Plots PASS (4822 checked, 0 failures) (`.mirror-cache/release-il-cc5815f1fd7e/release-il.json`).
+- Remaining PlotControl stubs: 60.

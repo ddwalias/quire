@@ -1762,9 +1762,12 @@ public partial class PlotControl
 		ShowHideErrorMessage();
 	}
 
-    protected override bool ErrorIsNotNull { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    protected override bool ErrorIsNotNull => Traces.Any(plotTrace => plotTrace != null && plotTrace.PlotCalculatableError != null);
 
-    private void HandleTraceCalculatingStatusChanged() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleTraceCalculatingStatusChanged()
+    {
+        IsCalculating = Traces.Any(trace => trace.CalculatingStatus == CalculatingStatus.Calculating);
+    }
 
     protected override string ErrorMessage { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
@@ -2361,9 +2364,18 @@ public partial class PlotControl
 		SelectedTracesNumOfPoints = ((SelectedTraces == null) ? (-1) : CalculateNumberOfPointsInSelectedTraces());
 	}
 
-    private int CalculateNumberOfPointsInSelectedTraces() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private int CalculateNumberOfPointsInSelectedTraces()
+    {
+        int result = 500;
+        if (SelectedTraces.Count > 0)
+        {
+            int firstSelectedTracesNumberOfPointsValue = SelectedTraces[0].NumberOfPoints;
+            result = SelectedTraces.TrueForAll(trace => trace.NumberOfPoints == firstSelectedTracesNumberOfPointsValue) ? firstSelectedTracesNumberOfPointsValue : -1;
+        }
+        return result;
+    }
 
-    private bool IsNumberOfPointsAvailable { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    private bool IsNumberOfPointsAvailable => AnySelectedTrace(trace => trace.IsNumOfPointsMutable);
 
     public override int NumberOfPointsMin => 100;
 
