@@ -58,6 +58,11 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 17: EquationControl.ConvertAnyFormattedMatrixToDisplayMatrix
+
+- Exact now. One `matrix` local serves both the direct matrix and the united value's matrix, so the original's second matrix local reuses slot 0. The united-value branch is a nested `if`: `matrix = unitedValue.Value as IMatrixResultNode;` as its own statement, then `if (matrix != null && !IsUnitedMatrixUniform(unitedValue))`. An assignment inside the condition compiled to `dup` and did not match.
+- Release IL: PASS, 5174 checked, 5174 exact, 0 failures. Unfinished: 88.
+
 ## Batch 16: EquationControl layout and ComponentCookieMultiThreaded
 
 - layout.py (fixed upstream) ran on Controls.EquationControl.cs and reordered the partial into Mathcad order. Alone it moved the `.ctor` closure from `b__152` to `b__151`.

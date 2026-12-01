@@ -4044,7 +4044,28 @@ public partial class EquationControl
         return false;
     }
 
-    private static global::Quire.Calculation.Core.IResultNode ConvertAnyFormattedMatrixToDisplayMatrix(global::Quire.Calculation.Core.IResultNode resultNode, global::Quire.Controls.Core.MatrixFormat matrixFormat, bool useEagerMatrixForSmallMatrix) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static global::Quire.Calculation.Core.IResultNode ConvertAnyFormattedMatrixToDisplayMatrix(global::Quire.Calculation.Core.IResultNode resultNode, global::Quire.Controls.Core.MatrixFormat matrixFormat, bool useEagerMatrixForSmallMatrix)
+    {
+        // One matrix variable serves both the direct matrix and the united value's matrix, so the original's second matrix local reuses slot 0.
+        IMatrixResultNode matrix = resultNode as IMatrixResultNode;
+        if (matrix != null)
+        {
+            return ConvertToDisplayMatrix(matrix, matrixFormat, useEagerMatrixForSmallMatrix);
+        }
+        IUnitedValueResultNode unitedValue = resultNode as IUnitedValueResultNode;
+        if (unitedValue != null)
+        {
+            matrix = unitedValue.Value as IMatrixResultNode;
+            if (matrix != null && !IsUnitedMatrixUniform(unitedValue))
+            {
+                IUnitedValueResultNode newUnitedNode = new SimpleResultNodeFactory().CreateUnitedValueResultNode();
+                newUnitedNode.Value = ConvertToDisplayMatrix(matrix, matrixFormat, useEagerMatrixForSmallMatrix);
+                unitedValue.Units.Each(unit => newUnitedNode.Units.Add(unit));
+                return newUnitedNode;
+            }
+        }
+        return resultNode;
+    }
 
     private static global::Quire.Calculation.Core.IMatrixResultNode ConvertToDisplayMatrix(global::Quire.Calculation.Core.IMatrixResultNode originalMatrix, global::Quire.Controls.Core.MatrixFormat matrixFormat, bool useEagerMatrixForSmallMatrix)
     {
