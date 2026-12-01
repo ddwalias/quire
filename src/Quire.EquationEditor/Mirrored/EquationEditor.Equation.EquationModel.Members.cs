@@ -662,6 +662,11 @@ public partial class EquationModel
         return (redefinitionWarning, item);
     }
 
+    private (RedefinitionWarning parsedWarning, MathNode) a((RedefinitionWarning parsedWarning, MathNode warningNode) warning)
+    {
+        return (parsedWarning: warning.parsedWarning, new global::Quire.Native.PtcEquationEditor.s(warning.warningNode).b(Root));
+    }
+
     private bool a(IDictionary<ResolvedId, string[]> idLabelMap)
     {
         k_ closure = new k_();

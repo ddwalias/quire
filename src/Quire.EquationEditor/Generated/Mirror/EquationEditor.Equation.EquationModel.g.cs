@@ -13,8 +13,6 @@ public partial class EquationModel : global::Quire.EquationEditor.IEquationModel
 {
     [global::Quire.Mirror.MirrorStub]
     public bool Find(string text, bool startFromCaret, global::System.Windows.Documents.LogicalDirection direction, bool matchCase, bool wholeWordOnly, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> subscriptPositions) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.ValueTuple<global::Quire.EquationEditor.RedefinitionWarning, global::Quire.EquationEditor.Tree.MathNode> a(global::System.ValueTuple<global::Quire.EquationEditor.RedefinitionWarning, global::Quire.EquationEditor.Tree.MathNode> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Equation.EquationModel+b, Ptc.EquationEditor")]
     internal abstract partial class b_
