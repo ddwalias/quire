@@ -47,6 +47,8 @@ def sig_params(sig):
     res = []
     for p in out:
         p = re.sub(r'^\[[^\]]*\]', '', p)
+        # System.Nullable`1<[asm]T> is source 'T?': compare as T
+        p = re.sub(r'^(?:System\.)?Nullable`1<(?:\[[^\]]*\])?(.*)>$', r'\g<1>', p)
         p = re.sub(r'`\d+<.*>', '', p)
         p = p.split('.')[-1]
         res.append(re.sub(r'[^\w]', '', p))
@@ -78,6 +80,7 @@ def src_params(head):
         p = re.sub(r'^(this |params |ref |out |in )', '', p)
         parts = p.rsplit(' ', 1)
         ty = parts[0] if len(parts) == 2 else p
+        ty = re.sub(r'^(?:global::)?(?:System\.)?Nullable<(.*)>$', r'\g<1>', ty.strip())
         ty = re.sub(r'<.*>', '', ty).replace('?', '')
         ty = ty.split('.')[-1]
         res.append(re.sub(r'[^\w]', '', ty))
@@ -280,6 +283,13 @@ def forced(i):
 
 req = {}
 for key, N in anchors.items():
+    if key not in idx_of:
+        # an explicit interface implementation is spelled Ns.IFoo.Bar in the tsv and Bar in the anchors
+        hits = [n for n in idx_of if n.endswith('.' + key)]
+        if len(hits) != 1:
+            print('anchor not matched to a member, skipped:', key, hits)
+            continue
+        key = hits[0]
     i = idx_of[key]
     # a nested type of the partial (an enum, say) counts one ordinal like a field, and sits before every anchor
     req[i] = N - i - forced(i) - len(nested_m)
