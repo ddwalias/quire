@@ -422,6 +422,7 @@ public partial class PlotControl
         }
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the expressionsHidden bool on the evaluation stack across InitializeResizeEventsAfterLoading, SelectAllTraces and ForceMc14GraphSize (no local; the value is consumed by brfalse at #29 of the tail). A C# bool local gives a stloc/ldloc pair and the branch target differs by one (Quire 163 vs Mathcad 162 entries). See docs/mirror/work/lane-controls-worker-b.md")]
     private void PlotControlLoaded() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void SelectAllTraces() {
@@ -436,6 +437,7 @@ public partial class PlotControl
         }
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: body matches except the closure in the attach-on-template lambda: Quire emits <InitializeResizeEventsAfterLoading>b__110_0, Mathcad b__109_0. The member is one later in Quire's declaration order (PlotGraphSize and IsResizing are placed after SelectAllTraces, while Mathcad declares PlotGraphSize earlier); layout ordering is for the maintainer. See docs/mirror/work/lane-controls-worker-b.md")]
     private void InitializeResizeEventsAfterLoading() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual void PostInitializeResizeEventsAfterLoading() {
@@ -483,7 +485,27 @@ public partial class PlotControl
 		return list;
 	}
 
-    protected override global::System.Collections.Generic.List<global::Quire.Controls.Text.RichTextTitle> BuildLabelsList() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override global::System.Collections.Generic.List<global::Quire.Controls.Text.RichTextTitle> BuildLabelsList()
+    {
+        List<global::Quire.Controls.Text.RichTextTitle> list = new List<global::Quire.Controls.Text.RichTextTitle>();
+        if (_plotTitleViewModel?.ShowTitle == true)
+        {
+            list.Add(_plotTitle.Title);
+        }
+        if (XAxisTitle?.ViewModel?.ShowTitle == true)
+        {
+            list.Add(XAxisTitle.Title);
+        }
+        if (YAxisTitle?.ViewModel?.ShowTitle == true)
+        {
+            list.Add(YAxisTitle.Title);
+        }
+        if (_plotLegend?.ViewModel?.ShowPlotLegend == true)
+        {
+            list.AddRange(_plotLegend.PlotLegendListEnumerable.Select((IPlotLegendItem item) => item.LegendLabel));
+        }
+        return list;
+    }
 
     protected override global::System.Collections.Generic.List<global::Quire.Controls.EquationControl> CreateTickMarksAndMarkersList() {
 		return _plotStrategy.BuildEditableAxisRelatedElements(this);

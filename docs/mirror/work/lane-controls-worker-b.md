@@ -226,3 +226,11 @@
 - Parked: `HideFromCalculationContext` setter. The body with the `cmd`/`doMethod`/`undoMethod` closures matches Mathcad except the bool comparison: Mathcad materializes it (`ceq; ldc.i4.0; ceq; brfalse.s`), while `if (CalcIsDisabled == value) return;` gives `bne.un.s` and the positive `!=` form gives `beq.s` (35–36 entries vs 38). Parked as a `[MirrorStub, MirrorBlocked]` setter; getter unchanged.
 - Release IL: Quire.Controls.Plots PASS (4906 checked, 0 failures) (`.mirror-cache/release-il-fc77fa9e33b1/release-il.json`).
 - Remaining PlotControl stub lines: 16.
+
+## Batch 29 — labels list exact; two parked with evidence
+
+- Exact: `BuildLabelsList` (null-conditional `?.ShowTitle == true` tests; the legend `Select` lambda). Its closure is emitted as `<BuildLabelsList>b__115_0` in Quire against Mathcad `b__114_0`; the gate passes it, but the ordinal is off by one and should be checked by the maintainer (layout ordering).
+- Parked: `PlotControlLoaded`. Mathcad keeps the `expressionsHidden` bool on the evaluation stack across `InitializeResizeEventsAfterLoading`, `SelectAllTraces` and `ForceMc14GraphSize` (no local; consumed by `brfalse` in the tail). A C# bool local gives a stloc/ldloc pair (Quire 163 vs Mathcad 162 entries). Not expressible through a C# local.
+- Parked: `InitializeResizeEventsAfterLoading`. Body matches except the closure ordinal: Quire `<InitializeResizeEventsAfterLoading>b__110_0`, Mathcad `b__109_0`. Quire declares `PlotGraphSize` and `IsResizing` after `SelectAllTraces`, while Mathcad declares them earlier, so this member is one later in the ordinal order. Needs the maintainer's layout ordering, not a body change.
+- Release IL: Quire.Controls.Plots PASS (4908 checked, 0 failures) (`.mirror-cache/release-il-7be447764d80/release-il.json`).
+- Remaining PlotControl stub lines: 16 (unmarked: GraphSizeChanged, OnLayoutUpdated, KeepGraphMinSize, CompareXmls; the rest parked).
