@@ -111,3 +111,15 @@
 - Correction to the batch 16 note: `ExtractCaseInsensitiveDuplicates<T>` and the `DocumentInputsOutputsStatesGeneratingBeforeSave` event are already in the partial (lines near 2794 and 106). No new mirror member was needed.
 - Release IL: PASS (`--project Quire`), 3333 checked, 0 failures.
 - Still open: `TrySaveFile` (parked; more source forms to try, see the coordinator's list). The `LastCustomMarginValueSetting` setter stays parked. `EnsureLicenseManagerInstance` stays parked (`LicenseImpl`, Plpf).
+
+## Batch 18 — TrySaveFile parked after six failed shapes
+
+- `SpiritMainWindow.TrySaveFile` stays a placeholder. Six source shapes were tried and none matched. Each failed with the first difference at instruction 53 or 73, or with a call-order change:
+  1. Combined condition inline (gates 27, 28): 322 vs 328 entries.
+  2. Whole condition in a bool before `if (!IsDetachedCopy)` (gate 30): call order changed, the path test ran before the detached check.
+  3. Bool inside `if (!IsDetachedCopy)` (gates 31, 33, standalone form): 326 vs 328 entries; Mathcad keeps the second operand's false value as `ldc.i4.0; br.s`, which Roslyn threads away.
+  4. Each `||` operand in its own bool (gate 32): 328 entries, but one conditional branch is lost (a `brtrue` for the first operand's true path).
+  5. Bool assigned from a ternary, nested (gate 37): 326 entries and one extra conditional branch (33 vs 32).
+- The lambda inside `TrySaveFile` matches once its ternary polarity is `needsFinalMessage == InfoMessage ? None : Exclamation`, so the difference is only in the condition.
+- Not tried: the local-function form. It would emit a call Mathcad does not make, so it cannot match.
+- Release IL for the rest of the partial is unchanged (batch 17 landed as `21d44d692a85`).
