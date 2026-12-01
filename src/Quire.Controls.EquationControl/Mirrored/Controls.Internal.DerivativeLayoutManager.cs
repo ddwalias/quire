@@ -61,7 +61,7 @@ public partial class DerivativeLayoutManager
         _baseline = ExpressionOperandRect.Top + _childItems[2].TextBaselineOffset;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("maxstack")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad declares .maxstack 3 where its IL needs 2 (checked on ConjugateLayoutManager); Roslyn computes the exact depth, so the header cannot match")]
     public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
     {
         for (int i = 0; i < _childItems.Length; i++)

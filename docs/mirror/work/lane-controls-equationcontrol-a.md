@@ -193,3 +193,11 @@
   - `OnContextMenuOpening`: Mathcad's string switch has its case blocks in a different IL order (its `numol` compare sits after `minimize`; `SetContextMenu` sections are reordered); the goto-label form still differs.
   - `SpecTableControl(ISpecTableModel)`: Mathcad runs the field initializers (`Map`, `OnGotFocusEvent`, the `PropertyChanged` handler) before the `ContentControl` constructor call, which C# initializers cannot express.
 - Release IL: PASS, 5207 checked, 5207 exact, 0 failures. Unfinished: 58 (55 generated stubs, 3 unmatched as above).
+
+## Batch 28: re-attempts (partial)
+
+- `SpecTableControl(ISpecTableModel)`: exact now. The field initializers sit on the fields in the original order (`Map`, `OnGotFocusEvent`, `RequestRemove`, `PropertyChanged`), so Roslyn emits them before the base call as Mathcad does; the constructor body is the original body.
+- `EquationControl.OnKeyDown`: not matched. Mathcad emits `ldc.i4 155; pop` for a discarded constant, and Roslyn Release drops discarded constants, including `_ = (Key)155`. Left as main's forwarder.
+- `EquationControl.OnContextMenuOpening`: the switch sections now follow Mathcad's order (odesolve, numol, find/minerr, maximize/minimize, genfit, polyroots). The remaining difference is the branch form of each `hasValue` break (Mathcad keeps `brtrue; br`, Roslyn threads to one `brfalse`), which leaves the method four instructions short. Left as main's forwarder.
+- Layout-manager `FindClosestChild` (Conjugate, Derivative, Integral, NthRoot, Vectorization): the only difference on Conjugate is `.maxstack` (Mathcad 3, IL needs 2). Park reason corrected; no source form can change the declared depth.
+- Not re-attempted this batch: the other MirrorBlocked stubs. Their recorded reasons are branch-width and branch-polarity shapes of the same kind as above.
