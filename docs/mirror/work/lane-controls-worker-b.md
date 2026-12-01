@@ -195,3 +195,8 @@
 - Exact: `HandleContainedInCollapsedWhiteboardChanged` (positive `if (sender is PlotControl)`; the lambda passes the `PlotTrace` directly, no `(DependencyObject)(object)` cast: that cast emitted `castclass`, which Mathcad does not have), `TogglePlotTitleCommandExecute`.
 - Release IL: Quire.Controls.Plots PASS (4881 checked, 0 failures) (`.mirror-cache/release-il-819fe9838adc/release-il.json`).
 - Remaining PlotControl stub-marked lines: 34 (includes parked members and the open GraphMinWidth placeholder).
+
+## Batch 24 — GraphMinWidth parked with three shapes
+
+- Parked: \`GraphMinWidth\`. Three shapes failed: (1) title locals read into \`PlotTitleViewModel\` locals, with nested legend and axis checks (first diff at #2, local slot order, then \`callvirt get_ShowTitle\` vs Mathcad \`call\`); (2) direct field reads with no locals (first diff #1: Mathcad computes \`gridCellSize.Width * 4.0\` into a local before the list); (3) a named \`double item\` local plus direct field reads (first diff #13: \`callvirt\` vs Mathcad \`call\` on \`PlotTitleViewModel.get_ShowTitle\`). Both projects declare \`PlotTitleViewModel\` as a non-sealed \`public class\`, so the modifier is not the cause.
+- Release IL: Quire.Controls.Plots PASS (4881 checked, 0 failures) (\`.mirror-cache/release-il-96f39f7b7347/release-il.json\`).

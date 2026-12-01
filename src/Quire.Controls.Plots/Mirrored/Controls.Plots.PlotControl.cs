@@ -2540,7 +2540,8 @@ public partial class PlotControl
         }
     }
 
-    internal double GraphMinWidth { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: three shapes failed: title locals with the legend and axis checks; direct field reads; a named item local with direct reads. Mathcad calls PlotTitleViewModel.get_ShowTitle with call (class is not sealed in either project), Roslyn emits callvirt. See docs/mirror/work/lane-controls-worker-b.md")]
+    internal double GraphMinWidth => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     internal double GraphMinHeight
     {
