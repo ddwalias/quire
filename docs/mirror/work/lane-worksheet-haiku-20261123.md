@@ -402,3 +402,9 @@
 - Release IL report `.mirror-cache/release-il-861bbf19b523/release-il.json`: PASS, 3,054 checked, zero failures; lint and `git diff --check` pass. `PageWhiteboardItemsCollectionChanged` is exact.
 - The comparison found the nested lambdas emitted under `<>c__DisplayClass24_0`, while Mathcad requires `<>c__DisplayClass23_0`. Moving the adjacent `IsVisiblePagesLoaded` property and nested range partial did not change the compiler ordinal, so the method remains parked with a `MirrorBlocked` reason.
 - Next type in scope is `XmlSpreadsheetPasteHandler.ProcessXmlSpreadsheet`.
+
+### XmlSpreadsheetPasteHandler
+
+- Owner: Codex worker; branch `feature/codex-worksheet-vm-xml`. `ProcessXmlSpreadsheet` remains a blocked placeholder after an idiomatic implementation attempt.
+- Release IL report `.mirror-cache/release-il-4672ba999c5f/release-il.json` failed at instruction #37: Quire calls `XmlNode.get_InnerText` where Mathcad calls `XmlNode.get_Attributes`; the Mathcad sequence keeps the `Type.Value` string on the evaluation stack while fetching `InnerText` before comparing it with `Number`. The comparison requires an extra local or branch in C# and is parked with `MirrorBlocked`.
+- The same trial also had a local-slot divergence at #83 (`stloc.s 12` vs `stloc.s 8`); this is secondary to the evaluation-order blocker.

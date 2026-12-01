@@ -11,6 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.XmlSpreadsheetPasteHandler, Ptc.Controls.Worksheet")]
 internal static partial class XmlSpreadsheetPasteHandler
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Windows.Vector> ProcessXmlSpreadsheet(global::System.Xml.XmlDocument spreadsheet) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
