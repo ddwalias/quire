@@ -475,7 +475,7 @@ pe_map_matrix function matrix = let fixed : Mpl.Object = ((McdRun.values.as_matr
 $_pe_map_matrix_8e1605c :: Mpl.ObjectArray->Mpl.Object->Mpl.I4->Mpl.I4->Mpl.Object->Mpl.Object;
 $_pe_map_matrix_8e1605c dimensions function row column accumulated = if column ==. (dimensions[0] as Mpl.I4) then tail pe_return (McdRun.values.init_array' (dimensions[2] as Mpl.I4) (dimensions[0] as Mpl.I4) ((MplPrelude.values.reverse).Call_1(accumulated))) else if row ==. (dimensions[2] as Mpl.I4) then tail $_pe_map_matrix_8e1605c dimensions function 0 (column +. 1) accumulated else let captures : Mpl.ObjectArray = object_array([function,row,column,accumulated,Mpl.Run.Function.closure $_pe_map_matrix_8e1605c9 dimensions 5]) in let saved_function : Mpl.Object = function in tail pe_bind (saved_function.Call_1(((dimensions[1] as Mcd.MatVal).mcd_get_2(row as Mpl.U4,column as Mpl.U4)))) (Mpl.Run.Function.closure $$4v1_8f4806c10 captures 2)
 $$4v1_8f4806c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
-$$4v1_8f4806c captures value = tail (captures[4]).Call_4(captures[0], ((captures[1] as Mpl.I4) +. 1), (captures[2] as Mpl.I4), new Mpl.Run.Cons(value, captures[3]))
+$$4v1_8f4806c captures value = tail (captures[4]).Call_4(captures[0], ((captures[1] as Mpl.I4) +. 1), (captures[2] as Mpl.I4), (new Mpl.Run.Cons(value, captures[3]) as Mpl.Object))
 pe_seq list = case list of null -> tail pe_return null | Cons pair -> let rest = pair.Field2 in tail pe_bind pair.Field1 (Mpl.Run.Function.closure $$4uv_8f47eec27 rest 2)
 $$4uv_8f47eec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4uv_8f47eec values rest = let saved_rest : Mpl.Object = rest in tail pe_bind (pe_seq values) (Mpl.Run.Function.closure $$4v0_8f47fac26 saved_rest 2)

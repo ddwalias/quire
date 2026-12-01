@@ -846,7 +846,8 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
             il.MarkLabel(entry);
             MplCompilerContext.SharedTailCall = new(shared.Key, shared.Call, sharedLabel, returnSlot);
         }
-        var repeatedCaseTail = FindRepeatedCaseTailCall(body, methods);
+        var repeatedCaseTail = HasLocalSharedCaseTailCall(body, methods)
+            ? null : FindRepeatedCaseTailCall(body, methods);
         if (repeatedCaseTail is { } sharedJoin)
         {
             var entry = il.DefineLabel();
@@ -1947,6 +1948,25 @@ static (MplCall Call, MethodInfo Method)? FindSharedCaseTailCall(MplCaseTag expr
     return (first, method);
 }
 
+static bool HasLocalSharedCaseTailCall(MplExpr expression,
+    Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods) => expression switch
+{
+    MplCaseTag tagged => FindSharedCaseTailCall(tagged, methods) is not null
+        || tagged.Arms.Any(arm => HasLocalSharedCaseTailCall(arm.Body, methods))
+        || HasLocalSharedCaseTailCall(tagged.Default, methods),
+    MplLet let => HasLocalSharedCaseTailCall(let.Value, methods)
+        || HasLocalSharedCaseTailCall(let.Body, methods),
+    MplCaseType typed => HasLocalSharedCaseTailCall(typed.WhenType, methods)
+        || HasLocalSharedCaseTailCall(typed.WhenOther, methods),
+    MplCaseCons cons => HasLocalSharedCaseTailCall(cons.WhenCons, methods)
+        || HasLocalSharedCaseTailCall(cons.WhenEmpty, methods),
+    MplIfNull conditional => HasLocalSharedCaseTailCall(conditional.WhenNull, methods)
+        || HasLocalSharedCaseTailCall(conditional.WhenNonNull, methods),
+    MplIfTruthy conditional => HasLocalSharedCaseTailCall(conditional.WhenTrue, methods)
+        || HasLocalSharedCaseTailCall(conditional.WhenFalse, methods),
+    _ => false,
+};
+
 static MplCall? TailCallAtEnd(MplExpr expression) => expression switch
 {
     MplTail { Expression: MplCall call } => call,
@@ -2294,7 +2314,9 @@ static IEnumerable<MplCall> CaseTailCalls(MplExpr expression)
             foreach (var nested in CaseTailCalls(let.Body)) yield return nested;
             break;
         case MplCaseTag tagged:
-            foreach (var arm in tagged.Arms)
+            var alternativeGroups = new HashSet<int>();
+            foreach (var arm in tagged.Arms.Where(arm => arm.AlternativeGroup == 0
+                || alternativeGroups.Add(arm.AlternativeGroup)))
                 foreach (var nested in CaseTailCalls(arm.Body)) yield return nested;
             foreach (var nested in CaseTailCalls(tagged.Default)) yield return nested;
             break;
