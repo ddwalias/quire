@@ -4203,8 +4203,38 @@ private bool CanAddToDictionary()
         }
     }
 
-[global::Quire.Mirror.MirrorStub]
-private void HandleCreateStyleFrom() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private void HandleCreateStyleFrom()
+{
+    TextFormat textFormat = ((IRichTextWithEmbeddedItem)ActiveDescendant).CurrentTextFormat.Clone();
+    if (ActiveDescendant is IRichTextWithEmbeddedItem richTextWithEmbeddedItem && richTextWithEmbeddedItem.Document.Blocks.FirstBlock is System.Windows.Documents.Paragraph paragraph)
+    {
+        textFormat.TextIndent = paragraph.TextIndent;
+        if (paragraph.Inlines?.Count > 0)
+        {
+            if (paragraph.Inlines.FirstInline.TextDecorations?.Count > 0)
+            {
+                textFormat.TextDecorations = paragraph.Inlines.FirstInline.TextDecorations;
+            }
+        }
+
+        if (richTextWithEmbeddedItem.Document.Background != null && textFormat.Background == null)
+        {
+            textFormat.Background = richTextWithEmbeddedItem.Document.Background;
+        }
+    }
+
+    if (ActiveDescendant is IRichTextWithEmbeddedItem richTextWithEmbeddedItem2 && richTextWithEmbeddedItem2.Document.Blocks.LastBlock is System.Windows.Documents.List list)
+    {
+        textFormat.MarkerStyle = list.MarkerStyle;
+        textFormat.TextAlignment = list.ListItems.LastListItem.Blocks.FirstBlock.TextAlignment;
+        if (list.ListItems.LastListItem.Blocks.FirstBlock is System.Windows.Documents.Paragraph paragraph2)
+        {
+            textFormat.TextIndent = paragraph2.TextIndent;
+        }
+    }
+
+    ((IRichTextWithEmbeddedItem)ActiveDescendant).CurrentTextFormat.StyleKey = _textStylesManager.StyleCreateRequest(textFormat);
+}
 
 private bool CanCreateStyleFrom()
     {
