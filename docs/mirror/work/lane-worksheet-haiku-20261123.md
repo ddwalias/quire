@@ -371,3 +371,9 @@
 
 - Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented the four-argument `InsertSpaceCommand` constructor and `RemoveSpaceCommand` constructor; initialized `InsertSpaceCommand._movedItems` in its generated field declaration to preserve Mathcad's pre-base-constructor initialization order.
 - Release IL report `.mirror-cache/release-il-1e07a755fb64/release-il.json`: PASS, 2,999 checked. Lint scan and `git diff --check` pass; no constructor mismatches remain in this batch.
+
+### WorksheetViewModel continuation — parked selection and page-wide overlap members
+
+- Implemented `CanSeparateOverlappedItems`, `HandleDragSelection`, `RecreateDocumentAfterPageSizeChange`, and `GetIORegions<T>`; calibrated the 14-field declaration block after `GetIORegions<T>` so its closure ordinal matches Mathcad.
+- Release IL report `.mirror-cache/release-il-530a6cfb7831/release-il.json`: PASS, 3,017 checked; lint and `git diff --check` pass.
+- Parked `HandleItemsOverlapWithPageWideSizables`: its method-group cache is `<>O::<0>__IsPageWideSizablePredicate` in Quire versus Mathcad's `<>O::<2>__IsPageWideSizablePredicate`, leaving 113 versus 114 instructions. Roslyn's generated cache slot cannot be set from C# source; the method remains a `MirrorBlocked` placeholder.

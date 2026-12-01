@@ -4380,8 +4380,31 @@ private void MoveByPage(Direction direction)
     }
 }
 
-[global::Quire.Mirror.MirrorStub]
-private bool CanSeparateOverlappedItems(global::Quire.Dimension dimension) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private bool CanSeparateOverlappedItems(global::Quire.Dimension dimension)
+{
+    if (!IsContentActive)
+    {
+        return false;
+    }
+    if (ActiveItem != null)
+    {
+        return false;
+    }
+
+    INotifyCollectionRangeChanged<IWhiteboardItem> selectedItems = SelectedItems.Any()
+        ? SelectedItems
+        : WorksheetItems;
+    IEnumerable<IWhiteboardItem> items = selectedItems;
+    if (items.OfType<IWhiteboardControl>().Any(control => control.CanSeparateOverlappedItems(dimension)))
+    {
+        return true;
+    }
+    if (dimension == Dimension.Horizontal)
+    {
+        items = items.Where(item => !IsPageWideSizablePredicate(item));
+    }
+    return ItemsOverlapped(items);
+}
 
 private void SeparateOverlappedItems(global::Quire.Dimension dimension)
     {
@@ -4523,18 +4546,90 @@ public void SelectItemsInBounds(IWorksheetControl worksheet, Point start, Point 
         InsertionPoint = new Point(translatedPoint.X, translatedPoint.Y + PageLayout.PageBodyHeight * Pages.IndexOf(page));
     }
 
-[global::Quire.Mirror.MirrorStub]
 private void HandleDragSelection(global::System.Windows.UIElement originalSource, global::System.Windows.Point position)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+{
+    IWorksheetControl worksheet = VisualHelper.FindWorksheetControlAncestor(originalSource);
+    if (worksheet == null)
+    {
+        return;
+    }
+
+    Point worksheetPosition = VisualHelper.TranslatePoint(position, originalSource, worksheet);
+    ControlCreator.CreateSelectionDragger(worksheet, worksheetPosition).DragDone += endPoint =>
+    {
+        if (!VisualHelper.IsSignificantDistance(worksheetPosition - endPoint))
+        {
+            return;
+        }
+        SelectItemsInBounds(worksheet, worksheetPosition, endPoint);
+    };
+}
 
 private void UpdateNonprintableSpaceIndicator(IWorksheetPage page)
     {
         page.UpdateNonPrintableSpaceIndicator(PageLayout.PageBodyWidth);
     }
 
-[global::Quire.Mirror.MirrorStub]
 private void RecreateDocumentAfterPageSizeChange()
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+{
+    DebugTools.LogData("Worksheet.RecreateDocumentAfterPageSizeChange: Enter");
+    List<IWhiteboardItem> itemsBeforePagebreaks = new List<IWhiteboardItem>();
+    IEnumerable<IWhiteboardItem> sortedItems = WorksheetItems
+        .OrderByDescending(item => WorksheetContent.GetItemLocation(item).Y);
+    PageBreaks.Each(pagebreak =>
+    {
+        Point location = WorksheetContent.GetItemLocation(pagebreak);
+        itemsBeforePagebreaks.Add(sortedItems.FirstOrDefault(item =>
+            WorksheetContent.GetItemLocation(item).Y < location.Y));
+    });
+    PageBreaks.ToList().Each(RemovePageBreakForPageResize);
+
+    IWhiteboardItem activeItem = null;
+    if (ActiveItem != null)
+    {
+        activeItem = ActiveItem;
+        ItemManager.SetIsBringToView(activeItem, value: false);
+    }
+    _pageManager.RemoveAllPages();
+    WorksheetItems.Each(AddItemToAppropriatePage);
+    UpdateFirstPageHeaderFooter();
+    Point insertionPoint = WorksheetContent.InsertionPoint;
+    using (new CommandScope(new CompoundCommand()))
+    {
+        itemsBeforePagebreaks.Each(item =>
+        {
+            if (item == null)
+            {
+                InsertPageBreak(default);
+            }
+            else
+            {
+                Point itemLocation = WorksheetContent.GetItemLocation(item);
+                InsertPageBreak(new Point(
+                    itemLocation.X,
+                    itemLocation.Y + Math.Floor(PageLayout.GridCellSize.Height)));
+            }
+        });
+    }
+    ItemManager.BlockUntilLoaded();
+    if (WorksheetContent.IsCrosshairVisible)
+    {
+        if (WorksheetPageLayoutMode == PageLayoutMode.PageMode && insertionPoint.X > PageLayout.PageBodyWidth)
+        {
+            insertionPoint = new Point(PageLayout.PageBodyWidth, insertionPoint.Y);
+        }
+        WorksheetContent.InsertionPoint = insertionPoint;
+        SetInsertionPointOnAppropriatePage(WorksheetContent.InsertionPoint);
+    }
+    else if (activeItem != null)
+    {
+        ItemManager.ExecuteOnLoad(activeItem, () =>
+        {
+            activeItem.Activate(isActive: true);
+            ItemManager.SetIsBringToView(activeItem, value: true);
+        });
+    }
+}
 
 private void InsertPageBreak(Point location)
     {
@@ -4811,35 +4906,45 @@ private void HookupDraggerHandlers()
         draggerForMove.OnDragDropMove = (Action<Point>)Delegate.Combine(draggerForMove.OnDragDropMove, new Action<Point>(ExpandToIncludePoint));
     }
 
-private readonly global::Quire.Controls.Worksheet.IWorksheetModel _model;
+    internal partial class RemoveAnnotationCommand
+    {
+        private readonly global::System.Collections.Generic.Dictionary<global::System.Windows.UIElement, global::Quire.Controls.Core.Serialization.AnnotationTypeList> _annotationsRemoved = new();
 
-private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetMouseDownHandler _worksheetMouseDownHandler;
+        internal RemoveAnnotationCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel)
+            : base(viewModel, "Remove Annotations")
+        {
+            global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> source = new global::Quire.Controls.Worksheet.IWorksheetSection[3]
+            {
+                viewModel.Header,
+                viewModel.Footer,
+                viewModel.WorksheetContent
+            }.SelectMany(section => section.WhiteboardItems);
 
-private readonly global::Quire.Controls.Worksheet.IWorksheetPageManager _pageManager;
+            source.OfType<global::System.Windows.UIElement>()
+                .Where(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.HasConversionAnnotations)
+                .Concat(source.OfType<global::Quire.Controls.Core.Serialization.IHasRegionsWithConverterAnnotations>()
+                    .SelectMany(item => item.RegionsWithConverterAnnotations))
+                .Each(region => _annotationsRemoved.Add(region, global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.GetConversionAnnotations(region)));
+        }
 
-private readonly global::Quire.Controls.Worksheet.IWorksheetPasteHandler _pasteHandler;
+        public override bool Do()
+        {
+            _annotationsRemoved.Keys.Each(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.ClearConversionAnnotations);
+            return true;
+        }
 
-private int _pageCount;
+        public override void Undo()
+        {
+            _annotationsRemoved.Each(pair => global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.SetConversionAnnotations(pair.Key, pair.Value));
+        }
 
-private readonly global::Quire.Controls.Core.IRestrictedAreaAlignmentGrid _worksheetGrid;
+        public override void Redo()
+        {
+            Do();
+        }
+    }
 
-private global::Quire.Controls.Core.PageLayoutMode _viewMode;
-
-private global::Quire.Controls.Worksheet.IWorksheetSection _activeSection;
-
-private bool _isContentActive;
-
-private global::Quire.Controls.Worksheet.IWorksheetPage _activePage;
-
-private double _widthWithNonprintableSpace;
-
-private global::System.Windows.Thickness _nonprintableSpaceButtonPosition;
-
-private double _nonprintableSpaceButtonHeight;
-
-private bool _displayGrid;
-
-[global::Quire.Mirror.MirrorStub]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn emits <>O slot 0 for this method group; Mathcad requires slot 2 after two earlier nested delegate caches")]
 private void HandleItemsOverlapWithPageWideSizables(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 [global::Quire.Mirror.MirrorStub]
@@ -4958,8 +5063,45 @@ private IEnumerable<IIORegion> GetOutputRegions()
         return GetIORegions<IOutputRegion>();
     }
 
-[global::Quire.Mirror.MirrorStub]
-private global::System.Collections.Generic.IEnumerable<T> GetIORegions<T>(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items = default) where T : global::Quire.Controls.Core.IORegions.IIORegion => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private global::System.Collections.Generic.IEnumerable<T> GetIORegions<T>(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items = default) where T : global::Quire.Controls.Core.IORegions.IIORegion
+{
+    if (items == null)
+    {
+        items = ActiveOrSelectedItems;
+    }
+    List<T> ioRegions = items.OfType<T>().ToList();
+    items.OfType<IMathboardControl>().Each(mathboard =>
+        ioRegions.AddRange(GetIORegions<T>(mathboard.ActiveOrSelectedItems)));
+    return ioRegions;
+}
+
+private readonly global::Quire.Controls.Worksheet.IWorksheetModel _model;
+
+private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetMouseDownHandler _worksheetMouseDownHandler;
+
+private readonly global::Quire.Controls.Worksheet.IWorksheetPageManager _pageManager;
+
+private readonly global::Quire.Controls.Worksheet.IWorksheetPasteHandler _pasteHandler;
+
+private int _pageCount;
+
+private readonly global::Quire.Controls.Core.IRestrictedAreaAlignmentGrid _worksheetGrid;
+
+private global::Quire.Controls.Core.PageLayoutMode _viewMode;
+
+private global::Quire.Controls.Worksheet.IWorksheetSection _activeSection;
+
+private bool _isContentActive;
+
+private global::Quire.Controls.Worksheet.IWorksheetPage _activePage;
+
+private double _widthWithNonprintableSpace;
+
+private global::System.Windows.Thickness _nonprintableSpaceButtonPosition;
+
+private double _nonprintableSpaceButtonHeight;
+
+private bool _displayGrid;
 
 private void HandleRequestResizeToFitOrClearRestriction(IResizeToFitWhiteboardItem item)
     {
@@ -5502,44 +5644,6 @@ internal partial class RemoveItemCommand
             }
 
             _viewModel.InsertionPoint = _newInsertionPoint;
-        }
-    }
-
-    internal partial class RemoveAnnotationCommand
-    {
-        private readonly global::System.Collections.Generic.Dictionary<global::System.Windows.UIElement, global::Quire.Controls.Core.Serialization.AnnotationTypeList> _annotationsRemoved = new();
-
-        internal RemoveAnnotationCommand(global::Quire.Controls.Worksheet.IWorksheetViewModel viewModel)
-            : base(viewModel, "Remove Annotations")
-        {
-            global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> source = new global::Quire.Controls.Worksheet.IWorksheetSection[3]
-            {
-                viewModel.Header,
-                viewModel.Footer,
-                viewModel.WorksheetContent
-            }.SelectMany(section => section.WhiteboardItems);
-
-            source.OfType<global::System.Windows.UIElement>()
-                .Where(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.HasConversionAnnotations)
-                .Concat(source.OfType<global::Quire.Controls.Core.Serialization.IHasRegionsWithConverterAnnotations>()
-                    .SelectMany(item => item.RegionsWithConverterAnnotations))
-                .Each(region => _annotationsRemoved.Add(region, global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.GetConversionAnnotations(region)));
-        }
-
-        public override bool Do()
-        {
-            _annotationsRemoved.Keys.Each(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.ClearConversionAnnotations);
-            return true;
-        }
-
-        public override void Undo()
-        {
-            _annotationsRemoved.Each(pair => global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.SetConversionAnnotations(pair.Key, pair.Value));
-        }
-
-        public override void Redo()
-        {
-            Do();
         }
     }
 
