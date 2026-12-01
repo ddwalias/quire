@@ -3218,6 +3218,7 @@ static Type ExpressionType(MplExpr expression,
         MplAsType { TypeName: "System.String" } => typeof(string),
         MplAsType { TypeName: "Mpl.I4" } => typeof(int),
         MplAsType { TypeName: "Mpl.F8" } => typeof(double),
+        MplAsType { TypeName: "Mpl.ObjectArray" or "System.Object[]" } => typeof(object[]),
         MplAsType { TypeName: "Object" or "Mpl.Object" or "System.Object" } => typeof(object),
         MplField { Name: "Length", Receiver: var receiver }
             when ExpressionType(receiver, locals, typeAliases) == typeof(string) => typeof(int),
@@ -3697,20 +3698,32 @@ internal static class MplExpressionParser
 
         private MplExpr ParsePostfix(MplExpr expression)
         {
-            while (Take("."))
+            while (true)
             {
-                var member = new MplField(expression, ReadIdentifier());
-                if (Take("("))
+                if (Take("."))
                 {
-                    var arguments = new List<MplExpr>();
-                    if (!Take(")"))
+                    var member = new MplField(expression, ReadIdentifier());
+                    if (Take("("))
                     {
-                        do arguments.Add(ParseExpression()); while (Take(","));
-                        Expect(")");
+                        var arguments = new List<MplExpr>();
+                        if (!Take(")"))
+                        {
+                            do arguments.Add(ParseExpression()); while (Take(","));
+                            Expect(")");
+                        }
+                        expression = new MplCall(member, arguments);
                     }
-                    expression = new MplCall(member, arguments);
+                    else expression = member;
+                    continue;
                 }
-                else expression = member;
+                if (Take("["))
+                {
+                    var key = ParseExpression();
+                    Expect("]");
+                    expression = new MplIndex(expression, key);
+                    continue;
+                }
+                break;
             }
             return expression;
         }
