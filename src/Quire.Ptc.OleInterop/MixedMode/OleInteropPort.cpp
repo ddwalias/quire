@@ -330,7 +330,7 @@ namespace PtcOleInterop
         virtual property bool IsOutOfPlaceActive
         {
             [Quire::Mirror::MirrorStubAttribute]
-            [Quire::Mirror::MirrorBlockedAttribute("Native activation state call is reordered against the IsEditing property call in C++/CLI; reports release-il-d664bf6870d0, release-il-702bae4731fc, and release-il-1d4cb22a320e")]
+            [Quire::Mirror::MirrorBlockedAttribute("Native activation-state branch remains 30 IL entries versus Mathcad's 31; candidate bgt.s offset is 4 versus Mathcad's 7. Reports release-il-a4e41335f287 and release-il-941dfe6c0cc3; a bool-local form expands to 35 entries in release-il-ec18ae308511")]
             bool get()
             {
                 throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"IsOutOfPlaceActive.get"));
