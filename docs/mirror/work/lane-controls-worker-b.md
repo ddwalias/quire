@@ -175,3 +175,10 @@
   - `PlotTitlePropertyChanged`: the named bool local with an `as` local keeps the switch one instruction short (#4, 27 vs 28).
 - Release IL: Quire.Controls.Plots PASS (4863 checked, 0 failures) (`.mirror-cache/release-il-92c54af066bc/release-il.json`).
 - Remaining PlotControl stub-marked lines: 42 (includes the parked members).
+
+## Batch 21 — selected-trace type and line weight, error message (3 exact)
+
+- Exact: `GetSelectedTracesType`, `GetSelectedTracesLineWeight`, `ErrorMessage` (the shared `GetSelectedTracesCommonValueForProperty` helper with a lambda and an `as` cast).
+- Open: `GraphMinWidth` (unmarked placeholder). First shape (nested `if` blocks reading `_plotTitleViewModel` and `XAxisTitle.ViewModel` into locals): Mathcad calls `PlotTitleViewModel.get_ShowTitle` with `call`, Roslyn `callvirt`, and its locals start two slots later (first diff at #2, `stloc.0` vs `stloc.2`). Two more shapes still to try.
+- Release IL: Quire.Controls.Plots PASS (4869 checked, 0 failures) (`.mirror-cache/release-il-f4e30cae2bc3/release-il.json`).
+- Remaining PlotControl stub-marked lines: 39 (includes parked members and the open placeholder).

@@ -1775,7 +1775,10 @@ public partial class PlotControl
 
     private static readonly global::System.Windows.DependencyProperty SelectedTraceTypeProperty;
 
-    private global::System.Nullable<global::Quire.Calculation.Core.Trace2DResults.TraceType> GetSelectedTracesType() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Nullable<global::Quire.Calculation.Core.Trace2DResults.TraceType> GetSelectedTracesType()
+    {
+        return GetSelectedTracesCommonValueForProperty(trace => trace.Type) as global::System.Nullable<global::Quire.Calculation.Core.Trace2DResults.TraceType>;
+    }
 
     public global::Quire.Calculation.Core.Trace2DResults.TraceType? SelectedTraceType
     {
@@ -1822,7 +1825,10 @@ public partial class PlotControl
         TraceLineWeight = GetSelectedTracesLineWeight();
     }
 
-    private global::System.Nullable<double> GetSelectedTracesLineWeight() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Nullable<double> GetSelectedTracesLineWeight()
+    {
+        return GetSelectedTracesCommonValueForProperty(trace => trace.LineWeight) as double?;
+    }
 
     public void SetTraceType(global::Quire.Calculation.Core.Trace2DResults.TraceType traceType)
     {
@@ -1943,7 +1949,22 @@ public partial class PlotControl
         IsCalculating = Traces.Any(trace => trace.CalculatingStatus == CalculatingStatus.Calculating);
     }
 
-    protected override string ErrorMessage { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    protected override string ErrorMessage
+    {
+        get
+        {
+            string result = null;
+            if (SelectedTraces != null)
+            {
+                IPlotTrace plotTrace = SelectedTraces.FirstOrDefault(trace => trace.PlotCalculatableError != null);
+                if (plotTrace != null)
+                {
+                    result = GetErrorMessage(plotTrace.PlotCalculatableError);
+                }
+            }
+            return result;
+        }
+    }
 
     public static global::Quire.Controls.Internal.RubberBandHighlighter CreateErrorFrame(global::System.Windows.UIElement element) {
 		return new RubberBandHighlighter(element, new List<UIElement>())
