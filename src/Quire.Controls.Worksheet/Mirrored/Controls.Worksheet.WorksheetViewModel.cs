@@ -2548,7 +2548,39 @@ public bool CanToggleRegionsAsOutput()
         return _model.InputOutputRegionManager.CanToggleRegionsAsOutput(outputRegions);
     }
 
-protected override void OnDispose() => base.OnDispose();
+protected override void OnDispose()
+{
+    if (_disposeStatus == global::Quire.Controls.Worksheet.DisposeStatus.Disposed)
+    {
+        return;
+    }
+
+    _disposeStatus = global::Quire.Controls.Worksheet.DisposeStatus.Disposing;
+    try
+    {
+        IsCalculationsEnabled = false;
+        _model.Dispose();
+        WorksheetItems.OfType<global::System.Windows.UIElement>()
+            .Where(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.HasConversionAnnotations)
+            .Each(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.ClearConversionAnnotations);
+        WorksheetItems.OfType<global::Quire.Controls.Core.Whiteboard.IWhiteboardControl>()
+            .SelectMany(whiteboard => whiteboard.WhiteboardItems.Cast<global::System.Windows.UIElement>()
+                .Where(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.HasConversionAnnotations))
+            .Each(global::Quire.Controls.Core.Serialization.MC14ConversionAnnotation.ClearConversionAnnotations);
+        WorksheetContent.Dispose();
+        _pageManager.Dispose();
+        Header.Dispose();
+        Footer.Dispose();
+        FirstPageHeader.Dispose();
+        FirstPageFooter.Dispose();
+        global::Quire.Calculation.Core.ResultManager.Instance.Clear();
+        _worksheetGrid.Dispose();
+    }
+    finally
+    {
+        _disposeStatus = global::Quire.Controls.Worksheet.DisposeStatus.Disposed;
+    }
+}
 
 private bool CanToggleHideFromCalculationContext()
     {
@@ -4968,11 +5000,36 @@ private void HookupDraggerHandlers()
         }
     }
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn emits <>O slot 0 for this method group; Mathcad requires slot 2 after two earlier nested delegate caches")]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad loads the display-class receiver before GetItemRect; Roslyn evaluates it before storing the captured top-edge local, leaving ldarg.0 where Mathcad has ldloc.0")]
 private void HandleItemsOverlapWithPageWideSizables(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-[global::Quire.Mirror.MirrorStub]
-private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, double verticalOffset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, double verticalOffset)
+{
+    if (!items.Any(IsPageWideSizablePredicate))
+    {
+        return;
+    }
+
+    IEnumerable<IWhiteboardItem> pageWideSizableItems = items.Where(IsPageWideSizablePredicate);
+    IEnumerable<IWhiteboardItem> unmovedItems = WorksheetItems.Except(items);
+    double offset = PushDownPageWideSizableToAvoidOverlap(items, unmovedItems);
+    verticalOffset += offset;
+    pageWideSizableItems.Each(item =>
+    {
+        Point itemLocation = WorksheetContent.GetItemLocation(item);
+        Point oldItemLocation = new(itemLocation.X, itemLocation.Y - verticalOffset);
+        if (unmovedItems.Any(unmovedItem =>
+        {
+            double unmovedItemY = WorksheetContent.GetItemLocation(unmovedItem).Y;
+            return unmovedItemY.IsBetween(oldItemLocation.Y, itemLocation.Y, isInclusive: false) ||
+                   unmovedItemY.IsBetween(itemLocation.Y, oldItemLocation.Y, isInclusive: false);
+        }))
+        {
+            UpdateItemPositionsAfterPageWideSizableRemoved(item, oldItemLocation, items);
+        }
+    });
+    PushDownOverlappedBackgroundItems(pageWideSizableItems, unmovedItems);
+}
 
 [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad caches the method group in <>O slot 2 after two earlier delegate caches; Roslyn numbers the cache from 0 with no way to reserve those slots")]
 private void HandlePageWideSizablePasted(IEnumerable<IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
