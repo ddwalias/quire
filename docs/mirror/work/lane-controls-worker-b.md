@@ -189,3 +189,9 @@
 - Failed shape, kept for the record: `if (!(sender is PlotControl plotControl)) return;` (first diff at #4, `brtrue.s` vs `brfalse.s` to the end).
 - Release IL: Quire.Controls.Plots PASS (4875 checked, 0 failures) (`.mirror-cache/release-il-8c15d45b52ff/release-il.json`).
 - Remaining PlotControl stub-marked lines: 36 (includes parked members and the open GraphMinWidth placeholder).
+
+## Batch 23 — whiteboard flag handler and plot title toggle (2 exact)
+
+- Exact: `HandleContainedInCollapsedWhiteboardChanged` (positive `if (sender is PlotControl)`; the lambda passes the `PlotTrace` directly, no `(DependencyObject)(object)` cast: that cast emitted `castclass`, which Mathcad does not have), `TogglePlotTitleCommandExecute`.
+- Release IL: Quire.Controls.Plots PASS (4881 checked, 0 failures) (`.mirror-cache/release-il-819fe9838adc/release-il.json`).
+- Remaining PlotControl stub-marked lines: 34 (includes parked members and the open GraphMinWidth placeholder).

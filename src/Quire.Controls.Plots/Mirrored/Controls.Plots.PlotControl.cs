@@ -250,7 +250,16 @@ public partial class PlotControl
             AttachedProperties.ContainedInCollapsedWhiteboardProperty.OverrideMetadata(_typeOfThis, new FrameworkPropertyMetadata(HandleContainedInCollapsedWhiteboardChanged));
         }
 
-    private static void HandleContainedInCollapsedWhiteboardChanged(global::System.Windows.DependencyObject sender, global::System.Windows.DependencyPropertyChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void HandleContainedInCollapsedWhiteboardChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
+    {
+        if (sender is PlotControl plotControl)
+        {
+            plotControl.Graph.TracesUnsorted.Each(trace =>
+            {
+                AttachedProperties.SetContainedInCollapsedWhiteboard(trace, (bool)args.NewValue);
+            });
+        }
+    }
 
     private static void HandleMinWidthChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
     {
@@ -1065,7 +1074,30 @@ public partial class PlotControl
 
     public static readonly global::System.Windows.Input.RoutedUICommand DeleteMarkerCommand;
 
-    private void TogglePlotTitleCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void TogglePlotTitleCommandExecute(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (_plotTitle == null || Model?.PlotTitleModel == null)
+        {
+            return;
+        }
+        new TogglePlotTitleCommand(this).Execute();
+        if (_plotTitleViewModel.ShowTitle)
+        {
+            WpfUtils.ExecuteOnLoad(_plotTitle.Title, () =>
+            {
+                _plotTitle.Title.Focus();
+            });
+            WpfUtils.ExecuteOnLoad(_plotTitle.Title, () =>
+            {
+                _plotTitle.Title.SelectAll();
+            });
+        }
+        else
+        {
+            DelegateFocus();
+        }
+        RaiseEvent(new RoutedEventArgs(ContentChangedEvent));
+    }
 
     private void AddRowCommandExecute(object sender, ExecutedRoutedEventArgs e)
     {
