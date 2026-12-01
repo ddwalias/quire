@@ -64,3 +64,9 @@
   - `get_InternalCalculatables` compiled as `<get_InternalCalculatables>d__374` (Mathcad 373).
 - Evidence: the method sequence through `get_GetMarkerView` matches Mathcad exactly, and both iterators are +1 from Mathcad. So one non-method member (field, property or event) is counted before row 116 in Quire that Mathcad does not count there. The layout tool calibrates fields by anchor (req 96 before row 116); the cause is not identified. A single-field move experiment would settle it, but every top-of-class field shifts verified closures, so it needs a targeted build.
 
+## Batch 7 — ordinal weights and the PlotControl calibration (no product change)
+
+- Measured with Release builds of a scratch assembly (the iterator `d__N` / lambda `b__N_k` number is the count of declared members before it). Weights: method, ctor, cctor, const field, static readonly field, nested enum, property expression/block (+1 for the property itself, accessors counted as methods), auto-property (+4 total: property, backing field, get, set), field-like or explicit event (+3 total: event, add, remove), each declarator of a multi-declarator field (+1 each). A nested enum counts +1; the layout tool's note that nested types take no ordinal is wrong.
+- Against the Mathcad anchors, the layout's field requirement is one above the measured weight at every anchor, and it is not monotone between `get_IsExpressionVisibilityChangeInProgress` (row 3) and `InitializeResizeEventsAfterLoading` (row 23): the four properties there (`DeserializeMathFormat`, `DeserializeLabeledIdFormat`, `IsResizing`, `PlotGraphSize`) would need Mathcad to count only three. A field moved across a verified closure owner shifts that owner too, so the fix needs a controlled build per candidate. Not done in this batch.
+- Field-name sets of Quire and Mathcad `PlotControl` are identical (122 each); the difference is position only.
+
