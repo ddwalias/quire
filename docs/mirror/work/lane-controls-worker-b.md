@@ -219,3 +219,10 @@
 - Exact: `ConvertToWorkseetXmlDocumentAndValidate` (`using` around a try/catch, then a second try/catch on `XmlSchemaValidationException`; `string.Format` in the assertions), `GetRegionPersistentData` (the `BackgroundType` `TryParse` assertion first, then the positive null-checked assignments; the `plotType` object initializer with the XY/polar ternary), `SetRegionPersistentData` (`data is plotType` positive block with the `throw` after it).
 - Release IL: Quire.Controls.Plots PASS (4898 checked, 0 failures) (`.mirror-cache/release-il-e6b3ac1b4ed4/release-il.json`).
 - Remaining PlotControl stub lines: 20 (includes the parked members and unmarked placeholders not yet attempted).
+
+## Batch 28 — focus delegation, graph size, trace collection (3 exact, 1 parked)
+
+- Exact: `DelegateFocus` (early return for the pending resize-event retry, then the `try` with an inline `ret`), `SetGraphSize` (display class for the captured `numCells`; the `_model.GraphSize` reads are re-read per use; the `PlotType` switch reads through a temporary without a copy), `Traces` getter and setter (the longest-axis captures; the `OrderBy` lambda closure aligned).
+- Parked: `HideFromCalculationContext` setter. The body with the `cmd`/`doMethod`/`undoMethod` closures matches Mathcad except the bool comparison: Mathcad materializes it (`ceq; ldc.i4.0; ceq; brfalse.s`), while `if (CalcIsDisabled == value) return;` gives `bne.un.s` and the positive `!=` form gives `beq.s` (35–36 entries vs 38). Parked as a `[MirrorStub, MirrorBlocked]` setter; getter unchanged.
+- Release IL: Quire.Controls.Plots PASS (4906 checked, 0 failures) (`.mirror-cache/release-il-fc77fa9e33b1/release-il.json`).
+- Remaining PlotControl stub lines: 16.

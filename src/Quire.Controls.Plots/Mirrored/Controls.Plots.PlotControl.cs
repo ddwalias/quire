@@ -2295,7 +2295,37 @@ public partial class PlotControl
 
     protected override global::Quire.Controls.Core.IWhiteboardItem FirstChildItem { get => base.FirstChildItem; }
 
-    public override void DelegateFocus() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public override void DelegateFocus()
+    {
+        _isActivationPending = true;
+        if (!_resizeEventsInitialized)
+        {
+            LayoutUpdated -= RetryDelegateFocusAfterResizeEventsInitialized;
+            LayoutUpdated += RetryDelegateFocusAfterResizeEventsInitialized;
+            return;
+        }
+        try
+        {
+            if (!ShowAxisExpressions)
+            {
+                SwitchExpressionsVisibility(Visibility.Visible);
+            }
+            EquationList equationList = (ActivePlotEquation as UIElement)?.TryFindVisualAncestor<EquationList>();
+            if (ActivePlotEquation == null || (equationList != null && equationList.Visibility != Visibility.Visible))
+            {
+                ActivePlotEquation = _resultEquations[0];
+            }
+            base.DelegateFocus();
+            if (IsLoaded && !IsKeyboardFocusWithin)
+            {
+                _isActivationPending = false;
+            }
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            _isActivationPending = false;
+        }
+    }
 
     private void RetryDelegateFocusAfterResizeEventsInitialized(object sender, global::System.EventArgs e)
     {
@@ -2588,7 +2618,55 @@ public partial class PlotControl
         return plotEquationsList;
     }
 
-    public global::Quire.Controls.Plots.Presenter.IPlotTrace[] Traces { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public global::Quire.Controls.Plots.Presenter.IPlotTrace[] Traces
+    {
+        get
+        {
+            AxesIndex longestAxisIndex;
+            EquationList longestEquationList;
+            if (RangeAxis.EquationCount > PrimaryResultAxis.EquationCount)
+            {
+                longestAxisIndex = AxesIndex.Range;
+                longestEquationList = _rangeEquations;
+            }
+            else
+            {
+                longestAxisIndex = AxesIndex.Result;
+                longestEquationList = _resultEquations;
+            }
+            return Graph.TracesUnsorted.OrderBy((PlotTrace trace) => longestEquationList.IndexOf(trace.GetEquation(longestAxisIndex))).Cast<IPlotTrace>().ToArray();
+        }
+        set
+        {
+            DebugTools.DevAssert(TraceCount == value.Length, null);
+            IPlotTrace[] traces = Traces;
+            for (int i = 0; i < value.Length; i++)
+            {
+                traces[i].SymbolWeight = value[i].SymbolWeight;
+                traces[i].SymbolFrequency = value[i].SymbolFrequency;
+                if (value[i].LineStyle == LineStyle.None)
+                {
+                    traces[i].Symbol = value[i].Symbol;
+                    traces[i].LineStyle = value[i].LineStyle;
+                }
+                else
+                {
+                    traces[i].LineStyle = value[i].LineStyle;
+                    traces[i].Symbol = value[i].Symbol;
+                }
+                traces[i].LineWeight = value[i].LineWeight;
+                traces[i].Type = value[i].Type;
+                traces[i].Color = value[i].Color;
+                traces[i].Label = value[i].Label;
+                traces[i].IsNumOfPointsMutable = value[i].IsNumOfPointsMutable;
+                traces[i].NumberOfPoints = value[i].NumberOfPoints;
+                traces[i].IsCommitted = value[i].IsCommitted;
+                traces[i].ResetIsTypeDefault();
+                traces[i].CopiedImageBitmap = value[i].CopiedImageBitmap;
+                traces[i].ViewPortRect = value[i].ViewPortRect;
+            }
+        }
+    }
 
     public void UpdateAxisOriginPositions(bool modelHasOriginPositioning) {
 		HasOriginPositioning = modelHasOriginPositioning;
@@ -2599,7 +2677,12 @@ public partial class PlotControl
 		}
 	}
 
-    public override bool HideFromCalculationContext { get => CalcIsDisabled; set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public override bool HideFromCalculationContext
+    {
+        get => CalcIsDisabled;
+        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the setter's bool comparison is materialized in Mathcad (ceq; ldc.i4.0; ceq; brfalse.s); Roslyn branches on bne.un.s for if (CalcIsDisabled == value) return; and on beq.s for the positive != form, both with 35-36 entries against Mathcad's 38. Display class captures value, this and cmd. See docs/mirror/work/lane-controls-worker-b.md")]
+        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    }
 
     private static global::Quire.PersistentDataObjects.plotEquation[] GetPlotEquationDataObjects(global::Quire.Controls.Plots.Presenter.IPlotAxisView axisView) {
 		plotEquation[] array = new plotEquation[axisView.EquationCount];
@@ -2921,7 +3004,41 @@ public partial class PlotControl
         return global::System.Math.Abs(d1 - d2) < tolerance;
     }
 
-    protected virtual bool SetGraphSize(int numCells) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected virtual bool SetGraphSize(int numCells)
+    {
+        if (!SerializationHelperUtils.IsConvertedFromMathcad14(this))
+        {
+            _postInitializeResizeEventsCallback = () =>
+            {
+                InvalidateMeasure();
+                _referenceSizeForPostUnfixate = new Size(Width, Height);
+                _numCells = numCells;
+            };
+            return false;
+        }
+        if (_model.GraphSize.IsEmpty)
+        {
+            return false;
+        }
+        double width = _model.GraphSize.Width;
+        double height = _model.GraphSize.Height;
+        switch (PlotType)
+        {
+            case PlotType.XY:
+                width /= 5.0 / 6.0;
+                height /= 5.0 / 6.0;
+                break;
+            case PlotType.Polar:
+                width /= 0.8;
+                height /= 0.8;
+                break;
+            default:
+                DebugTools.DevAssert(false, null);
+                break;
+        }
+        _model.GraphSize = new Size(width, height);
+        return true;
+    }
 
     private void ForceMc14GraphSize()
     {
