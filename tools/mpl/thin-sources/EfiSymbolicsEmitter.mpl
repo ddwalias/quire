@@ -461,6 +461,9 @@ exprSizeForClassic expression = tail countForClassic (emitExpression EfiSymbolic
 exprSizeForPrimeTwo expression = tail countForPrimeTwo (emitExpression EfiSymbolicsLexer.XML.singleton expression)
 exprSize expression = if EfiSymbolicsMacros.values.using_labels_in_symbolics 0 then tail exprSizeForPrimeTwo expression else tail exprSizeForClassic expression
 emitToRL expression = tail emitToStringForClassic (emitExpression EfiSymbolicsLexer.RL.singleton expression)
+showAnyOutputForAny schema input_format output_format text = try tail emitToStringForAny schema (emitExpression output_format (EfiSymbolicsParser.values.parseString input_format text)) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
+mcshowOutputForAny schema format text = try tail emitToStringForAny schema (emitExpression format ((EfiSymbolicsParser.values.parseMathcadString).Call_1(text))) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
+sshowAnyOutputForAny schema input_name output_name text = let output_format = findFormat output_name in let input_format = findFormat input_name in try tail emitToStringForAny schema (emitExpression output_format (EfiSymbolicsParser.values.parseString input_format text)) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
 emitCloseTag tag = let saved : Mpl.Object = tag in tail eBind (emitString "</") (Mpl.Run.Function.closure $$4tn_8ef413c81 saved 2)
 $$4tn_8ef413c :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4tn_8ef413c tag ignored = tail eBind (emitString tag) $$4to_8ef41fc80
