@@ -102,3 +102,9 @@
 - Exact: `ErrorIsNotNull`, `HandleTraceCalculatingStatusChanged`, `CalculateNumberOfPointsInSelectedTraces`, `IsNumberOfPointsAvailable`. The Mathcad `CalculatingStatus.Computing` is Quire's `CalculatingStatus.Calculating`; the Release IL comparison confirms the same constant.
 - Release IL: Quire.Controls.Plots PASS (4822 checked, 0 failures) (`.mirror-cache/release-il-cc5815f1fd7e/release-il.json`).
 - Remaining PlotControl stubs: 60.
+
+## Batch 13 — PlotControl visual order, trace list and plot equations (exact)
+
+- Exact: `VisualOrder`, `TraceModels`, `GetPlotEquations`. Both trace properties keep the `RangeAxis`/`PrimaryResultAxis` null-check shape; `GetPlotEquations` captures the list in a closure with `Axes.Each`.
+- Release IL: Quire.Controls.Plots PASS (4826 checked, 0 failures) (`.mirror-cache/release-il-c0943362680f/release-il.json`).
+- Remaining PlotControl stubs: 57.

@@ -1823,11 +1823,31 @@ public partial class PlotControl
 		return _primaryResultAxis.EquationList.IndexOf(traceModel.GetEquation(AxesIndex.Result));
 	}
 
-    private global::System.Func<global::Quire.Controls.Plots.Presenter.ITraceModel, int> VisualOrder { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    private global::System.Func<global::Quire.Controls.Plots.Presenter.ITraceModel, int> VisualOrder
+    {
+        get
+        {
+            if (RangeAxis.EquationCount <= PrimaryResultAxis.EquationCount)
+            {
+                return IndexByY;
+            }
+            return IndexByX;
+        }
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad stores the OrderBy result in an IEnumerable local before its ret; Roslyn elides a named local returned directly (checked with a named local: still a direct ret), so the branch offsets differ")]
-    private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.ITraceModel> TraceModels { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.ITraceModel> TraceModels
+    {
+        get
+        {
+            if (RangeAxis != null && PrimaryResultAxis != null)
+            {
+                return _model.Traces.OrderBy(VisualOrder);
+            }
+            return _model.Traces;
+        }
+    }
 
     public global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatableResultOwner> ResultOwners => InternalCalculatables.OfType<global::Quire.Calculation.Core.ICalculatableResultOwner>();
 
@@ -2043,7 +2063,18 @@ public partial class PlotControl
 
     public static readonly global::System.Windows.DependencyProperty SelectedTracesProperty;
 
-    protected override global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.IPlotEquation> GetPlotEquations() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.IPlotEquation> GetPlotEquations()
+    {
+        IEnumerable<IPlotEquation> plotEquationsList = new List<IPlotEquation>();
+        Axes.Each(axis =>
+        {
+            if (axis.EquationList != null)
+            {
+                plotEquationsList = plotEquationsList.Concat(axis.EquationList.Equations);
+            }
+        });
+        return plotEquationsList;
+    }
 
     public global::Quire.Controls.Plots.Presenter.IPlotTrace[] Traces { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
