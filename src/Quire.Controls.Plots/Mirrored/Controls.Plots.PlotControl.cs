@@ -1092,13 +1092,25 @@ public partial class PlotControl
 		}
 	}
 
-    private bool AnySelectedTraceIsForcedToDensityPoints() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool AnySelectedTraceIsForcedToDensityPoints()
+    {
+        return SelectedTraces.Any(trace => trace.ForcedToDensityVisualization);
+    }
 
-    private bool AnySelectedTraceIsRestrictedToDensityPointsOrSolidLine() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool AnySelectedTraceIsRestrictedToDensityPointsOrSolidLine()
+    {
+        return SelectedTraces.Any(trace => trace.RestrictedToDensityPointsOrSolidLine);
+    }
 
-    private bool AllSelectedTracesSupportDensityPoints() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool AllSelectedTracesSupportDensityPoints()
+    {
+        return SelectedTraces.All(trace => trace.AreDensityPointsSupported);
+    }
 
-    private bool IsDensityUsedForAnySelectedTrace() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool IsDensityUsedForAnySelectedTrace()
+    {
+        return SelectedTraces.Any(trace => trace.ViewModel.IsUsingDensityVisualization);
+    }
 
     protected static void TraceLineWeightCommandCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs args) {
 		if (sender is PlotControl plotControl)

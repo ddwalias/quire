@@ -90,3 +90,9 @@
 - Blocked: `PreserveGraphHeightAfterShowingBelowLegend` (stays a placeholder stub). Mathcad emits an inline `bgt.s L; ret` for each `if (x <= 0) return;` inside the `MinHeight > 0` block. Roslyn redirects those returns to the shared epilogue (`ble.s`) when they are nested in a positive `if`. A combined `if (!(A && B && C)) return;` and the nested positive form both fail at the same instruction (IL #25). Evidence: `tools/worker-kit/ildiff.py . Ptc.Controls.Plots Ptc.Controls.Plots.PlotControl Quire.Controls.Plots.PlotControl PreserveGraphHeightAfterShowingBelowLegend`. The outer top-level early returns (`IsNaN`, the null/index guard) match.
 - Release IL: Quire.Controls.Plots PASS (4803 checked, 0 failures) (`.mirror-cache/release-il-ec4a9fb9dd93/release-il.json`).
 - Remaining PlotControl stubs: 68 (including the blocked one).
+
+## Batch 11 — PlotControl density helpers (exact)
+
+- Exact: `AnySelectedTraceIsForcedToDensityPoints`, `AnySelectedTraceIsRestrictedToDensityPointsOrSolidLine`, `AllSelectedTracesSupportDensityPoints`, `IsDensityUsedForAnySelectedTrace`. Each is `SelectedTraces.Any/All(trace => …)`; the lambda closures match the Mathcad `<>c` ordinals (203, 204 and neighbours).
+- Release IL: Quire.Controls.Plots PASS (4813 checked, 0 failures) (`.mirror-cache/release-il-b92d2b1d3aba/release-il.json`).
+- Remaining PlotControl stubs: 64.
