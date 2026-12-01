@@ -1610,11 +1610,18 @@ static void EmitReturningExpression(MplExpr expression,
                     methodName, returnType);
             }
             if (!pattern.EmptyFirst) il.MarkLabel(consLabel);
-            var consLocal = il.DeclareLocal(consType);
-            il.Emit(OpCodes.Stloc, consLocal);
-            locals.Add(pattern.Name, consLocal);
+            if (pattern.Name == "_")
+            {
+                il.Emit(OpCodes.Pop);
+            }
+            else
+            {
+                var consLocal = il.DeclareLocal(consType);
+                il.Emit(OpCodes.Stloc, consLocal);
+                locals.Add(pattern.Name, consLocal);
+            }
             EmitReturningExpression(pattern.WhenCons, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            locals.Remove(pattern.Name);
+            if (pattern.Name != "_") locals.Remove(pattern.Name);
             if (pattern.EmptyFirst)
             {
                 il.MarkLabel(emptyLabel);
