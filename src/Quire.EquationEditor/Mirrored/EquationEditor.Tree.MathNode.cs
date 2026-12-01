@@ -2455,6 +2455,26 @@ public partial class MathNode
             return enumerator;
         }
 
+        // Mathcad's non-generic enumerator calls this factory directly with call.
+        private IEnumerator<MathNode> h()
+        {
+            g_ enumerator;
+            if (a_ == -2 && c_ == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                enumerator = this;
+            }
+            else
+            {
+                enumerator = new g_(0);
+                enumerator.d_ = d_;
+            }
+            return enumerator;
+        }
+
+        [System.Diagnostics.DebuggerHidden]
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => h();
+
         [System.Diagnostics.DebuggerHidden]
         MathNode System.Collections.Generic.IEnumerator<MathNode>.Current => b_;
 
@@ -2509,6 +2529,26 @@ public partial class MathNode
             return enumerator;
         }
 
+        // Mathcad's non-generic enumerator calls this factory directly with call.
+        private IEnumerator<MathNode> h()
+        {
+            h_ enumerator;
+            if (a_ == -2 && c_ == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                enumerator = this;
+            }
+            else
+            {
+                enumerator = new h_(0);
+                enumerator.d_ = d_;
+            }
+            return enumerator;
+        }
+
+        [System.Diagnostics.DebuggerHidden]
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => h();
+
         [System.Diagnostics.DebuggerHidden]
         object System.Collections.IEnumerator.Current => b_;
     }
@@ -2558,6 +2598,26 @@ public partial class MathNode
             }
             return enumerator;
         }
+
+        // Mathcad's non-generic enumerator calls this factory directly with call.
+        private IEnumerator<MathNode> h()
+        {
+            i_ enumerator;
+            if (a_ == -2 && c_ == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                enumerator = this;
+            }
+            else
+            {
+                enumerator = new i_(0);
+                enumerator.d_ = d_;
+            }
+            return enumerator;
+        }
+
+        [System.Diagnostics.DebuggerHidden]
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => h();
 
         [System.Diagnostics.DebuggerHidden]
         MathNode System.Collections.Generic.IEnumerator<MathNode>.Current => b_;

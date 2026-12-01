@@ -56,3 +56,10 @@ The generated declarations for the remaining blocked members were replaced by ha
 - Rebased on current `origin/main` before this batch.
 - Implemented `IEnumerable<MathNode>.GetEnumerator()` for `g_`, `h_`, and `i_`; their state/thread checks, reuse path, clone constructor, and captured root assignment match Mathcad. Removed only the three generated factory stubs.
 - Release IL report: `.mirror-cache/release-il-2dabfbb65bd3/release-il.json` — PASS, 3,208 checked; all three selected factories matched.
+
+## Current batch: non-generic iterator enumerators
+
+- Rebased on current `origin/main` before this batch.
+- Implemented `IEnumerable.GetEnumerator()` for `g_`, `h_`, and `i_`, removing only those three generated stubs. Each calls a same-class `h()` factory directly so Roslyn emits Mathcad's `call` opcode; casting to `IEnumerable<MathNode>` emitted a mismatching `callvirt`.
+- Release IL report: `.mirror-cache/release-il-360cc53f7cbc/release-il.json` — PASS, 3,215 checked; all three selected accessors matched.
+- The separate `g_`, `h_`, and `i_` `MoveNext` methods remain generated stubs for a follow-up batch; `h_::IEnumerator<MathNode>.Current` remains product-only as directed.
