@@ -11,6 +11,4 @@ namespace Quire.Controls.Internal;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Internal.VisualMathRegionNode, Ptc.Controls.EquationControl")]
 internal partial class VisualMathRegionNode : global::Quire.Controls.Internal.VisualMathNode, global::Quire.EquationEditor.View.IVisualMathRegionNode, global::Quire.Controls.IIdLabelOwner, global::Quire.Controls.Core.INodeMessageAdornerReferenceHolder
 {
-    [global::Quire.Mirror.MirrorStub]
-    public void AutomateKeypress(char key) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

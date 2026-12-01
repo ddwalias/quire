@@ -58,6 +58,12 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 20: VisualMathRegionNode.AutomateKeypress
+
+- Exact now. The `List<string>` the original keeps on the evaluation stack is a named `operators` local created from the four named strings, and the stack-residency parking reason was the same mistake as for `Clone`: the named form matches. The `string.Concat(string, char)` calls resolve to `Concat(object, object)`, which is the IL's boxed-char overload.
+- Release IL: PASS, 5179 checked, 5179 exact, 0 failures. Unfinished: 85.
+- Still open: `AllButFirstCell` (a named local returned directly is removed by Roslyn in Release; the expression form changes the return sequence; parked), and the `PlaceholderColorProperty` generated field stub.
+
 ## Batch 19: EquationControl.Clone
 
 - Exact with a named `isInPasting` local declared right after `isInPrinting`, and the `isInPasting | isInPrinting` check in the natural place. The original's evaluation-stack residency of `GetIsInPasting(this)` (the earlier parking reason) does not block the gate; the named-local form passes. The one-shape-before attempt, with `GetIsInPasting` in the final condition, differed at IL #2 and was not kept.

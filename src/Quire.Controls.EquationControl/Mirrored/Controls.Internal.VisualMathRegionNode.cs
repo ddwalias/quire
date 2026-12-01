@@ -1226,6 +1226,45 @@ internal partial class VisualMathRegionNode
         }
     }
 
+    public void AutomateKeypress(char key)
+    {
+        bool handled = false;
+        string colon = ":";
+        string lessThan = "<";
+        string greaterThan = ">";
+        string dot = ".";
+        List<string> operators = new List<string> { colon, lessThan, greaterThan, dot };
+        if (!string.IsNullOrEmpty(_previouseKeys))
+        {
+            bool success;
+            FireSetIsReplacingPreviouseOperator(true, out success);
+            if (success)
+            {
+                handled = _activeGestureManager.Execute(string.Concat(_previouseKeys.Substring(_previouseKeys.Length - 1), key));
+            }
+            if (!handled && _previouseKeys.Substring(_previouseKeys.Length - 1).Equals(dot) && key.ToString().Equals(dot))
+            {
+                FireKeypress(key);
+                handled = true;
+            }
+            FireSetIsReplacingPreviouseOperator(false);
+        }
+        if (operators.Contains(key.ToString()))
+        {
+            FireSetCurrentOperatorMayBeReplaced(true);
+        }
+        if (!handled)
+        {
+            handled = _activeGestureManager.Execute(key.ToString());
+        }
+        if (!handled)
+        {
+            FireKeypress(key);
+        }
+        FireSetCurrentOperatorMayBeReplaced(false);
+        _previouseKeys = string.Concat(_previouseKeys, key);
+    }
+
     public void FireCanSwitchToLineBreakOperator(object sender, CanExecuteRoutedEventArgs canExecuteRoutedEventArgs)
     {
         bool canExecute = false;
