@@ -320,12 +320,34 @@ namespace PtcOleInterop
         }
 
     public:
-        [Quire::Mirror::MirrorStubAttribute]
-        [Quire::Mirror::MirrorBlockedAttribute("Release IL field-token owner identity differs between the Quire native struct and Mathcad")]
         OleSite()
         {
-            // _pole_img_hnd has candidate owner [quire.ptc.oleinterop] and baseline owner [ptc.oleinterop].
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"OleSite::.ctor"));
+            _isEditing = false;
+            _id = NextId;
+            NextId++;
+            if ((_id % 100) == 0)
+            {
+                List<WeakReference^>^ liveInstances = gcnew List<WeakReference^>();
+                List<WeakReference^>::Enumerator enumerator = _instances->GetEnumerator();
+                if (enumerator.MoveNext())
+                {
+                    do
+                    {
+                        WeakReference^ instance = enumerator.Current;
+                        if (instance->IsAlive)
+                        {
+                            liveInstances->Add(instance);
+                        }
+                    }
+                    while (enumerator.MoveNext());
+                }
+                _instances->Clear();
+                _instances = liveInstances;
+            }
+
+            _instances->Add(gcnew WeakReference(this));
+            _pSite = nullptr;
+            _pole_img_hnd = nullptr;
         }
 
         static void DisposeInstances()
