@@ -690,3 +690,6 @@ emitToXMLForAny schema expression = tail emitToStringForAny schema (emitExpressi
 hold expression = new App(EfiSymbolicsEmitter.values.id_hold, new Cons(expression, null))
 derivStyle style expression = if style == null then null else tail fDerivStyle expression
 derivType derivation = if derivation == null then "ml:partDerivative" else "ml:derivative"
+emit_sym expression = tail eBracketed (emitString "sym(") expression (emitString ")")
+eEndProc format = case format of Axiom | Mathcad | RL | XML -> match_failure | _ -> tail emitString "end_proc"
+to_format format token = case format of Axiom -> tail EfiSymbolicsMap.values.to_axiom(null, token) | Mathcad | RL | XML -> token | _ -> tail EfiSymbolicsMap.values.to_mupad(null, token)
