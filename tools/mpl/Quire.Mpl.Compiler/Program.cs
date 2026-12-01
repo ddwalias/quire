@@ -1808,7 +1808,10 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
 static (MplCall Call, MethodInfo Method)? FindSharedCaseTailCall(MplCaseTag expression,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods)
 {
-    var calls = expression.Arms.Select(arm => TailCallAtEnd(arm.Body)).ToArray();
+    var alternativeGroups = new HashSet<int>();
+    var emittedArms = expression.Arms.Where(arm => arm.AlternativeGroup == 0
+        || alternativeGroups.Add(arm.AlternativeGroup));
+    var calls = emittedArms.Select(arm => TailCallAtEnd(arm.Body)).ToArray();
     if (calls.Length < 2 || calls.Any(call => call is null))
         return null;
     var first = calls[0]!;

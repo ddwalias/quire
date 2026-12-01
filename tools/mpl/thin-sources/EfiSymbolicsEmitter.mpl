@@ -421,6 +421,8 @@ emitList format operations = case format of XML -> tail emitTagged "ml:sequence"
 emitTagged tag attributes action = tail emitTaggedInl tag attributes (eIndented action)
 emitTaggedBreaking tag attributes action = tail eTwo EfiSymbolicsEmitter.values.emitNewline (emitTagged tag attributes action)
 emitTaggedInl tag attributes action = tail eBracketed (emitOpenTag tag attributes) action (emitCloseTag tag)
+emitExprSeq format expressions = tail eDelimitedMap ((EfiSymbolicsEmitter.values.emitExpr125).Call_1(format)) expressions (delimiter format)
+emitExprsDelimited format expressions separator = case format of Axiom | MuPad | RL | Mathcad -> tail eDelimited (MplPrelude.map ((EfiSymbolicsEmitter.values.emitExpr125).Call_1(format)) expressions) (emitString separator) | _ -> tail AppException.Raise "symbolics: XML emission error"
 emitCloseTag tag = let saved : Mpl.Object = tag in tail eBind (emitString "</") (Mpl.Run.Function.closure $$4tn_8ef413c81 saved 2)
 $$4tn_8ef413c :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4tn_8ef413c tag ignored = tail eBind (emitString tag) $$4to_8ef41fc80
