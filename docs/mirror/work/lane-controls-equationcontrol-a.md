@@ -58,6 +58,12 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 9: EquationControl.ToggleAlgorithmOption
+
+- Exact now: `if (!IsAlgorithmSupportOptions()) { DevAssert(false); return; }`, then a `string` switch with `multiStart` and `optimize` cases, then `FireAlgorithmChanged()`.
+- Release IL: PASS, 5162 checked, 5162 exact, 0 failures. Unfinished: 96.
+- Not landed: `public int ComponentCookieMultiThreaded { get; }` (auto-property) matches its own body but shifts the EquationControl closure ordinals by +1 (`<.ctor>b__152_0` became `b__153_0`, and `Activate`, `FireRequestEvaluation`, `SymbolicEvalKeywordsStateUndoRedoSupport`, `get_Warnings` moved the same way), which fails 15 members. The member stays a placeholder until the ordinal cause is understood.
+
 ## Stopped here: remaining work and blockers
 
 - Project state on `main` (29e53f856): Release IL gate PASS, 5127 exact, 111 unfinished.

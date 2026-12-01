@@ -2445,7 +2445,25 @@ public partial class EquationControl
             AlgorithmOptions.Reset();
         }
     }
-    private void ToggleAlgorithmOption(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ToggleAlgorithmOption(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        if (!IsAlgorithmSupportOptions())
+        {
+            DebugTools.DevAssert(false);
+            return;
+        }
+        string option = e.Parameter as string;
+        switch (option)
+        {
+            case "multiStart":
+                AlgorithmOptions.ToggleMultiStart();
+                break;
+            case "optimize":
+                AlgorithmOptions.ToggleOptimize();
+                break;
+        }
+        FireAlgorithmChanged();
+    }
     private void SymbolicEvalKeywordsStateUndoRedoSupport()
     {
         DelegateFunction0<bool> doMethod = () => true;
