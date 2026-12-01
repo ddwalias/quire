@@ -56,10 +56,23 @@ def sig_params(sig):
 
 
 def src_params(head):
-    m = re.search(r'\((.*)\)', head)
-    if not m:
+    # the parameter list is the first balanced (...); a ': this(...)' or ': base(...)' initializer must not be read as it
+    start = head.find('(')
+    if start < 0:
         return []
-    inner = m.group(1)
+    depth = 0
+    end = -1
+    for pos in range(start, len(head)):
+        if head[pos] == '(':
+            depth += 1
+        elif head[pos] == ')':
+            depth -= 1
+            if depth == 0:
+                end = pos
+                break
+    if end < 0:
+        return []
+    inner = head[start + 1:end]
     out, depth, cur = [], 0, ''
     for ch in inner:
         if ch in '<[(':
@@ -133,7 +146,7 @@ ghead, gbody, gtail = body_of(gt)
 
 
 def header_line(b):
-    return next(l for l in b if not l.strip().startswith('['))
+    return next(l for l in b if not l.strip().startswith(('[', '//')))
 
 
 def classify(b):
@@ -150,11 +163,13 @@ def classify(b):
     if '(' in first.split('{')[0]:
         # method / ctor / cctor
         m = re.search(r'([\w.]+)\s*(<[^>(]*>)?\s*\(', first)
-        name = m.group(1)
-        short = tname.split('.')[-1]
-        if name == short:
-            name = '.cctor' if 'static' in first.split(short)[0] else '.ctor'
-        return 'method', (name, src_params(h))
+        # no 'name(' means the '(' belongs to a tuple type (an expression-bodied property): classify it below
+        if m:
+            name = m.group(1)
+            short = tname.split('.')[-1]
+            if name == short:
+                name = '.cctor' if 'static' in first.split(short)[0] else '.ctor'
+            return 'method', (name, src_params(h))
     m = re.search(r'([\w.]+)\s*(\{|=>|$)', first.rstrip())
     if first.rstrip().endswith(';') and '=' not in first and '{' not in first:
         return 'field', re.search(r'(\w+)\s*(=|;)', first).group(1)
@@ -210,6 +225,17 @@ for it in items:
 print('fields', len(fields), 'events', len(events), 'props', len(props), 'methods', sum(len(v) for v in meths.values()))
 
 
+ALIASES = {'string': 'string', 'boolean': 'bool', 'int32': 'int', 'int64': 'long', 'uint32': 'uint', 'uint64': 'ulong',
+           'int16': 'short', 'uint16': 'ushort', 'byte': 'byte', 'sbyte': 'sbyte', 'double': 'double', 'single': 'float',
+           'object': 'object', 'char': 'char', 'decimal': 'decimal', 'void': 'void'}
+
+
+def canon_type(t):
+    """A parameter type name as C# spells it, whichever way the original (System.String) or the source (string) wrote it."""
+    t = re.sub(r'[^\w]', '', t).lower()
+    return ALIASES.get(t, t)
+
+
 def find_method(name, sig):
     cands = meths.get(name, [])
     if not cands and '.' in name:
@@ -219,9 +245,9 @@ def find_method(name, sig):
     if len(cands) == 1:
         return cands[0]
     want = sig_params(sig)
-    wl = [re.sub(r'[^\w]', '', w) for w in want]
+    wl = [canon_type(w) for w in want]
     for c in cands:
-        if [re.sub(r'[^\w]', '', x) for x in c[1][1]] == wl:
+        if [canon_type(x) for x in c[1][1]] == wl:
             return c
     # fall back: compare counts
     for c in cands:
