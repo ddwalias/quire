@@ -117,6 +117,39 @@ Not proposed. A step would run after the Release build of `src/Quire.EquationEdi
 `obj/Release/net10.0-windows/Quire.EquationEditor.dll`, and a validation run would have to show that the 491 (or
 47) members above stay exact. The data says it cannot. No tool or build commit is offered.
 
+## Community 4.0 experiment (installed tool, no installs, no keys)
+
+Goal: run the installed Community 4.0 over a scratch copy of the Release `Quire.EquationEditor.dll` and measure
+whether it changes call forms. **Result: the tool could not be run on this machine, so no output exists to measure.**
+
+What was checked, in order:
+
+- **Feature list.** Its config format is the 2.1 DTD: `renaming` (with `keephierarchy`/`keepnamespace` and a map
+  output), `controlflow` (`disable`), `stringencrypt` (`disable`), `removal` (unused-member pruning, with trigger
+  lists), `linking`, `premark`, `signing`, `eventlist`. The CLI usage keys in its resources cover the same areas
+  (`-g`, `-i`, `-p`, `-q`, `-v`, `-c`, and option keys for renaming, pruning, encryption, control flow, linking and
+  premark; the exact switch spellings were not confirmed). None of the keys mentions calls, devirtualisation or
+  optimisation of call forms. The strings `callvirt` and `SizeReductionOptimization`
+  in `dfengine.dll` are an opcode name and a GUI label; no switch was found for either.
+- **Runtime.** The CLR 2.0 runtime, which the tool requests, starts: a probe built with the 2.0 compiler ran and
+  printed its version. So the runtime is not the cause.
+- **Running the tool.** `dotfuscator.exe` is a GUI-subsystem program. Every headless form exits with code 1 and
+  writes nothing: `-v hello_config.xml` (the bundled sample, as in its `run.bat`), `-?`, `-c hello_config.xml`, and
+  the same with an absolute path. `-q` and no-argument launches do not exit; they open the Dotfuscator window.
+- **GUI.** The window opened (one attempt), but the session was locked at that point, so the window could not be
+  read, and the process was closed. No licence prompt was seen or answered. The Dotfuscator user profile holds
+  preference keys only; no key or licence was entered or changed.
+- **Not tried.** A GUI run of the Release DLL with each option set, which would need an unlocked session the user
+  can watch. This is the next step if the user wants it.
+
+Consequence for the question: no measurement of callvirt-to-call behaviour by Community 4.0 exists yet. The edition
+does not list a call-optimisation switch in its config or CLI, so the most likely outcome of a run is that its
+renaming and pruning options leave call forms unchanged. That is an expectation, not a result.
+
+Features needed to reproduce the original, from the evidence in this document: a call-form rewrite that the
+original's edition provides. Nothing installed here exposes one. The original's `7.4.0` build is the place to
+look, and that is not available.
+
 ## Limits
 
 - The census is a linear stack model. Its unresolved receivers (about 650 in the original, 200 in Roslyn) are not
@@ -131,4 +164,7 @@ Not proposed. A step would run after the Release build of `src/Quire.EquationEdi
 
 - Owner: haiku-dotfuscator worker. Branch: `feature/haiku-dotfuscator`.
 - Members: none changed. Release IL gate for Quire.EquationEditor: PASS (3,209 checked, all exact) on the unchanged tree.
-- Remaining: the user's decisions above. The parked members stay parked with this evidence.
+- Community 4.0 experiment: blocked. The installed GUI tool exits 1 for every headless form and its window could not
+  be observed (session locked). No output to measure; call-form behaviour of Community 4.0 is unknown.
+- Remaining: a GUI run in an unlocked session (if the user wants it), and the user's decisions above. The parked
+  members stay parked with this evidence.
