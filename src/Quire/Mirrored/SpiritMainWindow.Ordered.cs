@@ -4302,7 +4302,62 @@ public partial class SpiritMainWindow
     private global::Quire.Controls.Core.WarningsTypesToShow _displayWarningsFilter;
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: delegate cache field is <6>__OnCWDChanged in Mathcad; the cache slot ordinal differs (cache 0 is in the unimplemented constructor, cache 1 in HandleWindowLoaded)")]
-    private void InitializeDocument(global::Quire.Controls.EngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void InitializeDocument(global::Quire.Controls.EngineeringDocument document)
+    {
+        document.OnPrepareSnapshotStart += HandlePrepareSnapshotStart;
+        document.OnPrepareSnapshotEnd += HandlePrepareSnapshotEnd;
+        document.FileOpsProvider = new FileOperationsProvider();
+        document.PackageOpsProvider = PackageOperationsProvider.Instance;
+        document.MetadataModel = new global::Quire.Controls.Core.Serialization.MetadataModel();
+        global::System.Windows.Data.BindingOperations.SetBinding((global::System.Windows.DependencyObject)(object)document.DocCalculationOptions, global::Quire.Controls.CalculationOptions.NumberOfWorkerThreadsProperty, new global::System.Windows.Data.Binding
+        {
+            Source = global::Quire.Properties.Settings.Default,
+            Path = new global::System.Windows.PropertyPath("NumberOfThreads"),
+            Mode = global::System.Windows.Data.BindingMode.OneWay
+        });
+        global::System.Windows.Data.BindingOperations.SetBinding((global::System.Windows.DependencyObject)(object)document.DocCalculationOptions, global::Quire.Controls.CalculationOptions.SymbolicResultMaximumSizeProperty, new global::System.Windows.Data.Binding
+        {
+            Source = global::Quire.Properties.Settings.Default,
+            Path = new global::System.Windows.PropertyPath("SymbolicResultMaximumSize"),
+            Mode = global::System.Windows.Data.BindingMode.OneWay
+        });
+        global::System.Windows.Data.BindingOperations.SetBinding((global::System.Windows.DependencyObject)(object)(global::Quire.Controls.Worksheet.WorksheetControl)document.Worksheet, global::Quire.Controls.Worksheet.WorksheetControl.ShowScriptableControlsWarningDialogProperty, new global::System.Windows.Data.Binding
+        {
+            Source = global::Quire.Properties.Settings.Default,
+            Path = new global::System.Windows.PropertyPath("ShowScriptableControlsWarningDialog")
+        });
+        global::System.Windows.Data.BindingOperations.SetBinding((global::System.Windows.DependencyObject)(object)(global::Quire.Controls.Worksheet.WorksheetControl)document.Worksheet, global::Quire.Controls.Worksheet.WorksheetControl.DisableScriptableControlsProperty, new global::System.Windows.Data.Binding
+        {
+            Source = global::Quire.Properties.Settings.Default,
+            Path = new global::System.Windows.PropertyPath("DisableScriptableControls")
+        });
+        global::System.Windows.Data.BindingOperations.SetBinding((global::System.Windows.DependencyObject)(object)(global::Quire.Controls.Worksheet.WorksheetControl)document.Worksheet, global::Quire.Controls.Worksheet.WorksheetControl.IsScriptingRunWorksheetOpenProperty, new global::System.Windows.Data.Binding
+        {
+            Source = global::Quire.Properties.Settings.Default,
+            Path = new global::System.Windows.PropertyPath("IsScriptingRunWorksheetOpen")
+        });
+        global::System.Windows.Data.BindingOperations.SetBinding((global::System.Windows.DependencyObject)(object)(global::Quire.Controls.Worksheet.WorksheetControl)document.Worksheet, global::Quire.Controls.Worksheet.WorksheetControl.IsScriptingRunWorksheetRecalculateProperty, new global::System.Windows.Data.Binding
+        {
+            Source = global::Quire.Properties.Settings.Default,
+            Path = new global::System.Windows.PropertyPath("IsScriptingRunWorksheetRecalculate")
+        });
+        global::System.Windows.Data.BindingOperations.SetBinding((global::System.Windows.DependencyObject)(object)(global::Quire.Controls.Worksheet.WorksheetControl)document.Worksheet, global::Quire.Controls.Worksheet.WorksheetControl.CustomPathToPythonDirProperty, new global::System.Windows.Data.Binding
+        {
+            Source = global::Quire.Properties.Settings.Default,
+            Path = new global::System.Windows.PropertyPath("PythonDirectoryPath")
+        });
+        document.CWD = global::Quire.Properties.Settings.Default.CWD;
+        AppServiceRegistry.GetService<global::Quire.Controls.Core.IFrameworkElementFacade>().ExecuteOnLoad(document, () =>
+        {
+            OnDocumentLoaded(document);
+        });
+        document.PropertyChanged += HandleDocumentPropertyChanged;
+        document.FilePathChanged += OnDocumentFilePathChanged;
+        document.CwdUpdated += OnCWDChanged;
+        document.InputOutputRegionManager.IORegionsSelected += HandleDocumentInputsOutputsSelected;
+        document.ActivateWorksheet();
+        document.OnDispose += UnhookFromDocument;
+    }
     private void OnDocumentLoaded(global::Quire.Controls.Core.IEngineeringDocument document)
 
     {

@@ -86,3 +86,9 @@
 - Release IL: PASS (`--project Quire`), 3317 checked, 0 failures.
 - `EnsureLicenseManagerInstance` stays parked. Coordinator finding: `LicenseImpl` is `PtcLicensePlpf.LicenseImpl` in `Ptc.License.Plpf.dll`, a unit in `docs/mirror/assembly-map.json` with no type-map rows and no project yet. It can only be exact after Plpf is mirrored; owner is whoever takes `Ptc.License.Plpf`.
 - Still open in `SpiritMainWindow.Ordered.cs`: `GenerateInputOutputStatesOnSave`, `TrySaveFile`, `InitializeDocument`, `AskToSaveDocument`.
+
+## Batch 14 — SpiritMainWindow.InitializeDocument
+
+- `InitializeDocument(EngineeringDocument)` in `src/Quire/Mirrored/SpiritMainWindow.Ordered.cs`: exact. Namespace notes for the type map: `WorksheetControl` is `Quire.Controls.Worksheet`, `CalculationOptions` is `Quire.Controls`, `MetadataModel` is `Quire.Controls.Core.Serialization`.
+- Release IL: PASS (`--project Quire`), 3319 checked, 0 failures.
+- Still open in `SpiritMainWindow.Ordered.cs`: `GenerateInputOutputStatesOnSave`, `TrySaveFile`, `AskToSaveDocument`.
