@@ -66,3 +66,10 @@
 - `App` (`src/Quire/Mirrored/App.cs`): `_appInstanceMutex`, `openFileName`, `_contentLoaded`, `PrimeStartup`, `ConnectToExistingAppOrInitializeNewWithMutex`, `AttemptOpeningFileInAnotherAppInstance`, `ShowWindowAndInitializeComServer`, `SetupServiceProviders`, `ShowSplashScreen`, `SetupCultureInfo`; their stub lines are removed from `App.g.cs`. `ShowWindowAndInitializeComServer` builds the splash name with `string.Format`, which the Release IL requires (commented in code).
 - Blocked: `ShowSplashScreenOnDispatcherThread` stays a generated stub. It needs Mathcad's `SplashScreen` type, which has no mirror in `src/Quire` and no reference IL in the cache. Evidence: the cache has no `Spirit.SplashScreen` IL and no mirror file declares the type. Next step is a type mirror for that class.
 - Release IL: PASS (`--project Quire`), 3311 checked, 0 failures.
+
+## Batch 11 — SpiritMainWindow helpers (partial)
+
+- Done (exact Release IL): `AskCancelPrintInProgressDialog`, `UnhookFromDocument`, the `SaveStatus.OK` getter in `src/Quire/Mirrored/SpiritMainWindow.Ordered.cs`.
+- Parked: `EnsureLicenseManagerInstance` (placeholder). Its Mathcad body constructs `LicenseImpl`; no `LicenseImpl` type is mirrored in `src/Quire`, and the reference tool does not resolve `Spirit.LicenseImpl` or `Spirit.License.LicenseImpl`. Next step: find where Mathcad defines that class and mirror it.
+- Parked: `LastCustomMarginValueSetting` setter (placeholder; getter is hand-written). The Mathcad setter copies `_lastCustomMarginValueSetting` and `value` into locals before the lifted `Nullable<Thickness>` comparison and uses one shared return. Two source shapes did not match: the combined condition (field access `ldflda` vs `stfld` at IL 2) and a nested `ref` local (branch polarity at IL 22). Next step: match the local copies and the shared return.
+- Still open in this file: `HandleWindowLoaded`, `OnFunctionalityServiceLicenseTypeChanged` (the two-argument placeholder), `GenerateInputOutputStatesOnSave`, `TrySaveFile`, `InitializeDocument`, `AskToSaveDocument`, and the `EnsureLicenseManagerInstance` park above.

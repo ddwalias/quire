@@ -169,13 +169,9 @@ public partial class SpiritMainWindow
 
         _openDocumentsList;
     public global::System.Nullable<global::System.Windows.Thickness> LastCustomMarginValueSetting
-
     {
-
         get => _lastCustomMarginValueSetting;
-
         set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
     }
     public static bool IsWorksheetConverterInstalled { get; }
     // Compile-order member; a real initializer is required for type loading.
@@ -4349,7 +4345,17 @@ public partial class SpiritMainWindow
     }
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: delegate cache field is <6>__OnCWDChanged in Mathcad; the cache slot ordinal differs")]
-    private void UnhookFromDocument(global::Quire.Controls.EngineeringDocument document) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void UnhookFromDocument(global::Quire.Controls.EngineeringDocument document)
+    {
+        document.OnPrepareSnapshotStart -= HandlePrepareSnapshotStart;
+        document.OnPrepareSnapshotEnd -= HandlePrepareSnapshotEnd;
+        document.IsDirtyChanged -= OnDocumentModified;
+        document.PropertyChanged -= HandleDocumentPropertyChanged;
+        document.FilePathChanged -= OnDocumentFilePathChanged;
+        document.CwdUpdated -= OnCWDChanged;
+        document.InputOutputRegionManager.IORegionsSelected -= HandleDocumentInputsOutputsSelected;
+        document.OnDispose -= UnhookFromDocument;
+    }
     private void OnDocumentFilePathChanged(global::Quire.Controls.Core.IEngineeringDocument doc)
 
     {
@@ -4485,7 +4491,27 @@ public partial class SpiritMainWindow
     }
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad compares the nullable DialogResult with false (ldc.i4.0; cgt.un) before storing; C# folds != false and the shape is not reachable from source")]
-    private bool AskCancelPrintInProgressDialog() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool AskCancelPrintInProgressDialog()
+    {
+        if (!(bool)System.Windows.Application.Current.Properties["ShowPrintInProgressDialog"])
+        {
+            return (bool)System.Windows.Application.Current.Properties["CancelPrintInProgress"];
+        }
+
+        PrintInProgressDialog printInProgressDialog = new PrintInProgressDialog
+        {
+            Owner = this
+        };
+        printInProgressDialog.ShowDialog();
+        bool cancelPrint = printInProgressDialog.DialogResult == true;
+        if (printInProgressDialog.DontBotherMeAgain)
+        {
+            System.Windows.Application.Current.Properties["ShowPrintInProgressDialog"] = !printInProgressDialog.DontBotherMeAgain;
+            System.Windows.Application.Current.Properties["CancelPrintInProgress"] = cancelPrint;
+        }
+
+        return cancelPrint;
+    }
     private static void HandleToggleMultithreadingCalculationOption(
 
         object sender,
@@ -5149,7 +5175,18 @@ public partial class SpiritMainWindow
 
         public bool CancelSave;
 
-        public bool OK { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+        public bool OK
+        {
+            get
+            {
+                if (Exception == null)
+                {
+                    return !CancelSave;
+                }
+
+                return false;
+            }
+        }
 
     }
 }
