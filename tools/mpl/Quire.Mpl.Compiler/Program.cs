@@ -1526,17 +1526,30 @@ static void EmitReturningExpression(MplExpr expression,
             var runtime = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
             var consType = runtime.GetType("Mpl.Run.Cons", throwOnError: true)!;
             var consLabel = il.DefineLabel();
+            var emptyLabel = il.DefineLabel();
             EmitValue(pattern.Value, il, locals, arguments, methods, typeAliases, install);
             il.Emit(OpCodes.Dup);
-            il.Emit(OpCodes.Brtrue, consLabel);
-            il.Emit(OpCodes.Pop);
-            EmitReturningExpression(pattern.WhenEmpty, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            il.MarkLabel(consLabel);
+            il.Emit(pattern.EmptyFirst ? OpCodes.Brfalse : OpCodes.Brtrue,
+                pattern.EmptyFirst ? emptyLabel : consLabel);
+            if (!pattern.EmptyFirst)
+            {
+                il.Emit(OpCodes.Pop);
+                EmitReturningExpression(pattern.WhenEmpty, il, locals, arguments, methods, typeAliases, install,
+                    methodName, returnType);
+            }
+            if (!pattern.EmptyFirst) il.MarkLabel(consLabel);
             var consLocal = il.DeclareLocal(consType);
             il.Emit(OpCodes.Stloc, consLocal);
             locals.Add(pattern.Name, consLocal);
             EmitReturningExpression(pattern.WhenCons, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             locals.Remove(pattern.Name);
+            if (pattern.EmptyFirst)
+            {
+                il.MarkLabel(emptyLabel);
+                il.Emit(OpCodes.Pop);
+                EmitReturningExpression(pattern.WhenEmpty, il, locals, arguments, methods, typeAliases, install,
+                    methodName, returnType);
+            }
             return;
         }
         case MplCaseJust pattern:
@@ -1639,6 +1652,13 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
     IReadOnlyDictionary<string, Type> typeAliases, string install, string methodName,
     bool valueOnStack = false)
 {
+    var sharedTailCall = MplCompilerContext.SharedTailJoin is null
+        ? FindSharedCaseTailCall(expression, methods)
+        : null;
+    var ownsTailJoin = sharedTailCall is not null;
+    if (sharedTailCall is not null)
+        MplCompilerContext.SharedTailJoin = new(sharedTailCall.Value.Call,
+            sharedTailCall.Value.Method, il.DefineLabel());
     var runtime = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
     var tagType = runtime.GetType("Mpl.Run.Tag", throwOnError: true)!;
     var tagField = tagType.GetField("m_tag", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
@@ -1653,21 +1673,29 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
     var maxTag = groupTags.DefaultIfEmpty(0).Max();
     var switchLabels = Enumerable.Range(0, maxTag + 1)
         .Select(tag => labelsByTag.TryGetValue(tag, out var label) ? label : defaultLabel).ToArray();
+    var exhaustive = groupTags.All(tag => labelsByTag.ContainsKey(tag));
+    var omitExhaustiveMatchFailure = exhaustive && expression.Default is MplMatchFailure;
     var defaultAfterArms = expression.Default is MplNull or MplMatchFailure or MplTail;
 
     if (!valueOnStack) EmitValue(expression.Value, il, locals, arguments, methods, typeAliases, install);
     il.Emit(OpCodes.Dup);
     il.Emit(OpCodes.Ldfld, tagField);
     il.Emit(OpCodes.Switch, switchLabels);
-    if (!defaultAfterArms)
+    if (!defaultAfterArms && !omitExhaustiveMatchFailure)
     {
         il.MarkLabel(defaultLabel);
         il.Emit(OpCodes.Pop);
         EmitReturningExpression(expression.Default, il, locals, arguments, methods, typeAliases, install, methodName);
     }
 
-    foreach (var arm in expression.Arms)
+    for (var armIndex = 0; armIndex < expression.Arms.Count; armIndex++)
     {
+        var arm = expression.Arms[armIndex];
+        if (ownsTailJoin)
+            MplCompilerContext.SharedTailJoin = MplCompilerContext.SharedTailJoin! with
+            {
+                FallThrough = omitExhaustiveMatchFailure && armIndex == expression.Arms.Count - 1,
+            };
         il.MarkLabel(labelsByTag[MplCompilerContext.DataConstructorTags[arm.Constructor]]);
         if (arm.BoundFields.Any(binder => binder is not null))
         {
@@ -1733,7 +1761,7 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
         il.Emit(OpCodes.Pop);
         EmitReturningExpression(arm.Body, il, locals, arguments, methods, typeAliases, install, methodName);
     }
-    if (defaultAfterArms)
+    if (defaultAfterArms && !omitExhaustiveMatchFailure)
     {
         il.MarkLabel(defaultLabel);
         il.Emit(OpCodes.Pop);
@@ -1745,7 +1773,45 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
             EmitReturningExpression(expression.Default, il, locals, arguments, methods,
                 typeAliases, install, methodName);
     }
+    if (ownsTailJoin)
+    {
+        var join = MplCompilerContext.SharedTailJoin!;
+        il.MarkLabel(join.Label);
+        var parameters = join.Method.GetParameters();
+        var argumentLocals = parameters.Select(parameter => il.DeclareLocal(parameter.ParameterType)).ToArray();
+        for (var index = argumentLocals.Length - 1; index >= 0; index--)
+            il.Emit(OpCodes.Stloc, argumentLocals[index]);
+        foreach (var argumentLocal in argumentLocals) il.Emit(OpCodes.Ldloc, argumentLocal);
+        il.Emit(OpCodes.Tailcall);
+        il.Emit(join.Method.IsStatic ? OpCodes.Call : OpCodes.Callvirt, join.Method);
+        il.Emit(OpCodes.Ret);
+        MplCompilerContext.SharedTailJoin = null;
+    }
 }
+
+static (MplCall Call, MethodInfo Method)? FindSharedCaseTailCall(MplCaseTag expression,
+    Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods)
+{
+    var calls = expression.Arms.Select(arm => TailCallAtEnd(arm.Body)).ToArray();
+    if (calls.Length < 2 || calls.Any(call => call is null))
+        return null;
+    var first = calls[0]!;
+    if (calls.Any(call => !SameTailTarget(first, call!))) return null;
+    if (first.Function is not MplVariable function || !methods.TryGetValue(function.Name, out var method))
+        return null;
+    return (first, method);
+}
+
+static MplCall? TailCallAtEnd(MplExpr expression) => expression switch
+{
+    MplTail { Expression: MplCall call } => call,
+    MplLet let => TailCallAtEnd(let.Body),
+    _ => null,
+};
+
+static bool SameTailTarget(MplCall left, MplCall right) => left.Function is MplVariable leftFunction
+    && right.Function is MplVariable rightFunction
+    && leftFunction.Name == rightFunction.Name && left.Arguments.Count == right.Arguments.Count;
 
 static void EmitPatternMatchException(System.Reflection.Emit.Quire.Mpl.ILGenerator il, string install)
 {
@@ -1890,6 +1956,21 @@ static void EmitTailValue(MplExpr expression,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods,
     IReadOnlyDictionary<string, Type> typeAliases, string install, string methodName, Type? returnType = null)
 {
+    if (expression is MplTail { Expression: MplCall joinCall }
+        && MplCompilerContext.SharedTailJoin is { } tailJoin
+        && SameTailTarget(joinCall, tailJoin.Call))
+    {
+        var parameters = tailJoin.Method.GetParameters();
+        for (var index = 0; index < joinCall.Arguments.Count; index++)
+        {
+            var argument = joinCall.Arguments[index];
+            EmitValue(argument, il, locals, arguments, methods, typeAliases, install);
+            if (parameters[index].ParameterType == typeof(object))
+                BoxValueIfNeeded(argument, il, locals, typeAliases);
+        }
+        if (!tailJoin.FallThrough) il.Emit(OpCodes.Br, tailJoin.Label);
+        return;
+    }
     if (expression is MplTail { Expression: MplCall sharedCall }
         && MplCompilerContext.SharedTailCall is { } shared
         && TailCallKey(sharedCall) == shared.Key)
@@ -2587,7 +2668,7 @@ static void BoxValueIfNeeded(MplExpr expression,
     IReadOnlyDictionary<string, Type> typeAliases)
 {
     var type = ExpressionType(expression, locals, typeAliases);
-    if (type.IsValueType) il.Emit(OpCodes.Box, type);
+    if (IsMplValueType(type)) il.Emit(OpCodes.Box, type);
 }
 
 static MethodInfo ResolveImportedMethod(string typeName, string methodName, int parameterCount, string install,
@@ -2988,6 +3069,13 @@ static void EmitValue(MplExpr expression,
             il.Emit(OpCodes.Ldc_R8, real.Value);
             return;
         case MplField field:
+            if (field.Receiver is MplVariable { Name: var aliasName }
+                && MplCompilerContext.FieldAliases.TryGetValue(aliasName, out var fieldAlias))
+            {
+                il.Emit(OpCodes.Ldloc, fieldAlias.Receiver);
+                il.Emit(OpCodes.Ldfld, fieldAlias.Field);
+                return;
+            }
             EmitValue(field.Receiver, il, locals, arguments, methods, typeAliases, install);
             var receiverType = ExpressionType(field.Receiver, locals, typeAliases);
             var fieldName = MplCompilerContext.RecordFieldAliases.TryGetValue(receiverType.Name,
@@ -3189,7 +3277,8 @@ internal sealed record MplInteger(int Value, bool Unsigned = false) : MplExpr;
 internal sealed record MplReal(double Value) : MplExpr;
 internal sealed record MplArray(IReadOnlyList<MplExpr> Items) : MplExpr;
 internal sealed record MplField(MplExpr Receiver, string Name) : MplExpr;
-internal sealed record MplCaseCons(MplExpr Value, string Name, MplExpr WhenCons, MplExpr WhenEmpty) : MplExpr;
+internal sealed record MplCaseCons(MplExpr Value, string Name, MplExpr WhenCons, MplExpr WhenEmpty,
+    bool EmptyFirst = false) : MplExpr;
 internal sealed record MplCaseJust(MplExpr Value, string Name, MplExpr WhenJust, MplExpr WhenNothing) : MplExpr;
 internal sealed record MplCaseTag(MplExpr Value, IReadOnlyList<MplTagCaseArm> Arms, MplExpr Default) : MplExpr;
 internal sealed record MplTagCaseArm(string Constructor, IReadOnlyList<string?> BoundFields, MplExpr Body);
@@ -3209,6 +3298,8 @@ internal sealed record MplDelegate(string MethodName) : MplExpr;
 internal sealed record MplSharedTailCall(string Key, MplCall Call,
     System.Reflection.Emit.Label Label,
     System.Reflection.Emit.Quire.Mpl.LocalBuilder ReturnSlot);
+internal sealed record MplSharedTailJoin(MplCall Call, MethodInfo Method,
+    System.Reflection.Emit.Label Label, bool FallThrough = false);
 
 internal static class MplExpressionParser
 {
@@ -3258,9 +3349,15 @@ internal static class MplExpressionParser
                     Expect("->");
                     var whenNull = ParseExpression();
                     Expect("|");
-                    Expect("_");
+                    if (Take("_"))
+                    {
+                        Expect("->");
+                        return new MplCaseNull(value, whenNull, ParseExpression());
+                    }
+                    Expect("Cons");
+                    var consName = ReadIdentifier();
                     Expect("->");
-                    return new MplCaseNull(value, whenNull, ParseExpression());
+                    return new MplCaseCons(value, consName, ParseExpression(), whenNull, EmptyFirst: true);
                 }
                 if (Take("Really"))
                 {
@@ -3661,6 +3758,7 @@ internal static class MplCompilerContext
     public static IReadOnlyDictionary<string, Type> SourceTypeHints { get; set; } =
         new Dictionary<string, Type>(StringComparer.Ordinal);
     public static MplSharedTailCall? SharedTailCall { get; set; }
+    public static MplSharedTailJoin? SharedTailJoin { get; set; }
     public static System.Reflection.Emit.Label? SharedNullReturn { get; set; }
     public static bool EmitRawDelegate { get; set; }
 }
