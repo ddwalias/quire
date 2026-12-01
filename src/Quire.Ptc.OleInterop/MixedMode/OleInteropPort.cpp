@@ -80,12 +80,19 @@ struct POleSite
 struct POleBitmapHND_st;
 struct HDC__;
 struct HBITMAP__;
-struct _GUID;
+struct _GUID
+{
+    unsigned long Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+};
 struct HWND__;
 
 __declspec(dllimport) POleBitmapHND_st* __cdecl POleBitmapCreateHNDFromSite(HDC__* hdc, POleSite const* site, unsigned int width, unsigned int height, int flags);
 __declspec(dllimport) HBITMAP__* __cdecl POleBitmapGetHBitmap(POleBitmapHND_st* bitmap);
 extern "C" __declspec(dllimport) void __cdecl POleBitmapDisposeHND(POleBitmapHND_st* bitmap);
+__declspec(dllimport) POleSite* __cdecl POleCreateSiteFromOleFileWFlag(wchar_t const* filename, int flags, wchar_t const* containerPath, _GUID* clsIds, _GUID* oleClsIds, unsigned __int64 count);
 extern "C" __declspec(dllimport) HDC__* __stdcall GetDC(HWND__* window);
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(HWND__* window, HDC__* dc);
 
@@ -210,6 +217,7 @@ namespace PtcOleInterop
         POleBitmapHND_st* _pole_img_hnd;
         System::Windows::Threading::Dispatcher^ _dispatcher;
         PSiteDestructor^ _pSiteDestructor;
+        [Quire::Mirror::MirrorOfAttribute("PtcOleInterop.OleSite+POleEventDelegate, Ptc.OleInterop")]
         delegate int POleEventDelegate(pole_event_data* eventData, void* data1, void* data2);
         POleEventDelegate^ _OnPOleEventCB;
         OleEventDelegate^ _onOleEvent;
@@ -484,7 +492,9 @@ namespace PtcOleInterop
             GC::KeepAlive(this);
             return result;
         }
-        [Quire::Mirror::MirrorStubAttribute] virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
+        [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Three Load source shapes tried: native new _GUID[count] (generated new[] body 68 vs 60; Load 124 vs 133 IL), explicit operator new[] (same native helper mismatch), and pinned managed Guid arrays (122 vs 133; enumerator moves ahead of allocation). `_flags` IsConst and blocked Initialize remain additional IL differences. Reports release-il-oleinterop-9-load-attempt1c.json, -attempt2.json, and -attempt3.json")]
+        virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
         [Quire::Mirror::MirrorStubAttribute]
         [Quire::Mirror::MirrorBlockedAttribute("Three call shapes tried: direct vtable call, saved function pointer, and inlined vtable call all spill one native local (33 IL entries vs 31); reports release-il-oleinterop-7-sethostnames, -direct, -inline")]
         virtual void SetHostNames(String^ appName, String^ objName) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames")); }

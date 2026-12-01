@@ -3,3 +3,4 @@ EXPORTS
     ?POleBitmapCreateHNDFromSite@@YAPEAUPOleBitmapHND_st@@PEAUHDC__@@PEBUPOleSite@@IIH@Z
     ?POleBitmapGetHBitmap@@YAPEAUHBITMAP__@@PEAUPOleBitmapHND_st@@@Z
     POleBitmapDisposeHND
+    ?POleCreateSiteFromOleFileWFlag@@YAPEAUPOleSite@@PEB_WH0PEAU_GUID@@1_K@Z
