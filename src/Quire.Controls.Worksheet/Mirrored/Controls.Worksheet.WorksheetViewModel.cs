@@ -404,16 +404,6 @@ private double _headerTop;
 
 private double _footerTop;
 
-private global::Quire.Controls.Worksheet.WorksheetDragger _worksheetDragHandler;
-
-private bool _preRecalculateAll;
-
-private global::System.Windows.ResourceDictionary Resources;
-
-private readonly global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Collections.Generic.IList<global::Quire.Controls.Core.Whiteboard.WhiteboardItemSizeChangedEventHandler>> _itemSizeChangedHandlerMap;
-
-private string _textCache;
-
 private void HandleModelPropertyChanged(object sender, PropertyChangedEventArgs e)
     {
         OnPropertyChanged(e.PropertyName);
@@ -894,7 +884,7 @@ public global::Quire.Wpf.INotifyCollectionRangeChanged<global::Quire.Controls.Co
 public global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> ActiveOrSelectedItems => ActiveSection.ActiveOrSelectedItems;
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal is 209 in Quire against Mathcad 205; the member-order layout tool shifted every other ordinal, so no ordinal-safe order was found")]
+    [global::Quire.Mirror.MirrorBlocked("closure ordinal matches Mathcad (205) after the late fields moved after ResultMatrixFormat; the remaining IL difference is the display-class local load at entry 17 (Mathcad loads local 0 before the PageLayout access)")]
     public bool CanDeleteVerticalSpace(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void DeleteActiveItem()
@@ -980,6 +970,16 @@ public NumberFormat DisplayNumberFormat { get; set; }
 public global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IdLabels, global::Quire.Controls.Core.ExtendedFont> LabeledIdFormat { get => WorksheetContent.LabeledIdFormat; set => WorksheetContent.LabeledIdFormat = value; }
 
 public MatrixFormat ResultMatrixFormat { get; set; }
+
+private global::Quire.Controls.Worksheet.WorksheetDragger _worksheetDragHandler;
+
+private bool _preRecalculateAll;
+
+private global::System.Windows.ResourceDictionary Resources;
+
+private readonly global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Collections.Generic.IList<global::Quire.Controls.Core.Whiteboard.WhiteboardItemSizeChangedEventHandler>> _itemSizeChangedHandlerMap;
+
+private string _textCache;
 
 public bool DisplayGrid
     {
