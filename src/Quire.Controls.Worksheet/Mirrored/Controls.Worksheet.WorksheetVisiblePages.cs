@@ -11,22 +11,60 @@ namespace Quire.Controls.Worksheet;
 
 public partial class WorksheetVisiblePages
 {
-    private readonly ObservableRangeCollection<IWorksheetPage> _pages;
+    // This nested type precedes UpdatePageItemsVisibility so its closure keeps Mathcad's class ordinal 23.
+    private partial class WorksheetVisiblePagesRange
+    {
+        private const int InitialFirstIndex = 0;
+        private const int InitialLastIndex = -1;
+        internal int First { get; private set; }
+        internal int Last { get; private set; }
+        public WorksheetVisiblePagesRange()
+        {
+            Reset();
+        }
+        public void Update(int firstVisiblePageIndex, int lastVisiblePageIndex)
+        {
+            First = firstVisiblePageIndex;
+            Last = lastVisiblePageIndex;
+        }
+        public bool IsIndexInVisibleRange(int index)
+        {
+            if (index >= First)
+            {
+                return index <= Last;
+            }
+            return false;
+        }
+        public bool IsAnyIndexOfRangeInVisibleRange(int firstIndex, int lastIndex)
+        {
+            if (firstIndex <= Last)
+            {
+                return lastIndex >= First;
+            }
+            return false;
+        }
+        public void Reset()
+        {
+            First = 0;
+            Last = -1;
+        }
+    }
 
-    private readonly WorksheetVisiblePagesRange _visiblePagesRange = new WorksheetVisiblePagesRange();
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetVisiblePages+WorksheetVisiblePagesRange, Ptc.Controls.Worksheet")]
+    private partial class WorksheetVisiblePagesRange
+    {
+    }
 
-    private readonly ObservableRangeCollection<IWorksheetPage> _visiblePages = new ObservableRangeCollection<IWorksheetPage>();
+    public WorksheetVisiblePages(ObservableRangeCollection<IWorksheetPage> pages)
+    {
+        _pages = pages;
+    }
 
     public ObservableRangeCollection<IWorksheetPage> VisiblePages => _visiblePages;
 
     public int FirstVisiblePageIndex => _visiblePagesRange.First;
 
     public int LastVisiblePageIndex => _visiblePagesRange.Last;
-
-    public WorksheetVisiblePages(ObservableRangeCollection<IWorksheetPage> pages)
-    {
-        _pages = pages;
-    }
 
     public bool IsPageIndexVisible(int pageIndex)
     {
@@ -142,8 +180,66 @@ public partial class WorksheetVisiblePages
 
     public bool IsVisiblePagesLoaded { get; private set; }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn emits closure ordinal <>c__DisplayClass24_0 for this method while Mathcad requires <>c__DisplayClass23_0, despite source-order adjustments to the adjacent property and nested type")]
-    private void UpdatePageItemsVisibility(IWorksheetPage page, bool isPageVisible) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private readonly ObservableRangeCollection<IWorksheetPage> _pages;
+
+    private readonly WorksheetVisiblePagesRange _visiblePagesRange = new WorksheetVisiblePagesRange();
+
+    private void UpdatePageItemsVisibility(IWorksheetPage page, bool isPageVisible)
+    {
+        try
+        {
+            IWorksheetItemManager worksheetItemManager = WorksheetViewModel.ItemManager;
+            if (page.HeaderZombie != null)
+            {
+                worksheetItemManager.SetElementIsOnVisiblePage(page.HeaderZombie, isPageVisible);
+            }
+            if (page.FooterZombie != null)
+            {
+                worksheetItemManager.SetElementIsOnVisiblePage(page.FooterZombie, isPageVisible);
+            }
+            if (page.FirstPageHeaderZombie != null)
+            {
+                worksheetItemManager.SetElementIsOnVisiblePage(page.FirstPageHeaderZombie, isPageVisible);
+            }
+            if (page.FirstPageFooterZombie != null)
+            {
+                worksheetItemManager.SetElementIsOnVisiblePage(page.FirstPageFooterZombie, isPageVisible);
+            }
+            if (isPageVisible)
+            {
+                page.NonOwnedWhiteboardItems.ToList().Each(item =>
+                {
+                    worksheetItemManager.SetItemIsOnVisiblePage(item, true);
+                });
+                page.WhiteboardItems.ToList().Each(item =>
+                {
+                    worksheetItemManager.SetItemIsOnVisiblePage(item, true);
+                });
+                page.WhiteboardItems.RangeChanged += PageWhiteboardItemsCollectionChanged;
+            }
+            // Keep both paths inside the try so Roslyn emits the branch within the protected region.
+            else
+            {
+                page.WhiteboardItems.RangeChanged -= PageWhiteboardItemsCollectionChanged;
+                page.NonOwnedWhiteboardItems.ToList().Each(item =>
+                {
+                    bool visible = VisiblePages.Any(visiblePage => page != visiblePage &&
+                        (visiblePage.NonOwnedWhiteboardItems.Contains(item) || visiblePage.WhiteboardItems.Contains(item)));
+                    worksheetItemManager.SetItemIsOnVisiblePage(item, visible);
+                });
+                page.WhiteboardItems.ToList().Each(item =>
+                {
+                    bool visible = VisiblePages.Any(visiblePage => page != visiblePage &&
+                        visiblePage.NonOwnedWhiteboardItems.Contains(item));
+                    worksheetItemManager.SetItemIsOnVisiblePage(item, visible);
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            DebugTools.FailAssertion("Problem on 'Update Page Item(s) Visibility': " + ex.Message);
+        }
+    }
 
     private static void PageWhiteboardItemsCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
     {
@@ -244,49 +340,6 @@ public partial class WorksheetVisiblePages
         }
     }
 
-    private partial class WorksheetVisiblePagesRange
-    {
-        private const int InitialFirstIndex = 0;
+    private readonly ObservableRangeCollection<IWorksheetPage> _visiblePages = new ObservableRangeCollection<IWorksheetPage>();
 
-        private const int InitialLastIndex = -1;
-
-        internal int First { get; private set; }
-
-        internal int Last { get; private set; }
-
-        public WorksheetVisiblePagesRange()
-        {
-            Reset();
-        }
-
-        public void Update(int firstVisiblePageIndex, int lastVisiblePageIndex)
-        {
-            First = firstVisiblePageIndex;
-            Last = lastVisiblePageIndex;
-        }
-
-        public bool IsIndexInVisibleRange(int index)
-        {
-            if (index >= First)
-            {
-                return index <= Last;
-            }
-            return false;
-        }
-
-        public bool IsAnyIndexOfRangeInVisibleRange(int firstIndex, int lastIndex)
-        {
-            if (firstIndex <= Last)
-            {
-                return lastIndex >= First;
-            }
-            return false;
-        }
-
-        public void Reset()
-        {
-            First = 0;
-            Last = -1;
-        }
-    }
 }

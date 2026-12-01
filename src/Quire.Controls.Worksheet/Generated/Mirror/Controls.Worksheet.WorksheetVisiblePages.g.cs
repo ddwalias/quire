@@ -11,8 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetVisiblePages, Ptc.Controls.Worksheet")]
 public partial class WorksheetVisiblePages : global::Quire.Controls.Worksheet.IWorksheetVisiblePages, global::System.IDisposable
 {
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetVisiblePages+WorksheetVisiblePagesRange, Ptc.Controls.Worksheet")]
-    private partial class WorksheetVisiblePagesRange
-    {
-    }
 }

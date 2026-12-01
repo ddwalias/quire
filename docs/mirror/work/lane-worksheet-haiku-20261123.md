@@ -408,3 +408,10 @@
 - Owner: Codex worker; branch `feature/codex-worksheet-vm-xml`. `ProcessXmlSpreadsheet` remains a blocked placeholder after an idiomatic implementation attempt.
 - Release IL report `.mirror-cache/release-il-4672ba999c5f/release-il.json` failed at instruction #37: Quire calls `XmlNode.get_InnerText` where Mathcad calls `XmlNode.get_Attributes`; the Mathcad sequence keeps the `Type.Value` string on the evaluation stack while fetching `InnerText` before comparing it with `Number`. The comparison requires an extra local or branch in C# and is parked with `MirrorBlocked`.
 - The same trial also had a local-slot divergence at #83 (`stloc.s 12` vs `stloc.s 8`); this is secondary to the evaluation-order blocker.
+
+### Retest of parked RegionPersistentData, WorksheetVisiblePages, and XmlSpreadsheetPasteHandler
+
+- Owner: codex worksheet vm retest; fresh branch `feature/codex-worksheet-vm-retest-2`, based on `origin/main` at `fa357ba42`.
+- `RegionPersistentData.Accept`: retried with an `is` pattern; Release IL still differs at #2 (`stloc.0` vs Mathcad `dup`), 15 vs 13 instructions. The pattern stores the failed `isinst` value in a local rather than retaining it on the stack.
+- `WorksheetVisiblePages.UpdatePageItemsVisibility`: implemented from the original control flow; moved the nested range partial and explicit fields to the Mathcad anchor using `layout.py`, then rewrote the visible/hidden paths as an if/else to avoid a Roslyn `leave` from the early return. Release IL report `.mirror-cache/release-il-1539e09e6f5b/release-il.json` contains no mismatch for this method or its closures; class ordinal is aligned to `<>c__DisplayClass23_0`.
+- `XmlSpreadsheetPasteHandler.ProcessXmlSpreadsheet`: retried with the named `Type.Value` local followed by the `InnerText` local. The reference retains the first value on the evaluation stack; Roslyn stores it, producing two extra instructions and a loop branch target mismatch at #84 (`br 113` vs `br 111`), 226 vs 224 instructions. Kept parked.
