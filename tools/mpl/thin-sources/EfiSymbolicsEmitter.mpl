@@ -308,6 +308,16 @@ field $$4ss_8ef29ec1
 static $$4ss_8ef29ec1 : System.Delegate = delegate $$4ss_8ef29ec
 field $$4td_8ef098c75
 static $$4td_8ef098c75 : System.Delegate = delegate $$4td_8ef098c
+field $$4te_8ef0a4c69
+static $$4te_8ef0a4c69 : System.Delegate = delegate $$4te_8ef0a4c
+field $$4tf_8ef0b0c68
+static $$4tf_8ef0b0c68 : System.Delegate = delegate $$4tf_8ef0b0c
+field $$4tg_8ef0bcc67
+static $$4tg_8ef0bcc67 : System.Delegate = delegate $$4tg_8ef0bcc
+field eTwo156
+static eTwo156 : Mpl.Object = delegate EfiSymbolicsEmitter.values.eTwo
+field $$4t3_8ef2f2c76
+static $$4t3_8ef2f2c76 : System.Delegate = delegate $$4t3_8ef2f2c
 field $$4st_8ef2aac0
 static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
 epusher operation = let saved = operation in Mpl.Run.Function.closure $$4st_8ef2aac0 saved 2
@@ -338,3 +348,15 @@ eTwo first second = let saved = second in tail eBind first (Mpl.Run.Function.clo
 eThree first second third = tail eTwo (eTwo first second) third
 eFour first second third fourth = tail eTwo (eThree first second third) fourth
 eWhen expected actual action = if mpl_bool(expected.Equals(actual)) then tail eTwo action (eempty null) else tail eempty null
+$$4te_8ef0a4c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4te_8ef0a4c captures value = let after = captures[1] in tail eBind captures[0] (Mpl.Run.Function.closure $$4tf_8ef0b0c68 after 2)
+$$4tf_8ef0b0c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4tf_8ef0b0c after value = let saved = value in tail eBind after (Mpl.Run.Function.closure $$4tg_8ef0bcc67 saved 2)
+$$4tg_8ef0bcc :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4tg_8ef0bcc value ignored = tail eempty value
+eBracketed before action after = let captures : Mpl.ObjectArray = object_array([action,after]) in tail eBind before (Mpl.Run.Function.closure $$4te_8ef0a4c69 captures 2)
+eIndented emitter = tail eBracketed (eTwo EfiSymbolicsEmitter.values.eIndentUp EfiSymbolicsEmitter.values.emitNewline) emitter (eTwo EfiSymbolicsEmitter.values.eIndentDown EfiSymbolicsEmitter.values.emitNewline)
+ePrefixed prefixes delimiter = tail emit_seq_map (eTwo156.Call_1(delimiter)) prefixes
+$$4t3_8ef2f2c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4t3_8ef2f2c captures value = tail emit_seq_map captures[1] captures[0]
+emit_seq_map function list = case list of null -> tail eempty null | Cons pair -> let captures : Mpl.ObjectArray = object_array([pair.Field2,function]) in let emitter : Mpl.Object = function in tail eBind (emitter.Call_1(pair.Field1)) (Mpl.Run.Function.closure $$4t3_8ef2f2c76 captures 2)
