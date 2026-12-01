@@ -43,8 +43,8 @@ struct POleSite
     virtual void slot15() = 0;
     virtual void slot16() = 0;
     virtual void slot17() = 0;
-    virtual long Activate(int mode) = 0;
-    virtual long ActivatePrimary() = 0;
+    virtual int Activate(int mode) = 0;
+    virtual int ActivatePrimary() = 0;
     virtual void slot20() = 0;
     virtual void slot21() = 0;
     virtual bool SetExtent(int* const extent) = 0;
@@ -421,11 +421,7 @@ namespace PtcOleInterop
             return result;
         }
         [Quire::Mirror::MirrorStubAttribute] virtual bool Load(String^ filename, Dictionary<Guid, Guid>^ guidsConversionDict) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Load")); }
-        [Quire::Mirror::MirrorStubAttribute]
-        virtual void SetHostNames(String^ appName, String^ objName)
-        {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames"));
-        }
+        [Quire::Mirror::MirrorStubAttribute] virtual void SetHostNames(String^ appName, String^ objName) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"SetHostNames")); }
         virtual bool SetExtent(int width, int height)
         {
             Run();
@@ -447,15 +443,22 @@ namespace PtcOleInterop
             height = extent[1];
             GC::KeepAlive(this);
         }
-        [Quire::Mirror::MirrorStubAttribute]
         virtual bool ActivateInPlace()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivateInPlace"));
+            POleSite* site = _pSite;
+            bool activated = site->Activate(1) == 0;
+            GC::KeepAlive(this);
+            return activated;
         }
-        [Quire::Mirror::MirrorStubAttribute]
         virtual bool ActivateOutOfPlace()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ActivateOutOfPlace"));
+            POleSite* site = _pSite;
+            bool activated = site->Activate(0) == 0;
+            if (activated)
+            {
+                IsEditing = true;
+            }
+            return activated;
         }
         [Quire::Mirror::MirrorStubAttribute]
         virtual bool ActivatePrimary()
