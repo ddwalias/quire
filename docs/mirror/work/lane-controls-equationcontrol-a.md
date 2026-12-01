@@ -58,6 +58,11 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 15: VisualMathRegionNode.RecursiveRemoveOfEditors
+
+- Exact now, first attempt with the natural form: a `foreach (Adorner adorner in adorners)` over the adorners array with the `VisualAdorner` removal test, a `foreach (object child in visual.Children)` recursion, and an `IVisualMathNodeWithMathChildren` pattern over `foreach (object mathChild in withChildren.MathChildren)`.
+- Release IL: PASS, 5170 checked, 5170 exact, 0 failures. Unfinished: 90.
+
 ## Batch 14: EquationControl.CollectSizes_ForTestsOnly
 
 - Exact now. The original assigns `size.Height = size.Height - (...)` rather than a compound `-=`, which Roslyn emits with `dup`; the explicit form matches. The `DoubleComparer.DefaultDoubleComparer` checks and the `OfType` loop with the recursive call and the first-error-wins `result` match.

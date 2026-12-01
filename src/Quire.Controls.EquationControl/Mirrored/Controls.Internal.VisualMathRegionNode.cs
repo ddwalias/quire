@@ -1678,7 +1678,41 @@ internal partial class VisualMathRegionNode
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("the pattern temporary and enumeration locals differ from the original (stloc.s 9 vs stloc.2)")]
-    private void RecursiveRemoveOfEditors(Panel visual) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void RecursiveRemoveOfEditors(Panel visual)
+    {
+        if (visual == null)
+        {
+            return;
+        }
+        AdornerLayer adornerLayer = AdornerLayer.GetAdornerLayer(visual);
+        if (adornerLayer == null)
+        {
+            return;
+        }
+        Adorner[] adorners = adornerLayer.GetAdorners(visual);
+        if (adorners != null)
+        {
+            foreach (Adorner adorner in adorners)
+            {
+                VisualAdorner visualAdorner = adorner as VisualAdorner;
+                if (visualAdorner != null && !(visualAdorner is NodeMessageAdorner))
+                {
+                    visualAdorner.Remove();
+                }
+            }
+        }
+        foreach (object child in visual.Children)
+        {
+            RecursiveRemoveOfEditors(child as Panel);
+        }
+        if (visual is IVisualMathNodeWithMathChildren withChildren)
+        {
+            foreach (object mathChild in withChildren.MathChildren)
+            {
+                RecursiveRemoveOfEditors(mathChild as Panel);
+            }
+        }
+    }
 
     public void FireRestoreFromHistory(int index)
     {
