@@ -711,7 +711,8 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         if (!signatures.TryGetValue(head[0], out var signature))
             throw new InvalidDataException($"No ModuleInterface signature for {head[0]} in: {line}");
         var arguments = head.Skip(1).ToArray();
-        if (signature.Length != arguments.Length + 1)
+        // Mpl exports can describe a curried value while this body implements only its first CLR-arity prefix.
+        if (arguments.Length > signature.Length - 1)
             throw new InvalidDataException($"{head[0]} has {arguments.Length} source arguments but its interface has {signature.Length - 1}.");
         var functionBody = new StringBuilder(line.EndsWith(" =", StringComparison.Ordinal)
             ? "" : line[(separator + 3)..]);
@@ -774,7 +775,7 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     {
         var signature = signatures[function.Name];
         methods.Add(function.Name, values.DefineMethod(function.Name, MethodAttributes.Public | MethodAttributes.Static,
-            signature[^1], signature[..^1]));
+            signature[^1], signature[..function.Args.Length]));
     }
     var updateIl = update.GetILGenerator();
     var noLocals = new Dictionary<string, System.Reflection.Emit.Quire.Mpl.LocalBuilder>(StringComparer.Ordinal);

@@ -301,6 +301,7 @@ module EfiSymbolicsEmitter (EfiSymbolicsEmitter.Builder(..),EfiSymbolicsEmitter.
 -- implementation
 representation ParserLiteral = EfiSymbolicsParser.Literal;
 representation LexerITok = EfiSymbolicsLexer.ITok;
+representation Scope = utl_mgd.LabeledDictionary;
 field $$4st_8ef2aac0
 static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
 epusher operation = let saved = operation in Mpl.Run.Function.closure $$4st_8ef2aac0 saved 2
@@ -318,3 +319,5 @@ parseMathcad text = tail (EfiSymbolicsParser.values.parseMathcadString).Call_1 t
 dbg_print value = value
 assureLambda value ignored = value
 iExpr token = new ParserLiteral(new LexerITok(token))
+scope_contains name scope = case scope.Contains1(name) of 0 -> null | _ -> Mpl.Run.True.singleton
+efunc operation = let saved = operation in saved
