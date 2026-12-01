@@ -605,6 +605,7 @@ public partial class PlotControl
         }
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad returns early on the IsNaN guard and the MinHeight branch with inline bgt.s/ret; Roslyn branches the nested early returns to the shared epilogue (ble.s). Three source shapes tried, see docs/mirror/work/lane-controls-worker-b.md")]
     private void PreserveGraphHeightAfterShowingBelowLegend() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void MakeSurePlotLegendNotOutsidePlot(bool changePlotSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -1219,9 +1220,45 @@ public partial class PlotControl
         RaiseEvent(new RoutedEventArgs(ContentChangedEvent));
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: instruction counts differ (Quire 51, Mathcad 56) across four shapes: early-return guard, positive if with a bool flag, pattern-based title check, and the (… ) ? true : false branch; see docs/mirror/work/lane-controls-worker-b.md")]
     private static void ToggleAxisTitleVisibilityCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private void TogglePlotLegendVisibilityExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void TogglePlotLegendVisibilityExecuted(object sender, ExecutedRoutedEventArgs e)
+    {
+        PlotControl plotControl = sender as PlotControl;
+        DebugTools.AssertNotNullDoNotThrow(plotControl, null);
+        if (PlotLegend?.ViewModel == null)
+        {
+            return;
+        }
+        if (PlotLegendPositionIndex == 0 && Graph != null && _doubleComparer.Compare(Graph.ActualHeight, 0.0) > 0)
+        {
+            _graphHeightBeforeShowingLegendBelow = Graph.ActualHeight;
+        }
+        new TogglePlotLegendVisibilityCommand(plotControl).Execute();
+        if (PlotLegend.ViewModel.ShowPlotLegend)
+        {
+            PlotLegend legend = PlotLegend as PlotLegend;
+            PlotLegendItem firstLegendItem = legend?.PlotLegendListEnumerable.FirstOrDefault() as PlotLegendItem;
+            if (firstLegendItem?.LegendLabel != null)
+            {
+                WpfUtils.ExecuteOnLoad(firstLegendItem.LegendLabel, () =>
+                {
+                    firstLegendItem.LegendLabel.Focus();
+                    firstLegendItem.LegendLabel.SelectAll();
+                });
+            }
+        }
+        else
+        {
+            DelegateFocus();
+        }
+        WpfUtils.ExecuteOnLoad(this, () =>
+        {
+            _plotStrategy.SetMinWidthHeight(this);
+        }, HasWorksheetProperties);
+        RaiseEvent(new RoutedEventArgs(ContentChangedEvent));
+    }
 
     private void TogglePlotLegendVisibilityCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) {
 		if (sender is PlotControl plotControl)
@@ -1693,9 +1730,29 @@ public partial class PlotControl
 
     private List<IPlotTrace> SelectedTracesClone => new List<IPlotTrace>(SelectedTraces);
 
-    public void SetTraceLineStyle(global::Quire.Controls.Plots.Presenter.LineStyle lineStyle) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetTraceLineStyle(global::Quire.Controls.Plots.Presenter.LineStyle lineStyle)
+    {
+        List<IPlotTrace> list = ((lineStyle == global::Quire.Controls.Plots.Presenter.LineStyle.None) ? SelectedTraces.FindAll(trace => trace.Symbol != global::Quire.Controls.Plots.Presenter.TraceSymbol.none) : SelectedTracesClone);
+        if (list.Count > 0)
+        {
+            TraceCommands command = new TraceLineCommand(list, lineStyle);
+            command.Execute();
+            TraceSymbol = GetSelectedTracesSymbol();
+            TraceLineStyle = SelectedTracesLineStyle;
+        }
+    }
 
-    public void SetTraceSymbol(global::Quire.Controls.Plots.Presenter.TraceSymbol symbol) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetTraceSymbol(global::Quire.Controls.Plots.Presenter.TraceSymbol symbol)
+    {
+        List<IPlotTrace> list = ((symbol == global::Quire.Controls.Plots.Presenter.TraceSymbol.none) ? SelectedTraces.FindAll(trace => trace.LineStyle != global::Quire.Controls.Plots.Presenter.LineStyle.None) : SelectedTracesClone);
+        if (list.Count > 0)
+        {
+            TraceCommands command = new TraceSymbolCommand(list, symbol);
+            command.Execute();
+            TraceSymbol = GetSelectedTracesSymbol();
+            TraceLineStyle = SelectedTracesLineStyle;
+        }
+    }
 
     private void SetSelectedTracesLineWeight(double value)
     {

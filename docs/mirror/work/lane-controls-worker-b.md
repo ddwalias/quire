@@ -127,3 +127,15 @@
   3. `if (_plotTitle is { Title: { } plotTitle }) { plotTitle.ApplyInitialTextFormat(…); }` (pattern binding): first diff at #2, `get_Title`.
 - Release IL: Quire.Controls.Plots PASS (4842 checked, 0 failures) (`.mirror-cache/release-il-1b71233ba920/release-il.json`).
 - Remaining PlotControl placeholder stubs: 52 lines containing NotImplemented in the hand-written file (includes parked members).
+
+## Batch 16 — legend toggle, trace line/symbol setters (3 exact); park records completed
+
+- Exact: `TogglePlotLegendVisibilityExecuted` (shape: `PlotLegend legend = PlotLegend as PlotLegend;` then `legend?.PlotLegendListEnumerable…`), `SetTraceLineStyle`, `SetTraceSymbol` (command held in a `TraceCommands` local before `Execute()`).
+- Failed shapes, kept for the record:
+  - `TogglePlotLegendVisibilityExecuted`, first shape (`legend?.` written inline in `firstLegendItem`'s initializer): first diff at #44, Quire `ldloc.1` before the captured store where Mathcad has none.
+  - `SetTraceLineStyle` / `SetTraceSymbol`, first shape (`new TraceLineCommand(…).Execute()`): first diff at #7, Quire `call` vs Mathcad `callvirt` on `TraceCommands::Execute`. The local-receiver shape matches.
+- Parked, now with MirrorBlocked reasons:
+  - `PreserveGraphHeightAfterShowingBelowLegend`, three shapes failed: (1) nested positive `if (!IsNaN) { if (Graph == null …) … else if … }` (first diff at the IsNaN guard, `brtrue` vs `brfalse`); (2) early returns with a combined `if (!(A && B && C)) return;` (first diff #25, `ble.s 17` vs `ble.s 9`); (3) positive MinHeight `if` with nested `if (MaxItem <= 0) return;` and `if (Actual <= 0) return;` (first diff on `MaxItem`: Roslyn `ble.s` to the shared epilogue, Mathcad inline `bgt.s; ret`).
+  - `ToggleAxisTitleVisibilityCanExecute`, four shapes failed: (1) early-return guard on `sender is PlotControl` with the `flag` locals (first diff #4, `brtrue` vs `brfalse`); (2) positive `if (sender is PlotControl)` with `||` pattern (first diff at the second branch, 46 vs 48); (3) positive with `hasActiveAxis` and the `var titleType` range test (6 vs 5 conditional branches); (4) the same with the explicit `(… ) ? true : false` (51 vs 56 instructions).
+- Release IL: Quire.Controls.Plots PASS (4850 checked, 0 failures) (`.mirror-cache/release-il-46ab357d116a/release-il.json`).
+- Remaining PlotControl placeholder stubs: 49 lines containing NotImplemented in the hand-written file (includes parked members).
