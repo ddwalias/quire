@@ -206,8 +206,6 @@ public partial class PlotControl
 
     public static readonly global::System.Windows.DependencyProperty PlotTypeProperty;
 
-    private static readonly global::System.Windows.Visibility HiddenExpressionsVisibility;
-
     internal bool IsExpressionVisibilityChangeInProgress => _expressionVisibilityChangeInProgress;
 
     static PlotControl()
@@ -520,6 +518,8 @@ public partial class PlotControl
         }
     }
 
+    private static readonly global::System.Windows.Visibility HiddenExpressionsVisibility;
+
     private const string XAxisEquationDataObjectsPropertyName = "XAxisEquationDataObjects";
 
     private const string PrimaryYAxisEquationDataObjectsPropertyName = "PrimaryYAxisEquationDataObjects";
@@ -527,8 +527,6 @@ public partial class PlotControl
     public static readonly global::System.Windows.DependencyProperty IsInPrintingProperty;
 
     public static readonly global::System.Windows.DependencyProperty IsDropTargetProperty;
-
-    public static readonly global::System.Windows.Input.RoutedCommand ToggleTicks;
 
     private void SwitchExpressionsVisibility(global::System.Windows.Visibility visibility) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -678,7 +676,7 @@ public partial class PlotControl
 
     public bool IsInPrinting => (bool)GetValue(IsInPrintingProperty);
 
-    private const string PlotTitleDataObjectPropertyName = "PlotTitleDataObject";
+    public static readonly global::System.Windows.Input.RoutedCommand ToggleTicks;
 
     private void PlaceholderSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -904,7 +902,7 @@ public partial class PlotControl
 		return contentControl;
 	}
 
-    private const string TracesPropertyName = "Traces";
+    private const string PlotTitleDataObjectPropertyName = "PlotTitleDataObject";
 
     protected override void Commit() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -950,6 +948,8 @@ public partial class PlotControl
         e.CanExecute = _plotTitle != null;
     }
 
+    private const string TracesPropertyName = "Traces";
+
     public static readonly global::System.Windows.Input.RoutedCommand ToggleNumbered;
 
     public static readonly global::System.Windows.Input.RoutedCommand ChangeTraceTypeCommand;
@@ -967,8 +967,6 @@ public partial class PlotControl
     public static readonly global::System.Windows.Input.RoutedCommand AddPointMarkerCommand;
 
     public static readonly global::System.Windows.Input.RoutedUICommand DeleteMarkerCommand;
-
-    public static readonly global::System.Windows.DependencyProperty IsCalculatingProperty;
 
     private void TogglePlotTitleCommandExecute(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -1171,7 +1169,51 @@ public partial class PlotControl
 
     private global::System.Func<global::Quire.Controls.Plots.ViewModel.BaseMarkerViewModel, global::System.Windows.DependencyObject> GetMarkerView { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
-    private global::System.Collections.Generic.IEnumerable<global::System.Windows.DependencyObject> GetElementsForAxis(global::Quire.Controls.Plots.Presenter.AxesType axisType, bool useEquations) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private IEnumerable<DependencyObject> GetElementsForAxis(AxesType axisType, bool useEquations)
+    {
+        PlotGraphAxis plotGraphAxis = null;
+        EquationList equationList = null;
+        IEnumerable<AxisMarkerViewModel> markers = null;
+        switch (axisType)
+        {
+        case AxesType.X:
+        case AxesType.Angular:
+            plotGraphAxis = _rangeAxis;
+            equationList = _rangeEquations;
+            if (ViewModel.Markers != null)
+            {
+                markers = ViewModel.Markers.VerticalMarkers;
+            }
+            break;
+        case AxesType.Y:
+        case AxesType.Radial:
+            plotGraphAxis = _primaryResultAxis;
+            equationList = _resultEquations;
+            if (ViewModel.Markers != null)
+            {
+                markers = ViewModel.Markers.HorizontalMarkers;
+            }
+            break;
+        default:
+            DebugTools.DevAssert(false, null);
+            break;
+        }
+        if (plotGraphAxis != null)
+        {
+            yield return plotGraphAxis;
+        }
+        if (useEquations && equationList != null)
+        {
+            yield return equationList;
+        }
+        if (markers != null)
+        {
+            foreach (AxisMarkerViewModel item in markers)
+            {
+                yield return GetMarkerView(item);
+            }
+        }
+    }
 
     protected override void HandleLostFocus(DependencyObject oldFocused, DependencyObject newFocused)
     {
@@ -1325,6 +1367,8 @@ public partial class PlotControl
 		PlotControlBase.UpdateHasOriginPositioningOfAxes(newValue, _rangeAxis, _primaryResultAxis);
 	}
 
+    public static readonly global::System.Windows.DependencyProperty IsCalculatingProperty;
+
     public static readonly global::System.Windows.DependencyPropertyKey PlotXMinGapPropertyKey;
 
     public static readonly global::System.Windows.DependencyPropertyKey PlotYMinGapPropertyKey;
@@ -1332,8 +1376,6 @@ public partial class PlotControl
     public static readonly global::System.Windows.DependencyProperty PlotXMinGapProperty;
 
     public static readonly global::System.Windows.DependencyProperty PlotYMinGapProperty;
-
-    public static readonly global::System.Windows.DependencyProperty SnapToGridProperty;
 
     private void XMinGapPropertyChanged(object sender, global::System.Windows.DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -1467,6 +1509,8 @@ public partial class PlotControl
         }
     }
 
+    public static readonly global::System.Windows.DependencyProperty SnapToGridProperty;
+
     public static readonly global::System.Windows.DependencyProperty ShowCalloutsProperty;
 
     public static readonly global::System.Windows.DependencyProperty TraceLineStyleProperty;
@@ -1474,8 +1518,6 @@ public partial class PlotControl
     public static readonly global::System.Windows.DependencyProperty TraceLineWeightProperty;
 
     public static readonly global::System.Windows.DependencyProperty TraceColorProperty;
-
-    public static readonly global::System.Windows.DependencyProperty TraceSymbolProperty;
 
     private global::System.Windows.Media.SolidColorBrush GetSelectedTracesCommonColor() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -1493,13 +1535,13 @@ public partial class PlotControl
 
     private object GetSelectedTracesCommonValueForProperty(global::Quire.DelegateFunction1<object, global::Quire.Controls.Plots.Presenter.IPlotTrace> getPropertyForTrace) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private static readonly global::System.Windows.DependencyProperty SelectedTraceTypeProperty;
+    public static readonly global::System.Windows.DependencyProperty TraceSymbolProperty;
 
     private string GetSelectedTracesSymbol() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public string SelectedTracesLineStyle { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
-    public static readonly global::System.Windows.DependencyProperty SelectedTracesProperty;
+    private static readonly global::System.Windows.DependencyProperty SelectedTraceTypeProperty;
 
     private global::System.Nullable<global::Quire.Calculation.Core.Trace2DResults.TraceType> GetSelectedTracesType() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -1708,7 +1750,27 @@ public partial class PlotControl
 
     public global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatableResultOwner> ResultOwners => InternalCalculatables.OfType<global::Quire.Calculation.Core.ICalculatableResultOwner>();
 
-    private global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> InternalCalculatables { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    private IEnumerable<ICalculatable> InternalCalculatables
+    {
+        get
+        {
+            foreach (ITraceModel traceModel in TraceModels)
+            {
+                yield return traceModel;
+            }
+            foreach (ICalculatable axesLimitsExpression in _model.AxesLimitsExpressions)
+            {
+                yield return axesLimitsExpression;
+            }
+            if (ViewModel.Markers != null)
+            {
+                foreach (ICalculatable internalCalculatable in ViewModel.Markers.InternalCalculatables)
+                {
+                    yield return internalCalculatable;
+                }
+            }
+        }
+    }
 
     public override global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> CalculatableChildren { get => base.CalculatableChildren; }
 
@@ -1898,7 +1960,7 @@ public partial class PlotControl
         }
     }
 
-    private global::Quire.PersistentDataObjects.plotEquation[] _xEquationsToAdd;
+    public static readonly global::System.Windows.DependencyProperty SelectedTracesProperty;
 
     protected override global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Plots.Presenter.IPlotEquation> GetPlotEquations() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -2089,9 +2151,9 @@ public partial class PlotControl
 		}
 	}
 
-    private global::Quire.Calculation.Core.EngineResult[] _engineResults;
+    private global::Quire.PersistentDataObjects.plotEquation[] _xEquationsToAdd;
 
-    private static readonly global::System.Windows.RoutedEvent _changedEvent;
+    private global::Quire.Calculation.Core.EngineResult[] _engineResults;
 
     public global::Quire.Calculation.Core.EngineResult[] EngineResults
     {
@@ -2155,7 +2217,7 @@ public partial class PlotControl
 
     private static global::System.Xml.XmlNode ConvertToWorkseetXmlDocumentAndValidate(global::Quire.PersistentDataObjects.plotType plotType, bool withOverrides) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
+    private static readonly global::System.Windows.RoutedEvent _changedEvent;
 
     private void AssertPlotDataXml(global::Quire.PersistentDataObjects.plotType dummyPlotType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -2210,9 +2272,9 @@ public partial class PlotControl
 
     public void UpdateTraceNumOfPoints(global::Quire.Controls.Plots.PlotControl.NumberOfPointsAction action, int num) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    protected global::System.Action _postInitializeResizeEventsCallback;
+    private static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
 
-    private bool _contentLoaded;
+    protected global::System.Action _postInitializeResizeEventsCallback;
 
     private void UpdateSelectedTracesNumOfPoints(global::Quire.Controls.Plots.PlotControl.NumberOfPointsAction action, global::Quire.Pair<int, bool> numberOfPointsData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -2267,5 +2329,7 @@ public partial class PlotControl
     {
         _contentLoaded = true;
     }
+
+    private bool _contentLoaded;
 
 }

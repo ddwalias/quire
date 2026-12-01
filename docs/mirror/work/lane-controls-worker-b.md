@@ -70,3 +70,10 @@
 - Against the Mathcad anchors, the layout's field requirement is one above the measured weight at every anchor, and it is not monotone between `get_IsExpressionVisibilityChangeInProgress` (row 3) and `InitializeResizeEventsAfterLoading` (row 23): the four properties there (`DeserializeMathFormat`, `DeserializeLabeledIdFormat`, `IsResizing`, `PlotGraphSize`) would need Mathcad to count only three. A field moved across a verified closure owner shifts that owner too, so the fix needs a controlled build per candidate. Not done in this batch.
 - Field-name sets of Quire and Mathcad `PlotControl` are identical (122 each); the difference is position only.
 
+## Batch 8 — PlotControl iterators exact (ordinals fixed)
+
+- After the layout.py fix (cf51b0f27, nested types count one ordinal), `GetElementsForAxis` is `<GetElementsForAxis>d__227` and `get_InternalCalculatables` is `<get_InternalCalculatables>d__373`, matching Mathcad.
+- Shape: the `markers == null` early `yield break` is written as a positive `if (markers != null)` around the `foreach`. Mathcad branches to a shared exit; Roslyn emits an inline `yield break` for the early form, which shifts the switch table by 4 bytes.
+- Release IL: Quire.Controls.Plots PASS (4796 checked, 0 failures) (`.mirror-cache/release-il-8b28ff4c5e0a/release-il.json`).
+- Remaining: about 70 PlotControl stubs.
+
