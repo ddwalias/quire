@@ -17,6 +17,9 @@ namespace Quire.Controls.Worksheet;
 
 public partial class RegionPersistentData
 {
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad leaves the failed isinst value on the stack before throw; C# emits a pop")]
+    public virtual object Accept(IVisitor visitor) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public RegionPersistentData(UIElement element)
     {
         Control = element;

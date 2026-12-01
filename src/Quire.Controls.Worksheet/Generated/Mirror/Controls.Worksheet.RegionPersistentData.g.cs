@@ -11,6 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.RegionPersistentData, Ptc.Controls.Worksheet")]
 public partial class RegionPersistentData : global::Quire.Serialization.IRegionPersistentData, global::Quire.Serialization.IS11NConsumer, global::Quire.Serialization.IHasS11NProvider, global::Quire.Serialization.IDeS11NConsumer, global::Quire.IVisitableFunc<global::Quire.IVisitor, object>
 {
-    [global::Quire.Mirror.MirrorStub]
-    public virtual object Accept(global::Quire.IVisitor visitor) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

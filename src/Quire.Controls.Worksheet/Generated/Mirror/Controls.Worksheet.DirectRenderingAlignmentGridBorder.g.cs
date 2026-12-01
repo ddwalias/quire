@@ -11,10 +11,6 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.DirectRenderingAlignmentGridBorder, Ptc.Controls.Worksheet")]
 public partial class DirectRenderingAlignmentGridBorder : global::System.Windows.Controls.Border
 {
-    [global::Quire.Mirror.MirrorStub]
     private global::System.Windows.Media.Pen _minorLinePen;
-    [global::Quire.Mirror.MirrorStub]
     private global::System.Windows.Media.Pen _majorLinePen;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Media.DrawingGroup BuildTileDrawingGeometry(global::System.Windows.Media.Pen minorLinePen, global::System.Windows.Media.Pen majorLinePen) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -15,6 +15,8 @@ using Quire.Controls.Include;
 using Quire.Controls.ExcelComponent;
 using Quire.Controls.ExcelComponent.View;
 using Quire.Controls.Plots.View;
+using Quire.Controls.Core.BookmarkTags;
+using Quire.Controls.Core.Whiteboard;
 using Quire.Controls.Text;
 
 namespace Quire.Controls.Worksheet;
@@ -209,5 +211,73 @@ public partial class RegionFactory
         }
 
         throw new NotImplementedException();
+    }
+
+    public IRegionType ConvertToIRegionType(DelegateFunction0<IRegionType> typeCreator, IS11NProvider s11NProvider, UIElement control)
+    {
+        AnnotationTypeList conversionAnnotations;
+        IRegionType regionData;
+        string bookmarkTag;
+        object persistentData;
+        IProtectableDataType protectableData;
+        FrameworkElement frameworkElement;
+        DependencyObject dependencyObject;
+
+        if (control is IPersistentDataProvider)
+        {
+            conversionAnnotations = MC14ConversionAnnotation.GetConversionAnnotations(control);
+            regionData = typeCreator();
+            regionData.mc14conversionlossannotations = conversionAnnotations != null ? conversionAnnotations.ToStrings() : null;
+            if (s11NProvider.Helper != null)
+            {
+                s11NProvider.Helper.AssignNextRegionId(control);
+                regionData.regionid = s11NProvider.Helper.GetRegionId(control).ToString();
+            }
+            bookmarkTag = BookmarkTag.GetBookmarkTag(control);
+            if (bookmarkTag.IsNotEmpty())
+            {
+                regionData.Tag = bookmarkTag;
+            }
+            regionData.S11NProvider = s11NProvider;
+            persistentData = ((IPersistentDataProvider)control).GetRegionPersistentData(regionData);
+            if (persistentData is IHasPreSerialize)
+            {
+                (persistentData as IHasPreSerialize).PreSerialize();
+            }
+            protectableData = persistentData as IProtectableDataType;
+            regionData.Item = protectableData != null && protectableData.Protect
+                ? new ProtectedItemType
+                {
+                    DataToProtect = protectableData,
+                    itemtype = protectableData.XmlRootElementName
+                }
+                : persistentData;
+            frameworkElement = RegionPersistentData.GetFrameworkElementForDimensionsSerialization(control);
+            if (DebugTools.AssertNotNull(frameworkElement, null).Passed)
+            {
+                if (!double.IsNaN(frameworkElement.Height))
+                {
+                    regionData.SetHeight(frameworkElement.Height);
+                }
+                if (!double.IsNaN(frameworkElement.Width))
+                {
+                    regionData.SetWidth(frameworkElement.Width);
+                }
+                regionData.actualHeight = frameworkElement.ActualHeight;
+                regionData.actualHeightSpecified = true;
+                regionData.actualWidth = frameworkElement.ActualWidth;
+                regionData.actualWidthSpecified = true;
+            }
+            if (control is IWhiteboardItem)
+            {
+                dependencyObject = control;
+                if (dependencyObject != null && WhiteboardDependencyProperties.GetIsRegionBorderVisible(dependencyObject))
+                {
+                    regionData.ShowBorder = true;
+                }
+            }
+            return regionData;
+        }
+        throw new NotImplementedException(string.Format("can't convert object {0} to IRegionType", control.GetType()));
     }
 }

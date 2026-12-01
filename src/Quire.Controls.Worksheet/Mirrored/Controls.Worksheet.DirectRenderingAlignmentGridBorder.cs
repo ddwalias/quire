@@ -331,6 +331,72 @@ public partial class DirectRenderingAlignmentGridBorder
         return base.MeasureOverride(constraint);
     }
 
+    private DrawingGroup BuildTileDrawingGeometry(Pen minorLinePen, Pen majorLinePen)
+    {
+        int numberOfLines;
+        DrawingGroup patternGroup;
+        double cellHeight;
+        double cellWidth;
+        Rect majorRect;
+        GuidelineSet guidelines;
+
+        if (DebugTools.DevAssert(GridCellSize.Height > 0.0 && MajorGridLines > 0.0, null).Failed)
+        {
+            return null;
+        }
+
+        patternGroup = new DrawingGroup();
+        cellHeight = GridCellSize.Height;
+        cellWidth = GridCellSize.Width;
+        majorRect = new Rect(0.0, 0.0, MajorGridLines, MajorGridLines);
+        guidelines = new GuidelineSet();
+        numberOfLines = (int)Math.Round(majorRect.Height / cellHeight);
+        EnumerableExtensions.UpTo(1, numberOfLines - 1, i =>
+        {
+            double x = cellWidth * i;
+            double y = cellHeight * i;
+            patternGroup.Children.Add(new GeometryDrawing
+            {
+                Pen = minorLinePen,
+                Geometry = new LineGeometry(new Point(x, majorRect.Top), new Point(x, majorRect.Bottom))
+            });
+            patternGroup.Children.Add(new GeometryDrawing
+            {
+                Pen = minorLinePen,
+                Geometry = new LineGeometry(new Point(majorRect.Left, y), new Point(majorRect.Right, y))
+            });
+            guidelines.GuidelinesX.Add(x + minorLinePen.Thickness / 2.0);
+            guidelines.GuidelinesY.Add(y + minorLinePen.Thickness / 2.0);
+        });
+        patternGroup.Children.Add(new GeometryDrawing
+        {
+            Pen = majorLinePen,
+            Geometry = new LineGeometry(majorRect.TopLeft, majorRect.TopRight)
+        });
+        patternGroup.Children.Add(new GeometryDrawing
+        {
+            Pen = majorLinePen,
+            Geometry = new LineGeometry(majorRect.BottomLeft, majorRect.BottomRight)
+        });
+        patternGroup.Children.Add(new GeometryDrawing
+        {
+            Pen = majorLinePen,
+            Geometry = new LineGeometry(majorRect.TopLeft, majorRect.BottomLeft)
+        });
+        patternGroup.Children.Add(new GeometryDrawing
+        {
+            Pen = majorLinePen,
+            Geometry = new LineGeometry(majorRect.TopRight, majorRect.BottomRight)
+        });
+        guidelines.GuidelinesX.Add(majorRect.Left + majorLinePen.Thickness / 2.0);
+        guidelines.GuidelinesX.Add(majorRect.Right + majorLinePen.Thickness / 2.0);
+        guidelines.GuidelinesY.Add(majorRect.Top + majorLinePen.Thickness / 2.0);
+        guidelines.GuidelinesY.Add(majorRect.Bottom + majorLinePen.Thickness / 2.0);
+        patternGroup.GuidelineSet = guidelines;
+        patternGroup.Freeze();
+        return patternGroup;
+    }
+
     protected override void OnRender(DrawingContext drawingContext)
     {
         if (UseDirectRendering && DisplayGrid)

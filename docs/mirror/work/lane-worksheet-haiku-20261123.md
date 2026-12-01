@@ -389,3 +389,9 @@
 - Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `ItemsCommandWithKeepSelection.Do` and cleared the stub markers for the 25 implemented fields in `InsertSpaceCommand`, `RemoveSpaceCommand`, and `MoveItemsCommand`.
 - Release IL report `.mirror-cache/release-il-c50f24736d18/release-il.json`: PASS, 3,047 checked against current `origin/main`. Lint and `git diff --check` pass.
 - Remaining WorksheetViewModel command stubs are in the page-break command base and other types; the page-break command and base are owned by `codex-worksheetvm-2`.
+
+### Region conversion and direct-rendering batch
+
+- Owner: Codex worker; branch `feature/codex-worksheet-vm-next`. Implemented `RegionFactory.ConvertToIRegionType`, `DirectRenderingAlignmentGridBorder.BuildTileDrawingGeometry`, and the two direct-rendering pen fields.
+- Release IL report `.mirror-cache/release-il-9417177b2405/release-il.json`: PASS, 3,053 checked against current `origin/main`; lint and `git diff --check` pass.
+- Parked `RegionPersistentData.Accept`: Mathcad branches from `isinst` while retaining the failed value on the evaluation stack before throwing; current Roslyn emits an extra `pop`. The placeholder has a `MirrorBlocked` reason.

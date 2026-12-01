@@ -11,6 +11,4 @@ namespace Quire.Controls.Worksheet;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.RegionFactory, Ptc.Controls.Worksheet")]
 public partial class RegionFactory : global::Quire.Controls.Core.IRegionFactory
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.PersistentDataObjects.IRegionType ConvertToIRegionType(global::Quire.DelegateFunction0<global::Quire.PersistentDataObjects.IRegionType> typeCreator, global::Quire.Serialization.IS11NProvider s11NProvider, global::System.Windows.UIElement control) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
