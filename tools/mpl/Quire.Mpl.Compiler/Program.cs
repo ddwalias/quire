@@ -1450,6 +1450,11 @@ static void EmitReturningExpression(MplExpr expression,
 {
     switch (expression)
     {
+        case MplMatchFailure failure:
+            if (failure.Value is not null)
+                EmitValue(failure.Value, il, locals, arguments, methods, typeAliases, install);
+            EmitPatternMatchException(il, install);
+            return;
         case MplCaseTag tagCase:
             EmitDataConstructorSwitch(tagCase, il, locals, arguments, methods, typeAliases, install, methodName);
             return;
@@ -1575,27 +1580,41 @@ static void EmitReturningExpression(MplExpr expression,
         {
             var justType = typeAliases.TryGetValue("MplPrelude.Just", out var aliasedJust)
                 ? aliasedJust : ResolveImportedType("MplPrelude.Just", install);
-            var justLabel = il.DefineLabel();
+            var nothingLabel = il.DefineLabel();
             var endLabel = il.DefineLabel();
             var just = il.DeclareLocal(justType);
             EmitValue(pattern.Value, il, locals, arguments, methods, typeAliases, install);
             il.Emit(OpCodes.Dup);
-            il.Emit(OpCodes.Brtrue, justLabel);
-            il.Emit(OpCodes.Pop);
-            EmitReturningExpression(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            if (pattern.WhenNothing is not MplTail) il.Emit(OpCodes.Br, endLabel);
-            il.MarkLabel(justLabel);
+            il.Emit(OpCodes.Brfalse, nothingLabel);
             il.Emit(OpCodes.Stloc, just);
-            il.Emit(OpCodes.Ldloc, just);
             var field = justType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
                 ?? throw new MissingFieldException(justType.FullName, "Field1");
-            il.Emit(OpCodes.Ldfld, field);
-            var function = il.DeclareLocal(typeof(object));
-            il.Emit(OpCodes.Stloc, function);
-            locals[pattern.Name] = function;
+            var tailReceiver = pattern.WhenJust is MplTail
+                {
+                    Expression: MplCall
+                    {
+                        Function: MplField { Receiver: MplVariable { Name: var receiverName } },
+                    },
+                } && receiverName == pattern.Name;
+            if (tailReceiver)
+                MplCompilerContext.FieldAliases[pattern.Name] = (just, field);
+            else
+            {
+                il.Emit(OpCodes.Ldloc, just);
+                il.Emit(OpCodes.Ldfld, field);
+                var function = il.DeclareLocal(typeof(object));
+                il.Emit(OpCodes.Stloc, function);
+                locals[pattern.Name] = function;
+            }
             EmitReturningExpression(pattern.WhenJust, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            locals.Remove(pattern.Name);
-            if (pattern.WhenNothing is not MplTail) il.MarkLabel(endLabel);
+            if (tailReceiver) MplCompilerContext.FieldAliases.Remove(pattern.Name);
+            else locals.Remove(pattern.Name);
+            if (pattern.WhenJust is not MplTail) il.Emit(OpCodes.Br, endLabel);
+            il.MarkLabel(nothingLabel);
+            il.Emit(OpCodes.Pop);
+            EmitReturningExpression(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
+            if (pattern.WhenJust is not MplTail || pattern.WhenNothing is not MplTail)
+                il.MarkLabel(endLabel);
             return;
         }
         case MplCaseZero pattern:
@@ -3309,7 +3328,7 @@ internal sealed record MplDataConstructor(string TypeName, string DisplayName, I
 internal abstract record MplExpr;
 internal sealed record MplVariable(string Name) : MplExpr;
 internal sealed record MplNull : MplExpr;
-internal sealed record MplMatchFailure : MplExpr;
+internal sealed record MplMatchFailure(MplExpr? Value = null) : MplExpr;
 internal sealed record MplIndex(MplExpr Table, MplExpr Key) : MplExpr;
 internal sealed record MplLet(string Name, string? TypeName, MplExpr Value, MplExpr Body) : MplExpr;
 internal sealed record MplIfNull(string Value, MplExpr WhenNull, MplExpr WhenNonNull, bool NonNullFirst = false) : MplExpr;
@@ -3683,7 +3702,13 @@ internal static class MplExpressionParser
                 return new MplArray(items);
             }
             if (Take("null")) return new MplNull();
-            if (Take("match_failure")) return new MplMatchFailure();
+            if (Take("match_failure"))
+            {
+                if (!Take("(")) return new MplMatchFailure();
+                var value = ParseExpression();
+                Expect(")");
+                return new MplMatchFailure(value);
+            }
             if (_position < _tokens.Length && _tokens[_position].StartsWith('"'))
                 return new MplString(_tokens[_position++][1..^1]
                     .Replace("\\t", "\t", StringComparison.Ordinal)

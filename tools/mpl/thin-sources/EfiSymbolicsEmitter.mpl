@@ -302,10 +302,24 @@ module EfiSymbolicsEmitter (EfiSymbolicsEmitter.Builder(..),EfiSymbolicsEmitter.
 representation ParserLiteral = EfiSymbolicsParser.Literal;
 representation LexerITok = EfiSymbolicsLexer.ITok;
 representation Scope = utl_mgd.LabeledDictionary;
-field $$4sr_8ef292c2
-static $$4sr_8ef292c2 : System.Delegate = delegate $$4sr_8ef292c
+field $$4st_8ef2aac0
+static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
 field $$4ss_8ef29ec1
 static $$4ss_8ef29ec1 : System.Delegate = delegate $$4ss_8ef29ec
+field $$4sr_8ef292c2
+static $$4sr_8ef292c2 : System.Delegate = delegate $$4sr_8ef292c
+field any3
+static any3 : Mpl.Object = delegate MplPrelude.values.any
+field scope_contains4
+static scope_contains4 : Mpl.Object = delegate EfiSymbolicsEmitter.values.scope_contains
+field $$4t5_8ef032c5
+static $$4t5_8ef032c5 : Mpl.Object = delegate $$4t5_8ef032c
+field $$4t6_8ef03ec6
+static $$4t6_8ef03ec6 : System.Delegate = delegate $$4t6_8ef03ec
+field $$4uq_8f47b2c7
+static $$4uq_8f47b2c7 : System.Delegate = delegate $$4uq_8f47b2c
+field $$4up_8f47a6c8
+static $$4up_8f47a6c8 : System.Delegate = delegate $$4up_8f47a6c
 field $$4td_8ef098c75
 static $$4td_8ef098c75 : System.Delegate = delegate $$4td_8ef098c
 field $$4te_8ef0a4c69
@@ -364,11 +378,19 @@ field identity66
 static identity66 : Mpl.Object = delegate Mpl.Run.Primitive.identity
 field $$4t4_8ef2fec121
 static $$4t4_8ef2fec121 : System.Delegate = delegate $$4t4_8ef2fec
-field $$4st_8ef2aac0
-static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
 epusher operation = let saved = operation in Mpl.Run.Function.closure $$4st_8ef2aac0 saved 2
 $$4st_8ef2aac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4st_8ef2aac operation captures = new Mpl.Run.Cons(operation, captures)
+$$4t5_8ef032c :: Mpl.Object->Mpl.Object;
+$$4t5_8ef032c value = value
+$$4t6_8ef03ec :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4t6_8ef03ec scope name = tail eempty (any3.Call_2(scope_contains4.Call_1(scope), name))
+pe_return value = let saved : Mpl.Object = value in Mpl.Run.Function.closure $$4uq_8f47b2c7 saved 2
+$$4uq_8f47b2c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4uq_8f47b2c value pair = let pair_array : Mpl.ObjectArray = pair in object_array([pair_array[0], new Mpl.Run.Cons(value, pair_array[1])])
+pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
+$$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4up_8f47a6c captures value = let saved_value : Mpl.ObjectArray = value in let function : Mpl.Object = captures[1] in tail function.Call_1(object_array([new Mpl.Run.Cons(captures[0], saved_value[0]), saved_value[1]]))
 eDoScopes transform = tail epusher (new OP_EM_DO_SCOPES(transform))
 eempty value = tail epusher (new OP_EM_RETURN(value))
 eDoSchema transform = tail epusher (new OP_EM_DO_SCHEMA(transform))
@@ -464,6 +486,8 @@ emitToRL expression = tail emitToStringForClassic (emitExpression EfiSymbolicsLe
 showAnyOutputForAny schema input_format output_format text = try tail emitToStringForAny schema (emitExpression output_format (EfiSymbolicsParser.values.parseString input_format text)) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
 mcshowOutputForAny schema format text = try tail emitToStringForAny schema (emitExpression format ((EfiSymbolicsParser.values.parseMathcadString).Call_1(text))) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
 sshowAnyOutputForAny schema input_name output_name text = let output_format = findFormat output_name in let input_format = findFormat input_name in try tail emitToStringForAny schema (emitExpression output_format (EfiSymbolicsParser.values.parseString input_format text)) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
+findFormat name = if EfiSymbolicsLexer.values.stringEqual name "Mathcad" then EfiSymbolicsLexer.Mathcad.singleton else if EfiSymbolicsLexer.values.stringEqual name "MuPad" then EfiSymbolicsLexer.MuPad.singleton else if EfiSymbolicsLexer.values.stringEqual name "RL" then EfiSymbolicsLexer.RL.singleton else if EfiSymbolicsLexer.values.stringEqual name "XML" then EfiSymbolicsLexer.XML.singleton else match_failure(name)
+emitToStringForAny schema emitter = let state : EmitterState = emitAndGetState schema 1 emitter in case state.writer of Just writer -> tail writer.ToString() | null -> tail AppException.Raise "symbolics: emitter error"
 emitCloseTag tag = let saved : Mpl.Object = tag in tail eBind (emitString "</") (Mpl.Run.Function.closure $$4tn_8ef413c81 saved 2)
 $$4tn_8ef413c :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4tn_8ef413c tag ignored = tail eBind (emitString tag) $$4to_8ef41fc80
