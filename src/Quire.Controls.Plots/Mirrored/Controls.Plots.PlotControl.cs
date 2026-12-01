@@ -549,7 +549,7 @@ public partial class PlotControl
         ShowHidePseudoErrorFrame(visibility);
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four source shapes failed: original if with else-if and break loop; early returns (counts match, brtrue targets differ at #36); else block with nested if; loop-condition scan. Three give bne.un at #2 with 57 vs 59 instructions. See docs/mirror/work/lane-controls-worker-b.md")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: five shapes failed: original if with else-if and break scan; early returns (targets differ at #36); else block with nested if; loop-condition scan; named bool local with foreach (bne.un.s at #2, 57 vs 59 instructions). See docs/mirror/work/lane-controls-worker-b.md")]
     private void ShowHidePseudoErrorFrame(global::System.Windows.Visibility equationVisibility) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void CanNavigateToYEquationList(object sender, CanExecuteRoutedEventArgs e)
@@ -606,7 +606,7 @@ public partial class PlotControl
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad returns early on the IsNaN guard and the MinHeight branch with inline bgt.s/ret; Roslyn branches the nested early returns to the shared epilogue (ble.s). Three source shapes tried, see docs/mirror/work/lane-controls-worker-b.md")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four shapes failed: nested positive with an IsNaN early return; combined if (!(A && B && C)) return; positive MinHeight block with nested early returns; named bool locals for the two tests (Quire 66 vs Mathcad 64 instructions). Epilogue-redirected returns in the nested forms. See docs/mirror/work/lane-controls-worker-b.md")]
     private void PreserveGraphHeightAfterShowingBelowLegend() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void MakeSurePlotLegendNotOutsidePlot(bool changePlotSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -821,7 +821,7 @@ public partial class PlotControl
 		}
 	}
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four shapes failed: two early returns (op_Inequality), positive && pattern, nested positive is-pattern, as-local with null test; all leave the switch one instruction short (#4 target 27 vs 28). See docs/mirror/work/lane-controls-worker-b.md")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: five shapes failed: two early returns (op_Inequality); positive && pattern; nested positive is-pattern; as-local with null test; named bool local with as-local (switch one instruction short, #4 27 vs 28). See docs/mirror/work/lane-controls-worker-b.md")]
     private void PlotTitlePropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void PlotLegendPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e)
@@ -1250,7 +1250,7 @@ public partial class PlotControl
         RaiseEvent(new RoutedEventArgs(ContentChangedEvent));
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: instruction counts differ (Quire 51, Mathcad 56) across four shapes: early-return guard, positive if with a bool flag, pattern-based title check, and the (… ) ? true : false branch; see docs/mirror/work/lane-controls-worker-b.md")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: five shapes failed: early-return guard with flag locals; positive if with || pattern; positive with hasActiveAxis and var-pattern range test; explicit ternary; named bool locals with a sender-as local (conditional branches 5 vs 6). See docs/mirror/work/lane-controls-worker-b.md")]
     private static void ToggleAxisTitleVisibilityCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void TogglePlotLegendVisibilityExecuted(object sender, ExecutedRoutedEventArgs e)
@@ -1549,7 +1549,7 @@ public partial class PlotControl
 		new ChangPlotLegendPositionCommand(this, moveToIndex).Execute();
 	}
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: three guard shapes (early return, positive if, nested if) each leave the body one instruction short (Quire 57, Mathcad 58); see docs/mirror/work/lane-controls-worker-b.md")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four guard shapes failed: early return, positive if, nested if, named bool local isNewEquation (Quire 63 vs Mathcad 58 instructions). See docs/mirror/work/lane-controls-worker-b.md")]
     private void HandleActiveEquationChanged(global::Quire.Controls.Plots.Presenter.IPlotEquation equationControl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override void ChangeOriginPositioning(bool newValue) {
@@ -2556,7 +2556,7 @@ public partial class PlotControl
 		}
 	}
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: three source shapes failed (direct && in the Set case, explicit ternary, if that sets flag): the Set path keeps two extra instructions (Mathcad 61, Quire 56-59) and branch counts differ; see docs/mirror/work/lane-controls-worker-b.md")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four shapes failed: direct && in the Set case; explicit ternary; if that sets flag; named bool local in a case block with the range test first. Mathcad calls IsNumberOfPointsAvailable first, so the && order matters. See docs/mirror/work/lane-controls-worker-b.md")]
     public void UpdateTraceNumOfPoints(global::Quire.Controls.Plots.PlotControl.NumberOfPointsAction action, int num) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
@@ -2634,7 +2634,7 @@ public partial class PlotControl
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad calls PlotTitle.get_Title and RichTextTitle.ApplyInitialTextFormat with call; Roslyn emits callvirt for the ?. chain, explicit null checks and pattern binding alike")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: four shapes failed: null-conditional chain; explicit null checks; pattern binding; named PlotTitle and RichTextTitle locals. Mathcad calls PlotTitle.get_Title and RichTextTitle.ApplyInitialTextFormat with call; Roslyn emits callvirt. See docs/mirror/work/lane-controls-worker-b.md")]
     protected override void PropagateInitialTextFormat() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [DebuggerNonUserCode]

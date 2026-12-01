@@ -162,3 +162,16 @@
 - Parked: `PlotTitlePropertyChanged`. Four shapes failed: (1) two early returns on the property name and the sender type (first diff at #1, `string.op_Inequality` vs Mathcad's `op_Equality`); (2) positive `&& sender is PlotTitleViewModel { TitleType: var titleType }`; (3) nested positive `if (e.PropertyName == "ShowTitle") { if (sender is … plotTitleViewModel) { switch … } }`; (4) `as` local with a null test. Shapes 2–4 fail at #4 (`brfalse.s` 27 vs 28): the switch body is one instruction short.
 - Release IL: Quire.Controls.Plots PASS (4863 checked, 0 failures) (`.mirror-cache/release-il-1d10456916c7/release-il.json`).
 - Remaining PlotControl stub-marked lines: 42 (includes parked members).
+
+## Batch 20 — re-test of this session's parked members (no new exact members)
+
+- Re-tried all seven parked members with the named-local, shared-local and bool-local forms requested by the coordinator (field-initializer form does not apply to these methods). All seven still fail; they stay parked with the full shape records in their `MirrorBlocked` reasons.
+  - `PreserveGraphHeightAfterShowingBelowLegend`: named bool locals `legendWideEnough` / `graphHasHeight` add two instructions (Quire 66 vs Mathcad 64) at the MinHeight block's first early return.
+  - `ToggleAxisTitleVisibilityCanExecute`: named bool locals with a `sender as PlotControl` local leave 5 conditional branches against Mathcad's 6.
+  - `PropagateInitialTextFormat`: named `PlotTitle` and `RichTextTitle` locals still emit `callvirt get_Title` where Mathcad emits `call`.
+  - `UpdateTraceNumOfPoints`: the named bool local in a case block evaluates the range check before `IsNumberOfPointsAvailable`; Mathcad evaluates `IsNumberOfPointsAvailable` first, so the first call differs (`callvirt get_NumberOfPointsMax` vs `call get_IsNumberOfPointsAvailable`).
+  - `HandleActiveEquationChanged`: the named bool local `isNewEquation` leaves 63 instructions against Mathcad's 58 (first diff at #1, `brfalse.s` vs `brfalse`).
+  - `ShowHidePseudoErrorFrame`: the named bool local with a `foreach` over `Traces` still gives `bne.un.s` at #2 with 57 vs 59 instructions.
+  - `PlotTitlePropertyChanged`: the named bool local with an `as` local keeps the switch one instruction short (#4, 27 vs 28).
+- Release IL: Quire.Controls.Plots PASS (4863 checked, 0 failures) (`.mirror-cache/release-il-92c54af066bc/release-il.json`).
+- Remaining PlotControl stub-marked lines: 42 (includes the parked members).
