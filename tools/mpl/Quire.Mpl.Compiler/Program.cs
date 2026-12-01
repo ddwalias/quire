@@ -1690,6 +1690,17 @@ static void EmitReturningExpression(MplExpr expression,
             il.Emit(OpCodes.Stloc, just);
             var field = justType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
                 ?? throw new MissingFieldException(justType.FullName, "Field1");
+            if (pattern.NullFirst && pattern.WhenJust is MplField
+                {
+                    Receiver: MplVariable { Name: var justReceiver },
+                    Name: "Field1",
+                } && justReceiver == pattern.Name)
+            {
+                il.Emit(OpCodes.Ldloc, just);
+                il.Emit(OpCodes.Ldfld, field);
+                il.Emit(OpCodes.Ret);
+                return;
+            }
             var tailReceiver = pattern.WhenJust is MplTail
                 {
                     Expression: MplCall
