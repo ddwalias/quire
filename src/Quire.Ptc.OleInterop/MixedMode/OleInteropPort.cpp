@@ -247,6 +247,7 @@ namespace PtcOleInterop
             return result;
         }
         [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Release IL matches for new wchar_t*[count], but generated <Module>::new[] is 68 bytes versus Mathcad's 60 after source-shape and switch probes")]
         void PrepareArrayOfStrings(array<String^>^ values, int count, wchar_t**% strings, array<IntPtr>^% pointers)
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"PrepareArrayOfStrings"));
@@ -487,10 +488,11 @@ namespace PtcOleInterop
             GC::KeepAlive(this);
             return activated;
         }
-        [Quire::Mirror::MirrorStubAttribute]
         virtual void Deactivate()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Deactivate"));
+            POleSite* site = _pSite;
+            site->Deactivate();
+            IsEditing = false;
         }
         virtual Quire::OLE::OleResult Run()
         {
