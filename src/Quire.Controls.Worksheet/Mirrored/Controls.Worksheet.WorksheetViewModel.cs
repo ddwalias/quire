@@ -4918,8 +4918,8 @@ private void RemoveGridRestrictedAreaForItem(IWhiteboardItem item)
         _worksheetGrid.ProtectedAreas.Remove(item);
     }
 
-[global::Quire.Mirror.MirrorStub]
-private void HandlePageWideSizableHeightChanged(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Size oldSize, global::System.Windows.Size newSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL differs by one instruction in the item-below handling: the branch that skips the next-item loop targets one instruction later than the original; the extra instruction is not yet located")]
+private void HandlePageWideSizableHeightChanged(IWhiteboardItem item, Size oldSize, Size newSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void HandlePageWideSizableSizeChanged(IWhiteboardItem item, Size oldSize, Size newSize)
     {
