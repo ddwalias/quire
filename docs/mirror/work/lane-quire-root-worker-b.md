@@ -131,3 +131,11 @@
 - `LastCustomMarginValueSetting` setter: named copies `currentValue` and `newValue` for the first check, `ref` local for the nested check. Gate 38: 53 vs 51 entries, first difference at instruction 4 (Quire `ldloc.0`, Mathcad `stloc.1`). Still parked. Shapes now five: batch 16's three plus the named-copies form and a combined lifted check.
 - `EnsureLicenseManagerInstance`: blocked by the unmirrored `LicenseImpl` (`Ptc.License.Plpf.dll`); source shape cannot change the result. Stays parked.
 - Gate 38 totals: 3337 checked, 2 failures (both parked members above). Other members unchanged.
+
+## Batch 20 — wrap-up re-test; handler and setter variants (no code landed)
+
+- `OnFunctionalityServiceLicenseTypeChanged`: the Mathcad body is written (`Dispatcher.BeginInvoke(Background, Action)` with a try/catch around it). Parked, not landed. Running `layout.py` (after joining three-line headers, whitespace only) puts the handler in Mathcad order, but that reorder breaks other members: `.ctor` now differs at its first call (the `_visibilityDictionary` field initializer is out of order), and the handler's lambda is `<OnFunctionalityServiceLicenseTypeChanged>b__198_0` where Mathcad has `b__197_0`. Gate 39b: 3335 checked, 3 failures (`.ctor`, handler, the unmatched `b__198_0`). The reorder is not landed; the handler stays a `MirrorBlocked` placeholder until the field-order and ordinal question is settled with the layout tool's maintainer.
+- `LastCustomMarginValueSetting` setter: eighth shape, one shared `ref` local for both checks (`ref ... current = ref _lastCustomMarginValueSetting;` used in `if (current == value)` and in the nested check). Gate 39c: 3334 checked, 1 failure, first difference at IL 1: Quire `ldflda` vs Mathcad `ldfld`. Mathcad reads the field by value for the first check and takes the `ref` only in the nested check, so one shared `ref` local cannot reproduce the first check. Parked.
+- `TrySaveFile`: not re-gated with a `var` condition. `var` declares the same `bool` type, so its IL matches the bool-local forms already tested (gates 31–33, 37). Parked, unchanged from batch 19.
+- `EnsureLicenseManagerInstance`: parked (`LicenseImpl`, Plpf).
+- `GenerateInputOutputStatesOnSave` and `AskToSaveDocument` remain exact from batch 17 (gates 35, 36).
