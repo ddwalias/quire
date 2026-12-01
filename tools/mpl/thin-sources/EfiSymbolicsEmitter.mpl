@@ -666,3 +666,7 @@ mult format left right = tail apptok format EfiSymbolicsLexer.T_MULT.singleton (
 plus format left right = tail apptok format EfiSymbolicsLexer.T_PLUS.singleton (new Cons(left, new Cons(right, null)))
 minus format left right = tail apptok format EfiSymbolicsLexer.T_MINUS.singleton (new Cons(left, new Cons(right, null)))
 omaptok format token = case format of RL -> case Hashtable.values.mlookupInv(display_map, token) of null -> token | Just mapped -> mapped.Field1 | Axiom | MuPad | Mathcad -> token | _ -> case Hashtable.values.mlookup(display_map, token) of null -> token | Just mapped -> mapped.Field1
+strip_parens expression = case expression of Parens inner -> tail strip_parens inner | _ -> expression
+sunbox expression = new App(new Literal(new EfiSymbolicsLexer.Id("unboxed")), new Cons(expression, null))
+is_variable token = case token of EfiSymbolicsLexer.Id identifier -> tail EfiSymbolicsMap.values.starts_with(identifier.Field1, "mc_") | EfiSymbolicsLexer.LabeledId labeled -> tail EfiSymbolicsMap.values.starts_with(labeled.Field1, "mc_") | _ -> null
+isVariable expression = case expression of Literal literal -> tail is_variable literal.Field1 | _ -> null
