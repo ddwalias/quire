@@ -234,3 +234,10 @@
 - Parked: `InitializeResizeEventsAfterLoading`. Body matches except the closure ordinal: Quire `<InitializeResizeEventsAfterLoading>b__110_0`, Mathcad `b__109_0`. Quire declares `PlotGraphSize` and `IsResizing` after `SelectAllTraces`, while Mathcad declares them earlier, so this member is one later in the ordinal order. Needs the maintainer's layout ordering, not a body change.
 - Release IL: Quire.Controls.Plots PASS (4908 checked, 0 failures) (`.mirror-cache/release-il-7be447764d80/release-il.json`).
 - Remaining PlotControl stub lines: 16 (unmarked: GraphSizeChanged, OnLayoutUpdated, KeepGraphMinSize, CompareXmls; the rest parked).
+
+## Batch 30 — graph minimum size parked
+
+- Parked: `KeepGraphMinSize`. Mathcad materializes the whole polar and placeholder test as a value (`ldc.i4.1`/`ldc.i4.0` around the title and legend dup-null-conditional tests, then one `brfalse.s`), 94 entries against Quire's 90 with the test as a branch chain (first difference at the `bge.un` target, #5). The `?.ShowTitle == true` and `?? false` forms both gave the branch chain.
+- Unmarked, not yet matched: `GraphSizeChanged`, `OnLayoutUpdated`, `CompareXmls`.
+- Release IL: Quire.Controls.Plots PASS on the stub-only tree (4908 checked, 0 failures).
+- Remaining PlotControl stub lines: 16 (3 unmarked, 13 parked).

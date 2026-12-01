@@ -881,6 +881,7 @@ public partial class PlotControl
 		}
 	}
 
+	[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the whole polar and placeholder test as a value (ldc.i4.1 / ldc.i4.0 around the title and legend dup-null-conditional tests, then one brfalse.s), 94 entries against Quire 90 with the test as a branch chain (first diff at bge.un target #5). Tried ?.==true and ?? false forms. See docs/mirror/work/lane-controls-worker-b.md")]
 	private void KeepGraphMinSize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private double GetExpressionHorizontalExtent()
