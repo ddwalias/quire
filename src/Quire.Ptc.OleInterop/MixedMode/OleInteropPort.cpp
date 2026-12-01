@@ -251,7 +251,27 @@ namespace PtcOleInterop
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"PrepareArrayOfStrings"));
         }
-        [Quire::Mirror::MirrorStubAttribute] void GuidToClsId(Guid% guid, _GUID% clsId) { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"GuidToClsId")); }
+        void GuidToClsId(Guid% guid, _GUID% clsId)
+        {
+            array<Byte>^ bytes = guid.ToByteArray();
+            pin_ptr<Byte> pinnedData = &bytes[0];
+            Byte* data = pinnedData;
+            *reinterpret_cast<int*>(&clsId) = *reinterpret_cast<int*>(data);
+            data += 4;
+            *reinterpret_cast<unsigned short*>(reinterpret_cast<Byte*>(&clsId) + 4) = *reinterpret_cast<unsigned short*>(data);
+            data += 2;
+            *reinterpret_cast<unsigned short*>(reinterpret_cast<Byte*>(&clsId) + 6) = *reinterpret_cast<unsigned short*>(data);
+            data += 2;
+            *(reinterpret_cast<Byte*>(&clsId) + 8) = *data;
+            *(reinterpret_cast<Byte*>(&clsId) + 9) = *(data + 1);
+            *(reinterpret_cast<Byte*>(&clsId) + 10) = *(data + 2);
+            *(reinterpret_cast<Byte*>(&clsId) + 11) = *(data + 3);
+            *(reinterpret_cast<Byte*>(&clsId) + 12) = *(data + 4);
+            *(reinterpret_cast<Byte*>(&clsId) + 13) = *(data + 5);
+            *(reinterpret_cast<Byte*>(&clsId) + 14) = *(data + 6);
+            *(reinterpret_cast<Byte*>(&clsId) + 15) = *(data + 7);
+            GC::KeepAlive(this);
+        }
 
     public:
         [Quire::Mirror::MirrorStubAttribute]
