@@ -893,8 +893,9 @@ public global::Quire.Wpf.INotifyCollectionRangeChanged<global::Quire.Controls.Co
 
 public global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> ActiveOrSelectedItems => ActiveSection.ActiveOrSelectedItems;
 
-public bool CanDeleteVerticalSpace(Direction direction)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("closure ordinal is 209 in Quire against Mathcad 205; the member-order layout tool shifted every other ordinal, so no ordinal-safe order was found")]
+    public bool CanDeleteVerticalSpace(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void DeleteActiveItem()
     {
@@ -1262,8 +1263,9 @@ public bool IsAutoCalcOn
 
 public bool IsCalculating => _model.IsCalculating;
 
-public global::Quire.Calculation.Core.ICalculatable GetLastVisibleCalculatable()
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("closure ordinal is 296 in Quire against Mathcad 294 (member order)")]
+    public global::Quire.Calculation.Core.ICalculatable GetLastVisibleCalculatable() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public ICalculatable GetCalculatableFromVisibleWhiteBoardItem(IWhiteboardItem item, IWorksheetControl wc)
     {
@@ -1404,8 +1406,9 @@ public bool IsSolveBlockLabelVisible
         }
     }
 
-public void AddItemAtLocation(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point location)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: local slots and lambda numbering differ (the Max lambda is _2 in Quire, _1 in Mathcad); not resolved in this pass")]
+    public void AddItemAtLocation(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point location) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public IEquationControl CreateNewEquation(string sExpression)
     {
@@ -1778,8 +1781,9 @@ public IWorksheetPageBreak CreatePageBreakControl()
         return ControlCreator.CreatePageBreakControl();
     }
 
-[global::Quire.Mirror.MirrorStub]
-private bool CanMoveInDirection(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("closure ordinal is 357 in Quire against Mathcad 356; Mathcad also keeps the source sequence on the evaluation stack across the itemsEdge stores")]
+    private bool CanMoveInDirection(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad switches one byte earlier with no offset initializer; C# definite assignment forces an initobj for Vector offset = default")]
 private void DirectionalMoveHandler(global::Quire.Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -4253,6 +4257,7 @@ public bool IsRegionBorderShown
     }
 
 [global::Quire.Mirror.MirrorStub]
+[global::Quire.Mirror.MirrorBlocked("Mathcad materializes the plot-branch condition (ceq, br.s, ldc.i4.0, brfalse) where Roslyn emits bne.un for the same && chain; no tried form reproduces the materialized bool")]
 public void UpdateIsRegionBorderShownState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void HandleSetCurrentProofingLanguage(CultureInfo culture)
@@ -4266,7 +4271,50 @@ public void OnRequestRestoreInsertionPoint(IWorksheetControl worksheetControl, R
         eventArgs.Handled = true;
     }
 
-    public void Activate(global::Quire.Controls.Worksheet.IWorksheetControl worksheetControl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Activate(global::Quire.Controls.Worksheet.IWorksheetControl worksheetControl)
+    {
+        if (ActiveDescendant != null)
+        {
+            ItemManager.SuppressBringIntoViewIfNeededAndExecute(ActiveDescendant, () =>
+            {
+                ActiveDescendant.Activate(isActive: true);
+            }, suppressBringToView: true);
+        }
+        else if (PageManager.VisiblePages.IsNotEmpty())
+        {
+            if (PageManager.VisiblePages.Contains(ActivePage))
+            {
+                IWorksheetPageSection pageSection;
+                IWhiteboardControl activePageSectionWhiteboardControl;
+                if (IsHeaderActive)
+                {
+                    IHeaderFooterControl headerSection = ((ActiveSection == FirstPageHeader) ? FirstPageHeader : Header);
+                    pageSection = headerSection;
+                    activePageSectionWhiteboardControl = headerSection;
+                }
+                else if (IsFooterActive)
+                {
+                    IHeaderFooterControl footerSection = ((ActiveSection == FirstPageFooter) ? FirstPageFooter : Footer);
+                    pageSection = footerSection;
+                    activePageSectionWhiteboardControl = footerSection;
+                }
+                else
+                {
+                    DebugTools.DevAssert(IsContentActive, null);
+                    pageSection = ActivePage.PageBody;
+                    activePageSectionWhiteboardControl = ActivePage.PageBody;
+                }
+                VisualHelper.SuppressBringIntoViewAndExecute(pageSection, () =>
+                {
+                    activePageSectionWhiteboardControl.ActivateWhiteboard(isActive: true);
+                });
+            }
+            else
+            {
+                WorksheetVisiblePages.PassFocusToPagesAncestor(worksheetControl);
+            }
+        }
+    }
 
 private bool CanAddToDictionary()
     {
@@ -4561,13 +4609,51 @@ private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Co
         return itemsInBounds;
     }
 
-[global::Quire.Mirror.MirrorStub]
-private global::Quire.Controls.Core.IWhiteboardItem FindNextItemForTabNavigation(global::System.Windows.Input.FocusNavigationDirection direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> GetTabNavigatableItems(bool includingActiveItem = false)
+private global::Quire.Controls.Core.IWhiteboardItem FindNextItemForTabNavigation(global::System.Windows.Input.FocusNavigationDirection direction)
     {
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        List<IWhiteboardItem> list = ((ActiveItem == null) ? GetTabNavigatableItems().ToList() : GetTabNavigatableItems(includingActiveItem: true).ToList());
+        if (!list.Any((IWhiteboardItem item) => ItemManager.IsTabNavigatable(item)))
+        {
+            return null;
+        }
+        if (ActiveItem == null)
+        {
+            Direction direction2 = ((direction == FocusNavigationDirection.Next) ? Direction.Right : Direction.Left);
+            IWhiteboardItem whiteboardItem = _model.FirstItemInDirection(list, direction2, InsertionPoint);
+            return whiteboardItem ?? ((direction == FocusNavigationDirection.Next) ? list.First() : list.Last());
+        }
+        else
+        {
+            int num = list.IndexOf(ActiveItem);
+            if (num != -1)
+            {
+                switch (direction)
+                {
+                    case FocusNavigationDirection.Next:
+                        if (ActiveItem != list.Last())
+                        {
+                            return list[num + 1];
+                        }
+                        return list.First();
+                    case FocusNavigationDirection.Previous:
+                        if (ActiveItem != list.First())
+                        {
+                            return list[num - 1];
+                        }
+                        return list.Last();
+                    default:
+                        throw new InvalidOperationException("Tab navigation handles only previous/next directions!");
+                }
+            }
+            if (!IsHeaderActive && !IsFooterActive)
+            {
+                DebugTools.FailAssertion("ActiveItem exists but is not part of the worksheet items list.");
+            }
+            return null;
+        }
     }
+
+private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> GetTabNavigatableItems(bool includingActiveItem = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void ActivateSection(global::Quire.Controls.Worksheet.IWorksheetSection section, global::Quire.Controls.Worksheet.IWorksheetPage page, global::System.Nullable<global::System.Windows.Point> position)
     {
@@ -4860,8 +4946,9 @@ private bool OverlapsRightMargin(IWhiteboardItem item)
         return false;
     }
 
-[global::Quire.Mirror.MirrorStub]
-private void ChildTriggeredResizeHandler(global::Quire.Controls.Core.Whiteboard.IWhiteboardControl whiteboard, global::System.Windows.Size oldSize, global::System.Windows.Size newSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL differs in local slots and the foreach/closure layout; not resolved in this pass")]
+    private void ChildTriggeredResizeHandler(global::Quire.Controls.Core.Whiteboard.IWhiteboardControl whiteboard, global::System.Windows.Size oldSize, global::System.Windows.Size newSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void UpdateGridRestrictedAreaForItem(global::Quire.Controls.Core.IWhiteboardItem item)
     {
@@ -4926,8 +5013,9 @@ private void HandlePageWideSizableSizeChanged(IWhiteboardItem item, Size oldSize
         HandlePageWideSizableHeightChanged(item, oldSize, newSize);
     }
 
-private void HandleHeaderFooterNavigation(Direction direction)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL differs in the header/footer local slots and branch layout; not resolved in this pass")]
+    private void HandleHeaderFooterNavigation(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void HandleHeaderFooterPageUp()
     {
@@ -5367,7 +5455,14 @@ public IDictionary<IdLabels, ExtendedFont> GetDefaultLabeledIdFormat()
     }
 
 private IEnumerable<IFindRestrictor> GetSearchableRegions(IWhiteboardItem fromElement, IWhiteboardItem toElement)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    {
+        int num = ((fromElement == null) ? 0 : WorksheetItems.IndexOf(fromElement));
+        int num2 = ((toElement == null) ? WorksheetItems.Count : (WorksheetItems.IndexOf(toElement) + 1));
+        DebugTools.DevAssert(-1 != num && -1 != num2 && num <= num2, null);
+        return from restrictor in WorksheetItems.Skip(num).Take(num2 - num).Select(WhiteboardItemSearchRestrictor.TryCreateFindRestrictor)
+            where restrictor != null
+            select restrictor;
+    }
 
 private bool CanToggleIORegions<T>() where T : IIORegion
     {
