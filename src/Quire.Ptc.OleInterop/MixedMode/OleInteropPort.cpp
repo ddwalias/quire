@@ -66,8 +66,8 @@ struct POleSite
     virtual void slot38() = 0;
     virtual void SetHostNames(wchar_t const* appName, wchar_t const* objName) = 0;
     virtual void slot40() = 0;
-    virtual void slot41() = 0;
     virtual void SetEventCallback(POleEventCallback callback, void* data1, void* data2) = 0;
+    virtual void slot42() = 0;
     virtual void slot43() = 0;
     virtual void slot44() = 0;
     virtual void slot45() = 0;
@@ -222,6 +222,7 @@ namespace PtcOleInterop
 
         [Quire::Mirror::MirrorStubAttribute] __declspec(noinline) void ReleaseResources() { throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"ReleaseResources")); }
         [Quire::Mirror::MirrorStubAttribute]
+        [Quire::Mirror::MirrorBlockedAttribute("Three callback call forms tried; the vtable function pointer spill adds 2 IL entries (46 vs 44), and `pole_event_data*` owner identity also needs the MethodAudit native-module name fix; reports release-il-oleinterop-8-initialize-slots, -direct, -calli")]
         void Initialize()
         {
             throw Quire::Mirror::MirrorStub::NotImplemented(gcnew String(L"OleInteropPort.cpp"), gcnew String(L"Initialize"));
