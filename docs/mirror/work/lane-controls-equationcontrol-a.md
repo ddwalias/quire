@@ -201,3 +201,10 @@
 - `EquationControl.OnContextMenuOpening`: the switch sections now follow Mathcad's order (odesolve, numol, find/minerr, maximize/minimize, genfit, polyroots). The remaining difference is the branch form of each `hasValue` break (Mathcad keeps `brtrue; br`, Roslyn threads to one `brfalse`), which leaves the method four instructions short. Left as main's forwarder.
 - Layout-manager `FindClosestChild` (Conjugate, Derivative, Integral, NthRoot, Vectorization): the only difference on Conjugate is `.maxstack` (Mathcad 3, IL needs 2). Park reason corrected; no source form can change the declared depth.
 - Not re-attempted this batch: the other MirrorBlocked stubs. Their recorded reasons are branch-width and branch-polarity shapes of the same kind as above.
+
+## Batch 29: MirrorBlocked re-attempts (branch-width and polarity parks re-checked)
+
+- Owner: child worktree of main, branch `feature/haiku-eqcontrol-3`.
+- Exact now (Release IL gate PASS, 5216 checked): `HorizontalFence.MeasureOverride` (the ternary `!_geometry.IsEmpty() ? Bounds.Height : 0.0` keeps Mathcad's polarity; the reverse-coordinates arm stores per arm with an if/else), `EditableComboBoxVisualTable.DeleteChildFrameworkElementAtRowColumn`, `MoveFocusedElementAndUpdateSelectedRowAfterRowsDeleted` (assignment ternary, no locals), `HandleColumnsDeleted` (the column direction is `FocusNavigationDirection.Previous/Next` enum ternary; `flag ? 1 : 0` compiled to `cgt.un`), `OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected`.
+- Re-parked with the re-verified reason: `HorizontalFence.OnRender` (local numbering: Mathcad numbers the first block's locals before the method-level `loc`; Roslyn numbers method-level locals first), `EditableComboBoxVisualTable.HandleInsertColumn` (the `||` chain's last operand is `!IsNotEmpty()`; Mathcad keeps the Right arm as the fall-through; every Roslyn form tried emits brfalse to Right).
+- Unfinished in the project: 50 generated stubs.

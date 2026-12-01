@@ -136,13 +136,52 @@ internal partial class HorizontalFence
         UpdateSizeProperties();
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad branches on Geometry.IsEmpty() with brfalse into the Bounds arm and falls through to the 0.0 arm; this compiler emits either the opposite polarity or an extra br for the same source")]
-    protected override Size MeasureOverride(Size constraint) => throw MirrorStub.NotImplemented();
+    protected override Size MeasureOverride(Size constraint)
+    {
+        if (!_isFormatValid)
+        {
+            ReformatComponents();
+        }
+        if (!IsComposable && _stretchable)
+        {
+            double height = !_geometry.IsEmpty() ? _geometry.Bounds.Height : 0.0;
+            return new Size(Math.Min(9999.0, constraint.Width), height + VerticalMargin * 2.0);
+        }
+        double width = ContentSize.Width;
+        Size result;
+        if (!IsComposable || width <= SingleSize.Width)
+        {
+            _nSegmentsToUse = 1;
+            result = SingleSize;
+        }
+        else if (width <= LeftSize.Width + RightSize.Width)
+        {
+            _nSegmentsToUse = 2;
+            result = new Size(LeftSize.Width + RightSize.Width, Math.Max(LeftSize.Height, RightSize.Height));
+        }
+        else
+        {
+            double maxHeight;
+            if (!_reverseCoordinates)
+            {
+                maxHeight = Math.Max(Left.Height, Math.Max(Middle.Height, Right.Height));
+            }
+            else
+            {
+                maxHeight = Math.Max(Left.Width, Math.Max(Middle.Width, Right.Width));
+            }
+            double remaining = ContentSize.Width - (LeftSize.Width + RightSize.Width);
+            int middleCount = (int)Math.Ceiling(remaining / MiddleSize.Width);
+            _nSegmentsToUse = 2 + middleCount;
+            result = new Size(ContentSize.Width, maxHeight);
+        }
+        FireMeasureOverideCompleted();
+        return result;
+    }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad branches on Geometry.IsEmpty() with brfalse into the Bounds arm and falls through to the 0.0 arm; this compiler emits either the opposite polarity or an extra br for the same source")]
-    protected override void OnRender(DrawingContext dc) => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the early-return block and the tail are the same statements, but the locals are numbered differently. Mathcad allocates count, top, the RenderSize temporary, the Bounds Rect, the loop index, then loc, num6, rect and the second loop index; Roslyn allocates the method-level loc first. The ternary for top stores the 0.0 arm on the stack with one join store in Mathcad, and Roslyn stores per arm with an if/else, so the form is not reachable with a ternary either")]
+    protected override void OnRender(DrawingContext dc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void DrawAndIncrementX(DrawingContext dc, FormattedText text, GlyphGap gap, ref Point loc)
     {

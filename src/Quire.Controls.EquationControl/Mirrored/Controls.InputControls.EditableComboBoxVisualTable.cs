@@ -194,7 +194,7 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             e.CanExecute = canExecute;
         }
         [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("Release IL has one more conditional branch than the C# source form (bool-to-enum focus cast), branch layout differs")]
+        [global::Quire.Mirror.MirrorBlocked("re-checked: the focus-direction test is an || chain whose last operand is !IsNotEmpty(); the Release IL keeps the Right arm as the fall-through (brtrue to the Left arm, one value stored at the join). Every C# form tried (ternary, if/else with per-arm stores, negated && chain) emits brfalse to the Right arm, so the branch sense differs at the IsNotEmpty test")]
         private void HandleInsertColumn(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         private void CanDeleteRows(object sender, CanExecuteRoutedEventArgs e)
         {
@@ -293,9 +293,39 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
                 Children.Insert(item.index, BuildTextBoxControl(item.cell));
             });
     }
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("conditional branch layout differs from Mathcad")]
-        private void MoveFocusedElementAndUpdateSelectedRowAfterRowsDeleted(int fromRowIndex, int toRowIndex, bool isFinishedEditingMode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void MoveFocusedElementAndUpdateSelectedRowAfterRowsDeleted(int fromRowIndex, int toRowIndex, bool isFinishedEditingMode)
+        {
+            bool isLastRow = toRowIndex == Rows - 1;
+            if (isFinishedEditingMode)
+            {
+                if (_viewModel.SelectedTableRowIndex >= fromRowIndex)
+                {
+                    _viewModel.SelectedTableRowIndex = _viewModel.SelectedTableRowIndex > toRowIndex
+                        ? _viewModel.SelectedTableRowIndex - (toRowIndex - fromRowIndex + 1)
+                        : (isLastRow ? fromRowIndex - 1 : fromRowIndex);
+                }
+            }
+            else
+            {
+                if (IsTextBoxDataContextIsCellData(this.GetFocusedElementInSameScope(), out var cellData, out var textBox))
+                {
+                    DebugTools.DevAssert(cellData.Row == fromRowIndex && fromRowIndex == toRowIndex, null);
+                    if (DebugTools.IsDebug)
+                    {
+                        DebugTools.DevAssert(_viewModel.SelectedTableRowIndex == GetRowFromTextBoxIndex(Children.IndexOf(textBox)), null);
+                    }
+                }
+                else
+                {
+                    cellData = GetCellDataAtRowColumnFromVisualTableChildren(isLastRow ? fromRowIndex : toRowIndex, 0);
+                }
+                if (DebugTools.AssertNotNull(cellData, null).Passed)
+                {
+                    MoveFocusedElement((FocusNavigationDirection)(isLastRow ? 6 : 7), cellData);
+                }
+            }
+            DebugTools.DevAssert(0 <= _viewModel.SelectedTableRowIndex && _viewModel.SelectedTableRowIndex < _viewModel.Rows, null);
+        }
         private void HandleRowsDeleted(int fromRowIndex, int toRowIndex, bool isFinishedEditingMode)
         {
             if (DebugTools.DevAssert(Rows > 1 && toRowIndex < Rows && fromRowIndex <= toRowIndex, null).Failed)
@@ -312,12 +342,54 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             }
             UpdateRowsColumnsIndex();
         }
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("conditional branch layout differs from Mathcad")]
-        private void HandleColumnsDeleted(int fromColumnIndex, int toColumnIndex, bool isFinishedEditingMode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("loop structure differs from Mathcad by one branch")]
-        private void DeleteChildFrameworkElementAtRowColumn(int row, int column, int numOfColumns) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void HandleColumnsDeleted(int fromColumnIndex, int toColumnIndex, bool isFinishedEditingMode)
+        {
+            if (DebugTools.DevAssert(Columns > 1 && toColumnIndex < Columns && fromColumnIndex <= toColumnIndex, null).Failed)
+            {
+                return;
+            }
+            if (!isFinishedEditingMode)
+            {
+                bool isLastColumn = toColumnIndex == Columns - 1;
+                if (IsTextBoxDataContextIsCellData(this.GetFocusedElementInSameScope(), out var cellData, out _))
+                {
+                    DebugTools.DevAssert(cellData.Column == fromColumnIndex && fromColumnIndex == toColumnIndex, null);
+                }
+                else
+                {
+                    cellData = GetCellDataAtRowColumnFromVisualTableChildren(0, isLastColumn ? fromColumnIndex : toColumnIndex);
+                }
+                if (DebugTools.AssertNotNull(cellData, null).Passed)
+                {
+                    MoveFocusedElement(isLastColumn ? FocusNavigationDirection.Previous : FocusNavigationDirection.Next, cellData);
+                }
+            }
+            int remainingColumns = Columns;
+            for (int column = toColumnIndex; column >= fromColumnIndex; column--)
+            {
+                for (int row = Rows - 1; row >= 0; row--)
+                {
+                    DeleteChildFrameworkElementAtRowColumn(row, column, remainingColumns);
+                }
+                remainingColumns--;
+            }
+            UpdateRowsColumnsIndex();
+        }
+        private void DeleteChildFrameworkElementAtRowColumn(int row, int column, int numOfColumns)
+        {
+            int index = MatrixHelper.IndexOf(row, column, numOfColumns);
+            if (DebugTools.DevAssert(0 <= index && index < Children.Count, null).Failed)
+            {
+                return;
+            }
+            if (!(Children[index] is FrameworkElement frameworkElement))
+            {
+                DebugTools.FailAssertion(Children[index].GetType().Name);
+                return;
+            }
+            frameworkElement.DataContext = null;
+            Children.RemoveAt(index);
+        }
         public IMathFormat GetCellFormatAt(int row, int column)
         {
             TextBox textBox = GetChildElemAtRowColumn(row, column) as TextBox;
@@ -460,9 +532,20 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             }
             return false;
         }
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("conditional branch layout differs from Mathcad")]
-        private void OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected(RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void OnArrowKeyPressWhileThereAreSelectedCellsActivateFirstCellSelected(RoutedEventArgs e)
+        {
+            if (DebugTools.DevAssert(IsKeyboardFocused && _viewModel.AreThereSelectedCells, null).Failed)
+            {
+                return;
+            }
+            UIElement childAt = GetChildAt(SelectedCells.Item1);
+            if (DebugTools.AssertNotNull(childAt, null).Passed)
+            {
+                _viewModel.ClearSelection();
+                childAt.Focus();
+                e.Handled = true;
+            }
+        }
     private void CanTabNavigate(object sender, System.Windows.Input.CanExecuteRoutedEventArgs e)
     {
         e.CanExecute = IsKeyboardFocusWithin && !IsKeyboardFocused;
