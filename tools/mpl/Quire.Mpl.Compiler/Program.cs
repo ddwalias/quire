@@ -865,24 +865,28 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
             il.MarkLabel(entry);
             MplCompilerContext.SharedTailJoin = new(sharedJoin.Call, sharedJoin.Method, joinLabel, FallThrough: false);
         }
-        var shareNullExit = body is MplCaseTag outerCase && outerCase.Default is MplNull
-            && outerCase.Arms.Any(arm => arm.Body is MplCaseTag { Default: MplNull });
+        var shareNullExit = (body is MplCaseTag outerCase && outerCase.Default is MplNull
+            && outerCase.Arms.Any(arm => arm.Body is MplCaseTag { Default: MplNull }))
+            || (CountNullReturns(body) > 1 && IsNullBooleanTree(body));
         if (shareNullExit)
         {
             var entry = il.DefineLabel();
             var nullReturn = il.DefineLabel();
+            var nullReturnSlot = IsNullBooleanTree(body) ? il.DeclareLocal(typeof(object)) : null;
             il.Emit(OpCodes.Br, entry);
             il.MarkLabel(nullReturn);
             il.Emit(OpCodes.Ldnull);
             il.Emit(OpCodes.Ret);
             il.MarkLabel(entry);
             MplCompilerContext.SharedNullReturn = nullReturn;
+            MplCompilerContext.SharedNullReturnSlot = nullReturnSlot;
         }
         EmitReturningExpression(body, il,
             new Dictionary<string, System.Reflection.Emit.Quire.Mpl.LocalBuilder>(StringComparer.Ordinal),
             function.Args, methods,
             new Dictionary<string, Type>(StringComparer.Ordinal), install, function.Name, signature[^1]);
         MplCompilerContext.SharedNullReturn = null;
+        MplCompilerContext.SharedNullReturnSlot = null;
         MplCompilerContext.SharedTailCall = null;
         MplCompilerContext.SharedTailJoin = null;
     }
@@ -1530,27 +1534,27 @@ static void EmitReturningExpression(MplExpr expression,
             else if (conditional.Value.Contains('.', StringComparison.Ordinal))
                 EmitExternalStaticField(il, conditional.Value, install);
             else throw new KeyNotFoundException($"No local or argument named {conditional.Value}.");
-            il.Emit(OpCodes.Dup);
+            var retainConditionalValue = UsesVariable(conditional.WhenNull, conditional.Value)
+                || UsesVariable(conditional.WhenNonNull, conditional.Value)
+                || !IsNullBooleanTree(conditional.WhenNull) || !IsNullBooleanTree(conditional.WhenNonNull);
+            if (retainConditionalValue) il.Emit(OpCodes.Dup);
             if (conditional.NonNullFirst)
             {
                 var nullLabel = il.DefineLabel();
-                var endLabel = il.DefineLabel();
                 il.Emit(OpCodes.Brfalse, nullLabel);
-                il.Emit(OpCodes.Pop);
+                if (retainConditionalValue) il.Emit(OpCodes.Pop);
                 EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-                il.Emit(OpCodes.Br, endLabel);
                 il.MarkLabel(nullLabel);
-                il.Emit(OpCodes.Pop);
+                if (retainConditionalValue) il.Emit(OpCodes.Pop);
                 EmitTailValue(conditional.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-                il.MarkLabel(endLabel);
                 return;
             }
             var elseLabel = il.DefineLabel();
             il.Emit(OpCodes.Brtrue, elseLabel);
-            il.Emit(OpCodes.Pop);
+            if (retainConditionalValue) il.Emit(OpCodes.Pop);
             EmitTailValue(conditional.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             il.MarkLabel(elseLabel);
-            if (argument >= 0 && !locals.ContainsKey(conditional.Value)
+            if (retainConditionalValue && argument >= 0 && !locals.ContainsKey(conditional.Value)
                 && UsesVariable(conditional.WhenNonNull, conditional.Value))
             {
                 var value = il.DeclareLocal(typeof(object));
@@ -1559,11 +1563,12 @@ static void EmitReturningExpression(MplExpr expression,
                 EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
                 locals.Remove(conditional.Value);
             }
-            else
+            else if (retainConditionalValue)
             {
                 il.Emit(OpCodes.Pop);
                 EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             }
+            else EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             return;
         case MplIfTruthy conditional:
         {
@@ -2121,6 +2126,16 @@ static void EmitTailValue(MplExpr expression,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods,
     IReadOnlyDictionary<string, Type> typeAliases, string install, string methodName, Type? returnType = null)
 {
+    if (expression is MplNull && MplCompilerContext.SharedNullReturn is { } sharedNullReturn)
+    {
+        if (MplCompilerContext.SharedNullReturnSlot is { } nullReturnSlot)
+        {
+            il.Emit(OpCodes.Ldnull);
+            il.Emit(OpCodes.Stloc, nullReturnSlot);
+        }
+        il.Emit(OpCodes.Br, sharedNullReturn);
+        return;
+    }
     if (expression is MplDirectTail { Expression: MplCall directCall })
     {
         EmitCall(directCall, il, locals, arguments, methods, typeAliases, install, tail: true);
@@ -2174,6 +2189,19 @@ static void EmitTailValue(MplExpr expression,
         EmitTailValue(conditional.WhenFalse, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         return;
     }
+    if (expression is MplCaseNull nullCase)
+    {
+        var otherLabel = il.DefineLabel();
+        EmitValue(nullCase.Value, il, locals, arguments, methods, typeAliases, install);
+        il.Emit(OpCodes.Dup);
+        il.Emit(OpCodes.Brtrue, otherLabel);
+        il.Emit(OpCodes.Pop);
+        EmitTailValue(nullCase.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
+        il.MarkLabel(otherLabel);
+        il.Emit(OpCodes.Pop);
+        EmitTailValue(nullCase.WhenOther, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
+        return;
+    }
     if (expression is MplIfNull conditionalNull)
     {
         var argument = Array.IndexOf(arguments, conditionalNull.Value);
@@ -2184,19 +2212,19 @@ static void EmitTailValue(MplExpr expression,
         else if (conditionalNull.Value.Contains('.', StringComparison.Ordinal))
             EmitExternalStaticField(il, conditionalNull.Value, install);
         else throw new KeyNotFoundException($"No local or argument named {conditionalNull.Value}.");
-        il.Emit(OpCodes.Dup);
+        var retainValue = UsesVariable(conditionalNull.WhenNull, conditionalNull.Value)
+            || UsesVariable(conditionalNull.WhenNonNull, conditionalNull.Value)
+            || !IsNullBooleanTree(conditionalNull.WhenNull) || !IsNullBooleanTree(conditionalNull.WhenNonNull);
+        if (retainValue) il.Emit(OpCodes.Dup);
         if (conditionalNull.NonNullFirst)
         {
             var nullLabel = il.DefineLabel();
-            var endLabel = il.DefineLabel();
             il.Emit(OpCodes.Brfalse, nullLabel);
-            il.Emit(OpCodes.Pop);
+            if (retainValue) il.Emit(OpCodes.Pop);
             EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            il.Emit(OpCodes.Br, endLabel);
             il.MarkLabel(nullLabel);
-            il.Emit(OpCodes.Pop);
+            if (retainValue) il.Emit(OpCodes.Pop);
             EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            il.MarkLabel(endLabel);
             return;
         }
         if (IsSharedTailCall(conditionalNull.WhenNull))
@@ -2212,20 +2240,20 @@ static void EmitTailValue(MplExpr expression,
                 il.Emit(OpCodes.Stloc, nonNullValue);
                 locals.Add(conditionalNull.Value, nonNullValue);
             }
-            else il.Emit(OpCodes.Pop);
+            else if (retainValue) il.Emit(OpCodes.Pop);
             EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             if (nonNullValue is not null) locals.Remove(conditionalNull.Value);
             il.MarkLabel(nullLabel);
-            il.Emit(OpCodes.Pop);
+            if (retainValue) il.Emit(OpCodes.Pop);
             EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             return;
         }
         var nonNullLabel = il.DefineLabel();
         il.Emit(OpCodes.Brtrue, nonNullLabel);
-        il.Emit(OpCodes.Pop);
+        if (retainValue) il.Emit(OpCodes.Pop);
         EmitTailValue(conditionalNull.WhenNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         il.MarkLabel(nonNullLabel);
-        if (argument >= 0 && !locals.ContainsKey(conditionalNull.Value)
+        if (retainValue && argument >= 0 && !locals.ContainsKey(conditionalNull.Value)
             && UsesVariable(conditionalNull.WhenNonNull, conditionalNull.Value))
         {
             var value = il.DeclareLocal(typeof(object));
@@ -2234,11 +2262,12 @@ static void EmitTailValue(MplExpr expression,
             EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             locals.Remove(conditionalNull.Value);
         }
-        else
+        else if (retainValue)
         {
             il.Emit(OpCodes.Pop);
             EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         }
+        else EmitTailValue(conditionalNull.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
         return;
     }
     if (expression is MplTail tailExpression)
@@ -2280,6 +2309,23 @@ static bool ReturnsByTailCall(MplExpr expression) => expression switch
     MplTail => true,
     MplLet let => ReturnsByTailCall(let.Body),
     _ => false,
+};
+
+static int CountNullReturns(MplExpr expression) => expression switch
+{
+    MplNull => 1,
+    MplLet let => CountNullReturns(let.Body),
+    MplCaseTag tagged => tagged.Arms.Sum(arm => CountNullReturns(arm.Body))
+        + CountNullReturns(tagged.Default),
+    MplCaseType typed => CountNullReturns(typed.WhenType) + CountNullReturns(typed.WhenOther),
+    MplCaseCons cons => CountNullReturns(cons.WhenCons) + CountNullReturns(cons.WhenEmpty),
+    MplCaseJust just => CountNullReturns(just.WhenJust) + CountNullReturns(just.WhenNothing),
+    MplCaseZero zero => CountNullReturns(zero.WhenZero) + CountNullReturns(zero.WhenOther),
+    MplCaseNull nullable => CountNullReturns(nullable.WhenNull) + CountNullReturns(nullable.WhenOther),
+    MplIfNull conditional => CountNullReturns(conditional.WhenNull) + CountNullReturns(conditional.WhenNonNull),
+    MplIfTruthy conditional => CountNullReturns(conditional.WhenTrue) + CountNullReturns(conditional.WhenFalse),
+    MplTryCatch caught => CountNullReturns(caught.Body) + CountNullReturns(caught.Handler),
+    _ => 0,
 };
 
 static (string Key, MplCall Call)? FindRepeatedTailCall(MplExpr expression)
@@ -2434,6 +2480,17 @@ static bool UsesVariable(MplExpr expression, string name) => expression switch
     MplSetIndex set => UsesVariable(set.Table, name) || UsesVariable(set.Key, name)
         || UsesVariable(set.Value, name),
     MplSequence sequence => sequence.Expressions.Any(item => UsesVariable(item, name)),
+    _ => false,
+};
+
+static bool IsNullBooleanTree(MplExpr expression) => expression switch
+{
+    MplNull => true,
+    MplVariable { Name: "True.singleton" } => true,
+    MplIfNull conditional => IsNullBooleanTree(conditional.WhenNull)
+        && IsNullBooleanTree(conditional.WhenNonNull),
+    MplIfTruthy conditional => IsNullBooleanTree(conditional.WhenTrue)
+        && IsNullBooleanTree(conditional.WhenFalse),
     _ => false,
 };
 
@@ -4103,6 +4160,7 @@ internal static class MplCompilerContext
     public static MplSharedTailCall? SharedTailCall { get; set; }
     public static MplSharedTailJoin? SharedTailJoin { get; set; }
     public static System.Reflection.Emit.Label? SharedNullReturn { get; set; }
+    public static System.Reflection.Emit.Quire.Mpl.LocalBuilder? SharedNullReturnSlot { get; set; }
     public static bool EmitRawDelegate { get; set; }
 }
 

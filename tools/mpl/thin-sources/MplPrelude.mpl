@@ -243,3 +243,7 @@ uncurry function pair = let tuple : Mpl.ObjectArray = pair in let saved_function
 curry function first second = let saved_function : Mpl.Object = function in tail saved_function.Call_1(object_array([first, second]))
 flip function second first = let saved_function : Mpl.Object = function in tail saved_function.Call_2(first, second)
 either left right choice = case choice of Left value -> let saved_left : Mpl.Object = left in tail saved_left.Call_1(value.Field1) | _ -> let right_value : MplPrelude.Right = choice in let saved_right : Mpl.Object = right in tail saved_right.Call_1(right_value.Field1)
+abs' value = if value <. 0.0 then tail neg' value else value
+min' left right = if left <. right then left else right
+max' left right = if left >. right then left else right
+xor left right = if left == null then if right != null then True.singleton else null else if right == null then True.singleton else null
