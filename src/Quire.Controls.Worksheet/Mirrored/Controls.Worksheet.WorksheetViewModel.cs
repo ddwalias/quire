@@ -4308,7 +4308,76 @@ private bool CanInsertOperator(object operatorName)
     }
 
 [global::Quire.Mirror.MirrorStub]
-private void MoveByPage(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private void MoveByPage(Direction direction)
+{
+    if ((direction != Direction.Up && direction != Direction.Down) || !IsContentActive || SelectedDescendants.Any())
+    {
+        return;
+    }
+
+    IWorksheetPage activePage = ActivePage;
+    IScrollInfo scrollInfo = VisualHelper.GetScrollViewerRect(activePage, out Rect scrollViewerBounds);
+    if (scrollInfo == null)
+    {
+        DebugTools.FailAssertion("ScrollViewer is null.");
+        return;
+    }
+
+    IWorksheetControl worksheetControl = VisualHelper.FindWorksheetControlAncestor(activePage);
+    Point descendantInsertionPoint = GetDescendantInsertionPoint();
+    double insertionY = VisualHelper.TranslateWorksheetLocationToScrollViewport(scrollInfo, worksheetControl, descendantInsertionPoint.Y);
+    if (insertionY.IsLessThanOrEqual(scrollViewerBounds.Top) || insertionY.IsGreaterThanOrEqual(scrollViewerBounds.Bottom))
+    {
+        insertionY = direction == Direction.Up ? scrollViewerBounds.Bottom : scrollViewerBounds.Top;
+    }
+
+    double availablePageHeight = direction == Direction.Up
+        ? scrollViewerBounds.Top
+        : scrollInfo.ExtentHeight - scrollViewerBounds.Bottom;
+    double pageHeight = availablePageHeight.IsGreaterThan(scrollViewerBounds.Height)
+        ? scrollViewerBounds.Height
+        : availablePageHeight;
+    if (direction == Direction.Up)
+    {
+        pageHeight = 0.0 - pageHeight;
+    }
+
+    double targetY = insertionY + pageHeight;
+    double worksheetY = VisualHelper.TranslateScrollViewportLocationToWorksheet(scrollInfo, worksheetControl, targetY, direction);
+    Point newInsertionPoint = _worksheetGrid.GetNearestInsertionPointIgnoringRestrictedAreas(new Point(descendantInsertionPoint.X, worksheetY));
+    Rect gridArea = _worksheetGrid.GridArea;
+    if (newInsertionPoint.Y.IsGreaterThanOrEqual(gridArea.Height))
+    {
+        gridArea = _worksheetGrid.GridArea;
+        newInsertionPoint.Y = gridArea.Height - PageLayout.GridCellSize.Height;
+    }
+
+    if (newInsertionPoint.Y.IsLessThan(0.0))
+    {
+        newInsertionPoint.Y = 0.0;
+    }
+
+    if (direction == Direction.Up)
+    {
+        scrollInfo.PageUp();
+    }
+    else
+    {
+        scrollInfo.PageDown();
+    }
+
+    if (newInsertionPoint.Y == descendantInsertionPoint.Y)
+    {
+        return;
+    }
+
+    InsertionPoint = newInsertionPoint;
+    IWhiteboardItem activeDescendant = ActiveDescendant;
+    if (activeDescendant != null && !(activeDescendant is IWhiteboardControl))
+    {
+        activeDescendant.NavigateIntoItem(direction);
+    }
+}
 
 [global::Quire.Mirror.MirrorStub]
 private bool CanSeparateOverlappedItems(global::Quire.Dimension dimension) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
