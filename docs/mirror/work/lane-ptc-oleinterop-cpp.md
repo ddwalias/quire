@@ -41,3 +41,9 @@
 ## MethodAudit owner fix retry
 
 - Rebased on `origin/main` at `51d909fca`, including MethodAudit change `ce22173de`, then retried the constructor and bitmap methods. Release IL report `.mirror-cache/release-il-oleinterop-10-constructor-retry.json/release-il.json` still reports the constructor's native field owner as `[quire.ptc.oleinterop]POleBitmapHND_st*` instead of `[ptc.oleinterop]POleBitmapHND_st*`; `CreateHBitmapForDC` and its `CreateHBitmap` call target still render `HBITMAP__*` under the Quire owner. Their managed body lengths remain exact (57 and 29 entries). This report uses the new base MethodAudit judge (`9e10a2cd2e6d7ee84ca5d10765960d05732682872b541ff0dae8b84da099bda6`), so lane landing is waiting on a follow-up tool fix.
+
+## Follow-up batch: native type definitions
+
+- Completed the native layouts used by the managed signatures: `POleSite` is a complete virtual interface, `POleBitmapHND_st` is an empty complete struct, and `HDC__`/`HBITMAP__` each contain one `int` alignment member. Completing `pole_event_data` as an eight-byte aligned record also emits the native type needed by the callback delegate signatures.
+- Candidate TypeDefs match Mathcad's native metadata: `POleSite` size 8 with an `int64` alignment member, `POleBitmapHND_st` size 1 with no fields, `HDC__` and `HBITMAP__` size 4 with an `int32` alignment member, and `pole_event_data` size 8 with an `int32` alignment member. The installed original was inspected with `ilspycmd -il`; artifacts remain in the ignored local cache.
+- Full project Release IL report `.mirror-cache/release-il-oleinterop-11-types-bound2.json/release-il.json` passes (119 checked). This resolves the native-owner signatures for `OleSite::.ctor`, `CreateHBitmap`, and `CreateHBitmapForDC`; previously exact members remain exact. The branch is ready for `lane_merge` after rebasing on the current `origin/main`.

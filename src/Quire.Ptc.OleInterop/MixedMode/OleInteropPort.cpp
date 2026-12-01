@@ -20,7 +20,13 @@ struct IOleObject
     virtual long UpdateLink() = 0;
 };
 
-struct pole_event_data;
+#pragma warning(push)
+#pragma warning(disable: 4324) // The Mathcad native record is padded to eight bytes.
+struct alignas(8) pole_event_data
+{
+    int unused;
+};
+#pragma warning(pop)
 using POleEventCallback = int(__cdecl*)(pole_event_data*, void*, void*);
 
 struct POleSite
@@ -77,9 +83,17 @@ struct POleSite
     virtual bool Save(wchar_t const* filename, wchar_t** excludeElementsNames, unsigned __int64 count) = 0;
     virtual void SetOleContainerPath(wchar_t const* containerPath) = 0;
 };
-struct POleBitmapHND_st;
-struct HDC__;
-struct HBITMAP__;
+struct POleBitmapHND_st
+{
+};
+struct HDC__
+{
+    int unused;
+};
+struct HBITMAP__
+{
+    int unused;
+};
 struct _GUID
 {
     unsigned long Data1;
