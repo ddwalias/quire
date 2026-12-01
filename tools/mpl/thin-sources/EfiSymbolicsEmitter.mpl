@@ -358,6 +358,16 @@ field $$4v0_8f47fac26
 static $$4v0_8f47fac26 : System.Delegate = delegate $$4v0_8f47fac
 field $$4uv_8f47eec27
 static $$4uv_8f47eec27 : System.Delegate = delegate $$4uv_8f47eec
+field _preemit28
+static _preemit28 : Mpl.Object = delegate _preemit
+field $$4v5_8f4448429
+static $$4v5_8f4448429 : System.Delegate = delegate $$4v5_8f44484
+field $$4v4_8f443c430
+static $$4v4_8f443c430 : System.Delegate = delegate $$4v4_8f443c4
+field $$4v3_8f442a431
+static $$4v3_8f442a431 : System.Delegate = delegate $$4v3_8f442a4
+field $$4v2_8f441e432
+static $$4v2_8f441e432 : System.Delegate = delegate $$4v2_8f441e4
 field $$4td_8ef098c75
 static $$4td_8ef098c75 : System.Delegate = delegate $$4td_8ef098c
 field $$4te_8ef0a4c69
@@ -471,6 +481,41 @@ $$4uv_8f47eec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4uv_8f47eec values rest = let saved_rest : Mpl.Object = rest in tail pe_bind (pe_seq values) (Mpl.Run.Function.closure $$4v0_8f47fac26 saved_rest 2)
 $$4v0_8f47fac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4v0_8f47fac value rest = tail pe_return (new Mpl.Run.Cons(value, rest))
+_preemit format expression = case expression of
+    EfiSymbolicsParser.Literal literal -> case literal.Field1 of
+        EfiSymbolicsLexer.T_UMINUS -> tail preemitXApp format (new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_UMINUS.singleton)) (new Mpl.Run.Cons(new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_INFINITY.singleton), null))
+        | _ -> tail pe_return (new EfiSymbolicsParser.Literal(omaptok format literal.Field1))
+    | EfiSymbolicsParser.SLam(lambda_parameters, lambda_body) -> let captures : Mpl.ObjectArray = object_array([format,lambda_body]) in let preemit_function : Mpl.Object = _preemit28 in tail pe_bind (pe_map (preemit_function.Call_1(format)) lambda_parameters) (Mpl.Run.Function.closure $$4v2_8f441e432 captures 2)
+    | EfiSymbolicsParser.NLam(lambda_function, lambda_variables) -> try tail _preemit format (new EfiSymbolicsParser.SLam(lambda_variables, lambda_function.Call_1(lambda_variables))) catch Exception error -> tail pe_return (new EfiSymbolicsParser.NLam(lambda_function, lambda_variables))
+    | EfiSymbolicsParser.App application -> case application.Field1 of
+        EfiSymbolicsParser.NLam(lambda_function, lambda_variables) -> let argument_count = MplPrelude.values.length(application.Field2) in let variable_count = MplPrelude.values.length(lambda_variables) in if MplPrelude.values.==(variable_count, argument_count) != null then tail _preemit format (lambda_function.Call_1(application.Field2)) else if MplPrelude.values.>(variable_count, argument_count) != null then let remaining_variables = MplPrelude.values.drop(argument_count, lambda_variables) in tail _preemit format (new EfiSymbolicsParser.SLam(remaining_variables, lambda_function.Call_1(MplPrelude.values.++(application.Field2, remaining_variables)))) else tail Mpl.Run.AppException.Raise(EfiSymbolicsMacros.values.strcat_l(new Mpl.Run.Cons("too_many_arguments\t", new Mpl.Run.Cons((EfiSymbolicsMacros.values.int_to_str).Call_1(variable_count), new Mpl.Run.Cons("\t", new Mpl.Run.Cons((EfiSymbolicsMacros.values.int_to_str).Call_1(argument_count), null))))))
+        | EfiSymbolicsParser.Literal function_literal -> case function_literal.Field1 of
+            T_OP_ADD -> case application.Field2 of
+                Cons arguments -> case format of
+                    XML -> tail _preemit EfiSymbolicsLexer.XML.singleton (new EfiSymbolicsParser.App(arguments.Field1, arguments.Field2))
+                    | Axiom | MuPad | Mathcad -> let captures : Mpl.ObjectArray = object_array([format,application.Field2]) in tail pe_bind (_preemit format application.Field1) (Mpl.Run.Function.closure $$4v4_8f443c430 captures 2)
+                    | _ -> tail preemitXApp EfiSymbolicsLexer.RL.singleton application.Field1 application.Field2
+                | null -> case format of
+                    XML -> tail preemitXApp EfiSymbolicsLexer.XML.singleton application.Field1 application.Field2
+                    | Axiom | MuPad | Mathcad -> let captures : Mpl.ObjectArray = object_array([format,application.Field2]) in tail pe_bind (_preemit format application.Field1) (Mpl.Run.Function.closure $$4v4_8f443c430 captures 2)
+                    | _ -> tail preemitXApp EfiSymbolicsLexer.RL.singleton application.Field1 application.Field2
+                | _ -> case format of
+                XML -> tail preemitXApp EfiSymbolicsLexer.XML.singleton application.Field1 application.Field2
+                | Axiom | MuPad | Mathcad -> let captures : Mpl.ObjectArray = object_array([format,application.Field2]) in tail pe_bind (_preemit format application.Field1) (Mpl.Run.Function.closure $$4v4_8f443c430 captures 2)
+                | _ -> tail preemitXApp EfiSymbolicsLexer.RL.singleton application.Field1 application.Field2
+        | _ -> case format of
+            XML -> tail preemitXApp EfiSymbolicsLexer.XML.singleton application.Field1 application.Field2
+            | Axiom | MuPad | Mathcad -> let captures : Mpl.ObjectArray = object_array([format,application.Field2]) in tail pe_bind (_preemit format application.Field1) (Mpl.Run.Function.closure $$4v4_8f443c430 captures 2)
+            | _ -> tail preemitXApp EfiSymbolicsLexer.RL.singleton application.Field1 application.Field2
+    | _ -> let preemit_function : Mpl.Object = _preemit28 in if EfiSymbolicsParser.values.maps(expression) != null then tail pe_mapExpr (preemit_function.Call_1(format)) expression else tail pe_return expression
+$$4v2_8f441e4 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4v2_8f441e4 captures value = let saved_value : Mpl.Object = value in tail pe_bind (_preemit captures[0] captures[1]) (Mpl.Run.Function.closure $$4v3_8f442a431 saved_value 2)
+$$4v3_8f442a4 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4v3_8f442a4 variables body = tail pe_return (new EfiSymbolicsParser.SLam(variables, body))
+$$4v4_8f443c4 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4v4_8f443c4 captures value = let saved_value : Mpl.Object = value in tail pe_bind (pe_map ((_preemit28).Call_1(captures[0])) captures[1]) (Mpl.Run.Function.closure $$4v5_8f4448429 saved_value 2)
+$$4v5_8f44484 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4v5_8f44484 function arguments = tail pe_return (new EfiSymbolicsParser.App(function, arguments))
 eDoScopes transform = tail epusher (new OP_EM_DO_SCOPES(transform))
 eempty value = tail epusher (new OP_EM_RETURN(value))
 eDoSchema transform = tail epusher (new OP_EM_DO_SCHEMA(transform))

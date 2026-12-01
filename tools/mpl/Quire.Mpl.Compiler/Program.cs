@@ -841,6 +841,24 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
             il.MarkLabel(entry);
             MplCompilerContext.SharedTailCall = new(shared.Key, shared.Call, sharedLabel, returnSlot);
         }
+        var repeatedCaseTail = FindRepeatedCaseTailCall(body, methods);
+        if (repeatedCaseTail is { } sharedJoin)
+        {
+            var entry = il.DefineLabel();
+            var joinLabel = il.DefineLabel();
+            il.Emit(OpCodes.Br, entry);
+            il.MarkLabel(joinLabel);
+            var joinParameters = sharedJoin.Method.GetParameters();
+            var joinArguments = joinParameters.Select(parameter => il.DeclareLocal(parameter.ParameterType)).ToArray();
+            for (var index = joinArguments.Length - 1; index >= 0; index--)
+                il.Emit(OpCodes.Stloc, joinArguments[index]);
+            foreach (var joinArgument in joinArguments) il.Emit(OpCodes.Ldloc, joinArgument);
+            il.Emit(OpCodes.Tailcall);
+            il.Emit(sharedJoin.Method.IsStatic ? OpCodes.Call : OpCodes.Callvirt, sharedJoin.Method);
+            il.Emit(OpCodes.Ret);
+            il.MarkLabel(entry);
+            MplCompilerContext.SharedTailJoin = new(sharedJoin.Call, sharedJoin.Method, joinLabel, FallThrough: false);
+        }
         var shareNullExit = body is MplCaseTag outerCase && outerCase.Default is MplNull
             && outerCase.Arms.Any(arm => arm.Body is MplCaseTag { Default: MplNull });
         if (shareNullExit)
@@ -860,6 +878,7 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
             new Dictionary<string, Type>(StringComparer.Ordinal), install, function.Name, signature[^1]);
         MplCompilerContext.SharedNullReturn = null;
         MplCompilerContext.SharedTailCall = null;
+        MplCompilerContext.SharedTailJoin = null;
     }
     initializer ??= values.DefineConstructor(MethodAttributes.Public | MethodAttributes.Static,
         CallingConventions.Standard, Type.EmptyTypes);
@@ -2175,6 +2194,74 @@ static (string Key, MplCall Call)? FindRepeatedTailCall(MplExpr expression)
     var calls = TailCalls(expression).GroupBy(TailCallKey, StringComparer.Ordinal)
         .FirstOrDefault(group => group.Count() > 1);
     return calls is null ? null : (calls.Key, calls.First());
+}
+
+static (MplCall Call, MethodInfo Method)? FindRepeatedCaseTailCall(MplExpr expression,
+    Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods)
+{
+    var candidates = CaseTailCalls(expression).GroupBy(TailCallKey, StringComparer.Ordinal)
+        .Where(group => group.Count() > 1)
+        .Select(group => group.First())
+        .FirstOrDefault(call => call.Function is MplVariable function && methods.ContainsKey(function.Name));
+    if (candidates?.Function is not MplVariable target || !methods.TryGetValue(target.Name, out var method))
+        return null;
+    return (candidates, method);
+}
+
+static IEnumerable<MplCall> CaseTailCalls(MplExpr expression)
+{
+    switch (expression)
+    {
+        case MplTail { Expression: MplCall call }:
+            yield return call;
+            foreach (var nested in CaseTailCalls(call)) yield return nested;
+            break;
+        case MplLet let:
+            foreach (var nested in CaseTailCalls(let.Value)) yield return nested;
+            foreach (var nested in CaseTailCalls(let.Body)) yield return nested;
+            break;
+        case MplCaseTag tagged:
+            foreach (var arm in tagged.Arms)
+                foreach (var nested in CaseTailCalls(arm.Body)) yield return nested;
+            foreach (var nested in CaseTailCalls(tagged.Default)) yield return nested;
+            break;
+        case MplCaseType typed:
+            foreach (var nested in CaseTailCalls(typed.WhenType)) yield return nested;
+            foreach (var nested in CaseTailCalls(typed.WhenOther)) yield return nested;
+            break;
+        case MplCaseCons cons:
+            foreach (var nested in CaseTailCalls(cons.WhenCons)) yield return nested;
+            foreach (var nested in CaseTailCalls(cons.WhenEmpty)) yield return nested;
+            break;
+        case MplCaseNull nullable:
+            foreach (var nested in CaseTailCalls(nullable.WhenNull)) yield return nested;
+            foreach (var nested in CaseTailCalls(nullable.WhenOther)) yield return nested;
+            break;
+        case MplIfNull conditional:
+            foreach (var nested in CaseTailCalls(conditional.WhenNull)) yield return nested;
+            foreach (var nested in CaseTailCalls(conditional.WhenNonNull)) yield return nested;
+            break;
+        case MplIfTruthy conditional:
+            foreach (var nested in CaseTailCalls(conditional.WhenTrue)) yield return nested;
+            foreach (var nested in CaseTailCalls(conditional.WhenFalse)) yield return nested;
+            break;
+        case MplTryCatch caught:
+            foreach (var nested in CaseTailCalls(caught.Body)) yield return nested;
+            foreach (var nested in CaseTailCalls(caught.Handler)) yield return nested;
+            break;
+        case MplCall nestedCall:
+            foreach (var argument in nestedCall.Arguments)
+                foreach (var nested in CaseTailCalls(argument)) yield return nested;
+            break;
+        case MplArray array:
+            foreach (var item in array.Items)
+                foreach (var nested in CaseTailCalls(item)) yield return nested;
+            break;
+        case MplNew creation:
+            foreach (var argument in creation.Arguments)
+                foreach (var nested in CaseTailCalls(argument)) yield return nested;
+            break;
+    }
 }
 
 static IEnumerable<MplCall> TailCalls(MplExpr expression)
