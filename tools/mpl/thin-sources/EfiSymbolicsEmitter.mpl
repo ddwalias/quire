@@ -693,3 +693,28 @@ derivType derivation = if derivation == null then "ml:partDerivative" else "ml:d
 emit_sym expression = tail eBracketed (emitString "sym(") expression (emitString ")")
 eEndProc format = case format of Axiom | Mathcad | RL | XML -> match_failure | _ -> tail emitString "end_proc"
 to_format format token = case format of Axiom -> tail EfiSymbolicsMap.values.to_axiom(null, token) | Mathcad | RL | XML -> token | _ -> tail EfiSymbolicsMap.values.to_mupad(null, token)
+eBeginProc format arguments = tail eBracketed (emitString "proc") (emitParenthesized (emitExprsDelimited format arguments ",")) (eWhen EfiSymbolicsLexer.MuPad.singleton format (emitString " begin"))
+emit emitter state = let saved : Mpl.Object = emitter in let working = state in let run : Mpl.Object = saved in tail runEmitter (new EmitterState(run.Call_1(working.instructions), working.values, working.writer, working.indent_level, working.token_count, working.schema, working.scopes))
+emitAndGetState schema capacity emitter = tail emit emitter (new EmitterState(null, null, make_string_writer capacity, 0, 0, schema, null))
+emitAsXMLIdUnlabeled text = tail emitTaggedInl "ml:id" null (emitString text)
+emitGenericFunctionCall format function arguments = tail eTwo (emitExpr format function) (emitParenthesized (emitExprsDelimited format arguments ","))
+emitLocalFunctionDefHeader name bound = tail emitTagged "ml:function" null (eTwo (emitExpr EfiSymbolicsLexer.XML.singleton name) (emitTaggedBreaking "ml:boundVars" null (emitExpr EfiSymbolicsLexer.XML.singleton bound)))
+emitRangeAccum2 lambda lower upper = new Cons(emitXMLLam lambda, new Cons(emitXMLBounds lower upper, null))
+emitRangeAccumError lambda expression = new Cons(emitXMLLam lambda, new Cons(emitExpr EfiSymbolicsLexer.XML.singleton expression, null))
+emitXMLLimit attributes lambda expression = tail emitTagged "ml:apply" null (emitSequence EfiSymbolicsLexer.XML.singleton (new Cons(emitEmptyTag "ml:limit" attributes, new Cons(emitXMLLam lambda, new Cons(emitExpr EfiSymbolicsLexer.XML.singleton expression, null)))))
+check name ignored = tail EfiSymbolicsMacros.values.strcat_l (new Cons(name, new Cons(": passed.", null)))
+
+partition size list = case list of null -> null | _ -> let parts : Mpl.ObjectArray = MplPrelude.values.split_at(size, list) in new Cons(parts[0], partition size parts[1])
+emitToXML expression = if EfiSymbolicsMacros.values.using_labels_in_symbolics(0) != null then tail emitToXMLForPrimeTwo expression else tail emitToXMLForClassic expression
+ePushScope scopes = let saved : Mpl.Object = scopes in tail eBind (eDoScopes (Mpl.Run.Function.closure $$4t7_8ef04ac119 saved 2)) $$4t8_8ef056c120
+$$4t7_8ef04ac :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4t7_8ef04ac scope_list rest = new Cons(make_scope scope_list, rest)
+$$4t8_8ef056c :: Mpl.Object->Mpl.Object;
+$$4t8_8ef056c value = tail eempty null
+field $$4t7_8ef04ac119
+static $$4t7_8ef04ac119 : System.Delegate = delegate $$4t7_8ef04ac
+field $$4t8_8ef056c120
+static $$4t8_8ef056c120 : Mpl.Object = delegate $$4t8_8ef056c
+expand_labels labels expression = case labels of null -> expression | Cons pair -> case pair.Field2 of null -> tail expand_lab pair.Field1 (make_scope (new Cons(pair.Field1, null))) expression | _ -> expression
+map_spec predicate list = case list of Cons pair -> if appDepth predicate pair.Field1 != null then Mpl.Run.True.singleton else tail map_spec predicate pair.Field2 | null -> null
+emitAsId format text = case format of Axiom | MuPad | RL | Mathcad -> tail emitString text | _ -> if EfiSymbolicsLabels.values.labels_in_symbolics(null) != null then tail emitTaggedInl "ml:id" (new Cons(object_array(["labels", "*"]), null)) (emitString text) else tail emitAsXMLIdUnlabeled text
