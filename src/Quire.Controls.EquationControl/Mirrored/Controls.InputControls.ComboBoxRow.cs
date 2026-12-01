@@ -37,8 +37,8 @@ public abstract partial class ComboBoxRow
 
     public IEnumerable<ICellData> AllCells => _cells;
 
-    // Parked: Mathcad keeps the Skip result in a local (stloc.0; ldloc.0; ret) after the DevAssert guard. Release IL from Roslyn
-    // drops that pair in all three shapes tried: a named local returned directly, a nested block, and "return x = ...".
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the Skip result in a local (stloc.0; ldloc.0; ret) after the DevAssert guard. Roslyn Release drops that pair when the local is only returned; every shape that keeps the local adds IL (named local returned after an unrelated call, null check or ternary adds branches or calls, a for loop builds a list) or still drops it (nested block, return x = ...)")]
     protected IEnumerable<ICellData> AllButFirstCell => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public int CellCount => _cells.Count;

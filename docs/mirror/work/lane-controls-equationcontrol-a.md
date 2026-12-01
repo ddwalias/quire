@@ -170,3 +170,17 @@
 
 - `VisualMathRegionNode` generated stubs.
 - `EquationControl.cs` placeholders and `SpecTableControl` items (pre-existing non-exact members, not changed).
+
+## Batch 26: AllButFirstCell retried with four more shapes (parked), PlaceholderColorProperty checked
+
+- `PlaceholderColorProperty`: already a hand-written field in `Mirrored/Controls.Internal.VisualPlaceholderNode.cs` with no generated stub (batch 21). Nothing to change.
+- `ComboBoxRow.AllButFirstCell` (original: guard, then `_cells.Skip(1)` through `stloc.0; ldloc.0; ret`). Gate each, all FAIL:
+  - Shape 4 (named local assigned, unrelated `CellCount` read, then returned): extra `get_CellCount` call at #6, and the store/load pair is still dropped.
+  - Shape 5 (local null-checked, then returned): extra `brtrue.s`; Mathcad has no branch after the guard.
+  - Shape 6 (ternary `CellCount > 1 ? Skip(1) : Empty` assigned to the local): extra `get_CellCount` and branch at #5.
+  - Shape 7 (`for` loop building a `List<ICellData>`): different IL from #5.
+- Earlier shapes (batch 22): named local returned directly, nested block, `return x = ...`. All still drop the pair.
+- Parked with `[MirrorBlocked]` (reason names all seven shapes).
+- Release IL: PASS, 5185 checked, 5185 exact, 0 failures. Unfinished: 80 (55 generated stub, 25 unchanged and never matched, 7 no Quire pair).
+- Remaining open groups for the next pass: the 25 unchanged-unmatched members (EquationControl overrides, SpecTableControl constructors and EndInit, EquationControlChildCalculatable), and the 55 generated stubs (EditableComboBoxVisualTable, VisualMatrixNode, RubberBandHighlighter, the three InputControlEngine* classes, the layout managers' FindClosestChild, HorizontalFence, MatrixResizeAdorner). `Fence.CalculateGlyphGap` remains parked for its URI literal.
+- `tools/worker-kit/openstubs.py` reads `Generated/Mirror/*.g.cs`, which this project does not have, so it lists only `ComboBoxRow`. Use the gate's `unfinished` count and skipped list instead.
