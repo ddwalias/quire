@@ -5254,8 +5254,63 @@ public bool CanImportData()
         return false;
     }
 
-[global::Quire.Mirror.MirrorStub]
-public bool HandleRequestBringIntoView(DependencyObject intoViewObject, Rect bringIntoViewRect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+public bool HandleRequestBringIntoView(DependencyObject intoViewObject, Rect bringIntoViewRect)
+{
+    IWhiteboardItem whiteboardItem = intoViewObject?.TryFindAncestorIncludingSelf<IWhiteboardItem>();
+    if (whiteboardItem == null)
+    {
+        return false;
+    }
+    if (ItemManager.IsSuppressBringIntoView(whiteboardItem))
+    {
+        return true;
+    }
+    IWhiteboardItem topWhiteboardItem = VisualHelper.FindTopWhiteboardItemAncestorIncludingSelf(whiteboardItem as DependencyObject);
+    if (ItemManager.IsSuppressBringIntoView(topWhiteboardItem))
+    {
+        return true;
+    }
+    if (ItemManager.SmartDescendantsSatisfyingCondition(whiteboardItem, new Predicate<IWhiteboardItem>(IsSuppressBringIntoViewAndNotIsResizing)).FirstOrDefault() != null)
+    {
+        return true;
+    }
+    if (DebugTools.IsDebug && topWhiteboardItem is EquationControl equationControl && !equationControl.IsScriptableControl)
+    {
+        DebugTools.DevAssert(!WpfUtils.AtLeastOneChildSatisfyPassedCondition(topWhiteboardItem as DependencyObject, new Predicate<IWhiteboardItem>(IsSuppressBringIntoViewAndNotIsResizing), out IWhiteboardItem satisfiesCondition), satisfiesCondition?.GetType().Name);
+    }
+    Rect transformedRect = bringIntoViewRect;
+    if (whiteboardItem != intoViewObject)
+    {
+        if (transformedRect.IsEmpty)
+        {
+            transformedRect = new Rect(ItemManager.GetRenderSize(intoViewObject));
+        }
+        transformedRect = ItemManager.TransformBoundsToAncestor(intoViewObject, whiteboardItem, transformedRect);
+    }
+    IWhiteboardItem resizingItem = ItemManager.SmartDescendantsSatisfyingCondition(whiteboardItem, ItemManager.IsResizingItem).FirstOrDefault();
+    if (resizingItem == null)
+    {
+        _pageManager.ActivateWorksheetItemPartForcingSplitIfNeeded(topWhiteboardItem, whiteboardItem, transformedRect, replaceOnly: true);
+        if (topWhiteboardItem == ActiveItem)
+        {
+            SetActivePage(topWhiteboardItem);
+        }
+    }
+    else if (DebugTools.IsDebug)
+    {
+        DebugTools.DevAssert(WpfUtils.AtLeastOneChildSatisfyPassedCondition(topWhiteboardItem as DependencyObject, (Predicate<IWhiteboardItem>)ItemManager.IsResizingItem, out IWhiteboardItem resizingDescendant) && resizingItem == resizingDescendant, null);
+    }
+    return false;
+
+    static bool IsSuppressBringIntoViewAndNotIsResizing(IWhiteboardItem item)
+    {
+        if (ItemManager.IsSuppressBringIntoView(item))
+        {
+            return !ItemManager.IsResizingItem(item);
+        }
+        return false;
+    }
+}
 
 public IDictionary<IdLabels, ExtendedFont> GetDefaultLabeledIdFormat()
     {
