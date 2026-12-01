@@ -58,6 +58,11 @@
 - Release IL: PASS, 5161 checked, 5161 exact, 0 failures. Unfinished: 97.
 - Still open: `AutomateKeypress`, the two constructors (placeholders), the three parked members, and the EquationControl placeholders.
 
+## Batch 11: VisualMathRegionNode.SetError(IEngineError, IList)
+
+- Exact now, first attempt. The body is the early `RemoveError` return, the `elements` list filled in a `foreach` with an `as UIElement` and `AssertNotNull`, then the `ErrorHighlighter` initializer, `message` with the `GetErrorDisplayText` and `ScriptingError` overrides, and the `ErrorMessage` early return.
+- Release IL: PASS, 5164 checked, 5164 exact, 0 failures. Unfinished: 94.
+
 ## Batch 10: VisualMathRegionNode.HandleLostFocus
 
 - Exact now. The condition is `if (!IsLogicalFocusWithin) { if (e.Handled && AssertNotNull(...).Passed) { _ = BlockFocus; return; } return; }`, then `if (canBlockFocus != null && IsAdornerFocused) return;`, then `if (!IsKeyboardFocusWithin && !Activating) { ... }`. The two returns in the first block keep Release IL's two `ret`s; the `!a && !b` form gives the shared-exit branch layout.

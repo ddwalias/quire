@@ -1578,9 +1578,46 @@ internal partial class VisualMathRegionNode
 
     internal IList<ValueTuple<RubberBandHighlighter, NodeMessageAdorner>> WarningTuples { get; set; }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("branch layout at the ErrorMessage check differs (brfalse sense, one instruction fewer before it)")]
-    public void SetError(IEngineError error, IList<IVisualMathNode> nodes) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetError(IEngineError error, IList<IVisualMathNode> nodes)
+    {
+        if (error == null || string.IsNullOrEmpty(error.ErrorCode))
+        {
+            RemoveError();
+            return;
+        }
+        List<UIElement> elements = new List<UIElement>();
+        if (DebugTools.DevAssert(nodes.IsNotEmpty(), null).Passed)
+        {
+            foreach (IVisualMathNode node in nodes)
+            {
+                UIElement element = node as UIElement;
+                if (DebugTools.AssertNotNull(element, null).Passed)
+                {
+                    elements.Add(element);
+                }
+            }
+        }
+        ErrorHighlighter = new RubberBandHighlighter(RootNode as UIElement, elements)
+        {
+            Color = Colors.Transparent,
+            CornerStyle = HighlightCornerStyle.RoundedWithBorder,
+        };
+        string message = error.ErrorCode;
+        EngineError engineError = error as EngineError;
+        if (engineError != null && GetErrorDisplayText != null)
+        {
+            message = GetErrorDisplayText.Invoke(engineError);
+        }
+        if (error is ScriptingError)
+        {
+            message = error.ResourceString;
+        }
+        if (ErrorMessage != null && message.Equals(ErrorMessage.Message))
+        {
+            return;
+        }
+        ErrorMessage = new NodeMessageAdorner(this, message, NodeMessageAdornerType.Error);
+    }
 
     public void RemoveError()
     {
