@@ -1570,6 +1570,18 @@ static void EmitReturningExpression(MplExpr expression,
             }
             else EmitTailValue(conditional.WhenNonNull, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             return;
+        case MplIfNullExpr conditional:
+        {
+            var alternate = il.DefineLabel();
+            EmitValue(conditional.Value, il, locals, arguments, methods, typeAliases, install);
+            il.Emit(conditional.NonNullFirst ? OpCodes.Brfalse : OpCodes.Brtrue, alternate);
+            EmitReturningExpression(conditional.WhenNonNull, il, locals, arguments, methods,
+                typeAliases, install, methodName, returnType);
+            il.MarkLabel(alternate);
+            EmitReturningExpression(conditional.WhenNull, il, locals, arguments, methods,
+                typeAliases, install, methodName, returnType);
+            return;
+        }
         case MplIfTruthy conditional:
         {
             if (conditional.WhenFalse is MplNull)
