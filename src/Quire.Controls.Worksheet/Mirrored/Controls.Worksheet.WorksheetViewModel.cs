@@ -4624,21 +4624,21 @@ private global::Quire.Controls.Core.IWhiteboardItem FindNextItemForTabNavigation
         }
         else
         {
-            int num = list.IndexOf(ActiveItem);
-            if (num != -1)
+            int activeIndex = list.IndexOf(ActiveItem);
+            if (activeIndex != -1)
             {
                 switch (direction)
                 {
                     case FocusNavigationDirection.Next:
                         if (ActiveItem != list.Last())
                         {
-                            return list[num + 1];
+                            return list[activeIndex + 1];
                         }
                         return list.First();
                     case FocusNavigationDirection.Previous:
                         if (ActiveItem != list.First())
                         {
-                            return list[num - 1];
+                            return list[activeIndex - 1];
                         }
                         return list.Last();
                     default:
@@ -5456,10 +5456,10 @@ public IDictionary<IdLabels, ExtendedFont> GetDefaultLabeledIdFormat()
 
 private IEnumerable<IFindRestrictor> GetSearchableRegions(IWhiteboardItem fromElement, IWhiteboardItem toElement)
     {
-        int num = ((fromElement == null) ? 0 : WorksheetItems.IndexOf(fromElement));
-        int num2 = ((toElement == null) ? WorksheetItems.Count : (WorksheetItems.IndexOf(toElement) + 1));
-        DebugTools.DevAssert(-1 != num && -1 != num2 && num <= num2, null);
-        return from restrictor in WorksheetItems.Skip(num).Take(num2 - num).Select(WhiteboardItemSearchRestrictor.TryCreateFindRestrictor)
+        int startIndex = ((fromElement == null) ? 0 : WorksheetItems.IndexOf(fromElement));
+        int endIndex = ((toElement == null) ? WorksheetItems.Count : (WorksheetItems.IndexOf(toElement) + 1));
+        DebugTools.DevAssert(-1 != startIndex && -1 != endIndex && startIndex <= endIndex, null);
+        return from restrictor in WorksheetItems.Skip(startIndex).Take(endIndex - startIndex).Select(WhiteboardItemSearchRestrictor.TryCreateFindRestrictor)
             where restrictor != null
             select restrictor;
     }
