@@ -149,7 +149,9 @@ Batch 70, landed as `c5d7f591f`: `_stat64` file metadata accessors, `btkMTSessio
 
 Batch 71, landed as `3fd7343cc`: `btkOPipeStream::GetOHandle`, `btkOStream::GetOStreamBuf`, and three condition/thread field wrappers (5 exports). The native gate checked 468 functions with no failures or unverified targets.
 
-Batch 72 prepared: `dsXArray<trap>::GetDataPtr` and the `std::basic_string<char>::size` specialization (2 exports). The native gate checked 470 functions with no failures or unverified targets; pending lane merge.
+Batch 72, landed as `5071cdae8`: `dsXArray<trap>::GetDataPtr` and the `std::basic_string<char>::size` specialization (2 exports). The native gate checked 470 functions with no failures or unverified targets.
+
+Batch 73 prepared: `std::vector<btkImplLogger*>::_Unchecked_end` (1 export). The native gate checked 471 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -158,4 +160,6 @@ Batch 72 prepared: `dsXArray<trap>::GetDataPtr` and the `std::basic_string<char>
 - `btkTimeval::operator>` for timeval/timeval and timeval/int remain unimplemented after verifying the original 16-byte and 12-byte bodies. Short-circuit and equality-first source forms emit longer branch sequences; revisit with a source shape that preserves the original compare flags.
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
 - `btkFSEntryInfo::IsDirectory` and `IsFile` are omitted after checking the original bodies (28 and 15 bytes): idiomatic field predicates compiled to 24 and 18 bytes; explicit branches plus a volatile field compiled to 24 and 14 bytes. Revisit with a source form that matches the original branch layout and byte-sized bool load.
-- `BtkSubXConv::MapRC` and the other 7,154 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- The `std::basic_istream<char>::sentry` and `std::basic_ostream<char>::sentry` bool conversions are omitted after checking their 5-byte original bodies; explicit member instantiation does not emit an out-of-line symbol, so the `.def` export fails to link.
+- `std::_Deque_val<std::_Deque_simple_types<btkFSPath>>::_Map_distance` is omitted after checking its 5-byte original body; MSVC 14.51's deque instantiation emits a different owning class symbol, leaving the original export unresolved.
+- `BtkSubXConv::MapRC` and the other 7,153 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

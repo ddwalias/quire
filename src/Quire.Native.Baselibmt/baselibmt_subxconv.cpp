@@ -1,6 +1,7 @@
 #include <streambuf>
 #include <memory>
 #include <string>
+#include <vector>
 #define _CRT_SECURE_NO_WARNINGS
 #include <sys/timeb.h>
 
@@ -450,6 +451,8 @@ private:
 };
 
 class btkImplLogger { public: struct LogOp; };
+
+template std::vector<btkImplLogger*>::pointer std::vector<btkImplLogger*>::_Unchecked_end() noexcept;
 
 template<class T, class ArrayImpl, class IterImpl>
 class btkXArrayBase {
