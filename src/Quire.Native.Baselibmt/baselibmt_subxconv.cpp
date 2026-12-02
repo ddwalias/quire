@@ -145,6 +145,17 @@ private:
     __int64 value;
 };
 
+class btkTimeval {
+public:
+    btkTimeval(const btkTimeval& other) {
+        *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(&other);
+    }
+    long sec() const;
+private:
+    long seconds;
+    int reserved;
+};
+
 struct sockaddr_in6;
 
 class btkIPAddressFactory {
@@ -819,13 +830,6 @@ private:
     unsigned __int64 size;
 };
 
-class btkTimeval {
-public:
-    long sec() const;
-private:
-    long seconds;
-};
-
 class btkEvent {
 public:
     virtual void* GetInfo();
@@ -873,9 +877,14 @@ class btkICLStream {
 public:
     virtual bool OnWaitTick();
     xstreambuf* GetIXStreamBuf();
+    virtual btkTimeval GetITimeout();
+    void SetWaitTick(btkTimeval);
 private:
     char reserved[8];
     xstreambuf* streamBuf;
+    btkTimeval iTimeout;
+    char reserved1[4];
+    btkTimeval waitTick;
 };
 
 class btkMPHeaders {
@@ -1059,6 +1068,11 @@ private:
     virtual ServerLoopAction PreprocessRequest(btkSocketStream*);
 public:
     virtual bool OnInit();
+    btkTimeval GetTimeSlice() const;
+    void SetTimeSlice(btkTimeval);
+private:
+    char reserved[128];
+    btkTimeval timeSlice;
 };
 
 class btkNetBaseConnectionEvent {
@@ -1537,6 +1551,10 @@ bool btkNMSPingProcessor::OnWait(int) { return true; }
 void btkNMSPingProcessor::SetOnWaitCount(int value) { onWaitCount = value; }
 void btkNMSServerProxy::UsePortN(unsigned int value) { port = value; }
 bool btkICLStream::OnWaitTick() { return true; }
+btkTimeval btkICLStream::GetITimeout() { return iTimeout; }
+void btkICLStream::SetWaitTick(btkTimeval value) { waitTick = value; }
+void btkNetBaseServer::SetTimeSlice(btkTimeval value) { timeSlice = value; }
+btkTimeval btkNetBaseServer::GetTimeSlice() const { return timeSlice; }
 
 unsigned int btkMPHeaders::GetNHeaders() const { return count; }
 unsigned int btkNMSRecord::GetNumFields() const { return count; }
