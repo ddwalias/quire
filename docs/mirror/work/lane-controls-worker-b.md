@@ -247,3 +247,10 @@
 - Exact: `GraphSizeChanged` (the early return on a zero previous size; the `else if` on the change test, which holds the target computation; the `_plotSizeChanging` branch falls to the final `GraphSize` store), `OnLayoutUpdated` (positive `!_referenceSizeForPostUnfixate.IsEmpty` block; Mathcad branches to one shared return, so an early return there does not match).
 - Parked: `CompareXmls`. The body matches up to the numeric tail. Mathcad keeps the first `CompareDouble` argument on the stack and stores the second in a local (`stloc.s 8`, `ldloc.s 8`); C# assignment-as-argument compiles to `dup`, and a declared local evaluates `ToDouble(node2)` before `ToDouble(node1)`. The missing-attribute check needed `continue` (the call follows the non-null branch).
 - Release IL: Quire.Controls.Plots PASS (4910 checked, 0 failures) (`.mirror-cache/release-il-dc9ddf8e7293/release-il.json`) on the tree with this batch and the parked members.
+
+## Batch 32 — InitializeResizeEventsAfterLoading exact; closure ordinal fixed
+
+- Exact: `InitializeResizeEventsAfterLoading`. Its closure was `b__110_0` against Mathcad `b__109_0`: Roslyn counts the nested `NumberOfPointsAction` enum as a member, so it moved from the top of the class to just before `SwitchExpressionsVisibility`, where Mathcad's count places it. `PlotGraphSize` is back after `SelectAllTraces` (Mathcad order). Both size checks use the goto shape: each branch re-reads `PlotGraphSize` into the same local before the height test, as Release IL does.
+- Ordinal rule (probed with the same compiler): fields (consts included), property symbols, methods and accessors, explicit constructors and nested types count in source order; a closure's ordinal is the count before its containing method.
+- Release IL: Quire.Controls.Plots PASS (4912 checked, 0 failures) (`.mirror-cache/release-il-0f165c0e16cb/release-il.json`). `BuildLabelsList` now compiles to `b__114_0`, matching Mathcad, so its earlier off-by-one is gone.
+- Parked members unchanged: PlotControlLoaded, KeepGraphMinSize, HideFromCalculationContext setter, CompareXmls, and the other parks listed in batches 28-31.

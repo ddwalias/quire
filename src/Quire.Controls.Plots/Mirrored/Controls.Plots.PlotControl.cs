@@ -36,14 +36,6 @@ namespace Quire.Controls.Plots;
 
 public partial class PlotControl
 {
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.PlotControl+NumberOfPointsAction, Ptc.Controls.Plots")]
-        public enum NumberOfPointsAction
-        {
-            Increase = 0,
-            Decrease = 1,
-            Set = 2,
-        }
-
     public global::Quire.Controls.Plots.PlotTitle PlotTitle => _plotTitle;
 
     internal global::System.Windows.Visibility ResultEquationsVisibility => _resultEquations.Visibility;
@@ -437,8 +429,68 @@ public partial class PlotControl
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: body matches except the closure in the attach-on-template lambda: Quire emits <InitializeResizeEventsAfterLoading>b__110_0, Mathcad b__109_0. The member is one later in Quire's declaration order (PlotGraphSize and IsResizing are placed after SelectAllTraces, while Mathcad declares PlotGraphSize earlier); layout ordering is for the maintainer. See docs/mirror/work/lane-controls-worker-b.md")]
-    private void InitializeResizeEventsAfterLoading() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void InitializeResizeEventsAfterLoading()
+    {
+        if (_graphPlaceholder != null)
+        {
+            _graphPlaceholder.SizeChanged += GraphSizeChanged;
+        }
+        else
+        {
+            DebugTools.DevAssert(false, null);
+            _attachGraphSizeChangedOnApplyTemplate = () =>
+            {
+                _graphPlaceholder.SizeChanged += GraphSizeChanged;
+            };
+        }
+        SizeChanged += PlotControlSizeChanged;
+        LayoutUpdated += OnLayoutUpdated;
+        _rangeEquations.SizeChanged += XEquationsSizeChanged;
+        _resultEquations.SizeChanged += YEquationsSizeChanged;
+        if (_plotLegend != null)
+        {
+            _plotLegend.SizeChanged += PlotLegendSizeChanged;
+        }
+        _resizeEventsInitialized = true;
+        double eps = 1E-05;
+        Size plotGraphSize = PlotGraphSize;
+        if (plotGraphSize.IsEmpty)
+        {
+            _model.GraphSize = new Size(Graph.ActualWidth, Graph.ActualHeight);
+        }
+        else if (!SerializationHelperUtils.IsConvertedFromMathcad14(this))
+        {
+            plotGraphSize = PlotGraphSize;
+            if (plotGraphSize.Width.IsEqualTo(Graph.ActualWidth, eps))
+            {
+                plotGraphSize = PlotGraphSize;
+                if (plotGraphSize.Height.IsEqualTo(Graph.ActualHeight, eps))
+                {
+                    goto graphSizeMatches; // Release IL re-reads PlotGraphSize into the same local and skips the reset
+                }
+            }
+            _model.GraphSize = new Size(Graph.ActualWidth, Graph.ActualHeight);
+        graphSizeMatches:;
+        }
+        else
+        {
+            plotGraphSize = PlotGraphSize;
+            if (plotGraphSize.Width.IsEqualTo(0.0, eps))
+            {
+                goto plotSizeIsZero; // Release IL re-reads PlotGraphSize between the two tests
+            }
+            plotGraphSize = PlotGraphSize;
+            if (!plotGraphSize.Height.IsEqualTo(0.0, eps))
+            {
+                goto plotSizeChecked; // Release IL: a non-zero height skips the assertion
+            }
+        plotSizeIsZero: // Release IL: the zero-width test jumps into the assertion
+            DebugTools.FailAssertionDoNotThrow("plot changes its size during creation");
+            _model.GraphSize = new Size(Graph.ActualWidth, Graph.ActualHeight);
+        plotSizeChecked:; // end of the zero-size check
+        }
+        PostInitializeResizeEventsAfterLoading();
+    }
 
     protected virtual void PostInitializeResizeEventsAfterLoading() {
 		_rangeAxis.SetLegendWidthWhenLayoutReady();
@@ -558,6 +610,15 @@ public partial class PlotControl
     public static readonly global::System.Windows.DependencyProperty IsInPrintingProperty;
 
     public static readonly global::System.Windows.DependencyProperty IsDropTargetProperty;
+
+    // Nested types take a member ordinal; this position matches the ordinals of the closures after it.
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.PlotControl+NumberOfPointsAction, Ptc.Controls.Plots")]
+    public enum NumberOfPointsAction
+    {
+        Increase = 0,
+        Decrease = 1,
+        Set = 2,
+    }
 
     private void SwitchExpressionsVisibility(global::System.Windows.Visibility visibility)
     {
