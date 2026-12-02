@@ -2,136 +2,8 @@
 ; MSVC emits pointer tail calls as mov/jmp reg, but the original encodes them as REX.W jmp [slot]
 ; (48 FF 25 disp32); db 48h reproduces that encoding, which no C or C++ source gives (D10/D20 native rule).
 
-EXTERN mem_target_01ACC0:PROC
-EXTERN mem_target_01AE00:PROC
-EXTERN mem_target_01B780:PROC
-EXTERN mem_target_01BBA0:PROC
-EXTERN mem_target_01C090:PROC
-EXTERN mem_target_029770:PROC
-EXTERN mem_target_0297D0:PROC
-EXTERN mem_target_029890:PROC
-EXTERN mem_target_0298C0:PROC
-EXTERN mem_target_029900:PROC
-EXTERN mem_target_029A10:PROC
-EXTERN mem_target_029A40:PROC
-EXTERN mem_target_029A70:PROC
-EXTERN mem_target_029AA0:PROC
-EXTERN mem_target_029AD0:PROC
-EXTERN mem_target_029B00:PROC
-EXTERN mem_target_029B30:PROC
-EXTERN mem_target_029B60:PROC
-EXTERN mem_target_029B90:PROC
-EXTERN mem_target_029BC0:PROC
-EXTERN mem_target_029BF0:PROC
-EXTERN mem_target_029C20:PROC
-EXTERN mem_target_029C50:PROC
-EXTERN mem_target_029C80:PROC
-EXTERN mem_target_029CE0:PROC
-EXTERN mem_target_029D30:PROC
-EXTERN mem_target_029D60:PROC
-EXTERN mem_target_029D90:PROC
-EXTERN mem_target_029DC0:PROC
-EXTERN mem_target_029E10:PROC
-EXTERN mem_target_029E40:PROC
-EXTERN mem_target_029E80:PROC
-EXTERN mem_target_029EB0:PROC
-EXTERN mem_target_029EF0:PROC
-EXTERN mem_target_029F30:PROC
-EXTERN mem_target_029F80:PROC
-EXTERN mem_target_029FC0:PROC
-EXTERN mem_target_02A380:PROC
-EXTERN mem_target_02A3B0:PROC
-EXTERN mem_target_02A3F0:PROC
-EXTERN mem_target_02A420:PROC
-EXTERN mem_target_02A4A0:PROC
-EXTERN mem_target_02A560:PROC
-EXTERN mem_target_02A600:PROC
-EXTERN mem_target_02A630:PROC
-EXTERN mem_target_02A670:PROC
-EXTERN mem_target_02A6A0:PROC
-EXTERN mem_target_02A6E0:PROC
-EXTERN mem_target_02A710:PROC
-EXTERN mem_target_02A7B0:PROC
-EXTERN mem_target_02A800:PROC
-EXTERN mem_target_02A850:PROC
-EXTERN mem_target_02A890:PROC
-EXTERN mem_target_02A8C0:PROC
-EXTERN mem_target_02A950:PROC
-EXTERN mem_target_02A9A0:PROC
-EXTERN mem_target_02AA60:PROC
-EXTERN mem_target_02AAB0:PROC
-EXTERN mem_target_02AB00:PROC
-EXTERN mem_target_02AB40:PROC
-EXTERN mem_target_02AB80:PROC
-EXTERN mem_target_02ABB0:PROC
-EXTERN mem_target_02ABE0:PROC
-EXTERN mem_target_02AE20:PROC
-EXTERN mem_target_02AE50:PROC
 EXTERN mem_hook_B3B0:PROC
 
-EXTERN mem_target_01AD00:PROC
-EXTERN mem_target_01ADD0:PROC
-EXTERN mem_target_01AE40:PROC
-EXTERN mem_target_01AEB0:PROC
-EXTERN mem_target_01AEE0:PROC
-EXTERN mem_target_01AFB0:PROC
-EXTERN mem_target_01B030:PROC
-EXTERN mem_target_01B380:PROC
-EXTERN mem_target_01B470:PROC
-EXTERN mem_target_01B500:PROC
-EXTERN mem_target_01B950:PROC
-EXTERN mem_target_01B9A0:PROC
-EXTERN mem_target_01B9F0:PROC
-EXTERN mem_target_01BA20:PROC
-EXTERN mem_target_01BAF0:PROC
-EXTERN mem_target_01BB30:PROC
-EXTERN mem_target_01BBD0:PROC
-EXTERN mem_target_01BC20:PROC
-EXTERN mem_target_01BDD0:PROC
-EXTERN mem_target_01BEA0:PROC
-EXTERN mem_target_01BED0:PROC
-EXTERN mem_target_01BF00:PROC
-EXTERN mem_target_01BF30:PROC
-EXTERN mem_target_01BF70:PROC
-EXTERN mem_target_01BFB0:PROC
-EXTERN mem_target_01BFF0:PROC
-EXTERN mem_target_01C020:PROC
-EXTERN mem_target_01C050:PROC
-EXTERN mem_target_01C0E0:PROC
-EXTERN mem_target_01C130:PROC
-EXTERN mem_target_01C170:PROC
-EXTERN mem_target_01C1B0:PROC
-EXTERN mem_target_028F30:PROC
-EXTERN mem_target_028F70:PROC
-EXTERN mem_target_028FC0:PROC
-EXTERN mem_target_028FF0:PROC
-EXTERN mem_target_029030:PROC
-EXTERN mem_target_029080:PROC
-EXTERN mem_target_0290F0:PROC
-EXTERN mem_target_029130:PROC
-EXTERN mem_target_029160:PROC
-EXTERN mem_target_029190:PROC
-EXTERN mem_target_0291C0:PROC
-EXTERN mem_target_029230:PROC
-EXTERN mem_target_029280:PROC
-EXTERN mem_target_0292D0:PROC
-EXTERN mem_target_029320:PROC
-EXTERN mem_target_029350:PROC
-EXTERN mem_target_029390:PROC
-EXTERN mem_target_0293D0:PROC
-EXTERN mem_target_029420:PROC
-EXTERN mem_target_029450:PROC
-EXTERN mem_target_0294A0:PROC
-EXTERN mem_target_0294D0:PROC
-EXTERN mem_target_029520:PROC
-EXTERN mem_target_029570:PROC
-EXTERN mem_target_0295B0:PROC
-EXTERN mem_target_02A470:PROC
-EXTERN mem_target_02A4E0:PROC
-EXTERN mem_target_02A520:PROC
-EXTERN mem_target_02A590:PROC
-EXTERN mem_target_02A9E0:PROC
-EXTERN mem_target_02AA20:PROC
 
 EXTERN mem_target_001B40:PROC
 EXTERN mem_target_001B90:PROC
@@ -139,34 +11,6 @@ EXTERN mem_target_001BF0:PROC
 EXTERN mem_target_001C40:PROC
 EXTERN mem_target_001C90:PROC
 EXTERN mem_target_001CF0:PROC
-EXTERN mem_target_01AF70:PROC
-EXTERN mem_target_01B000:PROC
-EXTERN mem_target_01B070:PROC
-EXTERN mem_target_01B0B0:PROC
-EXTERN mem_target_01B120:PROC
-EXTERN mem_target_01B1B0:PROC
-EXTERN mem_target_01B1E0:PROC
-EXTERN mem_target_01B210:PROC
-EXTERN mem_target_01B260:PROC
-EXTERN mem_target_01B2B0:PROC
-EXTERN mem_target_01B2F0:PROC
-EXTERN mem_target_01B350:PROC
-EXTERN mem_target_01B3D0:PROC
-EXTERN mem_target_01B420:PROC
-EXTERN mem_target_01B4C0:PROC
-EXTERN mem_target_01B550:PROC
-EXTERN mem_target_01B5A0:PROC
-EXTERN mem_target_01B5E0:PROC
-EXTERN mem_target_01B620:PROC
-EXTERN mem_target_01B670:PROC
-EXTERN mem_target_01B6B0:PROC
-EXTERN mem_target_01B700:PROC
-EXTERN mem_target_01B740:PROC
-EXTERN mem_target_01B870:PROC
-EXTERN mem_target_01B8A0:PROC
-EXTERN mem_target_029650:PROC
-EXTERN mem_target_0296C0:PROC
-EXTERN mem_target_0297A0:PROC
 
 .code
 ; Hooked allocator wrappers use the original call followed by an indirect tail jump (D10/D20).
@@ -3643,6 +3487,3861 @@ zone_update_thread PROC
     DB 48h
     jmp QWORD PTR [mem_slot_05E418]
 zone_update_thread ENDP
+
+
+; Reproduced internal allocator forwarding bodies preserve arguments across the shared hook.
+PUBLIC mem_target_01ACC0
+mem_target_01ACC0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E238]
+mem_target_01ACC0 ENDP
+
+PUBLIC mem_target_01AE00
+mem_target_01AE00 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E270]
+mem_target_01AE00 ENDP
+
+PUBLIC mem_target_01B780
+mem_target_01B780 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3D0]
+mem_target_01B780 ENDP
+
+PUBLIC mem_target_01BBA0
+mem_target_01BBA0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov edi, ecx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov ecx, edi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E4A0]
+mem_target_01BBA0 ENDP
+
+PUBLIC mem_target_01C090
+mem_target_01C090 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E588]
+mem_target_01C090 ENDP
+
+PUBLIC mem_target_029770
+mem_target_029770 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9F8]
+mem_target_029770 ENDP
+
+PUBLIC mem_target_0297D0
+mem_target_0297D0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9F0]
+mem_target_0297D0 ENDP
+
+PUBLIC mem_target_029890
+mem_target_029890 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA10]
+mem_target_029890 ENDP
+
+PUBLIC mem_target_0298C0
+mem_target_0298C0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov esi, ecx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov ecx, esi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E980]
+mem_target_0298C0 ENDP
+
+PUBLIC mem_target_029900
+mem_target_029900 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9E8]
+mem_target_029900 ENDP
+
+PUBLIC mem_target_029A10
+mem_target_029A10 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA30]
+mem_target_029A10 ENDP
+
+PUBLIC mem_target_029A40
+mem_target_029A40 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E998]
+mem_target_029A40 ENDP
+
+PUBLIC mem_target_029A70
+mem_target_029A70 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9A0]
+mem_target_029A70 ENDP
+
+PUBLIC mem_target_029AA0
+mem_target_029AA0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9A8]
+mem_target_029AA0 ENDP
+
+PUBLIC mem_target_029AD0
+mem_target_029AD0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9B0]
+mem_target_029AD0 ENDP
+
+PUBLIC mem_target_029B00
+mem_target_029B00 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9B8]
+mem_target_029B00 ENDP
+
+PUBLIC mem_target_029B30
+mem_target_029B30 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9C0]
+mem_target_029B30 ENDP
+
+PUBLIC mem_target_029B60
+mem_target_029B60 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA50]
+mem_target_029B60 ENDP
+
+PUBLIC mem_target_029B90
+mem_target_029B90 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9C8]
+mem_target_029B90 ENDP
+
+PUBLIC mem_target_029BC0
+mem_target_029BC0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9D0]
+mem_target_029BC0 ENDP
+
+PUBLIC mem_target_029BF0
+mem_target_029BF0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9D8]
+mem_target_029BF0 ENDP
+
+PUBLIC mem_target_029C20
+mem_target_029C20 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E9E0]
+mem_target_029C20 ENDP
+
+PUBLIC mem_target_029C50
+mem_target_029C50 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E838]
+mem_target_029C50 ENDP
+
+PUBLIC mem_target_029C80
+mem_target_029C80 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E840]
+mem_target_029C80 ENDP
+
+PUBLIC mem_target_029CE0
+mem_target_029CE0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E8C0]
+mem_target_029CE0 ENDP
+
+PUBLIC mem_target_029D30
+mem_target_029D30 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E8D0]
+mem_target_029D30 ENDP
+
+PUBLIC mem_target_029D60
+mem_target_029D60 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E8D8]
+mem_target_029D60 ENDP
+
+PUBLIC mem_target_029D90
+mem_target_029D90 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E8E0]
+mem_target_029D90 ENDP
+
+PUBLIC mem_target_029DC0
+mem_target_029DC0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E8E8]
+mem_target_029DC0 ENDP
+
+PUBLIC mem_target_029E10
+mem_target_029E10 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E940]
+mem_target_029E10 ENDP
+
+PUBLIC mem_target_029E40
+mem_target_029E40 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E950]
+mem_target_029E40 ENDP
+
+PUBLIC mem_target_029E80
+mem_target_029E80 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E948]
+mem_target_029E80 ENDP
+
+PUBLIC mem_target_029EB0
+mem_target_029EB0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E970]
+mem_target_029EB0 ENDP
+
+PUBLIC mem_target_029EF0
+mem_target_029EF0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov esi, ecx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov ecx, esi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E958]
+mem_target_029EF0 ENDP
+
+PUBLIC mem_target_029F30
+mem_target_029F30 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov ebp, ecx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov ecx, ebp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E968]
+mem_target_029F30 ENDP
+
+PUBLIC mem_target_029F80
+mem_target_029F80 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov esi, ecx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov ecx, esi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E960]
+mem_target_029F80 ENDP
+
+PUBLIC mem_target_029FC0
+mem_target_029FC0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov ebp, ecx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov ecx, ebp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E978]
+mem_target_029FC0 ENDP
+
+PUBLIC mem_target_02A380
+mem_target_02A380 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA58]
+mem_target_02A380 ENDP
+
+PUBLIC mem_target_02A3B0
+mem_target_02A3B0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA68]
+mem_target_02A3B0 ENDP
+
+PUBLIC mem_target_02A3F0
+mem_target_02A3F0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov edi, ecx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov ecx, edi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA70]
+mem_target_02A3F0 ENDP
+
+PUBLIC mem_target_02A420
+mem_target_02A420 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA78]
+mem_target_02A420 ENDP
+
+PUBLIC mem_target_02A4A0
+mem_target_02A4A0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA60]
+mem_target_02A4A0 ENDP
+
+PUBLIC mem_target_02A560
+mem_target_02A560 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov edi, ecx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov ecx, edi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E700]
+mem_target_02A560 ENDP
+
+PUBLIC mem_target_02A600
+mem_target_02A600 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E8B0]
+mem_target_02A600 ENDP
+
+PUBLIC mem_target_02A630
+mem_target_02A630 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E908]
+mem_target_02A630 ENDP
+
+PUBLIC mem_target_02A670
+mem_target_02A670 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E910]
+mem_target_02A670 ENDP
+
+PUBLIC mem_target_02A6A0
+mem_target_02A6A0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E918]
+mem_target_02A6A0 ENDP
+
+PUBLIC mem_target_02A6E0
+mem_target_02A6E0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E8A0]
+mem_target_02A6E0 ENDP
+
+PUBLIC mem_target_02A710
+mem_target_02A710 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E8A8]
+mem_target_02A710 ENDP
+
+PUBLIC mem_target_02A7B0
+mem_target_02A7B0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E930]
+mem_target_02A7B0 ENDP
+
+PUBLIC mem_target_02A800
+mem_target_02A800 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E920]
+mem_target_02A800 ENDP
+
+PUBLIC mem_target_02A850
+mem_target_02A850 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E848]
+mem_target_02A850 ENDP
+
+PUBLIC mem_target_02A890
+mem_target_02A890 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    movzx ebx, dx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    movzx edx, bx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E860]
+mem_target_02A890 ENDP
+
+PUBLIC mem_target_02A8C0
+mem_target_02A8C0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E850]
+mem_target_02A8C0 ENDP
+
+PUBLIC mem_target_02A950
+mem_target_02A950 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E858]
+mem_target_02A950 ENDP
+
+PUBLIC mem_target_02A9A0
+mem_target_02A9A0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    movzx edi, dx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    movzx edx, di
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E868]
+mem_target_02A9A0 ENDP
+
+PUBLIC mem_target_02AA60
+mem_target_02AA60 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E880]
+mem_target_02AA60 ENDP
+
+PUBLIC mem_target_02AAB0
+mem_target_02AAB0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E870]
+mem_target_02AAB0 ENDP
+
+PUBLIC mem_target_02AB00
+mem_target_02AB00 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E878]
+mem_target_02AB00 ENDP
+
+PUBLIC mem_target_02AB40
+mem_target_02AB40 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E888]
+mem_target_02AB40 ENDP
+
+PUBLIC mem_target_02AB80
+mem_target_02AB80 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E830]
+mem_target_02AB80 ENDP
+
+PUBLIC mem_target_02ABB0
+mem_target_02ABB0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E820]
+mem_target_02ABB0 ENDP
+
+PUBLIC mem_target_02ABE0
+mem_target_02ABE0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E828]
+mem_target_02ABE0 ENDP
+
+PUBLIC mem_target_02AE20
+mem_target_02AE20 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    movzx ebx, dx
+    movzx edi, cx
+    call mem_hook_B3B0
+    movzx edx, bx
+    movzx ecx, di
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E810]
+mem_target_02AE20 ENDP
+
+PUBLIC mem_target_02AE50
+mem_target_02AE50 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    movzx ebx, dx
+    movzx edi, cx
+    call mem_hook_B3B0
+    movzx edx, bx
+    movzx ecx, di
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E818]
+mem_target_02AE50 ENDP
+
+PUBLIC mem_target_01AD00
+mem_target_01AD00 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r9d
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9d, ebx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E240]
+mem_target_01AD00 ENDP
+
+PUBLIC mem_target_01ADD0
+mem_target_01ADD0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E268]
+mem_target_01ADD0 ENDP
+
+PUBLIC mem_target_01AE40
+mem_target_01AE40 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r9d
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9d, ebx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E278]
+mem_target_01AE40 ENDP
+
+PUBLIC mem_target_01AEB0
+mem_target_01AEB0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E288]
+mem_target_01AEB0 ENDP
+
+PUBLIC mem_target_01AEE0
+mem_target_01AEE0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E290]
+mem_target_01AEE0 ENDP
+
+PUBLIC mem_target_01AFB0
+mem_target_01AFB0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r9d
+    mov edi, r8d
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9d, ebx
+    mov r8d, edi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2B8]
+mem_target_01AFB0 ENDP
+
+PUBLIC mem_target_01B030
+mem_target_01B030 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2C8]
+mem_target_01B030 ENDP
+
+PUBLIC mem_target_01B380
+mem_target_01B380 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E350]
+mem_target_01B380 ENDP
+
+PUBLIC mem_target_01B470
+mem_target_01B470 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 30h
+    .allocstack 30h
+    .endprolog
+    mov ebx, r9d
+    mov edi, r8d
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9d, ebx
+    mov r8d, edi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+40h]
+    mov rbp, QWORD PTR [rsp+48h]
+    mov rsi, QWORD PTR [rsp+50h]
+    add rsp, 30h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E378]
+mem_target_01B470 ENDP
+
+PUBLIC mem_target_01B500
+mem_target_01B500 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E388]
+mem_target_01B500 ENDP
+
+PUBLIC mem_target_01B950
+mem_target_01B950 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E428]
+mem_target_01B950 ENDP
+
+PUBLIC mem_target_01B9A0
+mem_target_01B9A0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E438]
+mem_target_01B9A0 ENDP
+
+PUBLIC mem_target_01B9F0
+mem_target_01B9F0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E448]
+mem_target_01B9F0 ENDP
+
+PUBLIC mem_target_01BA20
+mem_target_01BA20 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E450]
+mem_target_01BA20 ENDP
+
+PUBLIC mem_target_01BAF0
+mem_target_01BAF0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E480]
+mem_target_01BAF0 ENDP
+
+PUBLIC mem_target_01BB30
+mem_target_01BB30 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E488]
+mem_target_01BB30 ENDP
+
+PUBLIC mem_target_01BBD0
+mem_target_01BBD0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E4A8]
+mem_target_01BBD0 ENDP
+
+PUBLIC mem_target_01BC20
+mem_target_01BC20 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 30h
+    .allocstack 30h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+40h]
+    mov rbp, QWORD PTR [rsp+48h]
+    mov rsi, QWORD PTR [rsp+50h]
+    add rsp, 30h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E4B0]
+mem_target_01BC20 ENDP
+
+PUBLIC mem_target_01BDD0
+mem_target_01BDD0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov edi, ecx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov ecx, edi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E510]
+mem_target_01BDD0 ENDP
+
+PUBLIC mem_target_01BEA0
+mem_target_01BEA0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E540]
+mem_target_01BEA0 ENDP
+
+PUBLIC mem_target_01BED0
+mem_target_01BED0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E548]
+mem_target_01BED0 ENDP
+
+PUBLIC mem_target_01BF00
+mem_target_01BF00 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E550]
+mem_target_01BF00 ENDP
+
+PUBLIC mem_target_01BF30
+mem_target_01BF30 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E558]
+mem_target_01BF30 ENDP
+
+PUBLIC mem_target_01BF70
+mem_target_01BF70 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E560]
+mem_target_01BF70 ENDP
+
+PUBLIC mem_target_01BFB0
+mem_target_01BFB0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E568]
+mem_target_01BFB0 ENDP
+
+PUBLIC mem_target_01BFF0
+mem_target_01BFF0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E570]
+mem_target_01BFF0 ENDP
+
+PUBLIC mem_target_01C020
+mem_target_01C020 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E578]
+mem_target_01C020 ENDP
+
+PUBLIC mem_target_01C050
+mem_target_01C050 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E580]
+mem_target_01C050 ENDP
+
+PUBLIC mem_target_01C0E0
+mem_target_01C0E0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E590]
+mem_target_01C0E0 ENDP
+
+PUBLIC mem_target_01C130
+mem_target_01C130 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E598]
+mem_target_01C130 ENDP
+
+PUBLIC mem_target_01C170
+mem_target_01C170 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E5A0]
+mem_target_01C170 ENDP
+
+PUBLIC mem_target_01C1B0
+mem_target_01C1B0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E5A8]
+mem_target_01C1B0 ENDP
+
+PUBLIC mem_target_028F30
+mem_target_028F30 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EA98]
+mem_target_028F30 ENDP
+
+PUBLIC mem_target_028F70
+mem_target_028F70 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 30h
+    .allocstack 30h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+40h]
+    mov rbp, QWORD PTR [rsp+48h]
+    mov rsi, QWORD PTR [rsp+50h]
+    add rsp, 30h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAA0]
+mem_target_028F70 ENDP
+
+PUBLIC mem_target_028FC0
+mem_target_028FC0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAA8]
+mem_target_028FC0 ENDP
+
+PUBLIC mem_target_028FF0
+mem_target_028FF0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAB0]
+mem_target_028FF0 ENDP
+
+PUBLIC mem_target_029030
+mem_target_029030 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 40h
+    .allocstack 40h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+50h]
+    mov rbp, QWORD PTR [rsp+58h]
+    mov rsi, QWORD PTR [rsp+60h]
+    add rsp, 40h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAB8]
+mem_target_029030 ENDP
+
+PUBLIC mem_target_029080
+mem_target_029080 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 50h
+    .allocstack 50h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+60h]
+    mov rbp, QWORD PTR [rsp+68h]
+    mov rsi, QWORD PTR [rsp+70h]
+    add rsp, 50h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAC0]
+mem_target_029080 ENDP
+
+PUBLIC mem_target_0290F0
+mem_target_0290F0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAD0]
+mem_target_0290F0 ENDP
+
+PUBLIC mem_target_029130
+mem_target_029130 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAD8]
+mem_target_029130 ENDP
+
+PUBLIC mem_target_029160
+mem_target_029160 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAE0]
+mem_target_029160 ENDP
+
+PUBLIC mem_target_029190
+mem_target_029190 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAE8]
+mem_target_029190 ENDP
+
+PUBLIC mem_target_0291C0
+mem_target_0291C0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov edi, ecx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov ecx, edi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EAF0]
+mem_target_0291C0 ENDP
+
+PUBLIC mem_target_029230
+mem_target_029230 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6C8]
+mem_target_029230 ENDP
+
+PUBLIC mem_target_029280
+mem_target_029280 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6D0]
+mem_target_029280 ENDP
+
+PUBLIC mem_target_0292D0
+mem_target_0292D0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6D8]
+mem_target_0292D0 ENDP
+
+PUBLIC mem_target_029320
+mem_target_029320 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB00]
+mem_target_029320 ENDP
+
+PUBLIC mem_target_029350
+mem_target_029350 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB08]
+mem_target_029350 ENDP
+
+PUBLIC mem_target_029390
+mem_target_029390 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB38]
+mem_target_029390 ENDP
+
+PUBLIC mem_target_0293D0
+mem_target_0293D0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 50h
+    .allocstack 50h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+60h]
+    mov rbp, QWORD PTR [rsp+68h]
+    mov rsi, QWORD PTR [rsp+70h]
+    add rsp, 50h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB40]
+mem_target_0293D0 ENDP
+
+PUBLIC mem_target_029420
+mem_target_029420 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB48]
+mem_target_029420 ENDP
+
+PUBLIC mem_target_029450
+mem_target_029450 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r9d
+    mov edi, r8d
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9d, ebx
+    mov r8d, edi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB50]
+mem_target_029450 ENDP
+
+PUBLIC mem_target_0294A0
+mem_target_0294A0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB58]
+mem_target_0294A0 ENDP
+
+PUBLIC mem_target_0294D0
+mem_target_0294D0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 40h
+    .allocstack 40h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+50h]
+    mov rbp, QWORD PTR [rsp+58h]
+    mov rsi, QWORD PTR [rsp+60h]
+    add rsp, 40h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E690]
+mem_target_0294D0 ENDP
+
+PUBLIC mem_target_029520
+mem_target_029520 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 40h
+    .allocstack 40h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+50h]
+    mov rbp, QWORD PTR [rsp+58h]
+    mov rsi, QWORD PTR [rsp+60h]
+    add rsp, 40h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E698]
+mem_target_029520 ENDP
+
+PUBLIC mem_target_029570
+mem_target_029570 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6A0]
+mem_target_029570 ENDP
+
+PUBLIC mem_target_0295B0
+mem_target_0295B0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 30h
+    .allocstack 30h
+    .endprolog
+    mov ebx, r9d
+    mov edi, r8d
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9d, ebx
+    mov r8d, edi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+40h]
+    mov rbp, QWORD PTR [rsp+48h]
+    mov rsi, QWORD PTR [rsp+50h]
+    add rsp, 30h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6A8]
+mem_target_0295B0 ENDP
+
+PUBLIC mem_target_02A470
+mem_target_02A470 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6E8]
+mem_target_02A470 ENDP
+
+PUBLIC mem_target_02A4E0
+mem_target_02A4E0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6F0]
+mem_target_02A4E0 ENDP
+
+PUBLIC mem_target_02A520
+mem_target_02A520 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6F8]
+mem_target_02A520 ENDP
+
+PUBLIC mem_target_02A590
+mem_target_02A590 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E708]
+mem_target_02A590 ENDP
+
+PUBLIC mem_target_02A9E0
+mem_target_02A9E0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E890]
+mem_target_02A9E0 ENDP
+
+PUBLIC mem_target_02AA20
+mem_target_02AA20 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E898]
+mem_target_02AA20 ENDP
+
+PUBLIC mem_target_01AF70
+mem_target_01AF70 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov edi, edx
+    mov esi, ecx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov edx, edi
+    mov ecx, esi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2B0]
+mem_target_01AF70 ENDP
+
+PUBLIC mem_target_01B000
+mem_target_01B000 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov edi, ecx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov ecx, edi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2C0]
+mem_target_01B000 ENDP
+
+PUBLIC mem_target_01B070
+mem_target_01B070 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2D0]
+mem_target_01B070 ENDP
+
+PUBLIC mem_target_01B0B0
+mem_target_01B0B0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2D8]
+mem_target_01B0B0 ENDP
+
+PUBLIC mem_target_01B120
+mem_target_01B120 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2F0]
+mem_target_01B120 ENDP
+
+PUBLIC mem_target_01B1B0
+mem_target_01B1B0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E310]
+mem_target_01B1B0 ENDP
+
+PUBLIC mem_target_01B1E0
+mem_target_01B1E0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E318]
+mem_target_01B1E0 ENDP
+
+PUBLIC mem_target_01B210
+mem_target_01B210 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 30h
+    .allocstack 30h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+40h]
+    mov rbp, QWORD PTR [rsp+48h]
+    mov rsi, QWORD PTR [rsp+50h]
+    add rsp, 30h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E320]
+mem_target_01B210 ENDP
+
+PUBLIC mem_target_01B260
+mem_target_01B260 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E328]
+mem_target_01B260 ENDP
+
+PUBLIC mem_target_01B2B0
+mem_target_01B2B0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E330]
+mem_target_01B2B0 ENDP
+
+PUBLIC mem_target_01B2F0
+mem_target_01B2F0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, r8d
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8d, ebx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E338]
+mem_target_01B2F0 ENDP
+
+PUBLIC mem_target_01B350
+mem_target_01B350 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E348]
+mem_target_01B350 ENDP
+
+PUBLIC mem_target_01B3D0
+mem_target_01B3D0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E360]
+mem_target_01B3D0 ENDP
+
+PUBLIC mem_target_01B420
+mem_target_01B420 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov esi, edx
+    mov ebp, ecx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov edx, esi
+    mov ecx, ebp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E370]
+mem_target_01B420 ENDP
+
+PUBLIC mem_target_01B4C0
+mem_target_01B4C0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov edi, edx
+    mov esi, ecx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov edx, edi
+    mov ecx, esi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E380]
+mem_target_01B4C0 ENDP
+
+PUBLIC mem_target_01B550
+mem_target_01B550 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E390]
+mem_target_01B550 ENDP
+
+PUBLIC mem_target_01B5A0
+mem_target_01B5A0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E398]
+mem_target_01B5A0 ENDP
+
+PUBLIC mem_target_01B5E0
+mem_target_01B5E0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3A0]
+mem_target_01B5E0 ENDP
+
+PUBLIC mem_target_01B620
+mem_target_01B620 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 30h
+    .allocstack 30h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+40h]
+    mov rbp, QWORD PTR [rsp+48h]
+    mov rsi, QWORD PTR [rsp+50h]
+    add rsp, 30h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3A8]
+mem_target_01B620 ENDP
+
+PUBLIC mem_target_01B670
+mem_target_01B670 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3B0]
+mem_target_01B670 ENDP
+
+PUBLIC mem_target_01B6B0
+mem_target_01B6B0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r9
+    mov edi, r8d
+    mov esi, edx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8d, edi
+    mov edx, esi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rbp, QWORD PTR [rsp+38h]
+    mov rsi, QWORD PTR [rsp+40h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3B8]
+mem_target_01B6B0 ENDP
+
+PUBLIC mem_target_01B700
+mem_target_01B700 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov edi, edx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov edx, edi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3C0]
+mem_target_01B700 ENDP
+
+PUBLIC mem_target_01B740
+mem_target_01B740 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rsi
+    .savereg rsi, 10h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, r8
+    mov rdi, rdx
+    mov rsi, rcx
+    call mem_hook_B3B0
+    mov r8, rbx
+    mov rdx, rdi
+    mov rcx, rsi
+    mov rbx, QWORD PTR [rsp+30h]
+    mov rsi, QWORD PTR [rsp+38h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3C8]
+mem_target_01B740 ENDP
+
+PUBLIC mem_target_01B870
+mem_target_01B870 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3F8]
+mem_target_01B870 ENDP
+
+PUBLIC mem_target_01B8A0
+mem_target_01B8A0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E400]
+mem_target_01B8A0 ENDP
+
+PUBLIC mem_target_029650
+mem_target_029650 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 30h
+    .allocstack 30h
+    .endprolog
+    mov rbx, r9
+    mov rdi, r8
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9, rbx
+    mov r8, rdi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+40h]
+    mov rbp, QWORD PTR [rsp+48h]
+    mov rsi, QWORD PTR [rsp+50h]
+    add rsp, 30h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6B8]
+mem_target_029650 ENDP
+
+PUBLIC mem_target_0296C0
+mem_target_0296C0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    mov QWORD PTR [rsp+10h], rbp
+    .savereg rbp, 10h
+    mov QWORD PTR [rsp+18h], rsi
+    .savereg rsi, 18h
+    push rdi
+    .pushreg rdi
+    sub rsp, 30h
+    .allocstack 30h
+    .endprolog
+    mov ebx, r9d
+    mov edi, r8d
+    mov rsi, rdx
+    mov rbp, rcx
+    call mem_hook_B3B0
+    mov r9d, ebx
+    mov r8d, edi
+    mov rdx, rsi
+    mov rcx, rbp
+    mov rbx, QWORD PTR [rsp+40h]
+    mov rbp, QWORD PTR [rsp+48h]
+    mov rsi, QWORD PTR [rsp+50h]
+    add rsp, 30h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6C0]
+mem_target_0296C0 ENDP
+
+PUBLIC mem_target_0297A0
+mem_target_0297A0 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov ebx, edx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov edx, ebx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB20]
+mem_target_0297A0 ENDP
+
+
 
 .data
 btkThrGetCurThreadID_slot QWORD 059B26h
