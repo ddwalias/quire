@@ -93,6 +93,7 @@
 - Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 1,097 checked. Remaining exactness parks and the memory-lane ownership above are unchanged.
 
 - Queue continuation: `btkMPMCQueue::LLSCVarT::operator=(LLSCVarT const&)` matches using the class's full-object copy, and `btkMPMCQueue::NodeT::operator=(NodeT&&)` matches with direct field moves. The Release native gate passed with 1,113 checked; counts on the rebased base plus this batch are `rtlcoremt` 526/1,031 and `utfstrmt` 11/117.
+- Continued queue work: `btkMPSCQueueBase::operator=` now matches by copying its three 64-bit state words after the vptr. A guessed `btkMPSCQueueImpl` default constructor was removed after its extent was 21 vs 46 bytes and its emitted vtables targeted different RVAs. The native gate passes with 1,117 checked; current `main` has 527/1,031 `rtlcoremt` exports and 11/117 `utfstrmt`, with this exact assignment bringing the branch candidate to 528/1,031.
 
 ## Requests for the maintainer
 

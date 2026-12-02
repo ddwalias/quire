@@ -28,6 +28,7 @@ extern "C" btkLibCtx* current_lib_ctx = nullptr;
 class btkMPSCQueueBase {
 public:
     struct Node;
+    btkMPSCQueueBase& operator=(btkMPSCQueueBase const& other);
 
 protected:
     virtual void DoSetNonEmpty(int count);
@@ -39,7 +40,7 @@ private:
     virtual bool SetEmpty();
 
     // Queue state after the vtable pointer; the derived queue counts from the end of this block.
-    unsigned char reserved[0x18];
+    unsigned __int64 state[3];
 };
 
 class btkMPSCQueueImpl : public btkMPSCQueueBase {
@@ -51,6 +52,14 @@ private:
 
     int almostEmptyCount;
 };
+
+btkMPSCQueueBase& btkMPSCQueueBase::operator=(btkMPSCQueueBase const& other)
+{
+    state[0] = other.state[0];
+    state[1] = other.state[1];
+    state[2] = other.state[2];
+    return *this;
+}
 
 bool btkNonCopyable::operator==(btkNonCopyable const& other)
 {
