@@ -15,6 +15,10 @@ EXPORTS
     ?GetHANDLE@btkMOEvent@@QEAAPEAXXZ @3980
     ?GetHandle@btkWinHTTPConnection@@QEBAPEAXXZ @3982
     ?GetHandles@MOHandles@@QEAAPEAPEAXXZ @3983
+    ?fd@IStdSBuf@@QEAAPEAXXZ @6514
+    ?fd@btkFileBuf@@QEBAPEAXXZ @6516
+    ?fd@btkIPipeSBuf@@QEAAPEAXXZ @6517
+    ?getLength@btkMemoryControlOStreamBuf@@QEAAHXZ @6536
     ?GetName@btkMFSEntry@@QEBAPEBDXZ @4095
     ?GetText@ftpReply@@QEBAAEBV?$btkClassXArray@VbtkString@@@@XZ @4271
     ?GetParent@btkMFSEntry@@QEBAPEAVbtkMemDir@@XZ @4135
@@ -25,6 +29,10 @@ EXPORTS
     ?IsInternal@btkNMSRecord@@QEBA_NXZ @4528
     ?IsOpen@btkStreamBase@@QEAA_NXZ @4550
     ?IsQuery@btkDNSHeader@@QEBA_NXZ @4571
+    ?is_itimeout@btkSocketStreamBuf@@QEAA_NXZ @6559
+    ?is_opened@btkIPipeSBuf@@QEBA_NXZ @6560
+    ?is_opened@btkOPipeSBuf@@QEBA_NXZ @6561
+    ?is_timeout@btkIPipeSBuf@@QEAA_NXZ @6562
     ?GetBufSize@xfakebuf@@MEAA_KXZ @3849
     ?SizeOf@btkIOSerializer@@QEAA_KC@Z @5685
     ?SizeOf@btkIOSerializer@@QEAA_KD@Z @5686

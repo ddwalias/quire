@@ -464,6 +464,65 @@ private:
     btkAcceptSocket* acceptSocket;
 };
 
+class IStdSBuf {
+public:
+    void* fd();
+private:
+    virtual void NativeLayout() = 0;
+    char reserved[8];
+    void* descriptor;
+};
+
+class btkFileBuf {
+public:
+    void* fd() const;
+private:
+    virtual void NativeLayout() = 0;
+    char reserved[96];
+    void* descriptor;
+};
+
+class btkIPipeSBuf {
+public:
+    void* fd();
+    bool is_opened() const;
+    bool is_timeout();
+private:
+    virtual void NativeLayout() = 0;
+    char reserved[8];
+    void* descriptor;
+    bool opened;
+    char reserved1[11];
+    bool timeout;
+};
+
+class btkOPipeSBuf {
+public:
+    bool is_opened() const;
+private:
+    virtual void NativeLayout() = 0;
+    char reserved[16];
+    bool opened;
+};
+
+class btkMemoryControlOStreamBuf {
+public:
+    int getLength();
+private:
+    virtual void NativeLayout() = 0;
+    char reserved[20];
+    int length;
+};
+
+class btkSocketStreamBuf {
+public:
+    bool is_itimeout();
+private:
+    virtual void NativeLayout() = 0;
+    char reserved[40];
+    bool timeout;
+};
+
 class btkFSEntry {
 public:
     virtual bool IsSymbolicLink();
@@ -1485,6 +1544,14 @@ char const* btkMFSEntry::GetName() const { return name; }
 btkMemDir* btkMFSEntry::GetParent() const { return parent; }
 bool btkMFSEntry::IsDir() const { return isDir; }
 btkAcceptSocket* btkServerSocket::GetAcceptSocket() const { return acceptSocket; }
+void* IStdSBuf::fd() { return descriptor; }
+void* btkFileBuf::fd() const { return descriptor; }
+void* btkIPipeSBuf::fd() { return descriptor; }
+bool btkIPipeSBuf::is_opened() const { return opened; }
+bool btkIPipeSBuf::is_timeout() { return timeout; }
+bool btkOPipeSBuf::is_opened() const { return opened; }
+int btkMemoryControlOStreamBuf::getLength() { return length; }
+bool btkSocketStreamBuf::is_itimeout() { return timeout; }
 btkFSEntryInfo* btkFSEntry::GetFSEntryInfo() { return nullptr; }
 bool btkFSEntry::IsSymbolicLink() { return false; }
 bool btkFSEntry::IsEmpty() const { return size <= 0; }

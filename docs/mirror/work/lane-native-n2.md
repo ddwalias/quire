@@ -83,11 +83,13 @@ Batch 37, landed as `2d81f57e5`: `btkMemDir::GetContents`, `btkICLStream::GetIXS
 
 Batch 38, landed as `f6ffbfd12`: `btkLogger::GetFullParentId` and `btkStreamBase` status/open accessors (`IsBad`, `IsGood`, `IsOpen`; 4 exports). The native gate checked all 351 exports with no failures or unverified targets. `IsEof` was removed after its bool-return code shape differed from the original.
 
-Batch 39 prepared: `thrThread` data and callback getters (4 exports). Direct Release byte comparison reports all 355 implemented exports exact. Its lane gate passed, but landing aborted because later work was uncommitted; rerun the lane merge from the clean branch.
+Batch 39, landed as `1651af377`: `thrThread` data and callback getters (4 exports). The native gate checked all 355 exports with no failures or unverified targets.
 
-Batch 40 prepared: `btkDNSHeader` opcode/response/query accessors and `btkNMSRecord::IsInternal` (4 exports). Direct Release byte comparison reports all 359 implemented exports exact; pending lane merge.
+Batch 40, landed as `61a0aba02`: `btkDNSHeader` opcode/response/query accessors and `btkNMSRecord::IsInternal` (4 exports). The native gate checked all 359 exports with no failures or unverified targets.
+
+Batch 41 prepared: eight stream-buffer field accessors (`fd`, `getLength`, `is_itimeout`, `is_opened`, and `is_timeout`). Release byte comparison reports all 367 implemented exports exact; pending lane merge.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,275 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,267 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
