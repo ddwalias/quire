@@ -1,0 +1,8 @@
+EXPORTS
+    ??0BtkSubXConv@@QEAA@XZ @584
+    ?Cleanup@BtkSubXConv@@QEBAXXZ @3180
+    ?Is2BIG@BtkSubXConv@@QEBA_NXZ @4435
+    ?IsRawOp@BtkSubXConv@@QEBA_NXZ @4572
+    ?Prepare@BtkSubXConv@@QEBA_NXZ @5060
+    ?Set2BIG@BtkSubXConv@@QEAAXXZ @5390
+    ?Succeeded@BtkSubXConv@@QEBA_NXZ @5837
