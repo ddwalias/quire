@@ -5410,9 +5410,61 @@ private void HookupDraggerHandlers()
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal 589 matches; Mathcad slots the item Rect after the enumerable and first-overlapped locals (slots 3-5); a named Rect local lands at slot 3, an inline GetItemRect(...).Top puts the temp at slot 4.")]
-    private void HandleItemsOverlapWithPageWideSizables(IEnumerable<IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleItemsOverlapWithPageWideSizables(IEnumerable<IWhiteboardItem> items)
+    {
+        ItemManager.BlockUntilLoaded();
+        IEnumerable<IWhiteboardItem> source = WorksheetItems.Except(items);
+        if (!source.Any(IsPageWideSizablePredicate))
+        {
+            return;
+        }
+        double itemsTopEdge = items.Min((IWhiteboardItem item) =>
+        {
+            Rect itemRect2 = GetItemRect(item);
+            return itemRect2.Top;
+        });
+        double itemsBottomEdge = items.Max((IWhiteboardItem item) =>
+        {
+            Rect itemRect2 = GetItemRect(item);
+            return itemRect2.Bottom;
+        });
+        IWhiteboardItem whiteboardItem = source.Where(IsPageWideSizablePredicate).FirstOrDefault((IWhiteboardItem item) =>
+        {
+            double value = itemsTopEdge;
+            Rect itemRect2 = GetItemRect(item);
+            if (value.IsLessThanOrEqual(itemRect2.Top))
+            {
+                double itemsBottomEdgeValue = itemsBottomEdge;
+                itemRect2 = GetItemRect(item);
+                return itemsBottomEdgeValue.IsGreaterThanOrEqual(itemRect2.Top);
+            }
+            return false;
+        });
+        double firstOverlappedPageWideSizableTop;
+        // Preserve Mathcad's local slots: the enumerable and offset precede the struct temporaries.
+        IEnumerable<IWhiteboardItem> enumerable;
+        double num;
+        if (whiteboardItem == null)
+        {
+            return;
+        }
+        firstOverlappedPageWideSizableTop = GetItemRect(whiteboardItem).Top;
+        enumerable = source.Where((IWhiteboardItem item) =>
+        {
+            Point worksheetSectionItemLocation = GetWorksheetSectionItemLocation(item);
+            return worksheetSectionItemLocation.Y.IsGreaterThanOrEqual(firstOverlappedPageWideSizableTop);
+        });
+        if (enumerable.IsNullOrEmpty())
+        {
+            return;
+        }
+        num = 0.0;
+        if (_worksheetGrid.GetNearestIntersectionPoint(new Point(0.0, itemsBottomEdge)).Y.IsLessThanOrEqual(itemsBottomEdge))
+        {
+            num = _worksheetGrid.GridCellSize.Height;
+        }
+        OffsetItemsVertically(itemsBottomEdge - firstOverlappedPageWideSizableTop + num, enumerable);
+    }
 
 private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, double verticalOffset)
 {
