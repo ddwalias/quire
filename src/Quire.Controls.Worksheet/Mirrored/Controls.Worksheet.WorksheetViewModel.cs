@@ -849,21 +849,55 @@ public void ApplyWorksheetData(IWorksheetPersistentData worksheetData)
         }
     }
 
-public void TraverseWhiteboardItems(IEnumerable<IWhiteboardItem> wbiCollection, Func<IWhiteboardItem, bool, bool> function, bool isWorksheetContentItems)
-    {
-        foreach (IWhiteboardItem item in wbiCollection)
-        {
-            if (function(item, isWorksheetContentItems) && item is IWhiteboardItemContainer)
-            {
-                IWhiteboardItemContainer whiteboardItemContainer = (IWhiteboardItemContainer)item;
-                TraverseWhiteboardItems(whiteboardItemContainer.WhiteboardItems, function, isWorksheetContentItems);
-            }
-        }
-    }
-
-public global::Quire.Controls.Core.PageLayoutMode WorksheetPageLayoutMode { get => _viewMode; set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-
 public global::Quire.Controls.Core.WorksheetPageLayout PageLayout => _pageManager.PageLayout;
+
+public global::Quire.Controls.Core.PageLayoutMode WorksheetPageLayoutMode
+{
+    get => _viewMode;
+    set
+    {
+        if (_viewMode == value)
+        {
+            return;
+        }
+        _viewMode = value;
+        UpdateWorksheetHeight();
+        if (WorksheetPageLayoutMode == PageLayoutMode.PageMode)
+        {
+            if ((ActiveOrSelectedItems.Any() && ActiveOrSelectedItems.All((IWhiteboardItem item) => GetWorksheetSectionItemLocation(item).X.IsGreaterThan(PageLayout.PageBodyWidth))) || InsertionPoint.X.IsGreaterThan(PageLayout.PageBodyWidth))
+            {
+                InsertionPoint = new Point(PageLayout.PageBodyWidth, InsertionPoint.Y);
+                if (_viewMode == PageLayoutMode.DraftMode)
+                {
+                    return;
+                }
+            }
+            if (ActiveItem is ICollapsibleAreaControl)
+            {
+                ICollapsibleAreaControl area = ActiveItem as ICollapsibleAreaControl;
+                if ((area.ActiveOrSelectedItems.Any() && area.ActiveOrSelectedItems.All((IWhiteboardItem item) => area.GetItemLocation(item).X.IsGreaterThan(PageLayout.PageBodyWidth))) || area.InsertionPoint.X.IsGreaterThan(PageLayout.PageBodyWidth))
+                {
+                    area.InsertionPoint = new Point(PageLayout.PageBodyWidth, area.InsertionPoint.Y);
+                }
+                if (_viewMode == PageLayoutMode.DraftMode)
+                {
+                    return;
+                }
+            }
+            Pages.Each(UpdateNonprintableSpaceIndicator);
+            WorksheetContent.BoundDirectionalMoveByContentWidth = true;
+        }
+        else
+        {
+            if (IsHeaderActive || IsFooterActive)
+            {
+                ActivateContent();
+            }
+            WorksheetContent.BoundDirectionalMoveByContentWidth = false;
+        }
+        OnPropertyChanged("WorksheetPageLayoutMode");
+    }
+}
 
 public double WorksheetPageLayoutDisplayHeight
     {
@@ -882,6 +916,18 @@ public global::Quire.Wpf.ObservableRangeCollection<global::Quire.Controls.Core.I
 public global::Quire.Wpf.INotifyCollectionRangeChanged<global::Quire.Controls.Core.IWhiteboardItem> SelectedItems => ActiveSection.SelectedItems;
 
 public global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> ActiveOrSelectedItems => ActiveSection.ActiveOrSelectedItems;
+
+public void TraverseWhiteboardItems(IEnumerable<IWhiteboardItem> wbiCollection, Func<IWhiteboardItem, bool, bool> function, bool isWorksheetContentItems)
+    {
+        foreach (IWhiteboardItem item in wbiCollection)
+        {
+            if (function(item, isWorksheetContentItems) && item is IWhiteboardItemContainer)
+            {
+                IWhiteboardItemContainer whiteboardItemContainer = (IWhiteboardItemContainer)item;
+                TraverseWhiteboardItems(whiteboardItemContainer.WhiteboardItems, function, isWorksheetContentItems);
+            }
+        }
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("closure ordinal matches Mathcad (205) after the late fields moved after ResultMatrixFormat; the remaining IL difference is the display-class local load at entry 17 (Mathcad loads local 0 before the PageLayout access)")]
