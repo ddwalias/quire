@@ -1,4 +1,5 @@
 #include <streambuf>
+#include <memory>
 
 class BtkSubXConv {
 public:
@@ -149,12 +150,14 @@ class btkTimeval {
 public:
     btkTimeval();
     btkTimeval(const btkTimeval& other) {
-        *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(&other);
+        *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(std::addressof(other));
     }
     long sec() const;
     btkTimeval& operator=(const btkTimeval&);
     btkTimeval& operator=(int);
     btkTimeval& operator=(long);
+    struct timeval* operator&();
+    const struct timeval* operator&() const;
 private:
     long seconds;
     int reserved;
@@ -1557,7 +1560,7 @@ void btkNMSServerProxy::UsePortN(unsigned int value) { port = value; }
 bool btkICLStream::OnWaitTick() { return true; }
 btkTimeval::btkTimeval() : seconds(0), reserved(0) {}
 btkTimeval& btkTimeval::operator=(const btkTimeval& other) {
-    *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(&other);
+    *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(std::addressof(other));
     return *this;
 }
 btkTimeval& btkTimeval::operator=(int value) {
@@ -1569,6 +1572,12 @@ btkTimeval& btkTimeval::operator=(long value) {
     seconds = value;
     reserved = 0;
     return *this;
+}
+struct timeval* btkTimeval::operator&() {
+    return seconds == 0x7fffffff ? nullptr : reinterpret_cast<struct timeval*>(this);
+}
+const struct timeval* btkTimeval::operator&() const {
+    return seconds == 0x7fffffff ? nullptr : reinterpret_cast<const struct timeval*>(this);
 }
 btkTimeval btkICLStream::GetITimeout() { return iTimeout; }
 void btkICLStream::SetWaitTick(btkTimeval value) { waitTick = value; }
