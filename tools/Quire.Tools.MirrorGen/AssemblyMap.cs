@@ -61,13 +61,13 @@ public static class AssemblyMap
             try
             {
                 using var pe = new PEReader(File.OpenRead(path));
-                assemblies.Add(new { name, file = Path.GetFileName(path), project, host = (string?)null, language,
+                assemblies.Add(new { name, file = Rules.NativeFile(name), project, host = (string?)null, language,
                     target_exists = exists, references = Array.Empty<string>(),
                     native_imports = Imports(pe).Where(known.ContainsKey).Select(n => known[n]).ToArray(), error = (string?)null });
             }
             catch (Exception error) when (error is IOException or BadImageFormatException or ArgumentOutOfRangeException)
             {
-                assemblies.Add(new { name, file = Path.GetFileName(path), project, host = (string?)null, language,
+                assemblies.Add(new { name, file = Rules.NativeFile(name), project, host = (string?)null, language,
                     target_exists = exists, error = error.Message });
             }
         }

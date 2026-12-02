@@ -1,7 +1,7 @@
 # Assembly dependency map
 
 Generated from installed Mathcad assembly metadata, PE imports and evaluated Release project references.
-Snapshot: 2026-12-02T10:31:40+00:00; revision `6c9718fa01a3`.
+Snapshot: 2026-12-02T12:15:59+00:00; revision `82e85ef19071`.
 
 This is a planning aid for step 1 of the [five-step workflow](PLAN.md). It adds no validation step.
 
@@ -99,10 +99,10 @@ Splitting one out means creating its target and moving its members in the same c
 | `Quire.Native.ExitloggerAppSh` | `exitlogger_app_sh.dll` | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Cryptomt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.TeleconUtils` | None |
 | `Quire.Native.I18nmt` | `i18nmt.dll` | `Quire.Native.Rtlcoremt`, `Quire.Native.Ucore68`, `Quire.Native.Utfstrmt` | `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Licommonmt`, `Quire.Native.Limanifestmt` |
 | `Quire.Native.Liappcoremt` | `liappcoremt.dll` | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | None |
-| `Quire.Native.Libgifmt` | `libgifmt.dll` | None | None |
-| `Quire.Native.Libjpegmt` | `libjpegmt.dll` | None | None |
-| `Quire.Native.Libpngmt` | `libpngmt.dll` | `Quire.Native.ZlibNgmt` | None |
-| `Quire.Native.Libtiffmt` | `libtiffmt.dll` | None | None |
+| `Quire.Native.Libgifmt` | `chartappole_sh/libgifmt.dll` | None | None |
+| `Quire.Native.Libjpegmt` | `chartappole_sh/libjpegmt.dll` | None | None |
+| `Quire.Native.Libpngmt` | `chartappole_sh/libpngmt.dll` | `Quire.Native.ZlibNgmt` | None |
+| `Quire.Native.Libtiffmt` | `chartappole_sh/libtiffmt.dll` | None | None |
 | `Quire.Native.Licommonmt` | `licommonmt.dll` | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Limanifestmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | `Quire.Native.ExitloggerAppSh`, `Quire.Native.Liappcoremt`, `Quire.Native.Lutilsmt` |
 | `Quire.Native.Limanifestmt` | `limanifestmt.dll` | `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt`, `Quire.Native.Utfstrmt`, `Quire.Native.Xercescmt` | `Quire.Native.Licommonmt` |
 | `Quire.Native.Lutilsmt` | `lutilsmt.dll` | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | `Quire.Native.ExitloggerAppSh`, `Quire.Native.TeleconUtils` |
@@ -117,11 +117,11 @@ Splitting one out means creating its target and moving its members in the same c
 | `Quire.Native.TeleconUtils` | `telecon_utils.dll` | `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt` | `Quire.Native.ExitloggerAppSh` |
 | `Quire.Native.Ucore68` | `ucore68.dll` | `Quire.Native.Udata68` | `Quire.Native.Creo3dfit`, `Quire.Native.I18nmt`, `Quire.Native.Ui18n68` |
 | `Quire.Native.Udata68` | `udata68.dll` | None | `Quire.Native.Ucore68` |
-| `Quire.Native.Ui18n68` | `ui18n68.dll` | `Quire.Native.Ucore68` | None |
+| `Quire.Native.Ui18n68` | `chartappole_sh/ui18n68.dll` | `Quire.Native.Ucore68` | None |
 | `Quire.Native.Utfstrmt` | `utfstrmt.dll` | `Quire.Native.Rtlcoremt` | `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.I18nmt`, `Quire.Native.Limanifestmt` |
 | `Quire.Native.Utl` | `utl.dll` | None | `Quire.EfimatrixImpl`, `Quire.EfisymbolicsImpl`, `Quire.Efiutl`, `Quire.Engine`, `Quire.Engine.Utl`, `Quire.EngutilsMgd`, `Quire.Mccore12`, `Quire.Mcdepman`, `Quire.Mceng`, `Quire.Mcfront12`, `Quire.Mslisp`, `Quire.Native.EfisymbolicsUmgd`, `Quire.Native.Mcaduser`, `Quire.Native.Mctranslator`, `Quire.Native.Msmpl`, `Quire.Native.Msprolog` |
 | `Quire.Native.Xercescmt` | `xercescmt.dll` | None | `Quire.Native.Limanifestmt` |
-| `Quire.Native.ZlibNgmt` | `zlib-ngmt.dll` | None | `Quire.Native.Libpngmt` |
+| `Quire.Native.ZlibNgmt` | `chartappole_sh/zlib-ngmt.dll` | None | `Quire.Native.Libpngmt` |
 
 ## Dependency graph
 
@@ -535,7 +535,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.EfiGraphics` | `efigraphics.dll` | Mpl | split | `Quire.EfigraphicsImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 10 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfigraphicsImpl` | `efigraphics_.dll` | CppCli | `Quire.Efi` | `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.Creo3dfit` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiImage` | `efiimage.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.EfiimageImpl` | `efiimage_.dll` | CppCli | split | `Quire.EfifourierImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 141 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.EfiimageImpl` | `efiimage_.dll` | CppCli | split | `Quire.EfifourierImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 144 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiIO` | `efiio.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiioImpl` | `efiio_.dll` | CppCli | `Quire.Efi` | `Quire.EfiioCsharp`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiioCsharp` | `efiio-csharp.dll` | CSharp | split | `Quire.EficoreImpl`, `Quire.Mpl` | 15 | active / mixed | incomplete | Not recorded |
@@ -640,10 +640,10 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Native.ExitloggerAppSh` | `exitlogger_app_sh.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Cryptomt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.TeleconUtils` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.I18nmt` | `i18nmt.dll` | Native | native project | `Quire.Native.Rtlcoremt`, `Quire.Native.Ucore68`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Liappcoremt` | `liappcoremt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Libgifmt` | `libgifmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Libjpegmt` | `libjpegmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Libpngmt` | `libpngmt.dll` | Native | native project | `Quire.Native.ZlibNgmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Libtiffmt` | `libtiffmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Libgifmt` | `chartappole_sh/libgifmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Libjpegmt` | `chartappole_sh/libjpegmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Libpngmt` | `chartappole_sh/libpngmt.dll` | Native | native project | `Quire.Native.ZlibNgmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Libtiffmt` | `chartappole_sh/libtiffmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Licommonmt` | `licommonmt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Limanifestmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Limanifestmt` | `limanifestmt.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt`, `Quire.Native.Utfstrmt`, `Quire.Native.Xercescmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Lutilsmt` | `lutilsmt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
@@ -657,12 +657,12 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Native.Srvcmgrmt` | `srvcmgrmt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.TeleconUtils` | `telecon_utils.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Ucore68` | `ucore68.dll` | Native | native project | `Quire.Native.Udata68` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Udata68` | `udata68.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Ui18n68` | `ui18n68.dll` | Native | native project | `Quire.Native.Ucore68` | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Udata68` | `udata68.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
+| `Quire.Native.Ui18n68` | `chartappole_sh/ui18n68.dll` | Native | native project | `Quire.Native.Ucore68` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Utfstrmt` | `utfstrmt.dll` | Native | native project | `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Utl` | `utl.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Xercescmt` | `xercescmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.ZlibNgmt` | `zlib-ngmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.ZlibNgmt` | `chartappole_sh/zlib-ngmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
 
 ## Not mirrored
 

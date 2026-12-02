@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T10:31:40+00:00",
-  "revision": "6c9718fa01a3fcbc03cd3a3bcccb2f161bc68b5a",
+  "generated_at": "2026-12-02T12:15:59+00:00",
+  "revision": "82e85ef19071810b738f1e702c68027d44743ee0",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -3268,7 +3268,7 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 141,
+      "stub_bodies": 144,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -12882,7 +12882,7 @@
       "name": "Quire.Native.Libgifmt",
       "original": {
         "name": "libgifmt",
-        "file": "libgifmt.dll",
+        "file": "chartappole_sh/libgifmt.dll",
         "mvid": null,
         "references": [],
         "native_imports": [
@@ -12907,7 +12907,7 @@
       "name": "Quire.Native.Libjpegmt",
       "original": {
         "name": "libjpegmt",
-        "file": "libjpegmt.dll",
+        "file": "chartappole_sh/libjpegmt.dll",
         "mvid": null,
         "references": [],
         "native_imports": [
@@ -12932,7 +12932,7 @@
       "name": "Quire.Native.Libpngmt",
       "original": {
         "name": "libpngmt",
-        "file": "libpngmt.dll",
+        "file": "chartappole_sh/libpngmt.dll",
         "mvid": null,
         "references": [],
         "native_imports": [
@@ -12960,7 +12960,7 @@
       "name": "Quire.Native.Libtiffmt",
       "original": {
         "name": "libtiffmt",
-        "file": "libtiffmt.dll",
+        "file": "chartappole_sh/libtiffmt.dll",
         "mvid": null,
         "references": [],
         "native_imports": [
@@ -13604,7 +13604,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.Ucore68"
@@ -13615,7 +13615,7 @@
       "name": "Quire.Native.Ui18n68",
       "original": {
         "name": "ui18n68",
-        "file": "ui18n68.dll",
+        "file": "chartappole_sh/ui18n68.dll",
         "mvid": null,
         "references": [],
         "native_imports": [
@@ -13750,7 +13750,7 @@
       "name": "Quire.Native.ZlibNgmt",
       "original": {
         "name": "zlib-ngmt",
-        "file": "zlib-ngmt.dll",
+        "file": "chartappole_sh/zlib-ngmt.dll",
         "mvid": null,
         "references": [],
         "native_imports": [
