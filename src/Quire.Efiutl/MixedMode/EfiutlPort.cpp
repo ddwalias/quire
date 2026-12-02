@@ -457,14 +457,10 @@ namespace Quire::Efi
 
     namespace Managed
     {
-        [Quire::Mirror::MirrorOfAttribute("Efi.Managed.mcComplex, efiutl")]
-        [System::Runtime::InteropServices::StructLayout(System::Runtime::InteropServices::LayoutKind::Sequential, Size = 16)]
-        [System::Runtime::CompilerServices::NativeCppClassAttribute]
-        [System::CLSCompliant(false)]
-        public value struct mcComplex
+        struct mcComplex
         {
-        private:
             double alignment;
+            double padding;
         };
     }
 
@@ -474,6 +470,8 @@ namespace Quire::Efi
     public delegate double delegate_dbl_to_dbl(double x);
     [Quire::Mirror::MirrorOfAttribute("Efi.delegate_dbl_to_cplx, efiutl")]
     public delegate void delegate_dbl_to_cplx(Managed::mcComplex& result, double value);
+    [Quire::Mirror::MirrorOfAttribute("Efi.delegate_cplx_to_cplx, efiutl")]
+    public delegate void delegate_cplx_to_cplx(Managed::mcComplex& result, const Managed::mcComplex& value);
 
     [Quire::Mirror::MirrorOfAttribute("Efi.Fdelegate, efiutl")]
     public ref class Fdelegate
@@ -510,6 +508,14 @@ namespace Quire::Efi
         [Quire::Mirror::MirrorStubAttribute]
         __declspec(noinline)
         void invoke_dbl_to_cplx(Quire::Efi::Managed::mcComplex& result, double value)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        void invoke_cplx_to_cplx(Quire::Efi::Managed::mcComplex& result,
+            const Quire::Efi::Managed::mcComplex& value)
         {
             throw Quire::Mirror::MirrorStub::NotImplemented();
         }
@@ -573,6 +579,18 @@ namespace Quire::Efi
         {
             Fdelegate^ instance = gcnew Fdelegate(f, nullptr);
             return gcnew delegate_dbl_to_cplx(instance, &Fdelegate::invoke_dbl_to_cplx);
+        }
+
+        static delegate_cplx_to_cplx^ cplx_to_cplx(Quire::Mpl::Run::Function^ f, Quire::Mcd::Dim^ d)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, d);
+            return gcnew delegate_cplx_to_cplx(instance, &Fdelegate::invoke_cplx_to_cplx);
+        }
+
+        static delegate_cplx_to_cplx^ cplx_to_cplx(Quire::Mpl::Run::Function^ f)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, nullptr);
+            return gcnew delegate_cplx_to_cplx(instance, &Fdelegate::invoke_cplx_to_cplx);
         }
     };
 }

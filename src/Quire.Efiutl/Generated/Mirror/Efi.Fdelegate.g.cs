@@ -19,8 +19,4 @@ public partial class Fdelegate
     private unsafe void invoke_cplx_to_cplx(global::Quire.Efi.Managed.mcComplex* res, global::Quire.Efi.Managed.mcComplex* v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private unsafe void invoke_dbl_to_cplx(global::Quire.Efi.Managed.mcComplex* res, double v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Efi.delegate_cplx_to_cplx cplx_to_cplx(global::Quire.Mpl.Run.Function f, global::Quire.Mcd.Dim d) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Efi.delegate_cplx_to_cplx cplx_to_cplx(global::Quire.Mpl.Run.Function f) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
