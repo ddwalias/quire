@@ -98,6 +98,7 @@ private:
 class btkString {
 public:
     operator char const*() const;
+    bool IsEmpty() const;
 private:
     char const* data;
 };
@@ -119,6 +120,7 @@ private:
 class btkZString {
 public:
     operator char const*() const;
+    bool IsNull() const;
 private:
     char const* data;
 };
@@ -766,9 +768,11 @@ btkSpinLock::operator _RTL_CRITICAL_SECTION*() const {
 btkThrEvent::operator void*() const { return handle; }
 
 btkString::operator char const*() const { return data; }
+bool btkString::IsEmpty() const { return *data == '\0'; }
 btkWString::operator wchar_t const*() const { return data; }
 btkWZString::operator wchar_t const*() const { return data; }
 btkZString::operator char const*() const { return data; }
+bool btkZString::IsNull() const { return data == nullptr; }
 btkTime::operator __int64() const { return value; }
 
 template<class Closer, class Handle>

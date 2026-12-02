@@ -1,4 +1,6 @@
 EXPORTS
+    ?IsEmpty@btkString@@QEBA_NXZ @4497
+    ?IsNull@btkZString@@QEBA_NXZ @4543
     ?LogMessage@btkDummyLogStream@@UEAA_NPEAU__timeb64@@DAEBVbtkString@@1H1@Z @4642
     ?Count@?$btkBaseArray@PEAUTreeNodeT@@$02UbtkSysAllocatorBase@@$0A@U?$ArrDtorNone@PEAUTreeNodeT@@@@@@QEBAHXZ @3373
     ?GetDataPtr@?$btkXArrayBase@DVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEADXZ @3900

@@ -1,4 +1,4 @@
-# Lane N2 checkpoint: baselibmt (D38)
+# Lane N2 checkpoint: baselibmt (D36)
 
 - Owner: Lane N2 worker (Orca task `task_b914ffb688b9`).
 - Branch: `feature/codex-native-n2`.
@@ -19,9 +19,11 @@ Batch 5, landed as `c78fc8829`: `btkXArrayBase`/`btkMapBase` data-pointer access
 
 Batch 6, landed as `3774df9be`: `nmsRecArrCount`, three null-default file/storage accessors, and `btkBaseArray::Count` (5 exports). The native gate checked all 180 exports with no failures or unverified targets.
 
-Batch 7 currently prepared: true-returning file, event, and network callbacks plus `btkDummyLogStream::LogMessage` (9 exports). Direct Release object comparison reports 189/189 exports exact across the seven batches. Run `lane_merge.py` to record the batch gate and land it.
+Batch 7, landed as `86928526b`: true-returning file, event, and network callbacks plus `btkDummyLogStream::LogMessage` (9 exports). The native gate checked all 189 exports with no failures or unverified targets.
+
+Batch 8 prepared: `btkString::IsEmpty` and `btkZString::IsNull` (2 exports). Their Release bytes match the original exactly; the two similarly small `btkSWLabel`/`btkSWVersion::IsDefined` functions remain unimplemented because the current idiomatic expression emits a different byte sequence.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,445 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,443 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
