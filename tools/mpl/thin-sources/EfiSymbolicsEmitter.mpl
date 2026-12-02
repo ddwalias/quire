@@ -489,6 +489,8 @@ $$4uk_8f475bc :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4uk_8f475bc captures ignored = let values : Mpl.ObjectArray = object_array([captures[0], captures[2]]) in let labels : Mpl.Object = captures[1] in tail eBind (emit_seq_map (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ul_8f4767c113 values 2) ((EfiSymbolicsLabels.values.label_list).Call_1(captures[1]))) (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4un_8f477fc114 labels 2)
 $$4uj_8f474fc :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4uj_8f474fc captures ignored = let values : Mpl.ObjectArray = object_array([captures[0], captures[1], captures[2]]) in let prefix = case captures[2] of MuPad -> eempty null | Axiom -> emitString EfiSymbolicsLexer.values.lexer_labels_separator | _ -> match_failure in tail eBind prefix (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4uk_8f475bc115 values 2)
+$$54j_88eaeb4 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$54j_88eaeb4 function value = let saved : Mpl.Object = function in tail emit_sym (emit_quoted (saved.Call_1(value)))
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
