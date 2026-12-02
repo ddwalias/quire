@@ -365,6 +365,10 @@ field $$4uv_8f47eec27
 static $$4uv_8f47eec27 : System.Delegate = delegate $$4uv_8f47eec
 field _preemit28
 static _preemit28 : Mpl.Object = delegate _preemit
+field _preemit_t54
+static _preemit_t54 : Mpl.Object = delegate EfiSymbolicsEmitter.values._preemit_t
+field $$5bt_8dfbec455
+static $$5bt_8dfbec455 : System.Delegate = delegate $$5bt_8dfbec4
 field $$4vg_8f4b33c35
 static $$4vg_8f4b33c35 : System.Delegate = delegate $$4vg_8f4b33c
 field $$4v7_8f4481452
@@ -781,6 +785,9 @@ $$4t4_8ef2fec captures value = tail emit_seq captures
 emit_seq list = case list of null -> tail eempty null | Cons pair -> let rest = pair.Field2 in tail eBind pair.Field1 (Mpl.Run.Function.closure $$4t4_8ef2fec121 rest 2)
 apptok format token arguments = new App(new Literal(omaptok format token), arguments)
 t_parens format expression = let saved : Mpl.Object = format in tail pe_bind (_preemit_t format expression) (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$5dd_8e059a060 saved 2)
+$$5bt_8dfbec4 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+t_mult format operation expressions = case expressions of null -> match_failure | Cons first -> case first.Field2 of null -> match_failure | Cons second -> case second.Field2 of Cons _ -> match_failure | null -> let captures : Mpl.ObjectArray = object_array([format,operation]) in tail pe_bind (pe_map ((_preemit_t54).Call_1(format)) (new Mpl.Run.Cons(first.Field1, new Mpl.Run.Cons(second.Field1, null)))) (Mpl.Run.Function.closure $$5bt_8dfbec455 captures 2)
+$$5bt_8dfbec4 captures expressions = case expressions of null -> match_failure | Cons first -> case first.Field2 of null -> match_failure | Cons second -> case second.Field2 of Cons _ -> match_failure | null -> let second_unary : Mpl.Object = destructure_uminus(second.Field1) in let result : Mpl.Object = case destructure_uminus(first.Field1) of null -> case second_unary of null -> let saved_operator : Mpl.Object = captures[1] in saved_operator.Call_3(captures[0], first.Field1, second.Field1) | Just second_inner -> uminus(captures[0], (let saved_operator : Mpl.Object = captures[1] in saved_operator.Call_3(captures[0], first.Field1, second_inner))) | Just first_inner -> case second_unary of null -> uminus(captures[0], (let saved_operator : Mpl.Object = captures[1] in saved_operator.Call_3(captures[0], first_inner, second.Field1))) | Just second_inner -> let saved_operator : Mpl.Object = captures[1] in saved_operator.Call_3(captures[0], first_inner, second_inner) in tail pe_return result
 t_plus_2nd format expressions = case expressions of null -> match_failure | Cons first -> case first.Field2 of null -> match_failure | Cons second -> case second.Field2 of Cons _ -> match_failure | null -> let saved : Mpl.Object = format in tail pe_bind (pe_seq(new Mpl.Run.Cons(_preemit format first.Field1, new Mpl.Run.Cons(_preemit_t format second.Field1, null)))) (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$5dt_8e067e861 saved 2)
 t_minus_2nd format expressions = case expressions of null -> match_failure | Cons first -> case first.Field2 of null -> match_failure | Cons second -> case second.Field2 of Cons _ -> match_failure | null -> let saved : Mpl.Object = format in tail pe_bind (pe_seq(new Mpl.Run.Cons(_preemit format first.Field1, new Mpl.Run.Cons(_preemit_t format second.Field1, null)))) (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$5ed_8e0c65462 saved 2)
 t_uminus format expressions = case expressions of null -> match_failure | Cons first -> case first.Field2 of Cons _ -> match_failure | null -> let saved : Mpl.Object = format in tail pe_bind (_preemit_t format first.Field1) (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$5et_8e104b063 saved 2)
