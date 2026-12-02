@@ -2364,6 +2364,18 @@ static void EmitTailValue(MplExpr expression,
         locals.Remove(let.Name);
         return;
     }
+    if (expression is MplCaseTag taggedCase)
+    {
+        EmitDataConstructorSwitch(taggedCase, il, locals, arguments, methods, typeAliases, install, methodName);
+        return;
+    }
+    if (expression is MplMatchFailure failure)
+    {
+        if (failure.Value is not null)
+            EmitValue(failure.Value, il, locals, arguments, methods, typeAliases, install);
+        EmitPatternMatchException(il, install);
+        return;
+    }
     if (expression is MplIfTruthy conditional)
     {
         var elseLabel = il.DefineLabel();
