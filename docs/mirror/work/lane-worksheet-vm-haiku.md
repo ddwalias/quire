@@ -31,3 +31,12 @@
   - `HandleHeaderFooterNavigation`: header/footer local slots and branch layout differ.
 - Not attempted: `set_WorksheetPageLayoutMode`, `OnRequestMoveAndResize`, `Paste`.
 - Ordinal note: `layout.py` (non-dry) on this type moved nested types and fields out of `Generated/` and shifted most existing closure ordinals by about -10, so it was reverted. The three ordinal mismatches above need a member-order change that keeps the other ordinals.
+
+## Checkpoint (worksheet-vm-haiku, lane continuation, branch feature/haiku-wsvm-4-2)
+
+- Exact this batch: `OnPropertyChanged` (Release IL is an if-chain with returns, callvirt/brfalse shape), `CreateTextRegionFromEquationControl` (`sender as DependencyObject`, `System.Windows.Forms.InputLanguage` fully qualified through a `FrameworkReference` to `Microsoft.WindowsDesktop.App.WindowsForms`; `UseWindowsForms` was rejected because it adds System.Drawing and makes `Point`/`Size` ambiguous in the generated partials).
+- Gate: `release_il.py --base main --project Quire.Controls.Worksheet --type ...WorksheetViewModel` FAIL only on existing parks; exact 3107 (was 3105), no new failures (report `.mirror-cache/release-il-6c21349e2741/release-il.json`).
+- Parked again with recorded reasons:
+  - `MoveByPage`: Release IL keeps `newInsertionPoint.Y` on the stack across the `GridArea` store. A named local stores the grid area first; `GridArea.Height` or `(gridArea = ...).Height` adds a struct temp (one extra Rect slot). Closure and other locals match.
+  - `HandleItemsOverlapWithPageWideSizables`: closure 589 matches; Mathcad slots the item Rect after the enumerable and first-overlapped locals (slots 3-5). A named Rect local lands at slot 3; an inline `GetItemRect(...).Top` puts the temp at slot 4.
+- Still open (not re-attempted in this batch): constructors and `.cctor`, `CanDeleteVerticalSpace`, `AddItemAtLocation`, `CanMoveInDirection`, `DirectionalMoveHandler` (both overloads), `OnRequestMoveAndResize`, `FindOnce`, `Paste`, `DeleteItemIfNeeded`, `ChangePageLayoutAndGridAreaIfNeeded`, `SetupDefaultPageLayout`, `UpdateIsRegionBorderShownState`, `GetTabNavigatableItems`, `ChildTriggeredResizeHandler`, `HandlePageWideSizableHeightChanged`, `HandleHeaderFooterNavigation`, `HandlePageWideSizablePasted`. Their earlier park reasons still stand per the gate report.

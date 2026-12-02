@@ -942,7 +942,31 @@ public void DeleteActiveItem()
     }
 
 public void CreateTextRegionFromEquationControl(IEquationControl sender)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+{
+    string content = sender.CurrentNodeSExpression + " ";
+    bool isRegionBorderVisible = WhiteboardDependencyProperties.GetIsRegionBorderVisible(sender as DependencyObject);
+    XmlLanguage language = XmlLanguage.GetLanguage(System.Windows.Forms.InputLanguage.CurrentInputLanguage.Culture.Name);
+    IRichTextBase textRegion = ControlCreator.CreateTextboxControl(GetCurrentTextFormatClone(GetCurrentTextFormat()), language, content, DataFormats.Text, caretPositionAtTheEnd: true, _textStylesManager.TextStyleChangedHandler, isRegionBorderVisible);
+    WorksheetCommand worksheetCommand = null;
+    if (ActiveItem is EquationControl)
+    {
+        worksheetCommand = new CreateTextRegionFromEquationControlCommand(this, textRegion, sender);
+    }
+    else if (ActiveItem is CollapsibleAreaControl collapsibleAreaControl && collapsibleAreaControl.ActiveItem is SolveBlockControl activeItem && activeItem.ActiveItem is EquationControl)
+    {
+        worksheetCommand = new CreateTextRegionFromWhiteboardControlCommand((IMathboardViewModel)activeItem.DataContext, textRegion, sender);
+    }
+    else if (ActiveItem is CollapsibleAreaControl collapsibleAreaControl2 && collapsibleAreaControl2.ActiveItem is EquationControl)
+    {
+        worksheetCommand = new CreateTextRegionFromWhiteboardControlCommand((IMathboardViewModel)collapsibleAreaControl2.DataContext, textRegion, sender);
+    }
+    else if (ActiveItem is SolveBlockControl solveBlockControl && solveBlockControl.ActiveItem is EquationControl)
+    {
+        worksheetCommand = new CreateTextRegionFromWhiteboardControlCommand((IMathboardViewModel)solveBlockControl.DataContext, textRegion, sender);
+    }
+
+    worksheetCommand?.Execute();
+}
 
 public double NonprintableSpaceButtonHeight
     {
@@ -2082,7 +2106,44 @@ public global::Quire.Controls.Worksheet.IWorksheetSection ActiveSection
         }
     }
 
-protected override void OnPropertyChanged(string propertyName) => base.OnPropertyChanged(propertyName);
+protected override void OnPropertyChanged(string propertyName)
+    {
+        base.OnPropertyChanged(propertyName);
+        if (propertyName == "ActiveSection")
+        {
+            OnPropertyChanged("ActiveItem");
+            OnPropertyChanged("SelectedItems");
+            OnPropertyChanged("IsHeaderActive");
+            OnPropertyChanged("IsFooterActive");
+            return;
+        }
+
+        if (propertyName == "ActiveItem")
+        {
+            OnPropertyChanged("ActiveDescendant");
+            OnPropertyChanged("SelectedDescendants");
+            return;
+        }
+
+        if (propertyName == "SelectedItems")
+        {
+            OnPropertyChanged("SelectedDescendants");
+            return;
+        }
+
+        if (propertyName == "ActiveDescendant")
+        {
+            UpdateIsInLimboProperty();
+            CurrentElementChanged();
+            return;
+        }
+
+        if (propertyName == "SelectedDescendants")
+        {
+            UpdateHasSelectionProperty();
+            CurrentElementChanged();
+        }
+    }
 
 public int CurrentPageNumber
     {
@@ -4505,77 +4566,9 @@ private bool CanInsertOperator(object operatorName)
         return !_operatorExclusionMap.Any((KeyValuePair<Type, IEnumerable<string>> pair) => pair.Key.IsAssignableFrom(containerType) && pair.Value.Contains(operatorName));
     }
 
-[global::Quire.Mirror.MirrorStub]
-private void MoveByPage(Direction direction)
-{
-    if ((direction != Direction.Up && direction != Direction.Down) || !IsContentActive || SelectedDescendants.Any())
-    {
-        return;
-    }
-
-    IWorksheetPage activePage = ActivePage;
-    IScrollInfo scrollInfo = VisualHelper.GetScrollViewerRect(activePage, out Rect scrollViewerBounds);
-    if (scrollInfo == null)
-    {
-        DebugTools.FailAssertion("ScrollViewer is null.");
-        return;
-    }
-
-    IWorksheetControl worksheetControl = VisualHelper.FindWorksheetControlAncestor(activePage);
-    Point descendantInsertionPoint = GetDescendantInsertionPoint();
-    double insertionY = VisualHelper.TranslateWorksheetLocationToScrollViewport(scrollInfo, worksheetControl, descendantInsertionPoint.Y);
-    if (insertionY.IsLessThanOrEqual(scrollViewerBounds.Top) || insertionY.IsGreaterThanOrEqual(scrollViewerBounds.Bottom))
-    {
-        insertionY = direction == Direction.Up ? scrollViewerBounds.Bottom : scrollViewerBounds.Top;
-    }
-
-    double availablePageHeight = direction == Direction.Up
-        ? scrollViewerBounds.Top
-        : scrollInfo.ExtentHeight - scrollViewerBounds.Bottom;
-    double pageHeight = availablePageHeight.IsGreaterThan(scrollViewerBounds.Height)
-        ? scrollViewerBounds.Height
-        : availablePageHeight;
-    if (direction == Direction.Up)
-    {
-        pageHeight = 0.0 - pageHeight;
-    }
-
-    double targetY = insertionY + pageHeight;
-    double worksheetY = VisualHelper.TranslateScrollViewportLocationToWorksheet(scrollInfo, worksheetControl, targetY, direction);
-    Point newInsertionPoint = _worksheetGrid.GetNearestInsertionPointIgnoringRestrictedAreas(new Point(descendantInsertionPoint.X, worksheetY));
-    Rect gridArea = _worksheetGrid.GridArea;
-    if (newInsertionPoint.Y.IsGreaterThanOrEqual(gridArea.Height))
-    {
-        gridArea = _worksheetGrid.GridArea;
-        newInsertionPoint.Y = gridArea.Height - PageLayout.GridCellSize.Height;
-    }
-
-    if (newInsertionPoint.Y.IsLessThan(0.0))
-    {
-        newInsertionPoint.Y = 0.0;
-    }
-
-    if (direction == Direction.Up)
-    {
-        scrollInfo.PageUp();
-    }
-    else
-    {
-        scrollInfo.PageDown();
-    }
-
-    if (newInsertionPoint.Y == descendantInsertionPoint.Y)
-    {
-        return;
-    }
-
-    InsertionPoint = newInsertionPoint;
-    IWhiteboardItem activeDescendant = ActiveDescendant;
-    if (activeDescendant != null && !(activeDescendant is IWhiteboardControl))
-    {
-        activeDescendant.NavigateIntoItem(direction);
-    }
-}
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL pushes newInsertionPoint.Y before the grid area is read; a named local stores the grid area first, GridArea.Height or (grid = ...).Height add a struct temp (one extra Rect slot). Closure and other locals match.")]
+    private void MoveByPage(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private bool CanSeparateOverlappedItems(global::Quire.Dimension dimension)
 {
@@ -5205,8 +5198,9 @@ private void HookupDraggerHandlers()
         }
     }
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad loads the display-class receiver before GetItemRect; Roslyn evaluates it before storing the captured top-edge local, leaving ldarg.0 where Mathcad has ldloc.0")]
-private void HandleItemsOverlapWithPageWideSizables(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("closure ordinal 589 matches; Mathcad slots the item Rect after the enumerable and first-overlapped locals (slots 3-5); a named Rect local lands at slot 3, an inline GetItemRect(...).Top puts the temp at slot 4.")]
+    private void HandleItemsOverlapWithPageWideSizables(IEnumerable<IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, double verticalOffset)
 {
