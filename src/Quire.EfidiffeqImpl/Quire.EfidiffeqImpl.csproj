@@ -2,6 +2,35 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+    <UseIJWHost>true</UseIJWHost>
   </PropertyGroup>
   <Import Project="Generated\Mirror.props" />
+
+  <PropertyGroup>
+    <QuireMsvcInstallDir Condition="'$(QuireMsvcInstallDir)' == ''">C:\BuildTools\VS18.6-msvc\</QuireMsvcInstallDir>
+  </PropertyGroup>
+
+  <Target Name="RequirePinnedMsvcForMixedModeRelease" BeforeTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Error Condition="'$(QuireMsvcInstallDir)' == ''" Text="Quire.EfidiffeqImpl Release needs MSVC 19.51.36246 (D19)." />
+  </Target>
+
+  <Target Name="BuildMixedModeRelease" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <_QuireMirrorReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Mirror'" />
+      <_QuireEficoreReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.EficoreImpl'" />
+      <_QuireEfimatrixReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.EfimatrixImpl'" />
+      <_QuireEfiutlReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Efiutl'" />
+      <_QuireMplReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Mpl'" />
+      <_QuireMplModuleReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.MplModule'" />
+    </ItemGroup>
+    <Error Condition="'@(_QuireMirrorReference)' == ''" Text="Quire.Mirror.dll is not among this project's references." />
+    <Error Condition="'@(_QuireEficoreReference)' == ''" Text="Quire.EficoreImpl.dll is not among this project's references." />
+    <Error Condition="'@(_QuireEfimatrixReference)' == ''" Text="Quire.EfimatrixImpl.dll is not among this project's references." />
+    <Error Condition="'@(_QuireEfiutlReference)' == ''" Text="Quire.Efiutl.dll is not among this project's references." />
+    <Error Condition="'@(_QuireMplReference)' == ''" Text="Quire.Mpl.dll is not among this project's references." />
+    <Error Condition="'@(_QuireMplModuleReference)' == ''" Text="Quire.MplModule.dll is not among this project's references." />
+    <Exec Command="&quot;$(QuireMsvcInstallDir)MSBuild\Current\Bin\amd64\MSBuild.exe&quot; &quot;$(MSBuildProjectDirectory)\MixedMode\Quire.EfidiffeqImpl.vcxproj&quot; /t:Rebuild /m /p:Configuration=Release /p:Platform=x64 /p:AssemblyOutDir=&quot;$(TargetDir.TrimEnd('\'))&quot; /p:QuireMirrorPath=&quot;@(_QuireMirrorReference-&gt;'%(FullPath)')&quot; /p:QuireEficorePath=&quot;@(_QuireEficoreReference-&gt;'%(FullPath)')&quot; /p:QuireEfimatrixPath=&quot;@(_QuireEfimatrixReference-&gt;'%(FullPath)')&quot; /p:QuireEfiutlPath=&quot;@(_QuireEfiutlReference-&gt;'%(FullPath)')&quot; /p:QuireMplPath=&quot;@(_QuireMplReference-&gt;'%(FullPath)')&quot; /p:QuireMplModulePath=&quot;@(_QuireMplModuleReference-&gt;'%(FullPath)')&quot; /v:minimal" />
+    <Delete Files="$(TargetDir)Quire.EfidiffeqImpl.pdb" />
+  </Target>
 </Project>
