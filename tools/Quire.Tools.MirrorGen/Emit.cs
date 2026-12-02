@@ -66,7 +66,7 @@ public static class Emit
         // A C++/CLI target that is still another assembly's D2 host would silently lose that assembly's C#
         // (iengine's Quire.Engine hosts engutils-mgd): split the hosted assembly first.
         var stranded = rules.Scope.Values.Select(e => e.Assembly).Distinct(StringComparer.OrdinalIgnoreCase)
-            .Where(a => !Rules.IsDeferredAssembly(a) && rules.IsCppProject(rules.HostFor(a)) && rules.HostFor(a) != Rules.ProjectFor(a))
+            .Where(a => rules.IsCppProject(rules.HostFor(a)) && rules.HostFor(a) != Rules.ProjectFor(a))
             .ToList();
         if (stranded.Count > 0)
             throw new InvalidOperationException("split these before their C++/CLI host: " +

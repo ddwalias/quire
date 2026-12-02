@@ -40,7 +40,7 @@ public static class AssemblyMap
                         : language == nameof(Language.CppCli) ? "interim C# host; C++/CLI vcxproj migration pending"
                         : null
                         : null,
-                    target_exists = exists, deferred = Rules.IsDeferredAssembly(group.Key),
+                    target_exists = exists, deferred = false,
                     mvid = md.GetGuid(md.GetModuleDefinition().Mvid).ToString(),
                     references = md.AssemblyReferences.Select(h => md.GetString(md.GetAssemblyReference(h).Name)).Order().ToArray(),
                     native_imports = Imports(pe).Where(known.ContainsKey).Select(n => known[n]).ToArray(),
@@ -50,7 +50,7 @@ public static class AssemblyMap
             catch (Exception error) when (error is IOException or BadImageFormatException or ArgumentOutOfRangeException)
             {
                 assemblies.Add(new { name = group.Key, file = Path.GetFileName(path), project, host, language,
-                    target_exists = exists, deferred = Rules.IsDeferredAssembly(group.Key), error = error.Message });
+                    target_exists = exists, deferred = false, error = error.Message });
             }
         }
         // D20: native DLLs have no types in the type map, but the C++/CLI mirrors link against them.

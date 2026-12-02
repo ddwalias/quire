@@ -111,9 +111,6 @@ public sealed class Rules
         return rules;
     }
 
-    /// <summary>Mathcad assemblies that are deferred wholesale and so not listed type by type in the type map (D5).</summary>
-    public static bool IsDeferredAssembly(string asm) => asm is "LicenseWizard" or "Ptc.License.Plpf";
-
     /// <summary>
     /// Why an installed binary has no Quire project, for every DLL and EXE in the install that is neither in the type
     /// map nor a native D20 target (docs/mirror/scope.md). <paramref name="path"/> is relative to the install
@@ -123,13 +120,13 @@ public sealed class Rules
     {
         string stem = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
         if (path.StartsWith("chartappole_sh/", StringComparison.OrdinalIgnoreCase) || stem == "prod_dcu" || CreoPlatform.Contains(stem))
-            return "deferred: PTC Creo platform (D5)";
+            return "pending: PTC Creo platform, mirrored under D36";
         if (stem.StartsWith("mkl_") || stem is "libimalloc" or "libiomp5md") return "substitute: MathNet.Numerics for Intel oneMKL (D6)";
         if (stem.StartsWith("clearscript.")) return "dependency: Microsoft.ClearScript";
         if (stem.StartsWith("system.servicemodel.")) return "dependency: System.ServiceModel (dotnet/wcf)";
         return stem switch
         {
-            "licensewizard" or "ptc.license.plpf" => "deferred: licensing (D5)",
+            "licensewizard" or "ptc.license.plpf" => "pending: licensing, mirrored under D36",
             "mathcadprime" when path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) => "app host: built with the Quire project",
             "ijwhost" => "toolchain: .NET host shim the C++/CLI build ships",
             "documentformat.openxml" => "dependency: DocumentFormat.OpenXml",
@@ -218,7 +215,7 @@ public sealed class Rules
     /// </summary>
     private static readonly Dictionary<string, (Language Language, string Name)> Assemblies = Table(
         (Language.CSharp, ["automation", "automationmgd", "componentsmgd", "devcomponents.wpfdock", "devcomponents.wpfribbon", "efiio-csharp", "efiplot_", "efisixsigma_",
-            "interop.mathcad", "interop.mathcadautomationprivate", "interop.mathcadold", "interop.vsinterfaceslib", "mcmisc", "mplasb", "mplrun", "utilsmgd"]),
+            "interop.mathcad", "interop.mathcadautomationprivate", "interop.mathcadold", "interop.vsinterfaceslib", "licensewizard", "mcmisc", "mplasb", "mplrun", "utilsmgd"]),
         (Language.CppCli, ["efibessel_", "eficalculus_", "eficore_", "efidata_", "efidebug_", "efidiffeq_",
             "efifinance_", "efifitting_", "efifourier_", "efigraphics_", "efiimage_", "efiio_", "efimatrix_",
             "efisignal_", "efisolver_", "efispecial_", "efistatistics_", "efisymbolics_", "efiutl", "efiwavelets_",
@@ -258,6 +255,7 @@ public sealed class Rules
         "ptc.mathcadprime.automation" => "Quire.Automation",
         "ptc.engnotebook.automation" => "Quire.EngNotebook.Automation",
         "ptc.engnotebookplus.automation" => "Quire.EngNotebookPlus.Automation",
+        "ptc.oleinterop" => "Quire.Ptc.OleInterop",
         var a when a.StartsWith("ptc.") => "Quire." + asm[4..],
         // Already 1:1 before D20; the names stay.
         "mplasb" => "Quire.Mpl.Emit",

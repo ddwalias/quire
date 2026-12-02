@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T18:20:11+00:00",
-  "revision": "9f9a865d68e17fe0c58c71f5b3f9949d2b041f30",
+  "generated_at": "2026-12-02T05:20:48+00:00",
+  "revision": "75a883cac1a7e61c14f1e9de6cfe128daa9217d8",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -96,16 +96,7 @@
       "scope": "active / mixed",
       "stub_bodies": 0,
       "status": "unconfirmed",
-      "audit": {
-        "exact": 241,
-        "declarations": 99,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 0,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 0,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.Automation.Native",
         "Quire.Calculation",
@@ -333,16 +324,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -387,16 +369,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -655,16 +628,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 18,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 19,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 20,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -940,16 +904,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 29,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 30,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 32,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiMatrix",
         "Quire.McdDynamicEfi"
@@ -1221,16 +1176,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -1499,16 +1445,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 5,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 6,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 7,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
       ],
@@ -1774,16 +1711,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 3,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 4,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 15,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
       ],
@@ -2049,16 +1977,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -2319,16 +2238,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 2,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 3,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 4,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -2597,16 +2507,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -2879,16 +2780,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 10,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 11,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 18,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
       ],
@@ -3151,16 +3043,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -3424,16 +3307,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -3702,16 +3576,7 @@
       "scope": "active / mixed",
       "stub_bodies": 15,
       "status": "incomplete",
-      "audit": {
-        "exact": 87,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 17,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 17,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiioImpl"
       ],
@@ -3770,16 +3635,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 11,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 12,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 18,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiPlot",
         "Quire.EfiplotImpl",
@@ -4068,16 +3924,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 6,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 7,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 9,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -4137,16 +3984,7 @@
       "scope": "active / mixed",
       "stub_bodies": 48,
       "status": "incomplete",
-      "audit": {
-        "exact": 274,
-        "declarations": 5,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 50,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 54,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiPlot",
         "Quire.McdDynamicEfi",
@@ -4195,16 +4033,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -4471,16 +4300,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -4535,16 +4355,7 @@
       "scope": "active / mixed",
       "stub_bodies": 12,
       "status": "incomplete",
-      "audit": {
-        "exact": 207,
-        "declarations": 5,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 15,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 16,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdDynamicEfi"
       ],
@@ -4603,16 +4414,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 24,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 25,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 28,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -4877,16 +4679,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -5143,16 +4936,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -5446,16 +5230,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 66,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 67,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 88,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdTranslator"
       ],
@@ -5760,16 +5535,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 242,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 263,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 416,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.Automationmgd",
         "Quire.EfiSymbolics"
@@ -5829,16 +5595,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 13,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 24,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 30,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiSymbolics",
         "Quire.EfiSymbolicsEmitter",
@@ -5910,16 +5667,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 80,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 729,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 1150,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiSymbolics",
         "Quire.EfiSymbolicsEmitter",
@@ -5980,16 +5728,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 8,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 9,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 23,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiSymbolicsEmitter",
         "Quire.EfiSymbolicsLexer",
@@ -6053,16 +5792,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 16,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 19,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 27,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiSymbolics",
         "Quire.EfiSymbolicsEmitter",
@@ -6130,16 +5860,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 110,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 167,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 229,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiSymbolics",
         "Quire.EfiSymbolicsEmitter",
@@ -6422,16 +6143,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b4df492a9922/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -6917,16 +6629,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 15,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 20,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 23,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiCore",
         "Quire.EfiSymbolics",
@@ -7369,7 +7072,7 @@
         "abstract": 23
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 189,
+      "stub_bodies": 18,
       "status": "incomplete",
       "audit": null,
       "dependents": [],
@@ -7623,16 +7326,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 80,
       "status": "incomplete",
-      "audit": {
-        "exact": 104,
-        "declarations": 0,
-        "native_pairs": 6,
-        "toolset_support": 65,
-        "remaining": 0,
-        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
-        "missing_original_methods": 94,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.Mceng",
         "Quire.Mcfront12"
@@ -7752,16 +7446,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 106,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 107,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 120,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -7806,16 +7491,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -8036,16 +7712,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 255,
       "status": "incomplete",
-      "audit": {
-        "exact": 295,
-        "declarations": 87,
-        "native_pairs": 23,
-        "toolset_support": 80,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 227,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.Mccore12",
         "Quire.Mcfront12"
@@ -8094,16 +7761,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 141,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 224,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 265,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiCore",
         "Quire.EfiDiffEQ",
@@ -8171,16 +7829,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 25,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 26,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 27,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdStaticUnitSystemCGS",
         "Quire.McdStaticUnitSystemSI"
@@ -8234,16 +7883,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 11,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 12,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 13,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdUnitSystemCGS"
       ],
@@ -8293,16 +7933,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 10,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 11,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 12,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdUnitSystemMKS"
       ],
@@ -8349,16 +7980,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 2,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 3,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 4,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdUnitSystemNone"
       ],
@@ -8411,16 +8033,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 3,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 4,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 5,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdStaticUnitSystemMKS",
         "Quire.McdStaticUnitSystemUS",
@@ -8472,16 +8085,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 10,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 11,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 12,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdUnitSystemUS"
       ],
@@ -8558,16 +8162,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 109,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 110,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 116,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -8618,16 +8213,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 10,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 11,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 12,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -8681,16 +8267,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 2,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 3,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 4,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -8741,16 +8318,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 10,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 11,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 12,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -8810,16 +8378,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 10,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 11,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 16,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.McdUnitSystemMKS",
         "Quire.McdUnitSystemUS"
@@ -8876,16 +8435,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 3,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 4,
-        "report": ".mirror-cache/release-il-7cb4d5b671d9/release-il.json",
-        "missing_original_methods": 5,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -9112,16 +8662,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 0,
       "status": "unconfirmed",
-      "audit": {
-        "exact": 154,
-        "declarations": 0,
-        "native_pairs": 41,
-        "toolset_support": 66,
-        "remaining": 0,
-        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
-        "missing_original_methods": 0,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -9368,16 +8909,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 327,
       "status": "incomplete",
-      "audit": {
-        "exact": 245,
-        "declarations": 13,
-        "native_pairs": 18,
-        "toolset_support": 66,
-        "remaining": 0,
-        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
-        "missing_original_methods": 299,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.Mceng"
       ],
@@ -9461,16 +8993,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 10,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 12,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfibesselImpl",
         "Quire.EficalculusImpl",
@@ -9634,16 +9157,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b8cd4297871e/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.MplUnitSystemSI"
       ],
@@ -9690,16 +9204,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 29,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 30,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 37,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiSymbolicsMacros"
       ],
@@ -9744,16 +9249,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 123,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 134,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 152,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiCore",
         "Quire.EfiGraphics",
@@ -9816,16 +9312,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 8,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 9,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 10,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -9998,16 +9485,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 32,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 34,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -10055,16 +9533,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 1,
       "status": "incomplete",
-      "audit": {
-        "exact": 0,
-        "declarations": 0,
-        "native_pairs": 0,
-        "toolset_support": 0,
-        "remaining": 2,
-        "report": ".mirror-cache/release-il-b504d9492b78/release-il.json",
-        "missing_original_methods": 3,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [],
       "satellites": []
     },
@@ -10541,16 +10010,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 398,
       "status": "incomplete",
-      "audit": {
-        "exact": 451,
-        "declarations": 6,
-        "native_pairs": 12,
-        "toolset_support": 65,
-        "remaining": 7,
-        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
-        "missing_original_methods": 312,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.EfiAffine",
         "Quire.EfiBessel",
@@ -10818,16 +10278,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 220,
       "status": "incomplete",
-      "audit": {
-        "exact": 433,
-        "declarations": 70,
-        "native_pairs": 42,
-        "toolset_support": 67,
-        "remaining": 0,
-        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
-        "missing_original_methods": 0,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.Mceng",
         "Quire.Mcfront12"
@@ -11036,16 +10487,7 @@
       "scope": "deferred / out of scope",
       "stub_bodies": 20,
       "status": "incomplete",
-      "audit": {
-        "exact": 107,
-        "declarations": 16,
-        "native_pairs": 6,
-        "toolset_support": 65,
-        "remaining": 0,
-        "report": ".mirror-cache/release-il-5597befe02ee/release-il.json",
-        "missing_original_methods": 0,
-        "current_revision": false
-      },
+      "audit": null,
       "dependents": [
         "Quire.Mcfront12",
         "Quire.Mslisp"
@@ -11109,7 +10551,7 @@
         "abstract": 7
       },
       "scope": "active / mixed",
-      "stub_bodies": 19,
+      "stub_bodies": 14,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11530,7 +10972,7 @@
         "abstract": 189
       },
       "scope": "active / mixed",
-      "stub_bodies": 104,
+      "stub_bodies": 30,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11604,7 +11046,8 @@
         "Quire.Controls.EquationControl",
         "Quire.Controls.Whiteboard",
         "Quire.Core",
-        "Quire.Interop.Mathcad"
+        "Quire.Interop.Mathcad",
+        "Quire.Ptc.OleInterop"
       ],
       "dependencies": [
         "Quire.Automationmgd",
@@ -11615,7 +11058,7 @@
         "Quire.Controls.Whiteboard",
         "Quire.Core",
         "Quire.Interop.Mathcad",
-        "Quire.OleInterop"
+        "Quire.Ptc.OleInterop"
       ],
       "tiers": {
         "A": 0,
@@ -11626,7 +11069,7 @@
         "abstract": 151
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 3,
+      "stub_bodies": 2,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11787,7 +11230,7 @@
         "abstract": 596
       },
       "scope": "active / mixed",
-      "stub_bodies": 113,
+      "stub_bodies": 43,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -12129,7 +11572,7 @@
         "abstract": 574
       },
       "scope": "active / mixed",
-      "stub_bodies": 176,
+      "stub_bodies": 128,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -12240,7 +11683,7 @@
         "Quire.DevComponents.WpfRibbon",
         "Quire.EquationEditor",
         "Quire.Media3D",
-        "Quire.OleInterop"
+        "Quire.Ptc.OleInterop"
       ],
       "satellites": []
     },
@@ -12374,7 +11817,7 @@
         "abstract": 856
       },
       "scope": "active / mixed",
-      "stub_bodies": 543,
+      "stub_bodies": 518,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -12472,7 +11915,7 @@
       "satellites": []
     },
     {
-      "name": "Quire.OleInterop",
+      "name": "Quire.Ptc.OleInterop",
       "original": {
         "name": "Ptc.OleInterop",
         "file": "Ptc.OleInterop.dll",
@@ -12657,17 +12100,19 @@
         ]
       },
       "language": "CppCli",
-      "host": "Quire.OleInterop",
-      "split": false,
+      "host": "Quire.Ptc.OleInterop",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Core"
+      ],
       "dependencies": [
         "Quire.Core"
       ],
       "tiers": {},
       "scope": "deferred / out of scope",
-      "stub_bodies": 0,
-      "status": "unconfirmed",
+      "stub_bodies": 10,
+      "status": "incomplete",
       "audit": null,
       "dependents": [
         "Quire.Controls.ExcelComponent"
@@ -13421,7 +12866,7 @@
     {
       "file": "asyncoremt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13435,392 +12880,392 @@
     {
       "file": "baselibmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/asyncoremt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/baselibmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/chartappole_sh.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/chartdir70.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/coretools_sh.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/coreutils_sh.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/dlmmgrmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/i18nmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/i18nxmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/ic_sh.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libgifmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libjpegmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libpngmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libtiffmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libui_sh.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_cn_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_tw_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_french_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_german_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_italian_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_japanese_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_korean_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_portuguese_br_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_russian_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_spanish_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_chinese_cn_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_chinese_tw_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_french_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_german_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_italian_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_japanese_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_korean_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_portuguese_br_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_russian_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_spanish_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_chinese_cn_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_chinese_tw_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_french_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_german_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_italian_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_japanese_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_korean_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_portuguese_br_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_russian_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_spanish_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/text/compiled_resource/pro_default_resources.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/rtlcoremt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/ucore68.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/udata68.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/ui18n68.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/unifilesmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/utfstrmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/zlib-ngmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13861,16 +13306,16 @@
     {
       "file": "coretools_sh.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [
-        "Quire.OleInterop"
+        "Quire.Ptc.OleInterop"
       ],
       "satellites": []
     },
     {
       "file": "coreutils_sh.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13884,7 +13329,7 @@
     {
       "file": "dlmmgrmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13900,14 +13345,14 @@
     {
       "file": "exitlogger_app_sh.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "i18nmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13947,7 +13392,7 @@
         "Quire.Msgen",
         "Quire.Mslisp",
         "Quire.MspconsMgd",
-        "Quire.OleInterop"
+        "Quire.Ptc.OleInterop"
       ],
       "satellites": []
     },
@@ -13963,7 +13408,7 @@
     {
       "file": "liappcoremt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13984,7 +13429,7 @@
     {
       "file": "LicenseWizard.dll",
       "kind": "managed",
-      "treatment": "deferred: licensing (D5)",
+      "treatment": "pending: licensing, mirrored under D36",
       "used_by": [],
       "satellites": [
         "de",
@@ -14002,28 +13447,28 @@
     {
       "file": "LicenseWizard.exe",
       "kind": "native",
-      "treatment": "deferred: licensing (D5)",
+      "treatment": "pending: licensing, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "licommonmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "limanifestmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "lutilsmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -14121,7 +13566,7 @@
         "Quire.Native.Mspcons",
         "Quire.Native.Msprolog",
         "Quire.Native.Utl",
-        "Quire.OleInterop"
+        "Quire.Ptc.OleInterop"
       ],
       "satellites": []
     },
@@ -14138,14 +13583,14 @@
     {
       "file": "prod_dcu.exe",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "Ptc.License.Plpf.dll",
       "kind": "managed",
-      "treatment": "deferred: licensing (D5)",
+      "treatment": "pending: licensing, mirrored under D36",
       "used_by": [
         "Quire"
       ],
@@ -14163,7 +13608,7 @@
     {
       "file": "rtlcoremt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -14177,7 +13622,7 @@
     {
       "file": "srvcmgrmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -14232,7 +13677,7 @@
     {
       "file": "telecon_utils.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -14255,7 +13700,7 @@
     {
       "file": "utfstrmt.dll",
       "kind": "native",
-      "treatment": "deferred: PTC Creo platform (D5)",
+      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -14314,7 +13759,7 @@
         "Quire.Native.Mspcons",
         "Quire.Native.Msprolog",
         "Quire.Native.Utl",
-        "Quire.OleInterop"
+        "Quire.Ptc.OleInterop"
       ],
       "satellites": []
     },
@@ -14395,22 +13840,15 @@
       "name": "Quire.Mpl.Runtime",
       "role": "support (no Mathcad counterpart)",
       "hosts": []
-    },
-    {
-      "name": "Quire.Ptc.OleInterop",
-      "role": "support (no Mathcad counterpart)",
-      "hosts": []
     }
   ],
   "support": [
     "Quire.Mirror",
-    "Quire.Mpl.Runtime",
-    "Quire.Ptc.OleInterop"
+    "Quire.Mpl.Runtime"
   ],
   "available": [
     "Quire.Mirror",
-    "Quire.Mpl.Runtime",
-    "Quire.Ptc.OleInterop"
+    "Quire.Mpl.Runtime"
   ],
   "ready_now": [
     "Quire.Automation",
@@ -14437,7 +13875,7 @@
       "Quire.Calculation.Core",
       "Quire.DevComponents.WpfRibbon",
       "Quire.Media3D",
-      "Quire.OleInterop"
+      "Quire.Ptc.OleInterop"
     ],
     "Quire.DevComponents.WpfDock": [],
     "Quire.EngNotebook.Automation": [],
@@ -14490,7 +13928,7 @@
       "Quire.Native.Engutils",
       "Quire.Native.Mcaduser",
       "Quire.Native.Msprolog",
-      "Quire.OleInterop"
+      "Quire.Ptc.OleInterop"
     ],
     [
       "Quire.Controls.Core",
