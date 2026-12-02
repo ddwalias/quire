@@ -511,6 +511,8 @@ $$4ua_8efb324 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4ua_8efb324 function values = let values_array : Mpl.ObjectArray = values in object_array([function.Call_1(values_array[0]), function.Call_1(values_array[1])])
 EfiSymbolicsParser.App44 :: Mpl.Object->Mpl.Object->Mpl.Object;
 EfiSymbolicsParser.App44 head arguments = new EfiSymbolicsParser.App(head, arguments)
+$$5et_8e104b0 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$5et_8e104b0 variable expression = let result : Mpl.Object = case destructure_uminus(expression) of null -> uminus(variable, expression) | Just inner -> inner in tail pe_return result
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;

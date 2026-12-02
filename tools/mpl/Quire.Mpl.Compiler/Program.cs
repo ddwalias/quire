@@ -3712,31 +3712,60 @@ static void EmitValue(MplExpr expression,
             var justType = typeAliases.TryGetValue("MplPrelude.Just", out var aliasedJust)
                 ? aliasedJust : ResolveImportedType("MplPrelude.Just", install);
             var justLabel = il.DefineLabel();
+            var nothingLabel = il.DefineLabel();
             var end = il.DefineLabel();
             var just = il.DeclareLocal(justType);
             EmitValue(pattern.Value, il, locals, arguments, methods, typeAliases, install);
             il.Emit(OpCodes.Dup);
-            il.Emit(OpCodes.Brtrue, justLabel);
-            il.Emit(OpCodes.Pop);
-            EmitValue(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install);
-            il.Emit(OpCodes.Br, end);
-            il.MarkLabel(justLabel);
-            il.Emit(OpCodes.Stloc, just);
-            var field = justType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
-                ?? throw new MissingFieldException(justType.FullName, "Field1");
-            il.Emit(OpCodes.Ldloc, just);
-            il.Emit(OpCodes.Ldfld, field);
-            if (pattern.WhenJust is MplVariable { Name: var returnedName } && returnedName == pattern.Name)
+            il.Emit(pattern.NullFirst ? OpCodes.Brfalse : OpCodes.Brtrue,
+                pattern.NullFirst ? nothingLabel : justLabel);
+            if (pattern.NullFirst)
             {
-                // Returning the constructor field directly is the Mpl case-pattern lowering.
+                il.Emit(OpCodes.Stloc, just);
+                var field = justType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                    ?? throw new MissingFieldException(justType.FullName, "Field1");
+                il.Emit(OpCodes.Ldloc, just);
+                il.Emit(OpCodes.Ldfld, field);
+                if (pattern.WhenJust is MplVariable { Name: var returnedName } && returnedName == pattern.Name)
+                {
+                    // Returning the constructor field directly is the Mpl case-pattern lowering.
+                }
+                else
+                {
+                    var value = il.DeclareLocal(typeof(object));
+                    il.Emit(OpCodes.Stloc, value);
+                    locals[pattern.Name] = value;
+                    EmitValue(pattern.WhenJust, il, locals, arguments, methods, typeAliases, install);
+                    locals.Remove(pattern.Name);
+                }
+                il.Emit(OpCodes.Br, end);
+                il.MarkLabel(nothingLabel);
+                il.Emit(OpCodes.Pop);
+                EmitValue(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install);
             }
             else
             {
-                var value = il.DeclareLocal(typeof(object));
-                il.Emit(OpCodes.Stloc, value);
-                locals[pattern.Name] = value;
-                EmitValue(pattern.WhenJust, il, locals, arguments, methods, typeAliases, install);
-                locals.Remove(pattern.Name);
+                il.Emit(OpCodes.Pop);
+                EmitValue(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install);
+                il.Emit(OpCodes.Br, end);
+                il.MarkLabel(justLabel);
+                il.Emit(OpCodes.Stloc, just);
+                var field = justType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                    ?? throw new MissingFieldException(justType.FullName, "Field1");
+                il.Emit(OpCodes.Ldloc, just);
+                il.Emit(OpCodes.Ldfld, field);
+                if (pattern.WhenJust is MplVariable { Name: var returnedName } && returnedName == pattern.Name)
+                {
+                    // Returning the constructor field directly is the Mpl case-pattern lowering.
+                }
+                else
+                {
+                    var value = il.DeclareLocal(typeof(object));
+                    il.Emit(OpCodes.Stloc, value);
+                    locals[pattern.Name] = value;
+                    EmitValue(pattern.WhenJust, il, locals, arguments, methods, typeAliases, install);
+                    locals.Remove(pattern.Name);
+                }
             }
             il.MarkLabel(end);
             return;
