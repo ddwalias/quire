@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T08:35:38+00:00",
-  "revision": "5f80b9ebcbd097f97a814d5dee93fe99f1e61425",
+  "generated_at": "2026-12-02T09:26:56+00:00",
+  "revision": "2f3c6a9d39f41d4b8605df4361853fbdf9a1f473",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -3237,10 +3237,15 @@
         ]
       },
       "language": "CppCli",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfiimageImpl",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EfifourierImpl",
+        "Quire.Efiutl",
+        "Quire.Mpl",
+        "Quire.MplModule"
+      ],
       "dependencies": [
         "Quire.EfifourierImpl",
         "Quire.Efiutl",
@@ -3257,8 +3262,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 0,
-      "status": "unconfirmed",
+      "stub_bodies": 139,
+      "status": "incomplete",
       "audit": null,
       "dependents": [
         "Quire.EfifittingImpl",
@@ -14375,7 +14380,6 @@
         "efifitting_",
         "efifourier_",
         "efigraphics_",
-        "efiimage_",
         "efiio_",
         "efimatrix_",
         "efisignal_",

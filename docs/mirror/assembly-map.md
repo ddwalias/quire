@@ -1,7 +1,7 @@
 # Assembly dependency map
 
 Generated from installed Mathcad assembly metadata, PE imports and evaluated Release project references.
-Snapshot: 2026-12-02T08:35:38+00:00; revision `5f80b9ebcbd0`.
+Snapshot: 2026-12-02T09:26:56+00:00; revision `2f3c6a9d39f4`.
 
 This is a planning aid for step 1 of the [five-step workflow](PLAN.md). It adds no validation step.
 
@@ -72,7 +72,7 @@ Splitting one out means creating its target and moving its members in the same c
 
 | Project | Role | Mathcad assemblies it still hosts |
 |---|---|---|
-| `Quire.Efi` | D2 host | `efibessel_`, `eficalculus_`, `eficore_`, `efidata_`, `efidebug_`, `efidiffeq_`, `efifinance_`, `efifitting_`, `efifourier_`, `efigraphics_`, `efiimage_`, `efiio_`, `efimatrix_`, `efisignal_`, `efisolver_`, `efispecial_`, `efistatistics_`, `efisymbolics_`, `efiwavelets_` |
+| `Quire.Efi` | D2 host | `efibessel_`, `eficalculus_`, `eficore_`, `efidata_`, `efidebug_`, `efidiffeq_`, `efifinance_`, `efifitting_`, `efifourier_`, `efigraphics_`, `efiio_`, `efimatrix_`, `efisignal_`, `efisolver_`, `efispecial_`, `efistatistics_`, `efisymbolics_`, `efiwavelets_` |
 | `Quire.Mirror` | support (no Mathcad counterpart) | None |
 | `Quire.Mpl.Runtime` | support (no Mathcad counterpart) | None |
 
@@ -297,7 +297,7 @@ flowchart TD
     a53 -.-> a25
     a123 -.-> a25
     a137 -.-> a26
-    a23 -.-> a27
+    a23 --> a27
     a125 -.-> a27
     a137 -.-> a28
     a30 -.-> a29
@@ -502,7 +502,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.EfiGraphics` | `efigraphics.dll` | Mpl | split | `Quire.EfigraphicsImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 10 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfigraphicsImpl` | `efigraphics_.dll` | CppCli | `Quire.Efi` | `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.Creo3dfit` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiImage` | `efiimage.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.EfiimageImpl` | `efiimage_.dll` | CppCli | `Quire.Efi` | `Quire.EfifourierImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
+| `Quire.EfiimageImpl` | `efiimage_.dll` | CppCli | split | `Quire.EfifourierImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 139 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiIO` | `efiio.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiioImpl` | `efiio_.dll` | CppCli | `Quire.Efi` | `Quire.EfiioCsharp`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiioCsharp` | `efiio-csharp.dll` | CSharp | split | `Quire.EficoreImpl`, `Quire.Mpl` | 15 | active / mixed | incomplete | Not recorded |
