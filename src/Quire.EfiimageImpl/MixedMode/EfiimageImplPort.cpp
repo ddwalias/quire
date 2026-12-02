@@ -2,6 +2,14 @@
 
 #pragma warning(disable: 4100)
 
+namespace Efi
+{
+    __declspec(noinline) void Throw(System::String^ message, unsigned __int64 code)
+    {
+        Quire::Mpl::Run::AppException::Raise(message, static_cast<unsigned int>(code));
+    }
+}
+
 namespace Quire::Mcd
 {
     [Quire::Mirror::MirrorOfAttribute("Mcd.EnforceOrder, efiimage_")]
@@ -61,6 +69,50 @@ namespace Quire::Efi
         static Object^ idct(Object^ S_)
         {
             return dct_(S_, true);
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        static Object^ binarize_auto(Object^ V_)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        static Object^ binarize1(Object^ V_, Object^ X_)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        static Object^ binarize2(Object^ V_, Object^ X_, Object^ Y_, Object^ Z_, Object^ W_)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        static Object^ binarize(Object^ V_, Object^ X_, Object^ Y_, Object^ Z_, Object^ W_)
+        {
+            if (X_ == nullptr)
+            {
+                if (Y_ == nullptr && Z_ == nullptr && W_ == nullptr)
+                {
+                    return binarize_auto(V_);
+                }
+            }
+            else if (Y_ == nullptr && Z_ == nullptr && W_ == nullptr)
+            {
+                return binarize1(V_, X_);
+            }
+
+            if (X_ != nullptr && Y_ != nullptr && Z_ != nullptr && W_ != nullptr)
+            {
+                return binarize2(V_, X_, Y_, Z_, W_);
+            }
+
+            ::Efi::Throw("Wrong number of Arguments", static_cast<unsigned __int64>(-1));
+            return nullptr;
         }
     };
 }
