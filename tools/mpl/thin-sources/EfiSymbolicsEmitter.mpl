@@ -690,6 +690,24 @@ simplifyRealLit expression = case expression of Literal literal -> (case literal
 emitXMLNumToken emitter token = case token of EfiSymbolicsLexer.ITok integerToken -> tail_direct emitTaggedInl emitter null (let integer_function : Mpl.Object = EfiSymbolicsEmitter.values.emitInt in integer_function.Call_1(integerToken.Field1)) | EfiSymbolicsLexer.BigITok bigIntegerToken -> tail_direct emitTaggedInl emitter null (emitString bigIntegerToken.Field1) | EfiSymbolicsLexer.Float realToken -> tail_direct emitTaggedInl emitter null (emitString realToken.Field1) | _ -> match_failure
 $$4t0_8ef2cec :: Mpl.Object->Mpl.Object;
 $$4t0_8ef2cec value = value
+$$4t1_8ef2dac :: Mpl.Object->Mpl.Object;
+$$4t1_8ef2dac ignored = 50
+$$4t2_8ef2e6c :: Mpl.Object->Mpl.Object;
+$$4t2_8ef2e6c value = value
+$$4t9_8ef062c :: Mpl.Object->Mpl.Object;
+$$4t9_8ef062c ignored = tail eempty null
+$iparens_l_any_89324ac :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
+$iparens_l_any_89324ac ignored_left ignored_right result = result
+$iparens_r_any_893261c :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
+$iparens_r_any_893261c ignored_left ignored_right result = result
+$z1ac__895c828 :: Mpl.Object->Mpl.Object;
+$z1ac__895c828 value = value
+$z2bi__8bc1eec :: Mpl.Object->Mpl.Object;
+$z2bi__8bc1eec ignored = null
+$z2iv__8cad5a4 :: Mpl.Object->Mpl.Object;
+$z2iv__8cad5a4 value = value
+$z370__8d61964 :: Mpl.Object->Mpl.Object;
+$z370__8d61964 ignored = Mpl.Run.True.singleton
 emitXMLNum emitter expression = case expression of EfiSymbolicsParser.Literal literal -> tail_direct emitXMLNumToken emitter literal.Field1 | EfiSymbolicsParser.Parens inner -> (case inner of EfiSymbolicsParser.App(head, arguments) -> (case head of EfiSymbolicsParser.Literal operator -> (case operator.Field1 of EfiSymbolicsLexer.T_UMINUS _ -> (case arguments of null -> match_failure | Cons argument -> (case argument.Field2 of null -> (case argument.Field1 of EfiSymbolicsParser.Literal number -> tail_direct emitXMLNumToken emitter (EfiSymbolicsParser.values.negToken(number.Field1)) | _ -> match_failure) | _ -> match_failure)) | _ -> match_failure) | _ -> match_failure) | EfiSymbolicsParser.Literal literal -> tail_direct emitXMLNumToken emitter literal.Field1 | _ -> match_failure) | _ -> match_failure
 emitPiecewiseXMLPrimeElse expressions = tail emitPiecewiseXMLPrimeMore null expressions
 pfunc value = let result : Mpl.Object = value in result
