@@ -1,5 +1,6 @@
 #include <string.h>
 
+
 // Queue nodes and list heads of rtlcoremt.dll. A node keeps its link in the first word; the two data words
 // follow it. The single-producer list head is the first word of its object.
 
@@ -49,6 +50,7 @@ public:
     struct LLSCVarT {
     public:
         LLSCVarT();
+        LLSCVarT& operator=(LLSCVarT const& other);
         LLSCVarT& operator=(LLSCVarT&& other);
 
     private:
@@ -61,6 +63,7 @@ public:
     struct NodeT {
         NodeT(void const* first, void const* second);
         NodeT(void const* first, void const* second, NodeT* link, long long tag);
+        NodeT& operator=(NodeT&& other);
         NodeT& operator=(NodeT const& other);
 
         NodeT* next;
@@ -126,6 +129,12 @@ btkMPMCQueue::LLSCVarT& btkMPMCQueue::LLSCVarT::operator=(LLSCVarT&& other)
     first = other.first;
     second = other.second;
     third = other.third;
+    return *this;
+}
+
+btkMPMCQueue::LLSCVarT& btkMPMCQueue::LLSCVarT::operator=(LLSCVarT const& other)
+{
+    memcpy(this, &other, sizeof(*this));
     return *this;
 }
 
@@ -204,6 +213,16 @@ btkMPMCQueue::NodeT::NodeT(void const* first, void const* second)
 btkMPMCQueue::NodeT::NodeT(void const* first, void const* second, NodeT* link, long long tag)
     : next(nullptr), first(first), second(second), link(link), tag(tag)
 {
+}
+
+btkMPMCQueue::NodeT& btkMPMCQueue::NodeT::operator=(NodeT&& other)
+{
+    next = other.next;
+    first = other.first;
+    second = other.second;
+    link = other.link;
+    tag = other.tag;
+    return *this;
 }
 
 btkMPMCQueue::NodeT& btkMPMCQueue::NodeT::operator=(NodeT const& other)

@@ -92,6 +92,8 @@
 - Rebased to current `origin/main` after unrelated main updates; counts remain `rtlcoremt` 524/1,031 and `utfstrmt` 11/117.
 - Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 1,097 checked. Remaining exactness parks and the memory-lane ownership above are unchanged.
 
+- Queue continuation: `btkMPMCQueue::LLSCVarT::operator=(LLSCVarT const&)` matches using the class's full-object copy, and `btkMPMCQueue::NodeT::operator=(NodeT&&)` matches with direct field moves. The Release native gate passed with 1,113 checked; counts on the rebased base plus this batch are `rtlcoremt` 526/1,031 and `utfstrmt` 11/117.
+
 ## Requests for the maintainer
 
 1. `native_gate.py` has no export-set parity check. This is intentional for in-progress projects, but it needs the check before the project claims completion.
