@@ -1,5 +1,13 @@
 # Current project decisions
 
+## D39: the open-source libraries in the native chain are dependencies, not mirrored (2026-12-02)
+
+The user decided that OpenSSL, Xerces-C++, ICU, libpng, LibTIFF, zlib-ng, the IJG libjpeg and giflib, which Mathcad's native
+platform and chart binaries embed, are not mirrored. Quire's native projects reference the exact upstream versions Mathcad
+ships, recorded in `third_party/native-dependencies.md` and `.json` with how each was found. Three are not in vcpkg at the
+exact version (OpenSSL 3.5.7, ICU 68.2, IJG libjpeg 10); they come from upstream source. giflib's patch level (5.2.x) is
+unconfirmed. This supersedes the plan's open question 1 (docs/mirror/work/d38-scope-plan.md).
+
 ## D38: D5 is obsolete; everything is mirrored (2026-12-02)
 
 (Called D36 in the first notes of 2026-12-02; renumbered because D36 was already the Interactivity decision.) The user declared D5 obsolete: licensing and Creo platform binaries are no longer deferred, and the goal is to mirror

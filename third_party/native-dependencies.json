@@ -1,0 +1,79 @@
+{
+  "note": "Third-party libraries that Mathcad's native platform and chart binaries embed. Per D39 they are dependencies, not mirrored: native projects reference these exact versions. Versions read from the Mathcad Prime 12.0.1.0 install on 2026-12-02.",
+  "dependencies": [
+    {
+      "name": "OpenSSL",
+      "version": "3.5.7",
+      "released": "2026-06-09",
+      "mathcad_binary": "cryptomt.dll",
+      "evidence": "banner string 'OpenSSL 3.5.7 9 Jun 2026'; PE version 3.5.7",
+      "upstream": "https://www.openssl.org",
+      "vcpkg": "not available (latest 3.6.5; 3.5.x only up to 3.5.4)"
+    },
+    {
+      "name": "Xerces-C++",
+      "version": "3.3.0",
+      "mathcad_binary": "xercescmt.dll",
+      "evidence": "PE description 'Shared Library for Xerces-C++ Version 3.3.0', file version 3,3,0 (ABI namespace xercesc_3_2)",
+      "upstream": "https://xerces.apache.org/xerces-c/",
+      "vcpkg": "xerces-c 3.3.0"
+    },
+    {
+      "name": "ICU",
+      "version": "68.2",
+      "mathcad_binary": "ucore68.dll, ui18n68.dll, udata68.dll (root and chartappole_sh copies)",
+      "evidence": "PE file version 68.2.0.0; data package icudt68l; build path icu-68.2",
+      "upstream": "https://icu.unicode.org",
+      "vcpkg": "not available (no 68.x; 67.1 and 69.1 only)"
+    },
+    {
+      "name": "libpng",
+      "version": "1.6.58",
+      "mathcad_binary": "chartappole_sh/libpngmt.dll",
+      "evidence": "string 'libpng version 1.6.58'",
+      "upstream": "http://www.libpng.org/pub/png/libpng.html",
+      "vcpkg": "libpng 1.6.58"
+    },
+    {
+      "name": "LibTIFF",
+      "version": "4.7.2",
+      "mathcad_binary": "chartappole_sh/libtiffmt.dll",
+      "evidence": "string 'LIBTIFF, Version 4.7.2'",
+      "upstream": "https://libtiff.gitlab.io/libtiff/",
+      "vcpkg": "tiff 4.7.2"
+    },
+    {
+      "name": "zlib-ng",
+      "version": "2.2.4",
+      "zlib_compat": "1.3.1",
+      "mathcad_binary": "chartappole_sh/zlib-ngmt.dll",
+      "evidence": "strings 'zlib-ng 2.2.4' and '1.3.1.zlib-ng'; PE version 1.3.1.zlib-ng",
+      "upstream": "https://github.com/zlib-ng/zlib-ng",
+      "vcpkg": "zlib-ng 2.2.4"
+    },
+    {
+      "name": "IJG libjpeg",
+      "version": "10 (25-Jan-2026)",
+      "mathcad_binary": "chartappole_sh/libjpegmt.dll",
+      "evidence": "IJG banner 'Copyright (C) 2026, Thomas G. Lane, Guido Vollbeding' and release string '10  25-Jan-2026' (the Independent JPEG Group library, not libjpeg-turbo)",
+      "upstream": "https://www.ijg.org",
+      "vcpkg": "no IJG libjpeg port found (libjpeg-turbo is a different project)"
+    },
+    {
+      "name": "giflib",
+      "version": "5.2.x (5.2.2 most likely; not confirmed)",
+      "mathcad_binary": "chartappole_sh/libgifmt.dll",
+      "evidence": "no version string in the binary; the 49 exports are the giflib 5.x API (DGif*/EGif*/Gif*, no 4.x-only calls). 5.2.2 is the last 5.2 release.",
+      "upstream": "https://giflib.sourceforge.net",
+      "vcpkg": "giflib 5.2.2 (and 6.x)"
+    },
+    {
+      "name": "ChartDirector",
+      "version": "7.2 (PE 7.2.0.0)",
+      "mathcad_binary": "chartappole_sh/chartdir70.dll",
+      "evidence": "PE version 7.2.0.0, build 2026-04-15",
+      "upstream": "https://www.advsofteng.com",
+      "vcpkg": "n/a (commercial; kept in third_party/ChartDirector, D37)"
+    }
+  ]
+}
