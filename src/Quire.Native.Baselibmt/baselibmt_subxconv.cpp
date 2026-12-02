@@ -243,6 +243,8 @@ private:
 };
 
 class btkFSEntry {
+public:
+    virtual bool IsSymbolicLink();
 private:
     virtual btkFSEntryInfo* GetFSEntryInfo();
 };
@@ -343,27 +345,35 @@ enum VersionStyleT {};
 
 class btkSWLabel {
 public:
+    int Version() const;
     int PointRelease() const;
+    int SubVersion() const;
+    int RevNum() const;
     int SpinNum() const;
     VersionStyleT Style() const;
 private:
     VersionStyleT style;
-    char reserved[4];
+    int version;
     int pointRelease;
-    char reserved2[8];
+    int subVersion;
+    int revNum;
     int spinNum;
 };
 
 class btkSWVersion {
 public:
+    int Version() const;
     int PointRelease() const;
+    int SubVersion() const;
+    int RevNum() const;
     int SpinNum() const;
     VersionStyleT Style() const;
 private:
     VersionStyleT style;
-    char reserved[4];
+    int version;
     int pointRelease;
-    char reserved2[8];
+    int subVersion;
+    int revNum;
     int spinNum;
 };
 
@@ -491,6 +501,7 @@ public:
 class btkRegistryUnixNode {
 public:
     virtual long GetMSWindowsError() const;
+    virtual bool NeedsDelete() const;
 };
 
 enum UniIdTypeT {};
@@ -583,6 +594,12 @@ public:
 class btkHTTPStreamBase {
 protected:
     virtual bool DoUseURI(char const*, char const*, int, char const*);
+    virtual bool OnAuthenticate(char const*, char const*, btkString&, btkString&, bool);
+};
+
+class btkHTTPStream {
+protected:
+    virtual bool NeedsRedirection(char const*, btkString&);
 };
 
 class btkProperties {
@@ -898,6 +915,7 @@ int btkLogStream::GetLogCount() {
 long btkRegistryUnixNode::GetMSWindowsError() const {
     return 0;
 }
+bool btkRegistryUnixNode::NeedsDelete() const { return false; }
 
 UniIdTypeT btkUniId::GetType() const {
     return static_cast<UniIdTypeT>(0);
@@ -939,6 +957,8 @@ btkNetBaseServer::ServerLoopAction btkNetBaseServer::PreprocessRequest(btkSocket
 
 bool btkNetBaseServer::OnInit() { return true; }
 bool btkHTTPStreamBase::DoUseURI(char const*, char const*, int, char const*) { return true; }
+bool btkHTTPStreamBase::OnAuthenticate(char const*, char const*, btkString&, btkString&, bool) { return false; }
+bool btkHTTPStream::NeedsRedirection(char const*, btkString&) { return false; }
 bool btkProperties::IsAwareOf(char const*) const { return true; }
 bool btkNetThread::IsExitSignaled() { return true; }
 bool btkDummyLogStream::MuteLoggersAreSuppressed() const { return true; }
@@ -954,6 +974,7 @@ bool btkNetBaseThread::OnPreStart() { return true; }
 
 btkMemFSys* btkMFSEntry::GetFileSys() { return fileSys; }
 btkFSEntryInfo* btkFSEntry::GetFSEntryInfo() { return nullptr; }
+bool btkFSEntry::IsSymbolicLink() { return false; }
 btkPrivateStorage* btkPrivateStorage::Instance(btkPrivateStorage**, char const*, CryptorT*) {
     return nullptr;
 }
@@ -970,6 +991,12 @@ btkRegistryKey& btkRegistry::GetRootKey() { return rootKey; }
 int MOHandles::GetSize() { return size; }
 int btkSWLabel::PointRelease() const { return pointRelease; }
 int btkSWVersion::PointRelease() const { return pointRelease; }
+int btkSWLabel::Version() const { return version; }
+int btkSWVersion::Version() const { return version; }
+int btkSWLabel::SubVersion() const { return subVersion; }
+int btkSWVersion::SubVersion() const { return subVersion; }
+int btkSWLabel::RevNum() const { return revNum; }
+int btkSWVersion::RevNum() const { return revNum; }
 int btkSWLabel::SpinNum() const { return spinNum; }
 int btkSWVersion::SpinNum() const { return spinNum; }
 unsigned int btkXArrayImpl::_GetSize() const { return size; }
@@ -998,6 +1025,7 @@ __int64 btkRandomBuf::showmanyc() { return 0; }
 
 int uuid_mac_address(unsigned char*, unsigned __int64) { return 0; }
 bool Process_CanWait(void*) { return true; }
+bool Process_CheckZombie(void*) { return false; }
 
 #define DEFINE_STREAMBUF_DEFAULTS(type) \
     unsigned __int64 type::GetBufSize() { return 0; } \

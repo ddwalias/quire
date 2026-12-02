@@ -21,9 +21,13 @@ Batch 6, landed as `3774df9be`: `nmsRecArrCount`, three null-default file/storag
 
 Batch 7, landed as `86928526b`: true-returning file, event, and network callbacks plus `btkDummyLogStream::LogMessage` (9 exports). The native gate checked all 189 exports with no failures or unverified targets.
 
-Batch 8 prepared: `btkString::IsEmpty` and `btkZString::IsNull` (2 exports). Their Release bytes match the original exactly; the two similarly small `btkSWLabel`/`btkSWVersion::IsDefined` functions remain unimplemented because the current idiomatic expression emits a different byte sequence.
+Batch 8, landed as `af14021d7`: `btkString::IsEmpty` and `btkZString::IsNull` (2 exports). The native gate checked all 191 exports with no failures or unverified targets.
+
+Batch 9 prepared: five false-returning file, registry, HTTP, and process callbacks (5 exports). The direct Release object comparison reports 196/196 exports exact.
+
+Batch 10 prepared: `btkSWLabel`/`btkSWVersion` `Version`, `SubVersion`, and `RevNum` field getters (6 exports). The direct Release object comparison reports 202/202 exports exact.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,443 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,432 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

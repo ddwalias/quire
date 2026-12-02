@@ -1,4 +1,15 @@
 EXPORTS
+    ?RevNum@btkSWLabel@@QEBAHXZ @5363
+    ?RevNum@btkSWVersion@@QEBAHXZ @5364
+    ?SubVersion@btkSWLabel@@QEBAHXZ @5825
+    ?SubVersion@btkSWVersion@@QEBAHXZ @5826
+    ?Version@btkSWLabel@@QEBAHXZ @6002
+    ?Version@btkSWVersion@@QEBAHXZ @6003
+    ?IsSymbolicLink@btkFSEntry@@UEAA_NXZ @4587
+    ?NeedsDelete@btkRegistryUnixNode@@UEBA_NXZ @4756
+    ?NeedsRedirection@btkHTTPStream@@MEAA_NPEBDAEAVbtkString@@@Z @4757
+    ?OnAuthenticate@btkHTTPStreamBase@@MEAA_NPEBD0AEAVbtkString@@1_N@Z @4768
+    ?Process_CheckZombie@@YA_NPEAX@Z @5097
     ?IsEmpty@btkString@@QEBA_NXZ @4497
     ?IsNull@btkZString@@QEBA_NXZ @4543
     ?LogMessage@btkDummyLogStream@@UEAA_NPEAU__timeb64@@DAEBVbtkString@@1H1@Z @4642
