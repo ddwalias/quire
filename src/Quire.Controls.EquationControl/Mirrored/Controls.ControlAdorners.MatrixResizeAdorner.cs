@@ -358,9 +358,36 @@ public partial class MatrixResizeAdorner
         _rightBracket.ContentSize = desiredSizeWithoutFences;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("struct temp local slots differ from Mathcad by two")]
-    private void CalculateThresholds() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void CalculateThresholds()
+    {
+        FormattedText formattedText = new FormattedText("0", CultureInfo.CurrentUICulture, VisualMatrix.FlowDirection, VisualMatrix.Font.FontTypeface, VisualMatrix.Font.FontSize, Brushes.Black);
+        _rowAddThreshold = formattedText.Height;
+        _rowRemoveThreshold = formattedText.Height;
+        _columnAddThreshold = formattedText.Width;
+        _columnRemoveThreshold = formattedText.Width;
+        double rowSpacing = 0.0;
+        double columnSpacing = 0.0;
+        if (VisualMatrix.Children[0] is VisualMatrixContents visualMatrixContents)
+        {
+            _rowRemoveThreshold += visualMatrixContents.Margin.Bottom;
+            _columnRemoveThreshold += visualMatrixContents.Margin.Right;
+            rowSpacing = visualMatrixContents.RowSpacing;
+            columnSpacing = visualMatrixContents.ColumnSpacing;
+        }
+        if (!(VisualMatrix.Cells[VisualMatrix.Cells.Count - 1] is VisualTextNode visualTextNode))
+        {
+            return;
+        }
+        FormattedText lastCellText = new FormattedText(visualTextNode.Text, CultureInfo.CurrentUICulture, VisualMatrix.FlowDirection, VisualMatrix.Font.FontTypeface, VisualMatrix.Font.FontSize, Brushes.Black);
+        if (MatrixFormat.Size.Rows < VisualMatrix.OriginalSize.Rows)
+        {
+            _rowRemoveThreshold += lastCellText.Height + rowSpacing;
+        }
+        if (MatrixFormat.Size.Columns < VisualMatrix.OriginalSize.Columns)
+        {
+            _columnRemoveThreshold += lastCellText.Width + columnSpacing;
+        }
+    }
 
     private void ResetDraggingStartPoint()
     {
@@ -378,7 +405,7 @@ public partial class MatrixResizeAdorner
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("try-block local slot order differs from Mathcad by one")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the source shape matches (guards, two early returns inside the try, the catch); the slot order does not. Mathcad's try-block return value is slot 4, before the Point position (slot 5), while Roslyn numbers the return temporary after the named locals, so every return store and the position store shift by one")]
     protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void InitializeComponent()

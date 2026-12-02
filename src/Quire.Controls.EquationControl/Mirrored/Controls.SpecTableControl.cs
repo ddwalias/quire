@@ -570,9 +570,16 @@ public partial class SpecTableControl : global::System.Windows.Controls.ContentC
             return searchableRegions;
         }
     }
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: branch polarity mismatch with Mathcad Release IL")]
-    private global::System.Collections.Generic.IEnumerator<global::Quire.Controls.Core.IFindRestrictor> GetISearchableEnumerator(global::Quire.Controls.EquationControl from, global::System.Windows.Documents.LogicalDirection direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private global::System.Collections.Generic.IEnumerator<global::Quire.Controls.Core.IFindRestrictor> GetISearchableEnumerator(global::Quire.Controls.EquationControl from, global::System.Windows.Documents.LogicalDirection direction)
+        {
+            List<IFindRestrictor> searchableRegions = SearchableRegions;
+            if (direction == global::System.Windows.Documents.LogicalDirection.Backward)
+            {
+                searchableRegions.Reverse();
+            }
+            int count = from == null ? 0 : searchableRegions.FindIndex((IFindRestrictor item) => item.SearchableRegion == from);
+            return searchableRegions.Skip(count).GetEnumerator();
+        }
     public bool FindOncePrivate(string text, bool startFromCaret, global::System.Windows.Documents.LogicalDirection direction, global::Quire.Controls.Core.FindOptions options, global::System.Collections.Generic.List<global::Quire.Pair<int, int>> subscriptPositions)
     {
         IEnumerator<IFindRestrictor> searchableEnumerator = GetISearchableEnumerator(startFromCaret ? ActiveCell : null, direction);

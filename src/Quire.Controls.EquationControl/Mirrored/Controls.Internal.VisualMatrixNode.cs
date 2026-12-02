@@ -412,9 +412,9 @@ internal partial class VisualMatrixNode
         Loaded += LoadedHandler;
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad stores the array through a second UIElement[] local with a different slot order (stloc.1 vs stloc.0 at #5); Roslyn declares the copy target first")]
-    public override VisualMathNode[] NodeChildren => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: Mathcad keeps the UIElement[] copy target in its own local (ldloc.0; stloc.1; ldloc.1; CopyTo), a store followed by a reload. Roslyn Release removes an assign-then-read pair of a local, and the dup form that keeps it adds a dup the original does not have")]
+    public override VisualMathNode[] NodeChildren => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void TryDragIntoHiddenPart(IVisualMathNode nodeHit, out int rowShift, out int columnShift)
     {

@@ -186,7 +186,38 @@ public static partial class PythonDetector
         return string.Empty;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("one branch is a byte wider than Mathcad (br vs br.s distance) ; Release IL differs by one instruction")]
-    private static string GetPythonInstallationPath() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private static string GetPythonInstallationPath()
+        {
+            string result = null;
+            foreach (string name in possibleRegistryKeys)
+            {
+                using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(name) ?? Registry.CurrentUser.OpenSubKey(name);
+                if (registryKey != null)
+                {
+                    string[] subKeyNames = registryKey.GetSubKeyNames();
+                    Array.Reverse(subKeyNames);
+                    foreach (string subKeyName in subKeyNames)
+                    {
+                        using RegistryKey versionKey = registryKey.OpenSubKey(subKeyName);
+                        if (versionKey != null && IsVersionInRange(subKeyName))
+                        {
+                            string installPath = null;
+                            using (RegistryKey installPathKey = versionKey.OpenSubKey("InstallPath"))
+                            {
+                                installPath = installPathKey?.GetValue(null) as string;
+                            }
+                            if (installPath == null)
+                            {
+                                installPath = versionKey.GetValue("InstallLocation") as string;
+                            }
+                            if (!string.IsNullOrEmpty(installPath) && IsValidPythonDirectory(installPath))
+                            {
+                                return installPath;
+                            }
+                        }
+                    }
+                }
+            }
+            return result;
+        }
 }
