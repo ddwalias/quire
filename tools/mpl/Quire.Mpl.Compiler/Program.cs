@@ -3386,6 +3386,73 @@ static void EmitNullBoolean(string name,
     il.MarkLabel(end);
 }
 
+static void EmitDataConstructorSwitchValue(MplCaseTag expression,
+    System.Reflection.Emit.Quire.Mpl.ILGenerator il,
+    Dictionary<string, System.Reflection.Emit.Quire.Mpl.LocalBuilder> locals, string[] arguments,
+    Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods,
+    IReadOnlyDictionary<string, Type> typeAliases, string install)
+{
+    var groupName = MplCompilerContext.DataConstructorGroups[expression.Arms[0].Constructor];
+    var groupTags = MplCompilerContext.DataConstructorTags
+        .Where(pair => MplCompilerContext.DataConstructorGroups[pair.Key] == groupName)
+        .Select(pair => pair.Value).ToArray();
+    var end = il.DefineLabel();
+    var defaultLabel = il.DefineLabel();
+    var labels = expression.Arms.ToDictionary(
+        arm => MplCompilerContext.DataConstructorTags[arm.Constructor],
+        _ => il.DefineLabel());
+    var maxTag = groupTags.DefaultIfEmpty(0).Max();
+    var switchLabels = Enumerable.Range(0, maxTag + 1)
+        .Select(tag => labels.TryGetValue(tag, out var label) ? label : defaultLabel).ToArray();
+
+    EmitValue(expression.Value, il, locals, arguments, methods, typeAliases, install);
+    il.Emit(OpCodes.Dup);
+    var runtime = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
+    var tagType = runtime.GetType("Mpl.Run.Tag", throwOnError: true)!;
+    var tagField = tagType.GetField("m_tag", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+        ?? throw new MissingFieldException(tagType.FullName, "m_tag");
+    il.Emit(OpCodes.Ldfld, tagField);
+    il.Emit(OpCodes.Switch, switchLabels);
+    foreach (var arm in expression.Arms)
+    {
+        il.MarkLabel(labels[MplCompilerContext.DataConstructorTags[arm.Constructor]]);
+        if (arm.BoundFields.Any(binder => binder is not null))
+        {
+            var constructorTypeName = arm.Constructor.StartsWith("EfiSymbolicsParser.", StringComparison.Ordinal)
+                ? arm.Constructor
+                : MplCompilerContext.DataConstructorTypes.GetValueOrDefault(arm.Constructor,
+                    MplCompilerContext.CurrentModuleName + "." + arm.Constructor);
+            var constructorType = ResolveImportedType(constructorTypeName, install);
+            var constructorLocal = il.DeclareLocal(constructorType);
+            il.Emit(OpCodes.Stloc, constructorLocal);
+            var aliases = new List<string>();
+            for (var index = 0; index < arm.BoundFields.Count; index++)
+            {
+                if (arm.BoundFields[index] is not { } binder) continue;
+                var field = constructorType.GetField($"Field{index + 1}", BindingFlags.Public
+                    | BindingFlags.NonPublic | BindingFlags.Instance)
+                    ?? throw new MissingFieldException(constructorType.FullName, $"Field{index + 1}");
+                MplCompilerContext.FieldAliases[binder] = (constructorLocal, field);
+                aliases.Add(binder);
+            }
+            EmitValue(arm.Body, il, locals, arguments, methods, typeAliases, install);
+            foreach (var binder in aliases) MplCompilerContext.FieldAliases.Remove(binder);
+        }
+        else
+        {
+            il.Emit(OpCodes.Pop);
+            EmitValue(arm.Body, il, locals, arguments, methods, typeAliases, install);
+        }
+        BoxValueIfNeeded(arm.Body, il, locals, typeAliases);
+        il.Emit(OpCodes.Br, end);
+    }
+    il.MarkLabel(defaultLabel);
+    il.Emit(OpCodes.Pop);
+    EmitValue(expression.Default, il, locals, arguments, methods, typeAliases, install);
+    BoxValueIfNeeded(expression.Default, il, locals, typeAliases);
+    il.MarkLabel(end);
+}
+
 static void EmitValue(MplExpr expression,
     System.Reflection.Emit.Quire.Mpl.ILGenerator il,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.LocalBuilder> locals, string[] arguments,
@@ -3624,6 +3691,9 @@ static void EmitValue(MplExpr expression,
             if (!ReturnsByTailCall(typeCase.WhenType)) il.MarkLabel(end);
             return;
         }
+        case MplCaseTag tagCase:
+            EmitDataConstructorSwitchValue(tagCase, il, locals, arguments, methods, typeAliases, install);
+            return;
         case MplCaseJust pattern:
         {
             var justType = typeAliases.TryGetValue("MplPrelude.Just", out var aliasedJust)
