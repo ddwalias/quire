@@ -23,6 +23,7 @@ import argparse
 import functools
 import hashlib
 import json
+import re
 import os
 from pathlib import Path
 import subprocess
@@ -78,10 +79,22 @@ def build(root, project, work, log, timeout, link_map=False, whole_program=None)
         if len(dlls) != 1 or not (out / 'candidate.map').is_file():
             raise RuntimeError(f'{project}: the build produced {len(dlls)} DLLs and no single linker map')
         return dlls[0], out / 'candidate.map'
-    objects = sorted(obj.glob('*.obj'))
+    objects = own_objects(sorted(obj.glob('*.obj')), project_file(root, project, '.vcxproj'))
     if not objects:
         raise RuntimeError(f'{project}: the build produced no .obj files')
     return objects
+
+
+def own_objects(objects, vcxproj):
+    """`objects` built from the sources `vcxproj` compiles. A ProjectReference builds into the same IntDir, so the
+    referenced project's objects sit beside the project's own and are not its candidates. A project that compiles by
+    wildcard or lists no sources keeps every object."""
+    text = Path(vcxproj).read_text(encoding='utf-8', errors='replace')
+    sources = re.findall(r'<(?:ClCompile|MASM)\s+Include="([^"]+)"', text)
+    if not sources or any(c in s for s in sources for c in '*?$('):
+        return objects
+    stems = {Path(s.replace(chr(92), '/')).stem.lower() for s in sources}
+    return [o for o in objects if o.stem.lower() in stems]
 
 
 def fingerprint(function):

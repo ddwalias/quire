@@ -10,7 +10,7 @@ from unittest import mock
 
 from native_bytes import Function, Reloc
 from native_gate import (MANIFEST, anonymous, check, compare, fingerprint, linked, native_projects,
-                         object_fingerprints, original_dll, scan)
+                         object_fingerprints, original_dll, own_objects, scan)
 from test_native_bytes import ManifestImage, coff
 
 
@@ -209,6 +209,23 @@ class CheckTests(unittest.TestCase):
         self.assertFalse(report['passed'], report)
         self.assertEqual(report['failures'], [{'method': 'Quire.Native.A::caller',
                                                'reason': 'passed in base: 1 unverified call/address targets'}])
+
+
+class OwnObjectsTests(unittest.TestCase):
+    def test_a_referenced_projects_objects_are_not_candidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / 'P.vcxproj'
+            project.write_text('<Project><ItemGroup><ClCompile Include="src\own_a.cpp" />'
+                               '<MASM Include="thunks.asm" /></ItemGroup></Project>', encoding='utf-8')
+            objects = [Path('o/own_a.obj'), Path('o/thunks.obj'), Path('o/sibling.obj')]
+            self.assertEqual(own_objects(objects, project), objects[:2])
+
+    def test_a_wildcard_project_keeps_every_object(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / 'P.vcxproj'
+            project.write_text('<Project><ClCompile Include="*.cpp" /></Project>', encoding='utf-8')
+            objects = [Path('o/a.obj'), Path('o/b.obj')]
+            self.assertEqual(own_objects(objects, project), objects)
 
 
 if __name__ == '__main__':
