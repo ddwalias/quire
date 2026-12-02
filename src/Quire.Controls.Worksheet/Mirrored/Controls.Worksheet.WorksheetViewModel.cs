@@ -4437,7 +4437,7 @@ public bool IsRegionBorderShown
     }
 
 [global::Quire.Mirror.MirrorStub]
-[global::Quire.Mirror.MirrorBlocked("Mathcad materializes the plot-branch condition (ceq, br.s, ldc.i4.0, brfalse) where Roslyn emits bne.un for the same && chain; no tried form reproduces the materialized bool")]
+[global::Quire.Mirror.MirrorBlocked("The selected-descendant lambda now matches. Mathcad materializes the plot-branch && condition before branching (ceq, br.s, ldc.i4.0, brfalse); Roslyn emits bne.un for the same test.")]
 public void UpdateIsRegionBorderShownState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void HandleSetCurrentProofingLanguage(CultureInfo culture)
@@ -4765,6 +4765,8 @@ private global::Quire.Controls.Core.IWhiteboardItem FindNextItemForTabNavigation
         }
     }
 
+[global::Quire.Mirror.MirrorStub]
+[global::Quire.Mirror.MirrorBlocked("The two predicate closure ordinals remain reversed; reversing source order changes which branch's predicate executes first, so the method delegate targets still differ.")]
 private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> GetTabNavigatableItems(bool includingActiveItem = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void ActivateSection(global::Quire.Controls.Worksheet.IWorksheetSection section, global::Quire.Controls.Worksheet.IWorksheetPage page, global::System.Nullable<global::System.Windows.Point> position)
@@ -5126,7 +5128,7 @@ private void HandlePageWideSizableSizeChanged(IWhiteboardItem item, Size oldSize
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL differs in the header/footer local slots and branch layout; not resolved in this pass")]
+    [global::Quire.Mirror.MirrorBlocked("Shared header/footer branch tails still differ: the first-page getter ordering and branch target remain mismatched after matching the decompiled goto shape.")]
     private void HandleHeaderFooterNavigation(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void HandleHeaderFooterPageUp()
@@ -5282,7 +5284,17 @@ private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnum
 }
 
 [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad caches the method group in <>O slot 2 after two earlier delegate caches; Roslyn numbers the cache from 0 with no way to reserve those slots")]
-private void HandlePageWideSizablePasted(IEnumerable<IWhiteboardItem> items) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private void HandlePageWideSizablePasted(IEnumerable<IWhiteboardItem> items)
+{
+    if (!items.Any(IsPageWideSizablePredicate))
+    {
+        return;
+    }
+    IEnumerable<IWhiteboardItem> foregroundPageWideSizables = items.Where(IsPageWideSizablePredicate);
+    IEnumerable<IWhiteboardItem> backgroundItems = WorksheetItems.Except(items);
+    PushDownPageWideSizableToAvoidOverlap(items, backgroundItems);
+    PushDownOverlappedBackgroundItems(foregroundPageWideSizables, backgroundItems);
+}
 
 private double PushDownPageWideSizableToAvoidOverlap(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> foregroundItems, global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> backgroundItems)
 {
