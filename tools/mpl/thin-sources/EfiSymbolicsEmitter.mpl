@@ -805,7 +805,8 @@ $$4ta_8ef06ec :: Mpl.Object->Mpl.Object;
 $$4ta_8ef06ec ignored = tail eempty null
 $$4tb_8ef07ac :: Mpl.Object->Mpl.Object;
 $$4tb_8ef07ac ignored = tail eBind EfiSymbolicsEmitter.values.eGetIndent EfiSymbolicsEmitter.values.$$4tc_8ef086c73
--- [MirrorBlocked] $$4tc_8ef086c needs a space character literal and exact ldc.i4.s 32; the Mpl parser has no character literal and ILGeneratorStore lacks the short operand overload.
+$$4tc_8ef086c :: Mpl.Object->Mpl.Object;
+$$4tc_8ef086c count = let amount : Mpl.I4 = count as Mpl.I4 in tail emitString (new System.String(32 as System.Char, amount))
 make_string_writer capacity = let size : Mpl.I4 = capacity as Mpl.I4 in if size then new Just(new System.IO.StringWriter(new System.Text.StringBuilder(0))) else null
 emitAndGetState schema capacity emitter = tail emit emitter (new EmitterState(null, null, make_string_writer capacity, 0, 0, schema, null))
 emitAsXMLIdUnlabeled text = tail emitTaggedInl "ml:id" null (emitString text)
