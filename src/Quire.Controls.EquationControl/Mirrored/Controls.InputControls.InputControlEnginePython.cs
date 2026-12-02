@@ -291,7 +291,7 @@ public abstract partial class InputControlEnginePython
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("dynamic call-site branch layout differs from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with the source form: Mathcad keeps the foreach element in its own object local (ldloc.1; get_Current; stloc.2) before the PyObject dynamic conversion, where Roslyn Release folds the element into the call. The dynamic call-site fields are also numbered in reverse (Mathcad <>p__2 is the IEnumerable site, Roslyn gives it <>p__3)")]
     private int FillMatrix(dynamic pyObj, object[,] matrix, int rowIndex = 0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private object[,] ConvertPythonListToMatrix(dynamic pyObj)
@@ -329,9 +329,30 @@ public abstract partial class InputControlEnginePython
         return text;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("dynamic call-site branch layout differs from Mathcad")]
-    protected override void ParseOutputCells(ref List<object> val) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void ParseOutputCells(ref List<object> val)
+    {
+        dynamic val2 = _scope.Get("Outputs");
+        foreach (dynamic item in val2)
+        {
+            switch (item["Value"].GetPythonType().ToString() as string)
+            {
+                // Release IL tests a null type name first and sends it to default; a null label placed first gives that branch.
+                case null:
+                    goto default;
+                case "<class 'str'>":
+                    val.Add(item["Value"].ToString());
+                    break;
+                case "<class 'list'>":
+                    val.Add(ConvertPythonListToMatrix(item["Value"]));
+                    break;
+                default:
+                    val.Add(double.Parse(item["Value"].ToString(), CultureInfo.InvariantCulture));
+                    break;
+                case "<class 'NoneType'>":
+                    break;
+            }
+        }
+    }
 
     public override void Dispose()
     {

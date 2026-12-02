@@ -240,3 +240,13 @@
 - Exact now: `VisualScoper.OnScoperModeChanged` (an `if` / `else if` chain on the two modes, not a switch), `VisualLinearUnaryNode.GetNodeAtPoint` (all locals declared up front in Mathcad's slot order).
 - Re-parked with evidence: `VisualDerivativeOperatorNodeBase.CoreElements` (the iterator state-machine name depends on the member's position: Mathcad d__8, Quire d__15 or d__27 in other placements), `VisualOutfixNodeEditor.UpdateParens` (the root node stays on the stack and the `nodeChildren` store-then-reload differs; the switch uses brtrue), `VisualDerivativeOperatorNodeBase.MeasureStaticLayout` and `VisualNthRootOperatorNode.MeasureStaticLayout` (Mathcad keeps `num2` on the stack across the call; assignment-in-expression adds a dup in Roslyn), `VisualComboBoxControlNode.OnPreviewKeyDown` (Mathcad switches on `key - 21` with no temporary; Roslyn stores the value before the jump-table switch), `VisualMatrixNode.SetupResizeIndicatorBehaviour` (the body matches; the lambda closure ordinal is `<>9__75_0` in Mathcad and `<>9__87_0` in Quire, fixed by member position in the class).
 - `InputControlEngineVBScript.ScriptInternalInputsInit` and `ParseOutputCells` keep the reasons from batches 31 and 33.
+
+## Batch 35: remaining scripted-engine and RubberBand members re-attempted (dispatch 2, part 2)
+
+- Exact now: `InputControlEnginePython.ParseOutputCells`. The string switch's null test goes to `default` first in Mathcad; a `case null:` section ahead of the string cases with `goto default;` reproduces that branch (commented in the file).
+- Re-parked with evidence:
+  - `RubberBandHighlighter.IsParentVisibilitySensitive` and `ResizableParentNode`: the natural form and a declared `as` variable both leave Mathcad's local slot order (the user variable first, the property-pattern temporaries after it); the Count > 0 guard is `ble` in Mathcad and `ble.s` in Roslyn.
+  - `RubberBandHighlighter.OnRender`: with an explicit empty `Squared` case the CornerStyle switch matches (three targets). The only remaining difference is the switch temporary (Mathcad slot 4, before the Geometry local at slot 5).
+  - `InputControlScriptingEngine.AddInternalScripts`: the natural body matches the `?.Count` test and the Outputs call. Mathcad re-reads `OutputFieldSize` into the Size local before each test and shares one return.
+  - `InputControlEnginePython.FillMatrix`: the foreach element is kept in its own object local in Mathcad (ldloc; get_Current; stloc) and folded by Roslyn; the dynamic call-site fields are numbered in reverse.
+  - `InputControlEngineJScript.ParseOutputCells`: binder flags for the dynamic IEnumerable conversion are `ldc.i4.s 16` in Mathcad and `ldc.i4.0` in Roslyn (as in the VBScript member); locals are numbered differently.

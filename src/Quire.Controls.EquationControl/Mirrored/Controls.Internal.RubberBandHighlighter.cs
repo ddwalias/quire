@@ -126,11 +126,11 @@ public partial class RubberBandHighlighter
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad encodes the early exit at the Count > 0 test as the long ble form; Roslyn emits ble.s for the same branch")]
+    [MirrorBlocked("re-checked with a declared `as` variable and the natural pattern form: Mathcad stores the VisualMathNode first (slot 0) and the property-pattern temporaries after it; Roslyn puts the pattern temporaries first, and the Count > 0 guard is a long-form ble in Mathcad but ble.s in Roslyn")]
     private bool IsParentVisibilitySensitive => throw MirrorStub.NotImplemented();
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad gives the second property-pattern temporary its own slot 0 after the first block; Roslyn reuses slot 2")]
+    [MirrorBlocked("re-checked with a declared `as` variable: Mathcad stores the first block as VisualMathNode (slot 0) then VisualInputScriptableControlNode (slot 1), and the second block in slots 2-4; Roslyn orders the first block with the parent temporary before the node and reuses the same slots differently")]
     private VisualMathNode ResizableParentNode => throw MirrorStub.NotImplemented();
 
     private static void OnColorChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
@@ -417,7 +417,7 @@ public partial class RubberBandHighlighter
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad lowers the two-case switch on CornerStyle as a switch opcode with three targets; Roslyn emits an if chain")]
+    [MirrorBlocked("re-checked: with an explicit empty Squared case the CornerStyle switch matches Mathcad (switch with three targets). The remaining difference is the local slot order: Mathcad allocates the switch temporary (slot 4) before the Geometry seed local (slot 5); Roslyn allocates the declared seed local first and the temporary after it")]
     protected override void OnRender(DrawingContext dc) => throw MirrorStub.NotImplemented();
 
     private void RenderGeometry(DrawingContext dc, System.Windows.Media.Pen borderPen, Geometry bounds)

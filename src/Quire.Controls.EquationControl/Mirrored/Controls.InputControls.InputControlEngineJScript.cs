@@ -83,7 +83,7 @@ public abstract partial class InputControlEngineJScript
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("dynamic local slot order differs from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with the source form: the first difference is the binder flags of the dynamic conversion to IEnumerable, ldc.i4.s 16 in Mathcad and ldc.i4.0 in Roslyn (the same as VBScript ParseOutputCells); the locals are also numbered differently, with the KeyValuePair loop variable ahead of object")]
     protected override void ParseOutputCells(ref List<object> val) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override string AddInternalScripts(string script, string controlObjectName, object[] inputs, IScriptEngineParams engineParams = null)
