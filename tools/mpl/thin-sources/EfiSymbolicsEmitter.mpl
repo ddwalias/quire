@@ -441,6 +441,8 @@ $$4t6_8ef03ec scope name = tail eempty (any3.Call_2(scope_contains4.Call_1(scope
 pe_return value = let saved : Mpl.Object = value in Mpl.Run.Function.closure $$4uq_8f47b2c7 saved 2
 $$4uq_8f47b2c :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4uq_8f47b2c value pair = let pair_array : Mpl.ObjectArray = pair in object_array([pair_array[0], new Mpl.Run.Cons(value, pair_array[1])])
+-- [MirrorBlocked] $$4us_8f47cac requires castclass Mpl.Run.Function on its object argument; ILCodeConverter does not support castclass.
+pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4up_8f47a6c captures value = let saved_value : Mpl.ObjectArray = value in let function : Mpl.Object = captures[1] in tail function.Call_1(object_array([new Mpl.Run.Cons(captures[0], saved_value[0]), saved_value[1]]))
