@@ -1409,6 +1409,15 @@ private:
     unsigned int size;
 };
 
+template<class T, class ArrayImpl, class IterImpl>
+class btkSetBase {
+public:
+    unsigned int GetSize() const;
+private:
+    char reserved[20];
+    unsigned int size;
+};
+
 template<class T, class QueueImpl, class IterImpl>
 unsigned int btkQueueBase<T, QueueImpl, IterImpl>::Size() const { return size; }
 template<class T, class QueueImpl, class IterImpl>
@@ -1417,11 +1426,15 @@ template<class T, class ArrayImpl, class IterImpl>
 unsigned int btkStackBase<T, ArrayImpl, IterImpl>::Size() const { return size; }
 template<class T, class ArrayImpl, class IterImpl>
 bool btkStackBase<T, ArrayImpl, IterImpl>::IsEmpty() const { return size == 0; }
+template<class T, class ArrayImpl, class IterImpl>
+unsigned int btkSetBase<T, ArrayImpl, IterImpl>::GetSize() const { return size; }
 
 template class btkQueueBase<void*, btkQueueImpl, btkQueueIterImpl>;
 template class btkQueueBase<btkLogArea*, btkQueueImpl, btkQueueIterImpl>;
 template class btkStackBase<void*, btkXArrayImpl, btkIterImpl>;
 template class btkStackBase<btkLogger*, btkXArrayImpl, btkIterImpl>;
+template class btkSetBase<btkEventProcessor::Event*, btkXArrayImpl, btkIterImpl>;
+template class btkSetBase<btkString, btkClassXArrayImpl, btkIterImpl>;
 unsigned int btkQueueImpl::_GetSize() const { return size; }
 void btkQueueImpl::_FreeAllElems() { size = 0; }
 

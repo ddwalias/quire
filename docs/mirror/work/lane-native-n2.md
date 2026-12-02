@@ -91,9 +91,11 @@ Batch 41, landed as `d868f1489`: eight stream-buffer field accessors (`fd`, `get
 
 Batch 42, landed as `750167dd9`: seven state getters across `btkBaseEvent`, `btkFSEntryInfo`, sockets, and registry wrappers (`IsSignaled`, `IsInit`, `IsOpen`, `IsOpened`, `IsReadOnly`). The native gate checked all 374 exports with no failures or unverified targets.
 
-Batch 43 prepared: `btkNMSRecord::IsAssociated`, `btkProperties::PropField` flag getters, and `btkDNSHeader::SetQuery` (4 exports). Release byte comparison reports all 378 implemented exports exact; pending lane merge.
+Batch 43, landed as `7debf487a`: `btkNMSRecord::IsAssociated`, `btkProperties::PropField` flag getters, and `btkDNSHeader::SetQuery` (4 exports). The native gate checked all 378 exports with no failures or unverified targets.
+
+Batch 44 prepared: two `btkSetBase::GetSize` specializations (event-pointer and string sets). Release byte comparison reports all 380 implemented exports exact; pending lane merge.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,256 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,254 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

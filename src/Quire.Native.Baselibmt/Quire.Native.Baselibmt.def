@@ -6,6 +6,8 @@ EXPORTS
     ?GetOnUnhandled@thrThread@@QEAAP6AXPEAV1@PEAD@ZXZ @4123
     ?GetOpCode@btkDNSHeader@@QEBA?AW4btkDNSErr@@XZ @4125
     ?GetResponseCode@btkDNSHeader@@QEBAHXZ @4173
+    ?GetSize@?$btkSetBase@PEAVEvent@btkEventProcessor@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4214
+    ?GetSize@?$btkSetBase@VbtkString@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4215
     ?GetAutoProxyInfo@btkWinHTTPConnection@@QEBAPEAU_WINHTTP_PROXY_INFO@@XZ @3836
     ?GetContents@btkMemDir@@QEBAPEAV?$btkXArray@PEAVbtkMFSEntry@@@@XZ @3877
     ?GetIXStreamBuf@btkICLStream@@QEAAPEAVxstreambuf@@XZ @4005
