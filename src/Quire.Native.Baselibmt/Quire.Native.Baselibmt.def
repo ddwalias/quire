@@ -1,4 +1,5 @@
 EXPORTS
+    ?size@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@std@@QEBA_KXZ @6770
     ?_Unchecked_end@?$vector@PEAVbtkImplLogger@@V?$allocator@PEAVbtkImplLogger@@@std@@@std@@QEAAPEAPEAVbtkImplLogger@@XZ @6324
     ?GetDataPtr@?$dsXArray@Utrap@@@@UEBAPEAUtrap@@XZ @3926
     ?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEBA_KXZ @6771

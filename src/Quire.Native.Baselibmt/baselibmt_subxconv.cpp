@@ -1,11 +1,14 @@
 #include <streambuf>
 #include <memory>
 #include <string>
+#include <map>
 #include <vector>
 #define _CRT_SECURE_NO_WARNINGS
 #include <sys/timeb.h>
 
 template std::basic_string<char>::size_type std::basic_string<char>::size() const noexcept;
+using BaselibStringTree = std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>, std::allocator<std::pair<const std::string, std::string>>, false>>;
+template std::size_t BaselibStringTree::size() const noexcept;
 
 class BtkSubXConv {
 public:
