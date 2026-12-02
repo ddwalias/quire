@@ -28,6 +28,7 @@ private:
 class btkMemMapping {
 public:
     explicit operator bool() const;
+    operator void*() const;
 private:
     void* handle;
     bool operator==(btkMemMapping const&) const;
@@ -43,6 +44,7 @@ private:
 class btkFile {
 public:
     explicit operator bool() const;
+    operator void*() const;
 private:
     void* handle;
 };
@@ -50,6 +52,7 @@ private:
 class btkMutex {
 public:
     explicit operator bool() const;
+    operator void*() const;
 private:
     void* handle;
 };
@@ -57,6 +60,7 @@ private:
 class btkSemaphore {
 public:
     explicit operator bool() const;
+    operator void*() const;
 private:
     void* handle;
 };
@@ -64,13 +68,17 @@ private:
 class btkShMem {
 public:
     explicit operator bool() const;
+    operator void*() const;
 private:
     void* handle;
 };
 
+struct _RTL_CRITICAL_SECTION;
+
 class btkSpinLock {
 public:
     explicit operator bool() const;
+    operator _RTL_CRITICAL_SECTION*() const;
 private:
     void* handle;
 };
@@ -78,8 +86,69 @@ private:
 class btkThrEvent {
 public:
     explicit operator bool() const;
+    operator void*() const;
 private:
     void* handle;
+};
+
+class btkString {
+public:
+    operator char const*() const;
+private:
+    char const* data;
+};
+
+class btkWString {
+public:
+    operator wchar_t const*() const;
+private:
+    wchar_t const* data;
+};
+
+class btkWZString {
+public:
+    operator wchar_t const*() const;
+private:
+    wchar_t const* data;
+};
+
+class btkZString {
+public:
+    operator char const*() const;
+private:
+    char const* data;
+};
+
+class btkTime {
+public:
+    operator __int64() const;
+private:
+    __int64 value;
+};
+
+struct DefaultHandleCloser {};
+struct PsHandleCloser {};
+struct btkStdAllocatorBase {};
+struct btkStrAllocatorBase {};
+struct btkSysAllocatorBase {};
+template<class T> struct FreeByCxxArrDelete {};
+template<class T> struct FreeZStringArray {};
+struct _SECURITY_DESCRIPTOR;
+
+template<class Closer, class Handle>
+class btkAutoHandle {
+public:
+    operator Handle() const;
+private:
+    Handle handle;
+};
+
+template<class T, class Deleter>
+class btkAutoPtr {
+public:
+    operator T*() const;
+private:
+    T* value;
 };
 
 class btkAlwaysEvent;
@@ -284,10 +353,44 @@ public:
 };
 
 enum UniIdTypeT {};
+struct UniIdT {};
 
 class btkUniId {
 public:
     UniIdTypeT GetType() const;
+    operator UniIdT const&() const;
+    operator UniIdT const*() const;
+private:
+    UniIdT id;
+};
+
+template<class T>
+class btkDDtorPtr {
+public:
+    operator T*() const;
+private:
+    char reserved[8];
+    T* value;
+};
+
+class thrCThread {
+public:
+    virtual operator thrCThread*();
+};
+
+class thrLocalObject {
+public:
+    virtual operator thrLocalObject*();
+};
+
+class thrMutex {
+public:
+    virtual operator thrMutex*();
+};
+
+class thrSemaphore {
+public:
+    virtual operator thrSemaphore*();
 };
 
 class btkLogMemConfig {
@@ -499,6 +602,46 @@ btkShMem::operator bool() const { return handle != nullptr; }
 btkSpinLock::operator bool() const { return handle != nullptr; }
 btkThrEvent::operator bool() const { return handle != nullptr; }
 
+btkFile::operator void*() const { return handle; }
+btkMemMapping::operator void*() const { return handle; }
+btkMutex::operator void*() const { return handle; }
+btkSemaphore::operator void*() const { return handle; }
+btkShMem::operator void*() const { return handle; }
+btkSpinLock::operator _RTL_CRITICAL_SECTION*() const {
+    return static_cast<_RTL_CRITICAL_SECTION*>(handle);
+}
+btkThrEvent::operator void*() const { return handle; }
+
+btkString::operator char const*() const { return data; }
+btkWString::operator wchar_t const*() const { return data; }
+btkWZString::operator wchar_t const*() const { return data; }
+btkZString::operator char const*() const { return data; }
+btkTime::operator __int64() const { return value; }
+
+template<class Closer, class Handle>
+btkAutoHandle<Closer, Handle>::operator Handle() const {
+    return handle;
+}
+
+template<class T, class Deleter>
+btkAutoPtr<T, Deleter>::operator T*() const {
+    return value;
+}
+
+template class btkAutoHandle<DefaultHandleCloser, void*>;
+template class btkAutoHandle<PsHandleCloser, void*>;
+template class btkAutoPtr<char, FreeByCxxArrDelete<char>>;
+template class btkAutoPtr<char, btkStdAllocatorBase>;
+template class btkAutoPtr<char, btkStrAllocatorBase>;
+template class btkAutoPtr<unsigned long, btkStdAllocatorBase>;
+template class btkAutoPtr<char*, FreeZStringArray<char>>;
+template class btkAutoPtr<wchar_t*, FreeZStringArray<wchar_t>>;
+template class btkAutoPtr<_SECURITY_DESCRIPTOR, btkStdAllocatorBase>;
+template class btkAutoPtr<void, btkSysAllocatorBase>;
+template class btkAutoPtr<wchar_t, FreeByCxxArrDelete<wchar_t>>;
+template class btkAutoPtr<wchar_t, btkStdAllocatorBase>;
+template class btkAutoPtr<wchar_t, btkStrAllocatorBase>;
+
 btkAlwaysEvent* btkBaseEvent::GetAlwaysEvent() {
     return nullptr;
 }
@@ -550,6 +693,20 @@ long btkRegistryUnixNode::GetMSWindowsError() const {
 UniIdTypeT btkUniId::GetType() const {
     return static_cast<UniIdTypeT>(0);
 }
+
+btkUniId::operator UniIdT const&() const { return id; }
+btkUniId::operator UniIdT const*() const { return &id; }
+
+template<class T>
+btkDDtorPtr<T>::operator T*() const { return value; }
+
+template class btkDDtorPtr<wchar_t*>;
+template class btkDDtorPtr<void>;
+
+thrCThread::operator thrCThread*() { return this; }
+thrLocalObject::operator thrLocalObject*() { return this; }
+thrMutex::operator thrMutex*() { return this; }
+thrSemaphore::operator thrSemaphore*() { return this; }
 
 bool btkLogMemConfig::IsModified() const {
     return false;

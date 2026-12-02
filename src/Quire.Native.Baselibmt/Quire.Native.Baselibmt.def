@@ -27,13 +27,46 @@ EXPORTS
     ??8btkMemMapping@@AEBA_NAEBV0@@Z @2054
     ??8btkObject@@AEBA_NAEBV0@@Z @2055
     ??BbtkFLock@@QEBA_NXZ @2158
+    ??B?$btkAutoHandle@UDefaultHandleCloser@@PEAX@@QEBAPEAXXZ @2142
+    ??B?$btkAutoHandle@UPsHandleCloser@@PEAX@@QEBAPEAXXZ @2143
+    ??B?$btkAutoPtr@DU?$FreeByCxxArrDelete@D@@@@QEBAPEADXZ @2144
+    ??B?$btkAutoPtr@DUbtkStdAllocatorBase@@@@QEBAPEADXZ @2145
+    ??B?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEBAPEADXZ @2146
+    ??B?$btkAutoPtr@KUbtkStdAllocatorBase@@@@QEBAPEAKXZ @2147
+    ??B?$btkAutoPtr@PEADU?$FreeZStringArray@D@@@@QEBAPEAPEADXZ @2148
+    ??B?$btkAutoPtr@PEA_WU?$FreeZStringArray@_W@@@@QEBAPEAPEA_WXZ @2149
+    ??B?$btkAutoPtr@U_SECURITY_DESCRIPTOR@@UbtkStdAllocatorBase@@@@QEBAPEAU_SECURITY_DESCRIPTOR@@XZ @2150
+    ??B?$btkAutoPtr@XUbtkSysAllocatorBase@@@@QEBAPEAXXZ @2151
+    ??B?$btkAutoPtr@_WU?$FreeByCxxArrDelete@_W@@@@QEBAPEA_WXZ @2152
+    ??B?$btkAutoPtr@_WUbtkStdAllocatorBase@@@@QEBAPEA_WXZ @2153
+    ??B?$btkAutoPtr@_WUbtkStrAllocatorBase@@@@QEBAPEA_WXZ @2154
+    ??B?$btkDDtorPtr@PEA_W@@QEBAPEAPEA_WXZ @2155
+    ??B?$btkDDtorPtr@X@@QEBAPEAXXZ @2156
     ??BbtkFile@@QEBA_NXZ @2165
+    ??BbtkFile@@QEBAPEAXXZ @2164
     ??BbtkMemMapping@@QEBA_NXZ @2168
+    ??BbtkMemMapping@@QEBAPEAXXZ @2167
     ??BbtkMutex@@QEBA_NXZ @2170
+    ??BbtkMutex@@QEBAPEAXXZ @2169
     ??BbtkSemaphore@@QEBA_NXZ @2178
+    ??BbtkSemaphore@@QEBAPEAXXZ @2177
     ??BbtkShMem@@QEBA_NXZ @2180
+    ??BbtkShMem@@QEBAPEAXXZ @2179
+    ??BbtkSpinLock@@QEBAPEAU_RTL_CRITICAL_SECTION@@XZ @2181
     ??BbtkSpinLock@@QEBA_NXZ @2182
+    ??BbtkString@@QEBAPEBDXZ @2184
     ??BbtkThrEvent@@QEBA_NXZ @2186
+    ??BbtkThrEvent@@QEBAPEAXXZ @2185
+    ??BbtkUniId@@QEBAAEBUUniIdT@@XZ @2190
+    ??BbtkUniId@@QEBAPEBUUniIdT@@XZ @2191
+    ??BbtkTime@@QEBA_JXZ @2187
+    ??BbtkWString@@QEBAPEB_WXZ @2192
+    ??BbtkWZString@@QEBAPEB_WXZ @2193
+    ??BbtkZString@@QEBAPEBDXZ @2194
+    ??BthrCThread@@UEAAPEAV0@XZ @2201
+    ??BthrLocalObject@@UEAAPEAV0@XZ @2202
+    ??BthrMutex@@UEAAPEAV0@XZ @2203
+    ??BthrSemaphore@@UEAAPEAV0@XZ @2204
     ?Clone@btkObject@@UEBAPEAV1@XZ @3246
     ?Cleanup@BtkSubXConv@@QEBAXXZ @3180
     ?GetAlwaysEvent@btkBaseEvent@@MEAAPEAVbtkAlwaysEvent@@XZ @3825
