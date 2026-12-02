@@ -50,6 +50,7 @@ private:
 
 class btkMemMapping {
 public:
+    static BtkErrorT InvalidateRegion(void*, unsigned __int64);
     explicit operator bool() const;
     operator void*() const;
 private:
@@ -1354,6 +1355,12 @@ btkMappedRegion& btkMappedRegion::operator=(btkMappedRegion const&) { return *th
 bool btkMappedRegion::operator==(btkMappedRegion const&) const { return false; }
 BtkErrorT btkMappedRegion::Invalidate() const {
     if (base != nullptr && length == 0) {
+        return static_cast<BtkErrorT>(0x23);
+    }
+    return static_cast<BtkErrorT>(0);
+}
+BtkErrorT btkMemMapping::InvalidateRegion(void* base, unsigned __int64 length) {
+    if (base == nullptr || length == 0) {
         return static_cast<BtkErrorT>(0x23);
     }
     return static_cast<BtkErrorT>(0);
