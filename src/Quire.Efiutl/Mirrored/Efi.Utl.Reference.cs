@@ -18,4 +18,15 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.NumVal as_scalar(object value) =>
         throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static int as_int(object value, uint param, string message) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static int as_int(object value, uint param) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static int as_int(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

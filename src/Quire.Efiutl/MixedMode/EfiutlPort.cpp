@@ -4,6 +4,7 @@
 
 #pragma warning(disable: 4100)
 #pragma warning(disable: 4018)
+#pragma warning(disable: 4701)
 
 namespace Efi {
     __declspec(noinline) void Throw(System::String^ message, unsigned __int64 code);
@@ -312,6 +313,24 @@ namespace Efi {
 
             return number;
         }
+
+        __declspec(noinline)
+        int as_int(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            int result;
+            unsigned char isInteger = false;
+            if (value != nullptr)
+            {
+                isInteger = static_cast<Quire::Mcd::DimVal^>(value)->isInt(&result);
+            }
+
+            if (!isInteger)
+            {
+                Throw(message, param);
+            }
+
+            return result;
+        }
     }
 }
 
@@ -351,6 +370,21 @@ namespace Quire::Efi
         static Quire::Mcd::NumVal^ as_scalar(System::Object^ value)
         {
             return ::Efi::Error::as_scalar(value, static_cast<unsigned int>(-1), "must be scalar");
+        }
+
+        static int as_int(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            return ::Efi::Error::as_int(value, param, message);
+        }
+
+        static int as_int(System::Object^ value, unsigned int param)
+        {
+            return ::Efi::Error::as_int(value, param, "must be integer");
+        }
+
+        static int as_int(System::Object^ value)
+        {
+            return ::Efi::Error::as_int(value, static_cast<unsigned int>(-1), "must be integer");
         }
     };
 
