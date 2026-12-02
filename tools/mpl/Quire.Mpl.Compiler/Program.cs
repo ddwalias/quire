@@ -3408,9 +3408,11 @@ static void EmitDataConstructorSwitchValue(MplCaseTag expression,
     var maxTag = groupTags.DefaultIfEmpty(0).Max();
     var switchLabels = Enumerable.Range(0, maxTag + 1)
         .Select(tag => labels.TryGetValue(tag, out var label) ? label : defaultLabel).ToArray();
+    var keepScrutinee = expression.Value is not MplIndex
+        || expression.Arms.Any(arm => arm.BoundFields.Any(binder => binder is not null));
 
     EmitValue(expression.Value, il, locals, arguments, methods, typeAliases, install);
-    il.Emit(OpCodes.Dup);
+    if (keepScrutinee) il.Emit(OpCodes.Dup);
     var runtime = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
     var tagType = runtime.GetType("Mpl.Run.Tag", throwOnError: true)!;
     var tagField = tagType.GetField("m_tag", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
@@ -3444,14 +3446,20 @@ static void EmitDataConstructorSwitchValue(MplCaseTag expression,
         }
         else
         {
-            il.Emit(OpCodes.Pop);
+            if (keepScrutinee) il.Emit(OpCodes.Pop);
             EmitValue(arm.Body, il, locals, arguments, methods, typeAliases, install);
         }
         BoxValueIfNeeded(arm.Body, il, locals, typeAliases);
         il.Emit(OpCodes.Br, end);
     }
     il.MarkLabel(defaultLabel);
-    il.Emit(OpCodes.Pop);
+    if (keepScrutinee) il.Emit(OpCodes.Pop);
+    if (expression.Default is MplMatchFailure)
+    {
+        EmitPatternMatchException(il, install);
+        il.MarkLabel(end);
+        return;
+    }
     EmitValue(expression.Default, il, locals, arguments, methods, typeAliases, install);
     BoxValueIfNeeded(expression.Default, il, locals, typeAliases);
     il.MarkLabel(end);
