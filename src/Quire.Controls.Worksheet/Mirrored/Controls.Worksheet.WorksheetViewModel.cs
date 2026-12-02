@@ -3311,17 +3311,10 @@ private void SetInsertionPointOnAppropriatePage(Point insertionPoint)
         ClearSelection();
     }
 
+[global::Quire.Mirror.MirrorStub]
+[global::Quire.Mirror.MirrorBlocked("Null and Contains guards match; the ShouldItemBeDeletedIfEmpty and SelectedItems.Contains branch remains one instruction longer (branch target 7 vs 6). The Execute call is now callvirt through WorksheetCommand.")]
 private void DeleteItemIfNeeded(global::Quire.Controls.Core.IWhiteboardItem item)
-    {
-        if (item == null)
-        {
-            return;
-        }
-        if (WorksheetItems.Contains(item) && ItemManager.ShouldItemBeDeletedIfEmpty(item) && !SelectedItems.Contains(item) && item.IsEmpty)
-        {
-            ((WorksheetCommand)new RemoveItemCommand(this, item, activateItemOnUndo: true)).Execute();
-        }
-    }
+    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void UpdateWorksheetGridSize()
     {
