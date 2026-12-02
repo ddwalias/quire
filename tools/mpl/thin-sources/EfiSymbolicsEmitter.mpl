@@ -702,6 +702,12 @@ $$4uo_8f478bc :: Mpl.Object->Mpl.Object;
 $$4uo_8f478bc ignored = tail emitString EfiSymbolicsLexer.values.lexer_labeled_id_suffix
 $$4ud_8efc38c :: Mpl.Object->Mpl.Object;
 $$4ud_8efc38c expression = tail emitExpr EfiSymbolicsLexer.RL.singleton expression
+$$4su_8ef2b6c :: Mpl.Object->Mpl.Object;
+$$4su_8ef2b6c value = tail (value + 1)
+$$4sv_8ef2c2c :: Mpl.Object->Mpl.Object;
+$$4sv_8ef2c2c value = tail (value - 1)
+$$4u5_8ef4bbc :: Mpl.Object->Mpl.Object;
+$$4u5_8ef4bbc value = tail (value + 1)
 $iparens_l_any_89324ac :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
 $iparens_l_any_89324ac ignored_left ignored_right result = result
 $iparens_r_any_893261c :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
@@ -718,6 +724,8 @@ $z41n__8edb220 :: Mpl.Object->Mpl.Object;
 $z41n__8edb220 value = new Cons(strip_parens(value), null)
 $z42d__8ede498 :: Mpl.Object->Mpl.Object;
 $z42d__8ede498 ignored = tail AppException.Raise "bad_syntax"
+$z39t__8d6eeb8 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$z39t__8d6eeb8 value ignored = tail emitRangeAccum0 value
 $is_prefix_8a00564 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $is_prefix_8a00564 prefix value = let saved : Mpl.Object = value in tail EfiSymbolicsMap.values.starts_with(saved, prefix)
 emitXMLNum emitter expression = case expression of EfiSymbolicsParser.Literal literal -> tail_direct emitXMLNumToken emitter literal.Field1 | EfiSymbolicsParser.Parens inner -> (case inner of EfiSymbolicsParser.App(head, arguments) -> (case head of EfiSymbolicsParser.Literal operator -> (case operator.Field1 of EfiSymbolicsLexer.T_UMINUS _ -> (case arguments of null -> match_failure | Cons argument -> (case argument.Field2 of null -> (case argument.Field1 of EfiSymbolicsParser.Literal number -> tail_direct emitXMLNumToken emitter (EfiSymbolicsParser.values.negToken(number.Field1)) | _ -> match_failure) | _ -> match_failure)) | _ -> match_failure) | _ -> match_failure) | EfiSymbolicsParser.Literal literal -> tail_direct emitXMLNumToken emitter literal.Field1 | _ -> match_failure) | _ -> match_failure
