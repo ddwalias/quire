@@ -1872,8 +1872,9 @@ public IWorksheetPageBreak CreatePageBreakControl()
     [global::Quire.Mirror.MirrorBlocked("closure ordinal matches Mathcad (356); the remaining IL difference is closure-field load order at entry 6 (Mathcad loads the display-class local before the first field access)")]
     private bool CanMoveInDirection(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad switches one byte earlier with no offset initializer; C# definite assignment forces an initobj for Vector offset = default")]
-private void DirectionalMoveHandler(global::Quire.Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad loads the Vector receiver before storing gridCellSize inside the constructor arguments (stloc then ldloca for Height); a separate store lands first, and an assignment inside the argument adds a Size temp (one extra local). Up and Left also compile to neg.")]
+    private void DirectionalMoveHandler(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 [global::Quire.Mirror.MirrorStub]
 private void DirectionalMoveHandler(global::Quire.Direction direction, global::System.Windows.Vector offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
