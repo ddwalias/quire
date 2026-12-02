@@ -714,6 +714,8 @@ $$4v9_8f44a24 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4v9_8f44a24 format arguments = tail pe_return (preemitAxiomDeriv format arguments)
 $$4va_8f44ae4 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4va_8f44ae4 format arguments = tail pe_return (preemitAxiomPDeriv format arguments)
+$$4vg_8f4b33c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4vg_8f4b33c expression arguments = tail pe_return (new EfiSymbolicsParser.App(expression, arguments))
 $iparens_l_any_89324ac :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
 $iparens_l_any_89324ac ignored_left ignored_right result = result
 $iparens_r_any_893261c :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
