@@ -319,3 +319,31 @@ EXPORTS
     set_verify_subclass @2343
     set_window_show_fps @2347
     set_zstorage_is_creo_plus @2352
+    ProMdlReplace_dont_regen_set @238
+    ProMdlReplace_set @240
+    dll_export_function @816
+    get_abort_config_read @927
+    get_invis_mdls_list_size @1093
+    get_newer_creo_wrapper_msg_id @1128
+    get_polynomial_coeffs @1146
+    get_polynomial_degree @1147
+    get_save_ver @1182
+    hashmap_size @1281
+    hashset_size @1286
+    msg_set_timestamp_state @1592
+    proRefColorGetId @1732
+    proRefColorSetId @1745
+    proRefColorSetTransmission @1753
+    pro_color_from_true_color @1761
+    pro_dir_ui_set_icon_func @1766
+    ptcs_len @1920
+    set_msg_display_collect_func_ptr @2230
+    set_msg_display_collect_string_func_ptr @2231
+    set_plp_hook @2248
+    set_stamp_maj_val @2281
+    set_ugc_crash_func @2307
+    set_windchill_ready @2345
+    tc_set_single_step_notify @2479
+    trl_set_input_version @2563
+    zap_set_digisign @2809
+    zstorage_set_wrapper_generator @2967
