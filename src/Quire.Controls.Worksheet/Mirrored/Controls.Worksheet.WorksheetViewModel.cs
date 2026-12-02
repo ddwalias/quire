@@ -1869,7 +1869,7 @@ public IWorksheetPageBreak CreatePageBreakControl()
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal matches Mathcad (356); the remaining IL difference is closure-field load order at entry 6 (Mathcad loads the display-class local before the first field access)")]
+    [global::Quire.Mirror.MirrorBlocked("The Down/Up Max and Min callbacks still map to opposite closure ordinals after reordering their branches; the main IL branch layout also changes with the reordered blocks.")]
     private bool CanMoveInDirection(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
@@ -2205,7 +2205,7 @@ public bool HandleMouseUp(object originalSource, Point position, bool rightButto
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("switch temp lands in local 2 where Mathcad has it in local 3 (stloc order at entry 29); closure ordinals match. Tried: block order, hoisted captures, named switch local, early control declaration")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad creates nested DisplayClass396_0/396_1 capture frames for the no-drag and resize callbacks; Roslyn assigns a single flat closure order, so callback targets and captures differ.")]
     public void OnRequestMoveAndResize(global::Quire.Controls.Worksheet.IWorksheetControl worksheetControl, global::Quire.Controls.Core.ResizeEventMouseArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void HandleCaretLeavesTextArea(IWorksheetControl worksheetControl, CommonRoutedEvents.CaretLeavesTextRegionEventArgs args)
@@ -3312,7 +3312,7 @@ private void SetInsertionPointOnAppropriatePage(Point insertionPoint)
     }
 
 [global::Quire.Mirror.MirrorStub]
-[global::Quire.Mirror.MirrorBlocked("Null and Contains guards match; the ShouldItemBeDeletedIfEmpty and SelectedItems.Contains branch remains one instruction longer (branch target 7 vs 6). The Execute call is now callvirt through WorksheetCommand.")]
+[global::Quire.Mirror.MirrorBlocked("The body and WorksheetCommand callvirt match, but Mathcad's null guard branches to the short return path while Roslyn emits a distant branch target for all tried positive and negative guard forms.")]
 private void DeleteItemIfNeeded(global::Quire.Controls.Core.IWhiteboardItem item)
     => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
@@ -4022,7 +4022,7 @@ private void SetActivePage(IWhiteboardItem activeItem)
     }
 
 [global::Quire.Mirror.MirrorStub]
-[global::Quire.Mirror.MirrorBlocked("Roslyn allocates DisplayClass530_1 after area.ActiveItem; Mathcad allocates it before the getter, shifting local slots and lambda ownership")]
+[global::Quire.Mirror.MirrorBlocked("Mathcad allocates nested DisplayClass530_1 before reading area.ActiveItem; Roslyn's callback captures produce different closure ownership and local slots, even with the branch order reversed.")]
 private void ChangePageLayoutAndGridAreaIfNeeded(global::Quire.Controls.Core.IWhiteboardItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
  private void RemoveActiveSectionItemAndRestoreInsertionPoint(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point insertionPoint)
@@ -5060,9 +5060,61 @@ private bool OverlapsRightMargin(IWhiteboardItem item)
         return false;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL differs in local slots and the foreach/closure layout; not resolved in this pass")]
-    private void ChildTriggeredResizeHandler(global::Quire.Controls.Core.Whiteboard.IWhiteboardControl whiteboard, global::System.Windows.Size oldSize, global::System.Windows.Size newSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ChildTriggeredResizeHandler(global::Quire.Controls.Core.Whiteboard.IWhiteboardControl whiteboard, global::System.Windows.Size oldSize, global::System.Windows.Size newSize)
+    {
+        IWhiteboardItem item = whiteboard as IWhiteboardItem;
+        if (item == null)
+        {
+            return;
+        }
+        CommandBuffer.ExecuteAndAttach(new WorksheetControlContent.ResizeItemCommandWithSizeEffects(WorksheetContent, item, oldSize, newSize));
+        if (item is IPageWideSizable)
+        {
+            return;
+        }
+        double overlap = 0.0;
+        IWhiteboardItem baselineRegion = null;
+        Point itemLocation = GetWorksheetSectionItemLocation(item);
+        itemLocation.Offset(0.0, item.VerticalAlignmentOffset);
+        Size renderSize = newSize;
+        if (newSize.Height > oldSize.Height)
+        {
+            foreach (IWhiteboardItem worksheetItem in WorksheetItems)
+            {
+                if (item == worksheetItem)
+                {
+                    continue;
+                }
+                double x = GetWorksheetSectionItemLocation(worksheetItem).X;
+                double y = GetWorksheetSectionItemLocation(worksheetItem).Y + worksheetItem.VerticalAlignmentOffset;
+                Size worksheetItemSize = ItemManager.GetRenderSize(worksheetItem);
+                if (!(x + worksheetItemSize.Width > itemLocation.X) || !(x < renderSize.Width + itemLocation.X) || !(newSize.Height + itemLocation.Y > y) || !(oldSize.Height + itemLocation.Y <= y))
+                {
+                    continue;
+                }
+                overlap = Math.Max(overlap, newSize.Height + itemLocation.Y - y);
+                if (baselineRegion != null)
+                {
+                    if (!(y < GetWorksheetSectionItemLocation(baselineRegion).Y))
+                    {
+                        continue;
+                    }
+                }
+                baselineRegion = item;
+            }
+        }
+        if (overlap > 0.0)
+        {
+            double offset = overlap;
+            Size gridCellSize = PageLayout.GridCellSize;
+            overlap = offset + gridCellSize.Height * 0.5;
+            CommandBuffer.ExecuteAndAttach(new MoveItemsCommandWithSideEffects(this, new Vector(0.0, overlap), WorksheetItems.Where((IWhiteboardItem other) =>
+            {
+                double y = GetWorksheetSectionItemLocation(other).Y;
+                return y >= GetWorksheetSectionItemLocation(baselineRegion).Y && other != item;
+            }).ToList()));
+        }
+    }
 
 private void UpdateGridRestrictedAreaForItem(global::Quire.Controls.Core.IWhiteboardItem item)
     {
