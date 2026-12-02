@@ -32,9 +32,17 @@ void swap_doubles(double* first, double* second)
     *second = value;
 }
 
+extern long mem_hook_counter;
+extern int mem_hook_status;
+
 long mem_helper_24700(long volatile* value)
 {
     return _InterlockedIncrement(value);
+}
+
+__declspec(noinline) long mem_helper_246E0(long volatile* value)
+{
+    return _InterlockedDecrement(value);
 }
 
 int mem_helper_69E0(void)
@@ -42,15 +50,15 @@ int mem_helper_69E0(void)
     return 0;
 }
 
+__declspec(noinline) void mem_helper_6790(void)
+{
+}
+
 void* mem_helper_42B54(void* callback);
 
 int mem_helper_42B90(void* callback)
 {
     return mem_helper_42B54(callback) ? 0 : -1;
-}
-
-void mem_helper_1790(void)
-{
 }
 
 }

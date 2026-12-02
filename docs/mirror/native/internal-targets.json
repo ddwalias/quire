@@ -1110,12 +1110,10 @@
         "parked": true
       },
       "mem_target_0296A0": {
-        "rva": "0x296a0",
-        "parked": true
+        "rva": "0x296a0"
       },
       "mem_target_029710": {
-        "rva": "0x29710",
-        "parked": true
+        "rva": "0x29710"
       },
       "mem_target_029770": {
         "rva": "0x29770",
@@ -1126,16 +1124,13 @@
         "parked": true
       },
       "mem_target_029830": {
-        "rva": "0x29830",
-        "parked": true
+        "rva": "0x29830"
       },
       "mem_target_029850": {
-        "rva": "0x29850",
-        "parked": true
+        "rva": "0x29850"
       },
       "mem_target_029870": {
-        "rva": "0x29870",
-        "parked": true
+        "rva": "0x29870"
       },
       "mem_target_029890": {
         "rva": "0x29890",
@@ -1150,12 +1145,10 @@
         "parked": true
       },
       "mem_target_0299D0": {
-        "rva": "0x299d0",
-        "parked": true
+        "rva": "0x299d0"
       },
       "mem_target_0299F0": {
-        "rva": "0x299f0",
-        "parked": true
+        "rva": "0x299f0"
       },
       "mem_target_029A10": {
         "rva": "0x29a10",
@@ -1214,16 +1207,14 @@
         "parked": true
       },
       "mem_target_029CC0": {
-        "rva": "0x29cc0",
-        "parked": true
+        "rva": "0x29cc0"
       },
       "mem_target_029CE0": {
         "rva": "0x29ce0",
         "parked": true
       },
       "mem_target_029D10": {
-        "rva": "0x29d10",
-        "parked": true
+        "rva": "0x29d10"
       },
       "mem_target_029D30": {
         "rva": "0x29d30",
@@ -1242,8 +1233,7 @@
         "parked": true
       },
       "mem_target_029DF0": {
-        "rva": "0x29df0",
-        "parked": true
+        "rva": "0x29df0"
       },
       "mem_target_029E10": {
         "rva": "0x29e10",
@@ -1278,8 +1268,7 @@
         "parked": true
       },
       "mem_target_02A010": {
-        "rva": "0x2a010",
-        "parked": true
+        "rva": "0x2a010"
       },
       "mem_target_02A380": {
         "rva": "0x2a380",
@@ -1298,8 +1287,7 @@
         "parked": true
       },
       "mem_target_02A450": {
-        "rva": "0x2a450",
-        "parked": true
+        "rva": "0x2a450"
       },
       "mem_target_02A4A0": {
         "rva": "0x2a4a0",
@@ -1310,12 +1298,10 @@
         "parked": true
       },
       "mem_target_02A5C0": {
-        "rva": "0x2a5c0",
-        "parked": true
+        "rva": "0x2a5c0"
       },
       "mem_target_02A5E0": {
-        "rva": "0x2a5e0",
-        "parked": true
+        "rva": "0x2a5e0"
       },
       "mem_target_02A600": {
         "rva": "0x2a600",
@@ -1342,24 +1328,20 @@
         "parked": true
       },
       "mem_target_02A750": {
-        "rva": "0x2a750",
-        "parked": true
+        "rva": "0x2a750"
       },
       "mem_target_02A770": {
-        "rva": "0x2a770",
-        "parked": true
+        "rva": "0x2a770"
       },
       "mem_target_02A790": {
-        "rva": "0x2a790",
-        "parked": true
+        "rva": "0x2a790"
       },
       "mem_target_02A7B0": {
         "rva": "0x2a7b0",
         "parked": true
       },
       "mem_target_02A7E0": {
-        "rva": "0x2a7e0",
-        "parked": true
+        "rva": "0x2a7e0"
       },
       "mem_target_02A800": {
         "rva": "0x2a800",
@@ -1378,12 +1360,10 @@
         "parked": true
       },
       "mem_target_02A910": {
-        "rva": "0x2a910",
-        "parked": true
+        "rva": "0x2a910"
       },
       "mem_target_02A930": {
-        "rva": "0x2a930",
-        "parked": true
+        "rva": "0x2a930"
       },
       "mem_target_02A950": {
         "rva": "0x2a950",
@@ -1422,64 +1402,49 @@
         "parked": true
       },
       "mem_target_02AC20": {
-        "rva": "0x2ac20",
-        "parked": true
+        "rva": "0x2ac20"
       },
       "mem_target_02AC40": {
-        "rva": "0x2ac40",
-        "parked": true
+        "rva": "0x2ac40"
       },
       "mem_target_02AC60": {
-        "rva": "0x2ac60",
-        "parked": true
+        "rva": "0x2ac60"
       },
       "mem_target_02AC80": {
-        "rva": "0x2ac80",
-        "parked": true
+        "rva": "0x2ac80"
       },
       "mem_target_02ACA0": {
-        "rva": "0x2aca0",
-        "parked": true
+        "rva": "0x2aca0"
       },
       "mem_target_02ACC0": {
-        "rva": "0x2acc0",
-        "parked": true
+        "rva": "0x2acc0"
       },
       "mem_target_02ACE0": {
-        "rva": "0x2ace0",
-        "parked": true
+        "rva": "0x2ace0"
       },
       "mem_target_02AD00": {
-        "rva": "0x2ad00",
-        "parked": true
+        "rva": "0x2ad00"
       },
       "mem_target_02AD20": {
-        "rva": "0x2ad20",
-        "parked": true
+        "rva": "0x2ad20"
       },
       "mem_target_02AD40": {
-        "rva": "0x2ad40",
-        "parked": true
+        "rva": "0x2ad40"
       },
       "mem_target_02AD60": {
-        "rva": "0x2ad60",
-        "parked": true
+        "rva": "0x2ad60"
       },
       "mem_target_02AD80": {
-        "rva": "0x2ad80",
-        "parked": true
+        "rva": "0x2ad80"
       },
       "mem_target_02ADC0": {
-        "rva": "0x2adc0",
-        "parked": true
+        "rva": "0x2adc0"
       },
       "mem_target_02ADE0": {
-        "rva": "0x2ade0",
-        "parked": true
+        "rva": "0x2ade0"
       },
       "mem_target_02AE00": {
-        "rva": "0x2ae00",
-        "parked": true
+        "rva": "0x2ae00"
       },
       "mem_target_02AE20": {
         "rva": "0x2ae20",
@@ -1894,16 +1859,13 @@
         "parked": true
       },
       "mem_target_01AD70": {
-        "rva": "0x1ad70",
-        "parked": true
+        "rva": "0x1ad70"
       },
       "mem_target_01AD90": {
-        "rva": "0x1ad90",
-        "parked": true
+        "rva": "0x1ad90"
       },
       "mem_target_01ADB0": {
-        "rva": "0x1adb0",
-        "parked": true
+        "rva": "0x1adb0"
       },
       "mem_target_01ADD0": {
         "rva": "0x1add0",
@@ -1914,8 +1876,7 @@
         "parked": true
       },
       "mem_target_01AE90": {
-        "rva": "0x1ae90",
-        "parked": true
+        "rva": "0x1ae90"
       },
       "mem_target_01AEB0": {
         "rva": "0x1aeb0",
@@ -1926,16 +1887,13 @@
         "parked": true
       },
       "mem_target_01AF10": {
-        "rva": "0x1af10",
-        "parked": true
+        "rva": "0x1af10"
       },
       "mem_target_01AF30": {
-        "rva": "0x1af30",
-        "parked": true
+        "rva": "0x1af30"
       },
       "mem_target_01AF50": {
-        "rva": "0x1af50",
-        "parked": true
+        "rva": "0x1af50"
       },
       "mem_target_01AFB0": {
         "rva": "0x1afb0",
@@ -1946,8 +1904,7 @@
         "parked": true
       },
       "mem_target_01B330": {
-        "rva": "0x1b330",
-        "parked": true
+        "rva": "0x1b330"
       },
       "mem_target_01B380": {
         "rva": "0x1b380",
@@ -1962,32 +1919,27 @@
         "parked": true
       },
       "mem_target_01B830": {
-        "rva": "0x1b830",
-        "parked": true
+        "rva": "0x1b830"
       },
       "mem_target_01B850": {
-        "rva": "0x1b850",
-        "parked": true
+        "rva": "0x1b850"
       },
       "mem_target_01B930": {
-        "rva": "0x1b930",
-        "parked": true
+        "rva": "0x1b930"
       },
       "mem_target_01B950": {
         "rva": "0x1b950",
         "parked": true
       },
       "mem_target_01B980": {
-        "rva": "0x1b980",
-        "parked": true
+        "rva": "0x1b980"
       },
       "mem_target_01B9A0": {
         "rva": "0x1b9a0",
         "parked": true
       },
       "mem_target_01B9D0": {
-        "rva": "0x1b9d0",
-        "parked": true
+        "rva": "0x1b9d0"
       },
       "mem_target_01B9F0": {
         "rva": "0x1b9f0",
@@ -1998,24 +1950,19 @@
         "parked": true
       },
       "mem_target_01BA50": {
-        "rva": "0x1ba50",
-        "parked": true
+        "rva": "0x1ba50"
       },
       "mem_target_01BA70": {
-        "rva": "0x1ba70",
-        "parked": true
+        "rva": "0x1ba70"
       },
       "mem_target_01BA90": {
-        "rva": "0x1ba90",
-        "parked": true
+        "rva": "0x1ba90"
       },
       "mem_target_01BAB0": {
-        "rva": "0x1bab0",
-        "parked": true
+        "rva": "0x1bab0"
       },
       "mem_target_01BAD0": {
-        "rva": "0x1bad0",
-        "parked": true
+        "rva": "0x1bad0"
       },
       "mem_target_01BAF0": {
         "rva": "0x1baf0",
@@ -2034,64 +1981,50 @@
         "parked": true
       },
       "mem_target_01BC70": {
-        "rva": "0x1bc70",
-        "parked": true
+        "rva": "0x1bc70"
       },
       "mem_target_01BC90": {
-        "rva": "0x1bc90",
-        "parked": true
+        "rva": "0x1bc90"
       },
       "mem_target_01BCB0": {
-        "rva": "0x1bcb0",
-        "parked": true
+        "rva": "0x1bcb0"
       },
       "mem_target_01BD10": {
-        "rva": "0x1bd10",
-        "parked": true
+        "rva": "0x1bd10"
       },
       "mem_target_01BD30": {
-        "rva": "0x1bd30",
-        "parked": true
+        "rva": "0x1bd30"
       },
       "mem_target_01BD50": {
-        "rva": "0x1bd50",
-        "parked": true
+        "rva": "0x1bd50"
       },
       "mem_target_01BD70": {
-        "rva": "0x1bd70",
-        "parked": true
+        "rva": "0x1bd70"
       },
       "mem_target_01BD90": {
-        "rva": "0x1bd90",
-        "parked": true
+        "rva": "0x1bd90"
       },
       "mem_target_01BDB0": {
-        "rva": "0x1bdb0",
-        "parked": true
+        "rva": "0x1bdb0"
       },
       "mem_target_01BDD0": {
         "rva": "0x1bdd0",
         "parked": true
       },
       "mem_target_01BE00": {
-        "rva": "0x1be00",
-        "parked": true
+        "rva": "0x1be00"
       },
       "mem_target_01BE20": {
-        "rva": "0x1be20",
-        "parked": true
+        "rva": "0x1be20"
       },
       "mem_target_01BE40": {
-        "rva": "0x1be40",
-        "parked": true
+        "rva": "0x1be40"
       },
       "mem_target_01BE60": {
-        "rva": "0x1be60",
-        "parked": true
+        "rva": "0x1be60"
       },
       "mem_target_01BE80": {
-        "rva": "0x1be80",
-        "parked": true
+        "rva": "0x1be80"
       },
       "mem_target_01BEA0": {
         "rva": "0x1bea0",
@@ -2170,8 +2103,7 @@
         "parked": true
       },
       "mem_target_0290D0": {
-        "rva": "0x290d0",
-        "parked": true
+        "rva": "0x290d0"
       },
       "mem_target_0290F0": {
         "rva": "0x290f0",
@@ -2194,12 +2126,10 @@
         "parked": true
       },
       "mem_target_0291F0": {
-        "rva": "0x291f0",
-        "parked": true
+        "rva": "0x291f0"
       },
       "mem_target_029210": {
-        "rva": "0x29210",
-        "parked": true
+        "rva": "0x29210"
       },
       "mem_target_029230": {
         "rva": "0x29230",
@@ -2214,8 +2144,7 @@
         "parked": true
       },
       "mem_target_029300": {
-        "rva": "0x29300",
-        "parked": true
+        "rva": "0x29300"
       },
       "mem_target_029320": {
         "rva": "0x29320",
@@ -2286,8 +2215,7 @@
         "parked": true
       },
       "mem_target_02ADA0": {
-        "rva": "0x2ada0",
-        "parked": true
+        "rva": "0x2ada0"
       },
       "mem_slot_05D008": {
         "rva": "0x5d008",
@@ -2514,28 +2442,23 @@
         "parked": true
       },
       "mem_target_01B0E0": {
-        "rva": "0x1b0e0",
-        "parked": true
+        "rva": "0x1b0e0"
       },
       "mem_target_01B100": {
-        "rva": "0x1b100",
-        "parked": true
+        "rva": "0x1b100"
       },
       "mem_target_01B120": {
         "rva": "0x1b120",
         "parked": true
       },
       "mem_target_01B150": {
-        "rva": "0x1b150",
-        "parked": true
+        "rva": "0x1b150"
       },
       "mem_target_01B170": {
-        "rva": "0x1b170",
-        "parked": true
+        "rva": "0x1b170"
       },
       "mem_target_01B190": {
-        "rva": "0x1b190",
-        "parked": true
+        "rva": "0x1b190"
       },
       "mem_target_01B1B0": {
         "rva": "0x1b1b0",
@@ -2566,16 +2489,14 @@
         "parked": true
       },
       "mem_target_01B3B0": {
-        "rva": "0x1b3b0",
-        "parked": true
+        "rva": "0x1b3b0"
       },
       "mem_target_01B3D0": {
         "rva": "0x1b3d0",
         "parked": true
       },
       "mem_target_01B400": {
-        "rva": "0x1b400",
-        "parked": true
+        "rva": "0x1b400"
       },
       "mem_target_01B420": {
         "rva": "0x1b420",
@@ -2618,8 +2539,7 @@
         "parked": true
       },
       "mem_target_01B7C0": {
-        "rva": "0x1b7c0",
-        "parked": true
+        "rva": "0x1b7c0"
       },
       "mem_target_01B870": {
         "rva": "0x1b870",
@@ -2630,12 +2550,10 @@
         "parked": true
       },
       "mem_target_01B8F0": {
-        "rva": "0x1b8f0",
-        "parked": true
+        "rva": "0x1b8f0"
       },
       "mem_target_01B910": {
-        "rva": "0x1b910",
-        "parked": true
+        "rva": "0x1b910"
       },
       "mem_target_029650": {
         "rva": "0x29650",
@@ -2646,12 +2564,10 @@
         "parked": true
       },
       "mem_target_029730": {
-        "rva": "0x29730",
-        "parked": true
+        "rva": "0x29730"
       },
       "mem_target_029750": {
-        "rva": "0x29750",
-        "parked": true
+        "rva": "0x29750"
       },
       "mem_target_0297A0": {
         "rva": "0x297a0",
@@ -2847,8 +2763,7 @@
         "rva": "0x5fb0"
       },
       "mem_helper_1790": {
-        "rva": "0x1790",
-        "parked": true
+        "rva": "0x1790"
       },
       "mem_helper_24700": {
         "rva": "0x24700"
@@ -2874,6 +2789,13 @@
       "mem_hook_status": {
         "rva": "0x5d060",
         "size": 4
+      },
+      "mem_helper_246E0": {
+        "rva": "0x246e0"
+      },
+      "mem_helper_6790": {
+        "rva": "0x6790",
+        "parked": true
       }
     }
   }
