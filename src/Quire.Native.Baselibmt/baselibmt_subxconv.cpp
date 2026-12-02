@@ -329,6 +329,41 @@ private:
     bool signaled;
 };
 
+class btkAlwaysEvent : public btkBaseEvent {
+protected:
+    virtual btkAlwaysEvent* GetAlwaysEvent();
+};
+
+class btkAppEvent : public btkBaseEvent {
+private:
+    virtual btkAppEvent* GetAppEvent();
+};
+
+class btkMOEvent : public btkBaseEvent {
+protected:
+    virtual btkMOEvent* GetMOEvent();
+};
+
+class btkMemDir {
+private:
+    virtual btkMemDir* GetDir();
+};
+
+class btkMemFile {
+private:
+    virtual btkMemFile* GetFile();
+};
+
+class btkFSEntryInfo {
+private:
+    virtual btkFSEntryInfo* GetFSEntryInfo();
+};
+
+class btkPipeEvent {
+private:
+    virtual void* GetInfo();
+};
+
 class btkMemDir;
 class btkMemFile;
 class btkMemFSys;
@@ -881,6 +916,11 @@ protected:
 class btkNetBaseThread {
 protected:
     virtual bool OnPreStart();
+public:
+    class ExitEvent {
+    private:
+        virtual void* GetInfo();
+    };
 };
 
 class btkIOStreamBuf {
@@ -1155,14 +1195,23 @@ void btkBaseEvent::SetSignaled(bool value) { signaled = value; }
 btkAlwaysEvent* btkBaseEvent::GetAlwaysEvent() {
     return nullptr;
 }
+ btkAlwaysEvent* btkAlwaysEvent::GetAlwaysEvent() { return this; }
 
 btkAppEvent* btkBaseEvent::GetAppEvent() {
     return nullptr;
 }
+ btkAppEvent* btkAppEvent::GetAppEvent() { return this; }
 
 btkMOEvent* btkBaseEvent::GetMOEvent() {
     return nullptr;
 }
+ btkMOEvent* btkMOEvent::GetMOEvent() { return this; }
+
+btkMemDir* btkMemDir::GetDir() { return this; }
+btkMemFile* btkMemFile::GetFile() { return this; }
+btkFSEntryInfo* btkFSEntryInfo::GetFSEntryInfo() { return this; }
+void* btkNetBaseThread::ExitEvent::GetInfo() { return this; }
+void* btkPipeEvent::GetInfo() { return this; }
 
 btkSelectEvent* btkBaseEvent::GetSelectEvent() {
     return nullptr;

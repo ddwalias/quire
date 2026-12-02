@@ -67,9 +67,11 @@ Batch 29, landed as `10428ded4`: `TreeNodeT::IsEmpty` and `btkDNSMessage::IsEmpt
 
 Batch 30, landed as `29b9f2c86`: `btkFSPath::IsDenormalized` (1 export). The native gate checked all 299 exports with no failures or unverified targets. The related high-bit path flags still need a byte-matching source form.
 
-Batch 31 prepared: 11 DNS buffer/header, string buffer null, and raw buffer data accessors. Their Release bytes match exactly; direct comparison reports 310/310 exports exact.
+Batch 31, landed as `7e466db27`: 11 DNS buffer/header, string buffer null, and raw buffer data accessors. The native gate checked all 310 exports with no failures or unverified targets.
+
+Batch 32 prepared: eight identity-returning event, file-entry, and network-event getters. Their Release bytes match exactly; direct comparison reports 318/318 exports exact.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,324 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,316 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

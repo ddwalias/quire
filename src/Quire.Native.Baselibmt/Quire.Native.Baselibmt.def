@@ -1,4 +1,12 @@
 EXPORTS
+    ?GetAlwaysEvent@btkAlwaysEvent@@MEAAPEAV1@XZ @3824
+    ?GetAppEvent@btkAppEvent@@EEAAPEAV1@XZ @3827
+    ?GetDir@btkMemDir@@EEAAPEAV1@XZ @3935
+    ?GetFSEntryInfo@btkFSEntryInfo@@EEAAPEAV1@XZ @3963
+    ?GetFile@btkMemFile@@EEAAPEAV1@XZ @3968
+    ?GetInfo@ExitEvent@btkNetBaseThread@@EEAAPEAXXZ @4013
+    ?GetInfo@btkPipeEvent@@EEAAPEAXXZ @4020
+    ?GetMOEvent@btkMOEvent@@MEAAPEAV1@XZ @4072
     ?GetBufSize@btkDNSMessage@@QEAA_KXZ @3846
     ?GetData@btkCBuf@@QEBAPEADXZ @3889
     ?GetData@btkDNSHeader@@QEAAPEADXZ @3890
