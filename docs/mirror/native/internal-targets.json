@@ -1,4 +1,13 @@
 {
+  "baselibmt.dll": {
+    "sha256": "185e46eb2fdf8002b0601e681743034c98c79f286079d3efd8e08b6128bd5094",
+    "targets": {
+      "__real@412e848000000000": {
+        "rva": "0x1020a0",
+        "size": 8
+      }
+    }
+  },
   "utl.dll": {
     "sha256": "490ce48c81c3dc7bccdf545e88cbde8a9150ff750699fdbdcac308314414ff6c",
     "targets": {
