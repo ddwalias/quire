@@ -53,4 +53,46 @@ unsigned int const* btk_u32srchr(unsigned int const* text, unsigned int value)
     }
 }
 
+int btk_u32sBeginsWith(unsigned int const* text, unsigned int const* prefix)
+{
+    for (;;) {
+        unsigned int prefixValue = *prefix++;
+        unsigned int textValue = *text++;
+        if (prefixValue == 0) {
+            return true;
+        }
+        if (textValue != prefixValue) {
+            return false;
+        }
+    }
+}
+
+int btk_u16sBeginsWith(unsigned short const* text, unsigned short const* prefix)
+{
+    for (;;) {
+        unsigned short prefixValue = *prefix++;
+        unsigned short textValue = *text++;
+        if (prefixValue == 0) {
+            return 1;
+        }
+        if (textValue != prefixValue) {
+            return 0;
+        }
+    }
+}
+
+int btk_u8sBeginsWith(unsigned char const* text, unsigned char const* prefix)
+{
+    for (;;) {
+        unsigned char prefixValue = *prefix++;
+        unsigned char textValue = *text++;
+        if (prefixValue == 0) {
+            return true;
+        }
+        if (textValue != prefixValue) {
+            return false;
+        }
+    }
+}
+
 }

@@ -53,6 +53,15 @@
 - Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed before the trial candidates, 893 checked after both memory lane batches. Exact counts at current main are `rtlcoremt` 414/1,031 (includes memory lane batches 1 and 2) and `utfstrmt` 5/117; this continuation added no exact export.
 - Remaining mismatches: `btk_u32schr`, `btk_u32scmp`, `btk_u32sncmp`, and `btkAllowSegDataAccess` are parked for another source shape or funclet approach; the existing parked families and memory-subsystem ownership above remain.
 
+## Continuation batch (2026-12-02, task_385482caeb19)
+
+- Owner: Lane N1 worker; branch `feature/codex-native-n1`.
+- Added exact `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, and `btk_u8sBeginsWith`; `int` returns are required for the original `mov eax,1` result encoding. Current main has 523/1,031 exact `rtlcoremt` exports (after memory lane batch 3) and this batch brings `utfstrmt` to 8/117.
+- Tried `btk_u32schr` as a `for` loop with ordered early returns; the first differing byte is +0x3 (candidate's `JE` where original uses `JNE`), and the 38-byte candidate exceeds the 35-byte original. `btk_u32spcpy`'s only mismatch is +0x12 (`11` vs original `0a`, swapping the base/index order of `[rcx+rdx+4]`); 266 permutation attempts did not improve it. `btk_u32sEndsWith` (110 vs 136 bytes), `btk_u32scat` (74 vs 66), and `btk_u32sncpy` (39 vs 65) remain parked; the `sncpy` original calls an internal zero-fill helper that the candidate does not yet reproduce.
+- For prior parks, `btk_u32scmp` remained 40 vs 39 bytes after 160 source rewrites; its first differing opcode is `48` vs `8B` after the compiler unrolled the candidate loop. `btk_u32sncmp` remained 47 vs 48 bytes after 310 permutation attempts (other loop shape 55 vs 48); its first scheduling mismatch is the original's source-pointer increment before comparison. `btkAllowSegDataAccess` has an exact 68-byte body, but the original extent is 92 bytes with a 24-byte compiler funclet that the candidate does not emit.
+- Tried the remaining SPSC `ListT` constructor/destructor as three-pointer initialization and an empty body; their candidates were 17 vs 70 and 3 vs 168 bytes, respectively, so they remain parked pending the list's allocation/cleanup behavior.
+- Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 1,097 checked. Remaining exactness parks and the memory-lane ownership above are unchanged.
+
 ## Requests for the maintainer
 
 1. `native_gate.py` has no export-set parity check. This is intentional for in-progress projects, but it needs the check before the project claims completion.

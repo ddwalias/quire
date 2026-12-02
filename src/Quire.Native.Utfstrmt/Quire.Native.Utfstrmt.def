@@ -2,5 +2,8 @@ EXPORTS
     btkUtfTypeUsedAsWide @34
     btk_u32mchr @62
     btk_u32slen @77
+    btk_u32sBeginsWith @67
+    btk_u16sBeginsWith @39
     btk_u32snlen @82
     btk_u32srchr @86
+    btk_u8sBeginsWith @99
