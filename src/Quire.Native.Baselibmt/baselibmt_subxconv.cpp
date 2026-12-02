@@ -628,6 +628,7 @@ public:
     btkDNSErr GetOpCode() const;
     int GetResponseCode() const;
     bool IsQuery() const;
+    void SetQuery();
 private:
     unsigned short id;
     unsigned short flags;
@@ -880,6 +881,7 @@ class btkNMSRecord {
 public:
     unsigned int GetNumFields() const;
     bool IsInternal() const;
+    bool IsAssociated() const;
 private:
     char reserved[20];
     unsigned int count;
@@ -1061,6 +1063,14 @@ protected:
 
 class btkProperties {
 public:
+    class PropField {
+    public:
+        bool IsProtected() const;
+        bool IsTransient() const;
+    private:
+        char reserved[20];
+        unsigned int flags;
+    };
     virtual bool IsAwareOf(char const*) const;
 };
 
@@ -1610,6 +1620,7 @@ unsigned __int64 btkDNSHeader::GetHeaderSize() { return 12; }
 btkDNSErr btkDNSHeader::GetOpCode() const { return static_cast<btkDNSErr>((*reinterpret_cast<unsigned int const*>(this) >> 19) & 0xf); }
 int btkDNSHeader::GetResponseCode() const { return reinterpret_cast<unsigned char const*>(this)[3] & 0xf; }
 bool btkDNSHeader::IsQuery() const { return ((*reinterpret_cast<unsigned int const*>(this) >> 23) & 1) == 0; }
+void btkDNSHeader::SetQuery() { *reinterpret_cast<unsigned int*>(this) &= 0xff7fffff; }
 char* btkCBuf::GetData() const { return data; }
 void* btkUBuf::GetData() const { return data; }
 bool btkUBuf::IsNull() const { return data == nullptr; }
@@ -1632,6 +1643,9 @@ bool btkRegistryKey::IsOpened() const { return handle != nullptr; }
 bool btkRegistryFile::IsReadOnly() { return readOnly == nullptr; }
 int MOHandles::GetSize() { return size; }
 bool btkNMSRecord::IsInternal() const { return internal == 0xffffffffu; }
+bool btkNMSRecord::IsAssociated() const { return internal + 1u > 1u; }
+bool btkProperties::PropField::IsProtected() const { return flags & 1; }
+bool btkProperties::PropField::IsTransient() const { return (flags >> 1) & 1; }
 void** MOHandles::GetHandles() { return static_cast<void**>(handles); }
 btkXArray<btkMFSEntry*>* btkMemDir::GetContents() const { return contents; }
 xstreambuf* btkICLStream::GetIXStreamBuf() { return streamBuf; }

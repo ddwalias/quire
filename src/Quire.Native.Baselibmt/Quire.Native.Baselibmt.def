@@ -36,6 +36,10 @@ EXPORTS
     ?IsQuery@btkDNSHeader@@QEBA_NXZ @4571
     ?IsReadOnly@btkRegistryFile@@QEAA_NXZ @4574
     ?IsSignaled@btkBaseEvent@@IEAA_NXZ @4584
+    ?IsAssociated@btkNMSRecord@@QEBA_NXZ @4450
+    ?IsProtected@PropField@btkProperties@@QEBA_NXZ @4570
+    ?IsTransient@PropField@btkProperties@@QEBA_NXZ @4590
+    ?SetQuery@btkDNSHeader@@QEAAXXZ @5605
     ?is_itimeout@btkSocketStreamBuf@@QEAA_NXZ @6559
     ?is_opened@btkIPipeSBuf@@QEBA_NXZ @6560
     ?is_opened@btkOPipeSBuf@@QEBA_NXZ @6561
