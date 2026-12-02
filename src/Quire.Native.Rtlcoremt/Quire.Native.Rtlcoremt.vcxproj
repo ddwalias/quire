@@ -22,6 +22,7 @@
     <WholeProgramOptimization>false</WholeProgramOptimization>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
   <ImportGroup Label="ExtensionSettings" />
   <ImportGroup Label="Shared" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -61,10 +62,15 @@
     <ClCompile Include="rtlcoremt_sync.cpp" />
     <ClCompile Include="rtlcoremt_misc.cpp" />
     <ClCompile Include="rtlcoremt_hooks.cpp" />
+    <ClCompile Include="rtlcoremt_queue.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Quire.Native.Rtlcoremt.def" />
   </ItemGroup>
+  <ItemGroup>
+    <MASM Include="rtlcoremt_thunks.asm" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
   <ImportGroup Label="ExtensionTargets" />
 </Project>

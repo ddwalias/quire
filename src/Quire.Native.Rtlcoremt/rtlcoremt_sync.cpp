@@ -56,14 +56,6 @@ private:
     unsigned char state;
 };
 
-class btkCbStack {
-public:
-    void Clear();
-
-private:
-    int count;
-};
-
 void* btkCondVariable::operator new(unsigned __int64 size, void* where)
 {
     (void)size;
@@ -144,10 +136,6 @@ bool btkSRWLock::DoesOwnRWLock() const
     return (state & 0xa0) == 0xa0;
 }
 
-void btkCbStack::Clear()
-{
-    count = 0;
-}
 bool btkCondVariable::operator==(btkCondVariable const& other)
 {
     (void)other;

@@ -448,6 +448,230 @@
       "current_lib_ctx": {
         "rva": "0x624F0",
         "size": 8
+      },
+      "btkThrGetCurThreadID_slot": {
+        "rva": "0x450a8",
+        "size": 8
+      },
+      "btkYield_slot": {
+        "rva": "0x451c0",
+        "size": 8
+      },
+      "btk_searchenv_slot": {
+        "rva": "0x45810",
+        "size": 8
+      },
+      "btk_makepath_slot": {
+        "rva": "0x45860",
+        "size": 8
+      },
+      "btk_fullpath_slot": {
+        "rva": "0x45868",
+        "size": 8
+      },
+      "btk_splitpath_slot": {
+        "rva": "0x45878",
+        "size": 8
+      },
+      "btk_funlockfile_slot": {
+        "rva": "0x458d8",
+        "size": 8
+      },
+      "btk_flockfile_slot": {
+        "rva": "0x45900",
+        "size": 8
+      },
+      "btk_mbsrchr_slot": {
+        "rva": "0x45970",
+        "size": 8
+      },
+      "btk_mbsrev_slot": {
+        "rva": "0x45978",
+        "size": 8
+      },
+      "btk_mbsset_slot": {
+        "rva": "0x45980",
+        "size": 8
+      },
+      "btk_mbsnbcpy_slot": {
+        "rva": "0x45988",
+        "size": 8
+      },
+      "btk_mbsspnp_slot": {
+        "rva": "0x459a0",
+        "size": 8
+      },
+      "rtl_mbsstr_slot": {
+        "rva": "0x459a8",
+        "size": 8
+      },
+      "btk_mbstok_slot": {
+        "rva": "0x459b0",
+        "size": 8
+      },
+      "btk_mbsnbcoll_slot": {
+        "rva": "0x459c0",
+        "size": 8
+      },
+      "btk_mbstrlen_slot": {
+        "rva": "0x459c8",
+        "size": 8
+      },
+      "btk_mbccpy_slot": {
+        "rva": "0x459d8",
+        "size": 8
+      },
+      "btk_mbspbrk_slot": {
+        "rva": "0x459e0",
+        "size": 8
+      },
+      "btk_ismbstrail_slot": {
+        "rva": "0x459e8",
+        "size": 8
+      },
+      "btk_mbsnset_slot": {
+        "rva": "0x459f0",
+        "size": 8
+      },
+      "btk_mbsnbicmp_slot": {
+        "rva": "0x459f8",
+        "size": 8
+      },
+      "btk_mbsninc_slot": {
+        "rva": "0x45a00",
+        "size": 8
+      },
+      "btk_mbsnbcmp_slot": {
+        "rva": "0x45a08",
+        "size": 8
+      },
+      "btk_mbsnicoll_slot": {
+        "rva": "0x45a10",
+        "size": 8
+      },
+      "btk_mbsnbcat_slot": {
+        "rva": "0x45a18",
+        "size": 8
+      },
+      "btk_mbslen_slot": {
+        "rva": "0x45a28",
+        "size": 8
+      },
+      "btk_mbsinc_slot": {
+        "rva": "0x45a30",
+        "size": 8
+      },
+      "btk_mbsicoll_slot": {
+        "rva": "0x45a38",
+        "size": 8
+      },
+      "btk_mbsicmp_slot": {
+        "rva": "0x45a40",
+        "size": 8
+      },
+      "btk_mbsdec_slot": {
+        "rva": "0x45a48",
+        "size": 8
+      },
+      "btk_mbscoll_slot": {
+        "rva": "0x45a58",
+        "size": 8
+      },
+      "btk_mbscmp_slot": {
+        "rva": "0x45a60",
+        "size": 8
+      },
+      "btk_mbsnicmp_slot": {
+        "rva": "0x45a68",
+        "size": 8
+      },
+      "btk_mbsnbicoll_slot": {
+        "rva": "0x45a70",
+        "size": 8
+      },
+      "btk_mbsnbset_slot": {
+        "rva": "0x45a78",
+        "size": 8
+      },
+      "btk_mbschr_slot": {
+        "rva": "0x45a80",
+        "size": 8
+      },
+      "btk_mbsbtype_slot": {
+        "rva": "0x45a88",
+        "size": 8
+      },
+      "btk_mbsncat_slot": {
+        "rva": "0x45a90",
+        "size": 8
+      },
+      "btk_mbsnextc_slot": {
+        "rva": "0x45a98",
+        "size": 8
+      },
+      "btk_mbsncmp_slot": {
+        "rva": "0x45aa0",
+        "size": 8
+      },
+      "btk_mbsncoll_slot": {
+        "rva": "0x45aa8",
+        "size": 8
+      },
+      "btk_ismbslead_slot": {
+        "rva": "0x45ab0",
+        "size": 8
+      },
+      "btk_mbsncpy_slot": {
+        "rva": "0x45ab8",
+        "size": 8
+      },
+      "btk_mbbtype_slot": {
+        "rva": "0x45ac8",
+        "size": 8
+      },
+      "btk_ungetwc_slot": {
+        "rva": "0x45bb0",
+        "size": 8
+      },
+      "btk_ungetc_slot": {
+        "rva": "0x45bf8",
+        "size": 8
+      },
+      "btk_setvbuf_slot": {
+        "rva": "0x45c00",
+        "size": 8
+      },
+      "rtl_getcwd_slot": {
+        "rva": "0x45c20",
+        "size": 8
+      },
+      "btk_setbuf_slot": {
+        "rva": "0x45ca0",
+        "size": 8
+      },
+      "btk_feof_slot": {
+        "rva": "0x45cb0",
+        "size": 8
+      },
+      "btk_ferror_slot": {
+        "rva": "0x45cb8",
+        "size": 8
+      },
+      "btk_fileno_slot": {
+        "rva": "0x45cc8",
+        "size": 8
+      },
+      "btk_mbsdup_slot": {
+        "rva": "0x45da8",
+        "size": 8
+      },
+      "btk_mbscat_slot": {
+        "rva": "0x45db0",
+        "size": 8
+      },
+      "btk_mbscpy_slot": {
+        "rva": "0x45db8",
+        "size": 8
       }
     }
   }

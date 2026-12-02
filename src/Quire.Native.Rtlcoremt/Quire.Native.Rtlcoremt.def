@@ -1,4 +1,7 @@
 EXPORTS
+    ??0LLSCVarT@btkMPMCQueue@@QEAA@XZ @1
+    ??0btkCbStack@@QEAA@XZ @5
+    ??0btkLQNode@@QEAA@PEBX0@Z @11
     ??2?$BaseInfoT@UbtkSysAllocatorBase@@@@SAPEAX_KPEAX@Z @63
     ??2btkCondVariable@@SAPEAX_KPEAX@Z @69
     ??2btkReRWLock@@SAPEAX_KPEAX@Z @72
@@ -11,6 +14,10 @@ EXPORTS
     ??3btkSRWLock@@SAXPEAX0@Z @94
     ??3btkThrMutex@@SAXPEAX0@Z @97
     ??3btkTlsKey@@SAXPEAX0@Z @100
+    ??4ListT@btkSPSCQueue@@QEAAAEAV01@AEBV01@@Z @107
+    ??4btkLLSCVar@@QEAAAEAV0@AEBV0@@Z @111
+    ??4btkLQNode@@QEAAAEAU0@AEBU0@@Z @113
+    ??4btkRefCountable@@QEAAAEAV0@AEBV0@@Z @121
     ??8btkCondVariable@@AEAA_NAEBV0@@Z @130
     ??8btkLibCtx@@QEBA_NAEBU0@@Z @131
     ??8btkNonCopyable@@AEAA_NAEBV0@@Z @132
@@ -45,6 +52,7 @@ EXPORTS
     ?IsTjpThread@btkThrCtx@@QEBA_NXZ @245
     ?IsTjpWokeUp@btkThrCtx@@QEBA_NXZ @246
     ?OnEmpty@btkMPSCQueueImpl@@EEAAXXZ @255
+    ?PushBackNode@ListT@btkSPSCQueue@@QEAAXPEAUbtkLQNode@@@Z @262
     ?ResetNonEmpty@btkMPSCQueueBase@@EEAAXXZ @283
     ?SetAlmostEmpty@btkMPSCQueueBase@@EEAAXXZ @289
     ?SetAlmostEmpty@btkMPSCQueueImpl@@EEAAXXZ @290
@@ -101,10 +109,64 @@ EXPORTS
     btkMbWr64 @474
     btkMbWrPtr @475
     btkMbWrite @476
+    btkThrGetCurThreadID @537
     btkThrPushCleanupCb @550
     btkThrPushSetupCb @551
     btkUnicodeEnable @563
+    btkYield @565
+    btk_feof @585
+    btk_ferror @586
+    btk_fileno @593
+    btk_flockfile @600
+    btk_fullpath @616
+    btk_funlockfile @617
     btk_fwide @618
+    btk_ismbslead @631
+    btk_ismbstrail @632
+    btk_makepath @647
+    btk_mbbtype @648
+    btk_mbccpy @649
+    btk_mbsbtype @654
+    btk_mbscat @655
+    btk_mbschr @656
+    btk_mbscmp @657
+    btk_mbscoll @658
+    btk_mbscpy @659
+    btk_mbsdec @661
+    btk_mbsdup @662
+    btk_mbsicmp @663
+    btk_mbsicoll @664
+    btk_mbsinc @665
+    btk_mbslen @666
+    btk_mbsnbcat @668
+    btk_mbsnbcmp @669
+    btk_mbsnbcoll @671
+    btk_mbsnbcpy @672
+    btk_mbsnbicmp @673
+    btk_mbsnbicoll @674
+    btk_mbsnbset @675
+    btk_mbsncat @676
+    btk_mbsncmp @678
+    btk_mbsncoll @679
+    btk_mbsncpy @680
+    btk_mbsnextc @681
+    btk_mbsnicmp @682
+    btk_mbsnicoll @683
+    btk_mbsninc @684
+    btk_mbsnset @685
+    btk_mbspbrk @686
+    btk_mbsrchr @687
+    btk_mbsrev @688
+    btk_mbsset @690
+    btk_mbsspnp @692
+    btk_mbstok @694
+    btk_mbstrlen @696
+    btk_searchenv @718
+    btk_setbuf @722
+    btk_setvbuf @725
+    btk_splitpath @739
+    btk_ungetc @770
+    btk_ungetwc @771
     btk_vscprintf @781
     btk_vscwprintf @782
     checkmem_block @815
@@ -120,7 +182,9 @@ EXPORTS
     get_memmgr_inhouse @842
     isALEnabled @872
     memmgr_verbose @893
+    rtl_getcwd @919
     rtl_iswascii @920
+    rtl_mbsstr @922
     set_dbg_memory_config @928
     set_debug_memory_func @929
     set_memmgr_inhouse @932
