@@ -86,6 +86,8 @@ EXPORTS
     SetAL @347
     btkAoAdd32 @360
     btkAoAdd64 @361
+    btkAoAnd32 @362
+    btkAoAnd64 @363
     btkAoCas32 @364
     btkAoCas64 @365
     btkAoCasPtr @366
@@ -93,9 +95,13 @@ EXPORTS
     btkAoDec64 @368
     btkAoInc32 @369
     btkAoInc64 @370
+    btkAoOr32 @371
+    btkAoOr64 @372
     btkAoSwap32 @373
     btkAoSwap64 @374
     btkAoSwapPtr @375
+    btkAoXor32 @376
+    btkAoXor64 @377
     btkGetAvailableMemSize @405
     btkGetBootTime @406
     btkGetDefaultThreadStackSize @411

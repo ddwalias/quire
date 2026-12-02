@@ -10,6 +10,11 @@ long btkAoAdd32(long volatile* target, long value)
     return _InterlockedExchangeAdd(target, value) + value;
 }
 
+long btkAoAnd32(long volatile* target, long value)
+{
+    return _InterlockedAnd(target, value) & value;
+}
+
 long btkAoCas32(long volatile* target, long comparand, long exchange)
 {
     return _InterlockedCompareExchange(target, exchange, comparand);
@@ -38,6 +43,31 @@ long btkAoSwap32(long volatile* target, long value)
 __int64 btkAoAdd64(__int64 volatile* target, __int64 value)
 {
     return _InterlockedExchangeAdd64(target, value) + value;
+}
+
+__int64 btkAoAnd64(__int64 volatile* target, __int64 value)
+{
+    return _InterlockedAnd64(target, value) & value;
+}
+
+long btkAoOr32(long volatile* target, long value)
+{
+    return _InterlockedOr(target, value) | value;
+}
+
+__int64 btkAoOr64(__int64 volatile* target, __int64 value)
+{
+    return _InterlockedOr64(target, value) | value;
+}
+
+long btkAoXor32(long volatile* target, long value)
+{
+    return _InterlockedXor(target, value) ^ value;
+}
+
+__int64 btkAoXor64(__int64 volatile* target, __int64 value)
+{
+    return _InterlockedXor64(target, value) ^ value;
 }
 
 __int64 btkAoCas64(__int64 volatile* target, __int64 comparand, __int64 exchange)

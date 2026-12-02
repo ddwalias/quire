@@ -94,6 +94,7 @@
 
 - Queue continuation: `btkMPMCQueue::LLSCVarT::operator=(LLSCVarT const&)` matches using the class's full-object copy, and `btkMPMCQueue::NodeT::operator=(NodeT&&)` matches with direct field moves. The Release native gate passed with 1,113 checked; counts on the rebased base plus this batch are `rtlcoremt` 526/1,031 and `utfstrmt` 11/117.
 - Continued queue work: `btkMPSCQueueBase::operator=` now matches by copying its three 64-bit state words after the vptr. A guessed `btkMPSCQueueImpl` default constructor was removed after its extent was 21 vs 46 bytes and its emitted vtables targeted different RVAs. The native gate passes with 1,117 checked; current `main` has 527/1,031 `rtlcoremt` exports and 11/117 `utfstrmt`, with this exact assignment bringing the branch candidate to 528/1,031.
+- Atomic batch: `btkAoAnd32/64`, `btkAoOr32/64`, and `btkAoXor32/64` match when each returns the post-operation value derived from the interlocked operation's prior value. The direct intrinsic returns were 30 bytes versus original 32/33; applying the corresponding bitwise operation to the returned old value adds the required bytes. `native_permute.py` had no eligible rewrites for the direct intrinsic forms (0 attempts), so the post-value forms were checked directly. Native gate passes with 1,123 checked; base counts were 528/1,031 `rtlcoremt` and 11/117 `utfstrmt`, and this batch adds six exact exports.
 
 ## Requests for the maintainer
 
