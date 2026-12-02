@@ -125,7 +125,9 @@ Batch 58, landed as `0b11a8354`: `btkMappedRegion` default/copy constructors, de
 
 Batch 59, landed as `d51dce07c`: `btkMappedRegion::Invalidate` (1 export). The native gate checked 415 functions with no failures or unverified targets.
 
-Batch 60 prepared: `btkMemMapping::InvalidateRegion` (1 export). The native gate checked 416 functions with no failures or unverified targets; pending lane merge.
+Batch 60, landed as `208c390c7`: `btkMemMapping::InvalidateRegion` (1 export). The native gate checked 416 functions with no failures or unverified targets.
+
+Batch 61 prepared: `btkTimeval` copy constructor (1 export). The native gate checked 417 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -133,4 +135,4 @@ Batch 60 prepared: `btkMemMapping::InvalidateRegion` (1 export). The native gate
 - `btkTimeval::Normalize` and its `int,int` and `long,long` constructors remain unimplemented as a family. Both constructors match their 29-byte bodies, but they call Normalize; the current idiomatic normalization is 88 bytes against Mathcad's 99-byte body and fails the native gate.
 - `btkTimeval::operator>` for timeval/timeval and timeval/int remain unimplemented after verifying the original 16-byte and 12-byte bodies. Short-circuit and equality-first source forms emit longer branch sequences; revisit with a source shape that preserves the original compare flags.
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,210 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,209 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

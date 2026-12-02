@@ -160,9 +160,7 @@ private:
 class btkTimeval {
 public:
     btkTimeval();
-    btkTimeval(const btkTimeval& other) {
-        *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(std::addressof(other));
-    }
+    btkTimeval(const btkTimeval& other);
     long sec() const;
     void FromDouble(double);
     double ToDouble() const;
@@ -185,6 +183,10 @@ private:
     long seconds;
     int reserved;
 };
+
+btkTimeval::btkTimeval(const btkTimeval& other) {
+    *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(std::addressof(other));
+}
 
 struct sockaddr_in6;
 
