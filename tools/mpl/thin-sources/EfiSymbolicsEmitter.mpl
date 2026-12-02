@@ -369,6 +369,12 @@ field $$4vg_8f4b33c35
 static $$4vg_8f4b33c35 : System.Delegate = delegate $$4vg_8f4b33c
 field $$4v7_8f4481452
 static $$4v7_8f4481452 : System.Delegate = delegate $$4v7_8f44814
+field $$4vd_8f44d2438
+static $$4vd_8f44d2438 : System.Delegate = delegate $$4vd_8f44d24
+field $$4vc_8f44c6439
+static $$4vc_8f44c6439 : System.Delegate = delegate $$4vc_8f44c64
+field $$4vb_8f44ba440
+static $$4vb_8f44ba440 : System.Delegate = delegate $$4vb_8f44ba4
 field $$4u8_8ef863c106
 static $$4u8_8ef863c106 : System.Delegate = delegate $$4u8_8ef863c
 field $$4v5_8f4448429
@@ -511,6 +517,10 @@ $$4ua_8efb324 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4ua_8efb324 function values = let values_array : Mpl.ObjectArray = values in object_array([function.Call_1(values_array[0]), function.Call_1(values_array[1])])
 EfiSymbolicsParser.App44 :: Mpl.Object->Mpl.Object->Mpl.Object;
 EfiSymbolicsParser.App44 head arguments = new EfiSymbolicsParser.App(head, arguments)
+$$4vc_8f44c64 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4vc_8f44c64 captures value = let saved : Mpl.ObjectArray = object_array([value, captures[0], captures[1], captures[2]]) in tail pe_bind (_preemit captures[3] (new EfiSymbolicsParser.SLam(new Mpl.Run.Cons(captures[5], null), captures[4]))) (Mpl.Run.Function.closure $$4vd_8f44d2438 saved 2)
+$$4vb_8f44ba4 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4vb_8f44ba4 captures value = let saved : Mpl.ObjectArray = object_array([value, captures[0], captures[1], captures[2], captures[3], captures[5]]) in tail pe_bind (_preemit captures[2] captures[4]) (Mpl.Run.Function.closure $$4vc_8f44c6439 saved 2)
 $$5et_8e104b0 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$5et_8e104b0 variable expression = let result : Mpl.Object = case destructure_uminus(expression) of null -> uminus(variable, expression) | Just inner -> inner in tail pe_return result
 $$5dd_8e059a0 :: Mpl.Object->Mpl.Object->Mpl.Object;
