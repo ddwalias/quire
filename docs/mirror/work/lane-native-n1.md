@@ -101,6 +101,7 @@
 - Permuted two more UTF C candidates: `btk_u16mcmp` as a bounded unsigned difference comparator remained 50 vs 96 bytes; `btk_u32sspn` remained 59 vs 123 bytes after 512 rewrite attempts (188 did not build). Both candidates were removed. The clean native gate passes with 1,123 checked; exact counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
 - Retried the explicit `btk_u32schr` park with a null-checked early-exit loop; it was 45 vs 35 bytes, so the candidate was removed. Prior `for`, `while`, and early-return variants remain parked with their first branch mismatch noted above. Clean native gate passes with 1,123 checked; exact counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
 - Retried `btk_u32scmp` with volatile operands (49 vs 39 bytes), a direct unsigned difference (30 vs 39), and a signed difference after pointer traversal (48 vs 39). These variants did not match and were removed; the earlier near forms and first-byte mismatch remain in the checkpoint above. The clean native gate passes with 1,123 checked; exact counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
+- Tried `btkMPSCQueueBase` copy construction by initializing its three state words from the source; adding the constructor changed the base vtable's resolved `DoSetNonEmpty` target, so that export and candidate were removed. The clean native gate passes with 1,123 checked; exact counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
 
 ## Requests for the maintainer
 
