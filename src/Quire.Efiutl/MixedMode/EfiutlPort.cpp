@@ -303,6 +303,27 @@ namespace Efi {
 
 namespace Quire::Efi
 {
+    [Quire::Mirror::MirrorOfAttribute("Efi.Utl, efiutl")]
+    public value struct Utl
+    {
+    public:
+        [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_scalar, efiutl")]
+        delegate bool predicate_scalar(Quire::Mcd::NumVal^ value);
+
+        static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param,
+            System::String^ message, predicate_scalar^ predicate)
+        {
+            Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value);
+            if (number != nullptr && predicate(number))
+            {
+                return number;
+            }
+
+            ::Efi::Throw(message, param);
+            return nullptr;
+        }
+    };
+
     [Quire::Mirror::MirrorOfAttribute("Efi.delegate_dbl_to_obj, efiutl")]
     public delegate System::Object^ delegate_dbl_to_obj(double x);
     [Quire::Mirror::MirrorOfAttribute("Efi.delegate_dbl_to_dbl, efiutl")]

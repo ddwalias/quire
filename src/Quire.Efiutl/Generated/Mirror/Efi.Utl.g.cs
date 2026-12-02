@@ -19,8 +19,6 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static bool is_scalar(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Mcd.NumVal as_scalar(object v, uint param, string msg, global::Quire.Efi.Utl.predicate_scalar p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.NumVal as_scalar(object v, uint param, string msg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.NumVal as_scalar(object v, uint param) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
