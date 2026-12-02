@@ -1599,6 +1599,7 @@ static void EmitReturningExpression(MplExpr expression,
                 : InferCallArgumentType(let.Value, locals, typeAliases, install);
             var local = il.DeclareLocal(localType);
             locals.Add(let.Name, local);
+            if (localType == typeof(object)) BoxValueIfNeeded(let.Value, il, locals, typeAliases);
             il.Emit(OpCodes.Stloc, local);
             EmitReturningExpression(let.Body, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
             locals.Remove(let.Name);

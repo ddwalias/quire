@@ -503,6 +503,10 @@ $$4ui_8f440ac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4ui_8f440ac pieces schema = if MplPrelude.values.==(schema, 40) != null then tail emitPiecewiseXMLClassic pieces else tail emitPiecewiseXMLPrime pieces
 $$4ug_8f46524 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4ug_8f46524 captures format = if MplPrelude.values.==(format, 40) != null then tail emitTagged "ml:bounds" null (emitExprSeq EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(captures[0], new Mpl.Run.Cons(captures[1], null)))) else tail eTwo (emitTagged "ml:lowerBound" null (emitExpr EfiSymbolicsLexer.XML.singleton captures[0])) (emitTaggedBreaking "ml:upperBound" null (emitExpr EfiSymbolicsLexer.XML.singleton captures[1]))
+$check1_8cafccc :: Mpl.Object->Mpl.Object->Mpl.Object;
+$check1_8cafccc text prefix = let prefix_length : Mpl.Object = (prefix as System.String).Length in if MplPrelude.values.>((text as System.String).Length, prefix_length) != null then tail EfiSymbolicsLexer.values.stringEqual(EfiSymbolicsLexer.values.substr(text, 0, prefix_length), prefix) else null
+$check_mangled_8cae94c :: Mpl.Object->Mpl.Object;
+$check_mangled_8cae94c text = let mangled : Mpl.Object = EfiSymbolicsMap.values.mangle_hex(text) in if $check1_8cafccc(mangled, "mc_") != null then Mpl.Run.True.singleton else tail $check1_8cafccc(mangled, "hex_")
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
