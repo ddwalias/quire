@@ -488,6 +488,7 @@ EXPORTS
     win32RemoveDirectoryA @979
     win32SetCurrentDirectoryA @980
     win32SetFileAttributesA @981
+    win32SetVolumeLabelA @982
     xar_alloc @983
     xar_alloc_LOC @984
     xar_alloc_empty @985

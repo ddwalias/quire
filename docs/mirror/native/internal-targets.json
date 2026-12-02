@@ -1116,6 +1116,9 @@
       "mem_target_0297D0": {
         "rva": "0x297d0"
       },
+      "mem_target_029800": {
+        "rva": "0x29800"
+      },
       "mem_target_029830": {
         "rva": "0x29830"
       },
@@ -2271,6 +2274,10 @@
       },
       "mem_slot_05EB20": {
         "rva": "0x5eb20",
+        "size": 8
+      },
+      "mem_slot_05EB28": {
+        "rva": "0x5eb28",
         "size": 8
       },
       "mem_target_001B40": {

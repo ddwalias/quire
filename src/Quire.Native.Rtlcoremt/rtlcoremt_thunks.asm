@@ -9,6 +9,10 @@ EXTERN mem_helper_42B90:PROC
 EXTERN mem_helper_1790:PROC
 EXTERN mem_hook_counter:DWORD
 EXTERN mem_hook_status:DWORD
+EXTERN __imp_??1_Lockit@std@@QEAA@XZ:QWORD
+EXTERN __imp_?_Xlength_error@std@@YAXPEBD@Z:QWORD
+EXTERN __imp_?_Xout_of_range@std@@YAXPEBD@Z:QWORD
+INCLUDELIB msvcprt.lib
 
 
 
@@ -3826,6 +3830,37 @@ mem_target_0297D0 PROC FRAME
     DB 48h
     jmp QWORD PTR [mem_slot_05E9F0]
 mem_target_0297D0 ENDP
+
+PUBLIC mem_target_029800
+mem_target_029800 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rdx
+    mov rdi, rcx
+    call mem_hook_B3B0
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB28]
+mem_target_029800 ENDP
+
+; Preserve the original run of four indirect tail jumps in this export extent.
+PUBLIC win32SetVolumeLabelA
+win32SetVolumeLabelA PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB28]
+    jmp QWORD PTR [__imp_??1_Lockit@std@@QEAA@XZ]
+    jmp QWORD PTR [__imp_?_Xlength_error@std@@YAXPEBD@Z]
+    jmp QWORD PTR [__imp_?_Xout_of_range@std@@YAXPEBD@Z]
+win32SetVolumeLabelA ENDP
 
 PUBLIC mem_target_029890
 mem_target_029890 PROC FRAME
@@ -7748,6 +7783,7 @@ mem_slot_05E890 QWORD OFFSET mem_target_02A9E0
 mem_slot_05E898 QWORD OFFSET mem_target_02AA20
 mem_slot_05EA98 QWORD OFFSET mem_target_028F30
 mem_slot_05EAA0 QWORD OFFSET mem_target_028F70
+mem_slot_05EB28 QWORD OFFSET mem_target_029800
 mem_slot_05EAA8 QWORD OFFSET mem_target_028FC0
 mem_slot_05EAB0 QWORD OFFSET mem_target_028FF0
 mem_slot_05EAB8 QWORD OFFSET mem_target_029030
