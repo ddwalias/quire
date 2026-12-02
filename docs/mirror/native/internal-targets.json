@@ -684,6 +684,10 @@
       "btk_processor_count": {
         "rva": "0x5D040",
         "size": 4
+      },
+      "btk_os_version": {
+        "rva": "0x5F580",
+        "size": 20
       }
     }
   }

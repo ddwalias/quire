@@ -35,6 +35,13 @@ public:
         unsigned char unused[0x40 - 2 * sizeof(btkLQNode*)];
         btkLQNode* tail;
     };
+
+    void PushNode(btkLQNode* node);
+
+private:
+    // The producer list sits behind 0x80 bytes of queue state that are not mirrored yet.
+    unsigned char unmirrored[0x80];
+    ListT producer;
 };
 
 class btkMPMCQueue {
@@ -144,6 +151,11 @@ void btkSPSCQueue::ListT::PushBackNode(btkLQNode* node)
 {
     node->next = head;
     head = node;
+}
+
+void btkSPSCQueue::PushNode(btkLQNode* node)
+{
+    producer.AppendNode(node);
 }
 
 void btkSPSCQueue::ListT::Scan()

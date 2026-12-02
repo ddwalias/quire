@@ -10,7 +10,7 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 210 | 821 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 214 | 817 |
 | `Quire.Native.Utfstrmt` | 117 | 5 | 112 |
 
 ## MASM (approved by coordinator)
@@ -38,6 +38,8 @@
 
 - `btkMPSCQueueBase::operator=`: copies three unnamed words after the vtable pointer (28 bytes). A `memcpy` gives 22 bytes, and the words need field names whose meaning is not known yet. Parked.
 - `btkTlsKey` constructor `(DWORD, unsigned int)`: 31 bytes against 34. The original returns `this` after the stores; three store orders did not reproduce it. Parked.
+- `swap_pointers`: 13 bytes against 21. The original extent includes three padding bytes and an unexported 5-byte jump at +0x10, which the candidate cannot reproduce. Parked.
+- `btkGetSysLimit`: the original tests `ja` against a zeroed count and uses the table by `movsxd`; the candidate laid out the branch the other way and addressed the table differently. Parked.
 - `btkUnicodeIsEnabled`: the original compares the flag byte against a zeroed `al` after `xor eax,eax`; three source forms gave either an 11-byte body or a dword access. Parked.
 - `btkThrEnv::Cleanup` tail-calls an internal body at `0x180023070` (globals, thread-context recursion, several hundred bytes). Parked until that body is mirrored.
 - The remaining `rtlcoremt` work is the `ListT` destructor and constructor, `btkThrEnv` `Cleanup`/`GetEnv`/`CreateNew`/`FreeContext`/`GetContext`, the condition-variable and lock getters, and the memory-manager body.

@@ -65,6 +65,7 @@ EXPORTS
     ?OnEmpty@btkMPSCQueueImpl@@EEAAXXZ @255
     ?OnNonEmpty@btkMPSCQueueBase@@MEAAHPEAUNode@1@@Z @256
     ?PushBackNode@ListT@btkSPSCQueue@@QEAAXPEAUbtkLQNode@@@Z @262
+    ?PushNode@btkSPSCQueue@@QEAAXPEAUbtkLQNode@@@Z @266
     ?ResetNonEmpty@btkMPSCQueueBase@@EEAAXXZ @283
     ?Scan@ListT@btkSPSCQueue@@AEAAXXZ @288
     ?SetAlmostEmpty@btkMPSCQueueBase@@EEAAXXZ @289
@@ -101,6 +102,7 @@ EXPORTS
     btkGetIsOSWin64 @424
     btkGetMemPageSize @435
     btkGetMinThreadStackSize @436
+    btkGetOSVersion @437
     btkGetPathSep @438
     btkGetPathSepW @439
     btkGetProcessorStatus @444
@@ -181,10 +183,12 @@ EXPORTS
     btk_setbuf @722
     btk_setvbuf @725
     btk_splitpath @739
+    btk_strnlen @758
     btk_ungetc @770
     btk_ungetwc @771
     btk_vscprintf @781
     btk_vscwprintf @782
+    btk_wcsnchr @798
     checkmem_block @815
     debug_getmem @820
     debug_getmem_area @821
