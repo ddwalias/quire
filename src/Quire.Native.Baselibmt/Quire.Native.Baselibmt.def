@@ -4,6 +4,8 @@ EXPORTS
     ?GetOnExecute@thrThread@@QEAAP6AXPEAV1@@ZXZ @4121
     ?GetOnTerminate@thrThread@@QEAAP6AXPEAV1@@ZXZ @4122
     ?GetOnUnhandled@thrThread@@QEAAP6AXPEAV1@PEAD@ZXZ @4123
+    ?GetOpCode@btkDNSHeader@@QEBA?AW4btkDNSErr@@XZ @4125
+    ?GetResponseCode@btkDNSHeader@@QEBAHXZ @4173
     ?GetAutoProxyInfo@btkWinHTTPConnection@@QEBAPEAU_WINHTTP_PROXY_INFO@@XZ @3836
     ?GetContents@btkMemDir@@QEBAPEAV?$btkXArray@PEAVbtkMFSEntry@@@@XZ @3877
     ?GetIXStreamBuf@btkICLStream@@QEAAPEAVxstreambuf@@XZ @4005
@@ -20,7 +22,9 @@ EXPORTS
     ?IsDir@btkMFSEntry@@QEBA_NXZ @4475
     ?IsBad@btkStreamBase@@QEAA_NXZ @4455
     ?IsGood@btkStreamBase@@QEAA_NXZ @4512
+    ?IsInternal@btkNMSRecord@@QEBA_NXZ @4528
     ?IsOpen@btkStreamBase@@QEAA_NXZ @4550
+    ?IsQuery@btkDNSHeader@@QEBA_NXZ @4571
     ?GetBufSize@xfakebuf@@MEAA_KXZ @3849
     ?SizeOf@btkIOSerializer@@QEAA_KC@Z @5685
     ?SizeOf@btkIOSerializer@@QEAA_KD@Z @5686

@@ -553,12 +553,16 @@ private:
     int port;
 };
 
+enum btkDNSErr {};
 class btkDNSHeader {
 public:
     unsigned int GetId() const;
     void SetId(unsigned int);
     char* GetData();
     unsigned __int64 GetHeaderSize();
+    btkDNSErr GetOpCode() const;
+    int GetResponseCode() const;
+    bool IsQuery() const;
 private:
     unsigned short id;
     unsigned short flags;
@@ -793,9 +797,12 @@ private:
 class btkNMSRecord {
 public:
     unsigned int GetNumFields() const;
+    bool IsInternal() const;
 private:
     char reserved[20];
     unsigned int count;
+    char reserved1[32];
+    unsigned int internal;
 };
 
 enum errstatus {};
@@ -1505,6 +1512,9 @@ unsigned int btkDNSHeader::GetId() const { return id; }
 void btkDNSHeader::SetId(unsigned int value) { id = static_cast<unsigned short>(value); }
 char* btkDNSHeader::GetData() { return data; }
 unsigned __int64 btkDNSHeader::GetHeaderSize() { return 12; }
+btkDNSErr btkDNSHeader::GetOpCode() const { return static_cast<btkDNSErr>((*reinterpret_cast<unsigned int const*>(this) >> 19) & 0xf); }
+int btkDNSHeader::GetResponseCode() const { return reinterpret_cast<unsigned char const*>(this)[3] & 0xf; }
+bool btkDNSHeader::IsQuery() const { return ((*reinterpret_cast<unsigned int const*>(this) >> 23) & 1) == 0; }
 char* btkCBuf::GetData() const { return data; }
 void* btkUBuf::GetData() const { return data; }
 bool btkUBuf::IsNull() const { return data == nullptr; }
@@ -1523,6 +1533,7 @@ btkRegistryKeyBase::ValueType btkRegistryData::GetType() { return type; }
 int btkRegistryData::GetLength() { return length; }
 btkRegistryKey& btkRegistry::GetRootKey() { return rootKey; }
 int MOHandles::GetSize() { return size; }
+bool btkNMSRecord::IsInternal() const { return internal == 0xffffffffu; }
 void** MOHandles::GetHandles() { return static_cast<void**>(handles); }
 btkXArray<btkMFSEntry*>* btkMemDir::GetContents() const { return contents; }
 xstreambuf* btkICLStream::GetIXStreamBuf() { return streamBuf; }
