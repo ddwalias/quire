@@ -1,0 +1,23 @@
+EXPORTS
+    jpeg_abort @34
+    jpeg_abort_compress @35
+    jpeg_abort_decompress @36
+    jpeg_alloc_huff_table @38
+    jpeg_alloc_quant_table @39
+    jpeg_destroy @47
+    jpeg_destroy_compress @48
+    jpeg_destroy_decompress @49
+    jpeg_finish_compress @84
+    jpeg_finish_decompress @85
+    jpeg_finish_output @86
+    jpeg_has_multiple_scans @91
+    jpeg_input_complete @126
+    jpeg_new_colormap @132
+    jpeg_read_raw_data @137
+    jpeg_read_scanlines @138
+    jpeg_set_marker_processor @144
+    jpeg_stdio_dest @152
+    jpeg_suppress_tables @154
+    jpeg_write_m_byte @156
+    jpeg_write_raw_data @159
+    jpeg_write_scanlines @160

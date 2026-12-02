@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration></ItemGroup>
+  <PropertyGroup Label="Globals"><VCProjectVersion>18.0</VCProjectVersion><ProjectGuid>{AEC7ED89-0266-43D9-BD34-30C931D39A82}</ProjectGuid><RootNamespace>Quire.Native.Libjpegmt</RootNamespace><ProjectName>Quire.Native.Libjpegmt</ProjectName><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration"><ConfigurationType>Utility</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>v145</PlatformToolset><WholeProgramOptimization>true</WholeProgramOptimization></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" /><ImportGroup Label="ExtensionSettings" /><ImportGroup Label="Shared" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'"><OutDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\bin\</OutDir><IntDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libjpegmt\</IntDir><TargetName>libjpegmt</TargetName></PropertyGroup>
+  <ItemGroup><None Include="CMakeLists.txt" /><None Include="Quire.Native.Libjpegmt.def" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="ExtractLibjpegSource" BeforeTargets="Build"><Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\tools\native\extract_third_party.py&quot; &quot;IJG libjpeg&quot;" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." /></Target>
+  <Target Name="BuildLibjpegmt" BeforeTargets="Build" DependsOnTargets="ExtractLibjpegSource">
+    <Exec Command="&quot;C:\BuildTools\VS18.6-msvc\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot; -S &quot;$(MSBuildThisFileDirectory).&quot; -B &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libjpegmt\cmake&quot; -G &quot;Visual Studio 18 2026&quot; -A x64 -T v145,host=x64 -DCMAKE_GENERATOR_INSTANCE=&quot;C:\BuildTools\VS18.6-msvc&quot; -DQUIRE_OUTPUT_DIR=&quot;$(OutDir).&quot; -DQUIRE_INT_DIR=&quot;$(IntDir).&quot; -DQUIRE_SOURCE=&quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\third-party\ijg-libjpeg-10-25-jan-2026\jpeg-10&quot;" />
+    <Exec Command="&quot;C:\BuildTools\VS18.6-msvc\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot; --build &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libjpegmt\cmake&quot; --config Release --target libjpeg --parallel 2" />
+  </Target>
+</Project>
