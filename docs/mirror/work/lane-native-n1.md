@@ -43,7 +43,15 @@
 - `btkUnicodeIsEnabled`: the original compares the flag byte against a zeroed `al` after `xor eax,eax`; three source forms gave either an 11-byte body or a dword access. Parked.
 - `btkThrEnv::Cleanup` tail-calls an internal body at `0x180023070` (globals, thread-context recursion, several hundred bytes). Parked until that body is mirrored.
 - The remaining `rtlcoremt` work is the `ListT` destructor and constructor, `btkThrEnv` `Cleanup`/`GetEnv`/`CreateNew`/`FreeContext`/`GetContext`, the condition-variable and lock getters, and the memory-manager body.
-- `utfstrmt` has no ProjectReference yet: its conversion batch needs `btkStrAlloc`, which is parked on the memory-subsystem lane.
+- `utfstrmt`'s conversion batch needs `btkStrAlloc`, which is parked on the memory-subsystem lane. A ProjectReference to `rtlcoremt` is now present so subsequent utfstrmt work builds its dependency.
+
+## Continuation batch (2026-12-02)
+
+- Owner: Lane N1 worker (Orca task `task_802f784f0ecf`).
+- Branch: `feature/codex-native-n1`.
+- Members: `Quire.Native.Utfstrmt` project dependency; attempted `btk_u32schr` and `btk_u32sncmp`, then removed both candidates because their Release bytes did not match (respectively 38 vs 35 bytes and 55 vs 48 bytes in the tested source shapes; an earlier `sncmp` shape was 47 vs 48). No new export is exact in this batch.
+- Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 293 checked. Exact counts remain `rtlcoremt` 214/1,031 and `utfstrmt` 5/117.
+- Remaining mismatches: `btk_u32schr` and `btk_u32sncmp` are parked for another source shape; the existing parked families and memory-subsystem ownership above remain.
 
 ## Requests for the maintainer
 
