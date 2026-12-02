@@ -2845,6 +2845,35 @@
       },
       "mem_thunk_0272": {
         "rva": "0x5fb0"
+      },
+      "mem_helper_1790": {
+        "rva": "0x1790",
+        "parked": true
+      },
+      "mem_helper_24700": {
+        "rva": "0x24700"
+      },
+      "mem_helper_42B54": {
+        "rva": "0x42b54",
+        "parked": true
+      },
+      "mem_helper_42B90": {
+        "rva": "0x42b90"
+      },
+      "mem_helper_69E0": {
+        "rva": "0x69e0",
+        "parked": true
+      },
+      "mem_hook_B3B0": {
+        "rva": "0xb3b0"
+      },
+      "mem_hook_counter": {
+        "rva": "0x62550",
+        "size": 4
+      },
+      "mem_hook_status": {
+        "rva": "0x5d060",
+        "size": 4
       }
     }
   }

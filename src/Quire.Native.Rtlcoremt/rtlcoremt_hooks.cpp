@@ -1,5 +1,7 @@
 // Hook setters and swap helpers of rtlcoremt.dll.
 
+#include <intrin.h>
+
 extern "C" {
 
 void* debug_memory_func;
@@ -28,6 +30,27 @@ void swap_doubles(double* first, double* second)
     double value = *first;
     *reinterpret_cast<unsigned __int64*>(first) = bits;
     *second = value;
+}
+
+long mem_helper_24700(long volatile* value)
+{
+    return _InterlockedIncrement(value);
+}
+
+int mem_helper_69E0(void)
+{
+    return 0;
+}
+
+void* mem_helper_42B54(void* callback);
+
+int mem_helper_42B90(void* callback)
+{
+    return mem_helper_42B54(callback) ? 0 : -1;
+}
+
+void mem_helper_1790(void)
+{
 }
 
 }

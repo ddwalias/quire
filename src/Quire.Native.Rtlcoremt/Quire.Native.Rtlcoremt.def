@@ -127,6 +127,7 @@ EXPORTS
     btkMbWrPtr @475
     btkMbWrite @476
     btkSetSegDataAccessCb @502
+    btkStrAlloc @508
     btkThrGetCurThreadID @537
     btkThrPushCleanupCb @550
     btkThrPushSetupCb @551
