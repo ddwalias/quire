@@ -124,6 +124,7 @@ private:
 class btkWZString {
 public:
     operator wchar_t const*() const;
+    bool IsNull() const;
 private:
     wchar_t const* data;
 };
@@ -173,6 +174,7 @@ private:
 class btkCSBuf {
 public:
     bool IsEmpty() const;
+    bool IsNull() const;
 private:
     char const* data;
 };
@@ -180,6 +182,7 @@ private:
 class btkWSBuf {
 public:
     bool IsEmpty() const;
+    bool IsNull() const;
 private:
     wchar_t const* data;
 };
@@ -413,9 +416,35 @@ class btkDNSHeader {
 public:
     unsigned int GetId() const;
     void SetId(unsigned int);
+    char* GetData();
+    unsigned __int64 GetHeaderSize();
 private:
     unsigned short id;
     unsigned short flags;
+    char reserved[8];
+    char data[1];
+};
+
+class btkCBuf {
+public:
+    char* GetData() const;
+private:
+    char* data;
+};
+
+class btkUBuf {
+public:
+    void* GetData() const;
+    bool IsNull() const;
+private:
+    void* data;
+};
+
+class btkWBuf {
+public:
+    wchar_t* GetData() const;
+private:
+    wchar_t* data;
 };
 
 class btkStreamBufferSize {
@@ -625,10 +654,14 @@ private:
 class btkDNSMessage {
 public:
     unsigned __int64 GetDataSize();
+    unsigned __int64 GetBufSize();
+    char* GetDataBuf();
     bool IsEmpty();
 private:
-    char reserved[8];
+    unsigned __int64 bufSize;
     unsigned __int64 dataSize;
+    char reserved[12];
+    char data[1];
 };
 
 class btkIStream {
@@ -992,9 +1025,12 @@ btkThrEvent::operator void*() const { return handle; }
 btkString::operator char const*() const { return data; }
 bool btkString::IsEmpty() const { return *data == '\0'; }
 bool btkCSBuf::IsEmpty() const { return *data == '\0'; }
+bool btkCSBuf::IsNull() const { return data == nullptr; }
 bool btkWSBuf::IsEmpty() const { return *data == L'\0'; }
+bool btkWSBuf::IsNull() const { return data == nullptr; }
 btkWString::operator wchar_t const*() const { return data; }
 btkWZString::operator wchar_t const*() const { return data; }
+bool btkWZString::IsNull() const { return data == nullptr; }
 btkZString::operator char const*() const { return data; }
 bool btkZString::IsNull() const { return data == nullptr; }
 bool btkZString::IsEmpty() const { return *data == '\0'; }
@@ -1169,6 +1205,8 @@ int btkSocket::GetPortN() const { return port; }
 errstatus btkSocket::GetError() const { return error; }
 unsigned __int64 btkSocket::GetSocket() const { return socket; }
 unsigned __int64 btkDNSMessage::GetDataSize() { return dataSize; }
+unsigned __int64 btkDNSMessage::GetBufSize() { return bufSize; }
+char* btkDNSMessage::GetDataBuf() { return data; }
 bool btkDNSMessage::IsEmpty() { return dataSize == 0; }
 bool TreeNodeT::IsEmpty() const { return size == 0; }
 std::basic_streambuf<char>* btkIStream::GetIStreamBuf() { return streambuf; }
@@ -1270,6 +1308,12 @@ int btkNetAddress::GetPortN() const { return port; }
 void btkNetAddress::SetPortN(int value) { port = value; }
 unsigned int btkDNSHeader::GetId() const { return id; }
 void btkDNSHeader::SetId(unsigned int value) { id = static_cast<unsigned short>(value); }
+char* btkDNSHeader::GetData() { return data; }
+unsigned __int64 btkDNSHeader::GetHeaderSize() { return 12; }
+char* btkCBuf::GetData() const { return data; }
+void* btkUBuf::GetData() const { return data; }
+bool btkUBuf::IsNull() const { return data == nullptr; }
+wchar_t* btkWBuf::GetData() const { return data; }
 int btkStreamBufferSize::GetBufferSize() { return size; }
 unsigned __int64 btkPropertyMap::Count() const { return count; }
 unsigned int btkFSList::GetSize() const { return size; }

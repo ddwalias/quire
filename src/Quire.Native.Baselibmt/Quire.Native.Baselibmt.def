@@ -1,4 +1,15 @@
 EXPORTS
+    ?GetBufSize@btkDNSMessage@@QEAA_KXZ @3846
+    ?GetData@btkCBuf@@QEBAPEADXZ @3889
+    ?GetData@btkDNSHeader@@QEAAPEADXZ @3890
+    ?GetData@btkUBuf@@QEBAPEAXXZ @3892
+    ?GetData@btkWBuf@@QEBAPEA_WXZ @3893
+    ?GetDataBuf@btkDNSMessage@@QEAAPEADXZ @3897
+    ?GetHeaderSize@btkDNSHeader@@QEAA_KXZ @3987
+    ?IsNull@btkCSBuf@@QEBA_NXZ @4538
+    ?IsNull@btkUBuf@@QEBA_NXZ @4539
+    ?IsNull@btkWSBuf@@QEBA_NXZ @4541
+    ?IsNull@btkWZString@@QEBA_NXZ @4542
     ?IsDenormalized@btkFSPath@@QEBA_NXZ @4467
     ?IsEmpty@TreeNodeT@@QEBA_NXZ @4490
     ?IsEmpty@btkDNSMessage@@QEAA_NXZ @4492
