@@ -862,9 +862,86 @@ public partial class PlotControl
         }
     }
 
-	private void GraphSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+	private void GraphSizeChanged(object sender, global::System.Windows.SizeChangedEventArgs e)
+	{
+		if (e.PreviousSize.Height.IsEqualTo(0.0) && e.PreviousSize.Width.IsEqualTo(0.0))
+		{
+			return;
+		}
+		double heightChange = e.NewSize.Height - e.PreviousSize.Height;
+		double widthChange = e.NewSize.Width - e.PreviousSize.Width;
+		if (_plotSizeChanging)
+		{
+			_plotSizeChanging = false;
+			_resizeInProgress = false;
+			CorrectHeightIfXEquationSizeIsChanged(heightChange);
+			KeepGraphMinSize();
+		}
+		else if (Math.Abs(widthChange).IsGreaterThan(0.0, 1E-05) || Math.Abs(heightChange).IsGreaterThan(0.0, 1E-05))
+		{
+			double targetWidth = Width - widthChange;
+			double targetHeight = Height - heightChange;
+			if (PlotType == PlotType.Polar && (_plotTitle?.ViewModel.ShowTitle == true || _plotLegend?.ViewModel.ShowPlotLegend == true))
+			{
+				targetWidth = Width;
+			}
+			if (_expressionVisibilityChangeInProgress)
+			{
+				_expressionVisibilityChangeInProgress = false;
+				if (e.NewSize.Width.IsEqualTo(0.0))
+				{
+					double extentChange = GetExpressionHorizontalExtent() - _expressionHorizontalExtentBeforeChange;
+					if (extentChange > Math.Abs(widthChange) + 1E-05)
+					{
+						targetWidth = Width + extentChange;
+					}
+				}
+			}
+			_resizeInProgress = true;
+			_plotSizeChanging = true;
+			if (targetWidth < 0.0 || targetHeight < 0.0)
+			{
+				DebugTools.FailAssertion(null, Array.Empty<object>());
+			}
+			else
+			{
+				Width = targetWidth;
+				Height = targetHeight;
+			}
+		}
+		_model.GraphSize = new Size(Graph.ActualWidth, Graph.ActualHeight);
+	}
 
-	private void OnLayoutUpdated(object sender, global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+	private void OnLayoutUpdated(object sender, global::System.EventArgs e)
+	{
+		if (_plotSizeChanging)
+		{
+			_plotSizeChanging = false;
+			DebugTools.DevAssert(!_xEquationSizeChangingDueToPlotSizeChanged.HasValue, null);
+			KeepGraphMinSize();
+		}
+		if (!_referenceSizeForPostUnfixate.IsEmpty)
+		{
+			double widthChange = Width - _referenceSizeForPostUnfixate.Width;
+			double heightChange = Height - _referenceSizeForPostUnfixate.Height;
+			if (Math.Abs(widthChange).IsGreaterThan(_numCells * GridCellSize.Width, 1E-05) || Math.Abs(heightChange).IsGreaterThan(_numCells * GridCellSize.Height, 1E-05))
+			{
+				double targetWidth = Width - widthChange;
+				double targetHeight = Height - heightChange;
+				if (targetWidth < 0.0 || targetHeight < 0.0)
+				{
+					DebugTools.FailAssertion(null, Array.Empty<object>());
+				}
+				else
+				{
+					Width = targetWidth;
+					Height = targetHeight;
+				}
+			}
+			_referenceSizeForPostUnfixate = Size.Empty;
+			_numCells = 0;
+		}
+	}
 
     private void CorrectHeightIfXEquationSizeIsChanged(double verticalChange) {
 		if (_xEquationSizeChangingDueToPlotSizeChanged.HasValue)
@@ -3009,6 +3086,7 @@ public partial class PlotControl
         }
     }
 
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the body matches up to the numeric tail. Mathcad keeps the first CompareDouble argument (ToDouble of node1) on the stack, stores the second in a local (stloc.s 8, ldloc.s 8) and calls CompareDouble. C# assignment-as-argument compiles to dup, and a declared local evaluates ToDouble(node2) first. Earlier fixes applied: continue-shape for the missing-attribute check, positive string.Compare guard. See docs/mirror/work/lane-controls-worker-b.md")]
     private static void CompareXmls(global::System.Xml.XmlNode node1, global::System.Xml.XmlNode node2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static bool CompareDouble(double d1, double d2, int digits)

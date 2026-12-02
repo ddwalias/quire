@@ -241,3 +241,9 @@
 - Unmarked, not yet matched: `GraphSizeChanged`, `OnLayoutUpdated`, `CompareXmls`.
 - Release IL: Quire.Controls.Plots PASS on the stub-only tree (4908 checked, 0 failures).
 - Remaining PlotControl stub lines: 16 (3 unmarked, 13 parked).
+
+## Batch 31 — graph size change and layout update exact; XML comparison parked
+
+- Exact: `GraphSizeChanged` (the early return on a zero previous size; the `else if` on the change test, which holds the target computation; the `_plotSizeChanging` branch falls to the final `GraphSize` store), `OnLayoutUpdated` (positive `!_referenceSizeForPostUnfixate.IsEmpty` block; Mathcad branches to one shared return, so an early return there does not match).
+- Parked: `CompareXmls`. The body matches up to the numeric tail. Mathcad keeps the first `CompareDouble` argument on the stack and stores the second in a local (`stloc.s 8`, `ldloc.s 8`); C# assignment-as-argument compiles to `dup`, and a declared local evaluates `ToDouble(node2)` before `ToDouble(node1)`. The missing-attribute check needed `continue` (the call follows the non-null branch).
+- Release IL: Quire.Controls.Plots PASS (4910 checked, 0 failures) (`.mirror-cache/release-il-dc9ddf8e7293/release-il.json`) on the tree with this batch and the parked members.
