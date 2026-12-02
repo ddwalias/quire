@@ -429,9 +429,17 @@ private:
 class btkFSEntryInfo {
 public:
     bool IsInit() const;
+    __int64 GetFileSize() const;
+    btkTime GetModTime() const;
+    virtual bool IsSymbolicLink();
 private:
     virtual btkFSEntryInfo* GetFSEntryInfo();
-    char reserved[72];
+    char reserved[48];
+    btkTime modTime;
+    bool isFile;
+    bool symbolicLink;
+    char reserved1[6];
+    __int64 fileSize;
     bool initialized;
 };
 
@@ -1459,6 +1467,12 @@ btkMemDir* btkMemDir::GetDir() { return this; }
 btkMemFile* btkMemFile::GetFile() { return this; }
 btkFSEntryInfo* btkFSEntryInfo::GetFSEntryInfo() { return this; }
 bool btkFSEntryInfo::IsInit() const { return initialized; }
+__int64 btkFSEntryInfo::GetFileSize() const { return fileSize; }
+btkTime btkFSEntryInfo::GetModTime() const { return modTime; }
+bool btkFSEntryInfo::IsSymbolicLink() {
+    if (!initialized) return false;
+    return symbolicLink;
+}
 void* btkNetBaseThread::ExitEvent::GetInfo() { return this; }
 void* btkPipeEvent::GetInfo() { return this; }
 

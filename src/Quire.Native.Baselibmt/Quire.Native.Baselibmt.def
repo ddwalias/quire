@@ -1,6 +1,8 @@
 EXPORTS
     ?GetData@thrThread@@QEAAPEAXXZ @3896
     ?GetFullParentId@btkLogger@@QEBAPEBDXZ @3978
+    ?GetFileSize@btkFSEntryInfo@@QEBA_JXZ @3970
+    ?GetModTime@btkFSEntryInfo@@QEBA?AVbtkTime@@XZ @4079
     ?GetOnExecute@thrThread@@QEAAP6AXPEAV1@@ZXZ @4121
     ?GetOnTerminate@thrThread@@QEAAP6AXPEAV1@@ZXZ @4122
     ?GetOnUnhandled@thrThread@@QEAAP6AXPEAV1@PEAD@ZXZ @4123
@@ -184,6 +186,7 @@ EXPORTS
     ?Version@btkSWLabel@@QEBAHXZ @6002
     ?Version@btkSWVersion@@QEBAHXZ @6003
     ?IsSymbolicLink@btkFSEntry@@UEAA_NXZ @4587
+    ?IsSymbolicLink@btkFSEntryInfo@@UEAA_NXZ @4588
     ?NeedsDelete@btkRegistryUnixNode@@UEBA_NXZ @4756
     ?NeedsRedirection@btkHTTPStream@@MEAA_NPEBDAEAVbtkString@@@Z @4757
     ?OnAuthenticate@btkHTTPStreamBase@@MEAA_NPEBD0AEAVbtkString@@1_N@Z @4768
