@@ -930,7 +930,7 @@ public void TraverseWhiteboardItems(IEnumerable<IWhiteboardItem> wbiCollection, 
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal matches Mathcad (205) after the late fields moved after ResultMatrixFormat; the remaining IL difference is the display-class local load at entry 17 (Mathcad loads local 0 before the PageLayout access)")]
+    [global::Quire.Mirror.MirrorBlocked("Closure ordinal 205 and all three lambda bodies now match; the main body still differs at entry 17 because Mathcad loads display-class local 0 before PageLayout, where Roslyn loads this. The struct assignment expression adds two extra instructions.")]
     public bool CanDeleteVerticalSpace(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void DeleteActiveItem()
