@@ -537,6 +537,7 @@ dbg_print value = value
 assureLambda value ignored = value
 iExpr token = new ParserLiteral(new LexerITok(token))
 scope_contains name scope = case scope.Contains1(name) of 0 -> null | _ -> Mpl.Run.True.singleton
+make_scope scope = tail EfiSymbolicsEmitter.make_scope_s (MplPrelude.values.foldr EfiSymbolicsEmitter.values.$_make_scope_889319898 null scope)
 scope_bound :: Mpl.Object->Mpl.Object;
 scope_bound name = let saved_name : Mpl.Object = name in tail eBind (eDoScopes EfiSymbolicsEmitter.values.$$4t5_8ef032c5) (Mpl.Run.Function.closure $$4t6_8ef03ec6 saved_name 2)
 efunc operation = let saved = operation in saved
@@ -751,6 +752,7 @@ emitXMLPiecewise pieces = let saved : Mpl.Object = pieces in tail eBind EfiSymbo
 emitXMLBounds lower upper = let captures : Mpl.ObjectArray = object_array([lower, upper]) in tail eBind EfiSymbolicsEmitter.eGetSchema (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ug_8f46524142 captures 2)
 emitXMLDerivPrimeMessy expression function = let variable : Mpl.Object = new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("mc_x")) in let function_name = gensymFor function "mc_f" in tail emitTagged "ml:program" null (emitSequence EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(emitTagged "ml:localDefine" null (eTwo (emitLocalFunctionDefHeader function_name variable) (emitXMLDerivLeibniz expression (new EfiSymbolicsParser.SLam(new Mpl.Run.Cons(variable, null), new EfiSymbolicsParser.App(function, new Mpl.Run.Cons(variable, null)))) variable EfiSymbolicsEmitter.Deriv.singleton)), new Mpl.Run.Cons(emitExpr EfiSymbolicsLexer.XML.singleton function_name, null))))
 emitXMLBasicConstraint expression value = let token : Mpl.Object = if EfiSymbolicsEmitter.useUnicodeIdentifiers then EfiSymbolicsLexer.T_XIN.singleton else EfiSymbolicsLexer.T__IN.singleton in let captures : Mpl.ObjectArray = object_array([token, expression, value]) in tail eBind EfiSymbolicsEmitter.eGetSchema (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4uh_8f46704143 captures 2)
+-- [MirrorBlocked] emitXMLConvolveAnyTwo casts EfiSymbolicsMacros.int_to_str from object to Mpl.Run.Function; ILCodeConverter does not support castclass.
 emitPiecewiseXMLPrimeMore flag expressions = case expressions of Cons pair -> let fields : Mpl.ObjectArray = pair.Field1 in let item = if EfiSymbolicsParser.values.expr_eq(fields[0], new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_OTHERWISE.singleton)) != null then emitTaggedBreaking "ml:else" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[1]) else let tag = case flag of null -> "ml:elseif" | _ -> "ml:also" in emitTaggedBreaking tag null (eTwo (emitTagged "ml:test" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[0])) (emitTaggedBreaking "ml:then" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[1]))) in tail emit_seq (new Mpl.Run.Cons(item, new Mpl.Run.Cons(emitPiecewiseXMLPrimeMore flag pair.Field2, null))) | null -> tail eempty null
 pfunc value = let result : Mpl.Object = value in result
 emitPiecewiseXMLPrimeAlso expressions = tail emitPiecewiseXMLPrimeMore Mpl.Run.True.singleton expressions
