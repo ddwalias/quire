@@ -1496,7 +1496,7 @@ public bool IsSolveBlockLabelVisible
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: local slots and lambda numbering differ (the Max lambda is _2 in Quire, _1 in Mathcad); not resolved in this pass")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad assigns the captured filters and static Max lambda suffixes 0, 1, 2; Roslyn assigns final filter 0, first filter 1, and Max 2, with the captured filter fields swapped. The final offset local is now removed.")]
     public void AddItemAtLocation(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point location) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public IEquationControl CreateNewEquation(string sExpression)
@@ -4436,9 +4436,54 @@ public bool IsRegionBorderShown
         }
     }
 
-[global::Quire.Mirror.MirrorStub]
-[global::Quire.Mirror.MirrorBlocked("The selected-descendant lambda now matches. Mathcad materializes the plot-branch && condition before branching (ceq, br.s, ldc.i4.0, brfalse); Roslyn emits bne.un for the same test.")]
-public void UpdateIsRegionBorderShownState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+public void UpdateIsRegionBorderShownState()
+{
+    if (SelectedDescendants.Any())
+    {
+        List<DependencyObject> selectedDescendants = SelectedDescendants.OfType<DependencyObject>().ToList();
+        IsRegionBorderShown = selectedDescendants.Count > 0 && (selectedDescendants?.All((DependencyObject region) =>
+        {
+            if (region is ICollapsibleAreaControl collapsibleArea)
+            {
+                return collapsibleArea.IsBorderVisible;
+            }
+            return RegionBorder.GetRegionBorder(region)?.BorderVisibility ?? false;
+        })).Value;
+    }
+    else if (ActiveDescendant is ICollapsibleAreaControl collapsibleArea)
+    {
+        IsRegionBorderShown = collapsibleArea.IsBorderVisible;
+    }
+    else if (ActiveDescendant is PlotControlBase plotControl)
+    {
+        PlotItem plotItem = (Keyboard.FocusedElement as DependencyObject)?.TryFindAncestorIncludingSelf<PlotItem>();
+        bool showPlotItemBorder = plotItem?.DataContext is IPlotItemWithToggleableBorder && plotItem.TryFindAncestorIncludingSelf<PlotControlBase>() == plotControl;
+        if (showPlotItemBorder)
+        {
+            IsRegionBorderShown = plotItem.IsBorderVisible;
+            return;
+        }
+        IWhiteboardItem activeDescendant = ActiveDescendant;
+        DependencyObject dependencyObject = activeDescendant as DependencyObject;
+        RegionBorder regionBorder = null;
+        if (dependencyObject != null)
+        {
+            regionBorder = RegionBorder.GetRegionBorder(dependencyObject);
+        }
+        IsRegionBorderShown = regionBorder?.BorderVisibility ?? false;
+    }
+    else
+    {
+        IWhiteboardItem activeDescendant = ActiveDescendant;
+        DependencyObject dependencyObject = activeDescendant as DependencyObject;
+        RegionBorder regionBorder = null;
+        if (dependencyObject != null)
+        {
+            regionBorder = RegionBorder.GetRegionBorder(dependencyObject);
+        }
+        IsRegionBorderShown = regionBorder?.BorderVisibility ?? false;
+    }
+}
 
 public void HandleSetCurrentProofingLanguage(CultureInfo culture)
     {
@@ -4617,9 +4662,71 @@ private bool CanInsertOperator(object operatorName)
         return !_operatorExclusionMap.Any((KeyValuePair<Type, IEnumerable<string>> pair) => pair.Key.IsAssignableFrom(containerType) && pair.Value.Contains(operatorName));
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL pushes newInsertionPoint.Y before the grid area is read; a named local stores the grid area first, GridArea.Height or (grid = ...).Height add a struct temp (one extra Rect slot). Closure and other locals match.")]
-    private void MoveByPage(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void MoveByPage(Direction direction)
+    {
+        if (direction != Direction.Up && direction != Direction.Down)
+        {
+            return;
+        }
+        if (!IsContentActive)
+        {
+            return;
+        }
+        if (SelectedDescendants.Any())
+        {
+            return;
+        }
+        IWorksheetPage activePage = ActivePage;
+        Rect mainScrollViewerBounds;
+        IScrollInfo scrollViewerRect = VisualHelper.GetScrollViewerRect(activePage, out mainScrollViewerBounds);
+        if (scrollViewerRect == null)
+        {
+            DebugTools.FailAssertion("ScrollViewer is null.");
+            return;
+        }
+        IWorksheetControl worksheetControl = VisualHelper.FindWorksheetControlAncestor(activePage);
+        Point insertionPoint = GetDescendantInsertionPoint();
+        double viewportY = VisualHelper.TranslateWorksheetLocationToScrollViewport(scrollViewerRect, worksheetControl, insertionPoint.Y);
+        if (viewportY.IsLessThanOrEqual(mainScrollViewerBounds.Top) || viewportY.IsGreaterThanOrEqual(mainScrollViewerBounds.Bottom))
+        {
+            viewportY = direction == Direction.Up ? mainScrollViewerBounds.Bottom : mainScrollViewerBounds.Top;
+        }
+        double scrollDistance = direction == Direction.Up ? mainScrollViewerBounds.Top : scrollViewerRect.ExtentHeight - mainScrollViewerBounds.Bottom;
+        double pageDistance = scrollDistance.IsGreaterThan(mainScrollViewerBounds.Height) ? mainScrollViewerBounds.Height : scrollDistance;
+        if (direction == Direction.Up)
+        {
+            pageDistance = -pageDistance;
+        }
+        double targetViewportY = viewportY + pageDistance;
+        double worksheetY = VisualHelper.TranslateScrollViewportLocationToWorksheet(scrollViewerRect, worksheetControl, targetViewportY, direction);
+        Point nearestInsertionPoint = _worksheetGrid.GetNearestInsertionPointIgnoringRestrictedAreas(new Point(insertionPoint.X, worksheetY));
+        if (nearestInsertionPoint.Y.IsGreaterThanOrEqual(_worksheetGrid.GridArea.Height, double.NaN))
+        {
+            nearestInsertionPoint.Y = _worksheetGrid.GridArea.Height - PageLayout.GridCellSize.Height;
+        }
+        if (nearestInsertionPoint.Y.IsLessThan(0.0))
+        {
+            nearestInsertionPoint.Y = 0.0;
+        }
+        if (direction == Direction.Up)
+        {
+            scrollViewerRect.PageUp();
+        }
+        else
+        {
+            scrollViewerRect.PageDown();
+        }
+        if (nearestInsertionPoint.Y == insertionPoint.Y)
+        {
+            return;
+        }
+        InsertionPoint = nearestInsertionPoint;
+        IWhiteboardItem activeDescendant = ActiveDescendant;
+        if (activeDescendant != null && !(activeDescendant is IWhiteboardControl))
+        {
+            activeDescendant.NavigateIntoItem(direction);
+        }
+    }
 
 private bool CanSeparateOverlappedItems(global::Quire.Dimension dimension)
 {
