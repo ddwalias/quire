@@ -228,9 +228,18 @@ public:
     unsigned __int64 SizeOf(double);
     unsigned __int64 SizeOf(char const*);
     unsigned __int64 SizeOf(__int64);
+    bool IsBad();
+    bool IsGood();
+    bool IsOpen();
 private:
     char reserved[8];
     btkIOSerializer* serializer;
+    bool isOpen;
+    char reserved1[3];
+    union {
+        unsigned char isEof;
+        unsigned int status;
+    };
 };
 
 struct DefaultHandleCloser {};
@@ -479,8 +488,10 @@ public:
 class btkLogger {
 public:
     char const* GetFullId() const;
+    char const* GetFullParentId() const;
 private:
-    char reserved[24];
+    char reserved[16];
+    char const* fullParentId;
     char const* fullId;
 };
 
@@ -1457,6 +1468,10 @@ btkPrivateStorage* btkPrivateStorage::Instance(btkPrivateStorage**, char const*,
 }
 btkPrivateStorage* WinRegPvtStorageImpl::ResetCryptor(btkPrivateStorage::CryptorT*) { return nullptr; }
 char const* btkLogger::GetFullId() const { return fullId; }
+char const* btkLogger::GetFullParentId() const { return fullParentId; }
+bool btkStreamBase::IsBad() { return ((status >> 2) & 1) != 0; }
+bool btkStreamBase::IsGood() { return status == 0; }
+bool btkStreamBase::IsOpen() { return isOpen; }
 void* btkIPipeStream::GetIHandle() { return handle; }
 int btkcStream::GetPeerPort() { return port; }
 char const* btkcStream::GetPeerHost() { return peerHost; }

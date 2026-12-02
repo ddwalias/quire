@@ -1,4 +1,5 @@
 EXPORTS
+    ?GetFullParentId@btkLogger@@QEBAPEBDXZ @3978
     ?GetAutoProxyInfo@btkWinHTTPConnection@@QEBAPEAU_WINHTTP_PROXY_INFO@@XZ @3836
     ?GetContents@btkMemDir@@QEBAPEAV?$btkXArray@PEAVbtkMFSEntry@@@@XZ @3877
     ?GetIXStreamBuf@btkICLStream@@QEAAPEAVxstreambuf@@XZ @4005
@@ -13,6 +14,9 @@ EXPORTS
     ?GetParent@btkMFSEntry@@QEBAPEAVbtkMemDir@@XZ @4135
     ?GetValueMapRef@btkRegistryUnixNode@@UEBAPEAVbtkRegistryDataMap@@XZ @4299
     ?IsDir@btkMFSEntry@@QEBA_NXZ @4475
+    ?IsBad@btkStreamBase@@QEAA_NXZ @4455
+    ?IsGood@btkStreamBase@@QEAA_NXZ @4512
+    ?IsOpen@btkStreamBase@@QEAA_NXZ @4550
     ?GetBufSize@xfakebuf@@MEAA_KXZ @3849
     ?SizeOf@btkIOSerializer@@QEAA_KC@Z @5685
     ?SizeOf@btkIOSerializer@@QEAA_KD@Z @5686
