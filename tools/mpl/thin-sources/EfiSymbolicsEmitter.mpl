@@ -872,7 +872,9 @@ $z42d__8ede498 ignored = tail AppException.Raise "bad_syntax"
 $z39t__8d6eeb8 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $z39t__8d6eeb8 value ignored = tail emitRangeAccum0 value
 $is_prefix_8a00564 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$eunpack_8cf3d30 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $is_prefix_8a00564 prefix value = let saved : Mpl.Object = value in tail EfiSymbolicsMap.values.starts_with(saved, prefix)
+$eunpack_8cf3d30 expressions index = case expressions of null -> tail eempty null | Cons first -> tail eTwo (eFour (emitExpr EfiSymbolicsLexer.Axiom.singleton first.Field1) (emitString ":=args.") (let number_function : Mpl.Object = EfiSymbolicsEmitter.values.emitInt in number_function.Call_1(index)) (emitString ";")) ($eunpack_8cf3d30 first.Field2 (MplPrelude.values.+(index, 1)))
 $esep_8cf3cd4 :: Mpl.Object->Mpl.Object;
 $esep_8cf3cd4 operations = tail eDelimited operations (emitString ",")
 $transform_89c7e6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
