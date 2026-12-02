@@ -507,6 +507,8 @@ $check1_8cafccc :: Mpl.Object->Mpl.Object->Mpl.Object;
 $check1_8cafccc text prefix = let prefix_length : Mpl.Object = (prefix as System.String).Length in if MplPrelude.values.>((text as System.String).Length, prefix_length) != null then tail EfiSymbolicsLexer.values.stringEqual(EfiSymbolicsLexer.values.substr(text, 0, prefix_length), prefix) else null
 $check_mangled_8cae94c :: Mpl.Object->Mpl.Object;
 $check_mangled_8cae94c text = let mangled : Mpl.Object = EfiSymbolicsMap.values.mangle_hex(text) in if $check1_8cafccc(mangled, "mc_") != null then Mpl.Run.True.singleton else tail $check1_8cafccc(mangled, "hex_")
+$$4ua_8efb324 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4ua_8efb324 function values = let values_array : Mpl.ObjectArray = values in object_array([function.Call_1(values_array[0]), function.Call_1(values_array[1])])
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
