@@ -10,7 +10,7 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 524 | 507 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 534 | 497 |
 | `Quire.Native.Utfstrmt` | 117 | 11 | 106 |
 
 ## MASM (approved by coordinator)
@@ -19,7 +19,7 @@
 
 ## Implemented (exact)
 
-`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); atomics (`btkAo*` except And/Or/Xor); memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy-assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
+`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); all mirrored atomic operations, including the six exact `And`/`Or`/`Xor` return-value forms; memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy/move assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor and copy/move assignment, `btkMPMCQueue::NodeT` copy/move assignment, `btkMPSCQueueBase` copy-assignment, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
 
 `utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four), and `btk_u32spcpy` (volatile source load preserves the required SIB encoding).
 
@@ -27,7 +27,6 @@
 
 - `rtlcoremt` memory-subsystem parks remain owned by the memory lane; see [memory checkpoint](lane-native-rtl-memory-20261202.md) for the current six stdio and `win32SetVolumeLabelA` thunk parks and the seven longer hook extents. Do not edit its files.
 - `rtlcoremt` `btkStrReAlloc`, `btkStrFree` and `btkStrCopy` remain dependent on the parked allocator routines; `btkStrAlloc` is now exact and landed by the memory lane.
-- `rtlcoremt` `btkAo*And/Or/Xor` 32 and 64 (6): the CAS-retry loop was not reproduced after six source shapes.
 - `rtlcoremt` `btkThrCtx::Retain`: the original extent holds 16 bytes of `int3` after a 5-byte body. Dropped.
 - `rtlcoremt` `btkCondVariable`/`btkSRWLock`/`btkThrMutex`/`btkTlsKey` `IsInitialized` (5): the original is 9 bytes; the candidate is 7 bytes, and a bitfield variant also failed.
 - `rtlcoremt` string-constant getters (`btkGetEnvLibPathName[W]`, `btkGetExeExt[W]`, `btkGetLibExt[W]`, `btkGetLibPrefix[W]`, `btkGetProMachine[W]`, `btkGetEnvPathName[W]`, `btkStdMemAPI`, `btkSysMemAPI`): they return addresses of string and table data, which needs data entries.
@@ -36,10 +35,10 @@
 
 ## Not done
 
-- `btkMPSCQueueBase::operator=`: copies three unnamed words after the vtable pointer (28 bytes). A `memcpy` gives 22 bytes, and the words need field names whose meaning is not known yet. Parked.
 - `btkTlsKey` constructor `(DWORD, unsigned int)`: 31 bytes against 34. The original returns `this` after the stores; three store orders did not reproduce it. Parked.
 - `swap_pointers`: 13 bytes against 21. The original extent includes three padding bytes and an unexported 5-byte jump at +0x10, which the candidate cannot reproduce. Parked.
 - `btkGetSysLimit`: the original tests `ja` against a zeroed count and uses the table by `movsxd`; the candidate laid out the branch the other way and addressed the table differently. Parked.
+- `btkMPSCQueueImpl::operator=` copy and move: the copy's best field form was 50 vs 48 bytes after 152 permutations; the move form remained 34 vs 48 bytes. Both are parked.
 - `btkUnicodeIsEnabled`: the original compares the flag byte against a zeroed `al` after `xor eax,eax`; three source forms gave either an 11-byte body or a dword access. Parked.
 - `btkThrEnv::Cleanup` tail-calls an internal body at `0x180023070` (globals, thread-context recursion, several hundred bytes). Parked until that body is mirrored.
 - The remaining `rtlcoremt` work is the `ListT` destructor and constructor, `btkThrEnv` `Cleanup`/`GetEnv`/`CreateNew`/`FreeContext`/`GetContext`, the condition-variable and lock getters, and the memory-manager body.
