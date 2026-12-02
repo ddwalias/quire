@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration></ItemGroup>
+  <PropertyGroup Label="Globals"><VCProjectVersion>18.0</VCProjectVersion><ProjectGuid>{C4A44DE3-620D-4B62-BDAE-13EECBA553F2}</ProjectGuid><RootNamespace>Quire.Native.Libtiffmt</RootNamespace><ProjectName>Quire.Native.Libtiffmt</ProjectName><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration"><ConfigurationType>Utility</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>v145</PlatformToolset><WholeProgramOptimization>true</WholeProgramOptimization></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" /><ImportGroup Label="ExtensionSettings" /><ImportGroup Label="Shared" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'"><OutDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\bin\</OutDir><IntDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libtiffmt\</IntDir><TargetName>libtiffmt</TargetName></PropertyGroup>
+  <ItemGroup><None Include="CMakeLists.txt" /><None Include="Quire.Native.Libtiffmt.def" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="ExtractLibtiffSources" BeforeTargets="Build">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\tools\native\extract_third_party.py&quot; LibTIFF" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." />
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\tools\native\extract_third_party.py&quot; zlib-ng" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." />
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\tools\native\extract_third_party.py&quot; &quot;IJG libjpeg&quot;" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." />
+  </Target>
+  <Target Name="BuildLibtiffmt" BeforeTargets="Build" DependsOnTargets="ExtractLibtiffSources">
+    <Exec Command="&quot;C:\BuildTools\VS18.6-msvc\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot; -S &quot;$(MSBuildThisFileDirectory).&quot; -B &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libtiffmt\cmake&quot; -G &quot;Visual Studio 18 2026&quot; -A x64 -T v145,host=x64 -DCMAKE_GENERATOR_INSTANCE=&quot;C:\BuildTools\VS18.6-msvc&quot; -DQUIRE_OUTPUT_DIR=&quot;$(OutDir).&quot; -DQUIRE_INT_DIR=&quot;$(IntDir).&quot; -DQUIRE_SOURCE=&quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\third-party\libtiff-4.7.2\tiff-4.7.2&quot; -DQUIRE_ZLIB_SOURCE=&quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\third-party\zlib-ng-2.2.4\zlib-ng-2.2.4&quot; -DQUIRE_JPEG_SOURCE=&quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\third-party\ijg-libjpeg-10-25-jan-2026\jpeg-10&quot;" />
+    <Exec Command="&quot;C:\BuildTools\VS18.6-msvc\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot; --build &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libtiffmt\cmake&quot; --config Release --target tiff --parallel 2" />
+  </Target>
+</Project>

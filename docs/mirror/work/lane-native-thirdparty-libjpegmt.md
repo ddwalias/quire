@@ -5,7 +5,7 @@
 - Release gate: `python tools/validation/native_gate.py --base main --project Quire.Native.Libjpegmt`; PASS, 22 checked exports, report `.mirror-cache/native-gate-94bb8061856e/native.json`.
 - Original DLL SHA-256: `99179c3371e5ae63fa108e2da5fbf81be5704f78b936e351b0cfeb56029212dd`; Rich records include MSVC 19.24.33731, while candidate uses pinned 19.51.36246.
 - Build uses upstream `jconfig.vc`, `/O2 /Ob2 /DNDEBUG`, `/GL` (WholeProgramOptimization), and `/MD`. The source version is the exact committed IJG release. The 130 initial body mismatches were recorded as toolset parks given the original/pinned compiler-version difference; after their removal, 15 more exports depended on parked names and were excluded so the retained 22-export closure verifies byte-exactly.
-- 145 original exports remain parked and are omitted from the `.def`; no gate exemption was used.
+- 145 original exports remain parked and are omitted from the standalone `.def`; no gate exemption was used. `Quire.Native.Libjpegmt.all.def` preserves the full original 167-name import contract for LibTIFF’s private dependency build.
 
 ## Parked exports
 

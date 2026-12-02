@@ -28,4 +28,8 @@ set_target_properties(libjpeg PROPERTIES OUTPUT_NAME "libjpegmt" PREFIX "" SUFFI
     ARCHIVE_OUTPUT_DIRECTORY_RELEASE "${QUIRE_OUTPUT_DIR}"
     PDB_OUTPUT_DIRECTORY_RELEASE "${QUIRE_INT_DIR}"
     COMPILE_PDB_OUTPUT_DIRECTORY_RELEASE "${QUIRE_INT_DIR}")
-target_link_options(libjpeg PRIVATE "/DEF:${CMAKE_CURRENT_LIST_DIR}/Quire.Native.Libjpegmt.def")
+if(QUIRE_JPEG_FULL_EXPORTS)
+    target_link_options(libjpeg PRIVATE "/DEF:${CMAKE_CURRENT_LIST_DIR}/Quire.Native.Libjpegmt.all.def")
+else()
+    target_link_options(libjpeg PRIVATE "/DEF:${CMAKE_CURRENT_LIST_DIR}/Quire.Native.Libjpegmt.def")
+endif()
