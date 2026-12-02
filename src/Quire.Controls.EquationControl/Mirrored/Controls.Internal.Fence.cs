@@ -172,9 +172,18 @@ internal abstract partial class Fence
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's ldstr names Ptc.Controls.Core for the font pack URI; Quire's font resource is in Quire.Controls.Core, and a URI naming another assembly is compared as written (decision needed)")]
-    protected Point CalculateGlyphGap(ExtendedFont font) => throw MirrorStub.NotImplemented();
+    protected Point CalculateGlyphGap(ExtendedFont font)
+    {
+        if (!font.FontTypeface.TryGetGlyphTypeface(out var glyphTypeface))
+        {
+            glyphTypeface = new GlyphTypeface(new Uri("pack://application:,,,/Quire.Controls.Core;component/Fonts/mathcadunimathprime.otf"));
+        }
+
+        var glyphRun = ExtendedFont.GenerateGlyphRun((_components[0] == null) ? Single.Text : Middle.Text, glyphTypeface.FontUri, font.FontSize);
+        return new Point(
+            glyphRun.ComputeAlignmentBox().Left - ExtendedFont.SafeComputeInkBoundingBox(glyphRun).Left,
+            glyphRun.ComputeAlignmentBox().Top - ExtendedFont.SafeComputeInkBoundingBox(glyphRun).Top);
+    }
 
     private GlyphGap CalculateGlyphGap(char c, ExtendedFont font)
     {

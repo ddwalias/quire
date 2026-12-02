@@ -95,7 +95,7 @@ sealed record Structure(string[] Calls, string[] Fields, string[] Types, string[
 sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecutable.PEReader pe, ISignatureTypeProvider<TypeSig, object?> decoder,
     Func<int, string?> methodName, string? root = null,
     Func<string, string, string[]?>? bind = null, IReadOnlySet<string>? products = null,
-    Func<string, string, string, string?>? fieldNames = null)
+    Func<string, string, string, string?>? fieldNames = null, Func<string, string?>? originalAssembly = null)
 {
     private readonly bool strict = decoder is StrictSigProvider;
     private readonly string? root = root is null ? null : Path.GetFullPath(root);
@@ -167,7 +167,7 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
                     operand = $"r8 0x{BitConverter.DoubleToInt64Bits(number):x16}";
                     break;
                 case OperandType.InlineString:
-                    constants.Add(operand = "str " + OwnComponent(self, md.GetUserString(MetadataTokens.UserStringHandle(il.ReadInt32()))));
+                    constants.Add(operand = "str " + MirroredComponent(originalAssembly, OwnComponent(self, md.GetUserString(MetadataTokens.UserStringHandle(il.ReadInt32())))));
                     break;
                 case OperandType.InlineMethod:
                     calls.Add($"{code.Name} {operand = Method(MetadataTokens.EntityHandle(il.ReadInt32()))}");
@@ -342,6 +342,16 @@ sealed class StructureReader(MetadataReader md, System.Reflection.PortableExecut
         System.Text.RegularExpressions.Regex.Replace(literal,
             @"^((?:pack://application:,,,)?/)" + System.Text.RegularExpressions.Regex.Escape(assembly) + @"(?=(?:;v[0-9.]+)?(?:;[0-9a-fA-F]{16})?;component/)",
             "$1<self>", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>A pack URI (<c>/Quire.Controls.Core;component/…</c>) that names another Quire assembly mirroring a Mathcad
+    /// one, with that name replaced by the Mathcad assembly's (<paramref name="originalAssembly"/> maps a Quire assembly
+    /// name to it, null for any other). Mirrored code names its own Quire assemblies in resource URIs (D21), as Mathcad's
+    /// names its own; a URI naming an assembly that mirrors nothing is left as it is.</summary>
+    internal static string MirroredComponent(Func<string, string?>? originalAssembly, string literal) => originalAssembly is null ? literal :
+        System.Text.RegularExpressions.Regex.Replace(literal,
+            @"^((?:pack://application:,,,)?/)([^;/<]+)(?=(?:;v[0-9.]+)?(?:;[0-9a-fA-F]{16})?;component/)",
+            match => match.Groups[1].Value + (originalAssembly(match.Groups[2].Value) ?? match.Groups[2].Value),
+            System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
     private bool IsField(EntityHandle handle) => handle.Kind == HandleKind.FieldDefinition
         || handle.Kind == HandleKind.MemberReference

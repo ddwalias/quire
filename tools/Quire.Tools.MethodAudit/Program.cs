@@ -756,13 +756,33 @@ var originalNames = matched.Where(m => m.Counterpart != null)
 var products = ProjectLayout.Projects(repo, ".csproj").Concat(ProjectLayout.Projects(repo, ".vcxproj"))
     .Select(p => p.ToLowerInvariant())
     .Concat(quire.Select(a => a.Name.ToLowerInvariant())).Concat(mathcadAssemblies).ToHashSet();
+// The one Mathcad assembly a Quire project mirrors, from the assembly map (docs/mirror/assembly-map.json): independent of
+// which projects this run audits, as a resource URI can name any Quire assembly. Null when the project hosts several
+// originals or is not in the map.
+var mirroredOriginals = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+{
+    string mapFile = Path.Combine(repo, "docs", "mirror", "assembly-map.json");
+    if (File.Exists(mapFile))
+    {
+        using var map = System.Text.Json.JsonDocument.Parse(File.ReadAllText(mapFile));
+        foreach (var group in map.RootElement.GetProperty("units").EnumerateArray()
+            .GroupBy(u => u.GetProperty("name").GetString()!, StringComparer.OrdinalIgnoreCase))
+        {
+            var names = group.Select(u => u.GetProperty("original").GetProperty("name").GetString()!)
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            if (names.Count == 1) mirroredOriginals[group.Key] = names[0];
+        }
+    }
+}
+string? MirroredOriginal(string quireAssembly) => mirroredOriginals.GetValueOrDefault(quireAssembly);
 var structures = new Dictionary<Artifact, StructureReader>();
 StructureReader Reader(Artifact a, bool isQuire) => structures.TryGetValue(a, out var reader) ? reader
     : structures[a] = new StructureReader(a.Metadata, a.Pe, new StrictSigProvider(a.Name),
         isQuire ? token => originalNames.GetValueOrDefault((a.Name, token)) : _ => null,
         bind: isQuire ? Binding : (_, _) => null,
         products: products,
-        fieldNames: isQuire ? (assembly, type, field) => fieldRenames.GetValueOrDefault((assembly, type, field)) : null);
+        fieldNames: isQuire ? (assembly, type, field) => fieldRenames.GetValueOrDefault((assembly, type, field)) : null,
+        originalAssembly: isQuire ? MirroredOriginal : null);
 // Stable body hashes identify changed Release methods independently of metadata token numbering.
 var bodies = quire.ToDictionary(a => a, a => new StructureReader(a.Metadata, a.Pe, new SigProvider(a.Name), _ => null, root: repo));
 // D19: an unpaired mixed-mode member whose bound Mathcad assembly has a member of the same owner, name and arity is a
