@@ -1872,9 +1872,26 @@ public IWorksheetPageBreak CreatePageBreakControl()
     [global::Quire.Mirror.MirrorBlocked("The Down/Up Max and Min callbacks still map to opposite closure ordinals after reordering their branches; the main IL branch layout also changes with the reordered blocks.")]
     private bool CanMoveInDirection(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad loads the Vector receiver before storing gridCellSize inside the constructor arguments (stloc then ldloca for Height); a separate store lands first, and an assignment inside the argument adds a Size temp (one extra local). Up and Left also compile to neg.")]
-    private void DirectionalMoveHandler(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DirectionalMoveHandler(Direction direction)
+    {
+        Vector offset = default;
+        switch (direction)
+        {
+            case Direction.Up:
+                offset = new Vector(0.0, -_worksheetGrid.GridCellSize.Height);
+                break;
+            case Direction.Down:
+                offset = new Vector(0.0, _worksheetGrid.GridCellSize.Height);
+                break;
+            case Direction.Right:
+                offset = new Vector(_worksheetGrid.GridCellSize.Width, 0.0);
+                break;
+            case Direction.Left:
+                offset = new Vector(-_worksheetGrid.GridCellSize.Width, 0.0);
+                break;
+        }
+        DirectionalMoveHandler(direction, offset);
+    }
 
 [global::Quire.Mirror.MirrorStub]
 private void DirectionalMoveHandler(global::Quire.Direction direction, global::System.Windows.Vector offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
