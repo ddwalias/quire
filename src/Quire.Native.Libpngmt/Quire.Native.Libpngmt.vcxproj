@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration></ItemGroup>
+  <PropertyGroup Label="Globals"><VCProjectVersion>18.0</VCProjectVersion><ProjectGuid>{CCCB6BA0-E671-46EC-9A6D-02B6C1F35B42}</ProjectGuid><RootNamespace>Quire.Native.Libpngmt</RootNamespace><ProjectName>Quire.Native.Libpngmt</ProjectName><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration"><ConfigurationType>Utility</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>v145</PlatformToolset><WholeProgramOptimization>true</WholeProgramOptimization></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" /><ImportGroup Label="Shared" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'"><OutDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\bin\</OutDir><IntDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libpngmt\</IntDir><TargetName>libpngmt</TargetName></PropertyGroup>
+  <ItemGroup><None Include="CMakeLists.txt" /><None Include="Quire.Native.Libpngmt.def" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="ExtractLibpngSource" BeforeTargets="Build"><Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\tools\native\extract_third_party.py&quot; libpng" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." /><Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\tools\native\extract_third_party.py&quot; zlib-ng" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." /></Target>
+  <Target Name="BuildLibpngmt" BeforeTargets="Build" DependsOnTargets="ExtractLibpngSource">
+    <Exec Command="&quot;C:\BuildTools\VS18.6-msvc\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot; -S &quot;$(MSBuildThisFileDirectory).&quot; -B &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libpngmt\cmake&quot; -G &quot;Visual Studio 18 2026&quot; -A x64 -T v145,host=x64 -DCMAKE_GENERATOR_INSTANCE=&quot;C:\BuildTools\VS18.6-msvc&quot; -DQUIRE_OUTPUT_DIR=&quot;$(OutDir).&quot; -DQUIRE_INT_DIR=&quot;$(IntDir).&quot; -DQUIRE_SOURCE=&quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\third-party\libpng-1.6.58\libpng-1.6.58&quot; -DQUIRE_ZLIB_SOURCE=&quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\third-party\zlib-ng-2.2.4\zlib-ng-2.2.4&quot;" />
+    <Exec Command="&quot;C:\BuildTools\VS18.6-msvc\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot; --build &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\libpngmt\cmake&quot; --config Release --target png_shared --parallel 2" />
+  </Target>
+</Project>
