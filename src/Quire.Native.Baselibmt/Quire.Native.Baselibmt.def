@@ -1,4 +1,6 @@
 EXPORTS
+    ?IsEmpty@TreeNodeT@@QEBA_NXZ @4490
+    ?IsEmpty@btkDNSMessage@@QEAA_NXZ @4492
     ?Clear@httpEntityHeader@@UEAAXXZ @3221
     ?Clear@httpGeneralHeader@@UEAAXXZ @3222
     ?Clear@httpRequestHeader@@UEAAXXZ @3229

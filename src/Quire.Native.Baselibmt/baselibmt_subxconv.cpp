@@ -618,6 +618,7 @@ private:
 class btkDNSMessage {
 public:
     unsigned __int64 GetDataSize();
+    bool IsEmpty();
 private:
     char reserved[8];
     unsigned __int64 dataSize;
@@ -674,7 +675,12 @@ private:
     T* value;
 };
 
-struct TreeNodeT;
+struct TreeNodeT {
+    bool IsEmpty() const;
+private:
+    char reserved[72];
+    int size;
+};
 template<class T> struct ArrDtorNone {};
 
 template<class T, int Capacity, class Allocator, int Policy, class Dtor>
@@ -1156,6 +1162,8 @@ int btkSocket::GetPortN() const { return port; }
 errstatus btkSocket::GetError() const { return error; }
 unsigned __int64 btkSocket::GetSocket() const { return socket; }
 unsigned __int64 btkDNSMessage::GetDataSize() { return dataSize; }
+bool btkDNSMessage::IsEmpty() { return dataSize == 0; }
+bool TreeNodeT::IsEmpty() const { return size == 0; }
 std::basic_streambuf<char>* btkIStream::GetIStreamBuf() { return streambuf; }
 char const* btkMBStrFunc::IstreamConv::GetResult() { return result; }
 btkEvent* btkEventProcessor::Event::GetEvent() { return event; }
