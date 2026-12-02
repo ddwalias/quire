@@ -216,9 +216,9 @@ public partial class RubberBandHighlighter
         linesRects[startIndex] = value;
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad materializes the ContainsStepRange || test as a bool (ldc.i4.1 join) before brtrue, which Roslyn never emits")]
-    private bool AreLinesRectanglesNotIntersect_DEBUG(List<Rect> linesRects) => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the natural form differs at one place only: after the second ContainsStepRangeAndItsDescendants call Mathcad has br.s over a ldc.i4.1 before brtrue (the second negated test is materialized as a value), which Roslyn does not emit for !A && !B")]
+    private bool AreLinesRectanglesNotIntersect_DEBUG(List<Rect> linesRects) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private bool ContainsStepRangeAndItsDescendants(int idx, int otherIdx)
     {

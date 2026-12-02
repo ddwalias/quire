@@ -231,9 +231,9 @@ internal partial class VisualMultiLineAligningBinaryOperatorNode
         return DesiredSize;
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad numbers the pattern local ahead of the Rect local while keeping the new-Rect arm first; any C# form that allocates the pattern variable first flips the ternary arms")]
-    protected virtual Rect GetSymbolRectangle() => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the ternary arms and the calls match. Mathcad numbers the pattern variable (VisualSymbolNode, slot 0) ahead of the Rect (slot 1); in C# the pattern variable of a declaration statement is numbered after the declared local, and the statement form with a separate Rect declaration does not keep the arm order")]
+    protected virtual Rect GetSymbolRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private Rect ComputeOperatorRectangle()
     {

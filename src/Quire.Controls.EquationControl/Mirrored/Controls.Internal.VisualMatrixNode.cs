@@ -471,9 +471,9 @@ internal partial class VisualMatrixNode
     [MirrorBlocked("Mathcad reads Font.n_Run through a different temporary, so the local slots after it shift (stloc.s 12 vs 14 at #4)")]
     protected override Size MeasureOverride(Size availableSize) => throw MirrorStub.NotImplemented();
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad tests the _matrixGrid guard with brfalse and a different branch layout (brtrue.s vs brfalse.s at #5)")]
-    protected override Size ArrangeOverride(Size finalSize) => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: three shapes differ. ((DependencyObject)(object)this) emits castclass where Mathcad has none; the visibility ternary has its null arm on the opposite side (brfalse to Visible, Roslyn brtrue); and Mathcad stores the nested HeadingsVisibility assignment with dup; stloc.1 and no reload, where Roslyn stores a temporary and reloads it")]
+    protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void ArrangeHeadingContent(StackPanel heading)
     {
@@ -518,13 +518,47 @@ internal partial class VisualMatrixNode
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad pushes the origin before the vertical-ellipsis heading literal in the trailing label (ldarg.0 at #90); Roslyn emits the literal first")]
-    private void PopulateMatrixHeadings() => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the statement order matches, but the locals do not. Mathcad's slots are a different allocation of the Label, string and int locals of the four blocks, with the struct temporaries (TableCoordinate, TableSize) numbered between them (slot 0 is a Label, slot 1 the ViewportOffset temporary); Roslyn gives each block-scoped declaration its own slot in order")]
+    private void PopulateMatrixHeadings() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's loop-exit branch targets a later block (br 91 vs br 95 at #26) because of how it lays out the continue path")]
-    private void ConstructMatrixGrid() => throw MirrorStub.NotImplemented();
+    private void ConstructMatrixGrid()
+    {
+        if (_matrixInfo.IsInResult)
+        {
+            _matrixGrid.ColumnAlignment = ColumnAlignments.DecimalPointAlign;
+        }
+        MatrixDisplayHelper matrixDisplayHelper = new MatrixDisplayHelper(_matrixInfo);
+        OriginalSize = _matrixInfo.FullSize;
+        ColumnCount = matrixDisplayHelper.DisplaySize.Columns;
+        for (int i = 0; i < matrixDisplayHelper.DisplaySize.Rows * matrixDisplayHelper.DisplaySize.Columns; i++)
+        {
+            TableCoordinate cellPosition = new TableCoordinate(i / ColumnCount, i % ColumnCount);
+            IVisualMathNode visualMathNode = CheckIfSpecialCellNeeded(cellPosition, matrixDisplayHelper);
+            if (visualMathNode != null)
+            {
+                _matrixGrid.Children.Add((UIElement)visualMathNode);
+                VisualTextNode visualTextNode = visualMathNode as VisualTextNode;
+                if (IsResizeIndicator(visualTextNode))
+                {
+                    SetupResizeIndicatorBehaviour(visualTextNode);
+                }
+                continue;
+            }
+            if (_matrixInfo.ViewportOffset.Row > 0)
+            {
+                cellPosition.Row -= 1;
+            }
+            if (_matrixInfo.ViewportOffset.Column > 0)
+            {
+                cellPosition.Column -= 1;
+            }
+            if (matrixDisplayHelper.ShowChildAsIs(cellPosition))
+            {
+                _matrixGrid.Children.Add((UIElement)this[cellPosition.Row * _matrixInfo.ViewportSize.Columns + cellPosition.Column]);
+            }
+        }
+    }
 
     private IVisualMathNode CreateTextNode(string value)
     {
