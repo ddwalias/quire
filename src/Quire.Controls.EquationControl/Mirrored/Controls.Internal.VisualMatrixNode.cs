@@ -333,9 +333,9 @@ internal partial class VisualMatrixNode
         return false;
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's closure ordinal (<>9__75_0) counts the lambdas in the matrix class, which the member order here does not reproduce")]
-    private void SetupResizeIndicatorBehaviour(VisualTextNode resizeIndicator) => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the statement order matches Mathcad, but the lambda closure ordinal does not. Mathcad's display class is <>9__75_0 and b__75_0, Quire's is <>9__87_0 and b__87_0. The ordinal follows the member's position in the class, so it is fixed by the members above it, not by this body")]
+    private void SetupResizeIndicatorBehaviour(VisualTextNode resizeIndicator) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     internal override HitTestResult GetNodeAtPoint(Point hitPoint)
     {

@@ -90,7 +90,7 @@ internal partial class VisualDerivativeOperatorNodeBase
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad numbers this iterator d__ suffix from its own position among the class lambdas and iterators; the position here yields d__27 and cannot be moved without disturbing the other members")]
+    [MirrorBlocked("re-checked: the iterator body matches, but the state-machine name does not. Mathcad names it <get_CoreElements>d__15; Roslyn's ordinal moves with the member's position in the class (d__8 directly after the fields, d__27 after the indexer, which is Mathcad's order), so the number is set by the members before it and no position tried gives 15")]
     public override IEnumerable<UIElement> CoreElements => throw MirrorStub.NotImplemented();
 
     public Point OperatorSymbolTopLeft
@@ -157,9 +157,9 @@ internal partial class VisualDerivativeOperatorNodeBase
         return new VisualMathNodeHitTestResult(this, childSideHit, Direction.Indeterminate, hitPoint);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's first local store is slot 3 (slots 0-2 are assigned later in the body); Roslyn numbers the node-children array local first (gate: first difference at #2)")]
-    protected override Size MeasureStaticLayout(Size availableSize) => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: with num, childItems, operatorPartItems, nodeChildren, i and desiredSize declared up front, the slots match Mathcad and only the 'width' sum differs. Mathcad keeps width + desiredSize.Width on the evaluation stack across the store of desiredSize, so it has no num2 local; the C# statement form needs num2 (stloc.s 6; ldloc.s 6), and the expression form that keeps it on the stack uses dup and a temporary")]
+    protected override Size MeasureStaticLayout(Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override Size ArrangeStaticLayout(Size finalSize)
     {

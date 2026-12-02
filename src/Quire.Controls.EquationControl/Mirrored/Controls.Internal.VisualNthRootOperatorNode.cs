@@ -171,9 +171,9 @@ internal partial class VisualNthRootOperatorNode
         return new VisualMathNodeHitTestResult(this, Direction.Indeterminate, Direction.Indeterminate, hitPoint);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's first local store is slot 3 (slots 0-2 are assigned later in the body); Roslyn numbers the node-children array local first (gate: first difference at #2)")]
-    protected override Size MeasureStaticLayout(Size availableSize) => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: declaring childItems, operatorPartItems, nodeChildren and i up front matches Mathcad's slots 0-3. The rest does not: Mathcad stores each val = ... in a statement-level store and reads it through ldloca (stloc.s 4; ldloca.s 4), with an extra ldarg.0 receiver order, while an assignment used as the struct receiver of a call makes Roslyn emit dup, a second temporary and a store-load pair")]
+    protected override Size MeasureStaticLayout(Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override Size ArrangeStaticLayout(Size finalSize)
     {

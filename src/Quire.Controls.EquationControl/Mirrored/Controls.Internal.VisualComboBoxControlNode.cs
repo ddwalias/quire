@@ -243,7 +243,7 @@ internal partial class VisualComboBoxControlNode
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: key-21 switch operand is stored in a temp; no source form tried produces Mathcad's stloc of the Key local before sub")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the modifier test, the IsDropDownOpen test and the four case targets match. Mathcad keeps the Key in its local (stloc.1), then loads it, subtracts 21 and switches on the result without a temporary. Roslyn always stores the switch operand before a jump-table switch (stloc of key - 21), and the Key-typed local is the only other difference")]
     protected override void OnPreviewKeyDown(KeyEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     internal override HitTestResult GetNodeAtPoint(Point hitPoint)

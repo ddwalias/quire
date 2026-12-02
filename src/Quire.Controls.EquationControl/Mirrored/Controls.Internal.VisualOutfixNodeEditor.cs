@@ -270,9 +270,9 @@ internal partial class VisualOutfixNodeEditor
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad lowers the Left/Right/default switch on direction as a switch opcode with three targets; Roslyn emits an if chain for two cases")]
-    protected virtual void UpdateParens(Direction direction) => throw MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: Mathcad evaluates Region.RootNode as UIElement first and keeps it on the stack (no commonContainer local), then stores nodeChildren and reloads it (stloc.1; ldloc.1) before the constructor call. A nodeChildren argument assignment gives dup, not store-then-reload, and the switch on direction is lowered with brtrue where the if chain gives brfalse")]
+    protected virtual void UpdateParens(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected void BindHighlighterProperties(RubberBandHighlighter highlighter, EquationEditModeEnum mode)
     {

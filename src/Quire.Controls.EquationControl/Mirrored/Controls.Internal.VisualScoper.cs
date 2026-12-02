@@ -209,7 +209,15 @@ internal partial class VisualScoper
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad lowers the two-case switch on EquationEditModeEnum with a switch opcode; Roslyn emits an if chain for two cases")]
-    private void OnScoperModeChanged(EquationEditModeEnum newMode) => throw MirrorStub.NotImplemented();
+    private void OnScoperModeChanged(EquationEditModeEnum newMode)
+    {
+        if (newMode == EquationEditModeEnum.Scope)
+        {
+            BindToScopeSettings();
+        }
+        else if (newMode == EquationEditModeEnum.Typeover)
+        {
+            BindToTypeover();
+        }
+    }
 }

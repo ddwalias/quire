@@ -132,7 +132,41 @@ internal partial class VisualLinearUnaryNode
         return new Size(width, DesiredSize.Height);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad numbers the SymbolBounds Rect local between the Point and the GeneralTransform; Roslyn numbers a block-scoped local after every method-level local, and cannot declare it earlier because it is assigned before the Point")]
-    internal override HitTestResult GetNodeAtPoint(Point hitPoint) => throw MirrorStub.NotImplemented();
+    internal override HitTestResult GetNodeAtPoint(Point hitPoint)
+    {
+        // Locals are declared up front so the slots follow the original order (symbol, edges, point, bounds, transform).
+        VisualSymbolNode symbolNode = OperatorElement as VisualSymbolNode;
+        double leftEdge;
+        double rightEdge;
+        Point val;
+        Rect symbolBounds;
+        GeneralTransform generalTransform;
+        if (symbolNode != null)
+        {
+            symbolBounds = symbolNode.SymbolBounds;
+            leftEdge = symbolBounds.Left + SymbolEdge;
+            symbolBounds = symbolNode.SymbolBounds;
+            rightEdge = symbolBounds.Right - SymbolEdge;
+        }
+        else
+        {
+            leftEdge = 0.0;
+            rightEdge = OperatorElement.ActualWidth;
+        }
+        val = TransformToDescendant(OperatorElement).Transform(hitPoint);
+        if (val.X >= leftEdge && val.X <= rightEdge)
+        {
+            return new VisualMathNodeHitTestResult(this, Direction.Indeterminate, Direction.Indeterminate, hitPoint);
+        }
+        if (_isPrefix && val.X <= leftEdge)
+        {
+            return new VisualMathNodeHitTestResult(this, Direction.Left, Direction.Indeterminate, hitPoint);
+        }
+        if (!_isPrefix && val.X >= rightEdge)
+        {
+            return new VisualMathNodeHitTestResult(this, Direction.Right, Direction.Indeterminate, hitPoint);
+        }
+        generalTransform = TransformToDescendant(Child);
+        return Child.GetNodeAtPoint(generalTransform.Transform(hitPoint));
+    }
 }
