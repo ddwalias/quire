@@ -712,6 +712,8 @@ $z41n__8edb220 :: Mpl.Object->Mpl.Object;
 $z41n__8edb220 value = new Cons(strip_parens(value), null)
 $z42d__8ede498 :: Mpl.Object->Mpl.Object;
 $z42d__8ede498 ignored = tail AppException.Raise "bad_syntax"
+$is_prefix_8a00564 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$is_prefix_8a00564 prefix value = let saved : Mpl.Object = value in tail EfiSymbolicsMap.values.starts_with(saved, prefix)
 emitXMLNum emitter expression = case expression of EfiSymbolicsParser.Literal literal -> tail_direct emitXMLNumToken emitter literal.Field1 | EfiSymbolicsParser.Parens inner -> (case inner of EfiSymbolicsParser.App(head, arguments) -> (case head of EfiSymbolicsParser.Literal operator -> (case operator.Field1 of EfiSymbolicsLexer.T_UMINUS _ -> (case arguments of null -> match_failure | Cons argument -> (case argument.Field2 of null -> (case argument.Field1 of EfiSymbolicsParser.Literal number -> tail_direct emitXMLNumToken emitter (EfiSymbolicsParser.values.negToken(number.Field1)) | _ -> match_failure) | _ -> match_failure)) | _ -> match_failure) | _ -> match_failure) | EfiSymbolicsParser.Literal literal -> tail_direct emitXMLNumToken emitter literal.Field1 | _ -> match_failure) | _ -> match_failure
 emitPiecewiseXMLPrimeElse expressions = tail emitPiecewiseXMLPrimeMore null expressions
 pfunc value = let result : Mpl.Object = value in result
