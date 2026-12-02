@@ -1,4 +1,13 @@
 EXPORTS
+    ?GetSize@?$btkMapBase@HPEAVbtkDatagramSocket@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4205
+    ?GetSize@?$btkMapBase@PEAXPEAXVbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4206
+    ?GetSize@?$btkMapBase@PEBDPEAVMapPropField@btkPropertyMap@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4207
+    ?GetSize@?$btkMapBase@PEBDUintStruct@@VbtkClassXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4208
+    ?GetSize@?$btkMapBase@VbtkString@@PEADVbtkClassXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4209
+    ?GetSize@?$btkMapBase@VbtkString@@PEAVbtkRegistryData@@VbtkClassXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4210
+    ?GetSize@?$btkMapBase@VbtkString@@PEAVbtkRegistryUnixNode@@VbtkClassXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4211
+    ?GetSize@?$btkMapBase@VbtkString@@V1@VbtkClassXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4212
+    ?GetSize@?$btkMapBase@VbtkString@@W4LogLevelT@@VbtkClassXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4213
     ?GetSize@?$btkXArrayBase@HVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4216
     ?GetSize@?$btkXArrayBase@PEAUOtherHeader@httpOtherHeaders@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4217
     ?GetSize@?$btkXArrayBase@PEAUbtkLogArea@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4218

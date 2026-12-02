@@ -43,9 +43,11 @@ Batch 17, landed as `797da9009`: `btkMappedRegion::Base` and `btkAnonymousPipe::
 
 Batch 18, landed as `a603b2c20`: `btkPropertyMap::Count` and `btkFSList::GetSize` (2 exports). The native gate checked all 225 exports with no failures or unverified targets.
 
-Batch 19 prepared: 25 `btkXArrayBase::GetSize` template specializations (25 exports). Their Release bytes match exactly; direct comparison reports 250/250 exports exact.
+Batch 19, landed as `55d983eb5`: 25 `btkXArrayBase::GetSize` template specializations (25 exports). The native gate checked all 250 exports with no failures or unverified targets.
+
+Batch 20 prepared: nine `btkMapBase::GetSize` template specializations (9 exports). Their Release bytes match exactly; direct comparison reports 259/259 exports exact.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,384 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,375 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

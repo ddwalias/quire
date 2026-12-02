@@ -231,15 +231,22 @@ private:
     unsigned int size;
 };
 class btkMapIterImpl;
+class btkDatagramSocket;
+class btkRegistryUnixNode;
+struct intStruct;
+enum LogLevelT {};
 template<class Key, class Value> class btkPair {};
 
 template<class Key, class Value, class ArrayImpl, class IterImpl>
 class btkMapBase {
 public:
     btkPair<Key, Value>* GetDataPtr() const;
+    unsigned int GetSize() const;
 private:
     char reserved[8];
     btkPair<Key, Value>* data;
+    char reserved2[4];
+    unsigned int size;
 };
 
 class btkImplLogger { public: struct LogOp; };
@@ -934,8 +941,18 @@ template<class Key, class Value, class ArrayImpl, class IterImpl>
 btkPair<Key, Value>* btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetDataPtr() const {
     return data;
 }
+template<class Key, class Value, class ArrayImpl, class IterImpl>
+unsigned int btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetSize() const { return size; }
 
 template class btkMapBase<char const*, btkPropertyMap::MapPropField*, btkXArrayImpl, btkMapIterImpl>;
+template class btkMapBase<int, btkDatagramSocket*, btkXArrayImpl, btkMapIterImpl>;
+template class btkMapBase<void*, void*, btkXArrayImpl, btkMapIterImpl>;
+template class btkMapBase<char const*, intStruct, btkClassXArrayImpl, btkMapIterImpl>;
+template class btkMapBase<btkString, char*, btkClassXArrayImpl, btkMapIterImpl>;
+template class btkMapBase<btkString, btkRegistryData*, btkClassXArrayImpl, btkMapIterImpl>;
+template class btkMapBase<btkString, btkRegistryUnixNode*, btkClassXArrayImpl, btkMapIterImpl>;
+template class btkMapBase<btkString, btkString, btkClassXArrayImpl, btkMapIterImpl>;
+template class btkMapBase<btkString, LogLevelT, btkClassXArrayImpl, btkMapIterImpl>;
 
 btkAlwaysEvent* btkBaseEvent::GetAlwaysEvent() {
     return nullptr;
