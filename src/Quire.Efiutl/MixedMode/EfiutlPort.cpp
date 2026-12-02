@@ -300,3 +300,44 @@ namespace Efi {
         Quire::Mpl::Run::AppException::Raise(message, static_cast<unsigned int>(code));
     }
 }
+
+namespace Quire::Efi
+{
+    [Quire::Mirror::MirrorOfAttribute("Efi.delegate_dbl_to_obj, efiutl")]
+    public delegate System::Object^ delegate_dbl_to_obj(double x);
+
+    [Quire::Mirror::MirrorOfAttribute("Efi.Fdelegate, efiutl")]
+    public ref class Fdelegate
+    {
+    private:
+        Quire::Mpl::Run::F<System::Object^, System::Object^>^ m_f;
+        Quire::Mcd::NumVal^ m_arg;
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        Fdelegate(Quire::Mpl::Run::Function^ f, Quire::Mcd::Dim^ d)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        System::Object^ invoke_dbl_to_obj(double v)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+    public:
+        static delegate_dbl_to_obj^ dbl_to_obj(Quire::Mpl::Run::Function^ f, Quire::Mcd::Dim^ d)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, d);
+            return gcnew delegate_dbl_to_obj(instance, &Fdelegate::invoke_dbl_to_obj);
+        }
+
+        static delegate_dbl_to_obj^ dbl_to_obj(Quire::Mpl::Run::Function^ f)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, nullptr);
+            return gcnew delegate_dbl_to_obj(instance, &Fdelegate::invoke_dbl_to_obj);
+        }
+    };
+}
