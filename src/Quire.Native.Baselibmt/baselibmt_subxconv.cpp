@@ -426,9 +426,24 @@ public:
     virtual btkMemDir* GetDir();
     virtual btkMemFile* GetFile();
     btkMemFSys* GetFileSys();
+    char const* GetName() const;
+    btkMemDir* GetParent() const;
+    bool IsDir() const;
+private:
+    bool isDir;
+    char reserved1[7];
+    char const* name;
+    btkMemFSys* fileSys;
+    btkMemDir* parent;
+};
+
+class btkAcceptSocket;
+class btkServerSocket {
+public:
+    btkAcceptSocket* GetAcceptSocket() const;
 private:
     char reserved[16];
-    btkMemFSys* fileSys;
+    btkAcceptSocket* acceptSocket;
 };
 
 class btkFSEntry {
@@ -1408,6 +1423,10 @@ bool btkStdinStream::OnClose() { return true; }
 bool btkNetBaseThread::OnPreStart() { return true; }
 
 btkMemFSys* btkMFSEntry::GetFileSys() { return fileSys; }
+char const* btkMFSEntry::GetName() const { return name; }
+btkMemDir* btkMFSEntry::GetParent() const { return parent; }
+bool btkMFSEntry::IsDir() const { return isDir; }
+btkAcceptSocket* btkServerSocket::GetAcceptSocket() const { return acceptSocket; }
 btkFSEntryInfo* btkFSEntry::GetFSEntryInfo() { return nullptr; }
 bool btkFSEntry::IsSymbolicLink() { return false; }
 bool btkFSEntry::IsEmpty() const { return size <= 0; }
