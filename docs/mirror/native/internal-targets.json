@@ -2666,5 +2666,714 @@
         "size": 1024
       }
     }
+  },
+  "coreutils_sh.dll": {
+    "sha256": "3c32dea7da1eea97e9dd171e1b8bcb928e5d94506201033dbdef26ef56836c98",
+    "targets": {
+      "coreutils_data_240030": {
+        "rva": "0x240030",
+        "size": 4
+      },
+      "coreutils_data_240034": {
+        "rva": "0x240034",
+        "size": 4
+      },
+      "coreutils_data_279f54": {
+        "rva": "0x279f54",
+        "size": 4
+      },
+      "coreutils_data_279f8c": {
+        "rva": "0x279f8c",
+        "size": 4
+      },
+      "coreutils_data_279fe8": {
+        "rva": "0x279fe8",
+        "size": 4
+      },
+      "coreutils_data_279fec": {
+        "rva": "0x279fec",
+        "size": 4
+      },
+      "coreutils_data_279ff0": {
+        "rva": "0x279ff0",
+        "size": 4
+      },
+      "coreutils_data_27ad20": {
+        "rva": "0x27ad20",
+        "size": 4
+      },
+      "coreutils_data_27b958": {
+        "rva": "0x27b958",
+        "size": 4
+      },
+      "coreutils_data_27b95c": {
+        "rva": "0x27b95c",
+        "size": 4
+      },
+      "coreutils_data_27b960": {
+        "rva": "0x27b960",
+        "size": 4
+      },
+      "coreutils_data_27b964": {
+        "rva": "0x27b964",
+        "size": 4
+      },
+      "coreutils_data_27b968": {
+        "rva": "0x27b968",
+        "size": 4
+      },
+      "coreutils_data_27b96c": {
+        "rva": "0x27b96c",
+        "size": 4
+      },
+      "coreutils_data_27b970": {
+        "rva": "0x27b970",
+        "size": 4
+      },
+      "coreutils_data_27b974": {
+        "rva": "0x27b974",
+        "size": 4
+      },
+      "coreutils_data_27b978": {
+        "rva": "0x27b978",
+        "size": 4
+      },
+      "coreutils_data_27b97c": {
+        "rva": "0x27b97c",
+        "size": 4
+      },
+      "coreutils_data_27b980": {
+        "rva": "0x27b980",
+        "size": 4
+      },
+      "coreutils_data_27b984": {
+        "rva": "0x27b984",
+        "size": 4
+      },
+      "coreutils_data_27b988": {
+        "rva": "0x27b988",
+        "size": 4
+      },
+      "coreutils_data_27b98c": {
+        "rva": "0x27b98c",
+        "size": 4
+      },
+      "coreutils_data_27b990": {
+        "rva": "0x27b990",
+        "size": 4
+      },
+      "coreutils_data_27b994": {
+        "rva": "0x27b994",
+        "size": 4
+      },
+      "coreutils_data_27b998": {
+        "rva": "0x27b998",
+        "size": 4
+      },
+      "coreutils_data_27b99c": {
+        "rva": "0x27b99c",
+        "size": 4
+      },
+      "coreutils_data_27b9a0": {
+        "rva": "0x27b9a0",
+        "size": 4
+      },
+      "coreutils_data_27b9a4": {
+        "rva": "0x27b9a4",
+        "size": 4
+      },
+      "coreutils_data_27b9a8": {
+        "rva": "0x27b9a8",
+        "size": 4
+      },
+      "coreutils_data_27b9ac": {
+        "rva": "0x27b9ac",
+        "size": 4
+      },
+      "coreutils_data_27b9b0": {
+        "rva": "0x27b9b0",
+        "size": 4
+      },
+      "coreutils_data_27b9b8": {
+        "rva": "0x27b9b8",
+        "size": 4
+      },
+      "coreutils_data_27b9cc": {
+        "rva": "0x27b9cc",
+        "size": 4
+      },
+      "coreutils_data_27b9d8": {
+        "rva": "0x27b9d8",
+        "size": 4
+      },
+      "coreutils_data_27b9dc": {
+        "rva": "0x27b9dc",
+        "size": 4
+      },
+      "coreutils_data_27b9e8": {
+        "rva": "0x27b9e8",
+        "size": 4
+      },
+      "coreutils_data_27b9ec": {
+        "rva": "0x27b9ec",
+        "size": 4
+      },
+      "coreutils_data_27b9f0": {
+        "rva": "0x27b9f0",
+        "size": 4
+      },
+      "coreutils_data_27b9f4": {
+        "rva": "0x27b9f4",
+        "size": 4
+      },
+      "coreutils_data_27b9f8": {
+        "rva": "0x27b9f8",
+        "size": 4
+      },
+      "coreutils_data_27b9fc": {
+        "rva": "0x27b9fc",
+        "size": 4
+      },
+      "coreutils_data_27ba00": {
+        "rva": "0x27ba00",
+        "size": 4
+      },
+      "coreutils_data_27ba04": {
+        "rva": "0x27ba04",
+        "size": 4
+      },
+      "coreutils_data_27ba08": {
+        "rva": "0x27ba08",
+        "size": 4
+      },
+      "coreutils_data_27ba0c": {
+        "rva": "0x27ba0c",
+        "size": 4
+      },
+      "coreutils_data_27ba10": {
+        "rva": "0x27ba10",
+        "size": 4
+      },
+      "coreutils_data_27ba14": {
+        "rva": "0x27ba14",
+        "size": 4
+      },
+      "coreutils_data_27ba18": {
+        "rva": "0x27ba18",
+        "size": 4
+      },
+      "coreutils_data_27ba1c": {
+        "rva": "0x27ba1c",
+        "size": 4
+      },
+      "coreutils_data_27ba20": {
+        "rva": "0x27ba20",
+        "size": 4
+      },
+      "coreutils_data_27ba28": {
+        "rva": "0x27ba28",
+        "size": 4
+      },
+      "coreutils_data_27ba2c": {
+        "rva": "0x27ba2c",
+        "size": 4
+      },
+      "coreutils_data_27ba30": {
+        "rva": "0x27ba30",
+        "size": 4
+      },
+      "coreutils_data_27ba34": {
+        "rva": "0x27ba34",
+        "size": 4
+      },
+      "coreutils_data_27ba38": {
+        "rva": "0x27ba38",
+        "size": 4
+      },
+      "coreutils_data_27ba3c": {
+        "rva": "0x27ba3c",
+        "size": 4
+      },
+      "coreutils_data_27ba40": {
+        "rva": "0x27ba40",
+        "size": 4
+      },
+      "coreutils_data_27ba44": {
+        "rva": "0x27ba44",
+        "size": 4
+      },
+      "coreutils_data_27ba48": {
+        "rva": "0x27ba48",
+        "size": 4
+      },
+      "coreutils_data_27ba4c": {
+        "rva": "0x27ba4c",
+        "size": 4
+      },
+      "coreutils_data_27ba50": {
+        "rva": "0x27ba50",
+        "size": 4
+      },
+      "coreutils_data_2f1848": {
+        "rva": "0x2f1848",
+        "size": 4
+      },
+      "coreutils_data_2f184c": {
+        "rva": "0x2f184c",
+        "size": 4
+      },
+      "coreutils_data_2f1854": {
+        "rva": "0x2f1854",
+        "size": 4
+      },
+      "coreutils_data_2f2bb8": {
+        "rva": "0x2f2bb8",
+        "size": 4
+      },
+      "coreutils_data_2f2d1c": {
+        "rva": "0x2f2d1c",
+        "size": 4
+      },
+      "coreutils_data_2f3428": {
+        "rva": "0x2f3428",
+        "size": 4
+      },
+      "coreutils_data_2f3bb4": {
+        "rva": "0x2f3bb4",
+        "size": 4
+      },
+      "coreutils_data_2f3bbc": {
+        "rva": "0x2f3bbc",
+        "size": 4
+      },
+      "coreutils_data_2f3bc0": {
+        "rva": "0x2f3bc0",
+        "size": 4
+      },
+      "coreutils_data_2f3bc8": {
+        "rva": "0x2f3bc8",
+        "size": 4
+      },
+      "coreutils_data_2f3bdc": {
+        "rva": "0x2f3bdc",
+        "size": 4
+      },
+      "coreutils_data_2f3be0": {
+        "rva": "0x2f3be0",
+        "size": 4
+      },
+      "coreutils_data_2f4808": {
+        "rva": "0x2f4808",
+        "size": 4
+      },
+      "coreutils_data_2f482c": {
+        "rva": "0x2f482c",
+        "size": 4
+      },
+      "coreutils_data_2f4c10": {
+        "rva": "0x2f4c10",
+        "size": 4
+      },
+      "coreutils_data_2f4c14": {
+        "rva": "0x2f4c14",
+        "size": 4
+      },
+      "coreutils_data_2f4c28": {
+        "rva": "0x2f4c28",
+        "size": 4
+      },
+      "coreutils_data_2f4c2c": {
+        "rva": "0x2f4c2c",
+        "size": 4
+      },
+      "coreutils_data_2f4c38": {
+        "rva": "0x2f4c38",
+        "size": 4
+      },
+      "coreutils_data_2f5710": {
+        "rva": "0x2f5710",
+        "size": 4
+      },
+      "coreutils_data_2f5714": {
+        "rva": "0x2f5714",
+        "size": 4
+      },
+      "coreutils_data_2f5718": {
+        "rva": "0x2f5718",
+        "size": 4
+      },
+      "coreutils_data_2f571c": {
+        "rva": "0x2f571c",
+        "size": 4
+      },
+      "coreutils_data_2f5720": {
+        "rva": "0x2f5720",
+        "size": 4
+      },
+      "coreutils_data_2f57c4": {
+        "rva": "0x2f57c4",
+        "size": 4
+      },
+      "coreutils_data_2f57d0": {
+        "rva": "0x2f57d0",
+        "size": 4
+      },
+      "coreutils_data_2f6150": {
+        "rva": "0x2f6150",
+        "size": 4
+      },
+      "coreutils_data_2f6154": {
+        "rva": "0x2f6154",
+        "size": 4
+      },
+      "coreutils_data_2f6158": {
+        "rva": "0x2f6158",
+        "size": 4
+      },
+      "coreutils_data_2f615c": {
+        "rva": "0x2f615c",
+        "size": 4
+      },
+      "coreutils_data_2f6168": {
+        "rva": "0x2f6168",
+        "size": 4
+      },
+      "coreutils_data_30d108": {
+        "rva": "0x30d108",
+        "size": 4
+      },
+      "coreutils_data_43a6e8": {
+        "rva": "0x43a6e8",
+        "size": 4
+      },
+      "coreutils_data_43a90c": {
+        "rva": "0x43a90c",
+        "size": 4
+      },
+      "coreutils_data_43a958": {
+        "rva": "0x43a958",
+        "size": 4
+      },
+      "coreutils_data_43a95c": {
+        "rva": "0x43a95c",
+        "size": 4
+      },
+      "coreutils_data_43a96c": {
+        "rva": "0x43a96c",
+        "size": 4
+      },
+      "coreutils_data_43a97c": {
+        "rva": "0x43a97c",
+        "size": 4
+      },
+      "coreutils_data_43afa4": {
+        "rva": "0x43afa4",
+        "size": 4
+      },
+      "coreutils_data_43b1cc": {
+        "rva": "0x43b1cc",
+        "size": 4
+      },
+      "coreutils_data_43d1e8": {
+        "rva": "0x43d1e8",
+        "size": 4
+      },
+      "coreutils_data_43d1ec": {
+        "rva": "0x43d1ec",
+        "size": 4
+      },
+      "coreutils_data_43d1f0": {
+        "rva": "0x43d1f0",
+        "size": 4
+      },
+      "coreutils_data_43d1f4": {
+        "rva": "0x43d1f4",
+        "size": 4
+      },
+      "coreutils_data_43d1f8": {
+        "rva": "0x43d1f8",
+        "size": 4
+      },
+      "coreutils_data_43d1fc": {
+        "rva": "0x43d1fc",
+        "size": 4
+      },
+      "coreutils_data_43d200": {
+        "rva": "0x43d200",
+        "size": 4
+      },
+      "coreutils_data_43d204": {
+        "rva": "0x43d204",
+        "size": 4
+      },
+      "coreutils_data_43d208": {
+        "rva": "0x43d208",
+        "size": 4
+      },
+      "coreutils_data_43d20c": {
+        "rva": "0x43d20c",
+        "size": 4
+      },
+      "coreutils_data_43d214": {
+        "rva": "0x43d214",
+        "size": 4
+      },
+      "coreutils_data_43d218": {
+        "rva": "0x43d218",
+        "size": 4
+      },
+      "coreutils_data_43d21c": {
+        "rva": "0x43d21c",
+        "size": 4
+      },
+      "coreutils_data_43d428": {
+        "rva": "0x43d428",
+        "size": 4
+      },
+      "coreutils_data_43d42c": {
+        "rva": "0x43d42c",
+        "size": 4
+      },
+      "coreutils_data_43d430": {
+        "rva": "0x43d430",
+        "size": 4
+      },
+      "coreutils_data_43d434": {
+        "rva": "0x43d434",
+        "size": 4
+      },
+      "coreutils_data_43d438": {
+        "rva": "0x43d438",
+        "size": 4
+      },
+      "coreutils_data_43d43c": {
+        "rva": "0x43d43c",
+        "size": 4
+      },
+      "coreutils_data_43d440": {
+        "rva": "0x43d440",
+        "size": 4
+      },
+      "coreutils_data_43d444": {
+        "rva": "0x43d444",
+        "size": 4
+      },
+      "coreutils_data_43d448": {
+        "rva": "0x43d448",
+        "size": 4
+      },
+      "coreutils_data_43d44c": {
+        "rva": "0x43d44c",
+        "size": 4
+      },
+      "coreutils_data_43d450": {
+        "rva": "0x43d450",
+        "size": 4
+      },
+      "coreutils_data_43d454": {
+        "rva": "0x43d454",
+        "size": 4
+      },
+      "coreutils_data_43d458": {
+        "rva": "0x43d458",
+        "size": 4
+      },
+      "coreutils_data_43d45c": {
+        "rva": "0x43d45c",
+        "size": 4
+      },
+      "coreutils_data_43d460": {
+        "rva": "0x43d460",
+        "size": 4
+      },
+      "coreutils_data_43d464": {
+        "rva": "0x43d464",
+        "size": 4
+      },
+      "coreutils_data_43d468": {
+        "rva": "0x43d468",
+        "size": 4
+      },
+      "coreutils_data_43d46c": {
+        "rva": "0x43d46c",
+        "size": 4
+      },
+      "coreutils_data_43d470": {
+        "rva": "0x43d470",
+        "size": 4
+      },
+      "coreutils_data_43d474": {
+        "rva": "0x43d474",
+        "size": 4
+      },
+      "coreutils_data_43d478": {
+        "rva": "0x43d478",
+        "size": 4
+      },
+      "coreutils_data_43d47c": {
+        "rva": "0x43d47c",
+        "size": 4
+      },
+      "coreutils_data_43d480": {
+        "rva": "0x43d480",
+        "size": 4
+      },
+      "coreutils_data_43d484": {
+        "rva": "0x43d484",
+        "size": 4
+      },
+      "coreutils_data_43d488": {
+        "rva": "0x43d488",
+        "size": 4
+      },
+      "coreutils_data_43d48c": {
+        "rva": "0x43d48c",
+        "size": 4
+      },
+      "coreutils_data_43d490": {
+        "rva": "0x43d490",
+        "size": 4
+      },
+      "coreutils_data_43d494": {
+        "rva": "0x43d494",
+        "size": 4
+      },
+      "coreutils_data_43d498": {
+        "rva": "0x43d498",
+        "size": 4
+      },
+      "coreutils_data_43d49c": {
+        "rva": "0x43d49c",
+        "size": 4
+      },
+      "coreutils_data_43d4a0": {
+        "rva": "0x43d4a0",
+        "size": 4
+      },
+      "coreutils_data_43d4a4": {
+        "rva": "0x43d4a4",
+        "size": 4
+      },
+      "coreutils_data_43d4a8": {
+        "rva": "0x43d4a8",
+        "size": 4
+      },
+      "coreutils_data_43d4ac": {
+        "rva": "0x43d4ac",
+        "size": 4
+      },
+      "coreutils_data_43d4b4": {
+        "rva": "0x43d4b4",
+        "size": 4
+      },
+      "coreutils_data_43d4b8": {
+        "rva": "0x43d4b8",
+        "size": 4
+      },
+      "coreutils_data_43d4bc": {
+        "rva": "0x43d4bc",
+        "size": 4
+      },
+      "coreutils_data_43d4c0": {
+        "rva": "0x43d4c0",
+        "size": 4
+      },
+      "coreutils_data_43d4c4": {
+        "rva": "0x43d4c4",
+        "size": 4
+      },
+      "coreutils_data_43d4d0": {
+        "rva": "0x43d4d0",
+        "size": 4
+      },
+      "coreutils_data_43d4d4": {
+        "rva": "0x43d4d4",
+        "size": 4
+      },
+      "coreutils_data_43d518": {
+        "rva": "0x43d518",
+        "size": 4
+      },
+      "coreutils_data_43d524": {
+        "rva": "0x43d524",
+        "size": 4
+      },
+      "coreutils_data_43d6c4": {
+        "rva": "0x43d6c4",
+        "size": 4
+      },
+      "coreutils_data_43ec60": {
+        "rva": "0x43ec60",
+        "size": 4
+      },
+      "coreutils_data_444e9c": {
+        "rva": "0x444e9c",
+        "size": 4
+      },
+      "coreutils_data_444ea8": {
+        "rva": "0x444ea8",
+        "size": 4
+      },
+      "coreutils_data_444eac": {
+        "rva": "0x444eac",
+        "size": 4
+      },
+      "coreutils_data_444fb4": {
+        "rva": "0x444fb4",
+        "size": 4
+      },
+      "coreutils_data_444fc0": {
+        "rva": "0x444fc0",
+        "size": 4
+      },
+      "coreutils_data_4453f4": {
+        "rva": "0x4453f4",
+        "size": 4
+      },
+      "coreutils_data_450b80": {
+        "rva": "0x450b80",
+        "size": 4
+      },
+      "coreutils_data_450b84": {
+        "rva": "0x450b84",
+        "size": 4
+      },
+      "coreutils_data_450b8c": {
+        "rva": "0x450b8c",
+        "size": 4
+      },
+      "coreutils_data_450b9c": {
+        "rva": "0x450b9c",
+        "size": 4
+      },
+      "coreutils_data_450ba0": {
+        "rva": "0x450ba0",
+        "size": 4
+      },
+      "coreutils_data_450bb4": {
+        "rva": "0x450bb4",
+        "size": 4
+      },
+      "coreutils_data_450bc0": {
+        "rva": "0x450bc0",
+        "size": 4
+      },
+      "coreutils_data_450bc4": {
+        "rva": "0x450bc4",
+        "size": 4
+      },
+      "coreutils_data_450f60": {
+        "rva": "0x450f60",
+        "size": 4
+      },
+      "coreutils_data_450f90": {
+        "rva": "0x450f90",
+        "size": 4
+      },
+      "coreutils_data_451220": {
+        "rva": "0x451220",
+        "size": 4
+      }
+    }
   }
 }
