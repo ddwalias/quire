@@ -1,4 +1,11 @@
 EXPORTS
+    ?Create@WinRegPvtStorageImpl@@UEAA?AW4BtkErrorT@@PEB_W_N@Z @3376
+    ?FileInfo_GetModTime@@YA_JAEBU_stat64@@@Z @3670
+    ?FileInfo_GetSize@@YA_JAEBU_stat64@@@Z @3671
+    ?IsFinished@btkMTSession@@QEAA_NXZ @4511
+    ?MuteLoggersAreSuppressed@btkImplLogStream@@UEBA_NXZ @4751
+    ?overflow@btkIMPStreamBuf@@MEAAHH@Z @6625
+    ?print_stack_to_file@@YAHPEADH@Z @6692
     ?clen@btkSBSFunc@@UEAAHPEBD@Z @6471
     ?uriGetEscapedSize@@YAHXZ @6861
     ?Data@BlobImplT@@UEBAPEBXXZ @3492

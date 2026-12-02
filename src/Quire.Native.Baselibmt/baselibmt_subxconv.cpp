@@ -644,6 +644,28 @@ public:
 class WinRegPvtStorageImpl {
 public:
     virtual btkPrivateStorage* ResetCryptor(btkPrivateStorage::CryptorT*);
+    virtual BtkErrorT Create(wchar_t const*, bool);
+};
+
+class btkMTSession {
+public:
+    bool IsFinished();
+private:
+    char reserved[0x78];
+    bool finished;
+};
+
+class btkImplLogStream {
+public:
+    virtual bool MuteLoggersAreSuppressed() const;
+private:
+    char reserved[0x62];
+    bool muted;
+};
+
+class btkIMPStreamBuf {
+protected:
+    virtual int overflow(int);
 };
 
 class btkLogger {
@@ -1652,6 +1674,13 @@ int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
 int btkMBSFunc::isMBMode() { return 1; }
 int btkSBSFunc::clen(char const*) { return 1; }
 int uriGetEscapedSize() { return 3; }
+BtkErrorT WinRegPvtStorageImpl::Create(wchar_t const*, bool) { return static_cast<BtkErrorT>(0x20); }
+__int64 FileInfo_GetModTime(struct _stat64 const& info) { return info.st_mtime; }
+__int64 FileInfo_GetSize(struct _stat64 const& info) { return info.st_size; }
+bool btkMTSession::IsFinished() { return finished; }
+bool btkImplLogStream::MuteLoggersAreSuppressed() const { return muted; }
+int btkIMPStreamBuf::overflow(int) { return -1; }
+int print_stack_to_file(char*, int) { return -1; }
 unsigned __int64 btkByteSerializer::SzByte(signed char) { return 1; }
 unsigned __int64 btkByteSerializer::SzChar(char) { return 1; }
 unsigned __int64 btkByteSerializer::SzDouble(double) { return 8; }
