@@ -299,10 +299,14 @@ module EfiSymbolicsEmitter (EfiSymbolicsEmitter.Builder(..),EfiSymbolicsEmitter.
  import Hashtable;
 }
 -- implementation
+-- [MirrorBlocked] Generated Update and .cctor still diverge in global initialization: Update has field/order differences, and .cctor lacks $not_Null_or_hidden_8f028b834.
 display_map = Hashtable.values.make_many_to_one_map(((((((Mpl.Run.VecBuilder.make(17)).Push1(object_array([EfiSymbolicsLexer.T_OP_ADD.singleton,EfiSymbolicsLexer.T_PLUS.singleton]))).Push4(object_array([EfiSymbolicsLexer.T_OP_SUB.singleton,EfiSymbolicsLexer.T_MINUS.singleton]),object_array([EfiSymbolicsLexer.T_OP_NEGATE.singleton,EfiSymbolicsLexer.T_UMINUS.singleton]),object_array([EfiSymbolicsLexer.T_OP_MULT.singleton,EfiSymbolicsLexer.T_MULT.singleton]),object_array([EfiSymbolicsLexer.T_OP_DIV.singleton,EfiSymbolicsLexer.T_DIVIDE.singleton]))).Push4(object_array([EfiSymbolicsLexer.T_OP_POWER.singleton,EfiSymbolicsLexer.T_POW.singleton]),object_array([EfiSymbolicsLexer.T_MC_LT.singleton,EfiSymbolicsLexer.T_LT.singleton]),object_array([EfiSymbolicsLexer.T_MC_GT.singleton,EfiSymbolicsLexer.T_GT.singleton]),object_array([EfiSymbolicsLexer.T_MC_LTEQ.singleton,EfiSymbolicsLexer.T_LTEQ.singleton]))).Push4(object_array([EfiSymbolicsLexer.T_MC_GTEQ.singleton,EfiSymbolicsLexer.T_GTEQ.singleton]),object_array([EfiSymbolicsLexer.T_MC_NEQ.singleton,EfiSymbolicsLexer.T_NEQ.singleton]),object_array([EfiSymbolicsLexer.T_MC_EQ.singleton,EfiSymbolicsLexer.T_EQ.singleton]),object_array([EfiSymbolicsLexer.T_OP_FACTORIAL.singleton,EfiSymbolicsLexer.T_FACTORIAL.singleton]))).Push4(object_array([EfiSymbolicsLexer.T_OP_AND.singleton,EfiSymbolicsLexer.T_AND.singleton]),object_array([EfiSymbolicsLexer.T_OP_OR.singleton,EfiSymbolicsLexer.T_OR.singleton]),object_array([EfiSymbolicsLexer.T_OP_NOT.singleton,EfiSymbolicsLexer.T_NOT.singleton]),object_array([EfiSymbolicsLexer.T_OP_XOR.singleton,EfiSymbolicsLexer.T_XOR.singleton]))).AsList())
 representation ParserLiteral = EfiSymbolicsParser.Literal;
 representation LexerITok = EfiSymbolicsLexer.ITok;
 representation Scope = utl_mgd.LabeledDictionary;
+representation Writer = System.IO.TextWriter;
+emitNewline = eBind (eDoWriter ((EfiSymbolicsEmitter.values.write70).Call_1("\r\n"))) EfiSymbolicsEmitter.values.$$4tb_8ef07ac74
+eSpace = emitString " "
 field $$4st_8ef2aac0
 static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
 field $$4ss_8ef29ec1
@@ -531,6 +535,8 @@ dbg_print value = value
 assureLambda value ignored = value
 iExpr token = new ParserLiteral(new LexerITok(token))
 scope_contains name scope = case scope.Contains1(name) of 0 -> null | _ -> Mpl.Run.True.singleton
+scope_bound :: Mpl.Object->Mpl.Object;
+scope_bound name = let saved_name : Mpl.Object = name in tail eBind (eDoScopes EfiSymbolicsEmitter.values.$$4t5_8ef032c5) (Mpl.Run.Function.closure $$4t6_8ef03ec6 saved_name 2)
 efunc operation = let saved = operation in saved
 $$4ss_8ef29ec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4ss_8ef29ec captured value = let saved = captured in tail efunc (saved.Call_1(value))
@@ -610,6 +616,10 @@ exprSizeForClassic expression = tail countForClassic (emitExpression EfiSymbolic
 exprSizeForPrimeTwo expression = tail countForPrimeTwo (emitExpression EfiSymbolicsLexer.XML.singleton expression)
 exprSize expression = if EfiSymbolicsMacros.values.using_labels_in_symbolics 0 then tail exprSizeForPrimeTwo expression else tail exprSizeForClassic expression
 emitToRL expression = tail emitToStringForClassic (emitExpression EfiSymbolicsLexer.RL.singleton expression)
+showOutputForAny schema format text = try tail emitToStringForAny schema (emitExpression format (EfiSymbolicsParser.values.parseString format text)) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
+-- [MirrorBlocked] Release MethodAudit first differs at #5: Quire's try block leaves to 18 while Mathcad leaves to 16; the exceptional path's local/leave layout remains different.
+-- [MirrorBlocked] Release MethodAudit differs in Boolean result handling and exception-block control flow: Mathcad boxes Equals as True/null before the final test, while Mpl currently emits the Boolean branch directly.
+checkOutput format expression expected = let output : Mpl.Object = try emitToStringForClassic (emitExpression format expression) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error emitting ", new Mpl.Run.Cons(expression.ToString(), new Mpl.Run.Cons("; expected ", new Mpl.Run.Cons(expected, null)))))) in if output.Equals(expected) then null else tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("output error: expected ", new Mpl.Run.Cons(expected, new Mpl.Run.Cons(", got ", new Mpl.Run.Cons(output, null))))))
 showAnyOutputForAny schema input_format output_format text = try tail emitToStringForAny schema (emitExpression output_format (EfiSymbolicsParser.values.parseString input_format text)) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
 mcshowOutputForAny schema format text = try tail emitToStringForAny schema (emitExpression format ((EfiSymbolicsParser.values.parseMathcadString).Call_1(text))) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
 sshowAnyOutputForAny schema input_name output_name text = let output_format = findFormat output_name in let input_format = findFormat input_name in try tail emitToStringForAny schema (emitExpression output_format (EfiSymbolicsParser.values.parseString input_format text)) catch Exception error -> tail AppException.Raise (EfiSymbolicsMacros.values.strcat_l (new Mpl.Run.Cons("error trying to show ", new Mpl.Run.Cons(text, null))))
@@ -665,13 +675,17 @@ div format left right = tail apptok format EfiSymbolicsLexer.T_DIVIDE.singleton 
 mult format left right = tail apptok format EfiSymbolicsLexer.T_MULT.singleton (new Cons(left, new Cons(right, null)))
 plus format left right = tail apptok format EfiSymbolicsLexer.T_PLUS.singleton (new Cons(left, new Cons(right, null)))
 minus format left right = tail apptok format EfiSymbolicsLexer.T_MINUS.singleton (new Cons(left, new Cons(right, null)))
+-- [MirrorBlocked] Release MethodAudit requires one enum switch dispatch (ldarg.0/ldfld Tag.m_tag/switch); compiler lowering emits a leading branch and nested tests instead.
 omaptok format token = case format of RL -> case Hashtable.values.mlookupInv(display_map, token) of null -> token | Just mapped -> mapped.Field1 | Axiom | MuPad | Mathcad -> token | _ -> case Hashtable.values.mlookup(display_map, token) of null -> token | Just mapped -> mapped.Field1
 strip_parens expression = case expression of Parens inner -> tail strip_parens inner | _ -> expression
+-- [MirrorBlocked] Release MethodAudit differs at instruction #6: compiler switch targets cover 37 bytes versus Mathcad's 67, and subsequent local slots and branch counts differ; the idiomatic nested cases have not matched Mathcad's switch layout.
+destructure_uminus expression = case expression of EfiSymbolicsParser.App application -> case application.Field1 of EfiSymbolicsParser.Literal literal -> case literal.Field1 of EfiSymbolicsLexer.T_UMINUS _ -> case application.Field2 of Cons argument -> case argument.Field2 of null -> new Just(argument.Field1) | _ -> null | null -> null | _ -> null | _ -> null | _ -> null
 sunbox expression = new App(new Literal(new EfiSymbolicsLexer.Id("unboxed")), new Cons(expression, null))
 is_variable token = case token of EfiSymbolicsLexer.Id identifier -> tail EfiSymbolicsMap.values.starts_with(identifier.Field1, "mc_") | EfiSymbolicsLexer.LabeledId labeled -> tail EfiSymbolicsMap.values.starts_with(labeled.Field1, "mc_") | _ -> null
 isVariable expression = case expression of Literal literal -> tail is_variable literal.Field1 | _ -> null
 isRealLit expression = case expression of Literal literal -> (case literal.Field1 of EfiSymbolicsLexer.ITok integerToken -> True.singleton | EfiSymbolicsLexer.BigITok bigIntegerToken -> True.singleton | EfiSymbolicsLexer.Float realToken -> True.singleton | _ -> null) | EfiSymbolicsParser.App(head,args) -> (case head of Literal literal -> (case literal.Field1 of EfiSymbolicsLexer.T_UMINUS _ -> (case args of null -> null | Cons arguments -> (case arguments.Field2 of Cons _ -> null | null -> (case arguments.Field1 of Literal argument -> (case argument.Field1 of EfiSymbolicsLexer.ITok integerArgument -> True.singleton | EfiSymbolicsLexer.BigITok bigIntegerArgument -> True.singleton | EfiSymbolicsLexer.Float realArgument -> True.singleton | _ -> null) | _ -> null))) | _ -> null) | _ -> null) | Parens inner -> tail isRealLit inner | _ -> null
 isComplexLit expression = case expression of EfiSymbolicsParser.Parens inner -> tail isComplexLit inner | EfiSymbolicsParser.App(head,args) -> (case head of Literal literal -> (case literal.Field1 of EfiSymbolicsLexer.T_PLUS _ -> (case args of null -> null | Cons first -> (case first.Field2 of null -> null | Cons second -> (case second.Field2 of Cons _ -> null | null -> if (if isRealLit first.Field1 != null then isImagLit second.Field1 else null) != null then True.singleton else if isImagLit first.Field1 != null then tail isRealLit second.Field1 else null))) | EfiSymbolicsLexer.T_MINUS _ -> (case args of null -> null | Cons first -> (case first.Field2 of null -> null | Cons second -> (case second.Field2 of Cons _ -> null | null -> if (if isRealLit first.Field1 != null then isImagLit second.Field1 else null) != null then True.singleton else if isImagLit first.Field1 != null then tail isRealLit second.Field1 else null))) | _ -> null) | _ -> null) | _ -> null
+-- [MirrorBlocked] Release MethodAudit first differs at #1: Quire loads ldloc.0 where Mathcad directly loads ldarg.0; the remaining nested match has the same structure but different instruction layout.
 simplifyRealLit expression = case expression of Literal literal -> (case literal.Field1 of EfiSymbolicsLexer.ITok integerToken -> expression | EfiSymbolicsLexer.BigITok bigIntegerToken -> expression | EfiSymbolicsLexer.Float realToken -> expression | _ -> expression) | EfiSymbolicsParser.App(head,arguments) -> (case head of Literal operator -> (case operator.Field1 of EfiSymbolicsLexer.T_UMINUS _ -> (case arguments of null -> expression | Cons argument -> (case argument.Field2 of Cons _ -> expression | null -> (case argument.Field1 of Literal literal -> (case literal.Field1 of EfiSymbolicsLexer.ITok integerArgument -> tail EfiSymbolicsParser.values.negative argument.Field1 | EfiSymbolicsLexer.BigITok bigIntegerArgument -> tail EfiSymbolicsParser.values.negative argument.Field1 | EfiSymbolicsLexer.Float realArgument -> tail EfiSymbolicsParser.values.negative argument.Field1 | _ -> expression) | _ -> expression))) | _ -> expression) | _ -> expression) | EfiSymbolicsParser.Parens inner -> tail simplifyRealLit inner | _ -> expression
 emitXMLNumToken emitter token = case token of EfiSymbolicsLexer.ITok integerToken -> tail_direct emitTaggedInl emitter null (let integer_function : Mpl.Object = EfiSymbolicsEmitter.values.emitInt in integer_function.Call_1(integerToken.Field1)) | EfiSymbolicsLexer.BigITok bigIntegerToken -> tail_direct emitTaggedInl emitter null (emitString bigIntegerToken.Field1) | EfiSymbolicsLexer.Float realToken -> tail_direct emitTaggedInl emitter null (emitString realToken.Field1) | _ -> match_failure
 emitPiecewiseXMLPrimeElse expressions = tail emitPiecewiseXMLPrimeMore null expressions
@@ -692,13 +706,22 @@ derivStyle style expression = if style == null then null else tail fDerivStyle e
 derivType derivation = if derivation == null then "ml:partDerivative" else "ml:derivative"
 emit_sym expression = tail eBracketed (emitString "sym(") expression (emitString ")")
 eEndProc format = case format of Axiom | Mathcad | RL | XML -> match_failure | _ -> tail emitString "end_proc"
+-- [MirrorBlocked] Release MethodAudit requires an enum switch (ldarg.0/ldfld Tag.m_tag/switch); compiler lowering emits a leading branch and nested tests instead.
 to_format format token = case format of Axiom -> tail EfiSymbolicsMap.values.to_axiom(null, token) | Mathcad | RL | XML -> token | _ -> tail EfiSymbolicsMap.values.to_mupad(null, token)
 eBeginProc format arguments = tail eBracketed (emitString "proc") (emitParenthesized (emitExprsDelimited format arguments ",")) (eWhen EfiSymbolicsLexer.MuPad.singleton format (emitString " begin"))
 emit emitter state = let saved : Mpl.Object = emitter in let working = state in let run : Mpl.Object = saved in tail runEmitter (new EmitterState(run.Call_1(working.instructions), working.values, working.writer, working.indent_level, working.token_count, working.schema, working.scopes))
+write text writer = case writer of Just output -> (output.Write(text); new Just(output)) | null -> writer
+emitString text = tail eBind (eDoWriter ((EfiSymbolicsEmitter.values.write70).Call_1(text))) EfiSymbolicsEmitter.values.$$4ta_8ef06ec71
+$$4ta_8ef06ec :: Mpl.Object->Mpl.Object;
+$$4ta_8ef06ec ignored = tail eempty null
+$$4tb_8ef07ac :: Mpl.Object->Mpl.Object;
+$$4tb_8ef07ac ignored = tail eBind EfiSymbolicsEmitter.values.eGetIndent EfiSymbolicsEmitter.values.$$4tc_8ef086c73
+make_string_writer capacity = let size : Mpl.I4 = capacity as Mpl.I4 in if size then new Just(new System.IO.StringWriter(new System.Text.StringBuilder(0))) else null
 emitAndGetState schema capacity emitter = tail emit emitter (new EmitterState(null, null, make_string_writer capacity, 0, 0, schema, null))
 emitAsXMLIdUnlabeled text = tail emitTaggedInl "ml:id" null (emitString text)
 emitGenericFunctionCall format function arguments = tail eTwo (emitExpr format function) (emitParenthesized (emitExprsDelimited format arguments ","))
 emitLocalFunctionDefHeader name bound = tail emitTagged "ml:function" null (eTwo (emitExpr EfiSymbolicsLexer.XML.singleton name) (emitTaggedBreaking "ml:boundVars" null (emitExpr EfiSymbolicsLexer.XML.singleton bound)))
+emitDebugInfo name action = tail emitTagged "ml:program" null (eThree (emitExpr EfiSymbolicsLexer.XML.singleton (new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id(name)))) EfiSymbolicsEmitter.values.emitNewline action)
 emitRangeAccum2 lambda lower upper = new Cons(emitXMLLam lambda, new Cons(emitXMLBounds lower upper, null))
 emitRangeAccumError lambda expression = new Cons(emitXMLLam lambda, new Cons(emitExpr EfiSymbolicsLexer.XML.singleton expression, null))
 emitXMLLimit attributes lambda expression = tail emitTagged "ml:apply" null (emitSequence EfiSymbolicsLexer.XML.singleton (new Cons(emitEmptyTag "ml:limit" attributes, new Cons(emitXMLLam lambda, new Cons(emitExpr EfiSymbolicsLexer.XML.singleton expression, null)))))
@@ -715,9 +738,7 @@ field $$4t7_8ef04ac119
 static $$4t7_8ef04ac119 : System.Delegate = delegate $$4t7_8ef04ac
 field $$4t8_8ef056c120
 static $$4t8_8ef056c120 : Mpl.Object = delegate $$4t8_8ef056c
--- [MirrorBlocked] Mathcad factors identical default arms into one block emitted before the match behind a br; the current lowering repeats them inline, so the IL differs.
 expand_labels labels expression = case labels of null -> expression | Cons pair -> case pair.Field2 of null -> tail expand_lab pair.Field1 (make_scope (new Cons(pair.Field1, null))) expression | _ -> expression
 map_spec predicate list = case list of Cons pair -> if appDepth predicate pair.Field1 != null then Mpl.Run.True.singleton else tail map_spec predicate pair.Field2 | null -> null
 emitAsId format text = case format of Axiom | MuPad | RL | Mathcad -> tail emitString text | _ -> if EfiSymbolicsLabels.values.labels_in_symbolics(null) != null then tail emitTaggedInl "ml:id" (new Cons(object_array(["labels", "*"]), null)) (emitString text) else tail emitAsXMLIdUnlabeled text
--- [MirrorBlocked] Mathcad factors identical default arms into one block emitted before the match behind a br; the current lowering repeats them inline, so the IL differs.
-emitMuPadRange2 range = case range of null -> tail AppException.Raise "illegal range" | Cons first -> case first.Field2 of null -> tail AppException.Raise "illegal range" | Cons second -> case second.Field2 of null -> tail emitParenthesized (eThree (emitExpr EfiSymbolicsLexer.MuPad.singleton first.Field1) (emitString "..") (emitExpr EfiSymbolicsLexer.MuPad.singleton second.Field1)) | Cons third -> tail AppException.Raise "illegal range"
+emitMuPadRange2 range = case range of null -> tail AppException.Raise "illegal range" | Cons first -> case first.Field2 of null -> tail AppException.Raise "illegal range" | Cons second -> case second.Field2 of Cons _ -> tail AppException.Raise "illegal range" | null -> tail emitParenthesized (eThree (emitExpr EfiSymbolicsLexer.MuPad.singleton first.Field1) (emitString "..") (emitExpr EfiSymbolicsLexer.MuPad.singleton second.Field1))

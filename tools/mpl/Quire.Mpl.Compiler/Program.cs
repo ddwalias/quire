@@ -497,6 +497,7 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         @"(?m)^\s*representation\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([A-Za-z_][A-Za-z0-9_.]*)\s*;\s*$"))
         MplCompilerContext.SourceTypeAliases[representation.Groups[1].Value] = representation.Groups[2].Value;
     MplCompilerContext.ImportedFunctionSignatures.Clear();
+    MplCompilerContext.SourceTypeNameHints = new Dictionary<string, string>(StringComparer.Ordinal);
     foreach (var line in interfaceText.Split('\n'))
     {
         var separator = line.IndexOf(" :: ", StringComparison.Ordinal);
@@ -528,6 +529,8 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     MplCompilerContext.Constructors.Clear();
     MplCompilerContext.GeneratedTypes.Clear();
     MplCompilerContext.RecordFieldAliases.Clear();
+    MplCompilerContext.FieldAliases.Clear();
+    MplCompilerContext.FieldAliasTypeHints.Clear();
     foreach (var constructor in dataConstructors.Where(constructor => constructor.Tagged))
     {
         MplCompilerContext.DataConstructorTags[constructor.DisplayName] = constructor.TagValue;
@@ -753,6 +756,18 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         functions.Add((head[0], arguments, functionBody.ToString()));
     }
 
+    var functionNames = functions.Select(function => function.Name).ToHashSet(StringComparer.Ordinal);
+    foreach (Match partialApplication in Regex.Matches(parts[1],
+        Regex.Escape(moduleName) + @"\.values\.([A-Za-z_$][A-Za-z0-9_$]*?)([0-9]+)\b"))
+    {
+        var fieldName = partialApplication.Groups[1].Value + partialApplication.Groups[2].Value;
+        var functionName = partialApplication.Groups[1].Value;
+        if (functionNames.Contains(functionName)
+            && !globals.Any(global => global.Name == fieldName)
+            && !declaredFields.Contains(fieldName, StringComparer.Ordinal))
+            globals.Add((fieldName, "Mpl.Object", true, "delegate " + functionName));
+    }
+
     var runtime = Assembly.LoadFrom(Path.Combine(install, "mplrun.dll"));
     var moduleTextCtor = runtime.GetType("Mpl.Run.ModuleTextAttribute", throwOnError: true)!
         .GetConstructor([typeof(string)]) ?? throw new MissingMethodException("ModuleTextAttribute..ctor(string)");
@@ -827,11 +842,29 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
     {
         var signature = signatures[function.Name];
         var method = methods[function.Name];
+        MplCompilerContext.SourceTypeNameHints = function.Args.Select((name, index) =>
+                (name, TypeName: sourceSignatures[function.Name][index]))
+            .ToDictionary(pair => pair.name, pair => pair.TypeName, StringComparer.Ordinal);
         MplCompilerContext.SourceTypeHints = function.Args.Select((name, index) =>
                 (name, Type: MapMplCompileTimeType(sourceSignatures[function.Name][index], install)))
             .ToDictionary(pair => pair.name, pair => pair.Type, StringComparer.Ordinal);
         var il = method.GetILGenerator();
         var body = MplExpressionParser.Parse(function.Body);
+        var sharedCaseReturnName = function.Args.FirstOrDefault(argument => CaseReturnCount(body, argument) > 1);
+        if (sharedCaseReturnName is not null)
+        {
+            var entry = il.DefineLabel();
+            var sharedReturn = il.DefineLabel();
+            var sharedValue = il.DeclareLocal(typeof(object));
+            il.Emit(OpCodes.Br, entry);
+            il.MarkLabel(sharedReturn);
+            il.Emit(OpCodes.Ldloc, sharedValue);
+            il.Emit(OpCodes.Ret);
+            il.MarkLabel(entry);
+            MplCompilerContext.SharedCaseDefaultReturn = sharedCaseReturnName;
+            MplCompilerContext.SharedCaseDefaultReturnLabel = sharedReturn;
+            MplCompilerContext.SharedCaseDefaultReturnLocal = sharedValue;
+        }
         var sharedArgumentReturn = signature[^1] == typeof(object)
             && CaseReturnCount(body, function.Args.FirstOrDefault() ?? "") > 1
             && CaseTailCalls(body).Any(call => call.Function is MplVariable target && target.Name == function.Name)
@@ -915,6 +948,9 @@ static void CompileMplModule(string sourcePath, string outputPath, string instal
         MplCompilerContext.SharedArgumentReturnSlot = null;
         MplCompilerContext.SharedTailCall = null;
         MplCompilerContext.SharedTailJoin = null;
+        MplCompilerContext.SharedCaseDefaultReturn = null;
+        MplCompilerContext.SharedCaseDefaultReturnLabel = null;
+        MplCompilerContext.SharedCaseDefaultReturnLocal = null;
     }
     initializer ??= values.DefineConstructor(MethodAttributes.Public | MethodAttributes.Static,
         CallingConventions.Standard, Type.EmptyTypes);
@@ -1189,6 +1225,9 @@ static FieldInfo ResolveExternalField(string qualifiedName, string install)
     if (split < 1) throw new InvalidDataException($"Expected module.field: {qualifiedName}");
     var typeName = qualifiedName[..split];
     var fieldName = qualifiedName[(split + 1)..];
+    if (typeName == MplCompilerContext.CurrentModuleName + ".values"
+        && MplCompilerContext.Fields.TryGetValue(fieldName, out var localField))
+        return localField;
     var types = ResolveImportedTypes(typeName, install);
     if (types.Length == 0)
     {
@@ -1505,6 +1544,19 @@ static void EmitReturningExpression(MplExpr expression,
     Dictionary<string, System.Reflection.Emit.Quire.Mpl.MethodBuilder> methods,
     IReadOnlyDictionary<string, Type> typeAliases, string install, string methodName, Type? returnType = null)
 {
+    if (expression is MplVariable { Name: var returnName }
+        && MplCompilerContext.SharedCaseDefaultReturn == returnName
+        && MplCompilerContext.SharedCaseDefaultReturnLabel is { } sharedReturn
+        && MplCompilerContext.SharedCaseDefaultReturnLocal is { } sharedValue)
+    {
+        if (locals.TryGetValue(returnName, out var valueLocal)) il.Emit(OpCodes.Ldloc, valueLocal);
+        else if (Array.IndexOf(arguments, returnName) is var argumentIndex && argumentIndex >= 0)
+            EmitLoadArgument(il, argumentIndex);
+        else throw new KeyNotFoundException($"No local or argument named {returnName}.");
+        il.Emit(OpCodes.Stloc, sharedValue);
+        il.Emit(OpCodes.Br, sharedReturn);
+        return;
+    }
     switch (expression)
     {
         case MplMatchFailure failure:
@@ -1716,8 +1768,12 @@ static void EmitReturningExpression(MplExpr expression,
             var justType = typeAliases.TryGetValue("MplPrelude.Just", out var aliasedJust)
                 ? aliasedJust : ResolveImportedType("MplPrelude.Just", install);
             var nothingLabel = il.DefineLabel();
-            var endLabel = il.DefineLabel();
             var just = il.DeclareLocal(justType);
+            var payloadType = typeof(object);
+            if (pattern.Value is MplVariable { Name: var maybeName }
+                && MplCompilerContext.SourceTypeNameHints.TryGetValue(maybeName, out var maybeSourceType)
+                && maybeSourceType.StartsWith("MplPrelude.Maybe ", StringComparison.Ordinal))
+                payloadType = MapMplCompileTimeType(maybeSourceType["MplPrelude.Maybe ".Length..], install);
             EmitValue(pattern.Value, il, locals, arguments, methods, typeAliases, install);
             il.Emit(OpCodes.Dup);
             il.Emit(pattern.NullFirst ? OpCodes.Brtrue : OpCodes.Brfalse, nothingLabel);
@@ -1767,28 +1823,32 @@ static void EmitReturningExpression(MplExpr expression,
                 locals[capturedFunctionName] = capturedFunction;
             }
             var deferredField = capturedFunctionName is not null;
-            if (tailReceiver || deferredField)
+            if (tailReceiver || deferredField || payloadType != typeof(object))
+            {
                 MplCompilerContext.FieldAliases[pattern.Name] = (just, field);
+                MplCompilerContext.FieldAliasTypeHints[pattern.Name] = payloadType;
+            }
             else
             {
                 il.Emit(OpCodes.Ldloc, just);
                 il.Emit(OpCodes.Ldfld, field);
-                var function = il.DeclareLocal(typeof(object));
+                var function = il.DeclareLocal(payloadType);
                 il.Emit(OpCodes.Stloc, function);
                 locals[pattern.Name] = function;
             }
             EmitReturningExpression(pattern.WhenJust, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-            if (tailReceiver || deferredField) MplCompilerContext.FieldAliases.Remove(pattern.Name);
+            if (tailReceiver || deferredField || payloadType != typeof(object))
+            {
+                MplCompilerContext.FieldAliases.Remove(pattern.Name);
+                MplCompilerContext.FieldAliasTypeHints.Remove(pattern.Name);
+            }
             else locals.Remove(pattern.Name);
             if (capturedFunctionName is not null) locals.Remove(capturedFunctionName);
             if (!pattern.NullFirst)
             {
-                if (pattern.WhenJust is not MplTail) il.Emit(OpCodes.Br, endLabel);
                 il.MarkLabel(nothingLabel);
                 il.Emit(OpCodes.Pop);
                 EmitReturningExpression(pattern.WhenNothing, il, locals, arguments, methods, typeAliases, install, methodName, returnType);
-                if (pattern.WhenJust is not MplTail || pattern.WhenNothing is not MplTail)
-                    il.MarkLabel(endLabel);
             }
             return;
         }
@@ -2248,6 +2308,19 @@ static void EmitTailValue(MplExpr expression,
         il.Emit(OpCodes.Br, sharedNullReturn);
         return;
     }
+    if (expression is MplVariable { Name: var returnName }
+        && MplCompilerContext.SharedCaseDefaultReturn == returnName
+        && MplCompilerContext.SharedCaseDefaultReturnLabel is { } sharedCaseReturn
+        && MplCompilerContext.SharedCaseDefaultReturnLocal is { } sharedCaseValue)
+    {
+        if (locals.TryGetValue(returnName, out var valueLocal)) il.Emit(OpCodes.Ldloc, valueLocal);
+        else if (Array.IndexOf(arguments, returnName) is var argumentIndex && argumentIndex >= 0)
+            EmitLoadArgument(il, argumentIndex);
+        else throw new KeyNotFoundException($"No local or argument named {returnName}.");
+        il.Emit(OpCodes.Stloc, sharedCaseValue);
+        il.Emit(OpCodes.Br, sharedCaseReturn);
+        return;
+    }
     if (expression is MplDirectTail { Expression: MplCall directCall })
     {
         EmitCall(directCall, il, locals, arguments, methods, typeAliases, install, tail: true);
@@ -2478,7 +2551,11 @@ static int CaseReturnCount(MplExpr expression, string returnName) => expression 
 static (string Key, MplCall Call)? FindRepeatedTailCall(MplExpr expression)
 {
     var calls = TailCalls(expression).GroupBy(TailCallKey, StringComparer.Ordinal)
-        .FirstOrDefault(group => group.Count() > 1);
+        .FirstOrDefault(group => group.Count() > 1
+            && (group.First().Function is MplVariable { Name: var name } && name.Contains('.', StringComparison.Ordinal)
+                || group.First().Function is MplField { Receiver: MplVariable { Name: var receiver } }
+                    && receiver.Contains('.', StringComparison.Ordinal))
+            && group.First().Arguments.All(argument => argument is MplString or MplInteger or MplReal));
     return calls is null ? null : (calls.Key, calls.First());
 }
 
@@ -2563,6 +2640,33 @@ static IEnumerable<MplCall> TailCalls(MplExpr expression)
         case MplLet let:
             foreach (var nested in TailCalls(let.Value)) yield return nested;
             foreach (var nested in TailCalls(let.Body)) yield return nested;
+            break;
+        case MplCaseTag tagged:
+            var alternativeGroups = new HashSet<int>();
+            foreach (var arm in tagged.Arms.Where(arm => arm.AlternativeGroup == 0
+                || alternativeGroups.Add(arm.AlternativeGroup)))
+                foreach (var nested in TailCalls(arm.Body)) yield return nested;
+            foreach (var nested in TailCalls(tagged.Default)) yield return nested;
+            break;
+        case MplCaseCons cons:
+            foreach (var nested in TailCalls(cons.WhenCons)) yield return nested;
+            foreach (var nested in TailCalls(cons.WhenEmpty)) yield return nested;
+            break;
+        case MplCaseNull nullable:
+            foreach (var nested in TailCalls(nullable.WhenNull)) yield return nested;
+            foreach (var nested in TailCalls(nullable.WhenOther)) yield return nested;
+            break;
+        case MplCaseJust just:
+            foreach (var nested in TailCalls(just.WhenJust)) yield return nested;
+            foreach (var nested in TailCalls(just.WhenNothing)) yield return nested;
+            break;
+        case MplCaseType typed:
+            foreach (var nested in TailCalls(typed.WhenType)) yield return nested;
+            foreach (var nested in TailCalls(typed.WhenOther)) yield return nested;
+            break;
+        case MplCaseZero zero:
+            foreach (var nested in TailCalls(zero.WhenZero)) yield return nested;
+            foreach (var nested in TailCalls(zero.WhenOther)) yield return nested;
             break;
         case MplIfNull conditional:
             foreach (var nested in TailCalls(conditional.WhenNull)) yield return nested;
@@ -3466,8 +3570,6 @@ static void EmitValue(MplExpr expression,
             EmitValue(cast.Value, il, locals, arguments, methods, typeAliases, install);
             var castType = ResolveMplLocalType(cast.TypeName, typeAliases, install);
             if ((cast.TypeName == "Mpl.I4" || cast.TypeName == "Mpl.F8")
-                && (cast.Value is not MplVariable variable
-                    || !arguments.Contains(variable.Name, StringComparer.Ordinal))
                 && InferCallArgumentType(cast.Value, locals, typeAliases, install) == typeof(object))
             {
                 il.Emit(OpCodes.Unbox, castType);
@@ -3687,6 +3789,8 @@ static Type ExpressionType(MplExpr expression,
 {
     return expression switch
     {
+        MplVariable variable when MplCompilerContext.FieldAliasTypeHints.TryGetValue(variable.Name, out var fieldHint)
+            => fieldHint,
         MplVariable variable when locals.TryGetValue(variable.Name, out var local) => local.LocalType,
         MplVariable variable when MplCompilerContext.FieldAliases.TryGetValue(variable.Name, out var alias)
             => alias.Field.FieldType,
@@ -4312,8 +4416,11 @@ internal static class MplCompilerContext
     public static Dictionary<string, string> DataConstructorGroups { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, Type[]> DataConstructorArgumentTypes { get; } = new(StringComparer.Ordinal);
     public static Dictionary<string, (System.Reflection.Emit.Quire.Mpl.LocalBuilder Receiver, FieldInfo Field)> FieldAliases { get; } = new(StringComparer.Ordinal);
+    public static Dictionary<string, Type> FieldAliasTypeHints { get; } = new(StringComparer.Ordinal);
     public static IReadOnlyDictionary<string, Type> SourceTypeHints { get; set; } =
         new Dictionary<string, Type>(StringComparer.Ordinal);
+    public static IReadOnlyDictionary<string, string> SourceTypeNameHints { get; set; } =
+        new Dictionary<string, string>(StringComparer.Ordinal);
     public static MplSharedTailCall? SharedTailCall { get; set; }
     public static MplSharedTailJoin? SharedTailJoin { get; set; }
     public static System.Reflection.Emit.Label? SharedNullReturn { get; set; }
@@ -4322,6 +4429,9 @@ internal static class MplCompilerContext
     public static string? SharedArgumentReturn { get; set; }
     public static System.Reflection.Emit.Label? SharedArgumentReturnLabel { get; set; }
     public static System.Reflection.Emit.Quire.Mpl.LocalBuilder? SharedArgumentReturnSlot { get; set; }
+    public static string? SharedCaseDefaultReturn { get; set; }
+    public static System.Reflection.Emit.Label? SharedCaseDefaultReturnLabel { get; set; }
+    public static System.Reflection.Emit.Quire.Mpl.LocalBuilder? SharedCaseDefaultReturnLocal { get; set; }
     public static bool EmitRawDelegate { get; set; }
 }
 
