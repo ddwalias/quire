@@ -1,4 +1,9 @@
 EXPORTS
+    ?GetNHeaders@btkMPHeaders@@QEBAIXZ @4085
+    ?GetNumFields@btkNMSRecord@@QEBAIXZ @4111
+    ?GetPortN@btkSocket@@QEBAHXZ @4151
+    ?SpinNum@btkSWLabel@@QEBAHXZ @5712
+    ?SpinNum@btkSWVersion@@QEBAHXZ @5713
     ??0BtkSubXConv@@QEAA@XZ @584
     ?GetBuf@xstreambuf@@QEAAPEAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@XZ @3845
     ?GetBuffer@btkRegistryData@@QEAAPEAXXZ @3855
@@ -92,6 +97,7 @@ EXPORTS
     ?_CurrentPair@btkIterImpl@@UEBAPEAXXZ @6115
     ?_CurrentPair@btkListIterImpl@@UEBAPEAXXZ @6116
     ?_CurrentPair@btkQueueIterImpl@@UEBAPEAXXZ @6120
+    ?_GetSize@btkXArrayImpl@@QEBAIXZ @6195
     ?isMBMode@btkSBSFunc@@UEAAHXZ @6558
     ?showmanyc@btkIOStreamBuf@@MEAA_JXZ @6753
     ?showmanyc@btkIStreamBuf@@MEAA_JXZ @6761
@@ -99,3 +105,5 @@ EXPORTS
     ?showmanyc@btkRandomBuf@@MEAA_JXZ @6769
     ?uuid_mac_address@@YAHPEAE_K@Z @6887
     ?Process_CanWait@@YA_NPEAX@Z @5093
+    btkcIStreamGetPort @7315
+    btkcOStreamGetPort @7322

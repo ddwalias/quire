@@ -197,21 +197,35 @@ enum VersionStyleT {};
 class btkSWLabel {
 public:
     int PointRelease() const;
+    int SpinNum() const;
     VersionStyleT Style() const;
 private:
     VersionStyleT style;
     char reserved[4];
     int pointRelease;
+    char reserved2[8];
+    int spinNum;
 };
 
 class btkSWVersion {
 public:
     int PointRelease() const;
+    int SpinNum() const;
     VersionStyleT Style() const;
 private:
     VersionStyleT style;
     char reserved[4];
     int pointRelease;
+    char reserved2[8];
+    int spinNum;
+};
+
+class btkXArrayImpl {
+public:
+    unsigned int _GetSize() const;
+private:
+    char reserved[20];
+    unsigned int size;
 };
 
 class BlobImplT {
@@ -233,6 +247,30 @@ class btkEvent {
 public:
     virtual void* GetInfo();
     virtual int GetKind();
+};
+
+class btkMPHeaders {
+public:
+    unsigned int GetNHeaders() const;
+private:
+    char reserved[20];
+    unsigned int count;
+};
+
+class btkNMSRecord {
+public:
+    unsigned int GetNumFields() const;
+private:
+    char reserved[20];
+    unsigned int count;
+};
+
+class btkSocket {
+public:
+    int GetPortN() const;
+private:
+    char reserved[20];
+    int port;
 };
 
 class btkLogStream {
@@ -497,6 +535,10 @@ int btkEvent::GetKind() {
     return 0;
 }
 
+unsigned int btkMPHeaders::GetNHeaders() const { return count; }
+unsigned int btkNMSRecord::GetNumFields() const { return count; }
+int btkSocket::GetPortN() const { return port; }
+
 int btkLogStream::GetLogCount() {
     return 0;
 }
@@ -547,10 +589,21 @@ btkRegistryKey& btkRegistry::GetRootKey() { return rootKey; }
 int MOHandles::GetSize() { return size; }
 int btkSWLabel::PointRelease() const { return pointRelease; }
 int btkSWVersion::PointRelease() const { return pointRelease; }
+int btkSWLabel::SpinNum() const { return spinNum; }
+int btkSWVersion::SpinNum() const { return spinNum; }
+unsigned int btkXArrayImpl::_GetSize() const { return size; }
 VersionStyleT btkSWLabel::Style() const { return style; }
 VersionStyleT btkSWVersion::Style() const { return style; }
 unsigned __int64 BlobImplT::Size() const { return size; }
 long btkTimeval::sec() const { return seconds; }
+
+extern "C" int btkcIStreamGetPort(void* stream) {
+    return *reinterpret_cast<int*>(static_cast<char*>(stream) + 8);
+}
+
+extern "C" int btkcOStreamGetPort(void* stream) {
+    return *reinterpret_cast<int*>(static_cast<char*>(stream) + 8);
+}
 
 __int64 btkIOStreamBuf::showmanyc() { return 0; }
 __int64 btkIStreamBuf::showmanyc() { return 0; }
