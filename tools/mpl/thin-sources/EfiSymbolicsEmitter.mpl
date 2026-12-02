@@ -363,6 +363,10 @@ field $$4v0_8f47fac26
 static $$4v0_8f47fac26 : System.Delegate = delegate $$4v0_8f47fac
 field $$4uv_8f47eec27
 static $$4uv_8f47eec27 : System.Delegate = delegate $$4uv_8f47eec
+field $$4us_8f47cac154
+static $$4us_8f47cac154 : System.Delegate = delegate $$4us_8f47cac
+field $$4ur_8f47bec155
+static $$4ur_8f47bec155 : System.Delegate = delegate $$4ur_8f47bec
 field _preemit28
 static _preemit28 : Mpl.Object = delegate _preemit
 field _preemit_t54
@@ -490,7 +494,9 @@ $$59t_88ca680 function argument = let saved : Mpl.Object = function in tail pe_r
 $$59d_88c4858 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$59d_88c4858 function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
 $$4us_8f47cac :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4ur_8f47bec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4us_8f47cac function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
+$$4ur_8f47bec function value = let saved : Mpl.Object = function in tail pe_bind value (Mpl.Run.Function.closure $$4us_8f47cac154 saved 2)
 $$537_88e15a0 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$537_88e15a0 functions value = let first : Mpl.Object = functions[0] in tail first.Call_1((let second : Mpl.Object = functions[1] in second.Call_1(value)))
 $$58t_88c7a54 :: Mpl.Object->Mpl.Object;
@@ -539,7 +545,7 @@ $$5et_8e104b0 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$5et_8e104b0 variable expression = let result : Mpl.Object = case destructure_uminus(expression) of null -> uminus(variable, expression) | Just inner -> inner in tail pe_return result
 $$5dd_8e059a0 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$5dd_8e059a0 variable expression = let result : Mpl.Object = case destructure_uminus(expression) of null -> expression | Just inner -> uminus(variable, new EfiSymbolicsParser.Parens(inner)) in tail pe_return result
-pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
+pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure $$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4up_8f47a6c captures value = let saved_value : Mpl.ObjectArray = value in let function : Mpl.Object = captures[1] in tail function.Call_1(object_array([new Mpl.Run.Cons(captures[0], saved_value[0]), saved_value[1]]))
