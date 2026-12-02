@@ -129,7 +129,9 @@ Batch 60, landed as `208c390c7`: `btkMemMapping::InvalidateRegion` (1 export). T
 
 Batch 61, landed as `f59e48788`: `btkTimeval` copy constructor (1 export). The native gate checked 417 functions with no failures or unverified targets.
 
-Batch 62 prepared: `btkMappedRegion::Base` and `Length` (2 exports). The native gate checked 417 functions with no failures or unverified targets; pending lane merge.
+Batch 62, landed as `d7fdad620`: `btkMappedRegion::Base` and `Length` (2 exports). The native gate checked 417 functions with no failures or unverified targets.
+
+Batch 63 prepared: `btkFSEntryInfo::Uninit` (1 export). The native gate checked 418 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -137,4 +139,5 @@ Batch 62 prepared: `btkMappedRegion::Base` and `Length` (2 exports). The native 
 - `btkTimeval::Normalize` and its `int,int` and `long,long` constructors remain unimplemented as a family. Both constructors match their 29-byte bodies, but they call Normalize; the current idiomatic normalization is 88 bytes against Mathcad's 99-byte body and fails the native gate.
 - `btkTimeval::operator>` for timeval/timeval and timeval/int remain unimplemented after verifying the original 16-byte and 12-byte bodies. Short-circuit and equality-first source forms emit longer branch sequences; revisit with a source shape that preserves the original compare flags.
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,207 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `btkFSEntryInfo::IsDirectory` and `IsFile` are omitted after checking the original bodies (28 and 15 bytes): idiomatic field predicates compiled to 24 and 18 bytes; explicit branches plus a volatile field compiled to 24 and 14 bytes. Revisit with a source form that matches the original branch layout and byte-sized bool load.
+- `BtkSubXConv::MapRC` and the other 7,206 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

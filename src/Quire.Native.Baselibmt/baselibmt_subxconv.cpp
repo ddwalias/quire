@@ -472,6 +472,7 @@ private:
 class btkFSEntryInfo {
 public:
     bool IsInit() const;
+    void Uninit();
     __int64 GetFileSize() const;
     btkTime GetModTime() const;
     virtual bool IsSymbolicLink();
@@ -1554,6 +1555,7 @@ btkFSEntryInfo* btkFSEntryInfo::GetFSEntryInfo() { return this; }
 bool btkFSEntryInfo::IsInit() const { return initialized; }
 __int64 btkFSEntryInfo::GetFileSize() const { return fileSize; }
 btkTime btkFSEntryInfo::GetModTime() const { return modTime; }
+void btkFSEntryInfo::Uninit() { initialized = false; }
 bool btkFSEntryInfo::IsSymbolicLink() {
     if (!initialized) return false;
     return symbolicLink;

@@ -19,6 +19,7 @@ EXPORTS
     ?sec@btkTimeval@@QEBAJXZ @6724
     ?usecs@btkTimeval@@AEBAJXZ @6886
     ?ToDouble@btkTimeval@@QEBANXZ @5879
+    ?Uninit@btkFSEntryInfo@@QEAAXXZ @5928
     ??8@YA_NAEBVbtkTimeval@@0@Z @2022
     ??8@YA_NAEBVbtkTimeval@@H@Z @2023
     ??8@YA_NHAEBVbtkTimeval@@@Z @2040
