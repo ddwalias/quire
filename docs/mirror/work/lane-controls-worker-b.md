@@ -254,3 +254,11 @@
 - Ordinal rule (probed with the same compiler): fields (consts included), property symbols, methods and accessors, explicit constructors and nested types count in source order; a closure's ordinal is the count before its containing method.
 - Release IL: Quire.Controls.Plots PASS (4912 checked, 0 failures) (`.mirror-cache/release-il-0f165c0e16cb/release-il.json`). `BuildLabelsList` now compiles to `b__114_0`, matching Mathcad, so its earlier off-by-one is gone.
 - Parked members unchanged: PlotControlLoaded, KeepGraphMinSize, HideFromCalculationContext setter, CompareXmls, and the other parks listed in batches 28-31.
+
+## Batch 33 — retry parked plot-control members (2026-12-02)
+
+- Owner: Orca task `task_96aab6256b26`; branch `feature/codex-plots-ws`.
+- Reverified exact: `GraphSizeChanged` and `OnLayoutUpdated` remain exact in the full project gate.
+- Retried and kept parked: `KeepGraphMinSize` with the decompiled goto layout (88 entries versus Mathcad's 94; Mathcad uses `call` for `PlotTitle.ViewModel.ShowTitle` and materializes the polar title/legend condition); `HideFromCalculationContext` setter with the nested boolean equality and a stored bool (35/36 entries versus 38; Roslyn still branches directly); `CompareXmls` with `string.Format` and a null-first missing-attribute check (223 versus 224 entries; first difference is branch target 130 versus 131 at IL entry 24). `PlotControlLoaded` remains parked: a bool local still adds the stack store/load Mathcad omits.
+- The remaining PlotControl parks in batches 14-24 were unchanged; the full gate retains their recorded stubs.
+- Release IL: Quire.Controls.Plots PASS, 4912 checked, 0 failures (`.mirror-cache/release-il-78df71bbf0e5/release-il.json`).

@@ -1019,8 +1019,9 @@ public partial class PlotControl
 		}
 	}
 
-	[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the whole polar and placeholder test as a value (ldc.i4.1 / ldc.i4.0 around the title and legend dup-null-conditional tests, then one brfalse.s), 94 entries against Quire 90 with the test as a branch chain (first diff at bge.un target #5). Tried ?.==true and ?? false forms. See docs/mirror/work/lane-controls-worker-b.md")]
-	private void KeepGraphMinSize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("The decompiled goto form still emits callvirt for PlotTitle.ViewModel.ShowTitle where Mathcad emits call, with 88 versus 94 entries. The title/legend test also branches where Mathcad materializes the polar condition.")]
+    private void KeepGraphMinSize() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private double GetExpressionHorizontalExtent()
     {
@@ -2841,7 +2842,8 @@ public partial class PlotControl
     public override bool HideFromCalculationContext
     {
         get => CalcIsDisabled;
-        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the setter's bool comparison is materialized in Mathcad (ceq; ldc.i4.0; ceq; brfalse.s); Roslyn branches on bne.un.s for if (CalcIsDisabled == value) return; and on beq.s for the positive != form, both with 35-36 entries against Mathcad's 38. Display class captures value, this and cmd. See docs/mirror/work/lane-controls-worker-b.md")]
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("The original early equality check and the nested-bool plus stored-bool shapes still compile to a direct branch (35 and 36 entries; Mathcad materializes ceq, ldc.i4.0, ceq before brfalse, 38 entries). Body and closure work was restored to a stub.")]
         set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
@@ -3147,7 +3149,8 @@ public partial class PlotControl
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the body matches up to the numeric tail. Mathcad keeps the first CompareDouble argument (ToDouble of node1) on the stack, stores the second in a local (stloc.s 8, ldloc.s 8) and calls CompareDouble. C# assignment-as-argument compiles to dup, and a declared local evaluates ToDouble(node2) first. Earlier fixes applied: continue-shape for the missing-attribute check, positive string.Compare guard. See docs/mirror/work/lane-controls-worker-b.md")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("After switching interpolated strings to string.Format and ordering the missing-attribute path null-first, Release IL is 223 versus 224 entries; first mismatch is the null-attribute branch target at entry 24 (130 versus 131).")]
     private static void CompareXmls(global::System.Xml.XmlNode node1, global::System.Xml.XmlNode node2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static bool CompareDouble(double d1, double d2, int digits)
