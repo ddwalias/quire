@@ -49,9 +49,9 @@
 
 - Owner: Lane N1 worker (Orca task `task_802f784f0ecf`).
 - Branch: `feature/codex-native-n1`.
-- Members: `Quire.Native.Utfstrmt` project dependency; attempted `btk_u32schr` and `btk_u32sncmp`, then removed both candidates because their Release bytes did not match (respectively 38 vs 35 bytes and 55 vs 48 bytes in the tested source shapes; an earlier `sncmp` shape was 47 vs 48). No new export is exact in this batch.
-- Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 293 checked. Exact counts remain `rtlcoremt` 214/1,031 and `utfstrmt` 5/117.
-- Remaining mismatches: `btk_u32schr` and `btk_u32sncmp` are parked for another source shape; the existing parked families and memory-subsystem ownership above remain.
+- Members: `Quire.Native.Utfstrmt` project dependency; attempted `btk_u32schr`, `btk_u32scmp`, `btk_u32sncmp`, and `btkAllowSegDataAccess`, then removed the candidates because their Release extents did not match. `schr` was 36 vs 35 bytes; `scmp` was 40 vs 39 after 160 rewrite attempts; `sncmp` shapes were 47/55 vs 48; `AllowSegDataAccess`'s first 68 body bytes match, but the original extent is 92 bytes and contains an additional 24-byte compiler funclet. No new export is exact in this batch.
+- Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed before the trial candidates, 293 checked. Exact counts remain `rtlcoremt` 214/1,031 and `utfstrmt` 5/117.
+- Remaining mismatches: `btk_u32schr`, `btk_u32scmp`, `btk_u32sncmp`, and `btkAllowSegDataAccess` are parked for another source shape or funclet approach; the existing parked families and memory-subsystem ownership above remain.
 
 ## Requests for the maintainer
 
