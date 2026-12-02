@@ -449,6 +449,8 @@ field $$4uk_8f475bc115
 static $$4uk_8f475bc115 : System.Delegate = delegate $$4uk_8f475bc
 field $$4ui_8f440ac144
 static $$4ui_8f440ac144 : System.Delegate = delegate $$4ui_8f440ac
+field $$4ug_8f46524142
+static $$4ug_8f46524142 : System.Delegate = delegate $$4ug_8f46524
 field identity66
 static identity66 : Mpl.Object = delegate Mpl.Run.Primitive.identity
 field $$4t4_8ef2fec121
@@ -499,6 +501,8 @@ $$4vf_8f4b27c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4vf_8f4b27c captures value = let saved : Mpl.Object = value in tail pe_bind (pe_map ((_preemit28).Call_1(captures[1])) captures[0]) (Mpl.Run.Function.closure $$4vg_8f4b33c35 saved 2)
 $$4ui_8f440ac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4ui_8f440ac pieces schema = if MplPrelude.values.==(schema, 40) != null then tail emitPiecewiseXMLClassic pieces else tail emitPiecewiseXMLPrime pieces
+$$4ug_8f46524 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4ug_8f46524 captures format = if MplPrelude.values.==(format, 40) != null then tail emitTagged "ml:bounds" null (emitExprSeq EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(captures[0], new Mpl.Run.Cons(captures[1], null)))) else tail eTwo (emitTagged "ml:lowerBound" null (emitExpr EfiSymbolicsLexer.XML.singleton captures[0])) (emitTaggedBreaking "ml:upperBound" null (emitExpr EfiSymbolicsLexer.XML.singleton captures[1]))
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
