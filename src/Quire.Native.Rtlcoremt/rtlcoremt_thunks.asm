@@ -3,14 +3,14 @@
 ; (48 FF 25 disp32); db 48h reproduces that encoding, which no C or C++ source gives (D10/D20 native rule).
 
 EXTERN mem_hook_B3B0:PROC
+EXTERN mem_helper_24700:PROC
+EXTERN mem_helper_69E0:PROC
+EXTERN mem_helper_42B90:PROC
+EXTERN mem_helper_1790:PROC
+EXTERN mem_hook_counter:DWORD
+EXTERN mem_hook_status:DWORD
 
 
-EXTERN mem_target_001B40:PROC
-EXTERN mem_target_001B90:PROC
-EXTERN mem_target_001BF0:PROC
-EXTERN mem_target_001C40:PROC
-EXTERN mem_target_001C90:PROC
-EXTERN mem_target_001CF0:PROC
 
 .code
 ; Hooked allocator wrappers use the original call followed by an indirect tail jump (D10/D20).
@@ -158,6 +158,171 @@ mem_target_02A5C0 PROC FRAME
 mem_target_02A5C0 ENDP
 
 ; Hooked allocator forwarding wrappers preserve the original argument register.
+; Memory initialization wrappers preserve their arguments before tail-jumping through the allocator slot.
+PUBLIC mem_target_001B40
+mem_target_001B40 PROC FRAME
+    DB 40h
+    push rbx
+    .pushreg rbx
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rcx
+    lea rcx, mem_hook_counter
+    call mem_helper_24700
+    cmp eax, 1
+    jne mem_target_001B40_ready
+    mov DWORD PTR [mem_hook_status], 0A2h
+    call mem_helper_69E0
+    mov DWORD PTR [mem_hook_status], eax
+mem_target_001B40_ready:
+    lea rcx, mem_helper_1790
+    call mem_helper_42B90
+    mov rcx, rbx
+    add rsp, 20h
+    pop rbx
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_target_001B40 ENDP
+
+PUBLIC mem_target_001B90
+mem_target_001B90 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rdi, rcx
+    mov rbx, rdx
+    lea rcx, mem_hook_counter
+    call mem_helper_24700
+    cmp eax, 1
+    jne mem_target_001B90_ready
+    mov DWORD PTR [mem_hook_status], 0A2h
+    call mem_helper_69E0
+    mov DWORD PTR [mem_hook_status], eax
+mem_target_001B90_ready:
+    lea rcx, mem_helper_1790
+    call mem_helper_42B90
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D028]
+mem_target_001B90 ENDP
+
+PUBLIC mem_target_001BF0
+mem_target_001BF0 PROC FRAME
+    DB 40h
+    push rbx
+    .pushreg rbx
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rcx
+    lea rcx, mem_hook_counter
+    call mem_helper_24700
+    cmp eax, 1
+    jne mem_target_001BF0_ready
+    mov DWORD PTR [mem_hook_status], 0A2h
+    call mem_helper_69E0
+    mov DWORD PTR [mem_hook_status], eax
+mem_target_001BF0_ready:
+    lea rcx, mem_helper_1790
+    call mem_helper_42B90
+    mov rcx, rbx
+    add rsp, 20h
+    pop rbx
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_target_001BF0 ENDP
+
+PUBLIC mem_target_001C40
+mem_target_001C40 PROC FRAME
+    DB 40h
+    push rbx
+    .pushreg rbx
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rcx
+    lea rcx, mem_hook_counter
+    call mem_helper_24700
+    cmp eax, 1
+    jne mem_target_001C40_ready
+    mov DWORD PTR [mem_hook_status], 0A2h
+    call mem_helper_69E0
+    mov DWORD PTR [mem_hook_status], eax
+mem_target_001C40_ready:
+    lea rcx, mem_helper_1790
+    call mem_helper_42B90
+    mov rcx, rbx
+    add rsp, 20h
+    pop rbx
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D008]
+mem_target_001C40 ENDP
+
+PUBLIC mem_target_001C90
+mem_target_001C90 PROC FRAME
+    mov QWORD PTR [rsp+8], rbx
+    .savereg rbx, 8h
+    push rdi
+    .pushreg rdi
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rdi, rcx
+    mov rbx, rdx
+    lea rcx, mem_hook_counter
+    call mem_helper_24700
+    cmp eax, 1
+    jne mem_target_001C90_ready
+    mov DWORD PTR [mem_hook_status], 0A2h
+    call mem_helper_69E0
+    mov DWORD PTR [mem_hook_status], eax
+mem_target_001C90_ready:
+    lea rcx, mem_helper_1790
+    call mem_helper_42B90
+    mov rdx, rbx
+    mov rcx, rdi
+    mov rbx, QWORD PTR [rsp+30h]
+    add rsp, 20h
+    pop rdi
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D010]
+mem_target_001C90 ENDP
+
+PUBLIC mem_target_001CF0
+mem_target_001CF0 PROC FRAME
+    DB 40h
+    push rbx
+    .pushreg rbx
+    sub rsp, 20h
+    .allocstack 20h
+    .endprolog
+    mov rbx, rcx
+    lea rcx, mem_hook_counter
+    call mem_helper_24700
+    cmp eax, 1
+    jne mem_target_001CF0_ready
+    mov DWORD PTR [mem_hook_status], 0A2h
+    call mem_helper_69E0
+    mov DWORD PTR [mem_hook_status], eax
+mem_target_001CF0_ready:
+    lea rcx, mem_helper_1790
+    call mem_helper_42B90
+    mov rcx, rbx
+    add rsp, 20h
+    pop rbx
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D018]
+mem_target_001CF0 ENDP
+
 PUBLIC mem_target_01AD70
 mem_target_01AD70 PROC FRAME
     DB 40h

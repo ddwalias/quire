@@ -2274,28 +2274,22 @@
         "size": 8
       },
       "mem_target_001B40": {
-        "rva": "0x1b40",
-        "parked": true
+        "rva": "0x1b40"
       },
       "mem_target_001B90": {
-        "rva": "0x1b90",
-        "parked": true
+        "rva": "0x1b90"
       },
       "mem_target_001BF0": {
-        "rva": "0x1bf0",
-        "parked": true
+        "rva": "0x1bf0"
       },
       "mem_target_001C40": {
-        "rva": "0x1c40",
-        "parked": true
+        "rva": "0x1c40"
       },
       "mem_target_001C90": {
-        "rva": "0x1c90",
-        "parked": true
+        "rva": "0x1c90"
       },
       "mem_target_001CF0": {
-        "rva": "0x1cf0",
-        "parked": true
+        "rva": "0x1cf0"
       },
       "mem_target_01AF70": {
         "rva": "0x1af70"

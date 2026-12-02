@@ -71,16 +71,6 @@ int btkGetMemPageSize(void)
     return mem_page_size;
 }
 
-// These original hook callers remain parked until the shared memory subsystem is reproduced.
-
-// Allocator root bodies and remaining hook callers stay parked until their shared helpers are reproduced.
-void mem_target_001B40(void) {}
-void mem_target_001B90(void) {}
-void mem_target_001BF0(void) {}
-void mem_target_001C40(void) {}
-void mem_target_001C90(void) {}
-void mem_target_001CF0(void) {}
-
 #pragma section(".data$memhook", read, write)
 __declspec(allocate(".data$memhook")) long mem_hook_counter;
 __declspec(allocate(".data$memhook")) int mem_hook_status = 0x21;
