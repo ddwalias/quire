@@ -3724,19 +3724,16 @@ static void EmitValue(MplExpr expression,
                 il.Emit(OpCodes.Stloc, just);
                 var field = justType.GetField("Field1", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
                     ?? throw new MissingFieldException(justType.FullName, "Field1");
-                il.Emit(OpCodes.Ldloc, just);
-                il.Emit(OpCodes.Ldfld, field);
                 if (pattern.WhenJust is MplVariable { Name: var returnedName } && returnedName == pattern.Name)
                 {
-                    // Returning the constructor field directly is the Mpl case-pattern lowering.
+                    il.Emit(OpCodes.Ldloc, just);
+                    il.Emit(OpCodes.Ldfld, field);
                 }
                 else
                 {
-                    var value = il.DeclareLocal(typeof(object));
-                    il.Emit(OpCodes.Stloc, value);
-                    locals[pattern.Name] = value;
+                    MplCompilerContext.FieldAliases[pattern.Name] = (just, field);
                     EmitValue(pattern.WhenJust, il, locals, arguments, methods, typeAliases, install);
-                    locals.Remove(pattern.Name);
+                    MplCompilerContext.FieldAliases.Remove(pattern.Name);
                 }
                 il.Emit(OpCodes.Br, end);
                 il.MarkLabel(nothingLabel);
