@@ -72,7 +72,7 @@ private string _displayFilePath;
 
 private bool _isSolveBlockLabelVisible;
 
-private global::System.Windows.Markup.XmlLanguage _currentProofingLanguage;
+private global::System.Windows.Markup.XmlLanguage _currentProofingLanguage = XmlLanguageHelper.FallbackXmlLanguage;
 
 private global::Quire.Controls.Worksheet.DisposeStatus _disposeStatus;
 
@@ -92,9 +92,7 @@ private static global::Quire.Controls.Worksheet.IControlFactory _controlCreator;
 
 private static global::Quire.Services.IMouseFacade _mouseFacadeService;
 
-private int _startingPageNumber;
-
-public WorksheetViewModel(global::Quire.Controls.Worksheet.IWorksheetModel model, global::Quire.Controls.Core.IRestrictedAreaAlignmentGrid grid, global::Quire.Controls.Worksheet.IWorksheetContent content, global::Quire.Controls.Worksheet.IWorksheetPageManager pageManager, global::Quire.Controls.Worksheet.IWorksheetPasteHandler pasteHandler) { }
+private int _startingPageNumber = 1;
 
 public bool UNITTEST_CanCreateControlOfType<T>()
     {
@@ -184,7 +182,41 @@ internal static global::Quire.Services.IMouseFacade MouseFacadeService
         }
     }
 
-static WorksheetViewModel() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+static WorksheetViewModel()
+{
+    _whiteboardExclusionMap = new Dictionary<Type, IEnumerable<Type>>
+    {
+        { typeof(IWorksheetContent), new Type[1] { typeof(ITemplatedTextBox) } },
+        {
+            typeof(IHeaderFooterControl), new Type[8]
+            {
+                typeof(IPlotControl), typeof(IPlotControl<XyzEquation>), typeof(IParagraphControl), typeof(IIncludeWorksheetControl),
+                typeof(IWorksheetPageBreak), typeof(ISolveBlockControl), typeof(ICollapsibleAreaControl), typeof(IChartComponentControl)
+            }
+        },
+        {
+            typeof(IAggregateMathboardControl), new Type[5]
+            {
+                typeof(IParagraphControl), typeof(IWorksheetPageBreak), typeof(IAggregateMathboardControl), typeof(ITemplatedTextBox),
+                typeof(ICollapsibleAreaControl)
+            }
+        },
+        {
+            typeof(IOleBaseComponentControl), new Type[7]
+            {
+                typeof(IPlotControl), typeof(IPlotControl<XyzEquation>), typeof(ISpecTableControl), typeof(IIncludeWorksheetControl),
+                typeof(IImageControl), typeof(IRichTextBase), typeof(IOleObjectControl)
+            }
+        },
+        { typeof(ICollapsibleAreaControl), new Type[3] { typeof(IWorksheetPageBreak), typeof(ITemplatedTextBox), typeof(ICollapsibleAreaControl) } }
+    };
+    _operatorExclusionMap = new Dictionary<Type, IEnumerable<string>>
+    {
+        { typeof(ISolveBlockControl), new string[1] { "GLOBAL_DEFINITION" } }
+    };
+    _gridRestrictionTypes = new Type[1] { typeof(ICollapsibleAreaControl) };
+    DebugTools.DevAssert(_gridRestrictionTypes.All((Type type) => typeof(IPageWideSizable).IsAssignableFrom(type)), null);
+}
 
 public global::Quire.Controls.Worksheet.IWorksheetPage ActivePage
     {
@@ -305,7 +337,24 @@ private global::Quire.Calculation.Core.EngineError CurrentError
 
 private EngineError CurrentErrorChain { get; set; }
 
-public WorksheetViewModel(global::Quire.Controls.Worksheet.IWorksheetModel model, global::System.Windows.ResourceDictionary resourceDictionary, global::Quire.Controls.Core.ITextStylesManager textStylesManager) { }
+
+
+public WorksheetViewModel(global::Quire.Controls.Worksheet.IWorksheetModel model, global::System.Windows.ResourceDictionary resourceDictionary, global::Quire.Controls.Core.ITextStylesManager textStylesManager)
+{
+    _worksheetMouseDownHandler = new WorksheetMouseDownHandler(this);
+    _model = model;
+    _textStylesManager = textStylesManager;
+    textStylesManager.TextStyleChangedHandler.StyleChanged += TextStyleChanged;
+    _pasteHandler = new WorksheetPasteHandler(resourceDictionary, textStylesManager.TextStyleChangedHandler);
+    textStylesManager.StyleCollectionChanged += OnStyleCollectionChanged;
+    _worksheetGrid = new RestrictedAreaAlignmentGrid();
+    _pageManager = new WorksheetPageManager();
+    _worksheetGrid.GridCellSize = PageLayout.GridCellSize;
+    WorksheetContent = new WorksheetControlContent(_model, _worksheetGrid, _pageManager.GetCustomSplitItemRenderSize);
+    _pageManager.Pagebreaks = PageBreaks;
+    Initialize();
+    Resources = resourceDictionary;
+}
 
 public int DisplayMessageId(worksheetMessageIdType messageId)
     {
@@ -930,7 +979,7 @@ public void TraverseWhiteboardItems(IEnumerable<IWhiteboardItem> wbiCollection, 
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Closure ordinal 205 and all three lambda bodies now match; the main body still differs at entry 17 because Mathcad loads display-class local 0 before PageLayout, where Roslyn loads this. The struct assignment expression adds two extra instructions.")]
+    [global::Quire.Mirror.MirrorBlocked("The main body and lambda bodies match, but Roslyn emits closure ordinal 204 where Mathcad expects 205. The method is already in metadata order; the remaining difference comes from the surrounding partial-type member order.")]
     public bool CanDeleteVerticalSpace(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void DeleteActiveItem()
@@ -1045,7 +1094,7 @@ private global::Quire.Controls.Worksheet.WorksheetDragger _worksheetDragHandler;
 
 private global::System.Windows.ResourceDictionary Resources;
 
-private readonly global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Collections.Generic.IList<global::Quire.Controls.Core.Whiteboard.WhiteboardItemSizeChangedEventHandler>> _itemSizeChangedHandlerMap;
+private readonly global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Collections.Generic.IList<global::Quire.Controls.Core.Whiteboard.WhiteboardItemSizeChangedEventHandler>> _itemSizeChangedHandlerMap = new Dictionary<IWhiteboardItem, IList<WhiteboardItemSizeChangedEventHandler>>();
 
 public bool DisplayGrid
     {
@@ -1436,9 +1485,9 @@ public StaticMathFormat ContentMathFormat
         }
     }
 
-public event global::System.Action CurrentElementChanged;
+public event global::System.Action CurrentElementChanged = () => { };
 
-private string _textCache;
+private string _textCache = string.Empty;
 
 public global::Quire.Controls.Worksheet.IWorksheetPageManager PageManager => _pageManager;
 
@@ -3198,7 +3247,7 @@ private bool CanPaste()
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal 476 matches; the deserialization provider local is stored in slot 3 where Mathcad stores slot 2 (first difference at entry 31); tried the logger type, and declaring the provider before the early null check")]
+    [global::Quire.Mirror.MirrorBlocked("Closure ordinal 476 matches. After hoisting the captured locals and naming the provider and disposable explicitly, Roslyn still places them in slots 8/9 instead of Mathcad slots 2/3 and emits different using and pattern branches.")]
     private void Paste() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private bool CanDeleteActiveItem()
@@ -4069,7 +4118,7 @@ private void ChangePageLayoutAndGridAreaIfNeeded(global::Quire.Controls.Core.IWh
         ItemManager.ExecuteOnUnload(item, () => InsertionPoint = insertionPoint);
     }
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn caches captured handler delegates and changes the captured-field accesses; Mathcad constructs these delegates per invocation")]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad creates each Each callback delegate in DisplayClass532_1 per invocation; Roslyn emits a cached <>9__6 field with a null-check/store sequence and different local slots in b__5. The b__532_2 lambda also lacks Mathcad's NullableContextAttribute.")]
 private void SetupDefaultPageLayout() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void SetupCommandBindings()
