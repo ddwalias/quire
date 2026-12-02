@@ -63,8 +63,33 @@
 - Tried the ordinary null-terminated copy loop for `btk_u32scpy` (36 vs 35 bytes), then a precheck-and-terminator form (42 vs 35); a short permutation run did not match. Tried simple length and counted-fill implementations for `btk_u32sclen` (33 vs 73) and `btk_u32mset` (29 vs 80); their larger original extents indicate additional behavior and both candidates were removed.
 - A simple count-copy loop for `btk_u32mcpy` was 37 vs 13 bytes; changing to `memcpy(destination, source, count * sizeof(*destination))` matched. The analogous `memmove` form matched `btk_u32mmove`. A `memcmp` form for `btk_u32mcmp` was 13 vs 44 bytes and was removed.
 - Reversing the `btk_u32spcpy` address expression did not affect the SIB encoding, but a volatile source load changed it to the original byte sequence and made the export exact. A fresh idiomatic difference-return loop for `btk_u32scmp` was 30 vs 39 bytes; prior loop permutations remain parked.
+- Another `btk_u32scpy` loop shape measured 39 vs 35 bytes; `btk_u32scmp` with the null check before the equality test measured 46 vs 39. Both source trials were removed after comparison.
+- `btk_u32scat`'s conventional two-loop form measured 56 vs 66 bytes; 9 permutation attempts did not find an exact source shape, so it remains parked.
+- `btk_u32sncat`'s bounded append and terminator form measured 62 vs 77 bytes; 22 permutation attempts made no progress and the candidate was removed.
+- `btk_u32spncpy` as a bounded copy returning the end pointer measured 42 vs 68 bytes; it was removed pending the original's additional behavior.
+- `btk_u32mset` factor-four unrolling was 117 vs 80 bytes; factor two was 61 bytes and 513 permutation attempts reached 64 without a match, so it remains parked.
+- An `_stosd` form for `btk_u32mset` measured 27 bytes; an SSE2 repeated-fill loop measured 77 bytes and 505 permutation attempts reached 64 bytes with no match.
+- Simple `u16` search, string compare, and bounded compare loops were 27 vs 169, 60 vs 102, and 55 vs 127 bytes; they were removed pending the original helpers' additional behavior.
+- The vectorized `u32mset` shape measured 77 vs 80 bytes before permutation; a 505-attempt search did not match. A default `btkLLSCVar` constructor measured 17 vs 130 bytes, so the extra state initialization remains parked.
+- A while-loop/early-return `btk_u32schr` variant measured 36 vs 35 bytes; a short permutation run did not improve it.
+- A load-then-advance `btk_u32sncmp` loop measured 40 vs 48 bytes; it was removed after comparison.
+- A backward suffix-compare form of `btk_u32sEndsWith` measured 83 vs 136 bytes; it was removed alongside the earlier forward length/compare form.
+- Another `btk_u32sncmp` form that advances both pointers after loading measured 40 vs 48 bytes; a fresh early-return `btk_u32schr` loop measured 36 vs 35 and its short permutation run did not improve it.
+- Empty `btkNonCopyable` default/copy constructors were 4 vs 104 bytes each; they remain parked because the original extents include additional shared constructor behavior.
 - Release report after rebasing to current main: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 1,109 checked with 524/1,031 exact in `rtlcoremt` and 11/117 in `utfstrmt`.
 - Tried `btk_u32mcmp` as a `memcmp` wrapper (13 vs 44 bytes), then as a bounded unsigned comparator and a bounded difference-return comparator (28 vs 44); no form matched, so it remains parked.
+
+## Continuation attempts after Orca restart
+
+- Confirmed the prior exact batches are in `main`: `rtlcoremt` 524/1,031 and `utfstrmt` 11/117. The latest clean native gate passed with 1,111 checked exports. No additional export matched in this continuation.
+- `btk_u16mchr` loop (27 vs 121 bytes), `btk_u32clen` loop (33 vs 78), `btk_u16sclen` loop (33 vs 112), and `btk_u16srchr` loop (42 vs 146) were removed; original extents include behavior not represented by these ordinary scans.
+- `btk_u16sEndsWith` backward comparison measured 85 vs 81 bytes; the forward length/compare form measured 112 and its bool-return form 109. Both remain parked.
+- `btk_u32scpy` do/while assignment form measured 40 vs 35 bytes; a short permutation run made no exact match. It remains parked with prior loop shapes.
+- Empty `btkUnicodeDisable` measured 3 vs 35 bytes. A `GetCurrentThreadId` wrapper for `btkThrGetThreadID` was 7 vs 133 bytes, a `fgetc` wrapper for `btk_fgetc` was 7 vs 47, and a global-load guess for `btkGetTotalNumOfCPUThreads` was 7 vs 192; all were removed as the original APIs do more work.
+- `btk_u8sEndsWith` backward comparison measured 82 vs 79 bytes. The 45-attempt permutation run improved it to 81 bytes; splitting the backward null check did not match, and a bool-return form began with `push` where the original begins with `sub rsp`. It remains parked.
+- Rechecked `btk_u32scmp` with three-way unsigned ordering (62 bytes) and explicit less/greater branches (46 vs 39); neither matched. A `btk_u32schr` early-return loop without a null-pointer guard was only 24 vs 35 bytes. A load/advance `btk_u32sncmp` loop was 40 vs 48. All were removed; the prior signedness, branch-order, and scheduling parks remain.
+- Tried `btk_get_scale_31`/`63` as `1ULL << 31`/`63` constant getters; original extents were 1,018 and 2,217 bytes, so the guesses were removed.
+- Rebased to current `origin/main` after unrelated main updates; counts remain `rtlcoremt` 524/1,031 and `utfstrmt` 11/117.
 - Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 1,097 checked. Remaining exactness parks and the memory-lane ownership above are unchanged.
 
 ## Requests for the maintainer
