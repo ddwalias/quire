@@ -11,7 +11,7 @@
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
 | `Quire.Native.Rtlcoremt` | 1,031 | 524 | 507 |
-| `Quire.Native.Utfstrmt` | 117 | 10 | 107 |
+| `Quire.Native.Utfstrmt` | 117 | 11 | 106 |
 
 ## MASM (approved by coordinator)
 
@@ -21,7 +21,7 @@
 
 `rtlcoremt`: constants and platform queries; barriers (`btkMb*`); atomics (`btkAo*` except And/Or/Xor); memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy-assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
 
-`utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, and `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four).
+`utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four), and `btk_u32spcpy` (volatile source load preserves the required SIB encoding).
 
 ## Parked (not in the `.def`, reason recorded)
 
@@ -32,7 +32,7 @@
 - `rtlcoremt` `btkCondVariable`/`btkSRWLock`/`btkThrMutex`/`btkTlsKey` `IsInitialized` (5): the original is 9 bytes; the candidate is 7 bytes, and a bitfield variant also failed.
 - `rtlcoremt` string-constant getters (`btkGetEnvLibPathName[W]`, `btkGetExeExt[W]`, `btkGetLibExt[W]`, `btkGetLibPrefix[W]`, `btkGetProMachine[W]`, `btkGetEnvPathName[W]`, `btkStdMemAPI`, `btkSysMemAPI`): they return addresses of string and table data, which needs data entries.
 - `rtlcoremt` `btkRefCountable::Retain` and `btkLibCtx::Retain`: `add` plus `jmp` into internal code. Likely parked.
-- `utfstrmt`: `btk_u32scpy` (47 bytes against 35), `btk_u32scmp`, `btk_u32mcmp`, `btk_u32spcpy`, `btk_u32schr` (index-based loops; not reproduced after two shapes each). `btk_u32sclen`, `btk_u32mset` and the `btkStrUtf*` conversion family are not started. The conversion family needs the `btkStr*` allocator, which is parked above.
+- `utfstrmt`: `btk_u32scpy` (47 bytes against 35), `btk_u32scmp`, `btk_u32mcmp`, `btk_u32schr` (index-based loops; not reproduced after two shapes each). `btk_u32sclen` and `btk_u32mset` remain parked after simple forms failed. The `btkStrUtf*` conversion family needs `btkStrReAlloc`/`btkStrFree`/`btkStrCopy`, which are parked above.
 
 ## Not done
 
@@ -62,7 +62,9 @@
 - Tried the remaining SPSC `ListT` constructor/destructor as three-pointer initialization and an empty body; their candidates were 17 vs 70 and 3 vs 168 bytes, respectively, so they remain parked pending the list's allocation/cleanup behavior.
 - Tried the ordinary null-terminated copy loop for `btk_u32scpy` (36 vs 35 bytes), then a precheck-and-terminator form (42 vs 35); a short permutation run did not match. Tried simple length and counted-fill implementations for `btk_u32sclen` (33 vs 73) and `btk_u32mset` (29 vs 80); their larger original extents indicate additional behavior and both candidates were removed.
 - A simple count-copy loop for `btk_u32mcpy` was 37 vs 13 bytes; changing to `memcpy(destination, source, count * sizeof(*destination))` matched. The analogous `memmove` form matched `btk_u32mmove`. A `memcmp` form for `btk_u32mcmp` was 13 vs 44 bytes and was removed.
-- Release report after rebasing to current main: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 1,108 checked. Counts are 524/1,031 exact in `rtlcoremt` and 10/117 in `utfstrmt` before this batch is landed.
+- Reversing the `btk_u32spcpy` address expression did not affect the SIB encoding, but a volatile source load changed it to the original byte sequence and made the export exact. A fresh idiomatic difference-return loop for `btk_u32scmp` was 30 vs 39 bytes; prior loop permutations remain parked.
+- Release report after rebasing to current main: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 1,109 checked with 524/1,031 exact in `rtlcoremt` and 11/117 in `utfstrmt`.
+- Tried `btk_u32mcmp` as a `memcmp` wrapper (13 vs 44 bytes), then as a bounded unsigned comparator and a bounded difference-return comparator (28 vs 44); no form matched, so it remains parked.
 - Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed, 1,097 checked. Remaining exactness parks and the memory-lane ownership above are unchanged.
 
 ## Requests for the maintainer

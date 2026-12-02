@@ -106,4 +106,20 @@ unsigned int* btk_u32mmove(unsigned int* destination, unsigned int const* source
     return static_cast<unsigned int*>(memmove(destination, source, count * sizeof(*destination)));
 }
 
+unsigned int* btk_u32spcpy(unsigned int* destination, unsigned int const* source)
+{
+    unsigned int current = *source;
+    *destination = current;
+    if (current != 0) {
+        __int64 const sourceOffset = reinterpret_cast<__int64>(source) - reinterpret_cast<__int64>(destination);
+        do {
+            ++destination;
+            // Volatile keeps the original base/index encoding for the overlapping source and destination addresses.
+            current = *reinterpret_cast<volatile unsigned int const*>(reinterpret_cast<__int64>(destination) + sourceOffset);
+            *destination = current;
+        } while (current != 0);
+    }
+    return destination;
+}
+
 }
