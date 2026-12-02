@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T07:31:21+00:00",
-  "revision": "8b83d0be978fa0c724779be69ed84e4aa6654311",
+  "generated_at": "2026-12-02T08:35:38+00:00",
+  "revision": "5f80b9ebcbd097f97a814d5dee93fe99f1e61425",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -6054,10 +6054,13 @@
         ]
       },
       "language": "CppCli",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.Efiutl",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.Mpl",
+        "Quire.MplModule"
+      ],
       "dependencies": [
         "Quire.Mpl",
         "Quire.MplModule",
@@ -6072,8 +6075,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 0,
-      "status": "unconfirmed",
+      "stub_bodies": 218,
+      "status": "incomplete",
       "audit": null,
       "dependents": [
         "Quire.EfibesselImpl",
@@ -11572,7 +11575,7 @@
         "abstract": 574
       },
       "scope": "active / mixed",
-      "stub_bodies": 127,
+      "stub_bodies": 125,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -14380,7 +14383,6 @@
         "efispecial_",
         "efistatistics_",
         "efisymbolics_",
-        "efiutl",
         "efiwavelets_"
       ]
     },
