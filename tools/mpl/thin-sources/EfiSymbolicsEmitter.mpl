@@ -696,6 +696,12 @@ $$4t2_8ef2e6c :: Mpl.Object->Mpl.Object;
 $$4t2_8ef2e6c value = value
 $$4t9_8ef062c :: Mpl.Object->Mpl.Object;
 $$4t9_8ef062c ignored = tail eempty null
+$$4u9_8ef86fc :: Mpl.Object->Mpl.Object;
+$$4u9_8ef86fc ignored = tail emitString "}"
+$$4uo_8f478bc :: Mpl.Object->Mpl.Object;
+$$4uo_8f478bc ignored = tail emitString EfiSymbolicsLexer.values.lexer_labeled_id_suffix
+$$4ud_8efc38c :: Mpl.Object->Mpl.Object;
+$$4ud_8efc38c expression = tail emitExpr EfiSymbolicsLexer.RL.singleton expression
 $iparens_l_any_89324ac :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
 $iparens_l_any_89324ac ignored_left ignored_right result = result
 $iparens_r_any_893261c :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
