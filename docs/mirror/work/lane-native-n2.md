@@ -47,9 +47,11 @@ Batch 19, landed as `55d983eb5`: 25 `btkXArrayBase::GetSize` template specializa
 
 Batch 20, landed as `8aad95d85`: nine `btkMapBase::GetSize` template specializations (9 exports). The native gate checked all 259 exports with no failures or unverified targets.
 
-Batch 21 prepared: `btkQueueBase::Size`, `btkStackBase::Size`, and `btkQueueImpl::_GetSize` (3 exports). Their Release bytes match exactly; direct comparison reports 262/262 exports exact.
+Batch 21, landed as `f32661705`: `btkQueueBase::Size`, `btkStackBase::Size`, and `btkQueueImpl::_GetSize` (3 exports). The native gate checked all 262 exports with no failures or unverified targets.
+
+Batch 22 prepared: nine `IsEmpty` specializations across map, queue, stack, and XArray templates. Their Release bytes match exactly; direct comparison reports 271/271 exports exact.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,372 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,363 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

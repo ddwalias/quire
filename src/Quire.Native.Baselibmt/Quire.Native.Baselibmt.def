@@ -1,4 +1,13 @@
 EXPORTS
+    ?IsEmpty@?$btkMapBase@PEBDPEAVMapPropField@btkPropertyMap@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBA_NXZ @4478
+    ?IsEmpty@?$btkQueueBase@PEAUbtkLogArea@@VbtkQueueImpl@@VbtkQueueIterImpl@@@@QEBA_NXZ @4479
+    ?IsEmpty@?$btkQueueBase@PEAXVbtkQueueImpl@@VbtkQueueIterImpl@@@@QEBA_NXZ @4480
+    ?IsEmpty@?$btkStackBase@PEAVbtkLogger@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBA_NXZ @4481
+    ?IsEmpty@?$btkStackBase@PEAXVbtkXArrayImpl@@VbtkIterImpl@@@@QEBA_NXZ @4482
+    ?IsEmpty@?$btkXArrayBase@PEAUbtkLogArea@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBA_NXZ @4483
+    ?IsEmpty@?$btkXArrayBase@PEAVbtkEvent@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBA_NXZ @4484
+    ?IsEmpty@?$btkXArrayBase@PEAVbtkNetAsyncRequest@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBA_NXZ @4485
+    ?IsEmpty@?$btkXArrayBase@ULogOpT@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBA_NXZ @4486
     ?Size@?$btkQueueBase@PEAXVbtkQueueImpl@@VbtkQueueIterImpl@@@@QEBAIXZ @5680
     ?Size@?$btkStackBase@PEAXVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @5681
     ?_GetSize@btkQueueImpl@@IEBAIXZ @6194

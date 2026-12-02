@@ -250,6 +250,7 @@ class btkMapBase {
 public:
     btkPair<Key, Value>* GetDataPtr() const;
     unsigned int GetSize() const;
+    bool IsEmpty() const;
 private:
     char reserved[8];
     btkPair<Key, Value>* data;
@@ -264,6 +265,7 @@ class btkXArrayBase {
 public:
     T* GetDataPtr() const;
     unsigned int GetSize() const;
+    bool IsEmpty() const;
 private:
     char reserved[8];
     T* data;
@@ -274,6 +276,7 @@ private:
 class btkAlwaysEvent;
 class btkAppEvent;
 class btkMOEvent;
+class btkNetAsyncRequest;
 class btkSelectEvent;
 class btkWaitpidEvent;
 
@@ -916,6 +919,8 @@ template<class T, class ArrayImpl, class IterImpl>
 T* btkXArrayBase<T, ArrayImpl, IterImpl>::GetDataPtr() const { return data; }
 template<class T, class ArrayImpl, class IterImpl>
 unsigned int btkXArrayBase<T, ArrayImpl, IterImpl>::GetSize() const { return size; }
+template<class T, class ArrayImpl, class IterImpl>
+bool btkXArrayBase<T, ArrayImpl, IterImpl>::IsEmpty() const { return size == 0; }
 
 template class btkXArrayBase<char, btkXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<int, btkXArrayImpl, btkIterImpl>;
@@ -944,6 +949,7 @@ template class btkXArrayBase<btkNMSServiceInfo, btkClassXArrayImpl, btkIterImpl>
 template class btkXArrayBase<ftpEntry, btkClassXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<btkString, btkClassXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<btkMOEvent*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkNetAsyncRequest*, btkXArrayImpl, btkIterImpl>;
 
 template<class Key, class Value, class ArrayImpl, class IterImpl>
 btkPair<Key, Value>* btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetDataPtr() const {
@@ -951,6 +957,8 @@ btkPair<Key, Value>* btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetDataPtr() c
 }
 template<class Key, class Value, class ArrayImpl, class IterImpl>
 unsigned int btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetSize() const { return size; }
+template<class Key, class Value, class ArrayImpl, class IterImpl>
+bool btkMapBase<Key, Value, ArrayImpl, IterImpl>::IsEmpty() const { return size == 0; }
 
 template class btkMapBase<char const*, btkPropertyMap::MapPropField*, btkXArrayImpl, btkMapIterImpl>;
 template class btkMapBase<int, btkDatagramSocket*, btkXArrayImpl, btkMapIterImpl>;
@@ -966,6 +974,7 @@ template<class T, class QueueImpl, class IterImpl>
 class btkQueueBase {
 public:
     unsigned int Size() const;
+    bool IsEmpty() const;
 private:
     char reserved[36];
     unsigned int size;
@@ -975,6 +984,7 @@ template<class T, class ArrayImpl, class IterImpl>
 class btkStackBase {
 public:
     unsigned int Size() const;
+    bool IsEmpty() const;
 private:
     char reserved[20];
     unsigned int size;
@@ -982,8 +992,12 @@ private:
 
 template<class T, class QueueImpl, class IterImpl>
 unsigned int btkQueueBase<T, QueueImpl, IterImpl>::Size() const { return size; }
+template<class T, class QueueImpl, class IterImpl>
+bool btkQueueBase<T, QueueImpl, IterImpl>::IsEmpty() const { return size == 0; }
 template<class T, class ArrayImpl, class IterImpl>
 unsigned int btkStackBase<T, ArrayImpl, IterImpl>::Size() const { return size; }
+template<class T, class ArrayImpl, class IterImpl>
+bool btkStackBase<T, ArrayImpl, IterImpl>::IsEmpty() const { return size == 0; }
 
 template class btkQueueBase<void*, btkQueueImpl, btkQueueIterImpl>;
 template class btkQueueBase<btkLogArea*, btkQueueImpl, btkQueueIterImpl>;
