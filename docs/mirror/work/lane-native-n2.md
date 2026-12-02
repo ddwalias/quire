@@ -71,9 +71,11 @@ Batch 31, landed as `7e466db27`: 11 DNS buffer/header, string buffer null, and r
 
 Batch 32, landed as `5fc034149`: eight identity-returning event, file-entry, and network-event getters. The native gate checked all 318 exports with no failures or unverified targets.
 
-Batch 33 prepared: seven `btkIOSerializer::SizeOf` and seven `btkStreamBase::SizeOf` forwarding overloads (14 exports). Their Release bytes match exactly; direct comparison reports 332/332 exports exact.
+Batch 33, landed as `b3ab92eac`: seven `btkIOSerializer::SizeOf` and seven `btkStreamBase::SizeOf` forwarding overloads (14 exports). The native gate checked all 332 exports with no failures or unverified targets.
+
+Batch 34 prepared: `xfakebuf::GetBufSize` (1 export). Its Release bytes match exactly; direct comparison reports 333/333 exports exact.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,302 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,301 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

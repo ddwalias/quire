@@ -992,6 +992,7 @@ protected:
 
 class xfakebuf {
 protected:
+    virtual unsigned __int64 GetBufSize();
     virtual bool IsITimeout();
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
@@ -1517,6 +1518,7 @@ btkBaseEvent* xbrowserstreambuf::GetOutputEvent() { return nullptr; }
 std::basic_streambuf<char>* xbrowserstreambuf::OnGetTryOBuf() { return nullptr; }
 
 btkBaseEvent* xfakebuf::GetOutputEvent() { return nullptr; }
+unsigned __int64 xfakebuf::GetBufSize() { return 1; }
 std::basic_streambuf<char>* xfakebuf::OnGetTryOBuf() { return nullptr; }
 bool xfakebuf::IsITimeout() { return false; }
 bool xstreambuf::IsITimeout() { return false; }

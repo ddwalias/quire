@@ -1,4 +1,5 @@
 EXPORTS
+    ?GetBufSize@xfakebuf@@MEAA_KXZ @3849
     ?SizeOf@btkIOSerializer@@QEAA_KC@Z @5685
     ?SizeOf@btkIOSerializer@@QEAA_KD@Z @5686
     ?SizeOf@btkIOSerializer@@QEAA_KF@Z @5687
