@@ -1072,8 +1072,16 @@ extern "C" int btkcIStreamGetPort(void* stream) {
     return *reinterpret_cast<int*>(static_cast<char*>(stream) + 8);
 }
 
+extern "C" char const* btkcIStreamGetHost(void* stream) {
+    return *static_cast<char const**>(stream);
+}
+
 extern "C" int btkcOStreamGetPort(void* stream) {
     return *reinterpret_cast<int*>(static_cast<char*>(stream) + 8);
+}
+
+extern "C" char const* btkcOStreamGetHost(void* stream) {
+    return *static_cast<char const**>(stream);
 }
 
 extern "C" int nmsRecArrCount(void* records) {

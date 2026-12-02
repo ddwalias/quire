@@ -1,4 +1,6 @@
 EXPORTS
+    btkcIStreamGetHost @7314
+    btkcOStreamGetHost @7321
     ?GetPeerHost@btkcStream@@QEAAPEBDXZ @4144
     ?GetSearchPath@btkSearchPath@@QEAAPEADXZ @4191
     ?GetCode@btkErrorInfo@@QEBA?AW4BtkErrorT@@XZ @3866
