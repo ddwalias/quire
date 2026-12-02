@@ -55,6 +55,7 @@ EXPORTS
     ?ExtractNode@ListT@btkSPSCQueue@@QEAAPEAUbtkLQNode@@PEAPEAX0@Z @209
     ?GetCV@btkCondVariable@@QEBAPEAU_RTL_CONDITION_VARIABLE@@XZ @219
     ?GetCurrent@btkLibCtx@@SAPEAU1@XZ @221
+    ?GetKey@btkTlsKey@@QEBAKXZ @224
     ?GetMutex@btkThrMutex@@QEBAPEAU_RTL_CRITICAL_SECTION@@XZ @225
     ?GetRWLock@btkSRWLock@@QEBAPEAU_RTL_SRWLOCK@@XZ @226
     ?HasNREvCtx@btkThrEnv@@QEBA_NXZ @232

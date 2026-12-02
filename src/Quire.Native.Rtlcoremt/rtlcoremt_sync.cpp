@@ -58,10 +58,12 @@ public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
     bool DoesOwnKey() const;
+    unsigned long GetKey() const;
 
 private:
     bool operator==(btkTlsKey const& other);
     unsigned char state;
+    unsigned long handle;
 };
 
 void* btkCondVariable::operator new(unsigned __int64 size, void* where)
@@ -132,6 +134,19 @@ bool btkCondVariable::DoesOwnCV() const
 bool btkTlsKey::DoesOwnKey() const
 {
     return (state & 0xa0) == 0xa0;
+}
+
+unsigned long btkTlsKey::GetKey() const
+{
+    unsigned __int64 flags = *reinterpret_cast<unsigned __int64 const*>(this);
+    if ((flags & 0x81) == 0x80) {
+        unsigned int key = *reinterpret_cast<unsigned int const*>(reinterpret_cast<unsigned char const*>(this) + 8);
+        if (flags & 4) {
+            return key;
+        }
+        return *reinterpret_cast<unsigned int const*>(static_cast<unsigned __int64>(key) + 8);
+    }
+    return static_cast<unsigned long>(-1);
 }
 
 bool btkThrMutex::DoesOwnMutex() const
