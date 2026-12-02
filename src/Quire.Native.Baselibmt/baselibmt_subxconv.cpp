@@ -259,6 +259,10 @@ private:
 };
 
 class btkClassXArrayImpl;
+class btkRegistryNodeMap;
+class btkRegistryDataMap;
+class btkMFSEntry;
+class xstreambuf;
 class btkFSEntryInfo;
 class btkImplLogSubStream;
 class btkImplLogger;
@@ -289,6 +293,7 @@ public:
     };
 };
 template<class T> class btkXArray;
+template<class T> class btkClassXArray;
 
 class btkPropertyMap {
 public:
@@ -398,8 +403,12 @@ private:
 };
 
 class btkMemDir {
+public:
+    btkXArray<btkMFSEntry*>* GetContents() const;
 private:
     virtual btkMemDir* GetDir();
+    char reserved[48];
+    btkXArray<btkMFSEntry*>* contents;
 };
 
 class btkMemFile {
@@ -575,8 +584,11 @@ private:
 class ftpReply {
 public:
     ftpReplyCode_t GetCode() const;
+    btkClassXArray<btkString> const& GetText() const;
 private:
     ftpReplyCode_t code;
+    char reserved[4];
+    char text[8];
 };
 
 class btkRegistryKeyBase {
@@ -734,6 +746,10 @@ private:
 class btkICLStream {
 public:
     virtual bool OnWaitTick();
+    xstreambuf* GetIXStreamBuf();
+private:
+    char reserved[8];
+    xstreambuf* streamBuf;
 };
 
 class btkMPHeaders {
@@ -809,6 +825,12 @@ class btkRegistryUnixNode {
 public:
     virtual long GetMSWindowsError() const;
     virtual bool NeedsDelete() const;
+    virtual btkRegistryNodeMap* GetKeyMapRef() const;
+    virtual btkRegistryDataMap* GetValueMapRef() const;
+private:
+    char reserved[8];
+    char keyMap[56];
+    char valueMap[1];
 };
 
 enum UniIdTypeT {};
@@ -1455,6 +1477,7 @@ unsigned __int64 btkPropertyMap::Count() const { return count; }
 unsigned int btkFSList::GetSize() const { return size; }
 bool btkFSList::IsEmpty() const { return size == 0; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
+btkClassXArray<btkString> const& ftpReply::GetText() const { return *reinterpret_cast<btkClassXArray<btkString> const*>(text); }
 BtkErrorT btkErrorInfo::GetCode() const { return code; }
 void btkErrorInfo::SetInfo(BtkErrorT error, LogLevelT, void*, char const*, ...) { code = error; }
 void btkErrorInfo::SetInfov(BtkErrorT error, LogLevelT, void*, char const*, char*) { code = error; }
@@ -1464,6 +1487,10 @@ int btkRegistryData::GetLength() { return length; }
 btkRegistryKey& btkRegistry::GetRootKey() { return rootKey; }
 int MOHandles::GetSize() { return size; }
 void** MOHandles::GetHandles() { return static_cast<void**>(handles); }
+btkXArray<btkMFSEntry*>* btkMemDir::GetContents() const { return contents; }
+xstreambuf* btkICLStream::GetIXStreamBuf() { return streamBuf; }
+btkRegistryNodeMap* btkRegistryUnixNode::GetKeyMapRef() const { return reinterpret_cast<btkRegistryNodeMap*>(const_cast<char*>(keyMap)); }
+btkRegistryDataMap* btkRegistryUnixNode::GetValueMapRef() const { return reinterpret_cast<btkRegistryDataMap*>(const_cast<char*>(valueMap)); }
 unsigned __int64 btkSelectEvent::GetFILEDESCR() { return reinterpret_cast<unsigned __int64>(fileDescr); }
 void* btkMOEvent::GetHANDLE() { return handle; }
 void* btkWinHTTPConnection::GetHandle() const { return handle; }
