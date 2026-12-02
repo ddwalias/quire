@@ -217,7 +217,7 @@ public abstract partial class InputControlEnginePython
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL differs by one instruction deep in the loop body; cause not found")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with the source form: the first difference is in the preamble, where Mathcad copies the int? parameter to a temporary (ldarg.2; stloc.1; ldloca.s 1) and Roslyn reads it through ldarga.s, and the == 0 test is lowered as a non-short-circuit and; the same preamble is in the Python member. The locals are numbered differently after it")]
     public override bool ScriptInternalInputsInit(object[] inputs, int? currentInputSize, bool reset = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override string ScriptInternalInputOutputsInit(string inOut, int length)
@@ -336,9 +336,8 @@ public abstract partial class InputControlEnginePython
         {
             switch (item["Value"].GetPythonType().ToString() as string)
             {
-                // Release IL tests a null type name first and sends it to default; a null label placed first gives that branch.
                 case null:
-                    goto default;
+                    goto default; // Release IL tests a null type name first and sends it to default before the string compares
                 case "<class 'str'>":
                     val.Add(item["Value"].ToString());
                     break;
