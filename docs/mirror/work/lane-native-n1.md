@@ -10,7 +10,7 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 194 | 837 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 198 | 833 |
 | `Quire.Native.Utfstrmt` | 117 | 5 | 112 |
 
 ## MASM (approved by coordinator)
@@ -19,7 +19,7 @@
 
 ## Implemented (exact)
 
-`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); atomics (`btkAo*` except And/Or/Xor); memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy-assignment, `btkSPSCQueue::ListT::PushBackNode` and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; debug stubs; 56 constant-slot thunks (MASM).
+`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); atomics (`btkAo*` except And/Or/Xor); memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy-assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; debug stubs; 56 constant-slot thunks (MASM).
 
 `utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`.
 
@@ -36,7 +36,8 @@
 
 ## Not done
 
-- The remaining `rtlcoremt` work is the ListT scan and node operations, `btkThrEnv` `Cleanup`/`GetEnv`/`CreateNew`/`FreeContext`/`GetContext`, the condition-variable and lock getters, and the memory-manager body.
+- `btkThrEnv::Cleanup` tail-calls an internal body at `0x180023070` (globals, thread-context recursion, several hundred bytes). Parked until that body is mirrored.
+- The remaining `rtlcoremt` work is the `ListT` destructor and constructor, `btkThrEnv` `Cleanup`/`GetEnv`/`CreateNew`/`FreeContext`/`GetContext`, the condition-variable and lock getters, and the memory-manager body.
 - `utfstrmt` has no ProjectReference yet: its conversion batch needs `btkStrAlloc`, which is parked on the memory-subsystem lane.
 
 ## Requests for the maintainer

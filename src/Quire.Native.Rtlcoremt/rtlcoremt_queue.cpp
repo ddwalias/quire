@@ -12,17 +12,27 @@ struct btkLQNode {
     void const* second;
 };
 
+extern "C" void btkMbRead(void);
+extern "C" void btkMbWrite(void);
+
 class btkSPSCQueue {
 public:
     class ListT {
     public:
         void PushBackNode(btkLQNode* node);
+        void AppendNode(btkLQNode* node);
+        btkLQNode* ExtractNode(void** first, void** second);
+        bool IsEmpty();
         ListT& operator=(ListT const& other);
 
     private:
+        void Scan();
+
         btkLQNode* head;
-        // Extent of the list head is 0x48 bytes (copy-assignment size); the members behind head are not used yet.
-        unsigned char unused[0x48 - sizeof(btkLQNode*)];
+        btkLQNode* cursor;
+        // Members between the cursor and the tail are not used by the functions implemented so far.
+        unsigned char unused[0x40 - 2 * sizeof(btkLQNode*)];
+        btkLQNode* tail;
     };
 };
 
@@ -103,6 +113,44 @@ void btkSPSCQueue::ListT::PushBackNode(btkLQNode* node)
 {
     node->next = head;
     head = node;
+}
+
+void btkSPSCQueue::ListT::Scan()
+{
+    if (cursor->next != nullptr) {
+        cursor = cursor->next;
+        btkMbRead();
+    }
+}
+
+void btkSPSCQueue::ListT::AppendNode(btkLQNode* node)
+{
+    node->next = nullptr;
+    btkMbWrite();
+    tail->next = node;
+    tail = node;
+}
+
+btkLQNode* btkSPSCQueue::ListT::ExtractNode(void** first, void** second)
+{
+    btkLQNode* node = head;
+    head = node->next;
+    if (first != nullptr) {
+        *first = const_cast<void*>(head->first);
+    }
+    if (second != nullptr) {
+        *second = const_cast<void*>(head->second);
+    }
+    return node;
+}
+
+bool btkSPSCQueue::ListT::IsEmpty()
+{
+    if (head == cursor && cursor->next != nullptr) {
+        cursor = cursor->next;
+        btkMbRead();
+    }
+    return head == cursor;
 }
 
 btkMPMCQueue::LLSCVarT::LLSCVarT()

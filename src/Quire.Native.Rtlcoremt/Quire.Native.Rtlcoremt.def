@@ -25,6 +25,7 @@ EXPORTS
     ??8btkSRWLock@@AEAA_NAEBV0@@Z @134
     ??8btkThrMutex@@AEAA_NAEBV0@@Z @135
     ??8btkTlsKey@@AEAA_NAEBV0@@Z @136
+    ?AppendNode@ListT@btkSPSCQueue@@QEAAXPEAUbtkLQNode@@@Z @175
     ?Clear@btkCbStack@@QEAAXXZ @178
     ?ClearForeignThread@btkThrEnv@@QEAAXXZ @179
     ?ClearHasNREvCtx@btkThrEnv@@QEAAXXZ @180
@@ -41,8 +42,10 @@ EXPORTS
     ?DoesOwnKey@btkTlsKey@@QEBA_NXZ @205
     ?DoesOwnMutex@btkThrMutex@@QEBA_NXZ @206
     ?DoesOwnRWLock@btkSRWLock@@QEBA_NXZ @207
+    ?ExtractNode@ListT@btkSPSCQueue@@QEAAPEAUbtkLQNode@@PEAPEAX0@Z @209
     ?GetCurrent@btkLibCtx@@SAPEAU1@XZ @221
     ?HasNREvCtx@btkThrEnv@@QEBA_NXZ @232
+    ?IsEmpty@ListT@btkSPSCQueue@@QEAA_NXZ @233
     ?IsForeignThread@btkThrEnv@@QEBA_NXZ @234
     ?IsInsideEvDispatch@btkThrEnv@@QEBA_NXZ @240
     ?IsInsideEvPump@btkThrEnv@@QEBA_NXZ @241
@@ -54,6 +57,7 @@ EXPORTS
     ?OnEmpty@btkMPSCQueueImpl@@EEAAXXZ @255
     ?PushBackNode@ListT@btkSPSCQueue@@QEAAXPEAUbtkLQNode@@@Z @262
     ?ResetNonEmpty@btkMPSCQueueBase@@EEAAXXZ @283
+    ?Scan@ListT@btkSPSCQueue@@AEAAXXZ @288
     ?SetAlmostEmpty@btkMPSCQueueBase@@EEAAXXZ @289
     ?SetAlmostEmpty@btkMPSCQueueImpl@@EEAAXXZ @290
     ?SetEmpty@btkMPSCQueueBase@@EEAA_NXZ @291
