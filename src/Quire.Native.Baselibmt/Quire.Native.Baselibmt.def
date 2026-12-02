@@ -1,4 +1,7 @@
 EXPORTS
+    ?GetLength@btkRegistryData@@QEAAHXZ @4052
+    ?GetError@btkObject@@QEBAHXZ @3945
+    ?IsError@btkObject@@QEBA_NXZ @4503
     ?RevNum@btkSWLabel@@QEBAHXZ @5363
     ?RevNum@btkSWVersion@@QEBAHXZ @5364
     ?SubVersion@btkSWLabel@@QEBAHXZ @5825

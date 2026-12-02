@@ -16,8 +16,12 @@ public:
 class btkObject {
 public:
     virtual btkObject* Clone() const;
+    int GetError() const;
+    bool IsError() const;
 private:
     bool operator==(btkObject const&) const;
+    char reserved[4];
+    int error;
 };
 
 class btkMappedRegion {
@@ -326,11 +330,12 @@ private:
 
 class btkRegistryData {
 public:
+    int GetLength();
     void* GetBuffer();
     btkRegistryKeyBase::ValueType GetType();
 private:
     btkRegistryKeyBase::ValueType type;
-    char reserved[4];
+    int length;
     void* buffer;
 };
 
@@ -762,6 +767,8 @@ btkObject* btkObject::Clone() const {
 }
 
 bool btkObject::operator==(btkObject const&) const { return false; }
+int btkObject::GetError() const { return error; }
+bool btkObject::IsError() const { return error != 0; }
 bool btkMappedRegion::operator==(btkMappedRegion const&) const { return false; }
 bool btkMemMapping::operator==(btkMemMapping const&) const { return false; }
 
@@ -987,6 +994,7 @@ int btkStreamBufferSize::GetBufferSize() { return size; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
 void* btkRegistryData::GetBuffer() { return buffer; }
 btkRegistryKeyBase::ValueType btkRegistryData::GetType() { return type; }
+int btkRegistryData::GetLength() { return length; }
 btkRegistryKey& btkRegistry::GetRootKey() { return rootKey; }
 int MOHandles::GetSize() { return size; }
 int btkSWLabel::PointRelease() const { return pointRelease; }
