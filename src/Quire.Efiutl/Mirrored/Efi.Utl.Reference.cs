@@ -1,0 +1,21 @@
+namespace Quire.Efi;
+
+public partial struct Utl
+{
+    // Preserve the reference assembly API for dependent projects; the Release mixed-mode target provides these bodies.
+    [global::Quire.Mirror.MirrorStub]
+    public static global::Quire.Mcd.NumVal as_scalar(object value, uint param, string message,
+        predicate_scalar predicate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static global::Quire.Mcd.NumVal as_scalar(object value, uint param, string message) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static global::Quire.Mcd.NumVal as_scalar(object value, uint param) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static global::Quire.Mcd.NumVal as_scalar(object value) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+}
