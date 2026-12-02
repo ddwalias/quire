@@ -119,9 +119,11 @@ Batch 55, landed as `bc844e628`: `btkTimeval::GetTimeOfDay`, using the original 
 
 Batch 56, landed as `4dce07777`: `btkTimeval::ToDouble` (1 export) plus an internal-target entry for the referenced 8-byte `1,000,000.0` constant at RVA `0x1020a0`. The native gate checked 409 functions and targets with no failures or unverified targets.
 
-Batch 57 prepared: `btkTimeval::FromDouble`, converting seconds and the fractional component to microseconds (1 export). The native gate checked all 410 functions and targets with no failures or unverified targets; committed as `25b80868d`, pending lane merge.
+Batch 57, landed as `25b80868d`: `btkTimeval::FromDouble`, converting seconds and the fractional component to microseconds (1 export). The native gate checked all 410 functions and targets with no failures or unverified targets.
 
-Batch 58 prepared: `btkMappedRegion` default/copy constructors, destructor, copy assignment, and equality (5 exports). The native gate checked 414 functions with no failures or unverified targets; pending lane merge.
+Batch 58, landed as `0b11a8354`: `btkMappedRegion` default/copy constructors, destructor, copy assignment, and equality (5 exports). The native gate checked 414 functions with no failures or unverified targets.
+
+Batch 59 prepared: `btkMappedRegion::Invalidate` (1 export). The native gate checked 415 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -129,4 +131,4 @@ Batch 58 prepared: `btkMappedRegion` default/copy constructors, destructor, copy
 - `btkTimeval::Normalize` and its `int,int` and `long,long` constructors remain unimplemented as a family. Both constructors match their 29-byte bodies, but they call Normalize; the current idiomatic normalization is 88 bytes against Mathcad's 99-byte body and fails the native gate.
 - `btkTimeval::operator>` for timeval/timeval and timeval/int remain unimplemented after verifying the original 16-byte and 12-byte bodies. Short-circuit and equality-first source forms emit longer branch sequences; revisit with a source shape that preserves the original compare flags.
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,212 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,211 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

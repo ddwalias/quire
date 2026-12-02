@@ -30,12 +30,16 @@ private:
     int error;
 };
 
+enum errstatus {};
+enum BtkErrorT {};
+
 class btkMappedRegion {
 public:
     btkMappedRegion();
     ~btkMappedRegion();
     void* Base() const;
     unsigned __int64 Length() const;
+    BtkErrorT Invalidate() const;
 private:
     btkMappedRegion(const btkMappedRegion&);
     btkMappedRegion& operator=(const btkMappedRegion&);
@@ -714,8 +718,6 @@ private:
 
 enum ftpReplyCode_t {};
 
-enum BtkErrorT {};
-
 class btkErrorInfo {
 public:
     BtkErrorT GetCode() const;
@@ -932,8 +934,6 @@ private:
     char reserved1[32];
     unsigned int internal;
 };
-
-enum errstatus {};
 
 class btkSocket {
 public:
@@ -1352,6 +1352,12 @@ btkMappedRegion::btkMappedRegion(btkMappedRegion const&) {}
 btkMappedRegion::~btkMappedRegion() {}
 btkMappedRegion& btkMappedRegion::operator=(btkMappedRegion const&) { return *this; }
 bool btkMappedRegion::operator==(btkMappedRegion const&) const { return false; }
+BtkErrorT btkMappedRegion::Invalidate() const {
+    if (base != nullptr && length == 0) {
+        return static_cast<BtkErrorT>(0x23);
+    }
+    return static_cast<BtkErrorT>(0);
+}
 bool btkMemMapping::operator==(btkMemMapping const&) const { return false; }
 
 btkFLock::operator bool() const { return handle != nullptr; }
