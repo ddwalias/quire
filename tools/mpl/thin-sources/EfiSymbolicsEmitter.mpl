@@ -431,6 +431,12 @@ field $$4u3_8ef4a3c102
 static $$4u3_8ef4a3c102 : Mpl.Object = delegate $$4u3_8ef4a3c
 field $$4u4_8ef4afc101
 static $$4u4_8ef4afc101 : Mpl.Object = delegate $$4u4_8ef4afc
+field $$57t_88bfdc4108
+static $$57t_88bfdc4108 : Mpl.Object = delegate $$57t_88bfdc4
+field $$58d_88c3c04109
+static $$58d_88c3c04109 : Mpl.Object = delegate $$58d_88c3c04
+field $emit_mangled_8dfd358110
+static $emit_mangled_8dfd358110 : Mpl.Object = delegate $emit_mangled_8dfd358
 field identity66
 static identity66 : Mpl.Object = delegate Mpl.Run.Primitive.identity
 field $$4t4_8ef2fec121
@@ -465,6 +471,10 @@ $$57t_88bfdc4 :: Mpl.Object->Mpl.Object;
 $$57t_88bfdc4 value = tail emitString (Efi.LabelUtils.MangleLabeledForMupad(value))
 $$58d_88c3c04 :: Mpl.Object->Mpl.Object;
 $$58d_88c3c04 value = tail emitString (Efi.LabelUtils.MangleLabeledForAxiom(value))
+$emit_mangled_8dfd358 :: Mpl.Object->Mpl.Object;
+$emit_mangled_8dfd358 format = case format of MuPad -> EfiSymbolicsEmitter.values.$$57t_88bfdc4108 | Axiom -> EfiSymbolicsEmitter.values.$$58d_88c3c04109 | _ -> match_failure
+$$4um_8f4773c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4um_8f4773c captures ignored = tail ($emit_mangled_8dfd358110).Call_2(captures[1], EfiSymbolicsMap.values.hxraw(EfiSymbolicsMap.values.mangle_hex(captures[0])))
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;

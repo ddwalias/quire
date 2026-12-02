@@ -1958,8 +1958,12 @@ static void EmitDataConstructorSwitch(MplCaseTag expression,
     var switchLabels = Enumerable.Range(0, maxTag + 1)
         .Select(tag => labelsByTag.TryGetValue(tag, out var label) ? label : defaultLabel).ToArray();
     exhaustive = groupTags.All(tag => labelsByTag.ContainsKey(tag));
-    var keepScrutinee = !expression.Arms.Any(arm => arm.AlternativeGroup != 0)
-        || expression.Arms.Any(arm => arm.BoundFields.Any(binder => binder is not null));
+    var simpleStaticResultSwitch = expression.Default is MplMatchFailure
+        && expression.Arms.All(arm => !arm.BoundFields.Any(binder => binder is not null)
+            && arm.Body is MplVariable or MplField);
+    var keepScrutinee = !simpleStaticResultSwitch
+        && (!expression.Arms.Any(arm => arm.AlternativeGroup != 0)
+            || expression.Arms.Any(arm => arm.BoundFields.Any(binder => binder is not null)));
 
     if (!valueOnStack) EmitValue(expression.Value, il, locals, arguments, methods, typeAliases, install);
     if (keepScrutinee) il.Emit(OpCodes.Dup);
