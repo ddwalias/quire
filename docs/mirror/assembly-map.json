@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T09:26:56+00:00",
-  "revision": "2f3c6a9d39f41d4b8605df4361853fbdf9a1f473",
+  "generated_at": "2026-12-02T10:05:50+00:00",
+  "revision": "e8e0bc592c5111e961fb1524d09bbf40fcf42f56",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -1907,10 +1907,16 @@
         ]
       },
       "language": "CppCli",
-      "host": "Quire.Efi",
-      "split": false,
+      "host": "Quire.EfidiffeqImpl",
+      "split": true,
       "interim": null,
-      "project_references": [],
+      "project_references": [
+        "Quire.EficoreImpl",
+        "Quire.EfimatrixImpl",
+        "Quire.Efiutl",
+        "Quire.Mpl",
+        "Quire.MplModule"
+      ],
       "dependencies": [
         "Quire.EficoreImpl",
         "Quire.EfimatrixImpl",
@@ -1927,8 +1933,8 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 0,
-      "status": "unconfirmed",
+      "stub_bodies": 121,
+      "status": "incomplete",
       "audit": null,
       "dependents": [
         "Quire.EfiDiffEQ",
@@ -14375,7 +14381,6 @@
         "eficore_",
         "efidata_",
         "efidebug_",
-        "efidiffeq_",
         "efifinance_",
         "efifitting_",
         "efifourier_",
