@@ -1294,6 +1294,7 @@ template<class T>
 class dsXArray {
 public:
     virtual T* GetDataPtr() const;
+    virtual unsigned int GetSize() const;
 private:
     char reserved[8];
     T* data;
@@ -1301,6 +1302,11 @@ private:
 
 template<class T>
 T* dsXArray<T>::GetDataPtr() const { return data; }
+// This virtual view reads its size from the containing object immediately before the subobject.
+template<class T>
+unsigned int dsXArray<T>::GetSize() const {
+    return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) - 0x18);
+}
 
 template class dsXArray<trap>;
 
