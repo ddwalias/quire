@@ -5,6 +5,7 @@ EXPORTS
     ??1btkMappedRegion@@QEAA@XZ @1606
     ??4btkMappedRegion@@AEAAAEAV0@AEBV0@@Z @1863
     ??8btkMappedRegion@@AEBA_NAEBV0@@Z @2053
+    ?Base@btkMappedRegion@@QEBAPEAXXZ @3132
     ??0btkTimeval@@QEAA@XZ @1055
     ??4btkTimeval@@QEAAAEAV0@AEBV0@@Z @1883
     ??4btkTimeval@@QEAAAEAV0@H@Z @1884
@@ -41,6 +42,7 @@ EXPORTS
     ?GetTimeOfDay@btkTimeval@@QEAAXXZ @4273
     ?Invalidate@btkMappedRegion@@QEBA?AW4BtkErrorT@@XZ @4433
     ?InvalidateRegion@btkMemMapping@@SA?AW4BtkErrorT@@PEAX_K@Z @4434
+    ?Length@btkMappedRegion@@QEBA_KXZ @4604
     ?SetTimeSlice@btkNetBaseServer@@QEAAXVbtkTimeval@@@Z @5645
     ?SetWaitTick@btkICLStream@@QEAAXVbtkTimeval@@@Z @5662
     ?GetSize@?$btkSetBase@PEAVEvent@btkEventProcessor@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4214
