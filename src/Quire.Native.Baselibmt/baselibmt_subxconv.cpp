@@ -381,8 +381,20 @@ private:
 };
 
 class btkMOEvent : public btkBaseEvent {
+public:
+    void* GetHANDLE();
 protected:
     virtual btkMOEvent* GetMOEvent();
+private:
+    void* handle;
+};
+
+class btkSelectEvent {
+public:
+    unsigned __int64 GetFILEDESCR();
+private:
+    char reserved[16];
+    void* fileDescr;
 };
 
 class btkMemDir {
@@ -581,8 +593,22 @@ private:
 class MOHandles {
 public:
     int GetSize();
+    void** GetHandles();
 private:
     int size;
+    char reserved[12];
+    void* handles;
+};
+
+struct _WINHTTP_PROXY_INFO;
+class btkWinHTTPConnection {
+public:
+    void* GetHandle() const;
+    _WINHTTP_PROXY_INFO* GetAutoProxyInfo() const;
+private:
+    void* handle;
+    char reserved[8];
+    char proxyInfo[32];
 };
 
 enum VersionStyleT {};
@@ -1418,6 +1444,11 @@ btkRegistryKeyBase::ValueType btkRegistryData::GetType() { return type; }
 int btkRegistryData::GetLength() { return length; }
 btkRegistryKey& btkRegistry::GetRootKey() { return rootKey; }
 int MOHandles::GetSize() { return size; }
+void** MOHandles::GetHandles() { return static_cast<void**>(handles); }
+unsigned __int64 btkSelectEvent::GetFILEDESCR() { return reinterpret_cast<unsigned __int64>(fileDescr); }
+void* btkMOEvent::GetHANDLE() { return handle; }
+void* btkWinHTTPConnection::GetHandle() const { return handle; }
+_WINHTTP_PROXY_INFO* btkWinHTTPConnection::GetAutoProxyInfo() const { return reinterpret_cast<_WINHTTP_PROXY_INFO*>(const_cast<char*>(proxyInfo)); }
 int btkSWLabel::PointRelease() const { return pointRelease; }
 int btkSWVersion::PointRelease() const { return pointRelease; }
 int btkSWLabel::Version() const { return version; }

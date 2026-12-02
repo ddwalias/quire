@@ -1,4 +1,9 @@
 EXPORTS
+    ?GetAutoProxyInfo@btkWinHTTPConnection@@QEBAPEAU_WINHTTP_PROXY_INFO@@XZ @3836
+    ?GetFILEDESCR@btkSelectEvent@@QEAA_KXZ @3961
+    ?GetHANDLE@btkMOEvent@@QEAAPEAXXZ @3980
+    ?GetHandle@btkWinHTTPConnection@@QEBAPEAXXZ @3982
+    ?GetHandles@MOHandles@@QEAAPEAPEAXXZ @3983
     ?GetBufSize@xfakebuf@@MEAA_KXZ @3849
     ?SizeOf@btkIOSerializer@@QEAA_KC@Z @5685
     ?SizeOf@btkIOSerializer@@QEAA_KD@Z @5686
