@@ -464,6 +464,8 @@ $$4uf_8f46284 :: Mpl.Object->Mpl.Object;
 $$4uf_8f46284 captures = let values : Mpl.ObjectArray = captures in tail emitParenthesized(eThree(emitExpr(EfiSymbolicsLexer.RL.singleton, values[0]), emitString(" "), emitExpr(EfiSymbolicsLexer.RL.singleton, values[1])))
 $unboxed_88dc9a8 :: Mpl.Object->Mpl.Object;
 $unboxed_88dc9a8 expression = new EfiSymbolicsParser.App(new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("unboxed")), new Mpl.Run.Cons(new EfiSymbolicsParser.Literal(expression), null))
+$$4ub_8efb4a4 :: Mpl.Object->Mpl.Object;
+$$4ub_8efb4a4 value = if $is_prefix_8a00564("mc_", value) != null then Mpl.Run.True.singleton else tail $is_prefix_8a00564("hex_", value)
 $$4ue_8efd07c :: Mpl.Object->Mpl.Object;
 $$4ue_8efd07c captures = let values : Mpl.ObjectArray = captures in tail eTwo (emitTagged "ml:localDefine" null (emitExprSeq EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(values[0], new Mpl.Run.Cons(values[1], null)))) ) EfiSymbolicsEmitter.values.emitNewline
 $$5fd_8e142fc :: Mpl.Object->Mpl.Object;
