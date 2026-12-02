@@ -147,10 +147,14 @@ private:
 
 class btkTimeval {
 public:
+    btkTimeval();
     btkTimeval(const btkTimeval& other) {
         *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(&other);
     }
     long sec() const;
+    btkTimeval& operator=(const btkTimeval&);
+    btkTimeval& operator=(int);
+    btkTimeval& operator=(long);
 private:
     long seconds;
     int reserved;
@@ -1551,6 +1555,21 @@ bool btkNMSPingProcessor::OnWait(int) { return true; }
 void btkNMSPingProcessor::SetOnWaitCount(int value) { onWaitCount = value; }
 void btkNMSServerProxy::UsePortN(unsigned int value) { port = value; }
 bool btkICLStream::OnWaitTick() { return true; }
+btkTimeval::btkTimeval() : seconds(0), reserved(0) {}
+btkTimeval& btkTimeval::operator=(const btkTimeval& other) {
+    *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(&other);
+    return *this;
+}
+btkTimeval& btkTimeval::operator=(int value) {
+    seconds = value;
+    reserved = 0;
+    return *this;
+}
+btkTimeval& btkTimeval::operator=(long value) {
+    seconds = value;
+    reserved = 0;
+    return *this;
+}
 btkTimeval btkICLStream::GetITimeout() { return iTimeout; }
 void btkICLStream::SetWaitTick(btkTimeval value) { waitTick = value; }
 void btkNetBaseServer::SetTimeSlice(btkTimeval value) { timeSlice = value; }

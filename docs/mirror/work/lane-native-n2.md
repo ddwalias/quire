@@ -99,9 +99,12 @@ Batch 45, landed as `2829dd0a8`: three `btkFSEntryInfo` accessors (`GetFileSize`
 
 Batch 46, landed as `510567a99`: `btkLogger::GetId`, `btk_httpstream_event::GetInfo`, `btkNetBaseConnectionEvent::GetServer`, and `btkSocketStream::GetStreamSocket` (4 exports). The native gate checked all 387 exports with no failures or unverified targets.
 
-Batch 47: `btkICLStream::GetITimeout` and `SetWaitTick`, plus `btkNetBaseServer::GetTimeSlice` and `SetTimeSlice` (4 exports). The native gate checked all 391 exports with no failures or unverified targets.
+Batch 47, landed as `fdfbcd6f1`: `btkICLStream::GetITimeout` and `SetWaitTick`, plus `btkNetBaseServer::GetTimeSlice` and `SetTimeSlice` (4 exports). The native gate checked all 391 exports with no failures or unverified targets.
+
+Batch 48 prepared: `btkTimeval` default constructor and copy, `int`, and `long` assignment overloads (4 exports). The native gate checked all 395 exports with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
+- `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,243 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,238 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
