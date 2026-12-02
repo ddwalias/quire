@@ -1,0 +1,57 @@
+# Native third-party lane: libgifmt
+
+- Owner: dispatched native image-library lane; branch `feature/native-thirdparty-20261202`.
+- Project: `Quire.Native.Libgifmt`, upstream giflib 5.2.2, PTC output `libgifmt.dll`.
+- Release gate: `python tools/validation/native_gate.py --base main --project Quire.Native.Libgifmt`; PASS, 4 checked exports, report `.mirror-cache/native-gate-9c88568d32c2/native.json`.
+- Original DLL SHA-256: `03f42dbc1e98962cb7ccc5f71422b1757bba92436504162acef692ced598f4ab`; its 49 exported names match the recorded 5.2.x patch selection evidence, with 5.2.2 selected.
+- Rich records include MSVC 19.24.33731; candidate is pinned to MSVC 19.51.36246 and built with `/O2 /Ob2 /DNDEBUG`, `/GL`, `/MD`.
+- 40 exports initially mismatched; five more depended on names in that set. The remaining 4-export closure passes byte-exactly. Two mismatch bodies also show a semantic constant discrepancy: original `EGifCloseFile` and `EGifPutCode` store `0xD2` where upstream 5.2.2 stores `0x0A`; this is not compiler codegen, and upstream exposes no build option for that PTC-specific value, so these are source-variant parks.
+- 45 exports remain parked and are omitted from the `.def`; no gate exemption was used.
+
+## Parked exports
+
+- `DGifCloseFile`
+- `DGifGetCode`
+- `DGifGetCodeNext`
+- `DGifGetExtension`
+- `DGifGetExtensionNext`
+- `DGifGetGifVersion`
+- `DGifGetImageDesc`
+- `DGifGetImageHeader`
+- `DGifGetLZCodes`
+- `DGifGetLine`
+- `DGifGetPixel`
+- `DGifGetScreenDesc`
+- `DGifOpen`
+- `DGifOpenFileHandle`
+- `DGifOpenFileName`
+- `DGifSavedExtensionToGCB`
+- `DGifSlurp`
+- `EGifCloseFile`
+- `EGifGCBToSavedExtension`
+- `EGifGetGifVersion`
+- `EGifOpen`
+- `EGifOpenFileHandle`
+- `EGifOpenFileName`
+- `EGifPutCode`
+- `EGifPutCodeNext`
+- `EGifPutComment`
+- `EGifPutExtension`
+- `EGifPutExtensionBlock`
+- `EGifPutExtensionLeader`
+- `EGifPutExtensionTrailer`
+- `EGifPutImageDesc`
+- `EGifPutLine`
+- `EGifPutPixel`
+- `EGifPutScreenDesc`
+- `EGifSetGifVersion`
+- `EGifSpew`
+- `GifAddExtensionBlock`
+- `GifApplyTranslation`
+- `GifBitSize`
+- `GifErrorString`
+- `GifFreeExtensions`
+- `GifFreeSavedImages`
+- `GifMakeMapObject`
+- `GifMakeSavedImage`
+- `GifUnionColorMap`

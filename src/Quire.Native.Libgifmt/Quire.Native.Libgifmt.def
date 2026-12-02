@@ -1,0 +1,5 @@
+EXPORTS
+    DGifExtensionToGCB @2
+    DGifGetRecordType @13
+    EGifGCBToExtension @21
+    GifFreeMapObject @45
