@@ -688,6 +688,806 @@
       "btk_os_version": {
         "rva": "0x5F580",
         "size": 20
+      },
+      "mem_slot_05E238": {
+        "rva": "0x5e238",
+        "size": 8
+      },
+      "mem_slot_05E270": {
+        "rva": "0x5e270",
+        "size": 8
+      },
+      "mem_slot_05E3D0": {
+        "rva": "0x5e3d0",
+        "size": 8
+      },
+      "mem_slot_05E4A0": {
+        "rva": "0x5e4a0",
+        "size": 8
+      },
+      "mem_slot_05E588": {
+        "rva": "0x5e588",
+        "size": 8
+      },
+      "mem_slot_05E700": {
+        "rva": "0x5e700",
+        "size": 8
+      },
+      "mem_slot_05E780": {
+        "rva": "0x5e780",
+        "size": 8
+      },
+      "mem_slot_05E788": {
+        "rva": "0x5e788",
+        "size": 8
+      },
+      "mem_slot_05E790": {
+        "rva": "0x5e790",
+        "size": 8
+      },
+      "mem_slot_05E798": {
+        "rva": "0x5e798",
+        "size": 8
+      },
+      "mem_slot_05E7A0": {
+        "rva": "0x5e7a0",
+        "size": 8
+      },
+      "mem_slot_05E7A8": {
+        "rva": "0x5e7a8",
+        "size": 8
+      },
+      "mem_slot_05E7B0": {
+        "rva": "0x5e7b0",
+        "size": 8
+      },
+      "mem_slot_05E7B8": {
+        "rva": "0x5e7b8",
+        "size": 8
+      },
+      "mem_slot_05E7C0": {
+        "rva": "0x5e7c0",
+        "size": 8
+      },
+      "mem_slot_05E7C8": {
+        "rva": "0x5e7c8",
+        "size": 8
+      },
+      "mem_slot_05E7D0": {
+        "rva": "0x5e7d0",
+        "size": 8
+      },
+      "mem_slot_05E7D8": {
+        "rva": "0x5e7d8",
+        "size": 8
+      },
+      "mem_slot_05E7E0": {
+        "rva": "0x5e7e0",
+        "size": 8
+      },
+      "mem_slot_05E7E8": {
+        "rva": "0x5e7e8",
+        "size": 8
+      },
+      "mem_slot_05E7F0": {
+        "rva": "0x5e7f0",
+        "size": 8
+      },
+      "mem_slot_05E800": {
+        "rva": "0x5e800",
+        "size": 8
+      },
+      "mem_slot_05E808": {
+        "rva": "0x5e808",
+        "size": 8
+      },
+      "mem_slot_05E810": {
+        "rva": "0x5e810",
+        "size": 8
+      },
+      "mem_slot_05E818": {
+        "rva": "0x5e818",
+        "size": 8
+      },
+      "mem_slot_05E820": {
+        "rva": "0x5e820",
+        "size": 8
+      },
+      "mem_slot_05E828": {
+        "rva": "0x5e828",
+        "size": 8
+      },
+      "mem_slot_05E830": {
+        "rva": "0x5e830",
+        "size": 8
+      },
+      "mem_slot_05E838": {
+        "rva": "0x5e838",
+        "size": 8
+      },
+      "mem_slot_05E840": {
+        "rva": "0x5e840",
+        "size": 8
+      },
+      "mem_slot_05E848": {
+        "rva": "0x5e848",
+        "size": 8
+      },
+      "mem_slot_05E850": {
+        "rva": "0x5e850",
+        "size": 8
+      },
+      "mem_slot_05E858": {
+        "rva": "0x5e858",
+        "size": 8
+      },
+      "mem_slot_05E860": {
+        "rva": "0x5e860",
+        "size": 8
+      },
+      "mem_slot_05E868": {
+        "rva": "0x5e868",
+        "size": 8
+      },
+      "mem_slot_05E870": {
+        "rva": "0x5e870",
+        "size": 8
+      },
+      "mem_slot_05E878": {
+        "rva": "0x5e878",
+        "size": 8
+      },
+      "mem_slot_05E880": {
+        "rva": "0x5e880",
+        "size": 8
+      },
+      "mem_slot_05E888": {
+        "rva": "0x5e888",
+        "size": 8
+      },
+      "mem_slot_05E8A0": {
+        "rva": "0x5e8a0",
+        "size": 8
+      },
+      "mem_slot_05E8A8": {
+        "rva": "0x5e8a8",
+        "size": 8
+      },
+      "mem_slot_05E8B0": {
+        "rva": "0x5e8b0",
+        "size": 8
+      },
+      "mem_slot_05E8B8": {
+        "rva": "0x5e8b8",
+        "size": 8
+      },
+      "mem_slot_05E8C0": {
+        "rva": "0x5e8c0",
+        "size": 8
+      },
+      "mem_slot_05E8C8": {
+        "rva": "0x5e8c8",
+        "size": 8
+      },
+      "mem_slot_05E8D0": {
+        "rva": "0x5e8d0",
+        "size": 8
+      },
+      "mem_slot_05E8D8": {
+        "rva": "0x5e8d8",
+        "size": 8
+      },
+      "mem_slot_05E8E0": {
+        "rva": "0x5e8e0",
+        "size": 8
+      },
+      "mem_slot_05E8E8": {
+        "rva": "0x5e8e8",
+        "size": 8
+      },
+      "mem_slot_05E8F0": {
+        "rva": "0x5e8f0",
+        "size": 8
+      },
+      "mem_slot_05E8F8": {
+        "rva": "0x5e8f8",
+        "size": 8
+      },
+      "mem_slot_05E900": {
+        "rva": "0x5e900",
+        "size": 8
+      },
+      "mem_slot_05E908": {
+        "rva": "0x5e908",
+        "size": 8
+      },
+      "mem_slot_05E910": {
+        "rva": "0x5e910",
+        "size": 8
+      },
+      "mem_slot_05E918": {
+        "rva": "0x5e918",
+        "size": 8
+      },
+      "mem_slot_05E920": {
+        "rva": "0x5e920",
+        "size": 8
+      },
+      "mem_slot_05E928": {
+        "rva": "0x5e928",
+        "size": 8
+      },
+      "mem_slot_05E930": {
+        "rva": "0x5e930",
+        "size": 8
+      },
+      "mem_slot_05E938": {
+        "rva": "0x5e938",
+        "size": 8
+      },
+      "mem_slot_05E940": {
+        "rva": "0x5e940",
+        "size": 8
+      },
+      "mem_slot_05E948": {
+        "rva": "0x5e948",
+        "size": 8
+      },
+      "mem_slot_05E950": {
+        "rva": "0x5e950",
+        "size": 8
+      },
+      "mem_slot_05E958": {
+        "rva": "0x5e958",
+        "size": 8
+      },
+      "mem_slot_05E960": {
+        "rva": "0x5e960",
+        "size": 8
+      },
+      "mem_slot_05E968": {
+        "rva": "0x5e968",
+        "size": 8
+      },
+      "mem_slot_05E970": {
+        "rva": "0x5e970",
+        "size": 8
+      },
+      "mem_slot_05E978": {
+        "rva": "0x5e978",
+        "size": 8
+      },
+      "mem_slot_05E980": {
+        "rva": "0x5e980",
+        "size": 8
+      },
+      "mem_slot_05E990": {
+        "rva": "0x5e990",
+        "size": 8
+      },
+      "mem_slot_05E998": {
+        "rva": "0x5e998",
+        "size": 8
+      },
+      "mem_slot_05E9A0": {
+        "rva": "0x5e9a0",
+        "size": 8
+      },
+      "mem_slot_05E9A8": {
+        "rva": "0x5e9a8",
+        "size": 8
+      },
+      "mem_slot_05E9B0": {
+        "rva": "0x5e9b0",
+        "size": 8
+      },
+      "mem_slot_05E9B8": {
+        "rva": "0x5e9b8",
+        "size": 8
+      },
+      "mem_slot_05E9C0": {
+        "rva": "0x5e9c0",
+        "size": 8
+      },
+      "mem_slot_05E9C8": {
+        "rva": "0x5e9c8",
+        "size": 8
+      },
+      "mem_slot_05E9D0": {
+        "rva": "0x5e9d0",
+        "size": 8
+      },
+      "mem_slot_05E9D8": {
+        "rva": "0x5e9d8",
+        "size": 8
+      },
+      "mem_slot_05E9E0": {
+        "rva": "0x5e9e0",
+        "size": 8
+      },
+      "mem_slot_05E9E8": {
+        "rva": "0x5e9e8",
+        "size": 8
+      },
+      "mem_slot_05E9F0": {
+        "rva": "0x5e9f0",
+        "size": 8
+      },
+      "mem_slot_05E9F8": {
+        "rva": "0x5e9f8",
+        "size": 8
+      },
+      "mem_slot_05EA00": {
+        "rva": "0x5ea00",
+        "size": 8
+      },
+      "mem_slot_05EA08": {
+        "rva": "0x5ea08",
+        "size": 8
+      },
+      "mem_slot_05EA10": {
+        "rva": "0x5ea10",
+        "size": 8
+      },
+      "mem_slot_05EA20": {
+        "rva": "0x5ea20",
+        "size": 8
+      },
+      "mem_slot_05EA28": {
+        "rva": "0x5ea28",
+        "size": 8
+      },
+      "mem_slot_05EA30": {
+        "rva": "0x5ea30",
+        "size": 8
+      },
+      "mem_slot_05EA38": {
+        "rva": "0x5ea38",
+        "size": 8
+      },
+      "mem_slot_05EA40": {
+        "rva": "0x5ea40",
+        "size": 8
+      },
+      "mem_slot_05EA48": {
+        "rva": "0x5ea48",
+        "size": 8
+      },
+      "mem_slot_05EA50": {
+        "rva": "0x5ea50",
+        "size": 8
+      },
+      "mem_slot_05EA58": {
+        "rva": "0x5ea58",
+        "size": 8
+      },
+      "mem_slot_05EA60": {
+        "rva": "0x5ea60",
+        "size": 8
+      },
+      "mem_slot_05EA68": {
+        "rva": "0x5ea68",
+        "size": 8
+      },
+      "mem_slot_05EA70": {
+        "rva": "0x5ea70",
+        "size": 8
+      },
+      "mem_slot_05EA78": {
+        "rva": "0x5ea78",
+        "size": 8
+      },
+      "mem_slot_05EA80": {
+        "rva": "0x5ea80",
+        "size": 8
+      },
+      "mem_slot_05EA88": {
+        "rva": "0x5ea88",
+        "size": 8
+      },
+      "mem_slot_05EA90": {
+        "rva": "0x5ea90",
+        "size": 8
+      },
+      "mem_target_01ACC0": {
+        "rva": "0x1acc0",
+        "parked": true
+      },
+      "mem_target_01AE00": {
+        "rva": "0x1ae00",
+        "parked": true
+      },
+      "mem_target_01B780": {
+        "rva": "0x1b780",
+        "parked": true
+      },
+      "mem_target_01BBA0": {
+        "rva": "0x1bba0",
+        "parked": true
+      },
+      "mem_target_01C090": {
+        "rva": "0x1c090",
+        "parked": true
+      },
+      "mem_target_0296A0": {
+        "rva": "0x296a0",
+        "parked": true
+      },
+      "mem_target_029710": {
+        "rva": "0x29710",
+        "parked": true
+      },
+      "mem_target_029770": {
+        "rva": "0x29770",
+        "parked": true
+      },
+      "mem_target_0297D0": {
+        "rva": "0x297d0",
+        "parked": true
+      },
+      "mem_target_029830": {
+        "rva": "0x29830",
+        "parked": true
+      },
+      "mem_target_029850": {
+        "rva": "0x29850",
+        "parked": true
+      },
+      "mem_target_029870": {
+        "rva": "0x29870",
+        "parked": true
+      },
+      "mem_target_029890": {
+        "rva": "0x29890",
+        "parked": true
+      },
+      "mem_target_0298C0": {
+        "rva": "0x298c0",
+        "parked": true
+      },
+      "mem_target_029900": {
+        "rva": "0x29900",
+        "parked": true
+      },
+      "mem_target_0299D0": {
+        "rva": "0x299d0",
+        "parked": true
+      },
+      "mem_target_0299F0": {
+        "rva": "0x299f0",
+        "parked": true
+      },
+      "mem_target_029A10": {
+        "rva": "0x29a10",
+        "parked": true
+      },
+      "mem_target_029A40": {
+        "rva": "0x29a40",
+        "parked": true
+      },
+      "mem_target_029A70": {
+        "rva": "0x29a70",
+        "parked": true
+      },
+      "mem_target_029AA0": {
+        "rva": "0x29aa0",
+        "parked": true
+      },
+      "mem_target_029AD0": {
+        "rva": "0x29ad0",
+        "parked": true
+      },
+      "mem_target_029B00": {
+        "rva": "0x29b00",
+        "parked": true
+      },
+      "mem_target_029B30": {
+        "rva": "0x29b30",
+        "parked": true
+      },
+      "mem_target_029B60": {
+        "rva": "0x29b60",
+        "parked": true
+      },
+      "mem_target_029B90": {
+        "rva": "0x29b90",
+        "parked": true
+      },
+      "mem_target_029BC0": {
+        "rva": "0x29bc0",
+        "parked": true
+      },
+      "mem_target_029BF0": {
+        "rva": "0x29bf0",
+        "parked": true
+      },
+      "mem_target_029C20": {
+        "rva": "0x29c20",
+        "parked": true
+      },
+      "mem_target_029C50": {
+        "rva": "0x29c50",
+        "parked": true
+      },
+      "mem_target_029C80": {
+        "rva": "0x29c80",
+        "parked": true
+      },
+      "mem_target_029CC0": {
+        "rva": "0x29cc0",
+        "parked": true
+      },
+      "mem_target_029CE0": {
+        "rva": "0x29ce0",
+        "parked": true
+      },
+      "mem_target_029D10": {
+        "rva": "0x29d10",
+        "parked": true
+      },
+      "mem_target_029D30": {
+        "rva": "0x29d30",
+        "parked": true
+      },
+      "mem_target_029D60": {
+        "rva": "0x29d60",
+        "parked": true
+      },
+      "mem_target_029D90": {
+        "rva": "0x29d90",
+        "parked": true
+      },
+      "mem_target_029DC0": {
+        "rva": "0x29dc0",
+        "parked": true
+      },
+      "mem_target_029DF0": {
+        "rva": "0x29df0",
+        "parked": true
+      },
+      "mem_target_029E10": {
+        "rva": "0x29e10",
+        "parked": true
+      },
+      "mem_target_029E40": {
+        "rva": "0x29e40",
+        "parked": true
+      },
+      "mem_target_029E80": {
+        "rva": "0x29e80",
+        "parked": true
+      },
+      "mem_target_029EB0": {
+        "rva": "0x29eb0",
+        "parked": true
+      },
+      "mem_target_029EF0": {
+        "rva": "0x29ef0",
+        "parked": true
+      },
+      "mem_target_029F30": {
+        "rva": "0x29f30",
+        "parked": true
+      },
+      "mem_target_029F80": {
+        "rva": "0x29f80",
+        "parked": true
+      },
+      "mem_target_029FC0": {
+        "rva": "0x29fc0",
+        "parked": true
+      },
+      "mem_target_02A010": {
+        "rva": "0x2a010",
+        "parked": true
+      },
+      "mem_target_02A380": {
+        "rva": "0x2a380",
+        "parked": true
+      },
+      "mem_target_02A3B0": {
+        "rva": "0x2a3b0",
+        "parked": true
+      },
+      "mem_target_02A3F0": {
+        "rva": "0x2a3f0",
+        "parked": true
+      },
+      "mem_target_02A420": {
+        "rva": "0x2a420",
+        "parked": true
+      },
+      "mem_target_02A450": {
+        "rva": "0x2a450",
+        "parked": true
+      },
+      "mem_target_02A4A0": {
+        "rva": "0x2a4a0",
+        "parked": true
+      },
+      "mem_target_02A560": {
+        "rva": "0x2a560",
+        "parked": true
+      },
+      "mem_target_02A5C0": {
+        "rva": "0x2a5c0",
+        "parked": true
+      },
+      "mem_target_02A5E0": {
+        "rva": "0x2a5e0",
+        "parked": true
+      },
+      "mem_target_02A600": {
+        "rva": "0x2a600",
+        "parked": true
+      },
+      "mem_target_02A630": {
+        "rva": "0x2a630",
+        "parked": true
+      },
+      "mem_target_02A670": {
+        "rva": "0x2a670",
+        "parked": true
+      },
+      "mem_target_02A6A0": {
+        "rva": "0x2a6a0",
+        "parked": true
+      },
+      "mem_target_02A6E0": {
+        "rva": "0x2a6e0",
+        "parked": true
+      },
+      "mem_target_02A710": {
+        "rva": "0x2a710",
+        "parked": true
+      },
+      "mem_target_02A750": {
+        "rva": "0x2a750",
+        "parked": true
+      },
+      "mem_target_02A770": {
+        "rva": "0x2a770",
+        "parked": true
+      },
+      "mem_target_02A790": {
+        "rva": "0x2a790",
+        "parked": true
+      },
+      "mem_target_02A7B0": {
+        "rva": "0x2a7b0",
+        "parked": true
+      },
+      "mem_target_02A7E0": {
+        "rva": "0x2a7e0",
+        "parked": true
+      },
+      "mem_target_02A800": {
+        "rva": "0x2a800",
+        "parked": true
+      },
+      "mem_target_02A850": {
+        "rva": "0x2a850",
+        "parked": true
+      },
+      "mem_target_02A890": {
+        "rva": "0x2a890",
+        "parked": true
+      },
+      "mem_target_02A8C0": {
+        "rva": "0x2a8c0",
+        "parked": true
+      },
+      "mem_target_02A910": {
+        "rva": "0x2a910",
+        "parked": true
+      },
+      "mem_target_02A930": {
+        "rva": "0x2a930",
+        "parked": true
+      },
+      "mem_target_02A950": {
+        "rva": "0x2a950",
+        "parked": true
+      },
+      "mem_target_02A9A0": {
+        "rva": "0x2a9a0",
+        "parked": true
+      },
+      "mem_target_02AA60": {
+        "rva": "0x2aa60",
+        "parked": true
+      },
+      "mem_target_02AAB0": {
+        "rva": "0x2aab0",
+        "parked": true
+      },
+      "mem_target_02AB00": {
+        "rva": "0x2ab00",
+        "parked": true
+      },
+      "mem_target_02AB40": {
+        "rva": "0x2ab40",
+        "parked": true
+      },
+      "mem_target_02AB80": {
+        "rva": "0x2ab80",
+        "parked": true
+      },
+      "mem_target_02ABB0": {
+        "rva": "0x2abb0",
+        "parked": true
+      },
+      "mem_target_02ABE0": {
+        "rva": "0x2abe0",
+        "parked": true
+      },
+      "mem_target_02AC20": {
+        "rva": "0x2ac20",
+        "parked": true
+      },
+      "mem_target_02AC40": {
+        "rva": "0x2ac40",
+        "parked": true
+      },
+      "mem_target_02AC60": {
+        "rva": "0x2ac60",
+        "parked": true
+      },
+      "mem_target_02AC80": {
+        "rva": "0x2ac80",
+        "parked": true
+      },
+      "mem_target_02ACA0": {
+        "rva": "0x2aca0",
+        "parked": true
+      },
+      "mem_target_02ACC0": {
+        "rva": "0x2acc0",
+        "parked": true
+      },
+      "mem_target_02ACE0": {
+        "rva": "0x2ace0",
+        "parked": true
+      },
+      "mem_target_02AD00": {
+        "rva": "0x2ad00",
+        "parked": true
+      },
+      "mem_target_02AD20": {
+        "rva": "0x2ad20",
+        "parked": true
+      },
+      "mem_target_02AD40": {
+        "rva": "0x2ad40",
+        "parked": true
+      },
+      "mem_target_02AD60": {
+        "rva": "0x2ad60",
+        "parked": true
+      },
+      "mem_target_02AD80": {
+        "rva": "0x2ad80",
+        "parked": true
+      },
+      "mem_target_02ADC0": {
+        "rva": "0x2adc0",
+        "parked": true
+      },
+      "mem_target_02ADE0": {
+        "rva": "0x2ade0",
+        "parked": true
+      },
+      "mem_target_02AE00": {
+        "rva": "0x2ae00",
+        "parked": true
+      },
+      "mem_target_02AE20": {
+        "rva": "0x2ae20",
+        "parked": true
+      },
+      "mem_target_02AE50": {
+        "rva": "0x2ae50",
+        "parked": true
       }
     }
   }
