@@ -18,6 +18,9 @@ public:
     virtual btkObject* Clone() const;
     int GetError() const;
     bool IsError() const;
+protected:
+    void ClearError();
+    void SetError(int);
 private:
     bool operator==(btkObject const&) const;
     char reserved[4];
@@ -884,6 +887,8 @@ btkObject* btkObject::Clone() const {
 bool btkObject::operator==(btkObject const&) const { return false; }
 int btkObject::GetError() const { return error; }
 bool btkObject::IsError() const { return error != 0; }
+void btkObject::ClearError() { error = 0; }
+void btkObject::SetError(int value) { error = value; }
 bool btkMappedRegion::operator==(btkMappedRegion const&) const { return false; }
 bool btkMemMapping::operator==(btkMemMapping const&) const { return false; }
 

@@ -1,4 +1,6 @@
 EXPORTS
+    ?ClearError@btkObject@@IEAAXXZ @3237
+    ?SetError@btkObject@@IEAAXH@Z @5511
     ?IsEmpty@btkCSBuf@@QEBA_NXZ @4491
     ?IsEmpty@btkFSEntry@@QEBA_NXZ @4493
     ?IsEmpty@btkFSList@@QEBA_NXZ @4494
