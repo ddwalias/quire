@@ -103,6 +103,7 @@
 - Retried `btk_u32scmp` with volatile operands (49 vs 39 bytes), a direct unsigned difference (30 vs 39), and a signed difference after pointer traversal (48 vs 39). These variants did not match and were removed; the earlier near forms and first-byte mismatch remain in the checkpoint above. The clean native gate passes with 1,123 checked; exact counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
 - Tried `btkMPSCQueueBase` copy construction by initializing its three state words from the source; adding the constructor changed the base vtable's resolved `DoSetNonEmpty` target, so that export and candidate were removed. The clean native gate passes with 1,123 checked; exact counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
 - A compact unsigned three-way `btk_u32scmp` loop was 52 vs 39 bytes and was removed. The clean native gate passes with 1,123 checked; exact counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
+- Retried `btk_u32sncmp` with post-increment loads before comparison, matching the original's source-pointer increment scheduling; the candidate was 40 vs 48 bytes. A 501-attempt permutation search (344 did not build) found no exact form, so it was removed. Clean native gate passes with 1,123 checked; counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
 
 ## Requests for the maintainer
 
