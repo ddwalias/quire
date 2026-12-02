@@ -25,10 +25,17 @@ EXPORTS
     ?GetValueMapRef@btkRegistryUnixNode@@UEBAPEAVbtkRegistryDataMap@@XZ @4299
     ?IsDir@btkMFSEntry@@QEBA_NXZ @4475
     ?IsBad@btkStreamBase@@QEAA_NXZ @4455
+    ?IsInit@btkFSEntryInfo@@QEBA_NXZ @4524
     ?IsGood@btkStreamBase@@QEAA_NXZ @4512
     ?IsInternal@btkNMSRecord@@QEBA_NXZ @4528
     ?IsOpen@btkStreamBase@@QEAA_NXZ @4550
+    ?IsOpen@btkServerSocket@@QEAA_NXZ @4548
+    ?IsOpen@btkSocket@@QEAA_NXZ @4549
+    ?IsOpened@btkRegistry@@QEAA_NXZ @4551
+    ?IsOpened@btkRegistryKey@@QEBA_NXZ @4552
     ?IsQuery@btkDNSHeader@@QEBA_NXZ @4571
+    ?IsReadOnly@btkRegistryFile@@QEAA_NXZ @4574
+    ?IsSignaled@btkBaseEvent@@IEAA_NXZ @4584
     ?is_itimeout@btkSocketStreamBuf@@QEAA_NXZ @6559
     ?is_opened@btkIPipeSBuf@@QEBA_NXZ @6560
     ?is_opened@btkOPipeSBuf@@QEBA_NXZ @6561

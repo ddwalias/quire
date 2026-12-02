@@ -375,6 +375,7 @@ class btkWaitpidEvent;
 class btkBaseEvent {
 protected:
     void SetSignaled(bool);
+    bool IsSignaled();
     virtual btkAlwaysEvent* GetAlwaysEvent();
     virtual btkAppEvent* GetAppEvent();
     virtual btkMOEvent* GetMOEvent();
@@ -426,8 +427,12 @@ private:
 };
 
 class btkFSEntryInfo {
+public:
+    bool IsInit() const;
 private:
     virtual btkFSEntryInfo* GetFSEntryInfo();
+    char reserved[72];
+    bool initialized;
 };
 
 class btkPipeEvent {
@@ -459,6 +464,7 @@ class btkAcceptSocket;
 class btkServerSocket {
 public:
     btkAcceptSocket* GetAcceptSocket() const;
+    bool IsOpen();
 private:
     char reserved[16];
     btkAcceptSocket* acceptSocket;
@@ -688,14 +694,31 @@ public:
     enum ValueType {};
 };
 
-class btkRegistryKey {};
+class btkRegistryKey {
+public:
+    bool IsOpened() const;
+private:
+    char reserved[24];
+    void* handle;
+};
 
 class btkRegistry {
 public:
     btkRegistryKey& GetRootKey();
+    bool IsOpened();
 private:
     char reserved[24];
-    btkRegistryKey rootKey;
+    char rootKey[16];
+    char reserved1[8];
+    void* handle;
+};
+
+class btkRegistryFile {
+public:
+    bool IsReadOnly();
+private:
+    char reserved[8];
+    void* readOnly;
 };
 
 class btkRegistryData {
@@ -871,6 +894,7 @@ public:
     int GetPortN() const;
     unsigned __int64 GetSocket() const;
     errstatus GetError() const;
+    bool IsOpen();
 private:
     char reserved[8];
     unsigned __int64 socket;
@@ -1392,6 +1416,7 @@ unsigned int btkQueueImpl::_GetSize() const { return size; }
 void btkQueueImpl::_FreeAllElems() { size = 0; }
 
 void btkBaseEvent::SetSignaled(bool value) { signaled = value; }
+bool btkBaseEvent::IsSignaled() { return signaled; }
 btkAlwaysEvent* btkBaseEvent::GetAlwaysEvent() {
     return nullptr;
 }
@@ -1410,6 +1435,7 @@ btkMOEvent* btkBaseEvent::GetMOEvent() {
 btkMemDir* btkMemDir::GetDir() { return this; }
 btkMemFile* btkMemFile::GetFile() { return this; }
 btkFSEntryInfo* btkFSEntryInfo::GetFSEntryInfo() { return this; }
+bool btkFSEntryInfo::IsInit() const { return initialized; }
 void* btkNetBaseThread::ExitEvent::GetInfo() { return this; }
 void* btkPipeEvent::GetInfo() { return this; }
 
@@ -1452,6 +1478,7 @@ unsigned int btkMPHeaders::GetNHeaders() const { return count; }
 unsigned int btkNMSRecord::GetNumFields() const { return count; }
 int btkSocket::GetPortN() const { return port; }
 errstatus btkSocket::GetError() const { return error; }
+bool btkSocket::IsOpen() { return socket != static_cast<unsigned __int64>(-1); }
 unsigned __int64 btkSocket::GetSocket() const { return socket; }
 unsigned __int64 btkDNSMessage::GetDataSize() { return dataSize; }
 unsigned __int64 btkDNSMessage::GetBufSize() { return bufSize; }
@@ -1544,6 +1571,7 @@ char const* btkMFSEntry::GetName() const { return name; }
 btkMemDir* btkMFSEntry::GetParent() const { return parent; }
 bool btkMFSEntry::IsDir() const { return isDir; }
 btkAcceptSocket* btkServerSocket::GetAcceptSocket() const { return acceptSocket; }
+bool btkServerSocket::IsOpen() { return acceptSocket != nullptr; }
 void* IStdSBuf::fd() { return descriptor; }
 void* btkFileBuf::fd() const { return descriptor; }
 void* btkIPipeSBuf::fd() { return descriptor; }
@@ -1598,7 +1626,10 @@ void btkErrorInfo::SetInfov(BtkErrorT error, LogLevelT, void*, char const*, char
 void* btkRegistryData::GetBuffer() { return buffer; }
 btkRegistryKeyBase::ValueType btkRegistryData::GetType() { return type; }
 int btkRegistryData::GetLength() { return length; }
-btkRegistryKey& btkRegistry::GetRootKey() { return rootKey; }
+btkRegistryKey& btkRegistry::GetRootKey() { return *reinterpret_cast<btkRegistryKey*>(rootKey); }
+bool btkRegistry::IsOpened() { return handle != nullptr; }
+bool btkRegistryKey::IsOpened() const { return handle != nullptr; }
+bool btkRegistryFile::IsReadOnly() { return readOnly == nullptr; }
 int MOHandles::GetSize() { return size; }
 bool btkNMSRecord::IsInternal() const { return internal == 0xffffffffu; }
 void** MOHandles::GetHandles() { return static_cast<void**>(handles); }

@@ -87,9 +87,11 @@ Batch 39, landed as `1651af377`: `thrThread` data and callback getters (4 export
 
 Batch 40, landed as `61a0aba02`: `btkDNSHeader` opcode/response/query accessors and `btkNMSRecord::IsInternal` (4 exports). The native gate checked all 359 exports with no failures or unverified targets.
 
-Batch 41 prepared: eight stream-buffer field accessors (`fd`, `getLength`, `is_itimeout`, `is_opened`, and `is_timeout`). Release byte comparison reports all 367 implemented exports exact; pending lane merge.
+Batch 41, landed as `d868f1489`: eight stream-buffer field accessors (`fd`, `getLength`, `is_itimeout`, `is_opened`, and `is_timeout`). The native gate checked all 367 exports with no failures or unverified targets.
+
+Batch 42 prepared: seven state getters across `btkBaseEvent`, `btkFSEntryInfo`, sockets, and registry wrappers (`IsSignaled`, `IsInit`, `IsOpen`, `IsOpened`, `IsReadOnly`). Release byte comparison reports all 374 implemented exports exact; pending lane merge.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,267 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,260 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
