@@ -91,8 +91,11 @@ class btkSpinLock {
 public:
     explicit operator bool() const;
     operator _RTL_CRITICAL_SECTION*() const;
+    void GrantHandleOwnership(bool);
 private:
     void* handle;
+    char reserved[8];
+    bool ownsHandle;
 };
 
 class btkThrEvent {
@@ -262,8 +265,9 @@ class btkQueueIterImpl;
 class btkQueueImpl {
 protected:
     unsigned int _GetSize() const;
+    virtual void _FreeAllElems();
 private:
-    char reserved[36];
+    char reserved[28];
     unsigned int size;
 };
 template<class Key, class Value> class btkPair {};
@@ -305,11 +309,14 @@ class btkWaitpidEvent;
 
 class btkBaseEvent {
 protected:
+    void SetSignaled(bool);
     virtual btkAlwaysEvent* GetAlwaysEvent();
     virtual btkAppEvent* GetAppEvent();
     virtual btkMOEvent* GetMOEvent();
     virtual btkSelectEvent* GetSelectEvent();
     virtual btkWaitpidEvent* GetWaitpidEvent();
+private:
+    bool signaled;
 };
 
 class btkMemDir;
@@ -691,6 +698,10 @@ public:
 class thrMutex {
 public:
     virtual operator thrMutex*();
+private:
+    void RegisterUnlock();
+    char reserved[20];
+    int registered;
 };
 
 class thrSemaphore {
@@ -752,6 +763,28 @@ public:
 class btkNetThread {
 private:
     bool IsExitSignaled();
+};
+
+class btkLogOptions {
+public:
+    void UseHourLogs(bool);
+private:
+    char reserved[57];
+    bool useHourLogs;
+};
+
+class httpEntityHeader { public: virtual void Clear(); private: int value; };
+class httpGeneralHeader { public: virtual void Clear(); private: int value; };
+class httpRequestHeader { public: virtual void Clear(); private: int value; };
+class httpResponseHeader { public: virtual void Clear(); private: int value; };
+
+struct trap {};
+template<class T>
+class dsArrayIter {
+public:
+    virtual void SetAtFirst();
+private:
+    int state;
 };
 
 struct __timeb64;
@@ -940,6 +973,7 @@ btkShMem::operator void*() const { return handle; }
 btkSpinLock::operator _RTL_CRITICAL_SECTION*() const {
     return static_cast<_RTL_CRITICAL_SECTION*>(handle);
 }
+void btkSpinLock::GrantHandleOwnership(bool value) { ownsHandle = value; }
 btkThrEvent::operator void*() const { return handle; }
 
 btkString::operator char const*() const { return data; }
@@ -1066,7 +1100,9 @@ template class btkQueueBase<btkLogArea*, btkQueueImpl, btkQueueIterImpl>;
 template class btkStackBase<void*, btkXArrayImpl, btkIterImpl>;
 template class btkStackBase<btkLogger*, btkXArrayImpl, btkIterImpl>;
 unsigned int btkQueueImpl::_GetSize() const { return size; }
+void btkQueueImpl::_FreeAllElems() { size = 0; }
 
+void btkBaseEvent::SetSignaled(bool value) { signaled = value; }
 btkAlwaysEvent* btkBaseEvent::GetAlwaysEvent() {
     return nullptr;
 }
@@ -1158,6 +1194,7 @@ template class btkBaseArray<TreeNodeT*, 3, btkSysAllocatorBase, 0, ArrDtorNone<T
 thrCThread::operator thrCThread*() { return this; }
 thrLocalObject::operator thrLocalObject*() { return this; }
 thrMutex::operator thrMutex*() { return this; }
+void thrMutex::RegisterUnlock() { registered = 0; }
 thrSemaphore::operator thrSemaphore*() { return this; }
 
 bool btkLogMemConfig::IsModified() const {
@@ -1184,6 +1221,14 @@ bool btkDummyLogStream::LogMessage(__timeb64*, char, btkString const&, btkString
     return true;
 }
 bool btkRegistryMSNode::NeedsDelete() const { return true; }
+void btkLogOptions::UseHourLogs(bool value) { useHourLogs = value; }
+void httpEntityHeader::Clear() { value = 0; }
+void httpGeneralHeader::Clear() { value = 0; }
+void httpRequestHeader::Clear() { value = 0; }
+void httpResponseHeader::Clear() { value = 0; }
+template<class T>
+void dsArrayIter<T>::SetAtFirst() { state = 0; }
+template class dsArrayIter<trap>;
 long btkRegistryMSNode::GetMSWindowsError() const { return windowsError; }
 unsigned long btkProcess::GetId() const { return id; }
 bool btkDummyLogSubStream::OnClose() { return true; }

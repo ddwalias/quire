@@ -1,4 +1,14 @@
 EXPORTS
+    ?Clear@httpEntityHeader@@UEAAXXZ @3221
+    ?Clear@httpGeneralHeader@@UEAAXXZ @3222
+    ?Clear@httpRequestHeader@@UEAAXXZ @3229
+    ?Clear@httpResponseHeader@@UEAAXXZ @3235
+    ?GrantHandleOwnership@btkSpinLock@@QEAAX_N@Z @4319
+    ?RegisterUnlock@thrMutex@@AEAAXXZ @5229
+    ?SetAtFirst@?$dsArrayIter@Utrap@@@@UEAAXXZ @5426
+    ?SetSignaled@btkBaseEvent@@IEAAX_N@Z @5616
+    ?UseHourLogs@btkLogOptions@@QEAAX_N@Z @5977
+    ?_FreeAllElems@btkQueueImpl@@MEAAXXZ @6189
     ?SetInfo@btkErrorInfo@@QEAAXW4BtkErrorT@@W4LogLevelT@@PEAXPEBDZZ @5552
     ?SetInfov@btkErrorInfo@@QEAAXW4BtkErrorT@@W4LogLevelT@@PEAXPEBDPEAD@Z @5553
     ?GetError@btkSocket@@QEBA?AW4errstatus@@XZ @3946
