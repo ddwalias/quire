@@ -49,6 +49,19 @@ public:
         void* second;
         void* third;
     };
+
+    // Node of the multi-producer queue: five words. The copy moves the whole node as one block.
+    struct NodeT {
+        NodeT(void const* first, void const* second);
+        NodeT(void const* first, void const* second, NodeT* link, long long tag);
+        NodeT& operator=(NodeT const& other);
+
+        NodeT* next;
+        void const* first;
+        void const* second;
+        NodeT* link;
+        long long tag;
+    };
 };
 
 class btkLLSCVar {
@@ -169,6 +182,22 @@ bool btkSPSCQueue::ListT::IsEmpty()
         btkMbRead();
     }
     return head == cursor;
+}
+
+btkMPMCQueue::NodeT::NodeT(void const* first, void const* second)
+    : next(nullptr), first(first), second(second), link(nullptr), tag(0x200000000)
+{
+}
+
+btkMPMCQueue::NodeT::NodeT(void const* first, void const* second, NodeT* link, long long tag)
+    : next(nullptr), first(first), second(second), link(link), tag(tag)
+{
+}
+
+btkMPMCQueue::NodeT& btkMPMCQueue::NodeT::operator=(NodeT const& other)
+{
+    memcpy(this, &other, sizeof(*this));
+    return *this;
 }
 
 btkMPMCQueue::LLSCVarT::LLSCVarT()

@@ -1,5 +1,7 @@
 EXPORTS
     ??0LLSCVarT@btkMPMCQueue@@QEAA@XZ @1
+    ??0NodeT@btkMPMCQueue@@QEAA@PEBX0@Z @3
+    ??0NodeT@btkMPMCQueue@@QEAA@PEBX0PEAU01@_J@Z @4
     ??0btkCbStack@@QEAA@XZ @5
     ??0btkLQNode@@QEAA@PEBX0@Z @11
     ??2?$BaseInfoT@UbtkSysAllocatorBase@@@@SAPEAX_KPEAX@Z @63
@@ -16,6 +18,7 @@ EXPORTS
     ??3btkTlsKey@@SAXPEAX0@Z @100
     ??4LLSCVarT@btkMPMCQueue@@QEAAAEAU01@$$QEAU01@@Z @105
     ??4ListT@btkSPSCQueue@@QEAAAEAV01@AEBV01@@Z @107
+    ??4NodeT@btkMPMCQueue@@QEAAAEAU01@AEBU01@@Z @109
     ??4btkLLSCVar@@QEAAAEAV0@AEBV0@@Z @111
     ??4btkLQNode@@QEAAAEAU0@$$QEAU0@@Z @112
     ??4btkLQNode@@QEAAAEAU0@AEBU0@@Z @113
