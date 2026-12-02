@@ -1,4 +1,9 @@
 EXPORTS
+    ??0btkMappedRegion@@AEAA@AEBV0@@Z @897
+    ??0btkMappedRegion@@QEAA@XZ @898
+    ??1btkMappedRegion@@QEAA@XZ @1606
+    ??4btkMappedRegion@@AEAAAEAV0@AEBV0@@Z @1863
+    ??8btkMappedRegion@@AEBA_NAEBV0@@Z @2053
     ??0btkTimeval@@QEAA@XZ @1055
     ??4btkTimeval@@QEAAAEAV0@AEBV0@@Z @1883
     ??4btkTimeval@@QEAAAEAV0@H@Z @1884

@@ -32,12 +32,16 @@ private:
 
 class btkMappedRegion {
 public:
+    btkMappedRegion();
+    ~btkMappedRegion();
     void* Base() const;
     unsigned __int64 Length() const;
 private:
+    btkMappedRegion(const btkMappedRegion&);
+    btkMappedRegion& operator=(const btkMappedRegion&);
+    bool operator==(btkMappedRegion const&) const;
     void* base;
     unsigned __int64 length;
-    bool operator==(btkMappedRegion const&) const;
 };
 
 class btkMemMapping {
@@ -1343,6 +1347,10 @@ int btkObject::GetError() const { return error; }
 bool btkObject::IsError() const { return error != 0; }
 void btkObject::ClearError() { error = 0; }
 void btkObject::SetError(int value) { error = value; }
+btkMappedRegion::btkMappedRegion() : base(nullptr), length(0) {}
+btkMappedRegion::btkMappedRegion(btkMappedRegion const&) {}
+btkMappedRegion::~btkMappedRegion() {}
+btkMappedRegion& btkMappedRegion::operator=(btkMappedRegion const&) { return *this; }
 bool btkMappedRegion::operator==(btkMappedRegion const&) const { return false; }
 bool btkMemMapping::operator==(btkMemMapping const&) const { return false; }
 
