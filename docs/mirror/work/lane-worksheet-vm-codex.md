@@ -1,7 +1,7 @@
-# WorksheetViewModel checkpoint
+# WorksheetViewModel checkpoint (codex-wsvm)
 
-- Owner: worksheet-vm-codex
-- Branch: feature/worksheet-vm-codex
-- Members: WorksheetCommand, AddWordToDictionaryCommand, AddItemAtInsertionPointAndActivateCommand, RemoveActiveItemCommand, CreateTextRegionFromEquationControlCommand, CreateTextRegionFromWhiteboardControlCommand.
-- Release IL report: `.mirror-cache/release-il-002b9c68640f/release-il.json`; whole type fails on existing members; changed nested command members have no mismatch entries.
-- Parked: RemoveItemCommand Undo contains an ExecuteOnLoad lambda that affects closure ordinals; one focused attempt not yet completed.
+- Owner: codex-wsvm
+- Branch: feature/codex-wsvm
+- Exact this batch: `FindOnce`, `DeleteItemIfNeeded`.
+- Release IL: `python tools/validation/release_il.py --base main --project Quire.Controls.Worksheet` PASS, 3111 checked; report `.mirror-cache/release-il-0bec59f9947a/release-il.json`.
+- Remaining open or parked members: constructors and `.cctor`, `CanDeleteVerticalSpace`, `AddItemAtLocation`, `CanMoveInDirection`, both `DirectionalMoveHandler` overloads, `OnRequestMoveAndResize`, `Paste`, `ChangePageLayoutAndGridAreaIfNeeded`, `SetupDefaultPageLayout`, `UpdateIsRegionBorderShownState`, `GetTabNavigatableItems`, `ChildTriggeredResizeHandler`, `HandlePageWideSizableHeightChanged`, `HandleHeaderFooterNavigation`, `HandlePageWideSizablePasted`, `MoveByPage`, `HandleItemsOverlapWithPageWideSizables`, and `GetLastVisibleCalculatable`.

@@ -2661,7 +2661,56 @@ public int GetItemWorksheetPageIndex(IWhiteboardItem item)
     }
 
 public bool FindOnce(string text, bool startFromCaret, LogicalDirection direction, FindOptions options, List<Pair<int, int>> subscriptPositions)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    {
+        if (!IsContentActive)
+        {
+            IHeaderFooterControl headerFooter = IsFirstPageHeaderFooterDifferent && ActivePage?.PageNumber == 1 ? FirstPageHeader : Header;
+            IHeaderFooterControl firstPageFooter = IsFirstPageHeaderFooterDifferent && ActivePage?.PageNumber == 1 ? FirstPageFooter : Footer;
+            IFindRestrictor findRestrictor = HeaderFooterSearchRestrictor.CreateFindRestrictor(headerFooter);
+            IFindRestrictor findRestrictor2 = HeaderFooterSearchRestrictor.CreateFindRestrictor(firstPageFooter);
+            if (!findRestrictor.CanSearch || !findRestrictor2.CanSearch)
+            {
+                return false;
+            }
+            if (startFromCaret)
+            {
+                if (direction == LogicalDirection.Forward && IsFooterActive)
+                {
+                    return findRestrictor2.FindOnce(text, true, direction, options, subscriptPositions);
+                }
+                if (direction == LogicalDirection.Backward && IsHeaderActive)
+                {
+                    return findRestrictor.FindOnce(text, true, direction, options, subscriptPositions);
+                }
+            }
+            IFindRestrictor findRestrictor3 = direction == LogicalDirection.Forward ? findRestrictor : findRestrictor2;
+            IFindRestrictor findRestrictor4 = findRestrictor3 == findRestrictor ? findRestrictor2 : findRestrictor;
+            if (!findRestrictor3.FindOnce(text, startFromCaret, direction, options, subscriptPositions))
+            {
+                return findRestrictor4.FindOnce(text, false, direction, options, subscriptPositions);
+            }
+            return true;
+        }
+        IEnumerable<IFindRestrictor> enumerable;
+        if (LogicalDirection.Forward == direction)
+        {
+            enumerable = GetSearchableRegions(startFromCaret ? (ActiveItem ?? _model.FirstItemInDirection(WorksheetItems, Direction.Right, InsertionPoint)) : null, null);
+        }
+        else
+        {
+            enumerable = GetSearchableRegions(null, startFromCaret ? (ActiveItem ?? _model.FirstItemInDirection(WorksheetItems, Direction.Left, InsertionPoint)) : null).Reverse();
+        }
+        startFromCaret = startFromCaret && enumerable.IsNotEmpty() && enumerable.First().SearchableRegion == ActiveItem;
+        foreach (IFindRestrictor item in enumerable)
+        {
+            if (item.FindOnce(text, startFromCaret, direction, options, subscriptPositions))
+            {
+                return true;
+            }
+            startFromCaret = false;
+        }
+        return false;
+    }
 
 public Point GetDescendantInsertionPoint()
     {
@@ -3262,9 +3311,17 @@ private void SetInsertionPointOnAppropriatePage(Point insertionPoint)
         ClearSelection();
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad emits callvirt for WorksheetCommand.Execute on a nonvirtual instance")]
 private void DeleteItemIfNeeded(global::Quire.Controls.Core.IWhiteboardItem item)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    {
+        if (item == null)
+        {
+            return;
+        }
+        if (WorksheetItems.Contains(item) && ItemManager.ShouldItemBeDeletedIfEmpty(item) && !SelectedItems.Contains(item) && item.IsEmpty)
+        {
+            ((WorksheetCommand)new RemoveItemCommand(this, item, activateItemOnUndo: true)).Execute();
+        }
+    }
 
 private void UpdateWorksheetGridSize()
     {
