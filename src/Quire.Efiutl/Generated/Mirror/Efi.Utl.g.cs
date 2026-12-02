@@ -39,8 +39,6 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static bool is_int(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static int as_int(object v, uint param, string msg, global::Quire.Efi.Utl.predicate_int p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static unsafe bool is_bool(object v, global::Quire.Efi.Utl.predicate_bool p, bool* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static unsafe bool is_bool(object v, bool* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

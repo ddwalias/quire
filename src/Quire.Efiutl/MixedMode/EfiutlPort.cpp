@@ -343,6 +343,9 @@ namespace Quire::Efi
         [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_scalar, efiutl")]
         delegate bool predicate_scalar(Quire::Mcd::NumVal^ value);
 
+        [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_int, efiutl")]
+        delegate bool predicate_int(int value);
+
         static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param,
             System::String^ message, predicate_scalar^ predicate)
         {
@@ -375,6 +378,25 @@ namespace Quire::Efi
         static int as_int(System::Object^ value, unsigned int param, System::String^ message)
         {
             return ::Efi::Error::as_int(value, param, message);
+        }
+
+        static int as_int(System::Object^ value, unsigned int param, System::String^ message,
+            predicate_int^ predicate)
+        {
+            int result;
+            unsigned char isInteger = false;
+            if (value != nullptr)
+            {
+                isInteger = static_cast<Quire::Mcd::DimVal^>(value)->isInt(&result);
+            }
+
+            if (isInteger && predicate(result))
+            {
+                return result;
+            }
+
+            ::Efi::Throw(message, param);
+            return 0;
         }
 
         static int as_int(System::Object^ value, unsigned int param)
