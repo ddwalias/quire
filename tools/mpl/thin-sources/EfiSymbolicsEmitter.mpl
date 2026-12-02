@@ -367,6 +367,8 @@ field _preemit28
 static _preemit28 : Mpl.Object = delegate _preemit
 field $$4v7_8f4481452
 static $$4v7_8f4481452 : System.Delegate = delegate $$4v7_8f44814
+field $$4u8_8ef863c106
+static $$4u8_8ef863c106 : System.Delegate = delegate $$4u8_8ef863c
 field $$4v5_8f4448429
 static $$4v5_8f4448429 : System.Delegate = delegate $$4v5_8f44484
 field $$4v4_8f443c430
@@ -741,6 +743,10 @@ $$4t9_8ef062c :: Mpl.Object->Mpl.Object;
 $$4t9_8ef062c ignored = tail eempty null
 $$4u9_8ef86fc :: Mpl.Object->Mpl.Object;
 $$4u9_8ef86fc ignored = tail emitString "}"
+$$4u8_8ef863c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4u8_8ef863c labels ignored = tail eBind (emitString (Efi.LabelUtils.RLLabelsValue(labels))) EfiSymbolicsEmitter.values.$$4u9_8ef86fc105
+$$4u7_8ef857c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4u7_8ef857c labels ignored = let saved : Mpl.Object = labels in tail eBind (emitString "{") (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4u8_8ef863c106 saved 2)
 $$4uo_8f478bc :: Mpl.Object->Mpl.Object;
 $$4uo_8f478bc ignored = tail emitString EfiSymbolicsLexer.values.lexer_labeled_id_suffix
 $$4un_8f477fc :: Mpl.Object->Mpl.Object->Mpl.Object;
