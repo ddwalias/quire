@@ -3311,10 +3311,22 @@ private void SetInsertionPointOnAppropriatePage(Point insertionPoint)
         ClearSelection();
     }
 
-[global::Quire.Mirror.MirrorStub]
-[global::Quire.Mirror.MirrorBlocked("The body and WorksheetCommand callvirt match, but Mathcad's null guard branches to the short return path while Roslyn emits a distant branch target for all tried positive and negative guard forms.")]
 private void DeleteItemIfNeeded(global::Quire.Controls.Core.IWhiteboardItem item)
-    => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+{
+    if (item == null || !WorksheetItems.Contains(item))
+    {
+        return;
+    }
+    if (!ItemManager.ShouldItemBeDeletedIfEmpty(item) || SelectedItems.Contains(item))
+    {
+        return;
+    }
+    if (item.IsEmpty)
+    {
+        WorksheetCommand worksheetCommand = new RemoveItemCommand(this, item, activateItemOnUndo: true);
+        worksheetCommand.Execute();
+    }
+}
 
 private void UpdateWorksheetGridSize()
     {
