@@ -25,6 +25,17 @@ This supersedes D6's proposed Fluent.Ribbon/AvalonDock substitutions for these t
 The user lifted D5's deferral of `Ptc.OleInterop`. It is mirrored now as a C++/CLI project in its original language
 (D20) with the pinned MSVC 19.51.36246 (D19). `Ptc.License.Plpf` stays deferred.
 
+## D36: D5 is obsolete; everything is mirrored (2026-12-02)
+
+The user declared D5 obsolete: licensing and Creo platform binaries are no longer deferred, and the goal is to mirror
+every binary in the Mathcad Prime install. This covers `Ptc.License.Plpf`, `LicenseWizard` (managed and native host),
+the native licensing and platform libraries (`liappcoremt`, `licommonmt`, `limanifestmt`, `lutilsmt`, `rtlcoremt`,
+`srvcmgrmt`, `telecon_utils`, `utfstrmt`, `prod_dcu.exe`) and the `chartappole_sh/` Creo folder. D34's remaining
+"`Ptc.License.Plpf` stays deferred" no longer applies. Language and project rules are unchanged: managed assemblies by
+their original language, C++/CLI as C++/CLI (D20), native DLLs as native projects outside the IL gate (D10). The
+`Rules.IsDeferredAssembly`/`NotMirrored` entries and the `deferred: licensing`/`deferred: PTC Creo platform` rows in
+the type map and assembly map are removed as each assembly gets a project.
+
 ## D35: Mpl-compiled assemblies are investigated through Quire.Mpl.Emit (2026-11-27)
 
 `Quire.Mcd` and `Quire.Mpl.Modules` hold Mpl-compiled members whose Mathcad IL uses `.maxstack 48` and `tail.` calls, which
@@ -401,7 +412,7 @@ mode, which supersedes D25's parking for functions that a `/GL` build reproduces
 - **D3:** Preserve visibility, including internal and private members.
 - **D8:** `System.Reflection.Emit.PTC.Mathcad.Mpl` maps to `System.Reflection.Emit.Quire.Mpl`.
 - **D4:** Unimplemented features stay hidden in the shipping UI.
-- **D5:** Creo platform and licensing libraries remain deferred ([scope](scope.md)).
+- **D5:** Creo platform and licensing libraries remain deferred ([scope](scope.md)). **Obsolete: superseded by D36.**
 - **D10:** Native engine internals have no managed IL counterpart, so the Release IL gate does not cover them.
   Under D20 each native DLL is still mirrored as a native project that the C++/CLI mirrors link against, and it
   takes its place in the [completion order](assembly-map.md) like any other assembly.
