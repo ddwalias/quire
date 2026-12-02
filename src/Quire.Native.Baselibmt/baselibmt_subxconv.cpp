@@ -136,6 +136,26 @@ private:
     __int64 value;
 };
 
+struct sockaddr_in6;
+
+class btkIPAddressFactory {
+protected:
+    virtual bool GetNextHostName(btkString&);
+    virtual bool GetNextIPAddress(btkString&);
+    virtual bool GetNextSockAddress(sockaddr_in6&);
+};
+
+class btkFSPath {
+private:
+    bool ParseOpaque(void*, wchar_t*, wchar_t const*, wchar_t const*);
+    bool ParseOpaque(void*, wchar_t*, wchar_t const*, char const*);
+};
+
+class btkStreamBase {
+public:
+    virtual bool SetBufSize(unsigned __int64);
+};
+
 struct DefaultHandleCloser {};
 struct PsHandleCloser {};
 struct btkStdAllocatorBase {};
@@ -1047,6 +1067,14 @@ __int64 btkRandomBuf::showmanyc() { return 0; }
 int uuid_mac_address(unsigned char*, unsigned __int64) { return 0; }
 bool Process_CanWait(void*) { return true; }
 bool Process_CheckZombie(void*) { return false; }
+bool btkIPAddressFactory::GetNextHostName(btkString&) { return false; }
+bool btkIPAddressFactory::GetNextIPAddress(btkString&) { return false; }
+bool btkIPAddressFactory::GetNextSockAddress(sockaddr_in6&) { return false; }
+bool ParseASCTimeDate(char const*, btkTime&) { return false; }
+bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, wchar_t const*) { return false; }
+bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, char const*) { return false; }
+bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }
+extern "C" bool GetSignalThreadNeeded() { return false; }
 
 #define DEFINE_STREAMBUF_DEFAULTS(type) \
     unsigned __int64 type::GetBufSize() { return 0; } \

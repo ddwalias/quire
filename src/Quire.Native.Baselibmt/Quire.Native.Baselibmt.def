@@ -1,4 +1,12 @@
 EXPORTS
+    ?GetNextHostName@btkIPAddressFactory@@MEAA_NAEAVbtkString@@@Z @4104
+    ?GetNextIPAddress@btkIPAddressFactory@@MEAA_NAEAVbtkString@@@Z @4106
+    ?GetNextSockAddress@btkIPAddressFactory@@MEAA_NAEAUsockaddr_in6@@@Z @4108
+    ?ParseASCTimeDate@@YA_NPEBDAEAVbtkTime@@@Z @4966
+    ?ParseOpaque@btkFSPath@@AEAA_NPEAXPEA_WPEB_W2@Z @4995
+    ?ParseOpaque@btkFSPath@@AEAA_NPEAXPEA_WPEB_WPEBD@Z @4996
+    ?SetBufSize@btkStreamBase@@UEAA_N_K@Z @5439
+    GetSignalThreadNeeded @6986
     ?GetId@btkDNSHeader@@QEBAIXZ @4006
     ?SetId@btkDNSHeader@@QEAAXI@Z @5547
     ?SetPortN@btkNetAddress@@QEAAXH@Z @5601
