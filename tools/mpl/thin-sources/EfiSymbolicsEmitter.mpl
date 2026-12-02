@@ -708,6 +708,12 @@ $$4sv_8ef2c2c :: Mpl.Object->Mpl.Object;
 $$4sv_8ef2c2c value = tail (value - 1)
 $$4u5_8ef4bbc :: Mpl.Object->Mpl.Object;
 $$4u5_8ef4bbc value = tail (value + 1)
+$$4v7_8f44814 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4v7_8f44814 expression arguments = tail pe_return (new EfiSymbolicsParser.App(expression, arguments))
+$$4v9_8f44a24 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4v9_8f44a24 format arguments = tail pe_return (preemitAxiomDeriv format arguments)
+$$4va_8f44ae4 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4va_8f44ae4 format arguments = tail pe_return (preemitAxiomPDeriv format arguments)
 $iparens_l_any_89324ac :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
 $iparens_l_any_89324ac ignored_left ignored_right result = result
 $iparens_r_any_893261c :: Mpl.Object->Mpl.Object->Mpl.Object->Mpl.Object;
