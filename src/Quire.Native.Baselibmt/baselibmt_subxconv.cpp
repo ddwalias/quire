@@ -336,6 +336,16 @@ private:
 
 enum ftpReplyCode_t {};
 
+enum BtkErrorT {};
+
+class btkErrorInfo {
+public:
+    BtkErrorT GetCode() const;
+private:
+    char reserved[16];
+    BtkErrorT code;
+};
+
 class ftpReply {
 public:
     ftpReplyCode_t GetCode() const;
@@ -1025,6 +1035,7 @@ unsigned int btkDNSHeader::GetId() const { return id; }
 void btkDNSHeader::SetId(unsigned int value) { id = static_cast<unsigned short>(value); }
 int btkStreamBufferSize::GetBufferSize() { return size; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
+BtkErrorT btkErrorInfo::GetCode() const { return code; }
 void* btkRegistryData::GetBuffer() { return buffer; }
 btkRegistryKeyBase::ValueType btkRegistryData::GetType() { return type; }
 int btkRegistryData::GetLength() { return length; }

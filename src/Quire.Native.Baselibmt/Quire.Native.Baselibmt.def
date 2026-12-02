@@ -1,4 +1,5 @@
 EXPORTS
+    ?GetCode@btkErrorInfo@@QEBA?AW4BtkErrorT@@XZ @3866
     ?GetNextHostName@btkIPAddressFactory@@MEAA_NAEAVbtkString@@@Z @4104
     ?GetNextIPAddress@btkIPAddressFactory@@MEAA_NAEAVbtkString@@@Z @4106
     ?GetNextSockAddress@btkIPAddressFactory@@MEAA_NAEAUsockaddr_in6@@@Z @4108
