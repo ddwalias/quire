@@ -1,4 +1,7 @@
 EXPORTS
+    ?Size@?$btkQueueBase@PEAXVbtkQueueImpl@@VbtkQueueIterImpl@@@@QEBAIXZ @5680
+    ?Size@?$btkStackBase@PEAXVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @5681
+    ?_GetSize@btkQueueImpl@@IEBAIXZ @6194
     ?GetSize@?$btkMapBase@HPEAVbtkDatagramSocket@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4205
     ?GetSize@?$btkMapBase@PEAXPEAXVbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4206
     ?GetSize@?$btkMapBase@PEBDPEAVMapPropField@btkPropertyMap@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAIXZ @4207

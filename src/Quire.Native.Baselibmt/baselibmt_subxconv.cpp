@@ -235,6 +235,14 @@ class btkDatagramSocket;
 class btkRegistryUnixNode;
 struct intStruct;
 enum LogLevelT {};
+class btkQueueIterImpl;
+class btkQueueImpl {
+protected:
+    unsigned int _GetSize() const;
+private:
+    char reserved[36];
+    unsigned int size;
+};
 template<class Key, class Value> class btkPair {};
 
 template<class Key, class Value, class ArrayImpl, class IterImpl>
@@ -953,6 +961,35 @@ template class btkMapBase<btkString, btkRegistryData*, btkClassXArrayImpl, btkMa
 template class btkMapBase<btkString, btkRegistryUnixNode*, btkClassXArrayImpl, btkMapIterImpl>;
 template class btkMapBase<btkString, btkString, btkClassXArrayImpl, btkMapIterImpl>;
 template class btkMapBase<btkString, LogLevelT, btkClassXArrayImpl, btkMapIterImpl>;
+
+template<class T, class QueueImpl, class IterImpl>
+class btkQueueBase {
+public:
+    unsigned int Size() const;
+private:
+    char reserved[36];
+    unsigned int size;
+};
+
+template<class T, class ArrayImpl, class IterImpl>
+class btkStackBase {
+public:
+    unsigned int Size() const;
+private:
+    char reserved[20];
+    unsigned int size;
+};
+
+template<class T, class QueueImpl, class IterImpl>
+unsigned int btkQueueBase<T, QueueImpl, IterImpl>::Size() const { return size; }
+template<class T, class ArrayImpl, class IterImpl>
+unsigned int btkStackBase<T, ArrayImpl, IterImpl>::Size() const { return size; }
+
+template class btkQueueBase<void*, btkQueueImpl, btkQueueIterImpl>;
+template class btkQueueBase<btkLogArea*, btkQueueImpl, btkQueueIterImpl>;
+template class btkStackBase<void*, btkXArrayImpl, btkIterImpl>;
+template class btkStackBase<btkLogger*, btkXArrayImpl, btkIterImpl>;
+unsigned int btkQueueImpl::_GetSize() const { return size; }
 
 btkAlwaysEvent* btkBaseEvent::GetAlwaysEvent() {
     return nullptr;
