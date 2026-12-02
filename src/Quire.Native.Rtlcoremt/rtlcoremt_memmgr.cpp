@@ -263,4 +263,52 @@ void mem_target_02A9E0(void) {}
 void mem_target_02AA20(void) {}
 void mem_target_02ADA0(void) {}
 
+// Allocator root bodies and remaining hook callers stay parked until their shared helpers are reproduced.
+void mem_target_001B40(void) {}
+void mem_target_001B90(void) {}
+void mem_target_001BF0(void) {}
+void mem_target_001C40(void) {}
+void mem_target_001C90(void) {}
+void mem_target_001CF0(void) {}
+void mem_target_01AF70(void) {}
+void mem_target_01B000(void) {}
+void mem_target_01B070(void) {}
+void mem_target_01B0B0(void) {}
+void mem_target_01B0E0(void) {}
+void mem_target_01B100(void) {}
+void mem_target_01B120(void) {}
+void mem_target_01B150(void) {}
+void mem_target_01B170(void) {}
+void mem_target_01B190(void) {}
+void mem_target_01B1B0(void) {}
+void mem_target_01B1E0(void) {}
+void mem_target_01B210(void) {}
+void mem_target_01B260(void) {}
+void mem_target_01B2B0(void) {}
+void mem_target_01B2F0(void) {}
+void mem_target_01B350(void) {}
+void mem_target_01B3B0(void) {}
+void mem_target_01B3D0(void) {}
+void mem_target_01B400(void) {}
+void mem_target_01B420(void) {}
+void mem_target_01B4C0(void) {}
+void mem_target_01B550(void) {}
+void mem_target_01B5A0(void) {}
+void mem_target_01B5E0(void) {}
+void mem_target_01B620(void) {}
+void mem_target_01B670(void) {}
+void mem_target_01B6B0(void) {}
+void mem_target_01B700(void) {}
+void mem_target_01B740(void) {}
+void mem_target_01B7C0(void) {}
+void mem_target_01B870(void) {}
+void mem_target_01B8A0(void) {}
+void mem_target_01B8F0(void) {}
+void mem_target_01B910(void) {}
+void mem_target_029650(void) {}
+void mem_target_0296C0(void) {}
+void mem_target_029730(void) {}
+void mem_target_029750(void) {}
+void mem_target_0297A0(void) {}
+
 }

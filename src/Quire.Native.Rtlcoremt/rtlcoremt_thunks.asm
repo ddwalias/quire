@@ -204,6 +204,53 @@ EXTERN mem_target_02A9E0:PROC
 EXTERN mem_target_02AA20:PROC
 EXTERN mem_target_02ADA0:PROC
 
+EXTERN mem_target_001B40:PROC
+EXTERN mem_target_001B90:PROC
+EXTERN mem_target_001BF0:PROC
+EXTERN mem_target_001C40:PROC
+EXTERN mem_target_001C90:PROC
+EXTERN mem_target_001CF0:PROC
+EXTERN mem_target_01AF70:PROC
+EXTERN mem_target_01B000:PROC
+EXTERN mem_target_01B070:PROC
+EXTERN mem_target_01B0B0:PROC
+EXTERN mem_target_01B0E0:PROC
+EXTERN mem_target_01B100:PROC
+EXTERN mem_target_01B120:PROC
+EXTERN mem_target_01B150:PROC
+EXTERN mem_target_01B170:PROC
+EXTERN mem_target_01B190:PROC
+EXTERN mem_target_01B1B0:PROC
+EXTERN mem_target_01B1E0:PROC
+EXTERN mem_target_01B210:PROC
+EXTERN mem_target_01B260:PROC
+EXTERN mem_target_01B2B0:PROC
+EXTERN mem_target_01B2F0:PROC
+EXTERN mem_target_01B350:PROC
+EXTERN mem_target_01B3B0:PROC
+EXTERN mem_target_01B3D0:PROC
+EXTERN mem_target_01B400:PROC
+EXTERN mem_target_01B420:PROC
+EXTERN mem_target_01B4C0:PROC
+EXTERN mem_target_01B550:PROC
+EXTERN mem_target_01B5A0:PROC
+EXTERN mem_target_01B5E0:PROC
+EXTERN mem_target_01B620:PROC
+EXTERN mem_target_01B670:PROC
+EXTERN mem_target_01B6B0:PROC
+EXTERN mem_target_01B700:PROC
+EXTERN mem_target_01B740:PROC
+EXTERN mem_target_01B7C0:PROC
+EXTERN mem_target_01B870:PROC
+EXTERN mem_target_01B8A0:PROC
+EXTERN mem_target_01B8F0:PROC
+EXTERN mem_target_01B910:PROC
+EXTERN mem_target_029650:PROC
+EXTERN mem_target_0296C0:PROC
+EXTERN mem_target_029730:PROC
+EXTERN mem_target_029750:PROC
+EXTERN mem_target_0297A0:PROC
+
 .code
 PUBLIC btkThrGetCurThreadID
 btkThrGetCurThreadID PROC
@@ -1743,6 +1790,661 @@ win32RegOpenKeyExA PROC
     jmp QWORD PTR [mem_slot_05E6A8]
 win32RegOpenKeyExA ENDP
 
+; Memory hook exports retain the original 48 FF 25 jump-through-slot encoding.
+PUBLIC mem_thunk_0062
+mem_thunk_0062 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0062 ENDP
+
+PUBLIC mem_thunk_0064
+mem_thunk_0064 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D008]
+mem_thunk_0064 ENDP
+
+PUBLIC mem_thunk_0067
+mem_thunk_0067 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0067 ENDP
+
+PUBLIC mem_thunk_0068
+mem_thunk_0068 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0068 ENDP
+
+PUBLIC mem_thunk_0071
+mem_thunk_0071 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0071 ENDP
+
+PUBLIC mem_thunk_0073
+mem_thunk_0073 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0073 ENDP
+
+PUBLIC mem_thunk_0075
+mem_thunk_0075 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0075 ENDP
+
+PUBLIC mem_thunk_0077
+mem_thunk_0077 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0077 ENDP
+
+PUBLIC mem_thunk_0080
+mem_thunk_0080 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0080 ENDP
+
+PUBLIC mem_thunk_0081
+mem_thunk_0081 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0081 ENDP
+
+PUBLIC mem_thunk_0082
+mem_thunk_0082 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D018]
+mem_thunk_0082 ENDP
+
+PUBLIC mem_thunk_0083
+mem_thunk_0083 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D018]
+mem_thunk_0083 ENDP
+
+PUBLIC mem_thunk_0084
+mem_thunk_0084 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D018]
+mem_thunk_0084 ENDP
+
+PUBLIC mem_thunk_0088
+mem_thunk_0088 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0088 ENDP
+
+PUBLIC mem_thunk_0089
+mem_thunk_0089 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0089 ENDP
+
+PUBLIC mem_thunk_0092
+mem_thunk_0092 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0092 ENDP
+
+PUBLIC mem_thunk_0093
+mem_thunk_0093 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0093 ENDP
+
+PUBLIC mem_thunk_0095
+mem_thunk_0095 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0095 ENDP
+
+PUBLIC mem_thunk_0096
+mem_thunk_0096 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0096 ENDP
+
+PUBLIC mem_thunk_0098
+mem_thunk_0098 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0098 ENDP
+
+PUBLIC mem_thunk_0099
+mem_thunk_0099 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0099 ENDP
+
+PUBLIC mem_thunk_0101
+mem_thunk_0101 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0101 ENDP
+
+PUBLIC mem_thunk_0102
+mem_thunk_0102 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0102 ENDP
+
+PUBLIC mem_thunk_0146
+mem_thunk_0146 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0146 ENDP
+
+PUBLIC mem_thunk_0147
+mem_thunk_0147 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D008]
+mem_thunk_0147 ENDP
+
+PUBLIC mem_thunk_0149
+mem_thunk_0149 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0149 ENDP
+
+PUBLIC mem_thunk_0150
+mem_thunk_0150 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0150 ENDP
+
+PUBLIC mem_thunk_0151
+mem_thunk_0151 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0151 ENDP
+
+PUBLIC mem_thunk_0152
+mem_thunk_0152 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0152 ENDP
+
+PUBLIC mem_thunk_0153
+mem_thunk_0153 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0153 ENDP
+
+PUBLIC mem_thunk_0154
+mem_thunk_0154 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0154 ENDP
+
+PUBLIC mem_thunk_0155
+mem_thunk_0155 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0155 ENDP
+
+PUBLIC mem_thunk_0156
+mem_thunk_0156 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D018]
+mem_thunk_0156 ENDP
+
+PUBLIC mem_thunk_0157
+mem_thunk_0157 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D018]
+mem_thunk_0157 ENDP
+
+PUBLIC mem_thunk_0158
+mem_thunk_0158 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D018]
+mem_thunk_0158 ENDP
+
+PUBLIC mem_thunk_0159
+mem_thunk_0159 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0159 ENDP
+
+PUBLIC mem_thunk_0160
+mem_thunk_0160 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0160 ENDP
+
+PUBLIC mem_thunk_0161
+mem_thunk_0161 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0161 ENDP
+
+PUBLIC mem_thunk_0162
+mem_thunk_0162 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0162 ENDP
+
+PUBLIC mem_thunk_0163
+mem_thunk_0163 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0163 ENDP
+
+PUBLIC mem_thunk_0164
+mem_thunk_0164 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0164 ENDP
+
+PUBLIC mem_thunk_0165
+mem_thunk_0165 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0165 ENDP
+
+PUBLIC mem_thunk_0166
+mem_thunk_0166 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0166 ENDP
+
+PUBLIC mem_thunk_0167
+mem_thunk_0167 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0167 ENDP
+
+PUBLIC mem_thunk_0168
+mem_thunk_0168 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0168 ENDP
+
+PUBLIC mem_thunk_0169
+mem_thunk_0169 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0169 ENDP
+
+PUBLIC mem_thunk_0170
+mem_thunk_0170 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0170 ENDP
+
+PUBLIC mem_thunk_0171
+mem_thunk_0171 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0171 ENDP
+
+PUBLIC mem_thunk_0172
+mem_thunk_0172 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0172 ENDP
+
+PUBLIC mem_thunk_0173
+mem_thunk_0173 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0173 ENDP
+
+PUBLIC mem_thunk_0174
+mem_thunk_0174 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+mem_thunk_0174 ENDP
+
+PUBLIC mem_thunk_0210
+mem_thunk_0210 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0210 ENDP
+
+PUBLIC mem_thunk_0212
+mem_thunk_0212 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0212 ENDP
+
+PUBLIC mem_thunk_0213
+mem_thunk_0213 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0213 ENDP
+
+PUBLIC mem_thunk_0215
+mem_thunk_0215 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0215 ENDP
+
+PUBLIC mem_thunk_0216
+mem_thunk_0216 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0216 ENDP
+
+PUBLIC mem_thunk_0217
+mem_thunk_0217 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+mem_thunk_0217 ENDP
+
+PUBLIC mem_thunk_0267
+mem_thunk_0267 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D028]
+mem_thunk_0267 ENDP
+
+PUBLIC mem_thunk_0268
+mem_thunk_0268 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D028]
+mem_thunk_0268 ENDP
+
+PUBLIC mem_thunk_0269
+mem_thunk_0269 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D028]
+mem_thunk_0269 ENDP
+
+PUBLIC mem_thunk_0270
+mem_thunk_0270 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D028]
+mem_thunk_0270 ENDP
+
+PUBLIC mem_thunk_0271
+mem_thunk_0271 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D028]
+mem_thunk_0271 ENDP
+
+PUBLIC mem_thunk_0272
+mem_thunk_0272 PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D028]
+mem_thunk_0272 ENDP
+
+PUBLIC btkAlloc
+btkAlloc PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D008]
+btkAlloc ENDP
+
+PUBLIC btkFree
+btkFree PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D018]
+btkFree ENDP
+
+PUBLIC btkReAlloc
+btkReAlloc PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D010]
+btkReAlloc ENDP
+
+PUBLIC btkSysAlloc
+btkSysAlloc PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D020]
+btkSysAlloc ENDP
+
+PUBLIC btkSysFree
+btkSysFree PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D030]
+btkSysFree ENDP
+
+PUBLIC btkSysReAlloc
+btkSysReAlloc PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05D028]
+btkSysReAlloc ENDP
+
+PUBLIC win32RegQueryValueExA
+win32RegQueryValueExA PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6B8]
+win32RegQueryValueExA ENDP
+
+PUBLIC win32RegSetValueExA
+win32RegSetValueExA PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E6C0]
+win32RegSetValueExA ENDP
+
+PUBLIC win32RemoveDirectoryA
+win32RemoveDirectoryA PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB10]
+win32RemoveDirectoryA ENDP
+
+PUBLIC win32SetCurrentDirectoryA
+win32SetCurrentDirectoryA PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB18]
+win32SetCurrentDirectoryA ENDP
+
+PUBLIC win32SetFileAttributesA
+win32SetFileAttributesA PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05EB20]
+win32SetFileAttributesA ENDP
+
+PUBLIC xar_alloc
+xar_alloc PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2B0]
+xar_alloc ENDP
+
+PUBLIC xar_alloc_LOC
+xar_alloc_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E370]
+xar_alloc_LOC ENDP
+
+PUBLIC xar_alloc_empty
+xar_alloc_empty PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2C0]
+xar_alloc_empty ENDP
+
+PUBLIC xar_alloc_empty_LOC
+xar_alloc_empty_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E380]
+xar_alloc_empty_LOC ENDP
+
+PUBLIC xar_append
+xar_append PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2D0]
+xar_append ENDP
+
+PUBLIC xar_append_LOC
+xar_append_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E390]
+xar_append_LOC ENDP
+
+PUBLIC xar_count
+xar_count PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2F8]
+xar_count ENDP
+
+PUBLIC xar_count_if_valid
+xar_count_if_valid PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E300]
+xar_count_if_valid ENDP
+
+PUBLIC xar_cpy
+xar_cpy PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E348]
+xar_cpy ENDP
+
+PUBLIC xar_cpy_LOC
+xar_cpy_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3B0]
+xar_cpy_LOC ENDP
+
+PUBLIC xar_extend
+xar_extend PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2D8]
+xar_extend ENDP
+
+PUBLIC xar_extend_LOC
+xar_extend_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E398]
+xar_extend_LOC ENDP
+
+PUBLIC xar_free
+xar_free PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2E0]
+xar_free ENDP
+
+PUBLIC xar_growth_begin
+xar_growth_begin PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E358]
+xar_growth_begin ENDP
+
+PUBLIC xar_growth_end
+xar_growth_end PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E360]
+xar_growth_end ENDP
+
+PUBLIC xar_growth_end_LOC
+xar_growth_end_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3C8]
+xar_growth_end_LOC ENDP
+
+PUBLIC xar_insert
+xar_insert PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E328]
+xar_insert ENDP
+
+PUBLIC xar_insert_LOC
+xar_insert_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3A8]
+xar_insert_LOC ENDP
+
+PUBLIC xar_last
+xar_last PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2E8]
+xar_last ENDP
+
+PUBLIC xar_max_count_get
+xar_max_count_get PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E368]
+xar_max_count_get ENDP
+
+PUBLIC xar_params
+xar_params PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E320]
+xar_params ENDP
+
+PUBLIC xar_remove
+xar_remove PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E330]
+xar_remove ENDP
+
+PUBLIC xar_replicate
+xar_replicate PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E338]
+xar_replicate ENDP
+
+PUBLIC xar_replicate_LOC
+xar_replicate_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3B8]
+xar_replicate_LOC ENDP
+
+PUBLIC xar_reserved_size
+xar_reserved_size PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E308]
+xar_reserved_size ENDP
+
+PUBLIC xar_resize
+xar_resize PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E310]
+xar_resize ENDP
+
+PUBLIC xar_resize_LOC
+xar_resize_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3A0]
+xar_resize_LOC ENDP
+
+PUBLIC xar_resize_w_check
+xar_resize_w_check PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E318]
+xar_resize_w_check ENDP
+
+PUBLIC xar_resize_w_check_LOC
+xar_resize_w_check_LOC PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3C0]
+xar_resize_w_check_LOC ENDP
+
+PUBLIC xar_shrink
+xar_shrink PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E2F0]
+xar_shrink ENDP
+
+PUBLIC zone_get_owner
+zone_get_owner PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E410]
+zone_get_owner ENDP
+
+PUBLIC zone_get_size
+zone_get_size PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3D8]
+zone_get_size ENDP
+
+PUBLIC zone_getmem
+zone_getmem PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E3F8]
+zone_getmem ENDP
+
+PUBLIC zone_rollback
+zone_rollback PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E400]
+zone_rollback ENDP
+
+PUBLIC zone_update_thread
+zone_update_thread PROC
+    DB 48h
+    jmp QWORD PTR [mem_slot_05E418]
+zone_update_thread ENDP
+
 .data
 btkThrGetCurThreadID_slot QWORD 059B26h
 btkYield_slot QWORD 059DE6h
@@ -2002,5 +2704,52 @@ mem_slot_05EB40 QWORD OFFSET mem_target_0293D0
 mem_slot_05EB48 QWORD OFFSET mem_target_029420
 mem_slot_05EB50 QWORD OFFSET mem_target_029450
 mem_slot_05EB58 QWORD OFFSET mem_target_0294A0
+
+mem_slot_05D008 QWORD OFFSET mem_target_001C40
+mem_slot_05D010 QWORD OFFSET mem_target_001C90
+mem_slot_05D018 QWORD OFFSET mem_target_001CF0
+mem_slot_05D020 QWORD OFFSET mem_target_001B40
+mem_slot_05D028 QWORD OFFSET mem_target_001B90
+mem_slot_05D030 QWORD OFFSET mem_target_001BF0
+mem_slot_05E2B0 QWORD OFFSET mem_target_01AF70
+mem_slot_05E2C0 QWORD OFFSET mem_target_01B000
+mem_slot_05E2D0 QWORD OFFSET mem_target_01B070
+mem_slot_05E2D8 QWORD OFFSET mem_target_01B0B0
+mem_slot_05E2E0 QWORD OFFSET mem_target_01B0E0
+mem_slot_05E2E8 QWORD OFFSET mem_target_01B100
+mem_slot_05E2F0 QWORD OFFSET mem_target_01B120
+mem_slot_05E2F8 QWORD OFFSET mem_target_01B150
+mem_slot_05E300 QWORD OFFSET mem_target_01B170
+mem_slot_05E308 QWORD OFFSET mem_target_01B190
+mem_slot_05E310 QWORD OFFSET mem_target_01B1B0
+mem_slot_05E318 QWORD OFFSET mem_target_01B1E0
+mem_slot_05E320 QWORD OFFSET mem_target_01B210
+mem_slot_05E328 QWORD OFFSET mem_target_01B260
+mem_slot_05E330 QWORD OFFSET mem_target_01B2B0
+mem_slot_05E338 QWORD OFFSET mem_target_01B2F0
+mem_slot_05E348 QWORD OFFSET mem_target_01B350
+mem_slot_05E358 QWORD OFFSET mem_target_01B3B0
+mem_slot_05E360 QWORD OFFSET mem_target_01B3D0
+mem_slot_05E368 QWORD OFFSET mem_target_01B400
+mem_slot_05E370 QWORD OFFSET mem_target_01B420
+mem_slot_05E380 QWORD OFFSET mem_target_01B4C0
+mem_slot_05E390 QWORD OFFSET mem_target_01B550
+mem_slot_05E398 QWORD OFFSET mem_target_01B5A0
+mem_slot_05E3A0 QWORD OFFSET mem_target_01B5E0
+mem_slot_05E3A8 QWORD OFFSET mem_target_01B620
+mem_slot_05E3B0 QWORD OFFSET mem_target_01B670
+mem_slot_05E3B8 QWORD OFFSET mem_target_01B6B0
+mem_slot_05E3C0 QWORD OFFSET mem_target_01B700
+mem_slot_05E3C8 QWORD OFFSET mem_target_01B740
+mem_slot_05E3D8 QWORD OFFSET mem_target_01B7C0
+mem_slot_05E3F8 QWORD OFFSET mem_target_01B870
+mem_slot_05E400 QWORD OFFSET mem_target_01B8A0
+mem_slot_05E410 QWORD OFFSET mem_target_01B8F0
+mem_slot_05E418 QWORD OFFSET mem_target_01B910
+mem_slot_05E6B8 QWORD OFFSET mem_target_029650
+mem_slot_05E6C0 QWORD OFFSET mem_target_0296C0
+mem_slot_05EB10 QWORD OFFSET mem_target_029730
+mem_slot_05EB18 QWORD OFFSET mem_target_029750
+mem_slot_05EB20 QWORD OFFSET mem_target_0297A0
 
 END
