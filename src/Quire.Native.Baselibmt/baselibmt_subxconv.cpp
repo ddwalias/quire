@@ -1,3 +1,5 @@
+#include <streambuf>
+
 class BtkSubXConv {
 public:
     int rc;
@@ -9,6 +11,413 @@ public:
     bool Prepare() const;
     void Set2BIG();
     bool Succeeded() const;
+};
+
+class btkObject {
+public:
+    virtual btkObject* Clone() const;
+private:
+    bool operator==(btkObject const&) const;
+};
+
+class btkMappedRegion {
+private:
+    bool operator==(btkMappedRegion const&) const;
+};
+
+class btkMemMapping {
+public:
+    explicit operator bool() const;
+private:
+    void* handle;
+    bool operator==(btkMemMapping const&) const;
+};
+
+class btkFLock {
+public:
+    explicit operator bool() const;
+private:
+    void* handle;
+};
+
+class btkFile {
+public:
+    explicit operator bool() const;
+private:
+    void* handle;
+};
+
+class btkMutex {
+public:
+    explicit operator bool() const;
+private:
+    void* handle;
+};
+
+class btkSemaphore {
+public:
+    explicit operator bool() const;
+private:
+    void* handle;
+};
+
+class btkShMem {
+public:
+    explicit operator bool() const;
+private:
+    void* handle;
+};
+
+class btkSpinLock {
+public:
+    explicit operator bool() const;
+private:
+    void* handle;
+};
+
+class btkThrEvent {
+public:
+    explicit operator bool() const;
+private:
+    void* handle;
+};
+
+class btkAlwaysEvent;
+class btkAppEvent;
+class btkMOEvent;
+class btkSelectEvent;
+class btkWaitpidEvent;
+
+class btkBaseEvent {
+protected:
+    virtual btkAlwaysEvent* GetAlwaysEvent();
+    virtual btkAppEvent* GetAppEvent();
+    virtual btkMOEvent* GetMOEvent();
+    virtual btkSelectEvent* GetSelectEvent();
+    virtual btkWaitpidEvent* GetWaitpidEvent();
+};
+
+class btkMemDir;
+class btkMemFile;
+class btkMemFSys;
+
+class btkMFSEntry {
+public:
+    virtual btkMemDir* GetDir();
+    virtual btkMemFile* GetFile();
+    btkMemFSys* GetFileSys();
+private:
+    char reserved[16];
+    btkMemFSys* fileSys;
+};
+
+class btkLogger {
+public:
+    char const* GetFullId() const;
+private:
+    char reserved[24];
+    char const* fullId;
+};
+
+class btkIPipeStream {
+protected:
+    virtual void* GetIHandle();
+private:
+    char reserved[16];
+    void* handle;
+};
+
+class btkcStream {
+public:
+    int GetPeerPort();
+private:
+    char reserved[8];
+    int port;
+};
+
+class btkNetAddress {
+public:
+    int GetPortN() const;
+private:
+    char reserved[8];
+    int port;
+};
+
+class btkStreamBufferSize {
+public:
+    int GetBufferSize();
+private:
+    char reserved[8];
+    int size;
+};
+
+enum ftpReplyCode_t {};
+
+class ftpReply {
+public:
+    ftpReplyCode_t GetCode() const;
+private:
+    ftpReplyCode_t code;
+};
+
+class btkRegistryKeyBase {
+public:
+    enum ValueType {};
+};
+
+class btkRegistryKey {};
+
+class btkRegistry {
+public:
+    btkRegistryKey& GetRootKey();
+private:
+    char reserved[24];
+    btkRegistryKey rootKey;
+};
+
+class btkRegistryData {
+public:
+    void* GetBuffer();
+    btkRegistryKeyBase::ValueType GetType();
+private:
+    btkRegistryKeyBase::ValueType type;
+    char reserved[4];
+    void* buffer;
+};
+
+class MOHandles {
+public:
+    int GetSize();
+private:
+    int size;
+};
+
+enum VersionStyleT {};
+
+class btkSWLabel {
+public:
+    int PointRelease() const;
+    VersionStyleT Style() const;
+private:
+    VersionStyleT style;
+    char reserved[4];
+    int pointRelease;
+};
+
+class btkSWVersion {
+public:
+    int PointRelease() const;
+    VersionStyleT Style() const;
+private:
+    VersionStyleT style;
+    char reserved[4];
+    int pointRelease;
+};
+
+class BlobImplT {
+public:
+    virtual unsigned __int64 Size() const;
+private:
+    char reserved[16];
+    unsigned __int64 size;
+};
+
+class btkTimeval {
+public:
+    long sec() const;
+private:
+    long seconds;
+};
+
+class btkEvent {
+public:
+    virtual void* GetInfo();
+    virtual int GetKind();
+};
+
+class btkLogStream {
+public:
+    virtual int GetLogCount();
+};
+
+class btkRegistryUnixNode {
+public:
+    virtual long GetMSWindowsError() const;
+};
+
+enum UniIdTypeT {};
+
+class btkUniId {
+public:
+    UniIdTypeT GetType() const;
+};
+
+class btkLogMemConfig {
+public:
+    virtual bool IsModified() const;
+};
+
+class btkIterImpl {
+public:
+    virtual void* _CurrentPair() const;
+};
+
+class btkListIterImpl {
+public:
+    virtual void* _CurrentPair() const;
+};
+
+class btkQueueIterImpl {
+public:
+    virtual void* _CurrentPair() const;
+};
+
+class btkSBSFunc {
+public:
+    virtual int isMBMode();
+};
+
+class btkSocketStream;
+
+class btkNetBaseServer {
+private:
+    enum ServerLoopAction {};
+    virtual ServerLoopAction PreprocessRequest(btkSocketStream*);
+public:
+    virtual bool OnInit();
+};
+
+class btkHTTPStreamBase {
+protected:
+    virtual bool DoUseURI(char const*, char const*, int, char const*);
+};
+
+class btkProperties {
+public:
+    virtual bool IsAwareOf(char const*) const;
+};
+
+class btkNetThread {
+private:
+    bool IsExitSignaled();
+};
+
+class btkDummyLogStream {
+public:
+    virtual bool MuteLoggersAreSuppressed() const;
+};
+
+class btkRegistryMSNode {
+public:
+    virtual bool NeedsDelete() const;
+};
+
+class btkDummyLogSubStream {
+protected:
+    virtual bool OnClose();
+};
+
+class btkForkIStream {
+private:
+    virtual bool OnClose();
+};
+
+class btkStderrStream {
+protected:
+    virtual bool OnClose();
+};
+
+class btkStdinStream {
+protected:
+    virtual bool OnClose();
+};
+
+class btkNetBaseThread {
+protected:
+    virtual bool OnPreStart();
+};
+
+class btkIOStreamBuf {
+protected:
+    virtual __int64 showmanyc();
+};
+
+class btkIStreamBuf {
+protected:
+    virtual __int64 showmanyc();
+};
+
+class btkOStreamBuf {
+protected:
+    virtual __int64 showmanyc();
+};
+
+class btkRandomBuf {
+protected:
+    virtual __int64 showmanyc();
+};
+
+class xbrowserstreambuf {
+protected:
+    virtual btkBaseEvent* GetOutputEvent();
+    virtual std::basic_streambuf<char>* OnGetTryOBuf();
+};
+
+class xfakebuf {
+protected:
+    virtual bool IsITimeout();
+    virtual btkBaseEvent* GetOutputEvent();
+    virtual std::basic_streambuf<char>* OnGetTryOBuf();
+};
+
+class xipipebuf {
+private:
+    virtual unsigned __int64 GetBufSize();
+    virtual btkBaseEvent* GetOutputEvent();
+    virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual unsigned __int64 SetBufSize(unsigned __int64);
+};
+
+class xistdbuf {
+private:
+    virtual unsigned __int64 GetBufSize();
+    virtual btkBaseEvent* GetOutputEvent();
+    virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual unsigned __int64 SetBufSize(unsigned __int64);
+};
+
+class xopipebuf {
+private:
+    virtual unsigned __int64 GetBufSize();
+    virtual btkBaseEvent* GetInputEvent();
+    virtual btkBaseEvent* GetOutputEvent();
+    virtual std::basic_streambuf<char>* OnGetTryIBuf();
+    virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual unsigned __int64 SetBufSize(unsigned __int64);
+};
+
+class xostdbuf {
+private:
+    virtual unsigned __int64 GetBufSize();
+    virtual btkBaseEvent* GetInputEvent();
+    virtual btkBaseEvent* GetOutputEvent();
+    virtual std::basic_streambuf<char>* OnGetTryIBuf();
+    virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual unsigned __int64 SetBufSize(unsigned __int64);
+};
+
+class xsocketbuf {
+private:
+    virtual unsigned __int64 GetBufSize();
+    virtual unsigned __int64 SetBufSize(unsigned __int64);
+};
+
+class xstreambuf {
+public:
+    virtual bool IsITimeout();
+    std::basic_streambuf<char>* GetBuf();
+private:
+    std::basic_streambuf<char>* buffer;
 };
 
 BtkSubXConv::BtkSubXConv() : rc(0) {}
@@ -34,3 +443,154 @@ void BtkSubXConv::Set2BIG() {
 bool BtkSubXConv::Succeeded() const {
     return rc >= 0;
 }
+
+btkObject* btkObject::Clone() const {
+    return nullptr;
+}
+
+bool btkObject::operator==(btkObject const&) const { return false; }
+bool btkMappedRegion::operator==(btkMappedRegion const&) const { return false; }
+bool btkMemMapping::operator==(btkMemMapping const&) const { return false; }
+
+btkFLock::operator bool() const { return handle != nullptr; }
+btkFile::operator bool() const { return handle != nullptr; }
+btkMemMapping::operator bool() const { return handle != nullptr; }
+btkMutex::operator bool() const { return handle != nullptr; }
+btkSemaphore::operator bool() const { return handle != nullptr; }
+btkShMem::operator bool() const { return handle != nullptr; }
+btkSpinLock::operator bool() const { return handle != nullptr; }
+btkThrEvent::operator bool() const { return handle != nullptr; }
+
+btkAlwaysEvent* btkBaseEvent::GetAlwaysEvent() {
+    return nullptr;
+}
+
+btkAppEvent* btkBaseEvent::GetAppEvent() {
+    return nullptr;
+}
+
+btkMOEvent* btkBaseEvent::GetMOEvent() {
+    return nullptr;
+}
+
+btkSelectEvent* btkBaseEvent::GetSelectEvent() {
+    return nullptr;
+}
+
+btkWaitpidEvent* btkBaseEvent::GetWaitpidEvent() {
+    return nullptr;
+}
+
+btkMemDir* btkMFSEntry::GetDir() {
+    return nullptr;
+}
+
+btkMemFile* btkMFSEntry::GetFile() {
+    return nullptr;
+}
+
+void* btkEvent::GetInfo() {
+    return nullptr;
+}
+
+int btkEvent::GetKind() {
+    return 0;
+}
+
+int btkLogStream::GetLogCount() {
+    return 0;
+}
+
+long btkRegistryUnixNode::GetMSWindowsError() const {
+    return 0;
+}
+
+UniIdTypeT btkUniId::GetType() const {
+    return static_cast<UniIdTypeT>(0);
+}
+
+bool btkLogMemConfig::IsModified() const {
+    return false;
+}
+
+void* btkIterImpl::_CurrentPair() const { return nullptr; }
+void* btkListIterImpl::_CurrentPair() const { return nullptr; }
+void* btkQueueIterImpl::_CurrentPair() const { return nullptr; }
+int btkSBSFunc::isMBMode() { return 0; }
+
+btkNetBaseServer::ServerLoopAction btkNetBaseServer::PreprocessRequest(btkSocketStream*) {
+    return static_cast<ServerLoopAction>(0);
+}
+
+bool btkNetBaseServer::OnInit() { return true; }
+bool btkHTTPStreamBase::DoUseURI(char const*, char const*, int, char const*) { return true; }
+bool btkProperties::IsAwareOf(char const*) const { return true; }
+bool btkNetThread::IsExitSignaled() { return true; }
+bool btkDummyLogStream::MuteLoggersAreSuppressed() const { return true; }
+bool btkRegistryMSNode::NeedsDelete() const { return true; }
+bool btkDummyLogSubStream::OnClose() { return true; }
+bool btkForkIStream::OnClose() { return true; }
+bool btkStderrStream::OnClose() { return true; }
+bool btkStdinStream::OnClose() { return true; }
+bool btkNetBaseThread::OnPreStart() { return true; }
+
+btkMemFSys* btkMFSEntry::GetFileSys() { return fileSys; }
+char const* btkLogger::GetFullId() const { return fullId; }
+void* btkIPipeStream::GetIHandle() { return handle; }
+int btkcStream::GetPeerPort() { return port; }
+int btkNetAddress::GetPortN() const { return port; }
+int btkStreamBufferSize::GetBufferSize() { return size; }
+ftpReplyCode_t ftpReply::GetCode() const { return code; }
+void* btkRegistryData::GetBuffer() { return buffer; }
+btkRegistryKeyBase::ValueType btkRegistryData::GetType() { return type; }
+btkRegistryKey& btkRegistry::GetRootKey() { return rootKey; }
+int MOHandles::GetSize() { return size; }
+int btkSWLabel::PointRelease() const { return pointRelease; }
+int btkSWVersion::PointRelease() const { return pointRelease; }
+VersionStyleT btkSWLabel::Style() const { return style; }
+VersionStyleT btkSWVersion::Style() const { return style; }
+unsigned __int64 BlobImplT::Size() const { return size; }
+long btkTimeval::sec() const { return seconds; }
+
+__int64 btkIOStreamBuf::showmanyc() { return 0; }
+__int64 btkIStreamBuf::showmanyc() { return 0; }
+__int64 btkOStreamBuf::showmanyc() { return 0; }
+__int64 btkRandomBuf::showmanyc() { return 0; }
+
+int uuid_mac_address(unsigned char*, unsigned __int64) { return 0; }
+bool Process_CanWait(void*) { return true; }
+
+#define DEFINE_STREAMBUF_DEFAULTS(type) \
+    unsigned __int64 type::GetBufSize() { return 0; } \
+    btkBaseEvent* type::GetOutputEvent() { return nullptr; } \
+    std::basic_streambuf<char>* type::OnGetTryOBuf() { return nullptr; } \
+    unsigned __int64 type::SetBufSize(unsigned __int64) { return 0; }
+
+DEFINE_STREAMBUF_DEFAULTS(xipipebuf)
+DEFINE_STREAMBUF_DEFAULTS(xistdbuf)
+DEFINE_STREAMBUF_DEFAULTS(xopipebuf)
+DEFINE_STREAMBUF_DEFAULTS(xostdbuf)
+
+#undef DEFINE_STREAMBUF_DEFAULTS
+
+btkBaseEvent* xopipebuf::GetInputEvent() { return nullptr; }
+std::basic_streambuf<char>* xopipebuf::OnGetTryIBuf() { return nullptr; }
+btkBaseEvent* xostdbuf::GetInputEvent() { return nullptr; }
+std::basic_streambuf<char>* xostdbuf::OnGetTryIBuf() { return nullptr; }
+
+unsigned __int64 xsocketbuf::GetBufSize() {
+    return 0;
+}
+
+unsigned __int64 xsocketbuf::SetBufSize(unsigned __int64) {
+    return 0;
+}
+
+btkBaseEvent* xbrowserstreambuf::GetOutputEvent() { return nullptr; }
+std::basic_streambuf<char>* xbrowserstreambuf::OnGetTryOBuf() { return nullptr; }
+
+btkBaseEvent* xfakebuf::GetOutputEvent() { return nullptr; }
+std::basic_streambuf<char>* xfakebuf::OnGetTryOBuf() { return nullptr; }
+bool xfakebuf::IsITimeout() { return false; }
+bool xstreambuf::IsITimeout() { return false; }
+std::basic_streambuf<char>* xstreambuf::GetBuf() { return buffer; }

@@ -5,10 +5,13 @@
 - Project: `src/Quire.Native.Baselibmt`, mapped to `baselibmt.dll` (7,642 exports); Release|x64, MSVC v145, `/EHa`.
 - Dependencies: project references to `Quire.Native.Rtlcoremt` and `Quire.Native.Utfstrmt`.
 
-## Exact batch 1
+## Exact batches
 
-`BtkSubXConv`: constructor, `Cleanup`, `Is2BIG`, `IsRawOp`, `Prepare`, `Set2BIG`, and `Succeeded` (7 exports). Each compiled function matches the original bytes with zero unverified targets in `native_bytes.py`.
+Batch 1, landed as `cb1c5cdca`: `BtkSubXConv` constructor, `Cleanup`, `Is2BIG`, `IsRawOp`, `Prepare`, `Set2BIG`, and `Succeeded` (7 exports). The native gate checked all 7 with no failures or unverified targets.
 
-## Remaining
+Batch 2 currently prepared: the remaining `BtkSubXConv` support family plus empty/default event, logger, stream-buffer, and handle accessors (93 exports). Direct Release object comparison reports 100/100 exports exact across both batches, with zero unverified targets. Run `lane_merge.py` to record the batch gate and land it.
 
-`BtkSubXConv::MapRC` and the other 7,634 exports have not been implemented or parked. No Release `native_gate.py` report or lane merge has completed yet. Continue in coherent export families, recording exact batches and verified park reasons here.
+## Parked and remaining
+
+- Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
+- `BtkSubXConv::MapRC` and the other 7,533 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
