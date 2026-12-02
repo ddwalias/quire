@@ -240,6 +240,10 @@ class ReleaseIlAcceptanceTests(unittest.TestCase):
         self.assertTrue(result['passed'])
         self.assertEqual(result['toolset_support'], 2)
         self.assertEqual(result['unfinished'], 0)
+        onexit = [global_row('_onexit_m`0(Void*)->Void|True'), global_row('_onexit_m_appdomain`0(Void*)->Void|True')]
+        result = compare(inventory(), inventory(*onexit))
+        self.assertTrue(result['passed'])
+        self.assertEqual(result['toolset_support'], 2)
         crt_type = method('Throw', exact=False, original=None, mixed_mode=True, original_name_taken=False)
         crt_type.update(type='<CrtImplementationDetails>.Exception')
         self.assertTrue(compare(inventory(), inventory(crt_type))['passed'])

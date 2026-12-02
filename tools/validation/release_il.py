@@ -150,7 +150,7 @@ def ordinalless(text):
 # D19: what MSVC emits for C++/CLI on its own (standard-library and CRT instantiations,
 # exception/startup helpers, C++ attribute and modifier types). Only these may lack a counterpart.
 TOOLSET_TYPES = ('std.', '<CrtImplementationDetails>', 'vc.cppcli.')
-TOOLSET_GLOBALS = re.compile(r'(std\.|__std_|_CRT|__security_|___Cxx|__eh|__Exception|_atexit_|'
+TOOLSET_GLOBALS = re.compile(r'(std\.|__std_|_CRT|__security_|___Cxx|__eh|__Exception|_atexit_|_onexit_m|'
                              r'(_onexit|_getFiberPtrId|PtrToStringChars|new|delete|delete\[\])`)')
 
 
