@@ -11,3 +11,6 @@ __pycache__/
 *.il
 *.dll
 *.pdb
+
+# D37: the vendor ChartDirector trial DLL is kept (third_party/ChartDirector/README.md)
+!third_party/ChartDirector/lib64/chartdir70.dll
