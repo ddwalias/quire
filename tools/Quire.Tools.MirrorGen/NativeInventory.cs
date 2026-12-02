@@ -17,6 +17,9 @@ public static class NativeInventory
     [
         "efistatsci_.dll", "efisymbolics-umgd.dll", "engutils.dll", "mcaduser.dll", "mctranslator.dll",
         "mshex.dll", "msmpl.dll", "mspcons.dll", "msprolog.dll", "utl.dll", "creo3dfit.dll",
+        "rtlcoremt.dll", "utfstrmt.dll", "baselibmt.dll", "asyncoremt.dll", "dlmmgrmt.dll", "srvcmgrmt.dll", "i18nmt.dll",
+        "limanifestmt.dll", "licommonmt.dll", "lutilsmt.dll", "telecon_utils.dll", "liappcoremt.dll", "coretools_sh.dll",
+        "coreutils_sh.dll", "exitlogger_app_sh.dll",
     ];
     const uint UndnameComplete = 0x0000, UndnameNameOnly = 0x1000;
 

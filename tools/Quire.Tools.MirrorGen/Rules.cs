@@ -119,7 +119,7 @@ public sealed class Rules
     public static string? NotMirrored(string path)
     {
         string stem = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
-        if (path.StartsWith("chartappole_sh/", StringComparison.OrdinalIgnoreCase) || stem == "prod_dcu" || CreoPlatform.Contains(stem))
+        if (path.StartsWith("chartappole_sh/", StringComparison.OrdinalIgnoreCase) || stem == "prod_dcu")
             return "pending: PTC Creo platform, mirrored under D36";
         if (stem.StartsWith("mkl_") || stem is "libimalloc" or "libiomp5md") return "substitute: MathNet.Numerics for Intel oneMKL (D6)";
         if (stem.StartsWith("clearscript.")) return "dependency: Microsoft.ClearScript";
@@ -147,12 +147,6 @@ public sealed class Rules
     }
 
     /// <summary>PTC Creo platform libraries shipped beside Mathcad (scope.md §1.4).</summary>
-    private static readonly HashSet<string> CreoPlatform =
-    [
-        "asyncoremt", "baselibmt", "coretools_sh", "coreutils_sh", "dlmmgrmt", "exitlogger_app_sh", "i18nmt",
-        "liappcoremt", "licommonmt", "limanifestmt", "lutilsmt", "rtlcoremt", "srvcmgrmt", "telecon_utils", "utfstrmt",
-    ];
-
     // ---------------------------------------------------------------- names
 
     private static readonly (Regex From, string To)[] NamespaceRules =
@@ -202,9 +196,11 @@ public sealed class Rules
     /// <summary>e.g. efiio_ → EfiioImpl, mcfront12 → Mcfront12, engutils-mgd → EngutilsMgd.</summary>
     public static string NativeAssemblyName(string asm)
     {
-        var parts = asm.Split(['-', '.'], StringSplitOptions.RemoveEmptyEntries);
+        // D36: an underscore inside the name is a word break (coretools_sh -> CoretoolsSh); a trailing one marks the
+        // Impl host (efiio_ -> EfiioImpl).
+        var parts = asm.TrimEnd('_').Split(['-', '.', '_'], StringSplitOptions.RemoveEmptyEntries);
         string s = string.Concat(parts.Select(p => char.ToUpperInvariant(p[0]) + p[1..]));
-        return s.EndsWith('_') ? s.TrimEnd('_') + "Impl" : s;
+        return asm.EndsWith('_') ? s + "Impl" : s;
     }
 
     // ---------------------------------------------------------------- projects (D20)
@@ -230,8 +226,9 @@ public sealed class Rules
             "McdStaticUnitSystemUS", "McdTranslator", "McdUnitSystemCGS", "McdUnitSystemMKS", "McdUnitSystemNone",
             "McdUnitSystemSI", "McdUnitSystemUS", "Mpl", "MplConstants", "MplMacro", "MplPrelude", "MplPrimitives",
             "MplSexpr", "MplUnitSystemSI"]),
-        (Language.Native, ["creo3dfit", "efistatsci_", "efisymbolics-umgd", "engutils", "mcaduser", "mctranslator", "mshex", "msmpl",
-            "mspcons", "msprolog", "utl"]));
+        (Language.Native, ["asyncoremt", "baselibmt", "coretools_sh", "coreutils_sh", "creo3dfit", "dlmmgrmt", "efistatsci_", "efisymbolics-umgd", "engutils", "exitlogger_app_sh", "i18nmt", "liappcoremt", "licommonmt", "limanifestmt",
+            "lutilsmt", "mcaduser", "mctranslator", "mshex", "msmpl", "mspcons", "msprolog", "rtlcoremt", "srvcmgrmt",
+            "telecon_utils", "utfstrmt", "utl"]));
 
     private static Dictionary<string, (Language, string)> Table(params (Language Language, string[] Names)[] groups) =>
         groups.SelectMany(g => g.Names.Select(n => (n, g.Language)))

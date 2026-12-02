@@ -5,8 +5,8 @@ components outside .NET metadata.
 
 | Output | Contents |
 |---|---|
-| exports.txt | 1393 exports listed across 11 DLLs |
-| classes.txt | 50 exported classes (2 of them C++ standard library instantiations) with 499 member exports; 878 namespace-scope and 6 global C++ exports; 10 undecorated (C) exports |
+| exports.txt | 18712 exports listed across 26 DLLs |
+| classes.txt | 1009 exported classes (72 of them C++ standard library instantiations) with 9255 member exports; 1219 namespace-scope and 905 global C++ exports; 7333 undecorated (C) exports |
 | scripts.txt: lisp | 3 files; 8 def-node-property, 2 define-mapper, 74 defmacro, 390 defun, 3 export, 2 in-package, 3 use-package |
 | scripts.txt: prolog | 11 files; 712 predicates (name/arity per file), 2012 clauses, 8 directives, 0 unrecognised top-level data |
 | scripts.txt: axiom | 86 NRLIB packages (64 MC, 22 other), 2497 operation names, 0 without a readable index; 3 other entries |
@@ -27,6 +27,21 @@ components outside .NET metadata.
 | msprolog.dll | 33 | 33 | 33 |  |
 | utl.dll | 100 | 100 | 100 |  |
 | creo3dfit.dll | 5 | 5 | 3 |  |
+| rtlcoremt.dll | 1031 | 1031 | 335 |  |
+| utfstrmt.dll | 117 | 117 | 8 |  |
+| baselibmt.dll | 7642 | 7642 | 6970 |  |
+| asyncoremt.dll | 861 | 861 | 816 |  |
+| dlmmgrmt.dll | 177 | 177 | 175 |  |
+| srvcmgrmt.dll | 808 | 808 | 806 |  |
+| i18nmt.dll | 262 | 262 | 58 |  |
+| limanifestmt.dll | 99 | 99 | 97 |  |
+| licommonmt.dll | 192 | 192 | 177 |  |
+| lutilsmt.dll | 207 | 207 | 207 |  |
+| telecon_utils.dll | 10 | 10 | 10 |  |
+| liappcoremt.dll | 8 | 8 | 0 |  |
+| coretools_sh.dll | 2725 | 2725 | 171 |  |
+| coreutils_sh.dll | 3009 | 3009 | 156 |  |
+| exitlogger_app_sh.dll | 171 | 171 | 10 |  |
 
 ## Method
 

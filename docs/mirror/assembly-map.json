@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T05:20:48+00:00",
-  "revision": "75a883cac1a7e61c14f1e9de6cfe128daa9217d8",
+  "generated_at": "2026-12-02T05:24:24+00:00",
+  "revision": "4c263b947bd66994bb7bbee12f69a3146123c992",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -12107,7 +12107,8 @@
         "Quire.Core"
       ],
       "dependencies": [
-        "Quire.Core"
+        "Quire.Core",
+        "Quire.Native.CoretoolsSh"
       ],
       "tiers": {},
       "scope": "deferred / out of scope",
@@ -12374,6 +12375,174 @@
       "satellites": []
     },
     {
+      "name": "Quire.Native.Asyncoremt",
+      "original": {
+        "name": "asyncoremt",
+        "file": "asyncoremt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "baselibmt",
+          "rtlcoremt",
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Baselibmt",
+        "Quire.Native.Rtlcoremt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.Liappcoremt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Lutilsmt",
+        "Quire.Native.Srvcmgrmt"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Baselibmt",
+      "original": {
+        "name": "baselibmt",
+        "file": "baselibmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "utfstrmt",
+          "rtlcoremt",
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Utfstrmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.Liappcoremt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Limanifestmt",
+        "Quire.Native.Lutilsmt",
+        "Quire.Native.Srvcmgrmt",
+        "Quire.Native.TeleconUtils"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.CoretoolsSh",
+      "original": {
+        "name": "coretools_sh",
+        "file": "coretools_sh.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "baselibmt",
+          "i18nmt",
+          "utfstrmt",
+          "rtlcoremt",
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Baselibmt",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Utfstrmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Ptc.OleInterop"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.CoreutilsSh",
+      "original": {
+        "name": "coreutils_sh",
+        "file": "coreutils_sh.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "coretools_sh",
+          "dlmmgrmt",
+          "asyncoremt",
+          "baselibmt",
+          "i18nmt",
+          "utfstrmt",
+          "rtlcoremt",
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Utfstrmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.ExitloggerAppSh"
+      ],
+      "satellites": []
+    },
+    {
       "name": "Quire.Native.Creo3dfit",
       "original": {
         "name": "creo3dfit",
@@ -12398,6 +12567,48 @@
       "audit": null,
       "dependents": [
         "Quire.EfigraphicsImpl"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Dlmmgrmt",
+      "original": {
+        "name": "dlmmgrmt",
+        "file": "dlmmgrmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "asyncoremt",
+          "baselibmt",
+          "rtlcoremt",
+          "vcruntime140_1",
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.Rtlcoremt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.Liappcoremt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Limanifestmt",
+        "Quire.Native.Lutilsmt",
+        "Quire.Native.Srvcmgrmt",
+        "Quire.Native.TeleconUtils"
       ],
       "satellites": []
     },
@@ -12496,6 +12707,259 @@
         "Quire.EngutilsMgd",
         "Quire.Mccore12",
         "Quire.Native.Mctranslator"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.ExitloggerAppSh",
+      "original": {
+        "name": "exitlogger_app_sh",
+        "file": "exitlogger_app_sh.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "coreutils_sh",
+          "coretools_sh",
+          "telecon_utils",
+          "lutilsmt",
+          "cryptomt",
+          "licommonmt",
+          "dlmmgrmt",
+          "asyncoremt",
+          "baselibmt",
+          "rtlcoremt",
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Lutilsmt",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.TeleconUtils"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.I18nmt",
+      "original": {
+        "name": "i18nmt",
+        "file": "i18nmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "utfstrmt",
+          "rtlcoremt",
+          "ucore68",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Utfstrmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Limanifestmt"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Liappcoremt",
+      "original": {
+        "name": "liappcoremt",
+        "file": "liappcoremt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "licommonmt",
+          "srvcmgrmt",
+          "dlmmgrmt",
+          "asyncoremt",
+          "baselibmt",
+          "rtlcoremt",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Srvcmgrmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Licommonmt",
+      "original": {
+        "name": "licommonmt",
+        "file": "licommonmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "limanifestmt",
+          "srvcmgrmt",
+          "i18nmt",
+          "dlmmgrmt",
+          "asyncoremt",
+          "baselibmt",
+          "rtlcoremt",
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Limanifestmt",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Srvcmgrmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.Liappcoremt",
+        "Quire.Native.Lutilsmt"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Limanifestmt",
+      "original": {
+        "name": "limanifestmt",
+        "file": "limanifestmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "xercescmt",
+          "srvcmgrmt",
+          "i18nmt",
+          "dlmmgrmt",
+          "baselibmt",
+          "utfstrmt",
+          "rtlcoremt",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Baselibmt",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Srvcmgrmt",
+        "Quire.Native.Utfstrmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Licommonmt"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Lutilsmt",
+      "original": {
+        "name": "lutilsmt",
+        "file": "lutilsmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "licommonmt",
+          "srvcmgrmt",
+          "dlmmgrmt",
+          "asyncoremt",
+          "baselibmt",
+          "rtlcoremt",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Srvcmgrmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.TeleconUtils"
       ],
       "satellites": []
     },
@@ -12818,6 +13282,160 @@
       "satellites": []
     },
     {
+      "name": "Quire.Native.Rtlcoremt",
+      "original": {
+        "name": "rtlcoremt",
+        "file": "rtlcoremt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Liappcoremt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Limanifestmt",
+        "Quire.Native.Lutilsmt",
+        "Quire.Native.Srvcmgrmt",
+        "Quire.Native.TeleconUtils",
+        "Quire.Native.Utfstrmt"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Srvcmgrmt",
+      "original": {
+        "name": "srvcmgrmt",
+        "file": "srvcmgrmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "dlmmgrmt",
+          "asyncoremt",
+          "baselibmt",
+          "rtlcoremt",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.Rtlcoremt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Liappcoremt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Limanifestmt",
+        "Quire.Native.Lutilsmt"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.TeleconUtils",
+      "original": {
+        "name": "telecon_utils",
+        "file": "telecon_utils.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "lutilsmt",
+          "dlmmgrmt",
+          "baselibmt",
+          "rtlcoremt",
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Baselibmt",
+        "Quire.Native.Dlmmgrmt",
+        "Quire.Native.Lutilsmt",
+        "Quire.Native.Rtlcoremt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.ExitloggerAppSh"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Utfstrmt",
+      "original": {
+        "name": "utfstrmt",
+        "file": "utfstrmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "rtlcoremt",
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Rtlcoremt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Baselibmt",
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Limanifestmt"
+      ],
+      "satellites": []
+    },
+    {
       "name": "Quire.Native.Utl",
       "original": {
         "name": "utl",
@@ -12864,23 +13482,9 @@
   ],
   "not_mirrored": [
     {
-      "file": "asyncoremt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
       "file": "axiom/win_nt/x86e_win64/AXIOMSys.exe",
       "kind": "native",
       "treatment": "dependency: FriCAS for Axiom",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "baselibmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13304,33 +13908,12 @@
       "satellites": []
     },
     {
-      "file": "coretools_sh.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [
-        "Quire.Ptc.OleInterop"
-      ],
-      "satellites": []
-    },
-    {
-      "file": "coreutils_sh.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
       "file": "cryptomt.dll",
       "kind": "native",
       "treatment": "not needed: .NET cryptography replaces OpenSSL",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "dlmmgrmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
+      "used_by": [
+        "Quire.Native.ExitloggerAppSh"
+      ],
       "satellites": []
     },
     {
@@ -13340,20 +13923,6 @@
       "used_by": [
         "Quire.Controls.Core"
       ],
-      "satellites": []
-    },
-    {
-      "file": "exitlogger_app_sh.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "i18nmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
       "satellites": []
     },
     {
@@ -13406,13 +13975,6 @@
       "satellites": []
     },
     {
-      "file": "liappcoremt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
       "file": "libimalloc.dll",
       "kind": "native",
       "treatment": "substitute: MathNet.Numerics for Intel oneMKL (D6)",
@@ -13448,27 +14010,6 @@
       "file": "LicenseWizard.exe",
       "kind": "native",
       "treatment": "pending: licensing, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "licommonmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "limanifestmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "lutilsmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13557,14 +14098,22 @@
         "Quire.Msclr",
         "Quire.Msgen",
         "Quire.Mslisp",
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.CoreutilsSh",
         "Quire.Native.EfisymbolicsUmgd",
         "Quire.Native.Engutils",
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.Licommonmt",
         "Quire.Native.Mcaduser",
         "Quire.Native.Mctranslator",
         "Quire.Native.Mshex",
         "Quire.Native.Msmpl",
         "Quire.Native.Mspcons",
         "Quire.Native.Msprolog",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.TeleconUtils",
         "Quire.Native.Utl",
         "Quire.Ptc.OleInterop"
       ],
@@ -13606,23 +14155,9 @@
       "satellites": []
     },
     {
-      "file": "rtlcoremt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
       "file": "runtimes/win/lib/net10.0/System.Management.dll",
       "kind": "managed",
       "treatment": "dependency: System.Management",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "srvcmgrmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13675,18 +14210,12 @@
       ]
     },
     {
-      "file": "telecon_utils.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
-      "used_by": [],
-      "satellites": []
-    },
-    {
       "file": "ucore68.dll",
       "kind": "native",
       "treatment": "not needed: .NET globalisation replaces ICU",
       "used_by": [
-        "Quire.Native.Creo3dfit"
+        "Quire.Native.Creo3dfit",
+        "Quire.Native.I18nmt"
       ],
       "satellites": []
     },
@@ -13694,13 +14223,6 @@
       "file": "udata68.dll",
       "kind": "native",
       "treatment": "not needed: .NET globalisation replaces ICU",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "utfstrmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
       "used_by": [],
       "satellites": []
     },
@@ -13749,15 +14271,30 @@
         "Quire.Msgen",
         "Quire.Mslisp",
         "Quire.MspconsMgd",
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.Dlmmgrmt",
         "Quire.Native.EfistatsciImpl",
         "Quire.Native.EfisymbolicsUmgd",
         "Quire.Native.Engutils",
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Liappcoremt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Limanifestmt",
+        "Quire.Native.Lutilsmt",
         "Quire.Native.Mcaduser",
         "Quire.Native.Mctranslator",
         "Quire.Native.Mshex",
         "Quire.Native.Msmpl",
         "Quire.Native.Mspcons",
         "Quire.Native.Msprolog",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Srvcmgrmt",
+        "Quire.Native.TeleconUtils",
+        "Quire.Native.Utfstrmt",
         "Quire.Native.Utl",
         "Quire.Ptc.OleInterop"
       ],
@@ -13783,15 +14320,29 @@
         "Quire.EfiwaveletsImpl",
         "Quire.Mccore12",
         "Quire.Mcfront12",
+        "Quire.Native.Asyncoremt",
+        "Quire.Native.Baselibmt",
+        "Quire.Native.CoretoolsSh",
+        "Quire.Native.CoreutilsSh",
+        "Quire.Native.Dlmmgrmt",
         "Quire.Native.EfistatsciImpl",
         "Quire.Native.EfisymbolicsUmgd",
         "Quire.Native.Engutils",
+        "Quire.Native.ExitloggerAppSh",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Liappcoremt",
+        "Quire.Native.Licommonmt",
+        "Quire.Native.Limanifestmt",
+        "Quire.Native.Lutilsmt",
         "Quire.Native.Mcaduser",
         "Quire.Native.Mctranslator",
         "Quire.Native.Mshex",
         "Quire.Native.Msmpl",
         "Quire.Native.Mspcons",
         "Quire.Native.Msprolog",
+        "Quire.Native.Rtlcoremt",
+        "Quire.Native.Srvcmgrmt",
+        "Quire.Native.TeleconUtils",
         "Quire.Native.Utl"
       ],
       "satellites": []
@@ -13800,7 +14351,9 @@
       "file": "xercescmt.dll",
       "kind": "native",
       "treatment": "not needed: System.Xml replaces Xerces-C++",
-      "used_by": [],
+      "used_by": [
+        "Quire.Native.Limanifestmt"
+      ],
       "satellites": []
     }
   ],
@@ -13865,6 +14418,7 @@
     "Quire.Native.Creo3dfit",
     "Quire.Native.Mshex",
     "Quire.Native.Mspcons",
+    "Quire.Native.Rtlcoremt",
     "Quire.Native.Utl",
     "Quire.Utils"
   ],
@@ -13874,8 +14428,7 @@
     "Quire.Core": [
       "Quire.Calculation.Core",
       "Quire.DevComponents.WpfRibbon",
-      "Quire.Media3D",
-      "Quire.Ptc.OleInterop"
+      "Quire.Media3D"
     ],
     "Quire.DevComponents.WpfDock": [],
     "Quire.EngNotebook.Automation": [],
@@ -13892,6 +14445,9 @@
       "Quire.Native.Engutils"
     ],
     "Quire.Native.Mspcons": [],
+    "Quire.Native.Rtlcoremt": [
+      "Quire.Native.Utfstrmt"
+    ],
     "Quire.Native.Utl": [
       "Quire.Engine.Utl",
       "Quire.Native.EfisymbolicsUmgd",
@@ -13915,6 +14471,7 @@
       "Quire.Native.Creo3dfit",
       "Quire.Native.Mshex",
       "Quire.Native.Mspcons",
+      "Quire.Native.Rtlcoremt",
       "Quire.Native.Utl",
       "Quire.Utils"
     ],
@@ -13928,15 +14485,19 @@
       "Quire.Native.Engutils",
       "Quire.Native.Mcaduser",
       "Quire.Native.Msprolog",
-      "Quire.Ptc.OleInterop"
+      "Quire.Native.Utfstrmt"
     ],
     [
       "Quire.Controls.Core",
       "Quire.Msclr",
-      "Quire.Msgen"
+      "Quire.Msgen",
+      "Quire.Native.Baselibmt",
+      "Quire.Native.I18nmt"
     ],
     [
       "Quire.EquationEditor",
+      "Quire.Native.Asyncoremt",
+      "Quire.Native.CoretoolsSh",
       "Quire.Native.Msmpl"
     ],
     [
@@ -13959,7 +14520,9 @@
       "Quire.MplModule",
       "Quire.MplPrelude",
       "Quire.MplPrimitives",
-      "Quire.MplSexpr"
+      "Quire.MplSexpr",
+      "Quire.Native.Dlmmgrmt",
+      "Quire.Ptc.OleInterop"
     ],
     [
       "Quire.Controls.Include",
@@ -13969,7 +14532,9 @@
       "Quire.McdRun",
       "Quire.McdStaticUnitSystem",
       "Quire.MplMacro",
-      "Quire.MplUnitSystemSI"
+      "Quire.MplUnitSystemSI",
+      "Quire.Native.CoreutilsSh",
+      "Quire.Native.Srvcmgrmt"
     ],
     [
       "Quire.Controls.Plots",
@@ -13984,6 +14549,7 @@
       "Quire.McdStaticUnitSystemNone",
       "Quire.McdStaticUnitSystemSI",
       "Quire.Native.EfistatsciImpl",
+      "Quire.Native.Limanifestmt",
       "Quire.Native.Mctranslator"
     ],
     [
@@ -13998,7 +14564,8 @@
       "Quire.McdStaticUnitSystemMKS",
       "Quire.McdStaticUnitSystemUS",
       "Quire.McdUnitSystemCGS",
-      "Quire.McdUnitSystemNone"
+      "Quire.McdUnitSystemNone",
+      "Quire.Native.Licommonmt"
     ],
     [
       "Quire.EfiMatrix",
@@ -14007,7 +14574,9 @@
       "Quire.EfidiffeqImpl",
       "Quire.EfifourierImpl",
       "Quire.EfiioImpl",
-      "Quire.McdUnitSystemSI"
+      "Quire.McdUnitSystemSI",
+      "Quire.Native.Liappcoremt",
+      "Quire.Native.Lutilsmt"
     ],
     [
       "Quire.EfiCalculus",
@@ -14019,12 +14588,14 @@
       "Quire.EfistatisticsImpl",
       "Quire.EfiwaveletsImpl",
       "Quire.McdUnitSystemMKS",
-      "Quire.McdUnitSystemUS"
+      "Quire.McdUnitSystemUS",
+      "Quire.Native.TeleconUtils"
     ],
     [
       "Quire.EfiPlot",
       "Quire.EfiSymbolicsParser",
-      "Quire.EfifittingImpl"
+      "Quire.EfifittingImpl",
+      "Quire.Native.ExitloggerAppSh"
     ],
     [
       "Quire.EfiFitting",
@@ -14088,6 +14659,7 @@
     "Quire.Native.Creo3dfit",
     "Quire.Native.Mshex",
     "Quire.Native.Mspcons",
+    "Quire.Native.Rtlcoremt",
     "Quire.Native.Utl",
     "Quire.Utils"
   ],
