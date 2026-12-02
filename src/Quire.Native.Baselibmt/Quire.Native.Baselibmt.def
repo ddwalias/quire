@@ -12,6 +12,7 @@ EXPORTS
     ??8@YA_NAEBVbtkTimeval@@0@Z @2022
     ??8@YA_NAEBVbtkTimeval@@H@Z @2023
     ??8@YA_NHAEBVbtkTimeval@@@Z @2040
+    ??9@YA_NAEBVbtkTimeval@@H@Z @2073
     ?GetData@thrThread@@QEAAPEAXXZ @3896
     ?GetFullParentId@btkLogger@@QEBAPEBDXZ @3978
     ?GetFileSize@btkFSEntryInfo@@QEBA_JXZ @3970

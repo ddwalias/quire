@@ -164,6 +164,7 @@ public:
     friend bool operator==(const btkTimeval&, const btkTimeval&);
     friend bool operator==(const btkTimeval&, int);
     friend bool operator==(int, const btkTimeval&);
+    friend bool operator!=(const btkTimeval&, int);
 private:
     long usecs() const;
     long seconds;
@@ -1789,11 +1790,15 @@ long btkTimeval::nsec() const { return (seconds * 1000000 + reserved) * 1000; }
 bool operator==(const btkTimeval& left, const btkTimeval& right) {
     return left.seconds == right.seconds && left.reserved == right.reserved;
 }
-bool operator==(const btkTimeval& left, int right) {
+// Mathcad's operator!= calls this exported equality operator; preserve the call boundary.
+__declspec(noinline) bool operator==(const btkTimeval& left, int right) {
     return left.seconds == right && left.reserved == 0;
 }
 bool operator==(int left, const btkTimeval& right) {
     return right.seconds == left && right.reserved == 0;
+}
+__declspec(noinline) bool operator!=(const btkTimeval& left, int right) {
+    return !(left == right);
 }
 
 extern "C" int btkcIStreamGetPort(void* stream) {
