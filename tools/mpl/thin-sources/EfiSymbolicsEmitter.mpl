@@ -455,6 +455,12 @@ $$59d_88c4858 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$59d_88c4858 function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
 $$4us_8f47cac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4us_8f47cac function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
+$$58t_88c7a54 :: Mpl.Object->Mpl.Object;
+$$58t_88c7a54 value = tail emitString ((EfiSymbolicsMacros.values.int_to_str).Call_1(value))
+$$57t_88bfdc4 :: Mpl.Object->Mpl.Object;
+$$57t_88bfdc4 value = tail emitString (Efi.LabelUtils.MangleLabeledForMupad(value))
+$$58d_88c3c04 :: Mpl.Object->Mpl.Object;
+$$58d_88c3c04 value = tail emitString (Efi.LabelUtils.MangleLabeledForAxiom(value))
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
