@@ -302,10 +302,18 @@ private:
 
 class btkcStream {
 public:
+    char const* GetPeerHost();
     int GetPeerPort();
 private:
-    char reserved[8];
+    char const* peerHost;
     int port;
+};
+
+class btkSearchPath {
+public:
+    char* GetSearchPath();
+private:
+    char* searchPath;
 };
 
 class btkNetAddress {
@@ -1029,6 +1037,8 @@ btkPrivateStorage* WinRegPvtStorageImpl::ResetCryptor(btkPrivateStorage::Cryptor
 char const* btkLogger::GetFullId() const { return fullId; }
 void* btkIPipeStream::GetIHandle() { return handle; }
 int btkcStream::GetPeerPort() { return port; }
+char const* btkcStream::GetPeerHost() { return peerHost; }
+char* btkSearchPath::GetSearchPath() { return searchPath; }
 int btkNetAddress::GetPortN() const { return port; }
 void btkNetAddress::SetPortN(int value) { port = value; }
 unsigned int btkDNSHeader::GetId() const { return id; }

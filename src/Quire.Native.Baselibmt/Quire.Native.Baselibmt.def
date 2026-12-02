@@ -1,4 +1,6 @@
 EXPORTS
+    ?GetPeerHost@btkcStream@@QEAAPEBDXZ @4144
+    ?GetSearchPath@btkSearchPath@@QEAAPEADXZ @4191
     ?GetCode@btkErrorInfo@@QEBA?AW4BtkErrorT@@XZ @3866
     ?GetNextHostName@btkIPAddressFactory@@MEAA_NAEAVbtkString@@@Z @4104
     ?GetNextIPAddress@btkIPAddressFactory@@MEAA_NAEAVbtkString@@@Z @4106

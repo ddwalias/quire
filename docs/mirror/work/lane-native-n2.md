@@ -33,9 +33,11 @@ Batch 12, landed as `ade4b6981`: `btkDNSHeader::GetId`/`SetId` and `btkNetAddres
 
 Batch 13, landed as `00008b8e6`: eight false-returning IP address, path parsing, time parsing, stream-buffer, and process helpers. The native gate checked all 216 exports with no failures or unverified targets.
 
-Batch 14 prepared: `btkErrorInfo::GetCode` (1 export). Its Release bytes match exactly; direct comparison reports 217/217 exports exact.
+Batch 14, landed as `4207d5a8e`: `btkErrorInfo::GetCode` (1 export). The native gate checked all 217 exports with no failures or unverified targets.
+
+Batch 15 prepared: `btkcStream::GetPeerHost` and `btkSearchPath::GetSearchPath` (2 exports). Their Release bytes match exactly; direct comparison reports 219/219 exports exact.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,417 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,415 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
