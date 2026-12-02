@@ -495,6 +495,24 @@ private:
     char const* fullId;
 };
 
+class thrThread;
+using thrThreadCallback = void(__cdecl*)(thrThread*);
+using thrThreadUnhandledCallback = void(__cdecl*)(thrThread*, char*);
+class thrThread {
+public:
+    void* GetData();
+    thrThreadCallback GetOnExecute();
+    thrThreadCallback GetOnTerminate();
+    thrThreadUnhandledCallback GetOnUnhandled();
+private:
+    char reserved[16];
+    thrThreadCallback onExecute;
+    thrThreadUnhandledCallback onUnhandled;
+    thrThreadCallback onTerminate;
+    char reserved1[8];
+    void* data;
+};
+
 class btkIPipeStream {
 protected:
     virtual void* GetIHandle();
@@ -1469,6 +1487,10 @@ btkPrivateStorage* btkPrivateStorage::Instance(btkPrivateStorage**, char const*,
 btkPrivateStorage* WinRegPvtStorageImpl::ResetCryptor(btkPrivateStorage::CryptorT*) { return nullptr; }
 char const* btkLogger::GetFullId() const { return fullId; }
 char const* btkLogger::GetFullParentId() const { return fullParentId; }
+void* thrThread::GetData() { return data; }
+thrThreadCallback thrThread::GetOnExecute() { return onExecute; }
+thrThreadCallback thrThread::GetOnTerminate() { return onTerminate; }
+thrThreadUnhandledCallback thrThread::GetOnUnhandled() { return onUnhandled; }
 bool btkStreamBase::IsBad() { return ((status >> 2) & 1) != 0; }
 bool btkStreamBase::IsGood() { return status == 0; }
 bool btkStreamBase::IsOpen() { return isOpen; }
