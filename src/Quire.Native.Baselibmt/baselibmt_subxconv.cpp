@@ -178,8 +178,10 @@ public:
     class Event {
     public:
         btkEvent* GetEvent();
+    protected:
+        virtual bool OnSignaled();
+        virtual bool OnTimeout();
     private:
-        char reserved[8];
         btkEvent* event;
     };
 };
@@ -393,6 +395,35 @@ class btkEvent {
 public:
     virtual void* GetInfo();
     virtual int GetKind();
+protected:
+    virtual bool OnEventSignaled();
+};
+
+class btkIOSerializer;
+
+class btkStdoutStream {
+protected:
+    virtual bool OnClose();
+};
+
+class btkFileStream {
+protected:
+    virtual bool OnOpen(char const*, int, btkIOSerializer*);
+};
+
+class btkNMSServiceList {
+protected:
+    virtual bool OnReceiveInfo(btkNMSServiceInfo&);
+};
+
+class btkNMSPingProcessor {
+protected:
+    virtual bool OnWait(int);
+};
+
+class btkICLStream {
+public:
+    virtual bool OnWaitTick();
 };
 
 class btkMPHeaders {
@@ -562,8 +593,11 @@ private:
     bool IsExitSignaled();
 };
 
+struct __timeb64;
+
 class btkDummyLogStream {
 public:
+    virtual bool LogMessage(__timeb64*, char, btkString const&, btkString const&, int, btkString const&);
     virtual bool MuteLoggersAreSuppressed() const;
 };
 
@@ -834,6 +868,15 @@ int btkEvent::GetKind() {
     return 0;
 }
 
+bool btkStdoutStream::OnClose() { return true; }
+bool btkEvent::OnEventSignaled() { return true; }
+bool btkFileStream::OnOpen(char const*, int, btkIOSerializer*) { return true; }
+bool btkNMSServiceList::OnReceiveInfo(btkNMSServiceInfo&) { return true; }
+bool btkEventProcessor::Event::OnSignaled() { return true; }
+bool btkEventProcessor::Event::OnTimeout() { return true; }
+bool btkNMSPingProcessor::OnWait(int) { return true; }
+bool btkICLStream::OnWaitTick() { return true; }
+
 unsigned int btkMPHeaders::GetNHeaders() const { return count; }
 unsigned int btkNMSRecord::GetNumFields() const { return count; }
 int btkSocket::GetPortN() const { return port; }
@@ -895,6 +938,9 @@ bool btkHTTPStreamBase::DoUseURI(char const*, char const*, int, char const*) { r
 bool btkProperties::IsAwareOf(char const*) const { return true; }
 bool btkNetThread::IsExitSignaled() { return true; }
 bool btkDummyLogStream::MuteLoggersAreSuppressed() const { return true; }
+bool btkDummyLogStream::LogMessage(__timeb64*, char, btkString const&, btkString const&, int, btkString const&) {
+    return true;
+}
 bool btkRegistryMSNode::NeedsDelete() const { return true; }
 bool btkDummyLogSubStream::OnClose() { return true; }
 bool btkForkIStream::OnClose() { return true; }

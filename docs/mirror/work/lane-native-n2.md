@@ -17,9 +17,11 @@ Batch 4, landed as `fe39c7386`: pointer conversions for auto handles, auto point
 
 Batch 5, landed as `c78fc8829`: `btkXArrayBase`/`btkMapBase` data-pointer accessors and small object-state getters (34 exports). The native gate checked all 175 exports with no failures or unverified targets.
 
-Batch 6 currently prepared: `nmsRecArrCount`, three null-default file/storage accessors, and `btkBaseArray::Count` (5 exports). Direct Release object comparison reports 180/180 exports exact across the six batches. Run `lane_merge.py` to record the batch gate and land it.
+Batch 6, landed as `3774df9be`: `nmsRecArrCount`, three null-default file/storage accessors, and `btkBaseArray::Count` (5 exports). The native gate checked all 180 exports with no failures or unverified targets.
+
+Batch 7 currently prepared: true-returning file, event, and network callbacks plus `btkDummyLogStream::LogMessage` (9 exports). Direct Release object comparison reports 189/189 exports exact across the seven batches. Run `lane_merge.py` to record the batch gate and land it.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,454 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,445 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

@@ -1,4 +1,5 @@
 EXPORTS
+    ?LogMessage@btkDummyLogStream@@UEAA_NPEAU__timeb64@@DAEBVbtkString@@1H1@Z @4642
     ?Count@?$btkBaseArray@PEAUTreeNodeT@@$02UbtkSysAllocatorBase@@$0A@U?$ArrDtorNone@PEAUTreeNodeT@@@@@@QEBAHXZ @3373
     ?GetDataPtr@?$btkXArrayBase@DVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEADXZ @3900
     ?GetDataPtr@?$btkXArrayBase@HVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAHXZ @3901
@@ -142,6 +143,8 @@ EXPORTS
     ?OnClose@btkForkIStream@@EEAA_NXZ @4778
     ?OnClose@btkStderrStream@@MEAA_NXZ @4802
     ?OnClose@btkStdinStream@@MEAA_NXZ @4804
+    ?OnClose@btkStdoutStream@@MEAA_NXZ @4806
+    ?OnEventSignaled@btkEvent@@MEAA_NXZ @4814
     ?OnGetTryIBuf@xopipebuf@@EEAAPEAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@XZ @4843
     ?OnGetTryIBuf@xostdbuf@@EEAAPEAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@XZ @4844
     ?OnGetTryOBuf@xbrowserstreambuf@@MEAAPEAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@XZ @4847
@@ -155,7 +158,13 @@ EXPORTS
     ?PreprocessRequest@btkNetBaseServer@@EEAA?AW4ServerLoopAction@1@PEAVbtkSocketStream@@@Z @5061
     ?ResetCryptor@WinRegPvtStorageImpl@@UEAAPEAVbtkPrivateStorage@@PEAUCryptorT@2@@Z @5345
     ?OnInit@btkNetBaseServer@@UEAA_NXZ @4859
+    ?OnOpen@btkFileStream@@MEAA_NPEBDHPEAVbtkIOSerializer@@@Z @4863
     ?OnPreStart@btkNetBaseThread@@MEAA_NXZ @4871
+    ?OnReceiveInfo@btkNMSServiceList@@MEAA_NAEAUbtkNMSServiceInfo@@@Z @4873
+    ?OnSignaled@Event@btkEventProcessor@@MEAA_NXZ @4889
+    ?OnTimeout@Event@btkEventProcessor@@MEAA_NXZ @4895
+    ?OnWait@btkNMSPingProcessor@@MEAA_NH@Z @4902
+    ?OnWaitTick@btkICLStream@@UEAA_NXZ @4903
     ?Set2BIG@BtkSubXConv@@QEAAXXZ @5390
     ?SetBufSize@xipipebuf@@EEAA_K_K@Z @5443
     ?SetBufSize@xistdbuf@@EEAA_K_K@Z @5444
