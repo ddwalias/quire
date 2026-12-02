@@ -901,9 +901,11 @@ private:
 
 class BlobImplT {
 public:
+    virtual void const* Data() const;
     virtual unsigned __int64 Size() const;
 private:
-    char reserved[16];
+    char reserved[8];
+    void const* data;
     unsigned __int64 size;
 };
 
@@ -1918,6 +1920,7 @@ unsigned int btkXArrayImpl::_GetSize() const { return size; }
 void* btkXArrayImpl::_GetDataPtr() const { return data; }
 VersionStyleT btkSWLabel::Style() const { return style; }
 VersionStyleT btkSWVersion::Style() const { return style; }
+void const* BlobImplT::Data() const { return data; }
 unsigned __int64 BlobImplT::Size() const { return size; }
 long btkTimeval::sec() const { return seconds; }
 void btkTimeval::FromDouble(double value) {

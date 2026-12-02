@@ -1,4 +1,5 @@
 EXPORTS
+    ?Data@BlobImplT@@UEBAPEBXXZ @3492
     ?IsInitialized@thrMutex@@QEAA_NXZ @4525
     ?IsITimeout@xipipebuf@@UEAA_NXZ @4518
     ?IsITimeout@xsocketbuf@@UEAA_NXZ @4519
