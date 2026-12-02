@@ -453,7 +453,8 @@ $$59t_88ca680 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$59t_88ca680 function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
 $$59d_88c4858 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$59d_88c4858 function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
--- [MirrorBlocked] $$4us_8f47cac requires castclass Mpl.Run.Function on its object argument; ILCodeConverter does not support castclass.
+$$4us_8f47cac :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4us_8f47cac function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
 $$4up_8f47a6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
