@@ -17,6 +17,7 @@ EXPORTS
     ??8@YA_NHAEBVbtkTimeval@@@Z @2040
     ??9@YA_NAEBVbtkTimeval@@H@Z @2073
     ?GetData@thrThread@@QEAAPEAXXZ @3896
+    ?FromDouble@btkTimeval@@QEAAXN@Z @3810
     ?GetFullParentId@btkLogger@@QEBAPEBDXZ @3978
     ?GetFileSize@btkFSEntryInfo@@QEBA_JXZ @3970
     ?GetModTime@btkFSEntryInfo@@QEBA?AVbtkTime@@XZ @4079

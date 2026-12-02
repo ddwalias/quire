@@ -155,6 +155,7 @@ public:
         *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(std::addressof(other));
     }
     long sec() const;
+    void FromDouble(double);
     double ToDouble() const;
     void GetTimeOfDay();
     bool IsInfinite() const;
@@ -1788,6 +1789,10 @@ VersionStyleT btkSWLabel::Style() const { return style; }
 VersionStyleT btkSWVersion::Style() const { return style; }
 unsigned __int64 BlobImplT::Size() const { return size; }
 long btkTimeval::sec() const { return seconds; }
+void btkTimeval::FromDouble(double value) {
+    seconds = static_cast<long>(value);
+    reserved = static_cast<int>((value - static_cast<double>(seconds)) * 1000000.0);
+}
 double btkTimeval::ToDouble() const { return static_cast<double>(seconds) + static_cast<double>(reserved) / 1000000.0; }
 __declspec(safebuffers) void btkTimeval::GetTimeOfDay() {
     struct __timeb64 value;

@@ -113,15 +113,13 @@ Batch 52, landed as `6208d7946`: `btkTimeval::operator!=(btkTimeval, int)`, whic
 
 Batch 53, landed as `5f0b459dc`: `btkTimeval::msec`, converting seconds and microseconds to milliseconds (1 export). The native gate checked all 406 exports with no failures or unverified targets.
 
-Batch 54 prepared: `btkTimeval::sec` (1 export). The native gate passed with 406 functions checked and no failures or unverified targets; pending lane merge.
-
 Batch 54, landed as `7052b4c03`: `btkTimeval::sec` (1 export). The native gate passed with 406 functions checked and no failures or unverified targets.
-
-Batch 55 prepared: `btkTimeval::GetTimeOfDay`, using the original `_ftime64` call and converting milliseconds to microseconds (1 export). The native gate checked 407 functions with no failures or unverified targets; pending lane merge.
 
 Batch 55, landed as `bc844e628`: `btkTimeval::GetTimeOfDay`, using the original `_ftime64` call and converting milliseconds to microseconds (1 export). The native gate checked 407 functions with no failures or unverified targets.
 
-Batch 56 prepared: `btkTimeval::ToDouble` (1 export) plus an internal-target entry for the referenced 8-byte `1,000,000.0` constant at RVA `0x1020a0`. The native gate checked 409 functions and targets with no failures or unverified targets; pending lane merge.
+Batch 56, landed as `4dce07777`: `btkTimeval::ToDouble` (1 export) plus an internal-target entry for the referenced 8-byte `1,000,000.0` constant at RVA `0x1020a0`. The native gate checked 409 functions and targets with no failures or unverified targets.
+
+Batch 57 prepared: `btkTimeval::FromDouble`, converting seconds and the fractional component to microseconds (1 export). The native gate checked all 410 functions and targets with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -129,4 +127,4 @@ Batch 56 prepared: `btkTimeval::ToDouble` (1 export) plus an internal-target ent
 - `btkTimeval::Normalize` and its `int,int` and `long,long` constructors remain unimplemented as a family. Both constructors match their 29-byte bodies, but they call Normalize; the current idiomatic normalization is 88 bytes against Mathcad's 99-byte body and fails the native gate.
 - `btkTimeval::operator>` for timeval/timeval and timeval/int remain unimplemented after verifying the original 16-byte and 12-byte bodies. Short-circuit and equality-first source forms emit longer branch sequences; revisit with a source shape that preserves the original compare flags.
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,219 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,218 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
