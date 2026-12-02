@@ -30,6 +30,7 @@ EXPORTS
     ?GetServer@btkNetBaseConnectionEvent@@QEAAPEAVbtkNetBaseServer@@XZ @4199
     ?GetStreamSocket@btkSocketStream@@QEBAPEAVbtkStreamSocket@@XZ @4263
     ?GetTimeSlice@btkNetBaseServer@@QEBA?AVbtkTimeval@@XZ @4274
+    ?GetTimeOfDay@btkTimeval@@QEAAXXZ @4273
     ?SetTimeSlice@btkNetBaseServer@@QEAAXVbtkTimeval@@@Z @5645
     ?SetWaitTick@btkICLStream@@QEAAXVbtkTimeval@@@Z @5662
     ?GetSize@?$btkSetBase@PEAVEvent@btkEventProcessor@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4214

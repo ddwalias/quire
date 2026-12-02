@@ -1,5 +1,7 @@
 #include <streambuf>
 #include <memory>
+#define _CRT_SECURE_NO_WARNINGS
+#include <sys/timeb.h>
 
 class BtkSubXConv {
 public:
@@ -153,6 +155,7 @@ public:
         *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(std::addressof(other));
     }
     long sec() const;
+    void GetTimeOfDay();
     bool IsInfinite() const;
     long mksec() const;
     long msec() const;
@@ -1784,6 +1787,13 @@ VersionStyleT btkSWLabel::Style() const { return style; }
 VersionStyleT btkSWVersion::Style() const { return style; }
 unsigned __int64 BlobImplT::Size() const { return size; }
 long btkTimeval::sec() const { return seconds; }
+__declspec(safebuffers) void btkTimeval::GetTimeOfDay() {
+    struct __timeb64 value;
+#pragma warning(suppress : 4996)
+    _ftime64(&value);
+    seconds = static_cast<long>(value.time);
+    reserved = static_cast<int>(value.millitm) * 1000;
+}
 bool btkTimeval::IsInfinite() const { return seconds == 0x7fffffff; }
 long btkTimeval::mksec() const { return seconds * 1000000 + reserved; }
 long btkTimeval::msec() const { return seconds * 1000 + reserved / 1000; }
