@@ -57,7 +57,7 @@ public static class AssemblyMap
         foreach (var name in native.Values)
         {
             var (project, _, language, exists) = Target(rules, name);
-            string path = Path.Combine(install, name + ".dll");
+            string path = Path.Combine(install, Rules.NativeFile(name));
             try
             {
                 using var pe = new PEReader(File.OpenRead(path));

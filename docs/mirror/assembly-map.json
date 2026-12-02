@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T10:05:50+00:00",
-  "revision": "e8e0bc592c5111e961fb1524d09bbf40fcf42f56",
+  "generated_at": "2026-12-02T10:31:40+00:00",
+  "revision": "6c9718fa01a3fcbc03cd3a3bcccb2f161bc68b5a",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -3268,7 +3268,7 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 139,
+      "stub_bodies": 141,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11586,7 +11586,7 @@
         "abstract": 574
       },
       "scope": "active / mixed",
-      "stub_bodies": 125,
+      "stub_bodies": 124,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -12573,7 +12573,9 @@
       "split": false,
       "interim": null,
       "project_references": [],
-      "dependencies": [],
+      "dependencies": [
+        "Quire.Native.Ucore68"
+      ],
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
@@ -12581,6 +12583,33 @@
       "audit": null,
       "dependents": [
         "Quire.EfigraphicsImpl"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Cryptomt",
+      "original": {
+        "name": "cryptomt",
+        "file": "cryptomt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.ExitloggerAppSh"
       ],
       "satellites": []
     },
@@ -12757,6 +12786,7 @@
         "Quire.Native.Baselibmt",
         "Quire.Native.CoretoolsSh",
         "Quire.Native.CoreutilsSh",
+        "Quire.Native.Cryptomt",
         "Quire.Native.Dlmmgrmt",
         "Quire.Native.Licommonmt",
         "Quire.Native.Lutilsmt",
@@ -12793,6 +12823,7 @@
       "project_references": [],
       "dependencies": [
         "Quire.Native.Rtlcoremt",
+        "Quire.Native.Ucore68",
         "Quire.Native.Utfstrmt"
       ],
       "tiers": {},
@@ -12839,6 +12870,109 @@
         "Quire.Native.Rtlcoremt",
         "Quire.Native.Srvcmgrmt"
       ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Libgifmt",
+      "original": {
+        "name": "libgifmt",
+        "file": "libgifmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Libjpegmt",
+      "original": {
+        "name": "libjpegmt",
+        "file": "libjpegmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Libpngmt",
+      "original": {
+        "name": "libpngmt",
+        "file": "libpngmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "zlib-ngmt",
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.ZlibNgmt"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Libtiffmt",
+      "original": {
+        "name": "libtiffmt",
+        "file": "libtiffmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [],
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
@@ -12923,7 +13057,8 @@
         "Quire.Native.I18nmt",
         "Quire.Native.Rtlcoremt",
         "Quire.Native.Srvcmgrmt",
-        "Quire.Native.Utfstrmt"
+        "Quire.Native.Utfstrmt",
+        "Quire.Native.Xercescmt"
       ],
       "tiers": {},
       "scope": "outside the IL gate (D10)",
@@ -13416,6 +13551,96 @@
       "satellites": []
     },
     {
+      "name": "Quire.Native.Ucore68",
+      "original": {
+        "name": "ucore68",
+        "file": "ucore68.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "udata68",
+          "msvcp140",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Udata68"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Creo3dfit",
+        "Quire.Native.I18nmt",
+        "Quire.Native.Ui18n68"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Udata68",
+      "original": {
+        "name": "udata68",
+        "file": "udata68.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Ucore68"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Ui18n68",
+      "original": {
+        "name": "ui18n68",
+        "file": "ui18n68.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "ucore68",
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.Ucore68"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [],
+      "satellites": []
+    },
+    {
       "name": "Quire.Native.Utfstrmt",
       "original": {
         "name": "utfstrmt",
@@ -13490,6 +13715,61 @@
         "Quire.Native.Mctranslator",
         "Quire.Native.Msmpl",
         "Quire.Native.Msprolog"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.Xercescmt",
+      "original": {
+        "name": "xercescmt",
+        "file": "xercescmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "vcruntime140",
+          "vcruntime140_1"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Limanifestmt"
+      ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.ZlibNgmt",
+      "original": {
+        "name": "zlib-ngmt",
+        "file": "zlib-ngmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "not started",
+      "audit": null,
+      "dependents": [
+        "Quire.Native.Libpngmt"
       ],
       "satellites": []
     }
@@ -13922,15 +14202,6 @@
       "satellites": []
     },
     {
-      "file": "cryptomt.dll",
-      "kind": "native",
-      "treatment": "not needed: .NET cryptography replaces OpenSSL",
-      "used_by": [
-        "Quire.Native.ExitloggerAppSh"
-      ],
-      "satellites": []
-    },
-    {
       "file": "DocumentFormat.OpenXml.dll",
       "kind": "managed",
       "treatment": "dependency: DocumentFormat.OpenXml",
@@ -14128,6 +14399,7 @@
         "Quire.Native.Msprolog",
         "Quire.Native.Rtlcoremt",
         "Quire.Native.TeleconUtils",
+        "Quire.Native.Ucore68",
         "Quire.Native.Utl",
         "Quire.Ptc.OleInterop"
       ],
@@ -14224,23 +14496,6 @@
       ]
     },
     {
-      "file": "ucore68.dll",
-      "kind": "native",
-      "treatment": "not needed: .NET globalisation replaces ICU",
-      "used_by": [
-        "Quire.Native.Creo3dfit",
-        "Quire.Native.I18nmt"
-      ],
-      "satellites": []
-    },
-    {
-      "file": "udata68.dll",
-      "kind": "native",
-      "treatment": "not needed: .NET globalisation replaces ICU",
-      "used_by": [],
-      "satellites": []
-    },
-    {
       "file": "vcomp140.dll",
       "kind": "native",
       "treatment": "not needed: MSVC runtime redistributable",
@@ -14289,6 +14544,7 @@
         "Quire.Native.Baselibmt",
         "Quire.Native.CoretoolsSh",
         "Quire.Native.CoreutilsSh",
+        "Quire.Native.Cryptomt",
         "Quire.Native.Dlmmgrmt",
         "Quire.Native.EfistatsciImpl",
         "Quire.Native.EfisymbolicsUmgd",
@@ -14296,6 +14552,10 @@
         "Quire.Native.ExitloggerAppSh",
         "Quire.Native.I18nmt",
         "Quire.Native.Liappcoremt",
+        "Quire.Native.Libgifmt",
+        "Quire.Native.Libjpegmt",
+        "Quire.Native.Libpngmt",
+        "Quire.Native.Libtiffmt",
         "Quire.Native.Licommonmt",
         "Quire.Native.Limanifestmt",
         "Quire.Native.Lutilsmt",
@@ -14308,8 +14568,13 @@
         "Quire.Native.Rtlcoremt",
         "Quire.Native.Srvcmgrmt",
         "Quire.Native.TeleconUtils",
+        "Quire.Native.Ucore68",
+        "Quire.Native.Udata68",
+        "Quire.Native.Ui18n68",
         "Quire.Native.Utfstrmt",
         "Quire.Native.Utl",
+        "Quire.Native.Xercescmt",
+        "Quire.Native.ZlibNgmt",
         "Quire.Ptc.OleInterop"
       ],
       "satellites": []
@@ -14357,16 +14622,10 @@
         "Quire.Native.Rtlcoremt",
         "Quire.Native.Srvcmgrmt",
         "Quire.Native.TeleconUtils",
-        "Quire.Native.Utl"
-      ],
-      "satellites": []
-    },
-    {
-      "file": "xercescmt.dll",
-      "kind": "native",
-      "treatment": "not needed: System.Xml replaces Xerces-C++",
-      "used_by": [
-        "Quire.Native.Limanifestmt"
+        "Quire.Native.Ucore68",
+        "Quire.Native.Ui18n68",
+        "Quire.Native.Utl",
+        "Quire.Native.Xercescmt"
       ],
       "satellites": []
     }
@@ -14426,11 +14685,17 @@
     "Quire.Interop.MathcadOld",
     "Quire.Interop.VSInterfacesLib",
     "Quire.Mpl.Emit",
-    "Quire.Native.Creo3dfit",
+    "Quire.Native.Cryptomt",
+    "Quire.Native.Libgifmt",
+    "Quire.Native.Libjpegmt",
+    "Quire.Native.Libtiffmt",
     "Quire.Native.Mshex",
     "Quire.Native.Mspcons",
     "Quire.Native.Rtlcoremt",
+    "Quire.Native.Udata68",
     "Quire.Native.Utl",
+    "Quire.Native.Xercescmt",
+    "Quire.Native.ZlibNgmt",
     "Quire.Utils"
   ],
   "initial_unlocks": {
@@ -14451,7 +14716,10 @@
     "Quire.Mpl.Emit": [
       "Quire.Mpl"
     ],
-    "Quire.Native.Creo3dfit": [],
+    "Quire.Native.Cryptomt": [],
+    "Quire.Native.Libgifmt": [],
+    "Quire.Native.Libjpegmt": [],
+    "Quire.Native.Libtiffmt": [],
     "Quire.Native.Mshex": [
       "Quire.Native.Engutils"
     ],
@@ -14459,10 +14727,17 @@
     "Quire.Native.Rtlcoremt": [
       "Quire.Native.Utfstrmt"
     ],
+    "Quire.Native.Udata68": [
+      "Quire.Native.Ucore68"
+    ],
     "Quire.Native.Utl": [
       "Quire.Engine.Utl",
       "Quire.Native.EfisymbolicsUmgd",
       "Quire.Native.Mcaduser"
+    ],
+    "Quire.Native.Xercescmt": [],
+    "Quire.Native.ZlibNgmt": [
+      "Quire.Native.Libpngmt"
     ],
     "Quire.Utils": []
   },
@@ -14479,11 +14754,17 @@
       "Quire.Interop.MathcadOld",
       "Quire.Interop.VSInterfacesLib",
       "Quire.Mpl.Emit",
-      "Quire.Native.Creo3dfit",
+      "Quire.Native.Cryptomt",
+      "Quire.Native.Libgifmt",
+      "Quire.Native.Libjpegmt",
+      "Quire.Native.Libtiffmt",
       "Quire.Native.Mshex",
       "Quire.Native.Mspcons",
       "Quire.Native.Rtlcoremt",
+      "Quire.Native.Udata68",
       "Quire.Native.Utl",
+      "Quire.Native.Xercescmt",
+      "Quire.Native.ZlibNgmt",
       "Quire.Utils"
     ],
     [
@@ -14494,8 +14775,10 @@
       "Quire.Mpl",
       "Quire.Native.EfisymbolicsUmgd",
       "Quire.Native.Engutils",
+      "Quire.Native.Libpngmt",
       "Quire.Native.Mcaduser",
       "Quire.Native.Msprolog",
+      "Quire.Native.Ucore68",
       "Quire.Native.Utfstrmt"
     ],
     [
@@ -14503,7 +14786,9 @@
       "Quire.Msclr",
       "Quire.Msgen",
       "Quire.Native.Baselibmt",
-      "Quire.Native.I18nmt"
+      "Quire.Native.Creo3dfit",
+      "Quire.Native.I18nmt",
+      "Quire.Native.Ui18n68"
     ],
     [
       "Quire.EquationEditor",
@@ -14667,11 +14952,17 @@
     "Quire.Interop.MathcadOld",
     "Quire.Interop.VSInterfacesLib",
     "Quire.Mpl.Emit",
-    "Quire.Native.Creo3dfit",
+    "Quire.Native.Cryptomt",
+    "Quire.Native.Libgifmt",
+    "Quire.Native.Libjpegmt",
+    "Quire.Native.Libtiffmt",
     "Quire.Native.Mshex",
     "Quire.Native.Mspcons",
     "Quire.Native.Rtlcoremt",
+    "Quire.Native.Udata68",
     "Quire.Native.Utl",
+    "Quire.Native.Xercescmt",
+    "Quire.Native.ZlibNgmt",
     "Quire.Utils"
   ],
   "scenario_unlocked": []

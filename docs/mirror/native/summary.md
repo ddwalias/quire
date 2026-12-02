@@ -5,8 +5,8 @@ components outside .NET metadata.
 
 | Output | Contents |
 |---|---|
-| exports.txt | 18712 exports listed across 26 DLLs |
-| classes.txt | 1009 exported classes (72 of them C++ standard library instantiations) with 9255 member exports; 1219 namespace-scope and 905 global C++ exports; 7333 undecorated (C) exports |
+| exports.txt | 42000 exports listed across 36 DLLs |
+| classes.txt | 1867 exported classes (82 of them C++ standard library instantiations) with 24695 member exports; 1231 namespace-scope and 907 global C++ exports; 15167 undecorated (C) exports |
 | scripts.txt: lisp | 3 files; 8 def-node-property, 2 define-mapper, 74 defmacro, 390 defun, 3 export, 2 in-package, 3 use-package |
 | scripts.txt: prolog | 11 files; 712 predicates (name/arity per file), 2012 clauses, 8 directives, 0 unrecognised top-level data |
 | scripts.txt: axiom | 86 NRLIB packages (64 MC, 22 other), 2497 operation names, 0 without a readable index; 3 other entries |
@@ -42,6 +42,16 @@ components outside .NET metadata.
 | coretools_sh.dll | 2725 | 2725 | 171 |  |
 | coreutils_sh.dll | 3009 | 3009 | 156 |  |
 | exitlogger_app_sh.dll | 171 | 171 | 10 |  |
+| cryptomt.dll | 5527 | 5527 | 0 |  |
+| xercescmt.dll | 7632 | 7632 | 7632 |  |
+| ucore68.dll | 3106 | 3106 | 2210 |  |
+| udata68.dll | 1 | 1 | 0 |  |
+| chartappole_sh/ui18n68.dll | 6265 | 6265 | 5612 |  |
+| chartappole_sh/libpngmt.dll | 251 | 251 | 0 |  |
+| chartappole_sh/libtiffmt.dll | 201 | 201 | 0 |  |
+| chartappole_sh/libgifmt.dll | 49 | 49 | 0 |  |
+| chartappole_sh/libjpegmt.dll | 167 | 167 | 0 |  |
+| chartappole_sh/zlib-ngmt.dll | 89 | 89 | 0 |  |
 
 ## Method
 
