@@ -5,6 +5,10 @@ EXPORTS
     ??4btkTimeval@@QEAAAEAV0@J@Z @1885
     ??IbtkTimeval@@QEAAPEAUtimeval@@XZ @2239
     ??IbtkTimeval@@QEBAPEBUtimeval@@XZ @2240
+    ?IsInfinite@btkTimeval@@QEBA_NXZ @4523
+    ?mksec@btkTimeval@@QEBAJXZ @6596
+    ?nsec@btkTimeval@@QEBAJXZ @6605
+    ?usecs@btkTimeval@@AEBAJXZ @6886
     ?GetData@thrThread@@QEAAPEAXXZ @3896
     ?GetFullParentId@btkLogger@@QEBAPEBDXZ @3978
     ?GetFileSize@btkFSEntryInfo@@QEBA_JXZ @3970

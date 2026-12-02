@@ -103,10 +103,12 @@ Batch 47, landed as `fdfbcd6f1`: `btkICLStream::GetITimeout` and `SetWaitTick`, 
 
 Batch 48, landed as `3ba112151`: `btkTimeval` default constructor and copy, `int`, and `long` assignment overloads (4 exports). The native gate checked all 395 exports with no failures or unverified targets.
 
-Batch 49 prepared: mutable and const `btkTimeval::operator&` (2 exports). The native gate checked all 397 exports with no failures or unverified targets; pending lane merge.
+Batch 49, landed as `7fe5eb73e`: mutable and const `btkTimeval::operator&` (2 exports). The native gate checked all 397 exports with no failures or unverified targets.
+
+Batch 50 prepared: `btkTimeval::IsInfinite`, `mksec`, `nsec`, and private `usecs` (4 exports). The native gate checked all 401 exports with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,236 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,232 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

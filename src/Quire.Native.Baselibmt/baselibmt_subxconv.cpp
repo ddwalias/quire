@@ -153,12 +153,16 @@ public:
         *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(std::addressof(other));
     }
     long sec() const;
+    bool IsInfinite() const;
+    long mksec() const;
+    long nsec() const;
     btkTimeval& operator=(const btkTimeval&);
     btkTimeval& operator=(int);
     btkTimeval& operator=(long);
     struct timeval* operator&();
     const struct timeval* operator&() const;
 private:
+    long usecs() const;
     long seconds;
     int reserved;
 };
@@ -1775,6 +1779,10 @@ VersionStyleT btkSWLabel::Style() const { return style; }
 VersionStyleT btkSWVersion::Style() const { return style; }
 unsigned __int64 BlobImplT::Size() const { return size; }
 long btkTimeval::sec() const { return seconds; }
+bool btkTimeval::IsInfinite() const { return seconds == 0x7fffffff; }
+long btkTimeval::mksec() const { return seconds * 1000000 + reserved; }
+long btkTimeval::usecs() const { return seconds * 1000000 + reserved; }
+long btkTimeval::nsec() const { return (seconds * 1000000 + reserved) * 1000; }
 
 extern "C" int btkcIStreamGetPort(void* stream) {
     return *reinterpret_cast<int*>(static_cast<char*>(stream) + 8);
