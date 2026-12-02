@@ -973,13 +973,9 @@ public MatrixFormat ResultMatrixFormat { get; set; }
 
 private global::Quire.Controls.Worksheet.WorksheetDragger _worksheetDragHandler;
 
-private bool _preRecalculateAll;
-
 private global::System.Windows.ResourceDictionary Resources;
 
 private readonly global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItem, global::System.Collections.Generic.IList<global::Quire.Controls.Core.Whiteboard.WhiteboardItemSizeChangedEventHandler>> _itemSizeChangedHandlerMap;
-
-private string _textCache;
 
 public bool DisplayGrid
     {
@@ -1263,9 +1259,28 @@ public bool IsAutoCalcOn
 
 public bool IsCalculating => _model.IsCalculating;
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal is 296 in Quire against Mathcad 294 (member order)")]
-    public global::Quire.Calculation.Core.ICalculatable GetLastVisibleCalculatable() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public global::Quire.Calculation.Core.ICalculatable GetLastVisibleCalculatable()
+        {
+            for (int pageIndex = VisiblePages.Count - 1; pageIndex >= 0; pageIndex--)
+            {
+                IWorksheetPage worksheetPage = VisiblePages[pageIndex];
+                IWorksheetControl worksheetControl = VisualHelper.FindWorksheetControlAncestor(worksheetPage);
+                List<IWhiteboardItem> source = ItemManager.SortItemsByLocation(worksheetPage.WhiteboardItems.Where((IWhiteboardItem item) => !(item is IWhiteboardItemZombie)), descending: false).ToList();
+                for (int itemIndex = source.Count() - 1; itemIndex >= 0; itemIndex--)
+                {
+                    IWhiteboardItem whiteboardItem = source.ElementAt(itemIndex);
+                    if (whiteboardItem != null && VisualHelper.IsItemInView(whiteboardItem, worksheetControl))
+                    {
+                        ICalculatable calculatableFromVisibleWhiteBoardItem = GetCalculatableFromVisibleWhiteBoardItem(whiteboardItem, worksheetControl);
+                        if (calculatableFromVisibleWhiteBoardItem != null && !IsCalculableHiddenFromCalculationContext(calculatableFromVisibleWhiteBoardItem))
+                        {
+                            return calculatableFromVisibleWhiteBoardItem;
+                        }
+                    }
+                }
+            }
+            return null;
+        }
 
 public ICalculatable GetCalculatableFromVisibleWhiteBoardItem(IWhiteboardItem item, IWorksheetControl wc)
     {
@@ -1324,6 +1339,8 @@ public bool IsCalculableHiddenFromCalculationContext(ICalculatable calc)
         return false;
     }
 
+private bool _preRecalculateAll;
+
 public bool PreRecalculateAll
     {
         get
@@ -1350,6 +1367,8 @@ public StaticMathFormat ContentMathFormat
     }
 
 public event global::System.Action CurrentElementChanged;
+
+private string _textCache;
 
 public global::Quire.Controls.Worksheet.IWorksheetPageManager PageManager => _pageManager;
 
@@ -1567,8 +1586,6 @@ private void RemoveRegionOfType<T>()
         });
     }
 
-private bool _headerFooterZombiesReady;
-
 public IPlotControl CreateXYPlotControl(string xSExpression, string ySExpression)
     {
         IPlotControl plotControl = ControlCreator.CreateXYPlotControl(GetCurrentTextFormatClone(GetCurrentTextFormat()));
@@ -1782,7 +1799,7 @@ public IWorksheetPageBreak CreatePageBreakControl()
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal is 357 in Quire against Mathcad 356; Mathcad also keeps the source sequence on the evaluation stack across the itemsEdge stores")]
+    [global::Quire.Mirror.MirrorBlocked("closure ordinal matches Mathcad (356); the remaining IL difference is closure-field load order at entry 6 (Mathcad loads the display-class local before the first field access)")]
     private bool CanMoveInDirection(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad switches one byte earlier with no offset initializer; C# definite assignment forces an initobj for Vector offset = default")]
@@ -1985,6 +2002,8 @@ public Point GetWorksheetSectionItemLocation(IWhiteboardItem item)
     }
 
 public DragMode CurrentDragMode { get; set; }
+
+private bool _headerFooterZombiesReady;
 
 public global::Quire.Controls.Worksheet.IWorksheetSection ActiveSection
     {
