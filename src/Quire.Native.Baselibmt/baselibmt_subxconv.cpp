@@ -126,6 +126,7 @@ class btkZString {
 public:
     operator char const*() const;
     bool IsNull() const;
+    bool IsEmpty() const;
 private:
     char const* data;
 };
@@ -147,9 +148,27 @@ protected:
 };
 
 class btkFSPath {
+public:
+    bool IsEmpty() const;
 private:
     bool ParseOpaque(void*, wchar_t*, wchar_t const*, wchar_t const*);
     bool ParseOpaque(void*, wchar_t*, wchar_t const*, char const*);
+    char reserved[28];
+    int size;
+};
+
+class btkCSBuf {
+public:
+    bool IsEmpty() const;
+private:
+    char const* data;
+};
+
+class btkWSBuf {
+public:
+    bool IsEmpty() const;
+private:
+    wchar_t const* data;
 };
 
 class btkStreamBase {
@@ -226,6 +245,7 @@ private:
 class btkFSList {
 public:
     unsigned int GetSize() const;
+    bool IsEmpty() const;
 private:
     char reserved[36];
     unsigned int size;
@@ -306,8 +326,11 @@ private:
 class btkFSEntry {
 public:
     virtual bool IsSymbolicLink();
+    bool IsEmpty() const;
 private:
     virtual btkFSEntryInfo* GetFSEntryInfo();
+    char reserved[36];
+    int size;
 };
 
 class btkPrivateStorage {
@@ -885,10 +908,13 @@ btkThrEvent::operator void*() const { return handle; }
 
 btkString::operator char const*() const { return data; }
 bool btkString::IsEmpty() const { return *data == '\0'; }
+bool btkCSBuf::IsEmpty() const { return *data == '\0'; }
+bool btkWSBuf::IsEmpty() const { return *data == L'\0'; }
 btkWString::operator wchar_t const*() const { return data; }
 btkWZString::operator wchar_t const*() const { return data; }
 btkZString::operator char const*() const { return data; }
 bool btkZString::IsNull() const { return data == nullptr; }
+bool btkZString::IsEmpty() const { return *data == '\0'; }
 btkTime::operator __int64() const { return value; }
 
 template<class Closer, class Handle>
@@ -1128,6 +1154,7 @@ bool btkNetBaseThread::OnPreStart() { return true; }
 btkMemFSys* btkMFSEntry::GetFileSys() { return fileSys; }
 btkFSEntryInfo* btkFSEntry::GetFSEntryInfo() { return nullptr; }
 bool btkFSEntry::IsSymbolicLink() { return false; }
+bool btkFSEntry::IsEmpty() const { return size <= 0; }
 btkPrivateStorage* btkPrivateStorage::Instance(btkPrivateStorage**, char const*, CryptorT*) {
     return nullptr;
 }
@@ -1145,6 +1172,7 @@ void btkDNSHeader::SetId(unsigned int value) { id = static_cast<unsigned short>(
 int btkStreamBufferSize::GetBufferSize() { return size; }
 unsigned __int64 btkPropertyMap::Count() const { return count; }
 unsigned int btkFSList::GetSize() const { return size; }
+bool btkFSList::IsEmpty() const { return size == 0; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
 BtkErrorT btkErrorInfo::GetCode() const { return code; }
 void* btkRegistryData::GetBuffer() { return buffer; }
@@ -1203,6 +1231,7 @@ bool btkIPAddressFactory::GetNextSockAddress(sockaddr_in6&) { return false; }
 bool ParseASCTimeDate(char const*, btkTime&) { return false; }
 bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, wchar_t const*) { return false; }
 bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, char const*) { return false; }
+bool btkFSPath::IsEmpty() const { return size <= 0; }
 bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }
 extern "C" bool GetSignalThreadNeeded() { return false; }
 

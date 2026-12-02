@@ -1,4 +1,10 @@
 EXPORTS
+    ?IsEmpty@btkCSBuf@@QEBA_NXZ @4491
+    ?IsEmpty@btkFSEntry@@QEBA_NXZ @4493
+    ?IsEmpty@btkFSList@@QEBA_NXZ @4494
+    ?IsEmpty@btkFSPath@@QEBA_NXZ @4495
+    ?IsEmpty@btkWSBuf@@QEBA_NXZ @4498
+    ?IsEmpty@btkZString@@QEBA_NXZ @4499
     ?IsEmpty@?$btkMapBase@PEBDPEAVMapPropField@btkPropertyMap@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBA_NXZ @4478
     ?IsEmpty@?$btkQueueBase@PEAUbtkLogArea@@VbtkQueueImpl@@VbtkQueueIterImpl@@@@QEBA_NXZ @4479
     ?IsEmpty@?$btkQueueBase@PEAXVbtkQueueImpl@@VbtkQueueIterImpl@@@@QEBA_NXZ @4480
