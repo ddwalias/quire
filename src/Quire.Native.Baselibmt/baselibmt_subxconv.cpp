@@ -1,7 +1,10 @@
 #include <streambuf>
 #include <memory>
+#include <string>
 #define _CRT_SECURE_NO_WARNINGS
 #include <sys/timeb.h>
+
+template std::basic_string<char>::size_type std::basic_string<char>::size() const noexcept;
 
 class BtkSubXConv {
 public:
@@ -1280,6 +1283,20 @@ class httpRequestHeader { public: virtual void Clear(); private: int value; };
 class httpResponseHeader { public: virtual void Clear(); private: int value; };
 
 struct trap {};
+template<class T>
+class dsXArray {
+public:
+    virtual T* GetDataPtr() const;
+private:
+    char reserved[8];
+    T* data;
+};
+
+template<class T>
+T* dsXArray<T>::GetDataPtr() const { return data; }
+
+template class dsXArray<trap>;
+
 template<class T>
 class dsArrayIter {
 public:

@@ -1,4 +1,6 @@
 EXPORTS
+    ?GetDataPtr@?$dsXArray@Utrap@@@@UEBAPEAUtrap@@XZ @3926
+    ?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEBA_KXZ @6771
     ?GetOHandle@btkOPipeStream@@MEAAPEAXXZ @4115
     ?GetOStreamBuf@btkOStream@@QEAAPEAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@XZ @4120
     thrCondition_GetUserCheckOrChange @7421

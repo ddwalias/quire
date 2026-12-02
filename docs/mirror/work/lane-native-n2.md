@@ -147,7 +147,9 @@ Batch 69, landed as `58de3a4e6`: `btkSBSFunc::clen` and `uriGetEscapedSize` (2 e
 
 Batch 70, landed as `c5d7f591f`: `_stat64` file metadata accessors, `btkMTSession` and `btkImplLogStream` state getters, stream overflow, and storage creation (7 exports). The native gate checked 463 functions with no failures or unverified targets.
 
-Batch 71 prepared: `btkOPipeStream::GetOHandle`, `btkOStream::GetOStreamBuf`, and three condition/thread field wrappers (5 exports). The native gate checked 468 functions with no failures or unverified targets; pending lane merge.
+Batch 71, landed as `3fd7343cc`: `btkOPipeStream::GetOHandle`, `btkOStream::GetOStreamBuf`, and three condition/thread field wrappers (5 exports). The native gate checked 468 functions with no failures or unverified targets.
+
+Batch 72 prepared: `dsXArray<trap>::GetDataPtr` and the `std::basic_string<char>::size` specialization (2 exports). The native gate checked 470 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -156,4 +158,4 @@ Batch 71 prepared: `btkOPipeStream::GetOHandle`, `btkOStream::GetOStreamBuf`, an
 - `btkTimeval::operator>` for timeval/timeval and timeval/int remain unimplemented after verifying the original 16-byte and 12-byte bodies. Short-circuit and equality-first source forms emit longer branch sequences; revisit with a source shape that preserves the original compare flags.
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
 - `btkFSEntryInfo::IsDirectory` and `IsFile` are omitted after checking the original bodies (28 and 15 bytes): idiomatic field predicates compiled to 24 and 18 bytes; explicit branches plus a volatile field compiled to 24 and 14 bytes. Revisit with a source form that matches the original branch layout and byte-sized bool load.
-- `BtkSubXConv::MapRC` and the other 7,156 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,154 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
