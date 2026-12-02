@@ -442,12 +442,13 @@ mode, which supersedes D25's parking for functions that a `/GL` build reproduces
 
 These choices do not add steps to a managed IL mirroring batch.
 
-## D37: the vendor's ChartDirector trial DLL is committed under third_party (2026-12-02)
+## D37: ChartDirector 7.2, with PTC's build of the DLL, is committed under third_party (2026-12-02)
 
 `chartdir70.dll` is ChartDirector for C++ 7.2 by Advanced Software Engineering Limited, a dependency of Mathcad's chart
-OLE server and not Mathcad's or PTC's code. D15 covers original Mathcad binaries, so it does not apply. The user decided
-to keep the vendor's public, unmodified x64 trial DLL, import library and headers in `third_party/ChartDirector` (with
-the vendor's `LICENSE.TXT` and a README giving source, version and hashes). The vendor's agreement permits free
-redistribution of the unmodified trial; the banner stays, and a product that is sold or must not show the banner needs
-a commercial licence. PTC's own build (7.2, 2026-04-15) is not committed.
-
+OLE server and not Mathcad's or PTC's code. D15 covers original Mathcad code, so the user decided it does not apply to
+this third-party library: `third_party/ChartDirector` keeps PTC's own build of the DLL (from the Mathcad install, 7.2
+built 2026-04-15, unmodified), the vendor's public 7.2 import library and headers, the vendor's `LICENSE.TXT` and a
+README with provenance and hashes. The vendor's agreement permits free redistribution of the unmodified trial; the
+banner stays, and a product that is sold or must not show the banner needs a commercial licence. Whether PTC's build
+was supplied under a separate agreement that limits redistribution is unknown; if it does, swap in the vendor's public
+build (see the README).
