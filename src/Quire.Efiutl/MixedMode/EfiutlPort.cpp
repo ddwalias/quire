@@ -299,6 +299,20 @@ namespace Efi {
     {
         Quire::Mpl::Run::AppException::Raise(message, static_cast<unsigned int>(code));
     }
+
+    namespace Error {
+        __declspec(noinline)
+        Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value);
+            if (number == nullptr)
+            {
+                Throw(message, param);
+            }
+
+            return number;
+        }
+    }
 }
 
 namespace Quire::Efi
@@ -321,6 +335,22 @@ namespace Quire::Efi
 
             ::Efi::Throw(message, param);
             return nullptr;
+        }
+
+        static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param,
+            System::String^ message)
+        {
+            return ::Efi::Error::as_scalar(value, param, message);
+        }
+
+        static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param)
+        {
+            return ::Efi::Error::as_scalar(value, param, "must be scalar");
+        }
+
+        static Quire::Mcd::NumVal^ as_scalar(System::Object^ value)
+        {
+            return ::Efi::Error::as_scalar(value, static_cast<unsigned int>(-1), "must be scalar");
         }
     };
 
