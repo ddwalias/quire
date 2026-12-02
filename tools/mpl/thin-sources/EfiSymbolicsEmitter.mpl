@@ -462,6 +462,10 @@ $z28l__8ba5b74 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $z28l__8ba5b74 captures ignored = new Mpl.Run.Cons(emitLam(EfiSymbolicsLexer.XML.singleton, new Mpl.Run.Cons(captures[0], null), captures[1]), null)
 $$4uf_8f46284 :: Mpl.Object->Mpl.Object;
 $$4uf_8f46284 captures = let values : Mpl.ObjectArray = captures in tail emitParenthesized(eThree(emitExpr(EfiSymbolicsLexer.RL.singleton, values[0]), emitString(" "), emitExpr(EfiSymbolicsLexer.RL.singleton, values[1])))
+$unboxed_88dc9a8 :: Mpl.Object->Mpl.Object;
+$unboxed_88dc9a8 expression = new EfiSymbolicsParser.App(new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("unboxed")), new Mpl.Run.Cons(new EfiSymbolicsParser.Literal(expression), null))
+$$4ue_8efd07c :: Mpl.Object->Mpl.Object;
+$$4ue_8efd07c captures = let values : Mpl.ObjectArray = captures in tail eTwo (emitTagged "ml:localDefine" null (emitExprSeq EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(values[0], new Mpl.Run.Cons(values[1], null)))) ) EfiSymbolicsEmitter.values.emitNewline
 $$5fd_8e142fc :: Mpl.Object->Mpl.Object;
 $$5fd_8e142fc value = tail pe_return (new EfiSymbolicsParser.Seq(value))
 $$5ft_8e15114 :: Mpl.Object->Mpl.Object;
