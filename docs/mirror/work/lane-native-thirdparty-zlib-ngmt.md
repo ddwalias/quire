@@ -1,0 +1,88 @@
+# zlib-ngmt native lane checkpoint (2026-12-02)
+
+- Owner: native image-library lane; branch `feature/native-thirdparty-20261202`.
+- Project: `Quire.Native.ZlibNgmt`; upstream zlib-ng 2.2.4; PTC output `zlib-ngmt.dll`.
+- Original Rich header identifies MSVC 19.24.33731; the pinned candidate uses MSVC 19.51.36246 (v145). The original and candidate are built with the same committed 2.2.4 source archive and zlib compatibility API. Candidate CMake enables runtime CPU dispatch and the upstream SSE2, SSSE3, SSE4.2, AVX2, AVX512, AVX512VNNI and CRC SIMD implementations.
+- Candidate Release settings: `/O2 /Ob2 /DNDEBUG`, `/GL`/LTCG, `/Gy`, `/MD`. Tried `/O1` (82 export mismatches), `/O2` without LTO (71), and `/O2 /Ob0` on the final 14-export subset (5 mismatches); restored `/O2 /Ob2` (pass).
+- Resolved internal targets: four dispatch exports (`adler32`, `adler32_z`, `crc32`, `crc32_z`) reference original data table `functable` at RVA `0x37000`; its 128-byte candidate map symbol is offset-compatible and is parked in `internal-targets.json`. `get_crc_table` now verifies its exact 1,024-byte data at RVA `0x2b9e0`; the unannotated original object extent had been inferred too long.
+- Initial full-export linked comparison after those target fixes: `.mirror-cache/native-gate-e68de859525d/native.json` (base `f6ffbfd123db27b1eb94944ad1cc67225df061e2`), 89 checked and 68 failed. The original source version, SIMD feature set, and candidate Release configuration were checked; these body/CRT target differences are attributed to the original 19.24 versus pinned 19.51 code generation and are parked.
+- Exact export batch, retaining original ordinals: `adler32`, `adler32_z`, `crc32`, `crc32_z`, `get_crc_table`, `gzbuffer`, `gzclearerr`, `gzeof`, `gzoffset`, `gzoffset64`, `gztell`, `gztell64`, `inflateCodesUsed`, `inflateUndermine` (14 exports). Final Release gate passed: `.mirror-cache/native-gate-68ecd696f7f9/native.json` (base `61a0aba02ffbc25c664fef617a140bc419bbd6fa`), 14 checked.
+- Toolset/code-generation parks, omitted from the `.def`:
+  - `adler32_combine`
+  - `adler32_combine64`
+  - `compress2`
+  - `compressBound`
+  - `crc32_combine`
+  - `crc32_combine64`
+  - `crc32_combine_gen`
+  - `crc32_combine_gen64`
+  - `crc32_combine_op`
+  - `deflate`
+  - `deflateBound`
+  - `deflateCopy`
+  - `deflateEnd`
+  - `deflateGetDictionary`
+  - `deflateInit2_`
+  - `deflateInit_`
+  - `deflateParams`
+  - `deflatePending`
+  - `deflatePrime`
+  - `deflateReset`
+  - `deflateResetKeep`
+  - `deflateSetDictionary`
+  - `deflateSetHeader`
+  - `deflateTune`
+  - `gzclose_r`
+  - `gzclose_w`
+  - `gzdirect`
+  - `gzdopen`
+  - `gzerror`
+  - `gzflush`
+  - `gzfread`
+  - `gzfwrite`
+  - `gzgetc`
+  - `gzgetc_`
+  - `gzgets`
+  - `gzopen`
+  - `gzopen64`
+  - `gzopen_w`
+  - `gzputc`
+  - `gzputs`
+  - `gzread`
+  - `gzrewind`
+  - `gzseek64`
+  - `gzsetparams`
+  - `gzungetc`
+  - `gzvprintf`
+  - `gzwrite`
+  - `inflate`
+  - `inflateBack`
+  - `inflateBackEnd`
+  - `inflateBackInit_`
+  - `inflateCopy`
+  - `inflateEnd`
+  - `inflateGetDictionary`
+  - `inflateGetHeader`
+  - `inflateInit2_`
+  - `inflateInit_`
+  - `inflateMark`
+  - `inflatePrime`
+  - `inflateReset`
+  - `inflateReset2`
+  - `inflateResetKeep`
+  - `inflateSetDictionary`
+  - `inflateSync`
+  - `inflateSyncPoint`
+  - `inflateValidate`
+  - `uncompress2`
+  - `zError`
+- Export-pruning/LTCG parks, which were exact while all upstream exports were roots but changed when omitted exports were hidden:
+  - `compress`
+  - `gzclose`
+  - `gzprintf`
+  - `gzseek`
+  - `uncompress`
+  - `zlibCompileFlags`
+  - `zlibVersion`
+
+- Status: the 14-export exact batch is ready to land; all other original exports remain parked.

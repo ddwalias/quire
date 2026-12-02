@@ -1,0 +1,15 @@
+EXPORTS
+    adler32 @1
+    adler32_z @4
+    crc32 @8
+    crc32_z @14
+    get_crc_table @30
+    gzbuffer @31
+    gzclearerr @32
+    gzeof @38
+    gzoffset @46
+    gzoffset64 @47
+    gztell @59
+    gztell64 @60
+    inflateCodesUsed @68
+    inflateUndermine @83

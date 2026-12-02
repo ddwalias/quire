@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{071EA0A7-808F-44B1-A1D6-41035B2EE6C6}</ProjectGuid>
+    <RootNamespace>Quire.Native.ZlibNgmt</RootNamespace>
+    <ProjectName>Quire.Native.ZlibNgmt</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\bin\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\zlib-ngmt\</IntDir>
+    <TargetName>zlib-ngmt</TargetName>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="CMakeLists.txt" />
+    <None Include="Quire.Native.ZlibNgmt.def" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="ExtractZlibNgmtSource" BeforeTargets="Build">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\tools\native\extract_third_party.py&quot; zlib-ng"
+          WorkingDirectory="$(MSBuildThisFileDirectory)..\.." />
+  </Target>
+  <Target Name="BuildZlibNgmt" BeforeTargets="Build" DependsOnTargets="ExtractZlibNgmtSource">
+    <Exec Command="&quot;C:\BuildTools\VS18.6-msvc\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot; -S &quot;$(MSBuildThisFileDirectory).&quot; -B &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\zlib-ngmt\cmake&quot; -G &quot;Visual Studio 18 2026&quot; -A x64 -T v145,host=x64 -DCMAKE_GENERATOR_INSTANCE=&quot;C:\BuildTools\VS18.6-msvc&quot; -DQUIRE_OUTPUT_DIR=&quot;$(OutDir).&quot; -DQUIRE_INT_DIR=&quot;$(IntDir).&quot; -DQUIRE_ZLIB_SOURCE=&quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\third-party\zlib-ng-2.2.4\zlib-ng-2.2.4&quot;" />
+    <Exec Command="&quot;C:\BuildTools\VS18.6-msvc\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot; --build &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\zlib-ngmt\cmake&quot; --config Release --target zlib --parallel 2" />
+  </Target>
+</Project>

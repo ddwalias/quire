@@ -2642,5 +2642,19 @@
         "parked": true
       }
     }
+  },
+  "zlib-ngmt.dll": {
+    "sha256": "26b6eed40291876178f8ebdc7b47ce221ea228cabcb6e6896d4c241eef4c6332",
+    "targets": {
+      "functable": {
+        "rva": "0x37000",
+        "size": 128,
+        "parked": true
+      },
+      "crc_table": {
+        "rva": "0x2b9e0",
+        "size": 1024
+      }
+    }
   }
 }
