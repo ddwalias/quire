@@ -1,6 +1,7 @@
 // Code-unit string helpers of utfstrmt.dll: length, bounded length, search, compare and copy over 32-bit units.
 
 #include <stddef.h>
+#include <string.h>
 
 extern "C" {
 
@@ -93,6 +94,16 @@ int btk_u8sBeginsWith(unsigned char const* text, unsigned char const* prefix)
             return false;
         }
     }
+}
+
+unsigned int* btk_u32mcpy(unsigned int* destination, unsigned int const* source, size_t count)
+{
+    return static_cast<unsigned int*>(memcpy(destination, source, count * sizeof(*destination)));
+}
+
+unsigned int* btk_u32mmove(unsigned int* destination, unsigned int const* source, size_t count)
+{
+    return static_cast<unsigned int*>(memmove(destination, source, count * sizeof(*destination)));
 }
 
 }
