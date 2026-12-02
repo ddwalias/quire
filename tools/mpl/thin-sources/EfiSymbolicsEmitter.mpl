@@ -521,6 +521,8 @@ $$4vc_8f44c64 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4vc_8f44c64 captures value = let saved : Mpl.ObjectArray = object_array([value, captures[0], captures[1], captures[2]]) in tail pe_bind (_preemit captures[3] (new EfiSymbolicsParser.SLam(new Mpl.Run.Cons(captures[5], null), captures[4]))) (Mpl.Run.Function.closure $$4vd_8f44d2438 saved 2)
 $$4vb_8f44ba4 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4vb_8f44ba4 captures value = let saved : Mpl.ObjectArray = object_array([value, captures[0], captures[1], captures[2], captures[3], captures[5]]) in tail pe_bind (_preemit captures[2] captures[4]) (Mpl.Run.Function.closure $$4vc_8f44c6439 saved 2)
+$$5ed_8e0c654 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$5ed_8e0c654 format expressions = case expressions of null -> match_failure | Cons first -> case first.Field2 of null -> match_failure | Cons second -> case second.Field2 of Cons _ -> match_failure | null -> let result : Mpl.Object = case destructure_uminus(second.Field1) of null -> minus(format, first.Field1, second.Field1) | Just inner -> plus(format, first.Field1, inner) in tail pe_return result
 $$5et_8e104b0 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$5et_8e104b0 variable expression = let result : Mpl.Object = case destructure_uminus(expression) of null -> uminus(variable, expression) | Just inner -> inner in tail pe_return result
 $$5dd_8e059a0 :: Mpl.Object->Mpl.Object->Mpl.Object;
