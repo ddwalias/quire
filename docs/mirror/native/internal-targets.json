@@ -444,6 +444,10 @@
       "memmgr_msg_func": {
         "rva": "0x62938",
         "size": 8
+      },
+      "current_lib_ctx": {
+        "rva": "0x624F0",
+        "size": 8
       }
     }
   }

@@ -1,35 +1,45 @@
 # Lane N1 checkpoint: rtlcoremt and utfstrmt (D36)
 
-- Owner: Lane N1 worker (Orca task `task_af72c80ff96e`).
-- Branch: `feature/haiku-native-n1`, a worktree of `main` at `b69c9b2f5`.
-- Projects: `src/Quire.Native.Rtlcoremt` and `src/Quire.Native.Utfstrmt` (native `.vcxproj` with `.def`, outside the IL gate, D10). Both are in `assembly-map.json` already; no map change.
-- Build: pinned MSVC 19.51.36246 (D19/D20), Release|x64, `/EHa` (D28), outputs under `.mirror-cache`.
+- Owner: Lane N1 worker (Orca task `task_f7e7fec2d4e2`; earlier batch under `task_af72c80ff96e`).
+- Branch: `feature/haiku-native-n1`.
+- Projects: `src/Quire.Native.Rtlcoremt` and `src/Quire.Native.Utfstrmt` (native `.vcxproj` with `.def`, outside the IL gate, D10). Both are already in `assembly-map.json`.
+- Build: pinned MSVC 19.51.36246 (D19/D20), Release|x64, `/EHa` (D28). The `.def` lists exact exports with the original ordinals.
+- Data globals that the candidates reference are recorded in `docs/mirror/native/internal-targets.json` under `rtlcoremt.dll` (size-bearing entries).
 
-## Batch 1: members implemented
+## Counts
 
-`rtlcoremt` (11 of 1,031 exports, ordinal in brackets; source `rtlcoremt_btk.cpp`):
-`btkGetEndianess` [412], `btkGetEnvSep` [417], `btkGetPathSep` [438], `btkGetSwapSize` [449], `btkMbAcquire` [460], `btkMbFence` [461], `btkMbRead` [468], `btkMbRelease` [472], `btkMbWrite` [476], `btkUnicodeEnable` [563], `btk_fwide` [618].
+| Project | Original exports | Exact and exported | Not yet implemented |
+|---|---:|---:|---:|
+| `Quire.Native.Rtlcoremt` | 1,031 | 130 | 901 |
+| `Quire.Native.Utfstrmt` | 117 | 5 | 112 |
 
-`utfstrmt` (1 of 117 exports; source `utfstrmt_btk.cpp`):
-`btkUtfTypeUsedAsWide` [34].
+Gate status: every function the candidates define matches the original (`check` on the project: rtlcoremt 144/144 including data entries, utfstrmt 5/5). The full `native_gate.py` run is done by `lane_merge.py`.
 
-The `.def` files list only these names, with the original ordinals. Nothing else is exported.
+## Implemented (exact)
 
-## Gate report
+`rtlcoremt`: constants and platform queries (`btkGetEndianess`, `btkGetEnvSep[W]`, `btkGetPathSep[W]`, `btkGetSwapSize`, `btkGetIsOSWin64`, `btkUnicodeEnable`, `btkGetMemPageSize`, `btkGetTotalMemSize`, `btkGetAvailableMemSize`, `btkGetDefaultThreadStackSize`, `btkGetBootTime`, `btkGetMinThreadStackSize`); barriers (`btkMb*`, 14 functions); atomics (`btkAoAdd32/64`, `btkAoCas32/64`, `btkAoCasPtr`, `btkAoDec32/64`, `btkAoInc32/64`, `btkAoSwap32/64`, `btkAoSwapPtr`); memory-manager settings and hooks (`get_/set_dbg_memory_config`, `*memmgr_*`, `set_debug_memory_func`, `set_memmgr_msg_func`, `SetAL`, `isALEnabled`, `swap_ints`, `swap_doubles`); thread flags (`btkThrEnv` and `btkThrCtx` set/clear/is accessors, `btkThrEnv::Setup`, `btkThrCtx::IsTjpThread`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`, `btkCbStack::Clear`); queue hooks (`btkMPSCQueueBase`/`Impl` empty and counter hooks); `btkNonCopyable`/`btkLibCtx` operators, `btkLibCtx::GetCurrent`, `BaseInfoT` placement; debug stubs (`checkmem_block`, `debug_*`, `btk_vscprintf[w]`, `rtl_iswascii`, `btk_fwide`, `btkThrPushSetupCb`/`CleanupCb`).
 
-`python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt`
+`utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`.
 
-- PASS: 12 functions checked, 12 exact, 0 failures, 0 regressions. Per project: rtlcoremt 11 ok, utfstrmt 1 ok.
-- Originals: `rtlcoremt.dll` SHA-256 `4725d453…cf2cb`; `utfstrmt.dll` SHA-256 `758e6b20…a9a22b1`.
+## Parked (not in the `.def`, reason recorded)
 
-## Remaining
+- `rtlcoremt`, 316 exports `alloc_*`, `zone_*`, `pool_*`, `btkAlloc`, ... are `jmp [slot]` thunks. Each slot holds a different internal default implementation (316 distinct targets), so the exports need the whole memory-manager body and the slot data.
+- `rtlcoremt` `btkAo*And/Or/Xor` 32 and 64 (6): the CAS-retry loop, with the original's single load and reused expected value (32 bytes), was not reproduced after six source shapes (`do`/`while` with reload, `for(;;)`, `_m_prefetchw` placement, `while` with the previous value).
+- `rtlcoremt` `btkMPSCQueue*`, `btkSPSCQueue`, `btkLLSCVar`, `btkMPMCQueue`: not started. These need the queue node layouts and vtable data.
+- `rtlcoremt` `btkRefCountable` and `btkLibCtx::Retain`: `add` plus `jmp` into internal code, and vtables. Not started.
+- `rtlcoremt` `btkThrCtx::Retain`: the original extent holds 16 bytes of `int3` after a 5-byte body, which the candidate cannot reproduce. Dropped.
+- `rtlcoremt` `btkCondVariable`/`btkSRWLock`/`btkThrMutex`/`btkTlsKey` `IsInitialized` (5): the original's `movzx`, `shr 7`, `and 1` sequence (9 bytes) was not reproduced; the candidate is 7 bytes.
+- `rtlcoremt` string-constant getters `btkGetEnvLibPathName[W]`, `btkGetExeExt[W]`, `btkGetLibExt[W]`, `btkGetLibPrefix[W]`, `btkGetProMachine[W]`, `btkGetEnvPathName[W]`, `btkStdMemAPI`, `btkSysMemAPI`: they return addresses of string/table data. Needs string-literal and table data entries.
+- `rtlcoremt` `btkStrAlloc`/`btkStrReAlloc`/`btkStrFree` and `btkStrCopy` family: tail-jump to internal functions, and the allocator goes through a function-pointer global (`jmp [0x18005E420]`). Needed by `utfstrmt` (see next).
+- `utfstrmt`: `btk_u32scpy` (store offset folded into the displacement, 47 bytes, original 35), `btk_u32scmp`, `btk_u32mcmp`, `btk_u32spcpy`, `btk_u32schr` (index-based loops; not reproduced after two shapes each). `btk_u32sclen`, `btk_u32mset`, `btk_u32sncmp` and the `btkStrUtf*` conversion family: not started. The conversion family calls internal `*ConvertSafeLow`/`*AllocLow` functions. The `btk_u*s` one-line thunks (`jmp` into internal templates) need manifest function entries.
+- `utfstrmt` imports only `btkStrAlloc`, `btkStrFree`, `btkStrReAlloc` from `rtlcoremt`. The sibling `ProjectReference` is not needed until the `utfstrmt` batch that calls those exports; those exports are not implemented yet.
 
-- `rtlcoremt`: 1,020 exports not implemented. Of these, 335 are C++ members and 685 are C functions.
-- `utfstrmt`: 116 exports not implemented. The next ones are the `btk_u*s` and `btkStr*` families, which are jump thunks to internal functions. They need `docs/mirror/native/internal-targets.json` entries, and some call `rtlcoremt` exports.
-- `utfstrmt` calls into `rtlcoremt` need an import library for `Quire.Native.Rtlcoremt`. There is no supported way to link to a sibling native project before that project builds. See the request below.
+## Not done
 
-## Requests for the maintainer (tools not edited here)
+- Milestone of about 200 exports is not reached (135 of 1,148 exact).
+- The remaining `rtlcoremt` work is the queue family, the thread and context objects (`btkThrEnv::GetEnv`, `Recycle`, `CreateNew`), the condition-variable waits, the lock getters and the memory-manager body. The remaining `utfstrmt` work is the conversion family and the `btkStr*` allocator, which depends on `rtlcoremt`.
 
-1. Cross-native link: the project needs a rule for linking against a sibling native's import library, such as a stopgap import library generated from the original's export names. Blocks the `utfstrmt` batches that call `rtlcoremt`.
-2. Export parity: `native_gate.py` does not run `native_bytes.compare_exports` (`--built-dll`). A `.def` that omits exports is therefore accepted silently. The gate would need a parity check if a project should list every original export.
-3. Note: partial `.def` files pass today because the gate compares only the functions a project defines. Items 1 and 2 are the gaps to close before the rest of the exports land.
+## Requests for the maintainer
+
+1. `native_gate.py` has no export-set parity check. This is intentional for in-progress projects (per your answer), but needs the check before the project claims completion.
+2. Sibling link: no native project in the repo uses `ProjectReference` between two native projects yet. The `utfstrmt` batch that calls `btkStrAlloc` needs `Quire.Native.Utfstrmt` to reference `Quire.Native.Rtlcoremt`. The existing pattern in `Quire.Msgen` and `Quire.Msclr` is a `BeforeTargets="Link"` `lib.exe /def:` step, which I have not used. Confirm which one to use.

@@ -10,8 +10,20 @@ private:
 
 struct btkLibCtx {
 public:
+    static btkLibCtx* GetCurrent();
     bool operator==(btkLibCtx const& other) const;
 };
+
+template <typename T>
+class BaseInfoT {
+public:
+    static void* operator new(unsigned __int64 size, void* where);
+    static void operator delete(void* pointer, void* where);
+};
+
+struct btkSysAllocatorBase;
+
+extern "C" btkLibCtx* current_lib_ctx = nullptr;
 
 class btkMPSCQueueBase {
 protected:
@@ -38,6 +50,11 @@ bool btkNonCopyable::operator==(btkNonCopyable const& other)
 {
     (void)other;
     return false;
+}
+
+btkLibCtx* btkLibCtx::GetCurrent()
+{
+    return current_lib_ctx;
 }
 
 bool btkLibCtx::operator==(btkLibCtx const& other) const
@@ -80,6 +97,22 @@ void btkMPSCQueueImpl::SetAlmostEmpty()
 {
     _InterlockedIncrement(reinterpret_cast<long volatile*>(&almostEmptyCount));
 }
+
+template <typename T>
+void* BaseInfoT<T>::operator new(unsigned __int64 size, void* where)
+{
+    (void)size;
+    return where;
+}
+
+template <typename T>
+void BaseInfoT<T>::operator delete(void* pointer, void* where)
+{
+    (void)pointer;
+    (void)where;
+}
+
+template class BaseInfoT<struct btkSysAllocatorBase>;
 
 extern "C" {
 

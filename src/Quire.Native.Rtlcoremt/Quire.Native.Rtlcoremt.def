@@ -1,9 +1,11 @@
 EXPORTS
+    ??2?$BaseInfoT@UbtkSysAllocatorBase@@@@SAPEAX_KPEAX@Z @63
     ??2btkCondVariable@@SAPEAX_KPEAX@Z @69
     ??2btkReRWLock@@SAPEAX_KPEAX@Z @72
     ??2btkSRWLock@@SAPEAX_KPEAX@Z @74
     ??2btkThrMutex@@SAPEAX_KPEAX@Z @76
     ??2btkTlsKey@@SAPEAX_KPEAX@Z @78
+    ??3?$BaseInfoT@UbtkSysAllocatorBase@@@@SAXPEAX0@Z @79
     ??3btkCondVariable@@SAXPEAX0@Z @87
     ??3btkReRWLock@@SAXPEAX0@Z @91
     ??3btkSRWLock@@SAXPEAX0@Z @94
@@ -32,6 +34,7 @@ EXPORTS
     ?DoesOwnKey@btkTlsKey@@QEBA_NXZ @205
     ?DoesOwnMutex@btkThrMutex@@QEBA_NXZ @206
     ?DoesOwnRWLock@btkSRWLock@@QEBA_NXZ @207
+    ?GetCurrent@btkLibCtx@@SAPEAU1@XZ @221
     ?HasNREvCtx@btkThrEnv@@QEBA_NXZ @232
     ?IsForeignThread@btkThrEnv@@QEBA_NXZ @234
     ?IsInsideEvDispatch@btkThrEnv@@QEBA_NXZ @240
