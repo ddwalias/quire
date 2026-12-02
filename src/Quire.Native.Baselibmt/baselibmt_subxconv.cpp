@@ -9,6 +9,7 @@
 template std::basic_string<char>::size_type std::basic_string<char>::size() const noexcept;
 using BaselibStringTree = std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>, std::allocator<std::pair<const std::string, std::string>>, false>>;
 template std::size_t BaselibStringTree::size() const noexcept;
+template int std::_Narrow_char_traits<char, int>::eof() noexcept;
 
 class BtkSubXConv {
 public:
