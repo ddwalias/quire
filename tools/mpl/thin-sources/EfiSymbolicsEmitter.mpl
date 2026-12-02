@@ -365,6 +365,8 @@ field $$4uv_8f47eec27
 static $$4uv_8f47eec27 : System.Delegate = delegate $$4uv_8f47eec
 field _preemit28
 static _preemit28 : Mpl.Object = delegate _preemit
+field $$4v7_8f4481452
+static $$4v7_8f4481452 : System.Delegate = delegate $$4v7_8f44814
 field $$4v5_8f4448429
 static $$4v5_8f4448429 : System.Delegate = delegate $$4v5_8f44484
 field $$4v4_8f443c430
@@ -797,6 +799,8 @@ emitRangeProd variable bounds = tail emitRangeAccumInternal "ml:product" variabl
 emitExpression format expression = tail emitExpr format (preemit format expression)
 emitXMLConvolveLinear expression function = tail emitXMLConvolveAnyTwo expression function 0
 emitXMLConvolveCircular expression function = tail emitXMLConvolveAnyTwo expression function 1
+$$4v6_8f44754 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$4v6_8f44754 captures value = let saved : Mpl.Object = value in tail pe_bind (pe_map ((_preemit28).Call_1(captures[0])) captures[1]) (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4v7_8f4481452 saved 2)
 emitToXMLForClassic expression = tail emitToStringForClassic (emitExpression EfiSymbolicsLexer.XML.singleton expression)
 emitToXMLForPrimeTwo expression = tail emitToStringForPrimeTwo (emitExpression EfiSymbolicsLexer.XML.singleton expression)
 emitToXMLForAny schema expression = tail emitToStringForAny schema (emitExpression EfiSymbolicsLexer.XML.singleton expression)
