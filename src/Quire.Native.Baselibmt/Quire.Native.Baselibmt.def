@@ -1,4 +1,18 @@
 EXPORTS
+    ?SizeOf@btkIOSerializer@@QEAA_KC@Z @5685
+    ?SizeOf@btkIOSerializer@@QEAA_KD@Z @5686
+    ?SizeOf@btkIOSerializer@@QEAA_KF@Z @5687
+    ?SizeOf@btkIOSerializer@@QEAA_KH@Z @5688
+    ?SizeOf@btkIOSerializer@@QEAA_KN@Z @5689
+    ?SizeOf@btkIOSerializer@@QEAA_KPEBD@Z @5690
+    ?SizeOf@btkIOSerializer@@QEAA_K_J@Z @5691
+    ?SizeOf@btkStreamBase@@QEAA_KC@Z @5692
+    ?SizeOf@btkStreamBase@@QEAA_KD@Z @5693
+    ?SizeOf@btkStreamBase@@QEAA_KF@Z @5694
+    ?SizeOf@btkStreamBase@@QEAA_KH@Z @5695
+    ?SizeOf@btkStreamBase@@QEAA_KN@Z @5696
+    ?SizeOf@btkStreamBase@@QEAA_KPEBD@Z @5697
+    ?SizeOf@btkStreamBase@@QEAA_K_J@Z @5698
     ?GetAlwaysEvent@btkAlwaysEvent@@MEAAPEAV1@XZ @3824
     ?GetAppEvent@btkAppEvent@@EEAAPEAV1@XZ @3827
     ?GetDir@btkMemDir@@EEAAPEAV1@XZ @3935

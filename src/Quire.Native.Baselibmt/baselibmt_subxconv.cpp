@@ -187,9 +187,50 @@ private:
     wchar_t const* data;
 };
 
+class btkIOSerializer;
+struct btkSerializerVTable {
+    char reserved0[0x28];
+    unsigned __int64 (__fastcall* sizeOfChar)(btkIOSerializer*, char);
+    char reserved1[0x10];
+    unsigned __int64 (__fastcall* sizeOfSignedChar)(btkIOSerializer*, signed char);
+    char reserved2[0x10];
+    unsigned __int64 (__fastcall* sizeOfShort)(btkIOSerializer*, short);
+    char reserved3[0x10];
+    unsigned __int64 (__fastcall* sizeOfInt)(btkIOSerializer*, int);
+    char reserved4[0x10];
+    unsigned __int64 (__fastcall* sizeOfLongLong)(btkIOSerializer*, __int64);
+    char reserved5[0x10];
+    unsigned __int64 (__fastcall* sizeOfDouble)(btkIOSerializer*, double);
+    char reserved6[0x10];
+    unsigned __int64 (__fastcall* sizeOfCString)(btkIOSerializer*, char const*);
+};
+
+class btkIOSerializer {
+public:
+    unsigned __int64 SizeOf(signed char);
+    unsigned __int64 SizeOf(char);
+    unsigned __int64 SizeOf(short);
+    unsigned __int64 SizeOf(int);
+    unsigned __int64 SizeOf(double);
+    unsigned __int64 SizeOf(char const*);
+    unsigned __int64 SizeOf(__int64);
+private:
+    btkSerializerVTable* vtable;
+};
+
 class btkStreamBase {
 public:
     virtual bool SetBufSize(unsigned __int64);
+    unsigned __int64 SizeOf(signed char);
+    unsigned __int64 SizeOf(char);
+    unsigned __int64 SizeOf(short);
+    unsigned __int64 SizeOf(int);
+    unsigned __int64 SizeOf(double);
+    unsigned __int64 SizeOf(char const*);
+    unsigned __int64 SizeOf(__int64);
+private:
+    char reserved[8];
+    btkIOSerializer* serializer;
 };
 
 struct DefaultHandleCloser {};
@@ -1430,6 +1471,20 @@ bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, char const*) { retu
 bool btkFSPath::IsEmpty() const { return size <= 0; }
 bool btkFSPath::IsDenormalized() const { return ((denormalized >> 2) & 1) != 0; }
 bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }
+unsigned __int64 btkIOSerializer::SizeOf(signed char value) { return vtable->sizeOfSignedChar(this, value); }
+unsigned __int64 btkIOSerializer::SizeOf(char value) { return vtable->sizeOfChar(this, value); }
+unsigned __int64 btkIOSerializer::SizeOf(short value) { return vtable->sizeOfShort(this, value); }
+unsigned __int64 btkIOSerializer::SizeOf(int value) { return vtable->sizeOfInt(this, value); }
+unsigned __int64 btkIOSerializer::SizeOf(__int64 value) { return vtable->sizeOfLongLong(this, value); }
+unsigned __int64 btkIOSerializer::SizeOf(double value) { return vtable->sizeOfDouble(this, value); }
+unsigned __int64 btkIOSerializer::SizeOf(char const* value) { return vtable->sizeOfCString(this, value); }
+unsigned __int64 btkStreamBase::SizeOf(signed char value) { return serializer->SizeOf(value); }
+unsigned __int64 btkStreamBase::SizeOf(char value) { return serializer->SizeOf(value); }
+unsigned __int64 btkStreamBase::SizeOf(short value) { return serializer->SizeOf(value); }
+unsigned __int64 btkStreamBase::SizeOf(int value) { return serializer->SizeOf(value); }
+unsigned __int64 btkStreamBase::SizeOf(__int64 value) { return serializer->SizeOf(value); }
+unsigned __int64 btkStreamBase::SizeOf(double value) { return serializer->SizeOf(value); }
+unsigned __int64 btkStreamBase::SizeOf(char const* value) { return serializer->SizeOf(value); }
 extern "C" bool GetSignalThreadNeeded() { return false; }
 
 #define DEFINE_STREAMBUF_DEFAULTS(type) \
