@@ -1,3 +1,5 @@
+#include <windows.h>
+
 // Synchronization wrappers of rtlcoremt.dll. Each keeps a state byte at offset 0; the bits set in 0xa0
 // name the kind of primitive the object owns. Every wrapper has placement operators that return the
 // address they are given and do nothing on delete.
@@ -7,10 +9,12 @@ public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
     bool DoesOwnCV() const;
+    CONDITION_VARIABLE* GetCV() const;
 
 private:
     bool operator==(btkCondVariable const& other);
-    unsigned char state;
+    unsigned __int64 state;
+    void* handle;
 };
 
 class btkReRWLock {
@@ -28,10 +32,12 @@ public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
     bool DoesOwnRWLock() const;
+    SRWLOCK* GetRWLock() const;
 
 private:
     bool operator==(btkSRWLock const& other);
-    unsigned char state;
+    unsigned __int64 state;
+    void* handle;
 };
 
 class btkThrMutex {
@@ -39,10 +45,12 @@ public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
     bool DoesOwnMutex() const;
+    CRITICAL_SECTION* GetMutex() const;
 
 private:
     bool operator==(btkThrMutex const& other);
-    unsigned char state;
+    unsigned __int64 state;
+    void* handle;
 };
 
 class btkTlsKey {
@@ -134,6 +142,43 @@ bool btkThrMutex::DoesOwnMutex() const
 bool btkSRWLock::DoesOwnRWLock() const
 {
     return (state & 0xa0) == 0xa0;
+}
+
+// The handle is either the object itself (bit 4 set) or a pointer to a holder whose handle is at +8.
+CONDITION_VARIABLE* btkCondVariable::GetCV() const
+{
+    if ((state & 0x81) == 0x80) {
+        if (state & 4) {
+            return static_cast<CONDITION_VARIABLE*>(handle);
+        }
+        return static_cast<CONDITION_VARIABLE*>(static_cast<void**>(handle)[1]);
+    }
+    return nullptr;
+}
+
+CRITICAL_SECTION* btkThrMutex::GetMutex() const
+{
+    if ((state & 0x81) == 0x80) {
+        if (state & 4) {
+            return static_cast<CRITICAL_SECTION*>(handle);
+        }
+        return static_cast<CRITICAL_SECTION*>(static_cast<void**>(handle)[1]);
+    }
+    return nullptr;
+}
+
+SRWLOCK* btkSRWLock::GetRWLock() const
+{
+    if ((state & 0x81) != 0x80) {
+        return nullptr;
+    }
+    if (state & 4) {
+        return static_cast<SRWLOCK*>(handle);
+    }
+    if (state & 2) {
+        return static_cast<SRWLOCK*>(static_cast<void**>(handle)[1]);
+    }
+    return nullptr;
 }
 
 bool btkCondVariable::operator==(btkCondVariable const& other)

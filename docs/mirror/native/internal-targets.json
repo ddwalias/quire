@@ -672,6 +672,18 @@
       "btk_mbscpy_slot": {
         "rva": "0x45db8",
         "size": 8
+      },
+      "btk_seg_data_level": {
+        "rva": "0x5D064",
+        "size": 4
+      },
+      "btk_seg_data_access_cb": {
+        "rva": "0x62588",
+        "size": 8
+      },
+      "btk_processor_count": {
+        "rva": "0x5D040",
+        "size": 4
       }
     }
   }
