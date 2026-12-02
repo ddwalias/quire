@@ -1735,8 +1735,6 @@ internal partial class VisualMathRegionNode
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("the pattern temporary and enumeration locals differ from the original (stloc.s 9 vs stloc.2)")]
     private void RecursiveRemoveOfEditors(Panel visual)
     {
         if (visual == null)
@@ -1753,8 +1751,7 @@ internal partial class VisualMathRegionNode
         {
             foreach (Adorner adorner in adorners)
             {
-                VisualAdorner visualAdorner = adorner as VisualAdorner;
-                if (visualAdorner != null && !(visualAdorner is NodeMessageAdorner))
+                if (adorner is VisualAdorner visualAdorner && !(visualAdorner is NodeMessageAdorner))
                 {
                     visualAdorner.Remove();
                 }

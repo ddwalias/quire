@@ -101,7 +101,7 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
         global::Quire.DebugTools.DevAssert(IsCellCountValid(), null);
     }
         [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("Mathcad control-flow shape of the measure loop differs; cause not found")]
+        [global::Quire.Mirror.MirrorBlocked("re-checked: the statements match, but Mathcad's two locals are Thickness (slot 0, the Margin temporaries) and Size (slot 1, matrixSize). Roslyn numbers the named Size local before the temporaries, and the Size-typed local it needs for matrixSize shifts every slot. The expression-assignment form that avoids the named local changes the slots again")]
         protected override Size MeasureOverride(Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         protected override Size ArrangeOverride(Size finalSize)
         {
@@ -622,9 +622,22 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             LayoutUpdated -= MoveFocusInDirection;
         }
     }
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("switch-free direction test is compiled differently: enum comparisons differ")]
-        private void MoveFocusedElement(FocusNavigationDirection direction, IReadonlyCellData cellData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        private void MoveFocusedElement(FocusNavigationDirection direction, IReadonlyCellData cellData)
+        {
+            if (DebugTools.AssertNotNull(cellData, null).Failed)
+            {
+                return;
+            }
+            // Unsigned range test: the original compares the direction as uint (ble.un, then sub and bgt.un).
+            if ((uint)direction <= 1u || (uint)direction - 6u <= 1u)
+            {
+                DebugTools.DevAssert(GetChildElemAtRowColumn(cellData.Row, cellData.Column)?.MoveFocus(new TraversalRequest(direction)) ?? false, null);
+            }
+            else
+            {
+                DebugTools.FailAssertion(direction.ToString());
+            }
+        }
     public System.Tuple<int, int> SelectedCells => _viewModel.SelectedCells;
         private void UpdateAdornerLocationToSelectedCells()
         {
@@ -693,9 +706,30 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             _lastPositionCellSelectionWasCreated = null;
         }
     }
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("conditional branch layout differs from Mathcad")]
-        protected override void OnPreviewMouseMove(MouseEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        protected override void OnPreviewMouseMove(MouseEventArgs e)
+        {
+            base.OnPreviewMouseMove(e);
+            if (e.LeftButton == MouseButtonState.Pressed)
+            {
+                Point position = e.GetPosition(this);
+                if (!_mouseDownPoint.HasValue)
+                {
+                    _mouseDownPoint = position;
+                }
+                Point? anchor = _viewModel.AreThereSelectedCells && DebugTools.AssertNotNull(_lastPositionCellSelectionWasCreated, null).Passed ? _lastPositionCellSelectionWasCreated : _mouseDownPoint;
+                GetStartEndCellIndices(position, out var mouseDownCellIndex, out var currentCellIndex);
+                if (!(Mouse.Captured == null || Mouse.Captured == this || mouseDownCellIndex != currentCellIndex || _viewModel.AreThereSelectedCells))
+                {
+                    return;
+                }
+                if (WpfUtils.DistancePointToPoint(anchor.Value, position).IsLessThan(4.0))
+                {
+                    return;
+                }
+                _viewModel.CreateSelection(mouseDownCellIndex, currentCellIndex);
+                _lastPositionCellSelectionWasCreated = position;
+            }
+        }
     private void GetStartEndCellIndices(Point currentCellIndexPoint, out int mouseDownCellIndex, out int currentCellIndex)
     {
         mouseDownCellIndex = _layoutManager.CellIndexFromPoint(_mouseDownPoint.GetValueOrDefault(currentCellIndexPoint));

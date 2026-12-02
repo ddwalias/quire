@@ -10,16 +10,16 @@ internal partial class MatrixDisplayHelper
 
     public TableSize DisplaySize => _displaySize;
 
-    // Mathcad adds the cgt results directly as integers; C# cannot emit a bool as an int without a branch.
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("The constructor sums comparison results as integers (cgt used as an int); C# has no bool-to-int form without branches.")]
     public MatrixDisplayHelper(MatrixNodeInfo matrixNodeInfo)
     {
         _matrixNodeInfo = matrixNodeInfo;
         int rowOffset = _matrixNodeInfo.ViewportOffset.Row > 0 ? 1 : 0;
         int rowRemainder = _matrixNodeInfo.Remainder.Rows > 0 ? 1 : 0;
+        int rows = rowOffset + _matrixNodeInfo.ViewportSize.Rows + rowRemainder;
         int columnOffset = _matrixNodeInfo.ViewportOffset.Column > 0 ? 1 : 0;
         int columnRemainder = _matrixNodeInfo.Remainder.Columns > 0 ? 1 : 0;
-        _displaySize = new TableSize(rowOffset + _matrixNodeInfo.ViewportSize.Rows + rowRemainder, columnOffset + _matrixNodeInfo.ViewportSize.Columns + columnRemainder);
+        int columns = columnOffset + _matrixNodeInfo.ViewportSize.Columns + columnRemainder;
+        _displaySize = new TableSize(rows, columns);
     }
 
     public static bool MatrixNodeIsInResult(MathNode mathNode)

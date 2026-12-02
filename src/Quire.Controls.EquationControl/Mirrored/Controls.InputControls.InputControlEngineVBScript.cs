@@ -151,7 +151,7 @@ public abstract partial class InputControlEngineVBScript
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL differs by one instruction deep in the loop body; cause not found")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the loop and the string-building arms match in shape, but the first statements do not. Mathcad copies the Nullable<int> parameter into a temporary (ldarg.2; stloc.1; ldloca.s 1) and lowers currentInputSize == 0 as GetValueOrDefault() == 0 with a non-short-circuit and of HasValue, with the constant stored in a temporary (stloc.2). Roslyn reads the parameter through ldarga.s and short-circuits the lifted comparison")]
     public override bool ScriptInternalInputsInit(object[] inputs, int? currentInputSize, bool reset = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override string ScriptInternalInputOutputsInit(string inOut, int length)
