@@ -389,5 +389,62 @@
         "parked": true
       }
     }
+  },
+  "rtlcoremt.dll": {
+    "sha256": "4725d45312a4ee25dc7a3334e640e2c18281e8312152940b65cdad2e965cf2cb",
+    "targets": {
+      "dbg_memory_config": {
+        "rva": "0x62954",
+        "size": 4
+      },
+      "memmgr_verbose_flag": {
+        "rva": "0x6292c",
+        "size": 4
+      },
+      "memmgr_regtest": {
+        "rva": "0x62934",
+        "size": 4
+      },
+      "al_enabled": {
+        "rva": "0x6250e",
+        "size": 1
+      },
+      "mem_page_size": {
+        "rva": "0x5d038",
+        "size": 4
+      },
+      "memmgr_inhouse_flag": {
+        "rva": "0x62930",
+        "size": 4
+      },
+      "total_mem_size": {
+        "rva": "0x5f560",
+        "size": 8
+      },
+      "available_mem_size": {
+        "rva": "0x5f568",
+        "size": 8
+      },
+      "default_thread_stack_size": {
+        "rva": "0x5f570",
+        "size": 8
+      },
+      "boot_time": {
+        "rva": "0x5f578",
+        "size": 8
+      },
+      "min_thread_stack_size": {
+        "rva": "0x5d048",
+        "size": 8
+      },
+      "debug_memory_func": {
+        "rva": "0x626e0",
+        "size": 8
+      },
+      "memmgr_msg_func": {
+        "rva": "0x62938",
+        "size": 8
+      }
+    }
   }
 }

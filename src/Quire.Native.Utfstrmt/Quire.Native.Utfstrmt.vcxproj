@@ -52,6 +52,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="utfstrmt_btk.cpp" />
+    <ClCompile Include="utfstrmt_string.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Quire.Native.Utfstrmt.def" />

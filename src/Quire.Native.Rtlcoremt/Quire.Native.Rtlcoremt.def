@@ -1,12 +1,128 @@
 EXPORTS
+    ??2btkCondVariable@@SAPEAX_KPEAX@Z @69
+    ??2btkReRWLock@@SAPEAX_KPEAX@Z @72
+    ??2btkSRWLock@@SAPEAX_KPEAX@Z @74
+    ??2btkThrMutex@@SAPEAX_KPEAX@Z @76
+    ??2btkTlsKey@@SAPEAX_KPEAX@Z @78
+    ??3btkCondVariable@@SAXPEAX0@Z @87
+    ??3btkReRWLock@@SAXPEAX0@Z @91
+    ??3btkSRWLock@@SAXPEAX0@Z @94
+    ??3btkThrMutex@@SAXPEAX0@Z @97
+    ??3btkTlsKey@@SAXPEAX0@Z @100
+    ??8btkCondVariable@@AEAA_NAEBV0@@Z @130
+    ??8btkLibCtx@@QEBA_NAEBU0@@Z @131
+    ??8btkNonCopyable@@AEAA_NAEBV0@@Z @132
+    ??8btkReRWLock@@AEAA_NAEBV0@@Z @133
+    ??8btkSRWLock@@AEAA_NAEBV0@@Z @134
+    ??8btkThrMutex@@AEAA_NAEBV0@@Z @135
+    ??8btkTlsKey@@AEAA_NAEBV0@@Z @136
+    ?Clear@btkCbStack@@QEAAXXZ @178
+    ?ClearForeignThread@btkThrEnv@@QEAAXXZ @179
+    ?ClearHasNREvCtx@btkThrEnv@@QEAAXXZ @180
+    ?ClearInsideEvDispatch@btkThrEnv@@QEAAXXZ @181
+    ?ClearInsideEvPump@btkThrEnv@@QEAAXXZ @182
+    ?ClearInsideNREvCtx@btkThrEnv@@QEAAXXZ @183
+    ?ClearThrTsdHooked@btkThrCtx@@QEAAXXZ @184
+    ?ClearTjpBound@btkThrCtx@@QEAAXXZ @185
+    ?ClearTjpWokeUp@btkThrCtx@@QEAAXXZ @186
+    ?DoResetNonEmpty@btkMPSCQueueImpl@@EEAAXXZ @201
+    ?DoSetEmpty@btkMPSCQueueImpl@@EEAAXXZ @202
+    ?DoSetNonEmpty@btkMPSCQueueBase@@MEAAXH@Z @203
+    ?DoesOwnCV@btkCondVariable@@QEBA_NXZ @204
+    ?DoesOwnKey@btkTlsKey@@QEBA_NXZ @205
+    ?DoesOwnMutex@btkThrMutex@@QEBA_NXZ @206
+    ?DoesOwnRWLock@btkSRWLock@@QEBA_NXZ @207
+    ?HasNREvCtx@btkThrEnv@@QEBA_NXZ @232
+    ?IsForeignThread@btkThrEnv@@QEBA_NXZ @234
+    ?IsInsideEvDispatch@btkThrEnv@@QEBA_NXZ @240
+    ?IsInsideEvPump@btkThrEnv@@QEBA_NXZ @241
+    ?IsInsideNREvCtx@btkThrEnv@@QEBA_NXZ @242
+    ?IsThrTsdHooked@btkThrCtx@@QEBA_NXZ @243
+    ?IsTjpBound@btkThrCtx@@QEBA_NXZ @244
+    ?IsTjpThread@btkThrCtx@@QEBA_NXZ @245
+    ?IsTjpWokeUp@btkThrCtx@@QEBA_NXZ @246
+    ?OnEmpty@btkMPSCQueueImpl@@EEAAXXZ @255
+    ?ResetNonEmpty@btkMPSCQueueBase@@EEAAXXZ @283
+    ?SetAlmostEmpty@btkMPSCQueueBase@@EEAAXXZ @289
+    ?SetAlmostEmpty@btkMPSCQueueImpl@@EEAAXXZ @290
+    ?SetEmpty@btkMPSCQueueBase@@EEAA_NXZ @291
+    ?SetForeignThread@btkThrEnv@@QEAAXXZ @293
+    ?SetHasNREvCtx@btkThrEnv@@QEAAXXZ @294
+    ?SetInsideEvDispatch@btkThrEnv@@QEAAXXZ @295
+    ?SetInsideEvPump@btkThrEnv@@QEAAXXZ @296
+    ?SetInsideNREvCtx@btkThrEnv@@QEAAXXZ @297
+    ?SetThrTsdHooked@btkThrCtx@@QEAAXXZ @300
+    ?SetTjpBound@btkThrCtx@@QEAAXXZ @301
+    ?SetTjpWokeUp@btkThrCtx@@QEAAXXZ @302
+    ?Setup@btkThrEnv@@QEAAXXZ @304
+    SetAL @347
+    btkAoAdd32 @360
+    btkAoAdd64 @361
+    btkAoCas32 @364
+    btkAoCas64 @365
+    btkAoCasPtr @366
+    btkAoDec32 @367
+    btkAoDec64 @368
+    btkAoInc32 @369
+    btkAoInc64 @370
+    btkAoSwap32 @373
+    btkAoSwap64 @374
+    btkAoSwapPtr @375
+    btkGetAvailableMemSize @405
+    btkGetBootTime @406
+    btkGetDefaultThreadStackSize @411
     btkGetEndianess @412
     btkGetEnvSep @417
+    btkGetEnvSepW @418
+    btkGetIsOSWin64 @424
+    btkGetMemPageSize @435
+    btkGetMinThreadStackSize @436
     btkGetPathSep @438
+    btkGetPathSepW @439
     btkGetSwapSize @449
+    btkGetTotalMemSize @451
     btkMbAcquire @460
     btkMbFence @461
+    btkMbRd32 @462
+    btkMbRd64 @463
+    btkMbRdAcq32 @464
+    btkMbRdAcq64 @465
+    btkMbRdAcqPtr @466
+    btkMbRdPtr @467
     btkMbRead @468
+    btkMbRelWr32 @469
+    btkMbRelWr64 @470
+    btkMbRelWrPtr @471
     btkMbRelease @472
+    btkMbWr32 @473
+    btkMbWr64 @474
+    btkMbWrPtr @475
     btkMbWrite @476
+    btkThrPushCleanupCb @550
+    btkThrPushSetupCb @551
     btkUnicodeEnable @563
     btk_fwide @618
+    btk_vscprintf @781
+    btk_vscwprintf @782
+    checkmem_block @815
+    debug_getmem @820
+    debug_getmem_area @821
+    debug_getmem_chain_start @822
+    debug_isclump_pointer @823
+    debug_memory_loop @824
+    debug_user_xar_memusage @826
+    debug_xar_force_ext_no @827
+    debug_xar_memusage @829
+    get_dbg_memory_config @840
+    get_memmgr_inhouse @842
+    isALEnabled @872
+    memmgr_verbose @893
+    rtl_iswascii @920
+    set_dbg_memory_config @928
+    set_debug_memory_func @929
+    set_memmgr_inhouse @932
+    set_memmgr_msg_func @933
+    set_memmgr_regtest @934
+    set_memmgr_verbose @935
+    swap_doubles @942
+    swap_ints @943

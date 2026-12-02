@@ -52,6 +52,15 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="rtlcoremt_btk.cpp" />
+    <ClCompile Include="rtlcoremt_atomics.cpp" />
+    <ClCompile Include="rtlcoremt_barriers.cpp" />
+    <ClCompile Include="rtlcoremt_debug.cpp" />
+    <ClCompile Include="rtlcoremt_env.cpp" />
+    <ClCompile Include="rtlcoremt_memmgr.cpp" />
+    <ClCompile Include="rtlcoremt_thread.cpp" />
+    <ClCompile Include="rtlcoremt_sync.cpp" />
+    <ClCompile Include="rtlcoremt_misc.cpp" />
+    <ClCompile Include="rtlcoremt_hooks.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Quire.Native.Rtlcoremt.def" />
