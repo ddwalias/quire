@@ -23,8 +23,4 @@ public partial class Fdelegate
     public static global::Quire.Efi.delegate_cplx_to_cplx cplx_to_cplx(global::Quire.Mpl.Run.Function f, global::Quire.Mcd.Dim d) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Efi.delegate_cplx_to_cplx cplx_to_cplx(global::Quire.Mpl.Run.Function f) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Efi.delegate_dbl_to_cplx dbl_to_cplx(global::Quire.Mpl.Run.Function f, global::Quire.Mcd.Dim d) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Efi.delegate_dbl_to_cplx dbl_to_cplx(global::Quire.Mpl.Run.Function f) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
