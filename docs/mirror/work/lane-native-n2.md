@@ -95,9 +95,11 @@ Batch 43, landed as `7debf487a`: `btkNMSRecord::IsAssociated`, `btkProperties::P
 
 Batch 44, landed as `ff60de3a2`: two `btkSetBase::GetSize` specializations (event-pointer and string sets). The native gate checked all 380 exports with no failures or unverified targets.
 
-Batch 45 prepared: three `btkFSEntryInfo` accessors (`GetFileSize`, `GetModTime`, and `IsSymbolicLink`). Release byte comparison reports all 383 implemented exports exact; pending lane merge.
+Batch 45, landed as `2829dd0a8`: three `btkFSEntryInfo` accessors (`GetFileSize`, `GetModTime`, and `IsSymbolicLink`). The native gate checked all 383 exports with no failures or unverified targets.
+
+Batch 46 prepared: `btkLogger::GetId`, `btk_httpstream_event::GetInfo`, `btkNetBaseConnectionEvent::GetServer`, and `btkSocketStream::GetStreamSocket` (4 exports). Release byte comparison reports all 387 implemented exports exact; pending lane merge.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,251 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,247 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

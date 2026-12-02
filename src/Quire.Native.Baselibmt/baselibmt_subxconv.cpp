@@ -562,10 +562,12 @@ class btkLogger {
 public:
     char const* GetFullId() const;
     char const* GetFullParentId() const;
+    char const* GetId() const;
 private:
     char reserved[16];
     char const* fullParentId;
     char const* fullId;
+    unsigned int idOffset;
 };
 
 class thrThread;
@@ -1049,6 +1051,7 @@ public:
 };
 
 class btkSocketStream;
+class btkStreamSocket;
 
 class btkNetBaseServer {
 private:
@@ -1056,6 +1059,30 @@ private:
     virtual ServerLoopAction PreprocessRequest(btkSocketStream*);
 public:
     virtual bool OnInit();
+};
+
+class btkNetBaseConnectionEvent {
+public:
+    btkNetBaseServer* GetServer();
+private:
+    char reserved[72];
+    btkNetBaseServer* server;
+};
+
+class btkSocketStream {
+public:
+    btkStreamSocket* GetStreamSocket() const;
+private:
+    char reserved[88];
+    btkStreamSocket* streamSocket;
+};
+
+class btk_httpstream_event {
+public:
+    virtual void* GetInfo();
+private:
+    char reserved[24];
+    void* info;
 };
 
 class btkHTTPStreamBase {
@@ -1608,6 +1635,9 @@ char const* btkMFSEntry::GetName() const { return name; }
 btkMemDir* btkMFSEntry::GetParent() const { return parent; }
 bool btkMFSEntry::IsDir() const { return isDir; }
 btkAcceptSocket* btkServerSocket::GetAcceptSocket() const { return acceptSocket; }
+void* btk_httpstream_event::GetInfo() { return info; }
+btkNetBaseServer* btkNetBaseConnectionEvent::GetServer() { return server; }
+btkStreamSocket* btkSocketStream::GetStreamSocket() const { return streamSocket; }
 bool btkServerSocket::IsOpen() { return acceptSocket != nullptr; }
 void* IStdSBuf::fd() { return descriptor; }
 void* btkFileBuf::fd() const { return descriptor; }
@@ -1626,6 +1656,7 @@ btkPrivateStorage* btkPrivateStorage::Instance(btkPrivateStorage**, char const*,
 btkPrivateStorage* WinRegPvtStorageImpl::ResetCryptor(btkPrivateStorage::CryptorT*) { return nullptr; }
 char const* btkLogger::GetFullId() const { return fullId; }
 char const* btkLogger::GetFullParentId() const { return fullParentId; }
+char const* btkLogger::GetId() const { return reinterpret_cast<char const*>(reinterpret_cast<unsigned __int64>(fullId) + idOffset); }
 void* thrThread::GetData() { return data; }
 thrThreadCallback thrThread::GetOnExecute() { return onExecute; }
 thrThreadCallback thrThread::GetOnTerminate() { return onTerminate; }
