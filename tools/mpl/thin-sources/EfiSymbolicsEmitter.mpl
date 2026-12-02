@@ -718,6 +718,8 @@ $$4u9_8ef86fc :: Mpl.Object->Mpl.Object;
 $$4u9_8ef86fc ignored = tail emitString "}"
 $$4uo_8f478bc :: Mpl.Object->Mpl.Object;
 $$4uo_8f478bc ignored = tail emitString EfiSymbolicsLexer.values.lexer_labeled_id_suffix
+$$4un_8f477fc :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4un_8f477fc labels format = let output = case EfiSymbolicsLabels.values.lset_wild(labels) of null -> eempty null | _ -> emitString EfiSymbolicsLexer.values.lexer_wild_suffix in tail eBind output EfiSymbolicsEmitter.values.$$4uo_8f478bc112
 $$4ud_8efc38c :: Mpl.Object->Mpl.Object;
 $$4ud_8efc38c expression = tail emitExpr EfiSymbolicsLexer.RL.singleton expression
 $$4su_8ef2b6c :: Mpl.Object->Mpl.Object;
