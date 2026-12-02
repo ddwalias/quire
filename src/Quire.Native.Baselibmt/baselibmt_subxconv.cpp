@@ -419,6 +419,8 @@ enum BtkErrorT {};
 class btkErrorInfo {
 public:
     BtkErrorT GetCode() const;
+    void SetInfo(BtkErrorT, LogLevelT, void*, char const*, ...);
+    void SetInfov(BtkErrorT, LogLevelT, void*, char const*, char*);
 private:
     char reserved[16];
     BtkErrorT code;
@@ -1214,6 +1216,8 @@ unsigned int btkFSList::GetSize() const { return size; }
 bool btkFSList::IsEmpty() const { return size == 0; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
 BtkErrorT btkErrorInfo::GetCode() const { return code; }
+void btkErrorInfo::SetInfo(BtkErrorT error, LogLevelT, void*, char const*, ...) { code = error; }
+void btkErrorInfo::SetInfov(BtkErrorT error, LogLevelT, void*, char const*, char*) { code = error; }
 void* btkRegistryData::GetBuffer() { return buffer; }
 btkRegistryKeyBase::ValueType btkRegistryData::GetType() { return type; }
 int btkRegistryData::GetLength() { return length; }

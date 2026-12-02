@@ -1,4 +1,6 @@
 EXPORTS
+    ?SetInfo@btkErrorInfo@@QEAAXW4BtkErrorT@@W4LogLevelT@@PEAXPEBDZZ @5552
+    ?SetInfov@btkErrorInfo@@QEAAXW4BtkErrorT@@W4LogLevelT@@PEAXPEBDPEAD@Z @5553
     ?GetError@btkSocket@@QEBA?AW4errstatus@@XZ @3946
     ?GetId@btkProcess@@QEBAKXZ @4008
     ?GetMSWindowsError@btkRegistryMSNode@@UEBAJXZ @4073
