@@ -322,11 +322,12 @@ namespace Quire::Efi
             throw Quire::Mirror::MirrorStub::NotImplemented();
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
         System::Object^ invoke_dbl_to_obj(double v)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
+            m_arg->Data.rp = v;
+            System::Object^ result = m_f(m_arg);
+            System::GC::KeepAlive(this);
+            return result;
         }
 
         [Quire::Mirror::MirrorStubAttribute]

@@ -10,6 +10,8 @@
 - `Quire.Efiutl` Release IL: PASS, 102 checked; 23 generated stubs and 168 methods without candidate counterparts remain; report `.mirror-cache/release-il-e70bf87d5077/release-il.json`.
 - `Quire.Efiutl` batch 4: all six `Fdelegate.dbl_to_dbl`, `dbl_to_dbl_pure`, and `dbl_to_dbl_img` overloads are exact. Their three `invoke_*` targets remain explicit noinline stubs.
 - `Quire.Efiutl` Release IL: PASS, 108 checked; 26 generated stubs and 159 methods without candidate counterparts remain; report `.mirror-cache/release-il-c9d0ce405244/release-il.json`.
+- `Quire.Efiutl` batch 5: `Fdelegate.invoke_dbl_to_obj` is exact; it updates the argument's real component, invokes the stored delegate, and keeps the receiver alive. Its constructor remains a stub.
+- `Quire.Efiutl` Release IL: PASS, 105 checked; 25 generated stubs and 159 methods without candidate counterparts remain; report `.mirror-cache/release-il-838b88a1a6d8/release-il.json`.
 - `Quire.EfiimageImpl` batch 1: mixed-mode wrapper and `Mcd.EnforceOrder` field, constructor, and `dv` implemented. `dv` uses an unchecked managed-reference cast because the original call omits `castclass`.
 - `Quire.EfiimageImpl` Release IL: PASS, 83 checked, no failures; constructor and `dv` changed from generated stubs to exact. 132 original methods have no candidate counterpart yet; report `.mirror-cache/release-il-da92ccd18c06/release-il.json`.
 - `Quire.EfiimageImpl` batch 2: `Image.correlate`, `convolve`, `dct`, and `idct` implemented exactly as forwarding methods. `convolve_correlate` and `dct_` remain marked stubs; `__declspec(noinline)` preserves the call shape in the four wrappers.
