@@ -29,6 +29,14 @@ for line in open(il, encoding='utf-8'):
         if current and not current.startswith('<') and current not in ('.ctor', '.cctor'):
             anchors.setdefault(current, int(ordinal))
 real = {}
+# An overloaded name is one key here and in layout.py (first occurrence), so a closure of the second overload would
+# anchor the first one and shift every ordinal; leave overloads out and say so.
+counts = {}
+for name in names:
+    counts[name] = counts.get(name, 0) + 1
+for key in [k for k in anchors if counts.get(k, 0) > 1]:
+    print('overloaded member skipped (anchor it by hand):', key, file=sys.stderr)
+    del anchors[key]
 for key, ordinal in anchors.items():
     if key in names:
         real[key] = ordinal
