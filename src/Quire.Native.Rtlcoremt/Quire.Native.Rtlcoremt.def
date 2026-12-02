@@ -1,0 +1,12 @@
+EXPORTS
+    btkGetEndianess @412
+    btkGetEnvSep @417
+    btkGetPathSep @438
+    btkGetSwapSize @449
+    btkMbAcquire @460
+    btkMbFence @461
+    btkMbRead @468
+    btkMbRelease @472
+    btkMbWrite @476
+    btkUnicodeEnable @563
+    btk_fwide @618
