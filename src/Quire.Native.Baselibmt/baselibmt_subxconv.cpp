@@ -214,7 +214,22 @@ public:
 };
 template<class T> class btkXArray;
 
-class btkPropertyMap { public: class MapPropField; };
+class btkPropertyMap {
+public:
+    class MapPropField;
+    virtual unsigned __int64 Count() const;
+private:
+    char reserved[28];
+    unsigned int count;
+};
+
+class btkFSList {
+public:
+    unsigned int GetSize() const;
+private:
+    char reserved[36];
+    unsigned int size;
+};
 class btkMapIterImpl;
 template<class Key, class Value> class btkPair {};
 
@@ -1054,6 +1069,8 @@ void btkNetAddress::SetPortN(int value) { port = value; }
 unsigned int btkDNSHeader::GetId() const { return id; }
 void btkDNSHeader::SetId(unsigned int value) { id = static_cast<unsigned short>(value); }
 int btkStreamBufferSize::GetBufferSize() { return size; }
+unsigned __int64 btkPropertyMap::Count() const { return count; }
+unsigned int btkFSList::GetSize() const { return size; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
 BtkErrorT btkErrorInfo::GetCode() const { return code; }
 void* btkRegistryData::GetBuffer() { return buffer; }

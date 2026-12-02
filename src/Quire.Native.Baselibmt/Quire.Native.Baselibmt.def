@@ -1,4 +1,6 @@
 EXPORTS
+    ?Count@btkPropertyMap@@UEBA_KXZ @3374
+    ?GetSize@btkFSList@@QEBAIXZ @4249
     ?Base@btkMappedRegion@@QEBAPEAXXZ @3132
     ?fd@btkAnonymousPipe@@QEAAPEAXXZ @6515
     btkcIStreamGetHost @7314
