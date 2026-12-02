@@ -4,6 +4,8 @@
 - Scope: `Quire.Efiutl`, `Quire.EfiimageImpl`, and `Quire.EfidiffeqImpl`; `MplPrelude` and `McdRun` wait for the Mpl compiler lane.
 - `Quire.Efiutl` batch 1: mixed-mode wrapper plus `Function` fields, constructor, `InOrOutArgs`, `function_registry`, `function_register`, `CheckError`, and `<Module>.Efi.Throw` implemented; changed methods compare exact.
 - `Quire.Efiutl` Release IL: PASS, 95 checked; 174 original methods have no candidate counterpart yet; report `.mirror-cache/release-il-782d8d68d231/release-il.json`.
+- `Quire.Efiutl` batch 2: `Function.Thunk` is exact; its in/out argument scan and delegate factory dispatch match all 322 Release IL instructions. The C++/CLI `unsigned char` local matches Mathcad's byte. Its invoked `Invoke*`, `Hidden*`, and fallback `TooManyArgs` bodies remain explicit noinline `MirrorStub`s.
+- `Quire.Efiutl` Release IL: PASS, 96 checked; 21 generated stubs and 152 methods without candidate counterparts remain; report `.mirror-cache/release-il-47a0e7e4282c/release-il.json`.
 - `Quire.EfiimageImpl` batch 1: mixed-mode wrapper and `Mcd.EnforceOrder` field, constructor, and `dv` implemented. `dv` uses an unchecked managed-reference cast because the original call omits `castclass`.
 - `Quire.EfiimageImpl` Release IL: PASS, 83 checked, no failures; constructor and `dv` changed from generated stubs to exact. 132 original methods have no candidate counterpart yet; report `.mirror-cache/release-il-da92ccd18c06/release-il.json`.
 - `Quire.EfiimageImpl` batch 2: `Image.correlate`, `convolve`, `dct`, and `idct` implemented exactly as forwarding methods. `convolve_correlate` and `dct_` remain marked stubs; `__declspec(noinline)` preserves the call shape in the four wrappers.

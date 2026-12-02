@@ -30,8 +30,6 @@ public partial class Function
     [global::Quire.Mirror.MirrorStub]
     public static object function_register(string fname, string dllname, global::Quire.Mpl.Run.Function f, global::Quire.Mcd.MatVal reg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static object Thunk(string fname, int fptr_high, int fptr_low, int retType, int[] argType, string[] errTbl) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public Function(string fname, nint f, int retType, int[] argType, string[] errTbl) { }
     [global::Quire.Mirror.MirrorStub]
     public object TooManyArgs(object arg1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

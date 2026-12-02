@@ -56,6 +56,156 @@ namespace Quire { namespace Efi { namespace User {
         }
 
     public:
+        static System::Object^ Thunk(System::String^ fname, int fptr_high, int fptr_low,
+            int retType, array<int>^ argType, array<System::String^>^ errTbl)
+        {
+            int num = argType->Length;
+            int num2 = 0;
+            int num3 = argType->Length;
+            unsigned char hasOutArgs;
+            if (0 >= num3)
+            {
+                goto NoOutArgs;
+            }
+            while (argType[num2] < 13 || argType[num2] > 14)
+            {
+                num2++;
+                if (num2 < num3)
+                {
+                    continue;
+                }
+                goto NoOutArgs;
+            }
+            hasOutArgs = true;
+            goto OutArgsChecked;
+        NoOutArgs:
+            hasOutArgs = false;
+        OutArgsChecked:
+            long long num4 = static_cast<long long>((fptr_low < 0) ? (fptr_low + -1) : fptr_low);
+            long long value = static_cast<long long>((fptr_high < 0) ? (fptr_high + -1) : fptr_high) << 32
+                | (num4 & 0xFFFFFFFFLL);
+            switch (num)
+            {
+            case 1:
+            {
+                Function^ function2 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^>(function2, &Function::Hidden1);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 2);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^>(function2, &Function::Invoke1);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 1);
+            }
+            case 2:
+            {
+                Function^ function8 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^>(function8, &Function::Hidden2);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 3);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^>(function8, &Function::Invoke2);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 2);
+            }
+            case 3:
+            {
+                Function^ function3 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function3, &Function::Hidden3);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 4);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^>(function3, &Function::Invoke3);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 3);
+            }
+            case 4:
+            {
+                Function^ function6 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function6, &Function::Hidden4);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 5);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function6, &Function::Invoke4);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 4);
+            }
+            case 5:
+            {
+                Function^ function9 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function9, &Function::Hidden5);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 6);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function9, &Function::Invoke5);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 5);
+            }
+            case 6:
+            {
+                Function^ function5 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function5, &Function::Hidden6);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 7);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function5, &Function::Invoke6);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 6);
+            }
+            case 7:
+            {
+                Function^ function10 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function10, &Function::Hidden7);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 8);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function10, &Function::Invoke7);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 7);
+            }
+            case 8:
+            {
+                Function^ function7 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function7, &Function::Hidden8);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 9);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function7, &Function::Invoke8);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 8);
+            }
+            case 9:
+            {
+                Function^ function4 = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function4, &Function::Hidden9);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 10);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function4, &Function::Invoke9);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 9);
+            }
+            case 10:
+            {
+                Function^ function = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                if (hasOutArgs)
+                {
+                    auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function, &Function::Hidden10);
+                    return Quire::Mpl::Run::DelegateFunction::make(f, 11);
+                }
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^, System::Object^>(function, &Function::Invoke10);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 10);
+            }
+            default:
+            {
+                Function^ function = gcnew Function(fname, System::IntPtr(value), retType, argType, errTbl);
+                auto f = gcnew Quire::Mpl::Run::F<System::Object^, System::Object^>(function, &Function::TooManyArgs);
+                return Quire::Mpl::Run::DelegateFunction::make(f, 1);
+            }
+            }
+        }
+
+    public:
         static System::Object^ function_registry(int n)
         {
             return Quire::Mcd::MatVal::reserve(n);
@@ -92,6 +242,54 @@ namespace Quire { namespace Efi { namespace User {
 
             System::GC::KeepAlive(this);
         }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ TooManyArgs(System::Object^ arg1)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke1(System::Object^ arg1) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke2(System::Object^ arg1, System::Object^ arg2) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke3(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke4(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke5(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke6(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke7(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke8(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke9(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8, System::Object^ arg9) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Invoke10(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8, System::Object^ arg9, System::Object^ arg10) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden1(System::Object^ cwd, System::Object^ arg1) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden2(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden3(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden4(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden5(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden6(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden7(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden8(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden9(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8, System::Object^ arg9) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline) System::Object^ Hidden10(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8, System::Object^ arg9, System::Object^ arg10) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
     };
 
 }}}
