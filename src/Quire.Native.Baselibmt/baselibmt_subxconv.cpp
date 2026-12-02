@@ -238,6 +238,22 @@ private:
     btkMemFSys* fileSys;
 };
 
+class btkFSEntry {
+private:
+    virtual btkFSEntryInfo* GetFSEntryInfo();
+};
+
+class btkPrivateStorage {
+public:
+    struct CryptorT;
+    static btkPrivateStorage* Instance(btkPrivateStorage**, char const*, CryptorT*);
+};
+
+class WinRegPvtStorageImpl {
+public:
+    virtual btkPrivateStorage* ResetCryptor(btkPrivateStorage::CryptorT*);
+};
+
 class btkLogger {
 public:
     char const* GetFullId() const;
@@ -463,6 +479,17 @@ public:
 private:
     char reserved[8];
     T* value;
+};
+
+struct TreeNodeT;
+template<class T> struct ArrDtorNone {};
+
+template<class T, int Capacity, class Allocator, int Policy, class Dtor>
+class btkBaseArray {
+public:
+    int Count() const;
+private:
+    int count;
 };
 
 class thrCThread {
@@ -838,6 +865,13 @@ btkDDtorPtr<T>::operator T*() const { return value; }
 template class btkDDtorPtr<wchar_t*>;
 template class btkDDtorPtr<void>;
 
+template<class T, int Capacity, class Allocator, int Policy, class Dtor>
+int btkBaseArray<T, Capacity, Allocator, Policy, Dtor>::Count() const {
+    return count;
+}
+
+template class btkBaseArray<TreeNodeT*, 3, btkSysAllocatorBase, 0, ArrDtorNone<TreeNodeT*>>;
+
 thrCThread::operator thrCThread*() { return this; }
 thrLocalObject::operator thrLocalObject*() { return this; }
 thrMutex::operator thrMutex*() { return this; }
@@ -869,6 +903,11 @@ bool btkStdinStream::OnClose() { return true; }
 bool btkNetBaseThread::OnPreStart() { return true; }
 
 btkMemFSys* btkMFSEntry::GetFileSys() { return fileSys; }
+btkFSEntryInfo* btkFSEntry::GetFSEntryInfo() { return nullptr; }
+btkPrivateStorage* btkPrivateStorage::Instance(btkPrivateStorage**, char const*, CryptorT*) {
+    return nullptr;
+}
+btkPrivateStorage* WinRegPvtStorageImpl::ResetCryptor(btkPrivateStorage::CryptorT*) { return nullptr; }
 char const* btkLogger::GetFullId() const { return fullId; }
 void* btkIPipeStream::GetIHandle() { return handle; }
 int btkcStream::GetPeerPort() { return port; }
@@ -896,6 +935,10 @@ extern "C" int btkcIStreamGetPort(void* stream) {
 
 extern "C" int btkcOStreamGetPort(void* stream) {
     return *reinterpret_cast<int*>(static_cast<char*>(stream) + 8);
+}
+
+extern "C" int nmsRecArrCount(void* records) {
+    return *reinterpret_cast<int*>(static_cast<char*>(records) + 20);
 }
 
 __int64 btkIOStreamBuf::showmanyc() { return 0; }

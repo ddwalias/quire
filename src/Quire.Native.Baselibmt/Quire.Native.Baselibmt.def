@@ -1,4 +1,5 @@
 EXPORTS
+    ?Count@?$btkBaseArray@PEAUTreeNodeT@@$02UbtkSysAllocatorBase@@$0A@U?$ArrDtorNone@PEAUTreeNodeT@@@@@@QEBAHXZ @3373
     ?GetDataPtr@?$btkXArrayBase@DVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEADXZ @3900
     ?GetDataPtr@?$btkXArrayBase@HVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAHXZ @3901
     ?GetDataPtr@?$btkXArrayBase@PEADVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEADXZ @3902
@@ -25,6 +26,7 @@ EXPORTS
     ?GetDataPtr@?$btkXArrayBase@UbtkNMSServiceInfo@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAPEAUbtkNMSServiceInfo@@XZ @3923
     ?GetDataPtr@?$btkXArrayBase@UftpEntry@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAPEAUftpEntry@@XZ @3924
     ?GetDataPtr@?$btkXArrayBase@VbtkString@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAPEAVbtkString@@XZ @3925
+    ?GetFSEntryInfo@btkFSEntry@@EEAAPEAVbtkFSEntryInfo@@XZ @3962
     ?GetDataPtr@?$btkMapBase@PEBDPEAVMapPropField@btkPropertyMap@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAPEAV?$btkPair@PEBDPEAVMapPropField@btkPropertyMap@@@@XZ @3899
     ?GetDataSize@btkDNSMessage@@QEAA_KXZ @3927
     ?GetEvent@Event@btkEventProcessor@@QEAAPEAVbtkEvent@@XZ @3948
@@ -151,6 +153,7 @@ EXPORTS
     ?IsRawOp@BtkSubXConv@@QEBA_NXZ @4572
     ?Prepare@BtkSubXConv@@QEBA_NXZ @5060
     ?PreprocessRequest@btkNetBaseServer@@EEAA?AW4ServerLoopAction@1@PEAVbtkSocketStream@@@Z @5061
+    ?ResetCryptor@WinRegPvtStorageImpl@@UEAAPEAVbtkPrivateStorage@@PEAUCryptorT@2@@Z @5345
     ?OnInit@btkNetBaseServer@@UEAA_NXZ @4859
     ?OnPreStart@btkNetBaseThread@@MEAA_NXZ @4871
     ?Set2BIG@BtkSubXConv@@QEAAXXZ @5390
@@ -165,6 +168,7 @@ EXPORTS
     ?_CurrentPair@btkQueueIterImpl@@UEBAPEAXXZ @6120
     ?_GetSize@btkXArrayImpl@@QEBAIXZ @6195
     ?_GetDataPtr@btkXArrayImpl@@QEBAPEAXXZ @6191
+    ?Instance@btkPrivateStorage@@SAPEAV1@PEAPEAV1@PEBDPEAUCryptorT@1@@Z @4429
     ?isMBMode@btkSBSFunc@@UEAAHXZ @6558
     ?showmanyc@btkIOStreamBuf@@MEAA_JXZ @6753
     ?showmanyc@btkIStreamBuf@@MEAA_JXZ @6761
@@ -174,3 +178,4 @@ EXPORTS
     ?Process_CanWait@@YA_NPEAX@Z @5093
     btkcIStreamGetPort @7315
     btkcOStreamGetPort @7322
+    nmsRecArrCount @7366
