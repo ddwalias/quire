@@ -13,7 +13,8 @@ internal static partial class XmlSpreadsheetPasteHandler
 {
     private static IControlFactory ControlCreator => WorksheetViewModel.ControlCreator;
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("With a named Type.Value local, Roslyn stores it before fetching InnerText; Mathcad leaves it on the stack, causing two extra instructions and a different loop branch target")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL attempts differ in the type/InnerText load order and loop branch offsets; latest call differences at entries 37 and 137.")]
     public static IDictionary<IWhiteboardItem, Vector> ProcessXmlSpreadsheet(XmlDocument spreadsheet) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static string AddQuotationMarks(string value)

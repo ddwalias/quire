@@ -24,3 +24,10 @@
 - `WorksheetModel.FirstItemInDirection`: Mathcad block layout (`brfalse` to Left, `bne.un` to a throw at the end) is not reproduced by a switch expression (35 entries vs 31) or a nested `if` (earlier lane).
 - `WorksheetModel.ShowError`: Mathcad `foreach` over an `IEnumerator<IWhiteboardItem>` with try/finally; the first difference is after `GetCanActivate` at entry 20, where Quire's jump is one byte longer (earlier lane).
 - No open stubs remain for `WorksheetControlDebugger`, `MultiWorksheetItemCopyVisitor`, `SaveAsRtfWorksheetItemsVisitor`, `HeaderFooterViewModel`, `OleObjectPersistentData`, `TemplatedTextBox` or `TemplatedTextBoxPersistentData`. `WorksheetViewModel` was left to its owner.
+
+## Batch 2 — worksheet model and paste members (2026-12-02)
+
+- Owner: Orca task `task_96aab6256b26`; branch `feature/codex-plots-ws`.
+- Exact: `WorksheetModel.ContainsSymbolicEvaluation` (the `Any` predicate closure) and `WorksheetModel.ShowError` (the found-error path returns after the optional activation call).
+- Parked after Release IL retries: `WorksheetItemManager.SmartDescendantsSatisfyingCondition` (state-machine ordinal `d__52` matches; positive container-first and fallback-local shapes still differ in type/field/branch order), `WorksheetModel.SetItemWorksheetLocation` (entry 16 and branch target 60 remain different), `WorksheetModel.FirstItemInDirection` (switch and positive nested-if forms differ at entry 9), and `XmlSpreadsheetPasteHandler.ProcessXmlSpreadsheet` (type/InnerText load order remains different at entries 37 and 137).
+- Release IL: Quire.Controls.Worksheet PASS, 3108 checked, 0 failures (`.mirror-cache/release-il-dbba4f94285e/release-il.json`).

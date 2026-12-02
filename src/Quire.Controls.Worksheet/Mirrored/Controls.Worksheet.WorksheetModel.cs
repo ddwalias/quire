@@ -13,7 +13,7 @@ partial class WorksheetModel
     public event global::System.Action<global::Quire.Calculation.Core.ICalculatable> CalculatableMoved;
     private global::Quire.Calculation.Core.Support.CalculatableChildHider _childHider;
     public global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> CalculatableChildren => _childHider.CalculatableChildren;
-    public bool ContainsSymbolicEvaluation { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public bool ContainsSymbolicEvaluation => CalculatableChildren.Any((global::Quire.Calculation.Core.ICalculatable child) => child is global::Quire.Calculation.Core.ICanContainSymbolicCalculation canContainSymbolicCalculation && canContainSymbolicCalculation.ContainsSymbolicEvaluation);
     public void HandleScriptingRunWorksheetRecalculate(bool flag) => FireCalculationOptionUpdated("RunScriptingOnRecalculate", flag);
     public event global::System.Func<string> GetEngineVersion;
     public event global::System.Action StartEvaluating;
@@ -554,6 +554,8 @@ partial class WorksheetModel
         global::Quire.DebugTools.DevAssert(index <= 0, "The item is already in the list, cannot be added twice");
         WhiteboardItems.Insert(~index, whiteboardItem);
     }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("The decompiled loop form still differs at entry 16 (WhiteboardItems Count versus indexer call) and branch target at entry 60; no source form matched in this retry.")]
     public void SetItemWorksheetLocation(object item, global::System.Windows.Point newLocation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public global::System.Windows.Point GetItemWorksheetLocation(object item)
     {
@@ -563,6 +565,8 @@ partial class WorksheetModel
         }
         return ItemManager.GetItemWorksheetLocation(item as global::Quire.Controls.Core.IWorksheetPageBreak);
     }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("The switch expression and positive nested-if forms both differ at entry 9 (ldc.i4.1 versus Mathcad brfalse.s); no matching branch layout found.")]
     public global::Quire.Controls.Core.IWhiteboardItem FirstItemInDirection(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, global::Quire.Direction direction, global::System.Windows.Point startPoint) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public void Dispose()
     {
@@ -579,7 +583,20 @@ partial class WorksheetModel
         }
         return false;
     }
-    public void ShowError(global::Quire.Calculation.Core.EngineError error) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void ShowError(global::Quire.Calculation.Core.EngineError error)
+    {
+        foreach (global::Quire.Controls.Core.IWhiteboardItem whiteboardItem in WhiteboardItems)
+        {
+            if (whiteboardItem is global::Quire.Calculation.Core.ICalculationErrorOwner calculationErrorOwner && calculationErrorOwner.ContainsError(error))
+            {
+                if (ItemManager.GetCanActivate(whiteboardItem))
+                {
+                    calculationErrorOwner.ShowError(error);
+                }
+                return;
+            }
+        }
+    }
     public global::Quire.Calculation.Core.EngineError CurrentError
     {
         get

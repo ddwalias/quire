@@ -463,6 +463,8 @@ public partial class WorksheetItemManager
     {
         AttachedProperties.ClearShouldAssertOnLocation(FrameworkElementFacade.GetFrameworkElement(item));
     }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Iterator and state-machine names align, but Release MoveNext field and type-operation order differs after positive container-first and fallback-local shapes; latest differences at entries 2, 15, and 19.")]
     public IEnumerable<IWhiteboardItem> SmartDescendantsSatisfyingCondition(IWhiteboardItem startItem, Predicate<IWhiteboardItem> condition) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public void HookupAreaBorderChanged(IWhiteboardItem item)
     {
