@@ -26,13 +26,20 @@ struct btkSysAllocatorBase;
 extern "C" btkLibCtx* current_lib_ctx = nullptr;
 
 class btkMPSCQueueBase {
+public:
+    struct Node;
+
 protected:
     virtual void DoSetNonEmpty(int count);
+    virtual int OnNonEmpty(Node* node);
 
 private:
     virtual void ResetNonEmpty();
     virtual void SetAlmostEmpty();
     virtual bool SetEmpty();
+
+    // Queue state after the vtable pointer; the derived queue counts from the end of this block.
+    unsigned char reserved[0x18];
 };
 
 class btkMPSCQueueImpl : public btkMPSCQueueBase {
@@ -42,7 +49,6 @@ private:
     virtual void OnEmpty();
     virtual void SetAlmostEmpty();
 
-    unsigned char reserved[0x18];
     int almostEmptyCount;
 };
 
@@ -66,6 +72,12 @@ bool btkLibCtx::operator==(btkLibCtx const& other) const
 void btkMPSCQueueBase::DoSetNonEmpty(int count)
 {
     (void)count;
+}
+
+int btkMPSCQueueBase::OnNonEmpty(Node* node)
+{
+    (void)node;
+    return -1;
 }
 
 void btkMPSCQueueBase::ResetNonEmpty()

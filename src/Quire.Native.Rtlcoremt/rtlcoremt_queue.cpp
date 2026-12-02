@@ -6,6 +6,7 @@
 struct btkLQNode {
     btkLQNode(void const* first, void const* second);
     btkLQNode& operator=(btkLQNode const& other);
+    btkLQNode& operator=(btkLQNode&& other);
 
     btkLQNode* next;
     void const* first;
@@ -38,9 +39,10 @@ public:
 
 class btkMPMCQueue {
 public:
-    class LLSCVarT {
+    struct LLSCVarT {
     public:
         LLSCVarT();
+        LLSCVarT& operator=(LLSCVarT&& other);
 
     private:
         void* first;
@@ -88,6 +90,22 @@ btkLQNode::btkLQNode(void const* first, void const* second)
 btkLQNode& btkLQNode::operator=(btkLQNode const& other)
 {
     memcpy(this, &other, sizeof(*this));
+    return *this;
+}
+
+btkLQNode& btkLQNode::operator=(btkLQNode&& other)
+{
+    next = other.next;
+    first = other.first;
+    second = other.second;
+    return *this;
+}
+
+btkMPMCQueue::LLSCVarT& btkMPMCQueue::LLSCVarT::operator=(LLSCVarT&& other)
+{
+    first = other.first;
+    second = other.second;
+    third = other.third;
     return *this;
 }
 

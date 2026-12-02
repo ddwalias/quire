@@ -14,8 +14,10 @@ EXPORTS
     ??3btkSRWLock@@SAXPEAX0@Z @94
     ??3btkThrMutex@@SAXPEAX0@Z @97
     ??3btkTlsKey@@SAXPEAX0@Z @100
+    ??4LLSCVarT@btkMPMCQueue@@QEAAAEAU01@$$QEAU01@@Z @105
     ??4ListT@btkSPSCQueue@@QEAAAEAV01@AEBV01@@Z @107
     ??4btkLLSCVar@@QEAAAEAV0@AEBV0@@Z @111
+    ??4btkLQNode@@QEAAAEAU0@$$QEAU0@@Z @112
     ??4btkLQNode@@QEAAAEAU0@AEBU0@@Z @113
     ??4btkRefCountable@@QEAAAEAV0@AEBV0@@Z @121
     ??8btkCondVariable@@AEAA_NAEBV0@@Z @130
@@ -58,6 +60,7 @@ EXPORTS
     ?IsTjpThread@btkThrCtx@@QEBA_NXZ @245
     ?IsTjpWokeUp@btkThrCtx@@QEBA_NXZ @246
     ?OnEmpty@btkMPSCQueueImpl@@EEAAXXZ @255
+    ?OnNonEmpty@btkMPSCQueueBase@@MEAAHPEAUNode@1@@Z @256
     ?PushBackNode@ListT@btkSPSCQueue@@QEAAXPEAUbtkLQNode@@@Z @262
     ?ResetNonEmpty@btkMPSCQueueBase@@EEAAXXZ @283
     ?Scan@ListT@btkSPSCQueue@@AEAAXXZ @288
