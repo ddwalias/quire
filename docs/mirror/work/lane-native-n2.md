@@ -123,7 +123,7 @@ Batch 57, landed as `25b80868d`: `btkTimeval::FromDouble`, converting seconds an
 
 Batch 58, landed as `0b11a8354`: `btkMappedRegion` default/copy constructors, destructor, copy assignment, and equality (5 exports). The native gate checked 414 functions with no failures or unverified targets.
 
-Batch 59 prepared: `btkMappedRegion::Invalidate` (1 export). The native gate checked 415 functions with no failures or unverified targets; pending lane merge.
+Batch 59, landed as `d51dce07c`: `btkMappedRegion::Invalidate` (1 export). The native gate checked 415 functions with no failures or unverified targets.
 
 ## Parked and remaining
 
