@@ -1,4 +1,37 @@
 EXPORTS
+    ?GetDataPtr@?$btkXArrayBase@DVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEADXZ @3900
+    ?GetDataPtr@?$btkXArrayBase@HVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAHXZ @3901
+    ?GetDataPtr@?$btkXArrayBase@PEADVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEADXZ @3902
+    ?GetDataPtr@?$btkXArrayBase@PEAUOtherHeader@httpOtherHeaders@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAUOtherHeader@httpOtherHeaders@@XZ @3903
+    ?GetDataPtr@?$btkXArrayBase@PEAUbtkLogArea@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAUbtkLogArea@@XZ @3904
+    ?GetDataPtr@?$btkXArrayBase@PEAUbtkLogTie@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAUbtkLogTie@@XZ @3905
+    ?GetDataPtr@?$btkXArrayBase@PEAUbtkMPHeader@btkMPHeaders@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAUbtkMPHeader@btkMPHeaders@@XZ @3906
+    ?GetDataPtr@?$btkXArrayBase@PEAUthrOnExitFuncReg@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAUthrOnExitFuncReg@@XZ @3907
+    ?GetDataPtr@?$btkXArrayBase@PEAUthrStartupInfo@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAUthrStartupInfo@@XZ @3908
+    ?GetDataPtr@?$btkXArrayBase@PEAV?$btkXArray@PEAX@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAV?$btkXArray@PEAX@@XZ @3909
+    ?GetDataPtr@?$btkXArrayBase@PEAVEvent@btkEventProcessor@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVEvent@btkEventProcessor@@XZ @3910
+    ?GetDataPtr@?$btkXArrayBase@PEAVbtkEvent@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVbtkEvent@@XZ @3911
+    ?GetDataPtr@?$btkXArrayBase@PEAVbtkFSEntryInfo@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVbtkFSEntryInfo@@XZ @3912
+    ?GetDataPtr@?$btkXArrayBase@PEAVbtkImplLogSubStream@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVbtkImplLogSubStream@@XZ @3913
+    ?GetDataPtr@?$btkXArrayBase@PEAVbtkImplLogger@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVbtkImplLogger@@XZ @3914
+    ?GetDataPtr@?$btkXArrayBase@PEAVbtkLogConfig@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVbtkLogConfig@@XZ @3915
+    ?GetDataPtr@?$btkXArrayBase@PEAVbtkNMSRecord@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVbtkNMSRecord@@XZ @3916
+    ?GetDataPtr@?$btkXArrayBase@PEAVbtkSocketStream@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVbtkSocketStream@@XZ @3917
+    ?GetDataPtr@?$btkXArrayBase@PEAVthrLocalObject@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVthrLocalObject@@XZ @3918
+    ?GetDataPtr@?$btkXArrayBase@PEAVthrMutex@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAVthrMutex@@XZ @3919
+    ?GetDataPtr@?$btkXArrayBase@PEAXVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAPEAXXZ @3920
+    ?GetDataPtr@?$btkXArrayBase@ULogOp@btkImplLogger@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAPEAULogOp@btkImplLogger@@XZ @3921
+    ?GetDataPtr@?$btkXArrayBase@ULogOpT@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAPEAULogOpT@@XZ @3922
+    ?GetDataPtr@?$btkXArrayBase@UbtkNMSServiceInfo@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAPEAUbtkNMSServiceInfo@@XZ @3923
+    ?GetDataPtr@?$btkXArrayBase@UftpEntry@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAPEAUftpEntry@@XZ @3924
+    ?GetDataPtr@?$btkXArrayBase@VbtkString@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAPEAVbtkString@@XZ @3925
+    ?GetDataPtr@?$btkMapBase@PEBDPEAVMapPropField@btkPropertyMap@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAPEAV?$btkPair@PEBDPEAVMapPropField@btkPropertyMap@@@@XZ @3899
+    ?GetDataSize@btkDNSMessage@@QEAA_KXZ @3927
+    ?GetEvent@Event@btkEventProcessor@@QEAAPEAVbtkEvent@@XZ @3948
+    ?GetIStreamBuf@btkIStream@@QEAAPEAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@XZ @3997
+    ?GetResult@IstreamConv@btkMBStrFunc@@QEAAPEBDXZ @4175
+    ?GetSocket@btkSocket@@QEBA_KXZ @4259
+    ?Length@btkMappedRegion@@QEBA_KXZ @4604
     ?GetNHeaders@btkMPHeaders@@QEBAIXZ @4085
     ?GetNumFields@btkNMSRecord@@QEBAIXZ @4111
     ?GetPortN@btkSocket@@QEBAHXZ @4151
@@ -131,6 +164,7 @@ EXPORTS
     ?_CurrentPair@btkListIterImpl@@UEBAPEAXXZ @6116
     ?_CurrentPair@btkQueueIterImpl@@UEBAPEAXXZ @6120
     ?_GetSize@btkXArrayImpl@@QEBAIXZ @6195
+    ?_GetDataPtr@btkXArrayImpl@@QEBAPEAXXZ @6191
     ?isMBMode@btkSBSFunc@@UEAAHXZ @6558
     ?showmanyc@btkIOStreamBuf@@MEAA_JXZ @6753
     ?showmanyc@btkIStreamBuf@@MEAA_JXZ @6761

@@ -13,9 +13,11 @@ Batch 2, landed as `e47910dbe`: the remaining `BtkSubXConv` support family plus 
 
 Batch 3, landed as `69d3c10de`: property getters for stream/socket addresses, software version fields, array size, and C stream port helpers (8 exports). The native gate checked all 108 exports with no failures or unverified targets.
 
-Batch 4 currently prepared: pointer conversions for auto handles, auto pointers, string wrappers, OS handles, and thread objects (33 exports). Direct Release object comparison reports 141/141 exports exact across the four batches. Run `lane_merge.py` to record the batch gate and land it.
+Batch 4, landed as `fe39c7386`: pointer conversions for auto handles, auto pointers, string wrappers, OS handles, and thread objects (33 exports). The native gate checked all 141 exports with no failures or unverified targets.
+
+Batch 5 currently prepared: `btkXArrayBase`/`btkMapBase` data-pointer accessors and small object-state getters (34 exports). Direct Release object comparison reports 175/175 exports exact across the five batches. Run `lane_merge.py` to record the batch gate and land it.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,493 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,459 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

@@ -21,7 +21,11 @@ private:
 };
 
 class btkMappedRegion {
+public:
+    unsigned __int64 Length() const;
 private:
+    char reserved[8];
+    unsigned __int64 length;
     bool operator==(btkMappedRegion const&) const;
 };
 
@@ -149,6 +153,60 @@ public:
     operator T*() const;
 private:
     T* value;
+};
+
+class btkClassXArrayImpl;
+class btkFSEntryInfo;
+class btkImplLogSubStream;
+class btkImplLogger;
+class btkLogConfig;
+class btkNMSRecord;
+class btkSocketStream;
+class btkEvent;
+class thrLocalObject;
+class thrMutex;
+struct btkLogArea;
+struct btkLogTie;
+struct thrOnExitFuncReg;
+struct thrStartupInfo;
+struct LogOpT;
+struct btkNMSServiceInfo;
+struct ftpEntry;
+namespace httpOtherHeaders { struct OtherHeader; }
+class btkEventProcessor {
+public:
+    class Event {
+    public:
+        btkEvent* GetEvent();
+    private:
+        char reserved[8];
+        btkEvent* event;
+    };
+};
+template<class T> class btkXArray;
+
+class btkPropertyMap { public: class MapPropField; };
+class btkMapIterImpl;
+template<class Key, class Value> class btkPair {};
+
+template<class Key, class Value, class ArrayImpl, class IterImpl>
+class btkMapBase {
+public:
+    btkPair<Key, Value>* GetDataPtr() const;
+private:
+    char reserved[8];
+    btkPair<Key, Value>* data;
+};
+
+class btkImplLogger { public: struct LogOp; };
+
+template<class T, class ArrayImpl, class IterImpl>
+class btkXArrayBase {
+public:
+    T* GetDataPtr() const;
+private:
+    char reserved[8];
+    T* data;
 };
 
 class btkAlwaysEvent;
@@ -292,8 +350,11 @@ private:
 class btkXArrayImpl {
 public:
     unsigned int _GetSize() const;
+    void* _GetDataPtr() const;
 private:
-    char reserved[20];
+    char reserved[8];
+    void* data;
+    char reserved2[4];
     unsigned int size;
 };
 
@@ -320,6 +381,7 @@ public:
 
 class btkMPHeaders {
 public:
+    struct btkMPHeader;
     unsigned int GetNHeaders() const;
 private:
     char reserved[20];
@@ -337,9 +399,39 @@ private:
 class btkSocket {
 public:
     int GetPortN() const;
+    unsigned __int64 GetSocket() const;
 private:
-    char reserved[20];
+    char reserved[8];
+    unsigned __int64 socket;
+    char reserved2[4];
     int port;
+};
+
+class btkDNSMessage {
+public:
+    unsigned __int64 GetDataSize();
+private:
+    char reserved[8];
+    unsigned __int64 dataSize;
+};
+
+class btkIStream {
+public:
+    std::basic_streambuf<char>* GetIStreamBuf();
+private:
+    char reserved[8];
+    std::basic_streambuf<char>* streambuf;
+};
+
+class btkMBStrFunc {
+public:
+    class IstreamConv {
+    public:
+        char const* GetResult();
+    private:
+        char reserved[8];
+        char const* result;
+    };
 };
 
 class btkLogStream {
@@ -642,6 +734,43 @@ template class btkAutoPtr<wchar_t, FreeByCxxArrDelete<wchar_t>>;
 template class btkAutoPtr<wchar_t, btkStdAllocatorBase>;
 template class btkAutoPtr<wchar_t, btkStrAllocatorBase>;
 
+template<class T, class ArrayImpl, class IterImpl>
+T* btkXArrayBase<T, ArrayImpl, IterImpl>::GetDataPtr() const { return data; }
+
+template class btkXArrayBase<char, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<int, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<char*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<httpOtherHeaders::OtherHeader*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkLogArea*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkLogTie*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkMPHeaders::btkMPHeader*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<thrOnExitFuncReg*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<thrStartupInfo*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkXArray<void*>*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkEventProcessor::Event*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkEvent*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkFSEntryInfo*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkImplLogSubStream*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkImplLogger*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkLogConfig*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkNMSRecord*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkSocketStream*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<thrLocalObject*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<thrMutex*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<void*, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkImplLogger::LogOp, btkClassXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<LogOpT, btkXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkNMSServiceInfo, btkClassXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<ftpEntry, btkClassXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkString, btkClassXArrayImpl, btkIterImpl>;
+
+template<class Key, class Value, class ArrayImpl, class IterImpl>
+btkPair<Key, Value>* btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetDataPtr() const {
+    return data;
+}
+
+template class btkMapBase<char const*, btkPropertyMap::MapPropField*, btkXArrayImpl, btkMapIterImpl>;
+
 btkAlwaysEvent* btkBaseEvent::GetAlwaysEvent() {
     return nullptr;
 }
@@ -681,6 +810,12 @@ int btkEvent::GetKind() {
 unsigned int btkMPHeaders::GetNHeaders() const { return count; }
 unsigned int btkNMSRecord::GetNumFields() const { return count; }
 int btkSocket::GetPortN() const { return port; }
+unsigned __int64 btkSocket::GetSocket() const { return socket; }
+unsigned __int64 btkDNSMessage::GetDataSize() { return dataSize; }
+std::basic_streambuf<char>* btkIStream::GetIStreamBuf() { return streambuf; }
+char const* btkMBStrFunc::IstreamConv::GetResult() { return result; }
+btkEvent* btkEventProcessor::Event::GetEvent() { return event; }
+unsigned __int64 btkMappedRegion::Length() const { return length; }
 
 int btkLogStream::GetLogCount() {
     return 0;
@@ -749,6 +884,7 @@ int btkSWVersion::PointRelease() const { return pointRelease; }
 int btkSWLabel::SpinNum() const { return spinNum; }
 int btkSWVersion::SpinNum() const { return spinNum; }
 unsigned int btkXArrayImpl::_GetSize() const { return size; }
+void* btkXArrayImpl::_GetDataPtr() const { return data; }
 VersionStyleT btkSWLabel::Style() const { return style; }
 VersionStyleT btkSWVersion::Style() const { return style; }
 unsigned __int64 BlobImplT::Size() const { return size; }
