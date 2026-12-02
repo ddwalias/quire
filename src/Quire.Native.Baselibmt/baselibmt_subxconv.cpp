@@ -248,9 +248,12 @@ template<class T, class ArrayImpl, class IterImpl>
 class btkXArrayBase {
 public:
     T* GetDataPtr() const;
+    unsigned int GetSize() const;
 private:
     char reserved[8];
     T* data;
+    char reserved2[4];
+    unsigned int size;
 };
 
 class btkAlwaysEvent;
@@ -896,6 +899,8 @@ template class btkAutoPtr<wchar_t, btkStrAllocatorBase>;
 
 template<class T, class ArrayImpl, class IterImpl>
 T* btkXArrayBase<T, ArrayImpl, IterImpl>::GetDataPtr() const { return data; }
+template<class T, class ArrayImpl, class IterImpl>
+unsigned int btkXArrayBase<T, ArrayImpl, IterImpl>::GetSize() const { return size; }
 
 template class btkXArrayBase<char, btkXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<int, btkXArrayImpl, btkIterImpl>;
@@ -923,6 +928,7 @@ template class btkXArrayBase<LogOpT, btkXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<btkNMSServiceInfo, btkClassXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<ftpEntry, btkClassXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<btkString, btkClassXArrayImpl, btkIterImpl>;
+template class btkXArrayBase<btkMOEvent*, btkXArrayImpl, btkIterImpl>;
 
 template<class Key, class Value, class ArrayImpl, class IterImpl>
 btkPair<Key, Value>* btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetDataPtr() const {

@@ -1,4 +1,29 @@
 EXPORTS
+    ?GetSize@?$btkXArrayBase@HVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4216
+    ?GetSize@?$btkXArrayBase@PEAUOtherHeader@httpOtherHeaders@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4217
+    ?GetSize@?$btkXArrayBase@PEAUbtkLogArea@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4218
+    ?GetSize@?$btkXArrayBase@PEAUbtkLogTie@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4219
+    ?GetSize@?$btkXArrayBase@PEAUbtkMPHeader@btkMPHeaders@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4220
+    ?GetSize@?$btkXArrayBase@PEAUthrOnExitFuncReg@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4221
+    ?GetSize@?$btkXArrayBase@PEAUthrStartupInfo@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4222
+    ?GetSize@?$btkXArrayBase@PEAV?$btkXArray@PEAX@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4223
+    ?GetSize@?$btkXArrayBase@PEAVEvent@btkEventProcessor@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4224
+    ?GetSize@?$btkXArrayBase@PEAVbtkEvent@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4225
+    ?GetSize@?$btkXArrayBase@PEAVbtkFSEntryInfo@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4226
+    ?GetSize@?$btkXArrayBase@PEAVbtkImplLogSubStream@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4227
+    ?GetSize@?$btkXArrayBase@PEAVbtkImplLogger@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4228
+    ?GetSize@?$btkXArrayBase@PEAVbtkLogConfig@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4229
+    ?GetSize@?$btkXArrayBase@PEAVbtkMOEvent@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4230
+    ?GetSize@?$btkXArrayBase@PEAVbtkNMSRecord@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4231
+    ?GetSize@?$btkXArrayBase@PEAVbtkSocketStream@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4232
+    ?GetSize@?$btkXArrayBase@PEAVthrLocalObject@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4233
+    ?GetSize@?$btkXArrayBase@PEAVthrMutex@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4234
+    ?GetSize@?$btkXArrayBase@PEAXVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4235
+    ?GetSize@?$btkXArrayBase@ULogOp@btkImplLogger@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4236
+    ?GetSize@?$btkXArrayBase@ULogOpT@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4237
+    ?GetSize@?$btkXArrayBase@UbtkNMSServiceInfo@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4238
+    ?GetSize@?$btkXArrayBase@UftpEntry@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4239
+    ?GetSize@?$btkXArrayBase@VbtkString@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAIXZ @4240
     ?Count@btkPropertyMap@@UEBA_KXZ @3374
     ?GetSize@btkFSList@@QEBAIXZ @4249
     ?Base@btkMappedRegion@@QEBAPEAXXZ @3132
