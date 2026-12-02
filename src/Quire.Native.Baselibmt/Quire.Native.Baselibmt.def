@@ -1,4 +1,5 @@
 EXPORTS
+    ?IsDenormalized@btkFSPath@@QEBA_NXZ @4467
     ?IsEmpty@TreeNodeT@@QEBA_NXZ @4490
     ?IsEmpty@btkDNSMessage@@QEAA_NXZ @4492
     ?Clear@httpEntityHeader@@UEAAXXZ @3221

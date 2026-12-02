@@ -156,11 +156,18 @@ protected:
 class btkFSPath {
 public:
     bool IsEmpty() const;
+    bool IsDenormalized() const;
 private:
     bool ParseOpaque(void*, wchar_t*, wchar_t const*, wchar_t const*);
     bool ParseOpaque(void*, wchar_t*, wchar_t const*, char const*);
-    char reserved[28];
+    char reserved[16];
+    unsigned short hostFlags;
+    unsigned short volumeFlags;
+    unsigned short absoluteFlags;
+    unsigned short rootFlags;
+    int tail;
     int size;
+    int denormalized;
 };
 
 class btkCSBuf {
@@ -1328,6 +1335,7 @@ bool ParseASCTimeDate(char const*, btkTime&) { return false; }
 bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, wchar_t const*) { return false; }
 bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, char const*) { return false; }
 bool btkFSPath::IsEmpty() const { return size <= 0; }
+bool btkFSPath::IsDenormalized() const { return ((denormalized >> 2) & 1) != 0; }
 bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }
 extern "C" bool GetSignalThreadNeeded() { return false; }
 
