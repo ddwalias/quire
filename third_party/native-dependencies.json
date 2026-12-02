@@ -12,7 +12,8 @@
       "built_by_ptc": true,
       "ptc_build_tree": "x86e_win64\\advapps\\TK-2\\obj\\cryptomt.pdb (z:\\o\\q13); OpenSSL Configure\\nmake banner",
       "quire_dll_name": "cryptomt.dll",
-      "source_path": "third_party/sources/openssl-3.5.7.tar.gz"
+      "source_path": "third_party/sources/openssl-3.5.7.tar.gz",
+      "source_sha256": "a8c0d28a529ca480f9f36cf5792e2cd21984552a3c8e4aa11a24aa31aeac98e8"
     },
     {
       "name": "Xerces-C++",
@@ -24,7 +25,8 @@
       "built_by_ptc": true,
       "ptc_build_tree": "x86e_win64\\advapps\\TK-2\\obj\\xercescmt.pdb (z:\\o\\q13)",
       "quire_dll_name": "xercescmt.dll",
-      "source_path": "third_party/sources/xerces-c-3.3.0.tar.gz"
+      "source_path": "third_party/sources/xerces-c-3.3.0.tar.gz",
+      "source_sha256": "9555f1d06f82987fbb4658862705515740414fd34b4db6ad2ed76a2dc08d3bde"
     },
     {
       "name": "ICU",
@@ -36,7 +38,8 @@
       "built_by_ptc": true,
       "ptc_build_tree": "E:\\Projects\\pX0-icu-68.2\\x86e_win64\\advapps\\TK-2\\release\\{ucore68,udata68,ui18n68}.pdb",
       "quire_dll_name": "ucore68.dll, ui18n68.dll, udata68.dll",
-      "source_path": "third_party/sources/icu4c-68_2-src.tgz"
+      "source_path": "third_party/sources/icu4c-68_2-src.tgz",
+      "source_sha256": "c79193dee3907a2199b8296a93b52c5cb74332c26f3d167269487680d479d625"
     },
     {
       "name": "libpng",
@@ -48,7 +51,8 @@
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\libpngmt.pdb (k:\\q13_integ\\spg)",
       "quire_dll_name": "libpngmt.dll",
-      "source_path": "third_party/sources/libpng-1.6.58.tar.xz"
+      "source_path": "third_party/sources/libpng-1.6.58.tar.xz",
+      "source_sha256": "28eb403f51f0f7405249132cecfe82ea5c0ef97f1b32c5a65828814ae0d34775"
     },
     {
       "name": "LibTIFF",
@@ -60,7 +64,8 @@
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\libtiffmt.pdb",
       "quire_dll_name": "libtiffmt.dll",
-      "source_path": "third_party/sources/tiff-4.7.2.tar.xz"
+      "source_path": "third_party/sources/tiff-4.7.2.tar.xz",
+      "source_sha256": "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88"
     },
     {
       "name": "zlib-ng",
@@ -73,7 +78,8 @@
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\zlib-ngmt.pdb",
       "quire_dll_name": "zlib-ngmt.dll",
-      "source_path": "third_party/sources/zlib-ng-2.2.4.tar.gz"
+      "source_path": "third_party/sources/zlib-ng-2.2.4.tar.gz",
+      "source_sha256": "a73343c3093e5cdc50d9377997c3815b878fd110bf6511c2c7759f2afb90f5a3"
     },
     {
       "name": "IJG libjpeg",
@@ -85,7 +91,8 @@
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\libjpegmt.pdb",
       "quire_dll_name": "libjpegmt.dll",
-      "source_path": "third_party/sources/jpegsrc.v10.tar.gz"
+      "source_path": "third_party/sources/jpegsrc.v10.tar.gz",
+      "source_sha256": "8b9eaa13242690ebd03e1728ab1edf97a81a78ed6e83624d493655f31ac95ab5"
     },
     {
       "name": "giflib",
@@ -97,7 +104,8 @@
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\libgifmt.pdb",
       "quire_dll_name": "libgifmt.dll",
-      "source_path": "third_party/sources/giflib-5.2.2.tar.gz"
+      "source_path": "third_party/sources/giflib-5.2.2.tar.gz",
+      "source_sha256": "be7ffbd057cadebe2aa144542fd90c6838c6a083b5e8a9048b8ee3b66b29d5fb"
     },
     {
       "name": "ChartDirector",
