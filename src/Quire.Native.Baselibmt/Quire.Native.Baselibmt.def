@@ -1,4 +1,7 @@
 EXPORTS
+    ?DoesOwnHandle@btkFLock@@QEBA_NXZ @3601
+    ?DoesOwnHandle@btkSpinLock@@QEBA_NXZ @3602
+    ?GetSerializer@btkStreamBase@@QEAAPEAVbtkIOSerializer@@XZ @4198
     ?CharLen@btkWStrFunc@@SAHPEB_W@Z @3166
     ?DoGetNewFieldType@btkProperties@@EEBA?AW4BtkTypeT@@PEBD@Z @3570
     ?GetVerboseLevel@btkDummyLogStream@@UEBA?AW4LogLevelT@@XZ @4304

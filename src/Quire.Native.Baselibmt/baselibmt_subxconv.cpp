@@ -67,9 +67,12 @@ private:
 class btkFLock {
 public:
     explicit operator bool() const;
+    bool DoesOwnHandle() const;
 private:
     static BtkErrorT MapRC(unsigned long);
     void* handle;
+    char reserved[20];
+    bool ownsHandle;
 };
 
 class btkFile {
@@ -114,6 +117,7 @@ struct _RTL_CRITICAL_SECTION;
 class btkSpinLock {
 public:
     explicit operator bool() const;
+    bool DoesOwnHandle() const;
     operator _RTL_CRITICAL_SECTION*() const;
     void GrantHandleOwnership(bool);
 private:
@@ -303,6 +307,7 @@ public:
 class btkStreamBase {
 public:
     virtual bool SetBufSize(unsigned __int64);
+    btkIOSerializer* GetSerializer();
     unsigned __int64 SizeOf(signed char);
     unsigned __int64 SizeOf(char);
     unsigned __int64 SizeOf(short);
@@ -1438,6 +1443,8 @@ btkMutex::operator bool() const { return handle != nullptr; }
 btkSemaphore::operator bool() const { return handle != nullptr; }
 btkShMem::operator bool() const { return handle != nullptr; }
 btkSpinLock::operator bool() const { return handle != nullptr; }
+bool btkFLock::DoesOwnHandle() const { return ownsHandle; }
+bool btkSpinLock::DoesOwnHandle() const { return ownsHandle; }
 btkThrEvent::operator bool() const { return handle != nullptr; }
 
 btkFile::operator void*() const { return handle; }
@@ -1826,6 +1833,7 @@ void* thrThread::GetData() { return data; }
 thrThreadCallback thrThread::GetOnExecute() { return onExecute; }
 thrThreadCallback thrThread::GetOnTerminate() { return onTerminate; }
 thrThreadUnhandledCallback thrThread::GetOnUnhandled() { return onUnhandled; }
+btkIOSerializer* btkStreamBase::GetSerializer() { return serializer; }
 bool btkStreamBase::IsBad() { return ((status >> 2) & 1) != 0; }
 bool btkStreamBase::IsGood() { return status == 0; }
 bool btkStreamBase::IsOpen() { return isOpen; }
