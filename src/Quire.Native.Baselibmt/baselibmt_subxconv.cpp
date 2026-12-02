@@ -1138,6 +1138,7 @@ public:
 class btkSBSFunc {
 public:
     virtual int isMBMode();
+    virtual int clen(char const*);
 };
 
 class btkSocketStream;
@@ -1649,6 +1650,8 @@ bool btkFSEntryInfo::IsSymbolicLink() {
 int btkWStrFunc::CharLen(wchar_t const*) { return 1; }
 int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
 int btkMBSFunc::isMBMode() { return 1; }
+int btkSBSFunc::clen(char const*) { return 1; }
+int uriGetEscapedSize() { return 3; }
 unsigned __int64 btkByteSerializer::SzByte(signed char) { return 1; }
 unsigned __int64 btkByteSerializer::SzChar(char) { return 1; }
 unsigned __int64 btkByteSerializer::SzDouble(double) { return 8; }

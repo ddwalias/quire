@@ -1,4 +1,6 @@
 EXPORTS
+    ?clen@btkSBSFunc@@UEAAHPEBD@Z @6471
+    ?uriGetEscapedSize@@YAHXZ @6861
     ?Data@BlobImplT@@UEBAPEBXXZ @3492
     ?IsInitialized@thrMutex@@QEAA_NXZ @4525
     ?IsITimeout@xipipebuf@@UEAA_NXZ @4518
