@@ -591,15 +591,19 @@ private:
     unsigned int count;
 };
 
+enum errstatus {};
+
 class btkSocket {
 public:
     int GetPortN() const;
     unsigned __int64 GetSocket() const;
+    errstatus GetError() const;
 private:
     char reserved[8];
     unsigned __int64 socket;
     char reserved2[4];
     int port;
+    errstatus error;
 };
 
 class btkDNSMessage {
@@ -759,6 +763,18 @@ public:
 class btkRegistryMSNode {
 public:
     virtual bool NeedsDelete() const;
+    virtual long GetMSWindowsError() const;
+private:
+    char reserved[16];
+    long windowsError;
+};
+
+class btkProcess {
+public:
+    unsigned long GetId() const;
+private:
+    char reserved[24];
+    unsigned long id;
 };
 
 class btkDummyLogSubStream {
@@ -1099,6 +1115,7 @@ bool btkICLStream::OnWaitTick() { return true; }
 unsigned int btkMPHeaders::GetNHeaders() const { return count; }
 unsigned int btkNMSRecord::GetNumFields() const { return count; }
 int btkSocket::GetPortN() const { return port; }
+errstatus btkSocket::GetError() const { return error; }
 unsigned __int64 btkSocket::GetSocket() const { return socket; }
 unsigned __int64 btkDNSMessage::GetDataSize() { return dataSize; }
 std::basic_streambuf<char>* btkIStream::GetIStreamBuf() { return streambuf; }
@@ -1165,6 +1182,8 @@ bool btkDummyLogStream::LogMessage(__timeb64*, char, btkString const&, btkString
     return true;
 }
 bool btkRegistryMSNode::NeedsDelete() const { return true; }
+long btkRegistryMSNode::GetMSWindowsError() const { return windowsError; }
+unsigned long btkProcess::GetId() const { return id; }
 bool btkDummyLogSubStream::OnClose() { return true; }
 bool btkForkIStream::OnClose() { return true; }
 bool btkStderrStream::OnClose() { return true; }

@@ -1,4 +1,7 @@
 EXPORTS
+    ?GetError@btkSocket@@QEBA?AW4errstatus@@XZ @3946
+    ?GetId@btkProcess@@QEBAKXZ @4008
+    ?GetMSWindowsError@btkRegistryMSNode@@UEBAJXZ @4073
     ?SetOnWaitCount@btkNMSPingProcessor@@QEAAXH@Z @5592
     ?UsePortN@btkNMSServerProxy@@QEAAXI@Z @5983
     ?ClearError@btkObject@@IEAAXXZ @3237
