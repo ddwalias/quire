@@ -33,4 +33,8 @@ public partial struct Utl
 
     [global::Quire.Mirror.MirrorStub]
     public static int as_int(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static double as_real(object value, uint param, string message, predicate_real predicate) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
