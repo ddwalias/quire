@@ -1,5 +1,27 @@
 # Current project decisions
 
+## D38: D5 is obsolete; everything is mirrored (2026-12-02)
+
+(Called D36 in the first notes of 2026-12-02; renumbered because D36 was already the Interactivity decision.) The user declared D5 obsolete: licensing and Creo platform binaries are no longer deferred, and the goal is to mirror
+every binary in the Mathcad Prime install. This covers `Ptc.License.Plpf`, `LicenseWizard` (managed and native host),
+the native licensing and platform libraries (`liappcoremt`, `licommonmt`, `limanifestmt`, `lutilsmt`, `rtlcoremt`,
+`srvcmgrmt`, `telecon_utils`, `utfstrmt`, `prod_dcu.exe`) and the `chartappole_sh/` Creo folder. D34's remaining
+"`Ptc.License.Plpf` stays deferred" no longer applies. Language and project rules are unchanged: managed assemblies by
+their original language, C++/CLI as C++/CLI (D20), native DLLs as native projects outside the IL gate (D10). The
+`Rules.IsDeferredAssembly`/`NotMirrored` entries and the `deferred: licensing`/`deferred: PTC Creo platform` rows in
+the type map and assembly map are removed as each assembly gets a project.
+
+## D37: ChartDirector 7.2, with PTC's build of the DLL, is committed under third_party (2026-12-02)
+
+`chartdir70.dll` is ChartDirector for C++ 7.2 by Advanced Software Engineering Limited, a dependency of Mathcad's chart
+OLE server and not Mathcad's or PTC's code. D15 covers original Mathcad code, so the user decided it does not apply to
+this third-party library: `third_party/ChartDirector` keeps PTC's own build of the DLL (from the Mathcad install, 7.2
+built 2026-04-15, unmodified), the vendor's public 7.2 import library and headers, the vendor's `LICENSE.TXT` and a
+README with provenance and hashes. The vendor's agreement permits free redistribution of the unmodified trial; the
+banner stays, and a product that is sold or must not show the banner needs a commercial licence. Whether PTC's build
+was supplied under a separate agreement that limits redistribution is unknown; if it does, swap in the vendor's public
+build (see the README).
+
 ## D36: System.Windows.Interactivity comes from the Expression.Blend.Sdk package (2026-11-30)
 
 Quire uses NuGet `Expression.Blend.Sdk` 1.0.2 (`lib/net45/System.Windows.Interactivity.dll`). Its DLL is byte-identical to the one
@@ -24,17 +46,6 @@ This supersedes D6's proposed Fluent.Ribbon/AvalonDock substitutions for these t
 
 The user lifted D5's deferral of `Ptc.OleInterop`. It is mirrored now as a C++/CLI project in its original language
 (D20) with the pinned MSVC 19.51.36246 (D19). `Ptc.License.Plpf` stays deferred.
-
-## D36: D5 is obsolete; everything is mirrored (2026-12-02)
-
-The user declared D5 obsolete: licensing and Creo platform binaries are no longer deferred, and the goal is to mirror
-every binary in the Mathcad Prime install. This covers `Ptc.License.Plpf`, `LicenseWizard` (managed and native host),
-the native licensing and platform libraries (`liappcoremt`, `licommonmt`, `limanifestmt`, `lutilsmt`, `rtlcoremt`,
-`srvcmgrmt`, `telecon_utils`, `utfstrmt`, `prod_dcu.exe`) and the `chartappole_sh/` Creo folder. D34's remaining
-"`Ptc.License.Plpf` stays deferred" no longer applies. Language and project rules are unchanged: managed assemblies by
-their original language, C++/CLI as C++/CLI (D20), native DLLs as native projects outside the IL gate (D10). The
-`Rules.IsDeferredAssembly`/`NotMirrored` entries and the `deferred: licensing`/`deferred: PTC Creo platform` rows in
-the type map and assembly map are removed as each assembly gets a project.
 
 ## D35: Mpl-compiled assemblies are investigated through Quire.Mpl.Emit (2026-11-27)
 
@@ -412,7 +423,7 @@ mode, which supersedes D25's parking for functions that a `/GL` build reproduces
 - **D3:** Preserve visibility, including internal and private members.
 - **D8:** `System.Reflection.Emit.PTC.Mathcad.Mpl` maps to `System.Reflection.Emit.Quire.Mpl`.
 - **D4:** Unimplemented features stay hidden in the shipping UI.
-- **D5:** Creo platform and licensing libraries remain deferred ([scope](scope.md)). **Obsolete: superseded by D36.**
+- **D5:** Creo platform and licensing libraries remain deferred ([scope](scope.md)). **Obsolete: superseded by D38.**
 - **D10:** Native engine internals have no managed IL counterpart, so the Release IL gate does not cover them.
   Under D20 each native DLL is still mirrored as a native project that the C++/CLI mirrors link against, and it
   takes its place in the [completion order](assembly-map.md) like any other assembly.
@@ -441,14 +452,3 @@ mode, which supersedes D25's parking for functions that a `/GL` build reproduces
   This accepts the LGPL obligations for NRtfTree; any other copyleft dependency choice remains open.
 
 These choices do not add steps to a managed IL mirroring batch.
-
-## D37: ChartDirector 7.2, with PTC's build of the DLL, is committed under third_party (2026-12-02)
-
-`chartdir70.dll` is ChartDirector for C++ 7.2 by Advanced Software Engineering Limited, a dependency of Mathcad's chart
-OLE server and not Mathcad's or PTC's code. D15 covers original Mathcad code, so the user decided it does not apply to
-this third-party library: `third_party/ChartDirector` keeps PTC's own build of the DLL (from the Mathcad install, 7.2
-built 2026-04-15, unmodified), the vendor's public 7.2 import library and headers, the vendor's `LICENSE.TXT` and a
-README with provenance and hashes. The vendor's agreement permits free redistribution of the unmodified trial; the
-banner stays, and a product that is sold or must not show the banner needs a commercial licence. Whether PTC's build
-was supplied under a separate agreement that limits redistribution is unknown; if it does, swap in the vendor's public
-build (see the README).

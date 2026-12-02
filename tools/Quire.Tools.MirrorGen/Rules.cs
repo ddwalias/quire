@@ -120,13 +120,13 @@ public sealed class Rules
     {
         string stem = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
         if (path.StartsWith("chartappole_sh/", StringComparison.OrdinalIgnoreCase) || stem == "prod_dcu")
-            return "pending: PTC Creo platform, mirrored under D36";
+            return "pending: PTC Creo platform, mirrored under D38";
         if (stem.StartsWith("mkl_") || stem is "libimalloc" or "libiomp5md") return "substitute: MathNet.Numerics for Intel oneMKL (D6)";
         if (stem.StartsWith("clearscript.")) return "dependency: Microsoft.ClearScript";
         if (stem.StartsWith("system.servicemodel.")) return "dependency: System.ServiceModel (dotnet/wcf)";
         return stem switch
         {
-            "licensewizard" or "ptc.license.plpf" => "pending: licensing, mirrored under D36",
+            "licensewizard" or "ptc.license.plpf" => "pending: licensing, mirrored under D38",
             "mathcadprime" when path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) => "app host: built with the Quire project",
             "ijwhost" => "toolchain: .NET host shim the C++/CLI build ships",
             "documentformat.openxml" => "dependency: DocumentFormat.OpenXml",
@@ -196,7 +196,7 @@ public sealed class Rules
     /// <summary>e.g. efiio_ → EfiioImpl, mcfront12 → Mcfront12, engutils-mgd → EngutilsMgd.</summary>
     public static string NativeAssemblyName(string asm)
     {
-        // D36: an underscore inside the name is a word break (coretools_sh -> CoretoolsSh); a trailing one marks the
+        // D38: an underscore inside the name is a word break (coretools_sh -> CoretoolsSh); a trailing one marks the
         // Impl host (efiio_ -> EfiioImpl).
         var parts = asm.TrimEnd('_').Split(['-', '.', '_'], StringSplitOptions.RemoveEmptyEntries);
         string s = string.Concat(parts.Select(p => char.ToUpperInvariant(p[0]) + p[1..]));

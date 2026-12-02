@@ -1,4 +1,4 @@
-# D36 scope plan: licensing, Creo platform and chart binaries
+# D38 scope plan: licensing, Creo platform and chart binaries
 
 - Task: Orca `task_54e7eda8fc3c` (scoping only). Branch `feature/haiku-d36-scope`, based on `main` at `b675d931a`.
 - Install: `C:\Program Files\PTC\Mathcad Prime 12.0.1.0` (408 DLL/EXE files). Read-only.
@@ -68,17 +68,17 @@ Plpf's import closure covers all 15 DLLs.
 ### 1e. Existing docs and tools that disagree with the install (fix in the same landing)
 
 - `scope.md` §1 lists 26 `deferred: licensing` rows. `type-map.csv` has zero `deferred` rows. Those 26 are `missing`, phase 3, in `Ptc.Core`.
-- `decisions.md` D20 table and line 123, and `scope.md` §1.3-1.4, still say Plpf and OleInterop are deferred. D36 supersedes them.
+- `decisions.md` D20 table and line 123, and `scope.md` §1.3-1.4, still say Plpf and OleInterop are deferred. D38 supersedes them.
 - Project naming mismatch for `Ptc.OleInterop`: `Rules.ProjectFor` (`Rules.cs:261`) gives `Quire.OleInterop`. The real project is `src/Quire.Ptc.OleInterop`, with `source-layout.json` keyed on that name. `assembly-map.json` lists unit `Quire.OleInterop` (split false, scope "deferred / out of scope"), so the map names a project that does not exist.
 - `assembly-map.md` "Used by: None" for `chartappole_sh` is wrong (COM activation, see 1c). `ucore68` is "not needed" in `NotMirrored`, but `creo3dfit` imports it.
-- D36 names 9 native DLLs. The goal in the same paragraph ("every binary") and `scope.md` §1.4 cover all 15 Creo DLLs plus `prod_dcu`. This plan treats all of them as in scope.
+- D38 names 9 native DLLs. The goal in the same paragraph ("every binary") and `scope.md` §1.4 cover all 15 Creo DLLs plus `prod_dcu`. This plan treats all of them as in scope.
 
 ## 2. Shared-tool changes (maintainer; none made here)
 
 Each item names the file and line.
 
 1. **Remove deferral.** `Rules.cs:115` (`IsDeferredAssembly`) is used at `AssemblyMap.cs:43,53` and `Emit.cs:69`. Delete the method and its callers, or return false.
-2. **NotMirrored.** `Rules.cs:125-126` (chart folder and `CreoPlatform`), `:132` (`licensewizard`, `ptc.license.plpf`). Delete those arms. Add reasons for: (a) variant copies, `chartappole_sh/<name>` where `<name>` is a root native, e.g. "variant build of <name> (D36)"; (b) resource-only DLLs under `chartappole_sh/resources/`; (c) whatever the maintainer decides for the OSS and commercial items in §4. Without these, `AssemblyMap` reports "unclassified".
+2. **NotMirrored.** `Rules.cs:125-126` (chart folder and `CreoPlatform`), `:132` (`licensewizard`, `ptc.license.plpf`). Delete those arms. Add reasons for: (a) variant copies, `chartappole_sh/<name>` where `<name>` is a root native, e.g. "variant build of <name> (D38)"; (b) resource-only DLLs under `chartappole_sh/resources/`; (c) whatever the maintainer decides for the OSS and commercial items in §4. Without these, `AssemblyMap` reports "unclassified".
 3. **Language table.** `Rules.cs:219-237`. Add `LicenseWizard` to the `CSharp` group. Today it has no language rule, so `LanguageOf` throws. `Ptc.License.Plpf` is already in `CppCli` (`:226`). Add the 15 Creo DLLs and `prod_dcu` to `Native` (`:236`), with names as in the `Assemblies` table.
 4. **Project names.** `Rules.cs:255-261`.
    - `Ptc.License.Plpf` → `Quire.License.Plpf` by the default `ptc.` arm. No override needed.

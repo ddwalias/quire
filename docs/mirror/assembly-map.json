@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T05:24:24+00:00",
-  "revision": "4c263b947bd66994bb7bbee12f69a3146123c992",
+  "generated_at": "2026-12-02T07:31:21+00:00",
+  "revision": "8b83d0be978fa0c724779be69ed84e4aa6654311",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -10972,7 +10972,7 @@
         "abstract": 189
       },
       "scope": "active / mixed",
-      "stub_bodies": 30,
+      "stub_bodies": 29,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11572,7 +11572,7 @@
         "abstract": 574
       },
       "scope": "active / mixed",
-      "stub_bodies": 128,
+      "stub_bodies": 127,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -12441,7 +12441,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.Asyncoremt",
@@ -13303,7 +13303,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.Asyncoremt",
@@ -13424,7 +13424,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.Baselibmt",
@@ -13491,385 +13491,385 @@
     {
       "file": "chartappole_sh/asyncoremt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/baselibmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/chartappole_sh.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/chartdir70.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/coretools_sh.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/coreutils_sh.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/dlmmgrmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/i18nmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/i18nxmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/ic_sh.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libgifmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libjpegmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libpngmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libtiffmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/libui_sh.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_cn_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_tw_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_french_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_german_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_italian_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_japanese_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_korean_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_portuguese_br_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_russian_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_spanish_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_chinese_cn_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_chinese_tw_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_french_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_german_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_italian_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_japanese_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_korean_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_portuguese_br_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_russian_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_spanish_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_chinese_cn_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_chinese_tw_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_french_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_german_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_italian_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_japanese_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_korean_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_portuguese_br_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_russian_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_spanish_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/resources/text/compiled_resource/pro_default_resources.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/rtlcoremt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/ucore68.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/udata68.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/ui18n68.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/unifilesmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/utfstrmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "chartappole_sh/zlib-ngmt.dll",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
@@ -13991,7 +13991,7 @@
     {
       "file": "LicenseWizard.dll",
       "kind": "managed",
-      "treatment": "pending: licensing, mirrored under D36",
+      "treatment": "pending: licensing, mirrored under D38",
       "used_by": [],
       "satellites": [
         "de",
@@ -14009,7 +14009,7 @@
     {
       "file": "LicenseWizard.exe",
       "kind": "native",
-      "treatment": "pending: licensing, mirrored under D36",
+      "treatment": "pending: licensing, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
@@ -14132,14 +14132,14 @@
     {
       "file": "prod_dcu.exe",
       "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D36",
+      "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
       "satellites": []
     },
     {
       "file": "Ptc.License.Plpf.dll",
       "kind": "managed",
-      "treatment": "pending: licensing, mirrored under D36",
+      "treatment": "pending: licensing, mirrored under D38",
       "used_by": [
         "Quire"
       ],

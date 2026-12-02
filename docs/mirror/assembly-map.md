@@ -1,7 +1,7 @@
 # Assembly dependency map
 
 Generated from installed Mathcad assembly metadata, PE imports and evaluated Release project references.
-Snapshot: 2026-12-02T05:24:24+00:00; revision `4c263b947bd6`.
+Snapshot: 2026-12-02T07:31:21+00:00; revision `8b83d0be978f`.
 
 This is a planning aid for step 1 of the [five-step workflow](PLAN.md). It adds no validation step.
 
@@ -577,14 +577,14 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Controls` | `Ptc.Controls.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.Worksheet`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor` | 4 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.CollapsibleArea` | `Ptc.Controls.CollapsibleArea.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.Whiteboard`, `Quire.Core` | 3 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.Core` | `Ptc.Controls.Core.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Core` | 3 | active / mixed | incomplete | Not recorded |
-| `Quire.Controls.EquationControl` | `Ptc.Controls.EquationControl.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor` | 30 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.EquationControl` | `Ptc.Controls.EquationControl.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor` | 29 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.ExcelComponent` | `Ptc.Controls.ExcelComponent.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.Interop.Mathcad`, `Quire.Ptc.OleInterop` | 2 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.Controls.Include` | `Ptc.Controls.Include.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Core` | 0 | active / mixed | unconfirmed | Not recorded |
 | `Quire.Controls.Plots` | `Ptc.Controls.Plots.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Text`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor`, `Quire.Media3D` | 43 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.SolveBlock` | `Ptc.Controls.SolveBlock.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.EquationEditor` | 2 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.Text` | `Ptc.Controls.Text.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Core` | 20 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.Whiteboard` | `Ptc.Controls.Whiteboard.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Include`, `Quire.Controls.Text`, `Quire.Core` | 0 | deferred / out of scope | unconfirmed | Not recorded |
-| `Quire.Controls.Worksheet` | `Ptc.Controls.Worksheet.dll` | CSharp | split | `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.CollapsibleArea`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.SolveBlock`, `Quire.Controls.Text`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.Engine`, `Quire.EquationEditor` | 128 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.Worksheet` | `Ptc.Controls.Worksheet.dll` | CSharp | split | `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.CollapsibleArea`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.SolveBlock`, `Quire.Controls.Text`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.Engine`, `Quire.EquationEditor` | 127 | active / mixed | incomplete | Not recorded |
 | `Quire.Core` | `Ptc.Core.dll` | CSharp | split | None | 0 | active / mixed | unconfirmed | Not recorded |
 | `Quire.EngNotebook.Automation` | `Ptc.EngNotebook.Automation.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EngNotebookPlus.Automation` | `Ptc.EngNotebookPlus.Automation.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
@@ -595,7 +595,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Utils` | `utilsmgd.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Engine.Utl` | `utl-mgd.dll` | CppCli | split | `Quire.Native.Utl` | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Native.Asyncoremt` | `asyncoremt.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Baselibmt` | `baselibmt.dll` | Native | native project | `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Baselibmt` | `baselibmt.dll` | Native | native project | `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.CoretoolsSh` | `coretools_sh.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.CoreutilsSh` | `coreutils_sh.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Creo3dfit` | `creo3dfit.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
@@ -615,10 +615,10 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Native.Msmpl` | `msmpl.dll` | Native | native project | `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Utl` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Mspcons` | `mspcons.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Msprolog` | `msprolog.dll` | Native | native project | `Quire.Native.Mspcons`, `Quire.Native.Utl` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
-| `Quire.Native.Rtlcoremt` | `rtlcoremt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Rtlcoremt` | `rtlcoremt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Srvcmgrmt` | `srvcmgrmt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.TeleconUtils` | `telecon_utils.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Utfstrmt` | `utfstrmt.dll` | Native | native project | `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Utfstrmt` | `utfstrmt.dll` | Native | native project | `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Utl` | `utl.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 
 ## Not mirrored
@@ -629,61 +629,61 @@ Every other DLL and EXE in the install, with the reason it has no Quire project 
 | File | Kind | Treatment | Used by |
 |---|---|---|---|
 | `axiom/win_nt/x86e_win64/AXIOMSys.exe` | native | dependency: FriCAS for Axiom | None |
-| `chartappole_sh/asyncoremt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/baselibmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/chartappole_sh.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/chartdir70.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/coretools_sh.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/coreutils_sh.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/dlmmgrmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/i18nmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/i18nxmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/ic_sh.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/libgifmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/libjpegmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/libpngmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/libtiffmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/libui_sh.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_cn_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_tw_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_french_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_german_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_italian_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_japanese_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_korean_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_portuguese_br_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_russian_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_spanish_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_chinese_cn_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_chinese_tw_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_french_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_german_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_italian_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_japanese_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_korean_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_portuguese_br_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_russian_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_spanish_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_chinese_cn_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_chinese_tw_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_french_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_german_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_italian_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_japanese_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_korean_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_portuguese_br_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_russian_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_spanish_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/resources/text/compiled_resource/pro_default_resources.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/rtlcoremt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/ucore68.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/udata68.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/ui18n68.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/unifilesmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/utfstrmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `chartappole_sh/zlib-ngmt.dll` | native | pending: PTC Creo platform, mirrored under D36 | None |
+| `chartappole_sh/asyncoremt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/baselibmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/chartappole_sh.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/chartdir70.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/coretools_sh.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/coreutils_sh.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/dlmmgrmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/i18nmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/i18nxmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/ic_sh.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/libgifmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/libjpegmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/libpngmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/libtiffmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/libui_sh.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_cn_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_tw_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_french_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_german_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_italian_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_japanese_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_korean_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_portuguese_br_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_russian_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_spanish_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_chinese_cn_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_chinese_tw_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_french_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_german_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_italian_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_japanese_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_korean_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_portuguese_br_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_russian_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/apps/chartapp/text/compiled_resource/chartapp_spanish_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_chinese_cn_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_chinese_tw_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_french_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_german_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_italian_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_japanese_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_korean_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_portuguese_br_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_russian_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/proe/uitools/text/compiled_resource/uitools_spanish_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/resources/text/compiled_resource/pro_default_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/rtlcoremt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/ucore68.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/udata68.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/ui18n68.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/unifilesmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/utfstrmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `chartappole_sh/zlib-ngmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `ClearScript.Core.dll` | managed | dependency: Microsoft.ClearScript | `Quire.Controls.EquationControl` |
 | `ClearScript.Windows.Core.dll` | managed | dependency: Microsoft.ClearScript | `Quire.Controls.EquationControl` |
 | `ClearScript.Windows.dll` | managed | dependency: Microsoft.ClearScript | `Quire.Controls.EquationControl` |
@@ -694,8 +694,8 @@ Every other DLL and EXE in the install, with the reason it has no Quire project 
 | `knitro1510.dll` | native | substitute: IPOPT or NLopt for Knitro (D6) | `Quire.EfisolverImpl` |
 | `libimalloc.dll` | native | substitute: MathNet.Numerics for Intel oneMKL (D6) | None |
 | `libiomp5md.dll` | native | substitute: MathNet.Numerics for Intel oneMKL (D6) | None |
-| `LicenseWizard.dll` | managed | pending: licensing, mirrored under D36 | None |
-| `LicenseWizard.exe` | native | pending: licensing, mirrored under D36 | None |
+| `LicenseWizard.dll` | managed | pending: licensing, mirrored under D38 | None |
+| `LicenseWizard.exe` | native | pending: licensing, mirrored under D38 | None |
 | `MathcadPrime.exe` | native | app host: built with the Quire project | None |
 | `mfc140u.dll` | native | not needed: MSVC runtime redistributable | `Quire.EfiioImpl` |
 | `Microsoft.Extensions.ObjectPool.dll` | managed | dependency: Microsoft.Extensions.ObjectPool | None |
@@ -706,8 +706,8 @@ Every other DLL and EXE in the install, with the reason it has no Quire project 
 | `mkl_vml_def.2.dll` | native | substitute: MathNet.Numerics for Intel oneMKL (D6) | None |
 | `msvcp140.dll` | native | not needed: MSVC runtime redistributable | `Quire.EfidataImpl`, `Quire.EfidiffeqImpl`, `Quire.EfigraphicsImpl`, `Quire.EfiimageImpl`, `Quire.EfiioImpl`, `Quire.EfisignalImpl`, `Quire.EfisymbolicsImpl`, `Quire.Efiutl`, `Quire.EfiwaveletsImpl`, `Quire.Engine.Utl`, `Quire.EngutilsMgd`, `Quire.Mccore12`, `Quire.Mcdepman`, `Quire.Mceng`, `Quire.Mcfront12`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Mslisp`, `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.EfisymbolicsUmgd`, `Quire.Native.Engutils`, `Quire.Native.ExitloggerAppSh`, `Quire.Native.Licommonmt`, `Quire.Native.Mcaduser`, `Quire.Native.Mctranslator`, `Quire.Native.Mshex`, `Quire.Native.Msmpl`, `Quire.Native.Mspcons`, `Quire.Native.Msprolog`, `Quire.Native.Rtlcoremt`, `Quire.Native.TeleconUtils`, `Quire.Native.Utl`, `Quire.Ptc.OleInterop` |
 | `nrtftree-library.dll` | managed | dependency: vendored NRtfTree LGPL compatibility fork | `Quire.Controls.Core`, `Quire.Controls.Worksheet` |
-| `prod_dcu.exe` | native | pending: PTC Creo platform, mirrored under D36 | None |
-| `Ptc.License.Plpf.dll` | managed | pending: licensing, mirrored under D36 | `Quire` |
+| `prod_dcu.exe` | native | pending: PTC Creo platform, mirrored under D38 | None |
+| `Ptc.License.Plpf.dll` | managed | pending: licensing, mirrored under D38 | `Quire` |
 | `Python.Runtime.dll` | managed | dependency: pythonnet | `Quire.Controls.EquationControl` |
 | `runtimes/win/lib/net10.0/System.Management.dll` | managed | dependency: System.Management | None |
 | `System.ServiceModel.Duplex.dll` | managed | dependency: System.ServiceModel (dotnet/wcf) | None |
