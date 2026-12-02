@@ -82,7 +82,7 @@ public abstract partial class InputControlEngineVBScript
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("dynamic local slot order differs from Mathcad")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked: the dynamic call sites match in order, but the dynamic binder flags differ (Mathcad passes CSharpBinderFlags 16 for the foreach element conversion, Roslyn passes 0) and the locals are numbered in a different order (the Cols/Rows temporaries come before the Value object in Mathcad)")]
     protected override void ParseOutputCells(ref List<object> val) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override IList<object> RunEventStandalone(string eventCommand, out string exception)
