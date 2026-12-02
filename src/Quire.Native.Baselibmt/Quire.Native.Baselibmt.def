@@ -1,4 +1,6 @@
 EXPORTS
+    ?Base@btkMappedRegion@@QEBAPEAXXZ @3132
+    ?fd@btkAnonymousPipe@@QEAAPEAXXZ @6515
     btkcIStreamGetHost @7314
     btkcOStreamGetHost @7321
     ?GetPeerHost@btkcStream@@QEAAPEBDXZ @4144

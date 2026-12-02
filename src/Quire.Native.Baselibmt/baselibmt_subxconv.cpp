@@ -26,9 +26,10 @@ private:
 
 class btkMappedRegion {
 public:
+    void* Base() const;
     unsigned __int64 Length() const;
 private:
-    char reserved[8];
+    void* base;
     unsigned __int64 length;
     bool operator==(btkMappedRegion const&) const;
 };
@@ -314,6 +315,13 @@ public:
     char* GetSearchPath();
 private:
     char* searchPath;
+};
+
+class btkAnonymousPipe {
+public:
+    void* fd();
+private:
+    void* descriptor;
 };
 
 class btkNetAddress {
@@ -962,6 +970,7 @@ std::basic_streambuf<char>* btkIStream::GetIStreamBuf() { return streambuf; }
 char const* btkMBStrFunc::IstreamConv::GetResult() { return result; }
 btkEvent* btkEventProcessor::Event::GetEvent() { return event; }
 unsigned __int64 btkMappedRegion::Length() const { return length; }
+void* btkMappedRegion::Base() const { return base; }
 
 int btkLogStream::GetLogCount() {
     return 0;
@@ -1039,6 +1048,7 @@ void* btkIPipeStream::GetIHandle() { return handle; }
 int btkcStream::GetPeerPort() { return port; }
 char const* btkcStream::GetPeerHost() { return peerHost; }
 char* btkSearchPath::GetSearchPath() { return searchPath; }
+void* btkAnonymousPipe::fd() { return descriptor; }
 int btkNetAddress::GetPortN() const { return port; }
 void btkNetAddress::SetPortN(int value) { port = value; }
 unsigned int btkDNSHeader::GetId() const { return id; }
