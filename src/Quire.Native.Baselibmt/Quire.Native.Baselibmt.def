@@ -1,4 +1,24 @@
 EXPORTS
+    ?CharLen@btkWStrFunc@@SAHPEB_W@Z @3166
+    ?DoGetNewFieldType@btkProperties@@EEBA?AW4BtkTypeT@@PEBD@Z @3570
+    ?GetVerboseLevel@btkDummyLogStream@@UEBA?AW4LogLevelT@@XZ @4304
+    ?OnAsyncRequest@btkNetBaseServer@@UEAA?AW4ServerLoopAction@1@PEAVbtkSocketStream@@AEAVbtkEvent@@@Z @4767
+    ?OnIdle@btkNetBaseServer@@UEAA?AW4ServerLoopAction@1@XZ @4857
+    ?OnRequest@btkNetBaseServer@@UEAA?AW4ServerLoopAction@1@PEAVbtkSocketStream@@_N@Z @4880
+    ?QueryValue@btkSemaphore@@QEAA?AW4BtkErrorT@@PEAI@Z @5141
+    ?ReRead@btkLogMemConfig@@UEAA?AW4BtkErrorT@@XZ @5169
+    ?Read@xfakebuf@@MEAAHPEAXH@Z @5195
+    ?SerializeTo@btkObject@@UEBA?AW4BtkErrorT@@PEAVbtkOStream@@@Z @5388
+    ?SetBufSize@xfakebuf@@MEAA_K_K@Z @5442
+    ?SzByte@btkByteSerializer@@MEAA_KC@Z @5850
+    ?SzChar@btkByteSerializer@@MEAA_KD@Z @5851
+    ?SzDouble@btkByteSerializer@@MEAA_KN@Z @5853
+    ?SzInt@btkByteSerializer@@MEAA_KH@Z @5855
+    ?SzLong@btkByteSerializer@@MEAA_K_J@Z @5857
+    ?SzShort@btkByteSerializer@@MEAA_KF@Z @5859
+    ?checkResponse@btkHTTPBrowserStream@@MEAA?AW4ResponseCheckType@@_N@Z @6467
+    ?getDefaultCheckBufSize@btkCheckedMemoryBuffer@@KAHXZ @6534
+    ?isMBMode@btkMBSFunc@@UEAAHXZ @6557
     ?MapRC@btkFLock@@CA?AW4BtkErrorT@@K@Z @4678
     ?MapRC@btkMutex@@CA?AW4BtkErrorT@@K@Z @4683
     ?MapRC@btkMutex@@CA?AW4BtkErrorT@@XZ @4684

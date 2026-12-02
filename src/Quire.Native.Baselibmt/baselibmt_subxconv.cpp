@@ -16,9 +16,16 @@ public:
     bool Succeeded() const;
 };
 
+enum BtkErrorT {};
+enum BtkTypeT {};
+enum ResponseCheckType {};
+
+class btkOStream;
+
 class btkObject {
 public:
     virtual btkObject* Clone() const;
+    virtual BtkErrorT SerializeTo(btkOStream*) const;
     int GetError() const;
     bool IsError() const;
 protected:
@@ -31,7 +38,6 @@ private:
 };
 
 enum errstatus {};
-enum BtkErrorT {};
 
 class btkMappedRegion {
 public:
@@ -88,6 +94,7 @@ class btkSemaphore {
 public:
     explicit operator bool() const;
     operator void*() const;
+    BtkErrorT QueryValue(unsigned int*);
 private:
     static BtkErrorT MapRC(unsigned long);
     static BtkErrorT MapRC();
@@ -266,6 +273,31 @@ public:
     unsigned __int64 SizeOf(__int64);
 private:
     btkSerializerVTable* vtable;
+};
+
+class btkByteSerializer {
+protected:
+    virtual unsigned __int64 SzByte(signed char);
+    virtual unsigned __int64 SzChar(char);
+    virtual unsigned __int64 SzDouble(double);
+    virtual unsigned __int64 SzInt(int);
+    virtual unsigned __int64 SzLong(__int64);
+    virtual unsigned __int64 SzShort(short);
+};
+
+class btkWStrFunc {
+public:
+    static int CharLen(wchar_t const*);
+};
+
+class btkCheckedMemoryBuffer {
+protected:
+    static int getDefaultCheckBufSize();
+};
+
+class btkMBSFunc {
+public:
+    virtual int isMBMode();
 };
 
 class btkStreamBase {
@@ -1073,6 +1105,7 @@ public:
 class btkLogMemConfig {
 public:
     virtual bool IsModified() const;
+    virtual BtkErrorT ReRead();
 };
 
 class btkIterImpl {
@@ -1104,6 +1137,9 @@ private:
     virtual ServerLoopAction PreprocessRequest(btkSocketStream*);
 public:
     virtual bool OnInit();
+    virtual ServerLoopAction OnAsyncRequest(btkSocketStream*, btkEvent&);
+    virtual ServerLoopAction OnIdle();
+    virtual ServerLoopAction OnRequest(btkSocketStream*, bool);
     btkTimeval GetTimeSlice() const;
     void SetTimeSlice(btkTimeval);
 private:
@@ -1146,6 +1182,11 @@ protected:
     virtual bool NeedsRedirection(char const*, btkString&);
 };
 
+class btkHTTPBrowserStream {
+protected:
+    virtual ResponseCheckType checkResponse(bool);
+};
+
 class btkProperties {
 public:
     class PropField {
@@ -1157,6 +1198,8 @@ public:
         unsigned int flags;
     };
     virtual bool IsAwareOf(char const*) const;
+private:
+    virtual BtkTypeT DoGetNewFieldType(char const*) const;
 };
 
 class btkNetThread {
@@ -1192,6 +1235,7 @@ class btkDummyLogStream {
 public:
     virtual bool LogMessage(__timeb64*, char, btkString const&, btkString const&, int, btkString const&);
     virtual bool MuteLoggersAreSuppressed() const;
+    virtual LogLevelT GetVerboseLevel() const;
 };
 
 class btkRegistryMSNode {
@@ -1269,7 +1313,9 @@ protected:
 
 class xfakebuf {
 protected:
+    virtual int Read(void*, int);
     virtual unsigned __int64 GetBufSize();
+    virtual unsigned __int64 SetBufSize(unsigned __int64);
     virtual bool IsITimeout();
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
@@ -1354,6 +1400,7 @@ btkObject* btkObject::Clone() const {
 }
 
 bool btkObject::operator==(btkObject const&) const { return false; }
+BtkErrorT btkObject::SerializeTo(btkOStream*) const { return static_cast<BtkErrorT>(0x20); }
 int btkObject::GetError() const { return error; }
 bool btkObject::IsError() const { return error != 0; }
 void btkObject::ClearError() { error = 0; }
@@ -1574,6 +1621,21 @@ bool btkFSEntryInfo::IsSymbolicLink() {
     if (!initialized) return false;
     return symbolicLink;
 }
+int btkWStrFunc::CharLen(wchar_t const*) { return 1; }
+int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
+int btkMBSFunc::isMBMode() { return 1; }
+unsigned __int64 btkByteSerializer::SzByte(signed char) { return 1; }
+unsigned __int64 btkByteSerializer::SzChar(char) { return 1; }
+unsigned __int64 btkByteSerializer::SzDouble(double) { return 8; }
+unsigned __int64 btkByteSerializer::SzInt(int) { return 4; }
+unsigned __int64 btkByteSerializer::SzLong(__int64) { return 8; }
+unsigned __int64 btkByteSerializer::SzShort(short) { return 2; }
+BtkErrorT btkLogMemConfig::ReRead() { return static_cast<BtkErrorT>(0x20); }
+BtkErrorT btkSemaphore::QueryValue(unsigned int*) { return static_cast<BtkErrorT>(0x20); }
+BtkTypeT btkProperties::DoGetNewFieldType(char const*) const { return static_cast<BtkTypeT>(0x1f); }
+ResponseCheckType btkHTTPBrowserStream::checkResponse(bool) { return static_cast<ResponseCheckType>(2); }
+int xfakebuf::Read(void*, int) { return -1; }
+unsigned __int64 xfakebuf::SetBufSize(unsigned __int64) { return 1; }
 void* btkNetBaseThread::ExitEvent::GetInfo() { return this; }
 void* btkPipeEvent::GetInfo() { return this; }
 
@@ -1703,12 +1765,16 @@ btkNetBaseServer::ServerLoopAction btkNetBaseServer::PreprocessRequest(btkSocket
 }
 
 bool btkNetBaseServer::OnInit() { return true; }
+ btkNetBaseServer::ServerLoopAction btkNetBaseServer::OnAsyncRequest(btkSocketStream*, btkEvent&) { return static_cast<ServerLoopAction>(1); }
+ btkNetBaseServer::ServerLoopAction btkNetBaseServer::OnIdle() { return static_cast<ServerLoopAction>(1); }
+ btkNetBaseServer::ServerLoopAction btkNetBaseServer::OnRequest(btkSocketStream*, bool) { return static_cast<ServerLoopAction>(2); }
 bool btkHTTPStreamBase::DoUseURI(char const*, char const*, int, char const*) { return true; }
 bool btkHTTPStreamBase::OnAuthenticate(char const*, char const*, btkString&, btkString&, bool) { return false; }
 bool btkHTTPStream::NeedsRedirection(char const*, btkString&) { return false; }
 bool btkProperties::IsAwareOf(char const*) const { return true; }
 bool btkNetThread::IsExitSignaled() { return true; }
 bool btkDummyLogStream::MuteLoggersAreSuppressed() const { return true; }
+LogLevelT btkDummyLogStream::GetVerboseLevel() const { return static_cast<LogLevelT>(-1); }
 bool btkDummyLogStream::LogMessage(__timeb64*, char, btkString const&, btkString const&, int, btkString const&) {
     return true;
 }
