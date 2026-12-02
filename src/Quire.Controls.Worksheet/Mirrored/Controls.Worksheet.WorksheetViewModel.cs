@@ -2142,7 +2142,9 @@ public bool HandleMouseUp(object originalSource, Point position, bool rightButto
         return _worksheetMouseDownHandler.HandleMouseUp(originalSource, rightButton);
     }
 
-public void OnRequestMoveAndResize(global::Quire.Controls.Worksheet.IWorksheetControl worksheetControl, global::Quire.Controls.Core.ResizeEventMouseArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("switch temp lands in local 2 where Mathcad has it in local 3 (stloc order at entry 29); closure ordinals match. Tried: block order, hoisted captures, named switch local, early control declaration")]
+    public void OnRequestMoveAndResize(global::Quire.Controls.Worksheet.IWorksheetControl worksheetControl, global::Quire.Controls.Core.ResizeEventMouseArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void HandleCaretLeavesTextArea(IWorksheetControl worksheetControl, CommonRoutedEvents.CaretLeavesTextRegionEventArgs args)
     {
@@ -3067,8 +3069,9 @@ private bool CanPaste()
         return canPaste;
     }
 
-[global::Quire.Mirror.MirrorStub]
-private void Paste() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("closure ordinal 476 matches; the deserialization provider local is stored in slot 3 where Mathcad stores slot 2 (first difference at entry 31); tried the logger type, and declaring the provider before the early null check")]
+    private void Paste() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private bool CanDeleteActiveItem()
     {
