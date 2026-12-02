@@ -441,6 +441,16 @@ $$4t6_8ef03ec scope name = tail eempty (any3.Call_2(scope_contains4.Call_1(scope
 pe_return value = let saved : Mpl.Object = value in Mpl.Run.Function.closure $$4uq_8f47b2c7 saved 2
 $$4uq_8f47b2c :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4uq_8f47b2c value pair = let pair_array : Mpl.ObjectArray = pair in object_array([pair_array[0], new Mpl.Run.Cons(value, pair_array[1])])
+$$5bd_8df808c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$5bd_8df808c function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
+$$5at_8df729c :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$5at_8df729c function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
+$$5ad_8df94bc :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$5ad_8df94bc function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
+$$59t_88ca680 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$59t_88ca680 function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
+$$59d_88c4858 :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$59d_88c4858 function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
 -- [MirrorBlocked] $$4us_8f47cac requires castclass Mpl.Run.Function on its object argument; ILCodeConverter does not support castclass.
 pe_lift function = let saved : Mpl.Object = function in Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ur_8f47bec155 saved 2
 pe_bind function value = let saved_function : Mpl.Object = function in let captures : Mpl.ObjectArray = object_array([value,saved_function]) in Mpl.Run.Function.closure $$4up_8f47a6c8 captures 2
