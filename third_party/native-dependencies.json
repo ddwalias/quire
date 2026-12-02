@@ -11,7 +11,8 @@
       "vcpkg": "not available (latest 3.6.5; 3.5.x only up to 3.5.4)",
       "built_by_ptc": true,
       "ptc_build_tree": "x86e_win64\\advapps\\TK-2\\obj\\cryptomt.pdb (z:\\o\\q13); OpenSSL Configure\\nmake banner",
-      "quire_dll_name": "cryptomt.dll"
+      "quire_dll_name": "cryptomt.dll",
+      "source_path": "third_party/sources/openssl-3.5.7.tar.gz"
     },
     {
       "name": "Xerces-C++",
@@ -22,7 +23,8 @@
       "vcpkg": "xerces-c 3.3.0",
       "built_by_ptc": true,
       "ptc_build_tree": "x86e_win64\\advapps\\TK-2\\obj\\xercescmt.pdb (z:\\o\\q13)",
-      "quire_dll_name": "xercescmt.dll"
+      "quire_dll_name": "xercescmt.dll",
+      "source_path": "third_party/sources/xerces-c-3.3.0.tar.gz"
     },
     {
       "name": "ICU",
@@ -33,7 +35,8 @@
       "vcpkg": "not available (no 68.x; 67.1 and 69.1 only)",
       "built_by_ptc": true,
       "ptc_build_tree": "E:\\Projects\\pX0-icu-68.2\\x86e_win64\\advapps\\TK-2\\release\\{ucore68,udata68,ui18n68}.pdb",
-      "quire_dll_name": "ucore68.dll, ui18n68.dll, udata68.dll"
+      "quire_dll_name": "ucore68.dll, ui18n68.dll, udata68.dll",
+      "source_path": "third_party/sources/icu4c-68_2-src.tgz"
     },
     {
       "name": "libpng",
@@ -44,7 +47,8 @@
       "vcpkg": "libpng 1.6.58",
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\libpngmt.pdb (k:\\q13_integ\\spg)",
-      "quire_dll_name": "libpngmt.dll"
+      "quire_dll_name": "libpngmt.dll",
+      "source_path": "third_party/sources/libpng-1.6.58.tar.xz"
     },
     {
       "name": "LibTIFF",
@@ -55,7 +59,8 @@
       "vcpkg": "tiff 4.7.2",
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\libtiffmt.pdb",
-      "quire_dll_name": "libtiffmt.dll"
+      "quire_dll_name": "libtiffmt.dll",
+      "source_path": "third_party/sources/tiff-4.7.2.tar.xz"
     },
     {
       "name": "zlib-ng",
@@ -67,7 +72,8 @@
       "vcpkg": "zlib-ng 2.2.4",
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\zlib-ngmt.pdb",
-      "quire_dll_name": "zlib-ngmt.dll"
+      "quire_dll_name": "zlib-ngmt.dll",
+      "source_path": "third_party/sources/zlib-ng-2.2.4.tar.gz"
     },
     {
       "name": "IJG libjpeg",
@@ -78,18 +84,20 @@
       "vcpkg": "no IJG libjpeg port found (libjpeg-turbo is a different project)",
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\libjpegmt.pdb",
-      "quire_dll_name": "libjpegmt.dll"
+      "quire_dll_name": "libjpegmt.dll",
+      "source_path": "third_party/sources/jpegsrc.v10.tar.gz"
     },
     {
       "name": "giflib",
-      "version": "5.2.x (5.2.2 most likely; not confirmed)",
+      "version": "5.2.2",
       "mathcad_binary": "chartappole_sh/libgifmt.dll",
-      "evidence": "no version string in the binary; the 49 exports are the giflib 5.x API (DGif*/EGif*/Gif*, no 4.x-only calls). 5.2.2 is the last 5.2 release.",
+      "evidence": "The installed DLL exports the 49 public names also declared by giflib 5.2.0, 5.2.1 and 5.2.2; those names do not distinguish patch versions. Selected 5.2.2, the latest 5.2 release, as the best-supported inference; exact patch cannot be proved from exports alone.",
       "upstream": "https://giflib.sourceforge.net",
       "vcpkg": "giflib 5.2.2 (and 6.x)",
       "built_by_ptc": true,
       "ptc_build_tree": "system_1\\x86e_win64\\advapps\\TK-2\\obj\\libgifmt.pdb",
-      "quire_dll_name": "libgifmt.dll"
+      "quire_dll_name": "libgifmt.dll",
+      "source_path": "third_party/sources/giflib-5.2.2.tar.gz"
     },
     {
       "name": "ChartDirector",

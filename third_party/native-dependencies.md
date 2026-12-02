@@ -1,19 +1,20 @@
 # Native third-party dependencies (D39)
 
 Libraries embedded in Mathcad's native platform and chart binaries (`cryptomt`, `xercescmt`, `ucore68`/`ui18n68`/`udata68`,
-and the `chartappole_sh` image libraries). They are not Mathcad's code and are **not mirrored**: Quire's native projects
-reference these exact upstream versions as dependencies. `native-dependencies.json` is the same list for tools.
+and the `chartappole_sh` image libraries). They are upstream dependencies, not Mathcad code. D40 requires Quire's native projects
+to build the same upstream versions from source when PTC did so; the source archives and extracted license texts are committed
+under [`sources/`](sources/SOURCES.md). `native-dependencies.json` is the same list for tools and records each imported source path.
 
-| Library | Exact version | Mathcad binary | vcpkg | How the version was found |
+| Library | Exact version | Mathcad binary | vcpkg | Source archive | How the version was found |
 |---|---|---|---|---|
-| OpenSSL | 3.5.7 | `cryptomt.dll` | not available (latest 3.6.5; 3.5.x only up to 3.5.4) | banner string 'OpenSSL 3.5.7 9 Jun 2026'; PE version 3.5.7 |
-| Xerces-C++ | 3.3.0 | `xercescmt.dll` | xerces-c 3.3.0 | PE description 'Shared Library for Xerces-C++ Version 3.3.0', file version 3,3,0 (ABI namespace xercesc_3_2) |
-| ICU | 68.2 | `ucore68.dll, ui18n68.dll, udata68.dll (root and chartappole_sh copies)` | not available (no 68.x; 67.1 and 69.1 only) | PE file version 68.2.0.0; data package icudt68l; build path icu-68.2 |
-| libpng | 1.6.58 | `chartappole_sh/libpngmt.dll` | libpng 1.6.58 | string 'libpng version 1.6.58' |
-| LibTIFF | 4.7.2 | `chartappole_sh/libtiffmt.dll` | tiff 4.7.2 | string 'LIBTIFF, Version 4.7.2' |
-| zlib-ng | 2.2.4 | `chartappole_sh/zlib-ngmt.dll` | zlib-ng 2.2.4 | strings 'zlib-ng 2.2.4' and '1.3.1.zlib-ng'; PE version 1.3.1.zlib-ng |
-| IJG libjpeg | 10 (25-Jan-2026) | `chartappole_sh/libjpegmt.dll` | no IJG libjpeg port found (libjpeg-turbo is a different project) | IJG banner 'Copyright (C) 2026, Thomas G. Lane, Guido Vollbeding' and release string '10  25-Jan-2026' (the Independent JPEG Group library, not libjpeg-turbo) |
-| giflib | 5.2.x (5.2.2 most likely; not confirmed) | `chartappole_sh/libgifmt.dll` | giflib 5.2.2 (and 6.x) | no version string in the binary; the 49 exports are the giflib 5.x API (DGif*/EGif*/Gif*, no 4.x-only calls). 5.2.2 is the last 5.2 release. |
+| OpenSSL | 3.5.7 | `cryptomt.dll` | not available (latest 3.6.5; 3.5.x only up to 3.5.4) | [`openssl-3.5.7.tar.gz`](sources/openssl-3.5.7.tar.gz) | banner string 'OpenSSL 3.5.7 9 Jun 2026'; PE version 3.5.7 |
+| Xerces-C++ | 3.3.0 | `xercescmt.dll` | xerces-c 3.3.0 | [`xerces-c-3.3.0.tar.gz`](sources/xerces-c-3.3.0.tar.gz) | PE description 'Shared Library for Xerces-C++ Version 3.3.0', file version 3,3,0 (ABI namespace xercesc_3_2) |
+| ICU | 68.2 | `ucore68.dll, ui18n68.dll, udata68.dll (root and chartappole_sh copies)` | not available (no 68.x; 67.1 and 69.1 only) | [`icu4c-68_2-src.tgz`](sources/icu4c-68_2-src.tgz) | PE file version 68.2.0.0; data package icudt68l; build path icu-68.2 |
+| libpng | 1.6.58 | `chartappole_sh/libpngmt.dll` | libpng 1.6.58 | [`libpng-1.6.58.tar.xz`](sources/libpng-1.6.58.tar.xz) | string 'libpng version 1.6.58' |
+| LibTIFF | 4.7.2 | `chartappole_sh/libtiffmt.dll` | tiff 4.7.2 | [`tiff-4.7.2.tar.xz`](sources/tiff-4.7.2.tar.xz) | string 'LIBTIFF, Version 4.7.2' |
+| zlib-ng | 2.2.4 | `chartappole_sh/zlib-ngmt.dll` | zlib-ng 2.2.4 | [`zlib-ng-2.2.4.tar.gz`](sources/zlib-ng-2.2.4.tar.gz) | strings 'zlib-ng 2.2.4' and '1.3.1.zlib-ng'; PE version 1.3.1.zlib-ng |
+| IJG libjpeg | 10 (25-Jan-2026) | `chartappole_sh/libjpegmt.dll` | no IJG libjpeg port found (libjpeg-turbo is a different project) | [`jpegsrc.v10.tar.gz`](sources/jpegsrc.v10.tar.gz) | IJG banner 'Copyright (C) 2026, Thomas G. Lane, Guido Vollbeding' and release string '10  25-Jan-2026' (the Independent JPEG Group library, not libjpeg-turbo) |
+| giflib | 5.2.2 (inferred) | `chartappole_sh/libgifmt.dll` | giflib 5.2.2 (and 6.x) | [`giflib-5.2.2.tar.gz`](sources/giflib-5.2.2.tar.gz) | the 49 exports match the public API in 5.2.0, 5.2.1 and 5.2.2; names alone do not distinguish patches. 5.2.2 is selected as the final 5.2 release, but the exact patch remains unproved. |
 | ChartDirector | 7.2 (PE 7.2.0.0) | `chartappole_sh/chartdir70.dll` | n/a (commercial; kept in third_party/ChartDirector, D37) | PE version 7.2.0.0, build 2026-04-15 |
 
 ## How to reference them
@@ -24,10 +25,10 @@ reference these exact upstream versions as dependencies. `native-dependencies.js
 - vcpkg has Xerces-C++ 3.3.0, libpng 1.6.58, LibTIFF 4.7.2, zlib-ng 2.2.4 and giflib 5.2.2 at the exact version. It does
   **not** have OpenSSL 3.5.7, ICU 68.2 or the IJG libjpeg, so those three must come from the upstream source at the exact
   version (or a vcpkg overlay port pinning it); do not substitute libjpeg-turbo for the IJG library.
-- Do not commit these libraries' binaries or source here; a native project records the version and fetches or builds it
-  outside the repo. ChartDirector is the exception (D37): its DLL, import library and headers are in
-  `third_party/ChartDirector`.
-- giflib's patch level is unconfirmed (no version string in the binary); confirm it against the API before relying on it.
+- Keep the source archives unmodified under `third_party/sources`; native build helpers extract them into `.mirror-cache`. Keep only the
+  upstream license text files extracted into `third_party/sources/licences`. ChartDirector is the exception (D37): its DLL,
+  import library and headers are in `third_party/ChartDirector`.
+- The giflib export set identifies the 5.2 API but not its patch level; the 5.2.2 source choice is an explicitly documented inference in [`sources/SOURCES.md`](sources/SOURCES.md).
 
 ## Built from source by PTC, so built from source by Quire (D40)
 
@@ -52,4 +53,4 @@ native project and produces the DLL under PTC's file name (the importers load th
 Binaries PTC did **not** build (no PDB in a PTC tree) are used as shipped, not rebuilt: `chartdir70.dll` (ChartDirector, D37),
 Intel oneMKL and `libiomp5md.dll` (D6), the Visual C++ runtime (`msvcp140`, `vcruntime140`, `concrt140`, `mfc140u`,
 `vcomp140`), the .NET runtime hosts (`ijwhost`, `apphost`), and the Microsoft/OSS NuGet packages
-(DocumentFormat.OpenXml, ObjectPool, System.Management, System.ServiceModel.*, Blend's System.Windows.Interactivity).
+(DocumentFormat.OpenXml, ObjectPool, System.Management, System.ServiceModel.*, Blend's System.Windows.Interactivity).\n
