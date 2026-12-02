@@ -1,4 +1,9 @@
 EXPORTS
+    ?IsInitialized@thrMutex@@QEAA_NXZ @4525
+    ?IsITimeout@xipipebuf@@UEAA_NXZ @4518
+    ?IsITimeout@xsocketbuf@@UEAA_NXZ @4519
+    ?IsEof@xstreambuf@@QEAA_NXZ @4502
+    ?UsesAutoProxy@btkWinHTTPConnection@@QEBA_NXZ @5987
     ?DoesOwnHandle@btkFLock@@QEBA_NXZ @3601
     ?DoesOwnHandle@btkSpinLock@@QEBA_NXZ @3602
     ?GetSerializer@btkStreamBase@@QEAAPEAVbtkIOSerializer@@XZ @4198

@@ -844,9 +844,11 @@ class btkWinHTTPConnection {
 public:
     void* GetHandle() const;
     _WINHTTP_PROXY_INFO* GetAutoProxyInfo() const;
+    bool UsesAutoProxy() const;
 private:
     void* handle;
-    char reserved[8];
+    bool usesAutoProxy;
+    char reserved[7];
     char proxyInfo[32];
 };
 
@@ -1096,9 +1098,12 @@ public:
 class thrMutex {
 public:
     virtual operator thrMutex*();
+    bool IsInitialized();
 private:
     void RegisterUnlock();
-    char reserved[20];
+    char reserved[16];
+    bool initialized;
+    char reserved1[3];
     int registered;
 };
 
@@ -1327,11 +1332,15 @@ protected:
 };
 
 class xipipebuf {
+public:
+    virtual bool IsITimeout();
 private:
     virtual unsigned __int64 GetBufSize();
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
     virtual unsigned __int64 SetBufSize(unsigned __int64);
+    char reserved[0x34];
+    bool iTimeout;
 };
 
 class xistdbuf {
@@ -1363,17 +1372,24 @@ private:
 };
 
 class xsocketbuf {
+public:
+    virtual bool IsITimeout();
 private:
     virtual unsigned __int64 GetBufSize();
     virtual unsigned __int64 SetBufSize(unsigned __int64);
+    char reserved[0x40];
+    bool iTimeout;
 };
 
 class xstreambuf {
 public:
     virtual bool IsITimeout();
+    bool IsEof();
     std::basic_streambuf<char>* GetBuf();
 private:
     std::basic_streambuf<char>* buffer;
+    bool reserved;
+    bool eof;
 };
 
 BtkSubXConv::BtkSubXConv() : rc(0) {}
@@ -1756,6 +1772,7 @@ thrCThread::operator thrCThread*() { return this; }
 thrLocalObject::operator thrLocalObject*() { return this; }
 thrMutex::operator thrMutex*() { return this; }
 void thrMutex::RegisterUnlock() { registered = 0; }
+bool thrMutex::IsInitialized() { return initialized; }
 thrSemaphore::operator thrSemaphore*() { return this; }
 
 bool btkLogMemConfig::IsModified() const {
@@ -1886,6 +1903,7 @@ unsigned __int64 btkSelectEvent::GetFILEDESCR() { return reinterpret_cast<unsign
 void* btkMOEvent::GetHANDLE() { return handle; }
 void* btkWinHTTPConnection::GetHandle() const { return handle; }
 _WINHTTP_PROXY_INFO* btkWinHTTPConnection::GetAutoProxyInfo() const { return reinterpret_cast<_WINHTTP_PROXY_INFO*>(const_cast<char*>(proxyInfo)); }
+bool btkWinHTTPConnection::UsesAutoProxy() const { return usesAutoProxy; }
 int btkSWLabel::PointRelease() const { return pointRelease; }
 int btkSWVersion::PointRelease() const { return pointRelease; }
 int btkSWLabel::Version() const { return version; }
@@ -2011,6 +2029,8 @@ unsigned __int64 xsocketbuf::GetBufSize() {
 unsigned __int64 xsocketbuf::SetBufSize(unsigned __int64) {
     return 0;
 }
+bool xipipebuf::IsITimeout() { return iTimeout; }
+bool xsocketbuf::IsITimeout() { return iTimeout; }
 
 btkBaseEvent* xbrowserstreambuf::GetOutputEvent() { return nullptr; }
 std::basic_streambuf<char>* xbrowserstreambuf::OnGetTryOBuf() { return nullptr; }
@@ -2020,4 +2040,5 @@ unsigned __int64 xfakebuf::GetBufSize() { return 1; }
 std::basic_streambuf<char>* xfakebuf::OnGetTryOBuf() { return nullptr; }
 bool xfakebuf::IsITimeout() { return false; }
 bool xstreambuf::IsITimeout() { return false; }
+bool xstreambuf::IsEof() { return eof; }
 std::basic_streambuf<char>* xstreambuf::GetBuf() { return buffer; }
