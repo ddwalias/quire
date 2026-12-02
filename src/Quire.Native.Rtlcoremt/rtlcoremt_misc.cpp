@@ -44,6 +44,10 @@ private:
 };
 
 class btkMPSCQueueImpl : public btkMPSCQueueBase {
+public:
+    btkMPSCQueueImpl& operator=(btkMPSCQueueImpl&& other);
+    btkMPSCQueueImpl& operator=(btkMPSCQueueImpl const& other);
+
 private:
     virtual void DoResetNonEmpty();
     virtual void DoSetEmpty();
@@ -51,7 +55,27 @@ private:
     virtual void SetAlmostEmpty();
 
     int almostEmptyCount;
+    unsigned char waitingCount;
+    unsigned char hasWaiters;
 };
+
+btkMPSCQueueImpl& btkMPSCQueueImpl::operator=(btkMPSCQueueImpl const& other)
+{
+    btkMPSCQueueBase::operator=(other);
+    almostEmptyCount = other.almostEmptyCount;
+    waitingCount = other.waitingCount;
+    hasWaiters = other.hasWaiters;
+    return *this;
+}
+
+btkMPSCQueueImpl& btkMPSCQueueImpl::operator=(btkMPSCQueueImpl&& other)
+{
+    btkMPSCQueueBase::operator=(other);
+    almostEmptyCount = other.almostEmptyCount;
+    waitingCount = other.waitingCount;
+    hasWaiters = other.hasWaiters;
+    return *this;
+}
 
 btkMPSCQueueBase& btkMPSCQueueBase::operator=(btkMPSCQueueBase const& other)
 {
