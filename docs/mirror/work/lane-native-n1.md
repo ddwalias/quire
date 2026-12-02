@@ -37,7 +37,7 @@
 
 - `btkTlsKey` constructor `(DWORD, unsigned int)`: 31 bytes against 34. The original returns `this` after the stores; three store orders did not reproduce it. Parked.
 - `swap_pointers`: 13 bytes against 21. The original extent includes three padding bytes and an unexported 5-byte jump at +0x10, which the candidate cannot reproduce. Parked.
-- `btkGetSysLimit`: the original tests `ja` against a zeroed count and uses the table by `movsxd`; the candidate laid out the branch the other way and addressed the table differently. Parked.
+- `btkGetSysLimit`: the candidate now matches the original instructions when compared without the internal-target manifest, but strict `native_gate` reports its table address (RVA `0x5F528`, 56 zero bytes) as unverified. Park until the maintainer adds the data target to `docs/mirror/native/internal-targets.json`; do not bypass the gate.
 - `btkUnicodeIsEnabled`: the original compares the flag byte against a zeroed `al` after `xor eax,eax`; three source forms gave either an 11-byte body or a dword access. Parked.
 - `btkThrEnv::Cleanup` tail-calls an internal body at `0x180023070` (globals, thread-context recursion, several hundred bytes). Parked until that body is mirrored.
 - The remaining `rtlcoremt` work is the `ListT` destructor and constructor, `btkThrEnv` `Cleanup`/`GetEnv`/`CreateNew`/`FreeContext`/`GetContext`, the condition-variable and lock getters, and the memory-manager body.
@@ -104,6 +104,7 @@
 - Retried `btk_u32sncmp` with post-increment loads before comparison, matching the original's source-pointer increment scheduling; the candidate was 40 vs 48 bytes. A 501-attempt permutation search (344 did not build) found no exact form, so it was removed. Clean native gate passes with 1,123 checked; counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
 - A null-unchecked backward `btk_u16sEndsWith` form emitted 80 vs 81 bytes; `native_permute.py` stopped after 22 attempts, 17 of which did not build, without a match. The candidate was removed. The clean native gate passes with 1,123 checked; exact counts remain `rtlcoremt` 534/1,031 and `utfstrmt` 11/117.
 - Rechecked `btk_u8sEndsWith` using do/while length loops and the original internal `memcmp` thunk. The candidate was 82 vs 79 bytes; the first mismatch is at +0xb, where it saves the text base in `r9` and uses an indexed address, while the original keeps the base in `rax` and the counter in `rcx`. The remaining instructions then follow the same suffix-length, bounds-check, memcmp, and boolean-return shape shifted by three bytes. 104 permutation attempts made no match; the candidate was removed. After the MPSC assignments landed, the clean gate passes with 1,125 checked and exact counts are `rtlcoremt` 536/1,031 and `utfstrmt` 11/117.
+- Retried `btkGetSysLimit` with the original `ja` branch direction, signed index extension, and a 14-element zero-initialized table. Its bytes and targets match in a linked comparison when the data target is omitted, but strict native gate rejects the unnamed table RVA `0x5F528` (56 bytes) as unverified. Removed the candidate and its export rather than bypassing the gate. After cleanup, the strict native gate passes with 1,125 checked; exact counts remain `rtlcoremt` 536/1,031 and `utfstrmt` 11/117.
 
 ## Requests for the maintainer
 
