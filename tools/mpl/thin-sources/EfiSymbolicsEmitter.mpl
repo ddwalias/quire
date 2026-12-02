@@ -457,6 +457,8 @@ $$59d_88c4858 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$59d_88c4858 function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
 $$4us_8f47cac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4us_8f47cac function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
+$$537_88e15a0 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$$537_88e15a0 functions value = let first : Mpl.Object = functions[0] in tail first.Call_1((let second : Mpl.Object = functions[1] in second.Call_1(value)))
 $$58t_88c7a54 :: Mpl.Object->Mpl.Object;
 $$58t_88c7a54 value = tail emitString ((EfiSymbolicsMacros.values.int_to_str).Call_1(value))
 $$57t_88bfdc4 :: Mpl.Object->Mpl.Object;
