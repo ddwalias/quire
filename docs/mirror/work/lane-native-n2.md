@@ -53,9 +53,11 @@ Batch 22, landed as `504ee116e`: nine `IsEmpty` specializations across map, queu
 
 Batch 23, landed as `04074b23b`: six `IsEmpty` accessors for C/wide string buffers, ZString, file-system entries, paths, and lists. The native gate checked all 277 exports with no failures or unverified targets.
 
-Batch 24 prepared: protected nonvirtual `btkObject::ClearError` and `SetError` (2 exports). Their Release bytes match exactly; direct comparison reports 279/279 exports exact.
+Batch 24, landed as `a433842f3`: protected nonvirtual `btkObject::ClearError` and `SetError` (2 exports). The native gate checked all 279 exports with no failures or unverified targets.
+
+Batch 25 prepared: `btkNMSPingProcessor::SetOnWaitCount` and `btkNMSServerProxy::UsePortN` (2 exports). Their Release bytes match exactly; direct comparison reports 281/281 exports exact.
 
 ## Parked and remaining
 
 - Eight stream-buffer/event overrides (`GetInputEvent` and `OnGetTryIBuf` for `xbrowserstreambuf`, `xfakebuf`, `xipipebuf`, and `xistdbuf`) are omitted. Their 3-byte constant-return candidates differ from original extents of 45–114 bytes, so they remain unimplemented pending their dependent state/layout.
-- `BtkSubXConv::MapRC` and the other 7,355 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,353 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

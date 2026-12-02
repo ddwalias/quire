@@ -1,4 +1,6 @@
 EXPORTS
+    ?SetOnWaitCount@btkNMSPingProcessor@@QEAAXH@Z @5592
+    ?UsePortN@btkNMSServerProxy@@QEAAXI@Z @5983
     ?ClearError@btkObject@@IEAAXXZ @3237
     ?SetError@btkObject@@IEAAXH@Z @5511
     ?IsEmpty@btkCSBuf@@QEBA_NXZ @4491

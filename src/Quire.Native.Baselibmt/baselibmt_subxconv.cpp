@@ -552,8 +552,21 @@ protected:
 };
 
 class btkNMSPingProcessor {
+public:
+    void SetOnWaitCount(int);
 protected:
     virtual bool OnWait(int);
+private:
+    char reserved[56];
+    int onWaitCount;
+};
+
+class btkNMSServerProxy {
+public:
+    void UsePortN(unsigned int);
+private:
+    int reserved;
+    unsigned int port;
 };
 
 class btkICLStream {
@@ -1079,6 +1092,8 @@ bool btkNMSServiceList::OnReceiveInfo(btkNMSServiceInfo&) { return true; }
 bool btkEventProcessor::Event::OnSignaled() { return true; }
 bool btkEventProcessor::Event::OnTimeout() { return true; }
 bool btkNMSPingProcessor::OnWait(int) { return true; }
+void btkNMSPingProcessor::SetOnWaitCount(int value) { onWaitCount = value; }
+void btkNMSServerProxy::UsePortN(unsigned int value) { port = value; }
 bool btkICLStream::OnWaitTick() { return true; }
 
 unsigned int btkMPHeaders::GetNHeaders() const { return count; }
