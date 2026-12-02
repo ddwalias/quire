@@ -456,6 +456,12 @@ $$4vd_8f44d24 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4vd_8f44d24 captures value = tail pe_return (new EfiSymbolicsParser.App(new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_MC_INTEGRAL.singleton), new Mpl.Run.Cons(captures[2], new Mpl.Run.Cons(value, new Mpl.Run.Cons(captures[1], new Mpl.Run.Cons(captures[0], new Mpl.Run.Cons(captures[3], null)))))))
 $$4ve_8f44e74 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4ve_8f44e74 function variable = tail pe_return (new EfiSymbolicsParser.App(new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_MC_INDEF_INTEGRAL.singleton), new Mpl.Run.Cons(variable, new Mpl.Run.Cons(function, null))))
+$z1mj__89bd3dc :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$z1mj__89bd3dc captures ignored = let variable = gensymFor captures[0] "mc_q" in new EfiSymbolicsParser.App(new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_DN.singleton), new Mpl.Run.Cons(new EfiSymbolicsParser.SLam(new Mpl.Run.Cons(variable, null), EfiSymbolicsParser.values.betaReduce(captures[1], variable, captures[0])), new Mpl.Run.Cons(iExpr(captures[2]), new Mpl.Run.Cons(captures[1], null))))
+$z28l__8ba5b74 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
+$z28l__8ba5b74 captures ignored = new Mpl.Run.Cons(emitLam(EfiSymbolicsLexer.XML.singleton, new Mpl.Run.Cons(captures[0], null), captures[1]), null)
+$$4uf_8f46284 :: Mpl.Object->Mpl.Object;
+$$4uf_8f46284 captures = let values : Mpl.ObjectArray = captures in tail emitParenthesized(eThree(emitExpr(EfiSymbolicsLexer.RL.singleton, values[0]), emitString(" "), emitExpr(EfiSymbolicsLexer.RL.singleton, values[1])))
 $$5fd_8e142fc :: Mpl.Object->Mpl.Object;
 $$5fd_8e142fc value = tail pe_return (new EfiSymbolicsParser.Seq(value))
 $$5ft_8e15114 :: Mpl.Object->Mpl.Object;
