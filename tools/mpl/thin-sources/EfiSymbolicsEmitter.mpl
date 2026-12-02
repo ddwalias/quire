@@ -299,14 +299,39 @@ module EfiSymbolicsEmitter (EfiSymbolicsEmitter.Builder(..),EfiSymbolicsEmitter.
  import Hashtable;
 }
 -- implementation
--- [MirrorBlocked] Generated Update and .cctor still diverge in global initialization: Update has field/order differences, and .cctor lacks $not_Null_or_hidden_8f028b834.
+-- [MirrorBlocked] Generated .cctor still lacks $not_Null_or_hidden_8f028b834, which is created from the outstanding _preemit shared closure lowering.
 display_map = Hashtable.values.make_many_to_one_map(((((((Mpl.Run.VecBuilder.make(17)).Push1(object_array([EfiSymbolicsLexer.T_OP_ADD.singleton,EfiSymbolicsLexer.T_PLUS.singleton]))).Push4(object_array([EfiSymbolicsLexer.T_OP_SUB.singleton,EfiSymbolicsLexer.T_MINUS.singleton]),object_array([EfiSymbolicsLexer.T_OP_NEGATE.singleton,EfiSymbolicsLexer.T_UMINUS.singleton]),object_array([EfiSymbolicsLexer.T_OP_MULT.singleton,EfiSymbolicsLexer.T_MULT.singleton]),object_array([EfiSymbolicsLexer.T_OP_DIV.singleton,EfiSymbolicsLexer.T_DIVIDE.singleton]))).Push4(object_array([EfiSymbolicsLexer.T_OP_POWER.singleton,EfiSymbolicsLexer.T_POW.singleton]),object_array([EfiSymbolicsLexer.T_MC_LT.singleton,EfiSymbolicsLexer.T_LT.singleton]),object_array([EfiSymbolicsLexer.T_MC_GT.singleton,EfiSymbolicsLexer.T_GT.singleton]),object_array([EfiSymbolicsLexer.T_MC_LTEQ.singleton,EfiSymbolicsLexer.T_LTEQ.singleton]))).Push4(object_array([EfiSymbolicsLexer.T_MC_GTEQ.singleton,EfiSymbolicsLexer.T_GTEQ.singleton]),object_array([EfiSymbolicsLexer.T_MC_NEQ.singleton,EfiSymbolicsLexer.T_NEQ.singleton]),object_array([EfiSymbolicsLexer.T_MC_EQ.singleton,EfiSymbolicsLexer.T_EQ.singleton]),object_array([EfiSymbolicsLexer.T_OP_FACTORIAL.singleton,EfiSymbolicsLexer.T_FACTORIAL.singleton]))).Push4(object_array([EfiSymbolicsLexer.T_OP_AND.singleton,EfiSymbolicsLexer.T_AND.singleton]),object_array([EfiSymbolicsLexer.T_OP_OR.singleton,EfiSymbolicsLexer.T_OR.singleton]),object_array([EfiSymbolicsLexer.T_OP_NOT.singleton,EfiSymbolicsLexer.T_NOT.singleton]),object_array([EfiSymbolicsLexer.T_OP_XOR.singleton,EfiSymbolicsLexer.T_XOR.singleton]))).AsList())
 representation ParserLiteral = EfiSymbolicsParser.Literal;
 representation LexerITok = EfiSymbolicsLexer.ITok;
 representation Scope = utl_mgd.LabeledDictionary;
 representation Writer = System.IO.TextWriter;
+eGetIndent = eDoIndent (EfiSymbolicsEmitter.values.$$4t0_8ef2cec72)
 emitNewline = eBind (eDoWriter ((EfiSymbolicsEmitter.values.write70).Call_1("\r\n"))) EfiSymbolicsEmitter.values.$$4tb_8ef07ac74
+eIndentDown = eDoIndent (EfiSymbolicsEmitter.values.$$4sv_8ef2c2c94)
+eIndentUp = eDoIndent (EfiSymbolicsEmitter.values.$$4su_8ef2b6c95)
+no_loop_ = new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("no-loop"))
+rsum_ = new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("op_rangesum"))
+matrow_ = new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("op_matrow"))
+matcol_ = new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("op_matcol"))
+subs_ = new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("subscript"))
+emitInt = EfiSymbolicsEmitter.values.$$58t_88c7a5499
+useUnicodeIdentifiers = MplPrelude.values.not(EfiSymbolicsMacros.values.bool_from_registry("AvoidUnicodeIdentifiers", null))
+str_dirac = EfiSymbolicsMap.values.unmangle_hex("hex_6D635FCE94")
+str_xin = EfiSymbolicsMap.values.unmangle_hex("hex_6D635FE28888")
+str_integers = EfiSymbolicsMap.values.unmangle_hex("hex_6D635FE284A4")
+basic_set_labels = EfiSymbolicsLabels.values.make_labels(new Mpl.Run.Cons(EfiSymbolicsLabels.CONSTANT.singleton, null), null)
+doublestruck_Z = new EfiSymbolicsLexer.LabeledId(str_integers, basic_set_labels)
+str_reals = EfiSymbolicsMap.values.unmangle_hex("hex_6D635FE2849D")
+doublestruck_R = new EfiSymbolicsLexer.LabeledId(str_reals, basic_set_labels)
+str_rationals = EfiSymbolicsMap.values.unmangle_hex("hex_6D635FE2849A")
+doublestruck_Q = new EfiSymbolicsLexer.LabeledId(str_rationals, basic_set_labels)
+str_complexes = EfiSymbolicsMap.values.unmangle_hex("hex_6D635FE28482")
+doublestruck_C = new EfiSymbolicsLexer.LabeledId(str_complexes, basic_set_labels)
 eSpace = emitString " "
+ePopScope = eBind (eDoScopes(EfiSymbolicsEmitter.values.tail117)) EfiSymbolicsEmitter.values.$$4t9_8ef062c118
+useMath50 = EfiSymbolicsMacros.values.bool_from_registry("UseMath50", null)
+eGetSchema = case useMath50 of null -> eDoSchema(EfiSymbolicsEmitter.values.$$4t2_8ef2e6c123) | _ -> eDoSchema(EfiSymbolicsEmitter.values.$$4t1_8ef2dac122)
+id_hold = new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("hold"))
 field $$4st_8ef2aac0
 static $$4st_8ef2aac0 : System.Delegate = delegate $$4st_8ef2aac
 field $$4ss_8ef29ec1
@@ -363,12 +388,16 @@ field $$4v0_8f47fac26
 static $$4v0_8f47fac26 : System.Delegate = delegate $$4v0_8f47fac
 field $$4uv_8f47eec27
 static $$4uv_8f47eec27 : System.Delegate = delegate $$4uv_8f47eec
-field $$4us_8f47cac154
-static $$4us_8f47cac154 : System.Delegate = delegate $$4us_8f47cac
-field $$4ur_8f47bec155
-static $$4ur_8f47bec155 : System.Delegate = delegate $$4ur_8f47bec
 field _preemit28
 static _preemit28 : Mpl.Object = delegate _preemit
+field $$4v5_8f4448429
+static $$4v5_8f4448429 : System.Delegate = delegate $$4v5_8f44484
+field $$4v4_8f443c430
+static $$4v4_8f443c430 : System.Delegate = delegate $$4v4_8f443c4
+field $$4v3_8f442a431
+static $$4v3_8f442a431 : System.Delegate = delegate $$4v3_8f442a4
+field $$4v2_8f441e432
+static $$4v2_8f441e432 : System.Delegate = delegate $$4v2_8f441e4
 field _preemit_t54
 static _preemit_t54 : Mpl.Object = delegate EfiSymbolicsEmitter.values._preemit_t
 field $$5bt_8dfbec455
@@ -389,14 +418,6 @@ field $$4vb_8f44ba440
 static $$4vb_8f44ba440 : System.Delegate = delegate $$4vb_8f44ba4
 field $$4u8_8ef863c106
 static $$4u8_8ef863c106 : System.Delegate = delegate $$4u8_8ef863c
-field $$4v5_8f4448429
-static $$4v5_8f4448429 : System.Delegate = delegate $$4v5_8f44484
-field $$4v4_8f443c430
-static $$4v4_8f443c430 : System.Delegate = delegate $$4v4_8f443c4
-field $$4v3_8f442a431
-static $$4v3_8f442a431 : System.Delegate = delegate $$4v3_8f442a4
-field $$4v2_8f441e432
-static $$4v2_8f441e432 : System.Delegate = delegate $$4v2_8f441e4
 field $$4td_8ef098c75
 static $$4td_8ef098c75 : System.Delegate = delegate $$4td_8ef098c
 field $$4te_8ef0a4c69
@@ -465,10 +486,16 @@ field $$4un_8f477fc114
 static $$4un_8f477fc114 : System.Delegate = delegate $$4un_8f477fc
 field $$4uk_8f475bc115
 static $$4uk_8f475bc115 : System.Delegate = delegate $$4uk_8f475bc
-field $$4ui_8f440ac144
-static $$4ui_8f440ac144 : System.Delegate = delegate $$4ui_8f440ac
 field $$4ug_8f46524142
 static $$4ug_8f46524142 : System.Delegate = delegate $$4ug_8f46524
+field $$4uh_8f46704143
+static $$4uh_8f46704143 : System.Delegate = delegate $$4uh_8f46704
+field $$4ui_8f440ac144
+static $$4ui_8f440ac144 : System.Delegate = delegate $$4ui_8f440ac
+field $$4us_8f47cac154
+static $$4us_8f47cac154 : System.Delegate = delegate $$4us_8f47cac
+field $$4ur_8f47bec155
+static $$4ur_8f47bec155 : System.Delegate = delegate $$4ur_8f47bec
 field identity66
 static identity66 : Mpl.Object = delegate Mpl.Run.Primitive.identity
 field $$4t4_8ef2fec121
@@ -495,6 +522,7 @@ $$59d_88c4858 :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$59d_88c4858 function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
 $$4us_8f47cac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4ur_8f47bec :: Mpl.Object->Mpl.Object->Mpl.Object;
+$$4uh_8f46704 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $$4us_8f47cac function argument = let saved : Mpl.Object = function in tail pe_return (saved.Call_1(argument))
 $$4ur_8f47bec function value = let saved : Mpl.Object = function in tail pe_bind value (Mpl.Run.Function.closure $$4us_8f47cac154 saved 2)
 $$537_88e15a0 :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
@@ -607,7 +635,7 @@ $$4uv_8f47eec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4uv_8f47eec values rest = let saved_rest : Mpl.Object = rest in tail pe_bind (pe_seq values) (Mpl.Run.Function.closure $$4v0_8f47fac26 saved_rest 2)
 $$4v0_8f47fac :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4v0_8f47fac value rest = tail pe_return (new Mpl.Run.Cons(value, rest))
--- [MirrorBlocked] Release MethodAudit still diverges for this nested match: Mathcad's shared path prepares the $$4v4 closure and recursively calls _preemit before the common pe_bind tail call, while current compiler lowering emits the pe_bind join at method entry. The case target count matches (688); the source-level match and shared-tail variants tried do not reproduce this setup/closure factoring. The module .cctor also awaits $not_Null_or_hidden_8f028b834, and Update remains unfinished.
+-- [MirrorBlocked] Release MethodAudit still diverges for this nested match: Mathcad's shared path prepares the $$4v4 closure and recursively calls _preemit before the common pe_bind tail call, while current compiler lowering emits the pe_bind join at method entry. The case target count matches (688); the source-level match and shared-tail variants tried do not reproduce this setup/closure factoring. The module .cctor also awaits the helper closure produced by Mathcad's lowering.
 _preemit format expression = case expression of
     EfiSymbolicsParser.Literal literal -> case literal.Field1 of
         EfiSymbolicsLexer.T_UMINUS -> tail preemitXApp format (new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_UMINUS.singleton)) (new Mpl.Run.Cons(new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_INFINITY.singleton), null))
@@ -894,7 +922,8 @@ emitXMLBounds lower upper = let captures : Mpl.ObjectArray = object_array([lower
 emitXMLDerivPrimeMessy expression function = let variable : Mpl.Object = new EfiSymbolicsParser.Literal(new EfiSymbolicsLexer.Id("mc_x")) in let function_name = gensymFor function "mc_f" in tail emitTagged "ml:program" null (emitSequence EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(emitTagged "ml:localDefine" null (eTwo (emitLocalFunctionDefHeader function_name variable) (emitXMLDerivLeibniz expression (new EfiSymbolicsParser.SLam(new Mpl.Run.Cons(variable, null), new EfiSymbolicsParser.App(function, new Mpl.Run.Cons(variable, null)))) variable EfiSymbolicsEmitter.Deriv.singleton)), new Mpl.Run.Cons(emitExpr EfiSymbolicsLexer.XML.singleton function_name, null))))
 emitXMLDerivLeibnizDispatch expression variable value style = if EfiSymbolicsParser.values.freeOf(value, variable) != null then tail emitXMLDerivLeibnizSimple expression (fixLambda variable value) style else tail emitXMLDerivLeibnizWithInit expression variable value style
 emitXDN format function derivatives = case derivatives of null -> match_failure | Cons pair -> tail emitExpr format (EfiSymbolicsEmitter.values.$makeDerivs_89fa9a0(function, EfiSymbolicsEmitter.values.$collectOrders_89fa8e8(pair.Field1, 1, null, pair.Field2)))
-emitXMLBasicConstraint expression value = let token : Mpl.Object = if EfiSymbolicsEmitter.useUnicodeIdentifiers then EfiSymbolicsLexer.T_XIN.singleton else EfiSymbolicsLexer.T__IN.singleton in let captures : Mpl.ObjectArray = object_array([token, expression, value]) in tail eBind EfiSymbolicsEmitter.eGetSchema (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4uh_8f46704143 captures 2)
+$$4uh_8f46704 captures format = if MplPrelude.values.==(format, 40) != null then tail emitTagged "ml:apply" (new Mpl.Run.Cons(object_array(["fixity", "infix"]), null)) (emitExprSeq EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(new EfiSymbolicsParser.Literal(captures[0]), new Mpl.Run.Cons(captures[1], new Mpl.Run.Cons(captures[2], null))))) else tail emitTagged "ml:apply" null (eTwo (emitEmptyTag "ml:elementOf" null) (emitExprSeq EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(captures[1], new Mpl.Run.Cons(captures[2], null)))) )
+emitXMLBasicConstraint expression value = let token : Mpl.Object = if EfiSymbolicsEmitter.useUnicodeIdentifiers then EfiSymbolicsLexer.T_XIN.singleton else EfiSymbolicsLexer.T__IN.singleton in let captures : Mpl.ObjectArray = object_array([token, expression, value]) in tail eBind EfiSymbolicsEmitter.eGetSchema (Mpl.Run.Function.closure $$4uh_8f46704143 captures 2)
 emitXMLConvolveAnyTwo expression function side = let attributes = case (side == 0) of null -> new Mpl.Run.Cons(object_array(["type", ((EfiSymbolicsMacros.values.int_to_str).Call_1(side))]), null) | _ -> null in tail emitTagged "ml:apply" null (emitSequence EfiSymbolicsLexer.XML.singleton (new Mpl.Run.Cons(emitEmptyTag("ml:convolve", attributes), new Mpl.Run.Cons(emitExpr EfiSymbolicsLexer.XML.singleton expression, new Mpl.Run.Cons(emitExpr EfiSymbolicsLexer.XML.singleton function, null)))))
 emitPiecewiseXMLPrimeMore flag expressions = case expressions of Cons pair -> let fields : Mpl.ObjectArray = pair.Field1 in let item = if EfiSymbolicsParser.values.expr_eq(fields[0], new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_OTHERWISE.singleton)) != null then emitTaggedBreaking "ml:else" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[1]) else let tag = case flag of null -> "ml:elseif" | _ -> "ml:also" in emitTaggedBreaking tag null (eTwo (emitTagged "ml:test" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[0])) (emitTaggedBreaking "ml:then" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[1]))) in tail emit_seq (new Mpl.Run.Cons(item, new Mpl.Run.Cons(emitPiecewiseXMLPrimeMore flag pair.Field2, null))) | null -> tail eempty null
 pfunc value = let result : Mpl.Object = value in result
