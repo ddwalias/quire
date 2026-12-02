@@ -19,6 +19,7 @@
     <Project Path="src/Quire.Controls.Worksheet/Quire.Controls.Worksheet.csproj" />
     <Project Path="src/Quire.Controls/Quire.Controls.csproj" />
     <Project Path="src/Quire.Core/Quire.Core.csproj" />
+    <Project Path="src/Quire.Efiutl/Quire.Efiutl.csproj" />
     <Project Path="src/Quire.EngNotebook.Automation/Quire.EngNotebook.Automation.csproj" />
     <Project Path="src/Quire.EngNotebookPlus.Automation/Quire.EngNotebookPlus.Automation.csproj" />
     <Project Path="src/Quire.Engine.Misc/Quire.Engine.Misc.csproj" />
