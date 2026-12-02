@@ -62,6 +62,7 @@ class btkFLock {
 public:
     explicit operator bool() const;
 private:
+    static BtkErrorT MapRC(unsigned long);
     void* handle;
 };
 
@@ -78,6 +79,8 @@ public:
     explicit operator bool() const;
     operator void*() const;
 private:
+    static BtkErrorT MapRC(unsigned long);
+    static BtkErrorT MapRC();
     void* handle;
 };
 
@@ -86,6 +89,8 @@ public:
     explicit operator bool() const;
     operator void*() const;
 private:
+    static BtkErrorT MapRC(unsigned long);
+    static BtkErrorT MapRC();
     void* handle;
 };
 
@@ -115,6 +120,8 @@ public:
     explicit operator bool() const;
     operator void*() const;
 private:
+    static BtkErrorT MapRC(unsigned long);
+    static BtkErrorT MapRC();
     void* handle;
 };
 
@@ -1371,6 +1378,13 @@ BtkErrorT btkMemMapping::InvalidateRegion(void* base, unsigned __int64 length) {
 bool btkMemMapping::operator==(btkMemMapping const&) const { return false; }
 
 btkFLock::operator bool() const { return handle != nullptr; }
+BtkErrorT btkFLock::MapRC(unsigned long) { return static_cast<BtkErrorT>(1); }
+BtkErrorT btkMutex::MapRC(unsigned long) { return static_cast<BtkErrorT>(1); }
+BtkErrorT btkMutex::MapRC() { return static_cast<BtkErrorT>(1); }
+BtkErrorT btkSemaphore::MapRC(unsigned long) { return static_cast<BtkErrorT>(1); }
+BtkErrorT btkSemaphore::MapRC() { return static_cast<BtkErrorT>(1); }
+BtkErrorT btkThrEvent::MapRC(unsigned long) { return static_cast<BtkErrorT>(1); }
+BtkErrorT btkThrEvent::MapRC() { return static_cast<BtkErrorT>(1); }
 btkFile::operator bool() const { return handle != nullptr; }
 btkMemMapping::operator bool() const { return handle != nullptr; }
 btkMutex::operator bool() const { return handle != nullptr; }
