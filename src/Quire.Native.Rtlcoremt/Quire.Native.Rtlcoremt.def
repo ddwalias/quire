@@ -82,6 +82,7 @@ EXPORTS
     ?SetInsideEvDispatch@btkThrEnv@@QEAAXXZ @295
     ?SetInsideEvPump@btkThrEnv@@QEAAXXZ @296
     ?SetInsideNREvCtx@btkThrEnv@@QEAAXXZ @297
+    ?SetNonEmpty@btkMPSCQueueBase@@EEAAHPEAUNode@1@AEA_N@Z @298
     ?SetThrTsdHooked@btkThrCtx@@QEAAXXZ @300
     ?SetTjpBound@btkThrCtx@@QEAAXXZ @301
     ?SetTjpWokeUp@btkThrCtx@@QEAAXXZ @302

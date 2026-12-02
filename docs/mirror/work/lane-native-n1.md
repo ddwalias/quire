@@ -10,7 +10,7 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 537 | 494 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 538 | 493 |
 | `Quire.Native.Utfstrmt` | 117 | 11 | 106 |
 
 ## MASM (approved by coordinator)
@@ -19,7 +19,7 @@
 
 ## Implemented (exact)
 
-`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); all mirrored atomic operations, including the six exact `And`/`Or`/`Xor` return-value forms; memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy/move assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor and copy/move assignment, `btkMPMCQueue::NodeT` copy/move assignment, `btkMPSCQueueBase` copy-assignment, `btkMPSCQueueImpl` copy/move assignment, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; `btkTlsKey::GetKey`; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
+`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); all mirrored atomic operations, including the six exact `And`/`Or`/`Xor` return-value forms; memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy/move assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor and copy/move assignment, `btkMPMCQueue::NodeT` copy/move assignment, `btkMPSCQueueBase` copy-assignment and `SetNonEmpty` dispatch, `btkMPSCQueueImpl` copy/move assignment, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; `btkTlsKey::GetKey`; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
 
 `utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four), and `btk_u32spcpy` (volatile source load preserves the required SIB encoding).
 
@@ -114,6 +114,7 @@
 - Tried `btkThrMtx_TryLock` with the original `+0x18` virtual slot and `TryEnterCriticalSection` path. The candidate was 58 vs 73 bytes; changing the virtual result from `bool` to `int` changed the call from a tail jump to a call but did not close the gap. `native_permute.py` completed 155 attempts (77 failed to build) without a byte match. Removed the candidate and its export.
 - Implemented `btkTlsKey::GetKey` by checking the low state bits, returning the inline key when bit 4 is set, and otherwise loading the key from the holder at +8. The first mismatch was the branch direction at +0xa; moving the valid-state case ahead of the `-1` return produced an exact match. The candidate gate passes with 1,126 checked; counts are `rtlcoremt` 537/1,031 and `utfstrmt` 11/117.
 - Tried `btkTlsKey::GetValue` with the matching state/holder layout. The closest source uses `FlsGetValue` and is 37 vs 36 bytes; `native_permute.py` searched 305 variants (197 failed to build), then 238 variants with no improvement. The remaining mismatch schedules `test al,4` before the original `mov ecx,edx`. `btkTlsKey::SetValue` was 51 vs 75 bytes; 152 combined source permutations found no match. Removed both candidates.
+- Implemented the short `btkMPSCQueueBase::SetNonEmpty` virtual dispatcher by forwarding through a two-slot interface; Release emits the original `mov rax,[rcx]; jmp [rax+8]`. The strict native gate passes with 1,127 checked and exact counts are `rtlcoremt` 538/1,031 and `utfstrmt` 11/117.
 
 ## Requests for the maintainer
 

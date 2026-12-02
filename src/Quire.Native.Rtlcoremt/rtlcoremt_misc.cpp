@@ -23,6 +23,11 @@ public:
 
 struct btkSysAllocatorBase;
 
+struct BtkMpscSetNonEmptyDispatch {
+    virtual void Reserved();
+    virtual int SetNonEmpty(void* node, bool& flag);
+};
+
 extern "C" btkLibCtx* current_lib_ctx = nullptr;
 
 class btkMPSCQueueBase {
@@ -35,6 +40,7 @@ protected:
     virtual int OnNonEmpty(Node* node);
 
 private:
+    virtual int SetNonEmpty(Node* node, bool& flag);
     virtual void ResetNonEmpty();
     virtual void SetAlmostEmpty();
     virtual bool SetEmpty();
@@ -111,6 +117,11 @@ int btkMPSCQueueBase::OnNonEmpty(Node* node)
 {
     (void)node;
     return -1;
+}
+
+int btkMPSCQueueBase::SetNonEmpty(Node* node, bool& flag)
+{
+    return reinterpret_cast<BtkMpscSetNonEmptyDispatch*>(this)->SetNonEmpty(node, flag);
 }
 
 void btkMPSCQueueBase::ResetNonEmpty()
