@@ -1,4 +1,7 @@
 EXPORTS
+    ?GetId@btkDNSHeader@@QEBAIXZ @4006
+    ?SetId@btkDNSHeader@@QEAAXI@Z @5547
+    ?SetPortN@btkNetAddress@@QEAAXH@Z @5601
     ?GetLength@btkRegistryData@@QEAAHXZ @4052
     ?GetError@btkObject@@QEBAHXZ @3945
     ?IsError@btkObject@@QEBA_NXZ @4503

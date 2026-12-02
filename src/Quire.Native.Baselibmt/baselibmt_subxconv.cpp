@@ -291,9 +291,19 @@ private:
 class btkNetAddress {
 public:
     int GetPortN() const;
+    void SetPortN(int);
 private:
     char reserved[8];
     int port;
+};
+
+class btkDNSHeader {
+public:
+    unsigned int GetId() const;
+    void SetId(unsigned int);
+private:
+    unsigned short id;
+    unsigned short flags;
 };
 
 class btkStreamBufferSize {
@@ -990,6 +1000,9 @@ char const* btkLogger::GetFullId() const { return fullId; }
 void* btkIPipeStream::GetIHandle() { return handle; }
 int btkcStream::GetPeerPort() { return port; }
 int btkNetAddress::GetPortN() const { return port; }
+void btkNetAddress::SetPortN(int value) { port = value; }
+unsigned int btkDNSHeader::GetId() const { return id; }
+void btkDNSHeader::SetId(unsigned int value) { id = static_cast<unsigned short>(value); }
 int btkStreamBufferSize::GetBufferSize() { return size; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
 void* btkRegistryData::GetBuffer() { return buffer; }
