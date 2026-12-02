@@ -22,6 +22,15 @@ enum ResponseCheckType {};
 
 class btkOStream;
 
+class btkOStream {
+public:
+    std::basic_streambuf<char>* GetOStreamBuf();
+private:
+    virtual ~btkOStream();
+    char reserved[8];
+    std::basic_streambuf<char>* outputBuffer;
+};
+
 class btkObject {
 public:
     virtual btkObject* Clone() const;
@@ -696,6 +705,21 @@ private:
     thrThreadCallback onTerminate;
     char reserved1[8];
     void* data;
+    char reserved2[64];
+    void* userExecute;
+};
+
+struct thrCondition {
+    char reserved[0x28];
+    __int64 userCheckOrChange;
+};
+
+class btkOPipeStream {
+protected:
+    virtual void* GetOHandle();
+private:
+    char reserved[0x28];
+    void* outputHandle;
 };
 
 class btkIPipeStream {
@@ -1681,6 +1705,11 @@ bool btkMTSession::IsFinished() { return finished; }
 bool btkImplLogStream::MuteLoggersAreSuppressed() const { return muted; }
 int btkIMPStreamBuf::overflow(int) { return -1; }
 int print_stack_to_file(char*, int) { return -1; }
+extern "C" __int64 thrCondition_GetUserCheckOrChange(thrCondition const* condition) { return condition->userCheckOrChange; }
+extern "C" void* thrThread_GetData(thrThread* thread) { return thread->GetData(); }
+extern "C" void* thrThread_GetUserExecute(thrThread* thread) { return *reinterpret_cast<void**>(reinterpret_cast<char*>(thread) + 0x78); }
+std::basic_streambuf<char>* btkOStream::GetOStreamBuf() { return outputBuffer; }
+void* btkOPipeStream::GetOHandle() { return outputHandle; }
 unsigned __int64 btkByteSerializer::SzByte(signed char) { return 1; }
 unsigned __int64 btkByteSerializer::SzChar(char) { return 1; }
 unsigned __int64 btkByteSerializer::SzDouble(double) { return 8; }

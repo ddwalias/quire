@@ -1,4 +1,9 @@
 EXPORTS
+    ?GetOHandle@btkOPipeStream@@MEAAPEAXXZ @4115
+    ?GetOStreamBuf@btkOStream@@QEAAPEAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@XZ @4120
+    thrCondition_GetUserCheckOrChange @7421
+    thrThread_GetData @7486
+    thrThread_GetUserExecute @7489
     ?Create@WinRegPvtStorageImpl@@UEAA?AW4BtkErrorT@@PEB_W_N@Z @3376
     ?FileInfo_GetModTime@@YA_JAEBU_stat64@@@Z @3670
     ?FileInfo_GetSize@@YA_JAEBU_stat64@@@Z @3671
