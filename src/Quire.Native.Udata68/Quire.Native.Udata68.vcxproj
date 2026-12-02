@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F1DE1A75-E47D-4760-8B3E-BD95755B8F38}</ProjectGuid>
+    <RootNamespace>Quire.Native.Udata68</RootNamespace>
+    <ProjectName>Quire.Native.Udata68</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\bin\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\udata68\</IntDir>
+    <TargetName>udata68</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <NoEntryPoint>true</NoEntryPoint>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>Quire.Native.Udata68.def</ModuleDefinitionFile>
+      <AdditionalDependencies>$(IntDir)icudt68l.obj;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImportLibrary>$(OutDir)udata68.lib</ImportLibrary>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="udata_anchor.cpp" />
+    <None Include="Quire.Native.Udata68.def" />
+    <None Include="make_udata_obj.py" />
+  </ItemGroup>
+  <Target Name="ExtractIcuSource" BeforeTargets="PrepareForBuild">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)..\..\tools\native\extract_third_party.py&quot; ICU" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." />
+  </Target>
+  <Target Name="MakeIcuDataObject" BeforeTargets="Link" DependsOnTargets="ExtractIcuSource">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)make_udata_obj.py&quot; &quot;$(MSBuildThisFileDirectory)..\..\.mirror-cache\third-party\icu-68.2\icu\source\data\in\icudt68l.dat&quot; &quot;$(IntDir)icudt68l.obj&quot;" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

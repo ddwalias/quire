@@ -1,0 +1,3 @@
+LIBRARY udata68.dll
+EXPORTS
+    icudt68_dat @1 DATA
