@@ -670,6 +670,7 @@ $$4t4_8ef2fec :: Mpl.Object->Mpl.Object->Mpl.Object;
 $$4t4_8ef2fec captures value = tail emit_seq captures
 emit_seq list = case list of null -> tail eempty null | Cons pair -> let rest = pair.Field2 in tail eBind pair.Field1 (Mpl.Run.Function.closure $$4t4_8ef2fec121 rest 2)
 apptok format token arguments = new App(new Literal(omaptok format token), arguments)
+t_parens format expression = let saved : Mpl.Object = format in tail pe_bind (_preemit_t format expression) (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$5dd_8e059a060 saved 2)
 uminus format expression = tail apptok format EfiSymbolicsLexer.T_UMINUS.singleton (new Cons(expression, null))
 div format left right = tail apptok format EfiSymbolicsLexer.T_DIVIDE.singleton (new Cons(left, new Cons(right, null)))
 mult format left right = tail apptok format EfiSymbolicsLexer.T_MULT.singleton (new Cons(left, new Cons(right, null)))
@@ -742,7 +743,9 @@ $transform_89c7e6c :: Mpl.ObjectArray->Mpl.Object->Mpl.Object;
 $transform_89c7e6c captures value = tail expand_lab captures[0] captures[1] value
 emitXMLNum emitter expression = case expression of EfiSymbolicsParser.Literal literal -> tail_direct emitXMLNumToken emitter literal.Field1 | EfiSymbolicsParser.Parens inner -> (case inner of EfiSymbolicsParser.App(head, arguments) -> (case head of EfiSymbolicsParser.Literal operator -> (case operator.Field1 of EfiSymbolicsLexer.T_UMINUS _ -> (case arguments of null -> match_failure | Cons argument -> (case argument.Field2 of null -> (case argument.Field1 of EfiSymbolicsParser.Literal number -> tail_direct emitXMLNumToken emitter (EfiSymbolicsParser.values.negToken(number.Field1)) | _ -> match_failure) | _ -> match_failure)) | _ -> match_failure) | _ -> match_failure) | EfiSymbolicsParser.Literal literal -> tail_direct emitXMLNumToken emitter literal.Field1 | _ -> match_failure) | _ -> match_failure
 emitPiecewiseXMLPrimeElse expressions = tail emitPiecewiseXMLPrimeMore null expressions
+-- [MirrorBlocked] emitPiecewiseXMLClassic maps with emitIfThen130, whose original field is cast to Mpl.Run.Function; imported partial method groups are not synthesized by the compiler.
 emitPiecewiseXMLPrime expressions = case expressions of Cons pair -> let fields : Mpl.ObjectArray = pair.Field1 in tail emitTagged "ml:program" null (emitTagged "ml:if" null (eThree (emitTagged "ml:test" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[0])) (emitTaggedBreaking "ml:then" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[1])) (emitPiecewiseXMLPrimeElse pair.Field2))) | null -> tail AppException.Raise "symbolics: XML emission error"
+emitXMLPiecewise pieces = let saved : Mpl.Object = pieces in tail eBind EfiSymbolicsEmitter.eGetSchema (Mpl.Run.Function.closure EfiSymbolicsEmitter.values.$$4ui_8f440ac144 saved 2)
 emitPiecewiseXMLPrimeMore flag expressions = case expressions of Cons pair -> let fields : Mpl.ObjectArray = pair.Field1 in let item = if EfiSymbolicsParser.values.expr_eq(fields[0], new EfiSymbolicsParser.Literal(EfiSymbolicsLexer.T_OTHERWISE.singleton)) != null then emitTaggedBreaking "ml:else" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[1]) else let tag = case flag of null -> "ml:elseif" | _ -> "ml:also" in emitTaggedBreaking tag null (eTwo (emitTagged "ml:test" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[0])) (emitTaggedBreaking "ml:then" null (emitExpr EfiSymbolicsLexer.XML.singleton fields[1]))) in tail emit_seq (new Mpl.Run.Cons(item, new Mpl.Run.Cons(emitPiecewiseXMLPrimeMore flag pair.Field2, null))) | null -> tail eempty null
 pfunc value = let result : Mpl.Object = value in result
 emitPiecewiseXMLPrimeAlso expressions = tail emitPiecewiseXMLPrimeMore Mpl.Run.True.singleton expressions
@@ -771,6 +774,7 @@ $$4ta_8ef06ec :: Mpl.Object->Mpl.Object;
 $$4ta_8ef06ec ignored = tail eempty null
 $$4tb_8ef07ac :: Mpl.Object->Mpl.Object;
 $$4tb_8ef07ac ignored = tail eBind EfiSymbolicsEmitter.values.eGetIndent EfiSymbolicsEmitter.values.$$4tc_8ef086c73
+-- [MirrorBlocked] $$4tc_8ef086c needs a space character literal and exact ldc.i4.s 32; the Mpl parser has no character literal and ILGeneratorStore lacks the short operand overload.
 make_string_writer capacity = let size : Mpl.I4 = capacity as Mpl.I4 in if size then new Just(new System.IO.StringWriter(new System.Text.StringBuilder(0))) else null
 emitAndGetState schema capacity emitter = tail emit emitter (new EmitterState(null, null, make_string_writer capacity, 0, 0, schema, null))
 emitAsXMLIdUnlabeled text = tail emitTaggedInl "ml:id" null (emitString text)
