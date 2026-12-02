@@ -161,6 +161,9 @@ public:
     btkTimeval& operator=(long);
     struct timeval* operator&();
     const struct timeval* operator&() const;
+    friend bool operator==(const btkTimeval&, const btkTimeval&);
+    friend bool operator==(const btkTimeval&, int);
+    friend bool operator==(int, const btkTimeval&);
 private:
     long usecs() const;
     long seconds;
@@ -1783,6 +1786,15 @@ bool btkTimeval::IsInfinite() const { return seconds == 0x7fffffff; }
 long btkTimeval::mksec() const { return seconds * 1000000 + reserved; }
 long btkTimeval::usecs() const { return seconds * 1000000 + reserved; }
 long btkTimeval::nsec() const { return (seconds * 1000000 + reserved) * 1000; }
+bool operator==(const btkTimeval& left, const btkTimeval& right) {
+    return left.seconds == right.seconds && left.reserved == right.reserved;
+}
+bool operator==(const btkTimeval& left, int right) {
+    return left.seconds == right && left.reserved == 0;
+}
+bool operator==(int left, const btkTimeval& right) {
+    return right.seconds == left && right.reserved == 0;
+}
 
 extern "C" int btkcIStreamGetPort(void* stream) {
     return *reinterpret_cast<int*>(static_cast<char*>(stream) + 8);
