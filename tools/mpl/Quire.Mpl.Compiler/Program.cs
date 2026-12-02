@@ -3658,6 +3658,19 @@ static void EmitValue(MplExpr expression,
             il.MarkLabel(end);
             return;
         }
+        case MplCaseNull pattern:
+        {
+            var whenNull = il.DefineLabel();
+            var end = il.DefineLabel();
+            EmitValue(pattern.Value, il, locals, arguments, methods, typeAliases, install);
+            il.Emit(OpCodes.Brfalse, whenNull);
+            EmitValue(pattern.WhenOther, il, locals, arguments, methods, typeAliases, install);
+            il.Emit(OpCodes.Br, end);
+            il.MarkLabel(whenNull);
+            EmitValue(pattern.WhenNull, il, locals, arguments, methods, typeAliases, install);
+            il.MarkLabel(end);
+            return;
+        }
         case MplTryCatch guarded:
         {
             var result = il.DeclareLocal(typeof(object));
