@@ -155,6 +155,7 @@ public:
     long sec() const;
     bool IsInfinite() const;
     long mksec() const;
+    long msec() const;
     long nsec() const;
     btkTimeval& operator=(const btkTimeval&);
     btkTimeval& operator=(int);
@@ -1785,6 +1786,7 @@ unsigned __int64 BlobImplT::Size() const { return size; }
 long btkTimeval::sec() const { return seconds; }
 bool btkTimeval::IsInfinite() const { return seconds == 0x7fffffff; }
 long btkTimeval::mksec() const { return seconds * 1000000 + reserved; }
+long btkTimeval::msec() const { return seconds * 1000 + reserved / 1000; }
 long btkTimeval::usecs() const { return seconds * 1000000 + reserved; }
 long btkTimeval::nsec() const { return (seconds * 1000000 + reserved) * 1000; }
 bool operator==(const btkTimeval& left, const btkTimeval& right) {
