@@ -1,5 +1,14 @@
 # Current project decisions
 
+## D40: libraries PTC builds from source are built from source by Quire (2026-12-02)
+
+The user ruled that where PTC has a library's source and builds it itself, Quire does the same. PTC's own PDB paths decide
+it (`docs/mirror/original-build-paths.md`): the OpenSSL, Xerces-C++, ICU, libpng, LibTIFF, zlib-ng, IJG libjpeg and giflib
+DLLs and PTC's ClearScript are compiled in PTC's build trees, so each becomes a Quire project that builds the same
+upstream version from source and produces the DLL under PTC's file name. This narrows D39: D39's exact versions stand, but
+those libraries are built, not just referenced. Vendor-built binaries (ChartDirector, Intel oneMKL, the Visual C++ runtime, the
+.NET hosts and the NuGet packages) are used as shipped. `third_party/native-dependencies.md` lists both groups.
+
 ## D39: the open-source libraries in the native chain are dependencies, not mirrored (2026-12-02)
 
 The user decided that OpenSSL, Xerces-C++, ICU, libpng, LibTIFF, zlib-ng, the IJG libjpeg and giflib, which Mathcad's native
