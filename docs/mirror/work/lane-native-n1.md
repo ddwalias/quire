@@ -10,7 +10,7 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 214 | 817 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 414 | 617 |
 | `Quire.Native.Utfstrmt` | 117 | 5 | 112 |
 
 ## MASM (approved by coordinator)
@@ -19,20 +19,20 @@
 
 ## Implemented (exact)
 
-`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); atomics (`btkAo*` except And/Or/Xor); memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy-assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; debug stubs; 56 constant-slot thunks (MASM); `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
+`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); atomics (`btkAo*` except And/Or/Xor); memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy-assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; debug stubs; 56 constant-slot thunks (MASM); 200 memory jump thunks (memory lane, batches 1 and 2); `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
 
 `utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`.
 
 ## Parked (not in the `.def`, reason recorded)
 
-- `rtlcoremt`, 260 thunks whose slot holds an image pointer: 254 are wrappers that call `B3B0` (memory subsystem hook using the 24700 lock, 69E0 and 42B90), and the rest call `1BBA0` (alloc_memmgr) or `1C40` (btkAlloc). Blocked on the memory-subsystem lane (coordinator decision (b)).
+- `rtlcoremt`, 116 assigned memory exports remain on the memory-subsystem lane, including thunks whose slot holds an image pointer and wrappers into `B3B0`/`24700`/`69E0`/`42B90`; do not touch that lane's files. See [memory checkpoint](lane-native-rtl-memory-20261202.md).
 - `rtlcoremt` `btkStrAlloc` -> `1CF20` (`jmp [5E420]`) -> slot `5E420` -> `1B930`, a self-referential wrapper that calls `B3B0`. Blocked on the memory subsystem. `btkStrReAlloc`, `btkStrFree` and `btkStrCopy` are in the same group.
 - `rtlcoremt` `btkAo*And/Or/Xor` 32 and 64 (6): the CAS-retry loop was not reproduced after six source shapes.
 - `rtlcoremt` `btkThrCtx::Retain`: the original extent holds 16 bytes of `int3` after a 5-byte body. Dropped.
 - `rtlcoremt` `btkCondVariable`/`btkSRWLock`/`btkThrMutex`/`btkTlsKey` `IsInitialized` (5): the original is 9 bytes; the candidate is 7 bytes, and a bitfield variant also failed.
 - `rtlcoremt` string-constant getters (`btkGetEnvLibPathName[W]`, `btkGetExeExt[W]`, `btkGetLibExt[W]`, `btkGetLibPrefix[W]`, `btkGetProMachine[W]`, `btkGetEnvPathName[W]`, `btkStdMemAPI`, `btkSysMemAPI`): they return addresses of string and table data, which needs data entries.
 - `rtlcoremt` `btkRefCountable::Retain` and `btkLibCtx::Retain`: `add` plus `jmp` into internal code. Likely parked.
-- `utfstrmt`: `btk_u32scpy` (47 bytes against 35), `btk_u32scmp`, `btk_u32mcmp`, `btk_u32spcpy`, `btk_u32schr` (index-based loops; not reproduced after two shapes each). `btk_u32sclen`, `btk_u32mset`, `btk_u32sncmp` and the `btkStrUtf*` conversion family are not started. The conversion family needs the `btkStr*` allocator, which is parked above.
+- `utfstrmt`: `btk_u32scpy` (47 bytes against 35), `btk_u32scmp`, `btk_u32mcmp`, `btk_u32spcpy`, `btk_u32schr` (index-based loops; not reproduced after two shapes each). `btk_u32sclen`, `btk_u32mset` and the `btkStrUtf*` conversion family are not started. The conversion family needs the `btkStr*` allocator, which is parked above.
 
 ## Not done
 
@@ -49,8 +49,8 @@
 
 - Owner: Lane N1 worker (Orca task `task_802f784f0ecf`).
 - Branch: `feature/codex-native-n1`.
-- Members: `Quire.Native.Utfstrmt` project dependency; attempted `btk_u32schr`, `btk_u32scmp`, `btk_u32sncmp`, and `btkAllowSegDataAccess`, then removed the candidates because their Release extents did not match. `schr` was 36 vs 35 bytes; `scmp` was 40 vs 39 after 160 rewrite attempts; `sncmp` shapes were 47/55 vs 48; `AllowSegDataAccess`'s first 68 body bytes match, but the original extent is 92 bytes and contains an additional 24-byte compiler funclet. No new export is exact in this batch.
-- Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed before the trial candidates, 293 checked. Exact counts remain `rtlcoremt` 214/1,031 and `utfstrmt` 5/117.
+- Members: `Quire.Native.Utfstrmt` project dependency; attempted `btk_u32schr`, `btk_u32scmp`, `btk_u32sncmp`, and `btkAllowSegDataAccess`, then removed the candidates because their Release extents did not match. `schr` was 36 vs 35 bytes; `scmp` was 40 vs 39 after 160 rewrite attempts; `sncmp` remained 47 vs 48 after 310 rewrite attempts (other tried shapes were 55 vs 48); `AllowSegDataAccess`'s first 68 body bytes match, but the original extent is 92 bytes and contains an additional 24-byte compiler funclet. No new export is exact in this batch.
+- Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt --project Quire.Native.Utfstrmt` passed before the trial candidates, 893 checked after both memory lane batches. Exact counts at current main are `rtlcoremt` 414/1,031 (includes memory lane batches 1 and 2) and `utfstrmt` 5/117; this continuation added no exact export.
 - Remaining mismatches: `btk_u32schr`, `btk_u32scmp`, `btk_u32sncmp`, and `btkAllowSegDataAccess` are parked for another source shape or funclet approach; the existing parked families and memory-subsystem ownership above remain.
 
 ## Requests for the maintainer
