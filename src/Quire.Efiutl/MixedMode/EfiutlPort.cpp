@@ -305,6 +305,8 @@ namespace Quire::Efi
 {
     [Quire::Mirror::MirrorOfAttribute("Efi.delegate_dbl_to_obj, efiutl")]
     public delegate System::Object^ delegate_dbl_to_obj(double x);
+    [Quire::Mirror::MirrorOfAttribute("Efi.delegate_dbl_to_dbl, efiutl")]
+    public delegate double delegate_dbl_to_dbl(double x);
 
     [Quire::Mirror::MirrorOfAttribute("Efi.Fdelegate, efiutl")]
     public ref class Fdelegate
@@ -327,6 +329,16 @@ namespace Quire::Efi
             throw Quire::Mirror::MirrorStub::NotImplemented();
         }
 
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        double invoke_dbl_to_dbl(double v) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        double invoke_dbl_to_dbl_pure(double v) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        double invoke_dbl_to_dbl_img(double v) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+
     public:
         static delegate_dbl_to_obj^ dbl_to_obj(Quire::Mpl::Run::Function^ f, Quire::Mcd::Dim^ d)
         {
@@ -338,6 +350,42 @@ namespace Quire::Efi
         {
             Fdelegate^ instance = gcnew Fdelegate(f, nullptr);
             return gcnew delegate_dbl_to_obj(instance, &Fdelegate::invoke_dbl_to_obj);
+        }
+
+        static delegate_dbl_to_dbl^ dbl_to_dbl_pure(Quire::Mpl::Run::Function^ f, Quire::Mcd::Dim^ d)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, d);
+            return gcnew delegate_dbl_to_dbl(instance, &Fdelegate::invoke_dbl_to_dbl_pure);
+        }
+
+        static delegate_dbl_to_dbl^ dbl_to_dbl_pure(Quire::Mpl::Run::Function^ f)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, nullptr);
+            return gcnew delegate_dbl_to_dbl(instance, &Fdelegate::invoke_dbl_to_dbl_pure);
+        }
+
+        static delegate_dbl_to_dbl^ dbl_to_dbl(Quire::Mpl::Run::Function^ f, Quire::Mcd::Dim^ d)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, d);
+            return gcnew delegate_dbl_to_dbl(instance, &Fdelegate::invoke_dbl_to_dbl);
+        }
+
+        static delegate_dbl_to_dbl^ dbl_to_dbl(Quire::Mpl::Run::Function^ f)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, nullptr);
+            return gcnew delegate_dbl_to_dbl(instance, &Fdelegate::invoke_dbl_to_dbl);
+        }
+
+        static delegate_dbl_to_dbl^ dbl_to_dbl_img(Quire::Mpl::Run::Function^ f, Quire::Mcd::Dim^ d)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, d);
+            return gcnew delegate_dbl_to_dbl(instance, &Fdelegate::invoke_dbl_to_dbl_img);
+        }
+
+        static delegate_dbl_to_dbl^ dbl_to_dbl_img(Quire::Mpl::Run::Function^ f)
+        {
+            Fdelegate^ instance = gcnew Fdelegate(f, nullptr);
+            return gcnew delegate_dbl_to_dbl(instance, &Fdelegate::invoke_dbl_to_dbl_img);
         }
     };
 }
