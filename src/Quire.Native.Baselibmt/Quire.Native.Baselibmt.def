@@ -1,4 +1,9 @@
 EXPORTS
+    ?uriIs8Bits@@YA_N_W@Z @6862
+    ?uriIsDigit@@YA_ND@Z @6865
+    ?uriIsDigit@@YA_N_W@Z @6866
+    ?uriIsEscape@@YA_ND@Z @6867
+    ?uriIsEscape@@YA_N_W@Z @6868
     ?MoveToNext@?$dsArrayIter@Utrap@@@@UEAAXXZ @4746
     ?Retain@TreeNodeT@@QEAAXXZ @5358
     ?GetSize@btkCBuf@@QEBAHXZ @4248

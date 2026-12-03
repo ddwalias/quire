@@ -2068,6 +2068,11 @@ int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
 int btkMBSFunc::isMBMode() { return 1; }
 int btkSBSFunc::clen(char const*) { return 1; }
 int uriGetEscapedSize() { return 3; }
+bool uriIs8Bits(wchar_t value) { return static_cast<unsigned short>(value) > 0x7f; }
+bool uriIsDigit(char value) { return static_cast<unsigned char>(value - '0') <= 9; }
+bool uriIsDigit(wchar_t value) { return static_cast<unsigned short>(value - L'0') <= 9; }
+bool uriIsEscape(char value) { return value == '%'; }
+bool uriIsEscape(wchar_t value) { return value == L'%'; }
 BtkErrorT WinRegPvtStorageImpl::Create(wchar_t const*, bool) { return static_cast<BtkErrorT>(0x20); }
 __int64 FileInfo_GetModTime(struct _stat64 const& info) { return info.st_mtime; }
 __int64 FileInfo_GetSize(struct _stat64 const& info) { return info.st_size; }

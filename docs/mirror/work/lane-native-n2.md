@@ -264,7 +264,8 @@ Batch 129, landed as `2b7e4f5d8`: `btkMemMapping` copy constructor and `Event_Ge
 Batch 130, landed as `bc6880980`: `btkProperties` default and copy constructors with the original `novtable` layout (2 exports). The native gate checked 752 functions with no failures or unverified targets.
 Batch 131 exploration produced no exact exports; after reverting map indexed accessors, the native gate still checked 752 functions with no failures or unverified targets.
 Batch 132, landed as `4a9c05a66`: size getters for `btkCBuf`, `btkWBuf`, `btkString`, `btkWString`, `btkWZString`, and `btkZString` (6 exports). The native gate checked 758 functions with no failures or unverified targets.
-Batch 133 prepared: `dsArrayIter<trap>::MoveToNext` and `TreeNodeT::Retain` (2 exports). The native gate checked 760 functions with no failures or unverified targets; pending lane merge.
+Batch 133, landed as `3cee9d72f`: `dsArrayIter<trap>::MoveToNext` and `TreeNodeT::Retain` (2 exports). The native gate checked 760 functions with no failures or unverified targets.
+Batch 134 prepared: narrow/wide URI `is 8-bit`, `is digit`, and `is escape` predicates (5 exports). The native gate checked 765 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
