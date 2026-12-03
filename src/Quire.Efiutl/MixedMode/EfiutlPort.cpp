@@ -302,6 +302,35 @@ namespace Efi {
     }
 
     namespace Error {
+        template<typename T>
+        struct nothing
+        {
+        };
+
+        template<template<typename> class T>
+        __declspec(noinline) bool as_bool(System::Object^ value, unsigned int param, System::String^ message,
+            T<bool>& test)
+        {
+            bool result;
+            unsigned char isInteger = false;
+            int integer;
+            if (value != nullptr)
+            {
+                isInteger = static_cast<Quire::Mcd::DimVal^>(value)->isInt(&integer);
+            }
+
+            if (isInteger)
+            {
+                result = integer != 0;
+            }
+            else
+            {
+                Throw(message, param);
+            }
+
+            return result;
+        }
+
         __declspec(noinline)
         bool is_string(System::Object^ value, System::String^% result)
         {
@@ -591,6 +620,26 @@ namespace Quire::Efi
 
             ::Efi::Throw(message, param);
             return false;
+        }
+
+        static bool as_bool(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            ::Efi::Error::nothing<bool> test;
+            return ::Efi::Error::as_bool(value, param, message, test);
+        }
+
+        static bool as_bool(System::Object^ value, unsigned int param)
+        {
+            System::String^ message = "must be integer";
+            ::Efi::Error::nothing<bool> test;
+            return ::Efi::Error::as_bool(value, param, message, test);
+        }
+
+        static bool as_bool(System::Object^ value)
+        {
+            System::String^ message = "must be integer";
+            ::Efi::Error::nothing<bool> test;
+            return ::Efi::Error::as_bool(value, static_cast<unsigned int>(-1), message, test);
         }
     };
 

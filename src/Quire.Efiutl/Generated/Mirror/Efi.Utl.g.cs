@@ -43,12 +43,6 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static bool is_bool(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static bool as_bool(object v, uint param, string msg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool as_bool(object v, uint param) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool as_bool(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static unsafe bool is_char(object v, global::Quire.Efi.Utl.predicate_char p, sbyte* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static unsafe bool is_char(object v, sbyte* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
