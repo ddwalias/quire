@@ -211,6 +211,18 @@ internal partial class WorksheetViewModel
 
     internal partial class PageBreakCommand
     {
+        private readonly Point _startLocation;
+
+        private readonly Point _newInsertionPoint;
+
+        private IWorksheetPage _createdPage;
+
+        private readonly IWorksheetPageBreak _pageBreak;
+
+        private readonly MoveItemsCommand _moveItemsBeforeNextPageBreakCommand;
+
+        private readonly MoveItemsCommand _moveItemsAfterNextPageBreakCommand;
+
         public PageBreakCommand(IWorksheetViewModel viewModel)
             : this(viewModel, viewModel.InsertionPoint)
         {

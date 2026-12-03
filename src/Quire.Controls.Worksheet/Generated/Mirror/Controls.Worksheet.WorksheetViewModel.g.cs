@@ -90,18 +90,6 @@ internal partial class WorksheetViewModel : global::Quire.Controls.Core.ViewMode
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+PageBreakCommand, Ptc.Controls.Worksheet")]
     internal partial class PageBreakCommand : global::Quire.Controls.Worksheet.WorksheetViewModel.WorksheetCommandThatAffectsPageBreaks
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Windows.Point _startLocation;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Windows.Point _newInsertionPoint;
-        [global::Quire.Mirror.MirrorStub]
-        private global::Quire.Controls.Worksheet.IWorksheetPage _createdPage;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Core.IWorksheetPageBreak _pageBreak;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsBeforeNextPageBreakCommand;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Worksheet.WorksheetViewModel.MoveItemsCommand _moveItemsAfterNextPageBreakCommand;
     }
 
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Worksheet.WorksheetViewModel+RemoveAnnotationCommand, Ptc.Controls.Worksheet")]
