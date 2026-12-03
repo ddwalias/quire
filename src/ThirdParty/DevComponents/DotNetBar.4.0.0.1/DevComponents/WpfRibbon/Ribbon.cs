@@ -24,6 +24,80 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class Ribbon
 {
     [MirrorVerified("Release IL")]
+    static Ribbon()
+    {
+        ToggleRibbonMinimize = new RoutedCommand("ToggleRibbonMinimize", typeof(Ribbon));
+        _IsLivePreviewActive = false;
+        s_ShowKeyboardCues = null;
+        SystemAddToQatMenuItem = "SystemAddToQatMenuItem";
+        SystemRemoveFromQatMenuItem = "SystemRemoveFromQatMenuItem";
+        SystemCustomizeQatMenuItem = "SystemCustomizeQatMenuItem";
+        SystemQatChangePlacementMenuItem = "SystemQatChangePlacementName";
+        SystemQatMinMaxRibbonMenuItem = "SystemQatMinMaxRibbonMenuItem";
+        SysQatCustomizeContextMenu = "SystemQatCustomizeContextMenu";
+        FrameworkElement.DefaultStyleKeyProperty.OverrideMetadata(typeof(Ribbon), new FrameworkPropertyMetadata(typeof(Ribbon)));
+        WindowBorderThicknessProperty = DependencyProperty.Register("WindowBorderThickness", typeof(Thickness), typeof(Ribbon), new FrameworkPropertyMetadata(new Thickness(3.0, 0.0, 3.0, 0.0), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsArrange, WindowBorderThicknessChanged));
+        HorizontalWindowBorderThicknessPropertyKey = DependencyProperty.RegisterReadOnly("HorizontalWindowBorderThickness", typeof(Thickness), typeof(Ribbon), new FrameworkPropertyMetadata(default(Thickness)));
+        HorizontalWindowBorderThicknessProperty = HorizontalWindowBorderThicknessPropertyKey.DependencyProperty;
+        ApplicationMenuProperty = DependencyProperty.Register("ApplicationMenu", typeof(UIElement), typeof(Ribbon), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnApplicationMenuChanged));
+        QuickAccessToolbarProperty = DependencyProperty.Register("QuickAccessToolbar", typeof(UIElement), typeof(Ribbon), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnQuickAccessToolbarChanged));
+        IsQuickAccessToolbarBelowProperty = DependencyProperty.Register("IsQuickAccessToolbarBelow", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.AffectsRender, OnIsQuickAccessToolbarBelowChanged));
+        SelectedContentPropertyKey = DependencyProperty.RegisterReadOnly("SelectedContent", typeof(object), typeof(Ribbon), new FrameworkPropertyMetadata(null));
+        SelectedContentProperty = SelectedContentPropertyKey.DependencyProperty;
+        IsRibbonMenuOpenProperty = DependencyProperty.Register("IsRibbonMenuOpen", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(false, IsRibbonMenuOpenChanged));
+        IsMinimizedProperty = DependencyProperty.Register("IsMinimized", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(false, IsMinimizedChanged));
+        AutoExpandProperty = DependencyProperty.Register("AutoExpand", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(true));
+        CanDialogCustomizeQatProperty = DependencyProperty.Register("CanDialogCustomizeQat", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(true));
+        CanChangeQatPlacementProperty = DependencyProperty.Register("CanChangeQatPlacement", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(true));
+        UseSpecKeyTipPositioningProperty = DependencyProperty.Register("UseSpecKeyTipPositioning", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(true));
+        AutoHideRibbonContentProperty = DependencyProperty.Register("AutoHideRibbonContent", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(true));
+        AutoHideTriggerSizeProperty = DependencyProperty.Register("AutoHideTriggerSize", typeof(Size), typeof(Ribbon), new FrameworkPropertyMetadata(new Size(300.0, 250.0)));
+        IsActiveProperty = DependencyProperty.Register("IsActive", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(true));
+        SystemButtonsProperty = DependencyProperty.Register("SystemButtons", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(true));
+        LicenseKeyProperty = DependencyProperty.Register("LicenseKey", typeof(string), typeof(Ribbon), new FrameworkPropertyMetadata("", OnLicenseKeyChanged));
+        SelectedContentTemplatePropertyKey = DependencyProperty.RegisterReadOnly("SelectedContentTemplate", typeof(DataTemplate), typeof(Ribbon), new FrameworkPropertyMetadata(null));
+        SelectedContentTemplateProperty = SelectedContentTemplatePropertyKey.DependencyProperty;
+        SelectedContentTemplateSelectorPropertyKey = DependencyProperty.RegisterReadOnly("SelectedContentTemplateSelector", typeof(DataTemplateSelector), typeof(Ribbon), new FrameworkPropertyMetadata(null));
+        SelectedContentTemplateSelectorProperty = SelectedContentTemplateSelectorPropertyKey.DependencyProperty;
+        ContentTemplateProperty = DependencyProperty.Register("ContentTemplate", typeof(DataTemplate), typeof(Ribbon), new FrameworkPropertyMetadata(null));
+        ContentTemplateSelectorProperty = DependencyProperty.Register("ContentTemplateSelector", typeof(DataTemplateSelector), typeof(Ribbon), new FrameworkPropertyMetadata(null));
+        ContextGroupsPropertyKey = DependencyProperty.RegisterReadOnly("ContextGroups", typeof(ContextGroupCollection), typeof(Ribbon), new FrameworkPropertyMetadata(new ContextGroupCollection()));
+        ContextGroupsProperty = ContextGroupsPropertyKey.DependencyProperty;
+        IsUsingGlassPropertyKey = DependencyProperty.RegisterReadOnly("IsUsingGlass", typeof(bool), typeof(Ribbon), new FrameworkPropertyMetadata(false));
+        IsUsingGlassProperty = IsUsingGlassPropertyKey.DependencyProperty;
+        KeyTipProperty = DependencyProperty.RegisterAttached("KeyTip", typeof(string), typeof(Ribbon), new PropertyMetadata("", KeyTipChanged));
+        IsCustomizableProperty = DependencyProperty.RegisterAttached("IsCustomizable", typeof(bool), typeof(Ribbon), new PropertyMetadata(false, IsCustomizableChanged));
+        IsCustomizableContextSetProperty = DependencyProperty.RegisterAttached("IsCustomizableContextSet", typeof(bool), typeof(Ribbon), new PropertyMetadata(false));
+        ElementRoleProperty = DependencyProperty.RegisterAttached("ElementRole", typeof(eElementRole), typeof(Ribbon), new PropertyMetadata(eElementRole.Default));
+        EventManager.RegisterClassHandler(typeof(Ribbon), RibbonTabPanel.TabsScrolledEvent, new RoutedEventHandler(OnTabsScrolled));
+        EventManager.RegisterClassHandler(typeof(Ribbon), Mouse.MouseWheelEvent, new MouseWheelEventHandler(OnMouseWheel));
+        EventManager.RegisterClassHandler(typeof(Ribbon), ButtonDropDown.PreviewClickInternalEvent, new RoutedEventHandler(OnButtonDropDownPreviewClick));
+        EventManager.RegisterClassHandler(typeof(Ribbon), Mouse.MouseDownEvent, new MouseButtonEventHandler(OnMouseButtonDown));
+        EventManager.RegisterClassHandler(typeof(Ribbon), Mouse.PreviewMouseDownEvent, new MouseButtonEventHandler(OnPreviewMouseButtonDown));
+        EventManager.RegisterClassHandler(typeof(Ribbon), Mouse.MouseUpEvent, new MouseButtonEventHandler(OnMouseButtonUp));
+        EventManager.RegisterClassHandler(typeof(Ribbon), Mouse.LostMouseCaptureEvent, new MouseEventHandler(OnLostMouseCapture));
+        EventManager.RegisterClassHandler(typeof(Ribbon), BasePopupControl.IsSelectedChangedEvent, new RoutedPropertyChangedEventHandler<bool>(OnPopupIsSelectedChanged));
+        EventManager.RegisterClassHandler(typeof(Ribbon), ButtonDropDown.CheckedEvent, new RoutedEventHandler(OnButtonDropDownCheckedClick));
+        EventManager.RegisterClassHandler(typeof(Ribbon), ButtonDropDown.UncheckedEvent, new RoutedEventHandler(OnButtonDropDownUnCheckedClick));
+        FocusManager.IsFocusScopeProperty.OverrideMetadata(typeof(Ribbon), new FrameworkPropertyMetadata(true));
+        InputMethod.IsInputMethodSuspendedProperty.OverrideMetadata(typeof(Ribbon), new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.Inherits));
+        // The original binds the virtual-key code 90 (Z) cast to Key; Key.Z has a different value.
+        CommandManager.RegisterClassInputBinding(typeof(Ribbon), new KeyBinding(ToggleRibbonMinimize, (Key)90, (ModifierKeys)2));
+        EventManager.RegisterClassHandler(typeof(Ribbon), AccessKeyManager.AccessKeyPressedEvent, new AccessKeyPressedEventHandler(OnAccessKeyPressed));
+        BeforeRemoveFromQatEvent = EventManager.RegisterRoutedEvent("BeforeRemoveFromQat", RoutingStrategy.Direct, typeof(QatOperationEventHandler), typeof(Ribbon));
+        AfterRemoveFromQatEvent = EventManager.RegisterRoutedEvent("AfterRemoveFromQat", RoutingStrategy.Direct, typeof(QatOperationEventHandler), typeof(Ribbon));
+        BeforeAddToQatEvent = EventManager.RegisterRoutedEvent("BeforeAddToQat", RoutingStrategy.Direct, typeof(QatOperationAddEventHandler), typeof(Ribbon));
+        AfterAddToQatEvent = EventManager.RegisterRoutedEvent("AfterAddToQat", RoutingStrategy.Direct, typeof(QatOperationAddEventHandler), typeof(Ribbon));
+        BeforeCustomizeQatDialogEvent = EventManager.RegisterRoutedEvent("BeforeCustomizeQatDialog", RoutingStrategy.Direct, typeof(QatDialogEventHandler), typeof(Ribbon));
+        AfterCustomizeQatDialogEvent = EventManager.RegisterRoutedEvent("AfterCustomizeQatDialog", RoutingStrategy.Direct, typeof(QatDialogEventHandler), typeof(Ribbon));
+        LivePreviewEnabledProperty = DependencyProperty.RegisterAttached("LivePreviewEnabled", typeof(bool), typeof(Ribbon), new PropertyMetadata(false));
+        LivePreviewEvent = EventManager.RegisterRoutedEvent("LivePreview", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(Ribbon));
+        UndoLivePreviewEvent = EventManager.RegisterRoutedEvent("UndoLivePreview", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(Ribbon));
+        EnterLivePreviewEvent = EventManager.RegisterRoutedEvent("EnterLivePreview", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(Ribbon));
+        ExitLivePreviewEvent = EventManager.RegisterRoutedEvent("ExitLivePreview", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(Ribbon));
+    }
+
+    [MirrorVerified("Release IL")]
     private void Popup_Opened(object sender, EventArgs e) { }
 
     [MirrorVerified("Release IL")]
