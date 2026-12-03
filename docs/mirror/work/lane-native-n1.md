@@ -130,6 +130,12 @@
 - Tried `btk_fileno`, `btk_feof`, and `btk_ferror` wrappers, but the linker showed these are already defined by the approved thunk assembly, so removed the duplicate C definitions.
 - This continuation adds five exact exports over current main (143 more than the initial 414/1,031 task count). Remaining parks and the memory-subsystem ownership above are unchanged.
 
+## Synchronization getter batch (2026-12-03)
+
+- Owner: Lane N1 worker; branch `feature/codex-native-n1`.
+- Added exact `IsInitialized` getters for `btkCondVariable`, `btkReRWLock`, `btkSRWLock`, `btkThrMutex`, and `btkTlsKey`. The byte-sized state variants read the 64-bit state word so Release emits the original `and al, 1` mask.
+- Strict two-project native gate passed with 1,162 checked. Base counts were `rtlcoremt` 557/1,031 and `utfstrmt` 11/117; candidate counts are 562/1,031 and 11/117.
+
 ## Requests for the maintainer
 
 1. `native_gate.py` has no export-set parity check. This is intentional for in-progress projects, but it needs the check before the project claims completion.

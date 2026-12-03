@@ -61,6 +61,11 @@ EXPORTS
     ?HasNREvCtx@btkThrEnv@@QEBA_NXZ @232
     ?IsEmpty@ListT@btkSPSCQueue@@QEAA_NXZ @233
     ?IsForeignThread@btkThrEnv@@QEBA_NXZ @234
+    ?IsInitialized@btkCondVariable@@QEBA_NXZ @235
+    ?IsInitialized@btkReRWLock@@QEBA_NXZ @236
+    ?IsInitialized@btkSRWLock@@QEBA_NXZ @237
+    ?IsInitialized@btkThrMutex@@QEBA_NXZ @238
+    ?IsInitialized@btkTlsKey@@QEBA_NXZ @239
     ?IsInsideEvDispatch@btkThrEnv@@QEBA_NXZ @240
     ?IsInsideEvPump@btkThrEnv@@QEBA_NXZ @241
     ?IsInsideNREvCtx@btkThrEnv@@QEBA_NXZ @242

@@ -9,6 +9,7 @@ public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
     bool DoesOwnCV() const;
+    bool IsInitialized() const;
     CONDITION_VARIABLE* GetCV() const;
 
 private:
@@ -21,6 +22,7 @@ class btkReRWLock {
 public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
+    bool IsInitialized() const;
 
 private:
     bool operator==(btkReRWLock const& other);
@@ -32,6 +34,7 @@ public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
     bool DoesOwnRWLock() const;
+    bool IsInitialized() const;
     SRWLOCK* GetRWLock() const;
 
 private:
@@ -45,6 +48,7 @@ public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
     bool DoesOwnMutex() const;
+    bool IsInitialized() const;
     CRITICAL_SECTION* GetMutex() const;
 
 private:
@@ -58,6 +62,7 @@ public:
     static void* operator new(unsigned __int64 size, void* where);
     static void operator delete(void* pointer, void* where);
     bool DoesOwnKey() const;
+    bool IsInitialized() const;
     unsigned long GetKey() const;
 
 private:
@@ -131,9 +136,36 @@ bool btkCondVariable::DoesOwnCV() const
     return (state & 0xa0) == 0xa0;
 }
 
+bool btkCondVariable::IsInitialized() const
+{
+    return (state >> 7) & 1;
+}
+
+bool btkReRWLock::IsInitialized() const
+{
+    unsigned __int64 flags = *reinterpret_cast<unsigned __int64 const*>(this);
+    return (flags >> 7) & 1;
+}
+
 bool btkTlsKey::DoesOwnKey() const
 {
     return (state & 0xa0) == 0xa0;
+}
+
+bool btkSRWLock::IsInitialized() const
+{
+    return (state >> 7) & 1;
+}
+
+bool btkThrMutex::IsInitialized() const
+{
+    return (state >> 7) & 1;
+}
+
+bool btkTlsKey::IsInitialized() const
+{
+    unsigned __int64 flags = *reinterpret_cast<unsigned __int64 const*>(this);
+    return (flags >> 7) & 1;
 }
 
 unsigned long btkTlsKey::GetKey() const
