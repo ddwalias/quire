@@ -1,5 +1,7 @@
 #include <vcclr.h>
 
+#pragma warning(disable: 4100)
+
 namespace Efi
 {
     __declspec(noinline) void Throw(System::String^ message, unsigned __int64 code)
@@ -59,6 +61,38 @@ namespace Quire::Mcd
             // The original call omits castclass on its DimVal receiver.
             return static_cast<DimVal^>(value)->dv(m_d);
         }
+    };
+}
+
+namespace Quire::Native::EfidiffeqImpl
+{
+    [Quire::Mirror::MirrorOfAttribute("PdeDims, efidiffeq_")]
+    ref class PdeDims
+    {
+    public:
+        Quire::Mcd::Dim^ m_xdim;
+        Quire::Mcd::Dim^ m_tdim;
+        Quire::Mcd::MatDim^ m_udim;
+        Quire::Mcd::MatDim^ m_uxdim;
+        Quire::Mcd::MatDim^ m_uxxdim;
+        Quire::Mcd::MatDim^ m_vdim;
+        int m_num_pde;
+        Quire::Mcd::MatVal^ m_boundary_cond;
+
+        [Quire::Mirror::MirrorStubAttribute]
+        PdeDims(System::Object^ left, System::Object^ right, System::Object^ start_time,
+            System::Object^ end_time, Quire::Mpl::Run::Function^ pinit_func, System::Object^ oinit_vec,
+            int num_pde, System::Object^ boundary_cond)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        Quire::Mcd::Dim^ GetXDim() { return m_xdim; }
+        Quire::Mcd::Dim^ GetTDim() { return m_tdim; }
+        Quire::Mcd::MatDim^ GetUDim() { return m_udim; }
+        Quire::Mcd::MatDim^ GetUXDim() { return m_uxdim; }
+        Quire::Mcd::MatDim^ GetUXXDim() { return m_uxxdim; }
+        Quire::Mcd::MatDim^ GetVDim() { return m_vdim; }
     };
 }
 

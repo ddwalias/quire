@@ -1,0 +1,17 @@
+namespace Quire.Native.EfidiffeqImpl;
+
+internal partial class PdeDims
+{
+    [global::Quire.Mirror.MirrorStub]
+    public global::Quire.Mcd.Dim GetXDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    public global::Quire.Mcd.Dim GetTDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    public global::Quire.Mcd.MatDim GetUDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    public global::Quire.Mcd.MatDim GetUXDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    public global::Quire.Mcd.MatDim GetUXXDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    public global::Quire.Mcd.MatDim GetVDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+}
