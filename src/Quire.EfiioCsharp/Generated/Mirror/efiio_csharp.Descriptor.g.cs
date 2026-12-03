@@ -11,14 +11,4 @@ namespace Quire.efiio_csharp;
 [global::Quire.Mirror.MirrorOf("efiio_csharp.Descriptor, efiio-csharp")]
 public partial class Descriptor : global::Quire.efiio_csharp.ExcelSupport
 {
-    [global::Quire.Mirror.MirrorStub]
-    public string Dimension { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public Descriptor(string descriptor, int matrix_rows, int matrix_cols) { }
-    [global::Quire.Mirror.MirrorStub]
-    public Descriptor(int r, int c, int matrix_rows, int matrix_cols) { }
-    [global::Quire.Mirror.MirrorStub]
-    public static string MakeA1Dimension(int top, int left, int bottom, int right) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static string MakeR1C1Dimension(int top, int left, int bottom, int right) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

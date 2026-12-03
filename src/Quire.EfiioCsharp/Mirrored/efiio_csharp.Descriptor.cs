@@ -107,6 +107,118 @@ public partial class Descriptor
         }
     }
 
+    public string Dimension
+    {
+        get
+        {
+            return m_Dimension;
+        }
+        set
+        {
+            string dimension = value;
+            // Release IL tests the null and empty cases in one branch to the shared exit.
+            if (dimension != null && dimension != string.Empty)
+            {
+                m_IsRange = dimension.IndexOf(':') >= 0;
+                string var;
+                string var2;
+                string var3;
+                string var4;
+                Match match;
+                if ((match = ExcelSupport.s_A1DimensionRegex.Match(dimension)).Success)
+                {
+                    var = match.Result("${left}").ToUpperInvariant();
+                    var2 = match.Result("${top}");
+                    var3 = match.Result("${right}").ToUpperInvariant();
+                    var4 = match.Result("${bottom}");
+                    m_Left = ExcelSupport.colToInt(var);
+                    m_Top = int.Parse(var2);
+                    m_Right = ExcelSupport.colToInt(var3);
+                    m_Bottom = int.Parse(var4);
+                }
+                else if ((match = ExcelSupport.s_R1C1DimensionRegex.Match(dimension)).Success)
+                {
+                    var = match.Result("${leftnum}");
+                    var2 = match.Result("${topnum}");
+                    var3 = match.Result("${rightnum}");
+                    var4 = match.Result("${bottomnum}");
+                    m_Left = int.Parse(var);
+                    m_Top = int.Parse(var2);
+                    m_Right = int.Parse(var3);
+                    m_Bottom = int.Parse(var4);
+                }
+                else if ((match = ExcelSupport.s_A1ReferenceRegex.Match(dimension)).Success)
+                {
+                    var = match.Result("${col}").ToUpperInvariant();
+                    var2 = match.Result("${row}");
+                    var3 = var;
+                    var4 = var2;
+                    m_Left = ExcelSupport.colToInt(var);
+                    m_Top = int.Parse(var2);
+                    m_Right = m_Left;
+                    m_Bottom = m_Top;
+                }
+                else
+                {
+                    if ((match = ExcelSupport.s_R1C1ReferenceRegex.Match(dimension)).Success)
+                    {
+                        var = match.Result("${colnum}");
+                        var2 = match.Result("${rownum}");
+                        var3 = var;
+                        var4 = var2;
+                        m_Left = int.Parse(var);
+                        m_Top = int.Parse(var2);
+                        m_Right = m_Left;
+                        m_Bottom = m_Top;
+                    }
+                    else
+                    {
+                        AppException.Raise("bad dimension", 2u);
+                        return;
+                    }
+                }
+                m_Dimension = dimension;
+                m_Width = m_Right - m_Left + 1;
+                m_Height = m_Bottom - m_Top + 1;
+                if (m_Left > m_Right)
+                {
+                    swap(ref m_Right, ref m_Left);
+                    swap(ref var, ref var3);
+                }
+                if (m_Top > m_Bottom)
+                {
+                    swap(ref m_Top, ref m_Bottom);
+                    swap(ref var2, ref var4);
+                }
+                if (m_init_from_rowcol)
+                {
+                    if (m_nr > 0)
+                    {
+                        m_Top = m_r;
+                        m_Height = m_nr;
+                        m_Bottom = m_Top + m_Height - 1;
+                    }
+                    else
+                    {
+                        m_Height -= m_r - m_Top;
+                        m_Top = m_r;
+                    }
+                    if (m_nc > 0)
+                    {
+                        m_Left = m_c;
+                        m_Width = m_nc;
+                        m_Right = m_Left + m_Width - 1;
+                    }
+                    else
+                    {
+                        m_Width -= m_c - m_Left;
+                        m_Left = m_c;
+                    }
+                }
+            }
+        }
+    }
+
     public string SheetName => m_SheetName;
 
     public bool HasSheetName => m_SheetName != null;
@@ -201,6 +313,45 @@ public partial class Descriptor
         Dimension = descriptor;
     }
 
+    public Descriptor(string descriptor, int matrix_rows, int matrix_cols)
+        : this(descriptor, 5u)
+    {
+        if (m_Dimension == null)
+        {
+            Dimension = string.Format("A1:{0}{1}", ExcelSupport.intToCol(matrix_cols), matrix_rows);
+            return;
+        }
+        if (IsRange)
+        {
+            if (matrix_rows != m_Height || matrix_cols != m_Width)
+            {
+                AppException.Raise(string.Format("specified dimension\t{0}\t{1}\t{2}", m_Dimension, matrix_rows, matrix_cols), 3u);
+                return;
+            }
+        }
+        else
+        {
+            Dimension = string.Format("{0}{1}:{2}{3}", ExcelSupport.intToCol(Left), Top, ExcelSupport.intToCol(Left + matrix_cols - 1), Top + matrix_rows - 1);
+        }
+    }
+
+    public Descriptor(int r, int c, int matrix_rows, int matrix_cols)
+        : this("")
+    {
+        if (matrix_rows > 0 && matrix_cols > 0)
+        {
+            Dimension = string.Format("{0}{1}:{2}{3}", ExcelSupport.intToCol(c), r, ExcelSupport.intToCol(c + matrix_cols - 1), r + matrix_rows - 1);
+        }
+        else
+        {
+            m_init_from_rowcol = true;
+            m_r = r;
+            m_c = c;
+            m_nr = matrix_rows;
+            m_nc = matrix_cols;
+        }
+    }
+
     private int ParseBlankParameter(object blank)
     {
         if (blank == null)
@@ -264,6 +415,16 @@ public partial class Descriptor
     {
         Fill = fill;
         SetBlank(blankrows);
+    }
+
+    public static string MakeA1Dimension(int top, int left, int bottom, int right)
+    {
+        return string.Format("{0}{1}:{2}{3}", ExcelSupport.intToCol(left), top, ExcelSupport.intToCol(right), bottom);
+    }
+
+    public static string MakeR1C1Dimension(int top, int left, int bottom, int right)
+    {
+        return string.Format("R{0}C{1}:R{2}C{3}", top, left, bottom, right);
     }
 
     public static string MakeA1Reference(int row, int col)
