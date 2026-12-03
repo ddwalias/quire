@@ -165,6 +165,7 @@
 - Revisited `btk_u32scmp` with an offset-based code-unit comparison. The optimizer folded the first form to a direct load, differing at byte `+0x0` (`8B` versus original `48`); making the offset and load volatile expanded it to 57 bytes against 39. Both candidates were removed; the offset-register scheduling remains parked.
 - A null-initialized result-pointer form of `btk_u32schr` emitted 38 bytes against 35 and was removed; the branch-layout mismatch remains parked.
 - Tried `btk_u32spncpy` with the original pointer-offset loop and `memset` padding helper. The first mismatch is the zero-fill byte count: the compiler uses an 8-byte `LEA` for `count * 4` or `count <<= 2`, while the original uses `shl r8, 2`, leaving the candidate four bytes too long (72 vs 68). Removed the candidate and parked it pending a C shape that preserves the immediate shift; counts remain 565/1,031 and 11/117.
+- Tried `btk_u32sncpy` using the same offset loop and `memset` helper. Correcting its return to the original destination reduced the candidate from 72 to 69 bytes, but the zero-fill byte-count lowering remains four bytes longer than the original 65-byte body; removed and parked it with `u32spncpy`.
 
 ## Requests for the maintainer
 
