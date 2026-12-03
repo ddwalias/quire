@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{531FDB2C-A46D-441F-932A-CC605D8B0B97}</ProjectGuid>
+    <RootNamespace>Quire.Native.Ucore68</RootNamespace>
+    <ProjectName>Quire.Native.Ucore68</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <VCToolsVersion>14.24.28314</VCToolsVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\bin\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\ucore68\</IntDir>
+    <TargetName>ucore68</TargetName>
+    <NMakeBuildCommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)build_icu_native.ps1&quot; -Component common -MSBuildBinPath &quot;$(MSBuildBinPath)&quot; -OutDir &quot;$(OutDir.TrimEnd('\'))&quot; -IntDir &quot;$(IntDir.TrimEnd('\'))&quot;</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(NMakeBuildCommandLine)</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>cmd.exe /c exit 0</NMakeCleanCommandLine>
+    <NMakeOutput>$(OutDir)ucore68.dll</NMakeOutput>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Quire.Native.Ucore68.def" />
+    <None Include="build_icu_native.ps1" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
