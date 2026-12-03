@@ -1,4 +1,6 @@
 EXPORTS
+    ??$endl@DU?$char_traits@D@std@@@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@@Z @195
+    ??$ends@DU?$char_traits@D@std@@@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@@Z @196
     ??$forward@AEAPEAV_Facet_base@std@@@std@@YAAEAPEAV_Facet_base@0@AEAPEAV10@@Z @205
     ??$min@_K@std@@YAAEB_KAEB_K0@Z @233
     ??$_Adl_verify_range@PEAPEAVbtkFSPath@@PEAPEAV1@@std@@YAXAEBQEAPEAVbtkFSPath@@0@Z @73

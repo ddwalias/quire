@@ -4,6 +4,7 @@
 #include <map>
 #include <vector>
 #include <algorithm>
+#include <ostream>
 namespace std { class _Facet_base; }
 #define _CRT_SECURE_NO_WARNINGS
 #include <sys/timeb.h>
@@ -2296,6 +2297,8 @@ template btkFSPath** std::_Copy_memmove<btkFSPath**, btkFSPath**>(btkFSPath**, b
 template btkImplLogger** std::_Copy_memmove<btkImplLogger**, btkImplLogger**>(btkImplLogger**, btkImplLogger**, btkImplLogger**);
 template std::size_t const& std::min<std::size_t>(std::size_t const&, std::size_t const&);
 template std::_Facet_base*& std::forward<std::_Facet_base*&>(std::_Facet_base*&) noexcept;
+template std::basic_ostream<char>& std::endl<char, std::char_traits<char>>(std::basic_ostream<char>&);
+template std::basic_ostream<char>& std::ends<char, std::char_traits<char>>(std::basic_ostream<char>&);
 template BaselibStringTreeNode*& std::forward<BaselibStringTreeNode*&>(BaselibStringTreeNode*&) noexcept;
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&) noexcept;
 template char* const& std::forward<char* const&>(char* const&) noexcept;

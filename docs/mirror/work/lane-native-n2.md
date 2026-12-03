@@ -203,7 +203,9 @@ Batch 97, landed as `f44113fa5`: destructors for the path-pointer and allocator-
 
 Batch 98, landed as `a6dcb4d12`: pointer-range verification and `std::_Copy_memmove` for path and logger pointers (3 exports). The native gate checked 639 functions with no failures or unverified targets.
 
-Batch 99 prepared: `std::min<size_t>` and `std::forward` for facet pointers (2 exports). The native gate checked 641 functions with no failures or unverified targets; pending lane merge.
+Batch 99, landed as `5333e7769`: `std::min<size_t>` and `std::forward` for facet pointers (2 exports). The native gate checked 641 functions with no failures or unverified targets.
+
+Batch 100 prepared: `std::endl` and `std::ends` for narrow streams (2 exports). The native gate checked 643 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
