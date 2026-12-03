@@ -193,6 +193,29 @@ internal static partial class Util
         return (values[(n + 1) / 2 - 1] + values[(n + 2) / 2 - 1]) / 2.0;
     }
 
+    internal static void FixOutliers(double[] values, int n, ref double lowerBound, ref double upperBound, out double median)
+    {
+        median = Median(values, n);
+        double[] deviations = new double[n];
+        for (int i = 0; i < n; i++)
+        {
+            deviations[i] = Math.Abs(values[i] - median);
+        }
+        double scale = 25.0;
+        double mad = Median(deviations, n);
+        mad *= scale;
+        lowerBound = values[0];
+        upperBound = values[n - 1];
+        double low = median - mad;
+        double high = median + mad;
+        if (upperBound - lowerBound > high - low && (high - low) / (upperBound - lowerBound) > 0.28)
+        {
+            return;
+        }
+        lowerBound = Math.Max(low, lowerBound);
+        upperBound = Math.Min(high, upperBound);
+    }
+
     internal static void FixOutliers(double[] values, int n, ref double lowerBound, ref double upperBound)
     {
         FixOutliers(values, n, ref lowerBound, ref upperBound, out var _);

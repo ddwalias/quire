@@ -11,6 +11,4 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.Util, efiplot_")]
 internal static partial class Util
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal static void FixOutliers(double[] values, int n, ref double lowerBound, ref double upperBound, out double median) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
