@@ -1,4 +1,18 @@
 EXPORTS
+    ?_RemoveCurrent@btkQueueIterImpl@@UEAAXXZ @6292
+    ?_RemoveCurrent@btkListIterImpl@@UEAAXXZ @6291
+    ?Recycle@btkObject@@MEAAXXZ @5218
+    ?OnUseSerializer@btkStreamBase@@MEAAXPEAVbtkIOSerializer@@@Z @4901
+    ?OnReset@btkEvent@@MEAAXXZ @4887
+    ?OnRemoveEntry@btkMemFSys@@UEAAXPEAVbtkMFSEntry@@@Z @4874
+    ?OnPostStart@btkNetThread@@MEAAXXZ @4870
+    ?OnPostStart@btkNetBaseThread@@MEAAXXZ @4869
+    ?OnFreeSocket@btkSocket@@MEAAXXZ @4821
+    ?OnCreateEntry@btkMemFSys@@UEAAXPEAVbtkMFSEntry@@@Z @4807
+    ?OnAllocSocket@btkSocket@@MEAAXPEAUNetAddressT@@@Z @4766
+    ?LogTo@btkErrorInfo@@QEBAXPEAVbtkLogger@@@Z @4646
+    ?Log@btkErrorInfo@@QEBAXXZ @4634
+    ?AtFork@btkNetBaseThread@@MEAAX_N@Z @3112
     ?SetITimeout@xfakebuf@@MEAAXVbtkTimeval@@@Z @5543
     ?OnFreeTryOBuf@xistdbuf@@EEAAXXZ @4834
     ?OnFreeTryOBuf@xipipebuf@@EEAAXXZ @4833

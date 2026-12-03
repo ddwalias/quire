@@ -221,7 +221,9 @@ Batch 106, landed as `6162d08f6`: byte compare/copy/move and wide-character copy
 
 Batch 107, landed as `96bda07f1`: empty logging callbacks for dummy/stdout streams and logger substreams (14 exports). The native gate checked 669 functions with no failures or unverified targets.
 
-Batch 108 prepared: empty cleanup callbacks for stream buffers and the no-op timeout setter (7 exports). The native gate checked 676 functions with no failures or unverified targets; pending lane merge.
+Batch 108, landed as `ebb31a6dd`: empty cleanup callbacks for stream buffers and the no-op timeout setter (7 exports). The native gate checked 676 functions with no failures or unverified targets.
+
+Batch 109 prepared: empty lifecycle hooks for streams, events, sockets, iterators, and memory file systems (14 exports). The native gate checked 690 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -248,5 +250,6 @@ Batch 108 prepared: empty cleanup callbacks for stream buffers and the no-op tim
 - `std::_Container_base12::_Alloc_proxy<std::allocator<std::_Container_proxy>>` remains parked after explicit instantiation left its decorated export unresolved at link time.
 - The tree-node `_Buyheadnode` helper remains parked: its candidate introduces exception exports with byte mismatches and an aligned allocation helper mismatch.
 - The tree-node `_Freenode` helper remains parked: the candidate body is 63 bytes against the 184-byte original and also materializes a mismatching string destructor.
+- `btkXArrayImpl::_FreeAllElems` remains parked: the empty virtual method body was not emitted from the minimal class declaration, leaving the original export unresolved at link time.
 - `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

@@ -61,6 +61,7 @@ public:
     int GetError() const;
     bool IsError() const;
 protected:
+    virtual void Recycle();
     void ClearError();
     void SetError(int);
 private:
@@ -351,6 +352,8 @@ public:
     bool IsGood();
     bool IsOpen();
     bool IsEof();
+protected:
+    virtual void OnUseSerializer(btkIOSerializer*);
 private:
     char reserved[8];
     btkIOSerializer* serializer;
@@ -441,6 +444,7 @@ class btkLogConfig;
 class btkNMSRecord;
 class btkSocketStream;
 class btkEvent;
+struct NetAddressT;
 class thrLocalObject;
 class thrMutex;
 struct btkLogArea;
@@ -904,11 +908,19 @@ enum ftpReplyCode_t {};
 class btkErrorInfo {
 public:
     BtkErrorT GetCode() const;
+    void Log() const;
+    void LogTo(btkLogger*) const;
     void SetInfo(BtkErrorT, LogLevelT, void*, char const*, ...);
     void SetInfov(BtkErrorT, LogLevelT, void*, char const*, char*);
 private:
     char reserved[16];
     BtkErrorT code;
+};
+
+class btkMemFSys {
+public:
+    virtual void OnCreateEntry(btkMFSEntry*);
+    virtual void OnRemoveEntry(btkMFSEntry*);
 };
 
 class ftpReply {
@@ -1052,6 +1064,7 @@ public:
     virtual int GetKind();
 protected:
     virtual bool OnEventSignaled();
+    virtual void OnReset();
 };
 
 class btkIOSerializer;
@@ -1130,8 +1143,10 @@ public:
     unsigned __int64 GetSocket() const;
     errstatus GetError() const;
     bool IsOpen();
+protected:
+    virtual void OnAllocSocket(NetAddressT*);
+    virtual void OnFreeSocket();
 private:
-    char reserved[8];
     unsigned __int64 socket;
     char reserved2[4];
     int port;
@@ -1265,11 +1280,13 @@ public:
 class btkListIterImpl {
 public:
     virtual void* _CurrentPair() const;
+    virtual void _RemoveCurrent();
 };
 
 class btkQueueIterImpl {
 public:
     virtual void* _CurrentPair() const;
+    virtual void _RemoveCurrent();
 };
 
 class btkSBSFunc {
@@ -1355,6 +1372,8 @@ private:
 class btkNetThread {
 private:
     bool IsExitSignaled();
+protected:
+    virtual void OnPostStart();
 };
 
 class btkLogOptions {
@@ -1471,6 +1490,8 @@ protected:
 class btkNetBaseThread {
 protected:
     virtual bool OnPreStart();
+    virtual void OnPostStart();
+    virtual void AtFork(bool);
 public:
     class ExitEvent {
     private:
@@ -2050,6 +2071,20 @@ void btkDummyLogSubStream::Flush() {}
 void btkDummyLogSubStream::Printf(char const*, char*) {}
 void btkDummyLogSubStream::Release() {}
 void btkDummyLogSubStream::Write(void*, std::size_t) {}
+void btkObject::Recycle() {}
+void btkStreamBase::OnUseSerializer(btkIOSerializer*) {}
+void btkErrorInfo::Log() const {}
+void btkErrorInfo::LogTo(btkLogger*) const {}
+void btkMemFSys::OnCreateEntry(btkMFSEntry*) {}
+void btkMemFSys::OnRemoveEntry(btkMFSEntry*) {}
+void btkEvent::OnReset() {}
+void btkSocket::OnAllocSocket(NetAddressT*) {}
+void btkSocket::OnFreeSocket() {}
+void btkListIterImpl::_RemoveCurrent() {}
+void btkQueueIterImpl::_RemoveCurrent() {}
+void btkNetThread::OnPostStart() {}
+void btkNetBaseThread::OnPostStart() {}
+void btkNetBaseThread::AtFork(bool) {}
 void xfakebuf::SetITimeout(btkTimeval) {}
 void xbrowserstreambuf::OnFreeTryOBuf() {}
 void xfakebuf::OnFreeTryOBuf() {}
