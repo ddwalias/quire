@@ -3,6 +3,17 @@ namespace Quire.Efi;
 public partial struct Utl
 {
     [global::Quire.Mirror.MirrorStub]
+    public static bool is_string(object value, predicate_string predicate, ref string result) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static bool is_string(object value, ref string result) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static bool is_string(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
     public static char as_wchar(object value, uint param, string message, predicate_wchar predicate) =>
         throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
