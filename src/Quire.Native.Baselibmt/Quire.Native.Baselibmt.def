@@ -476,3 +476,14 @@ EXPORTS
     btkcIStreamGetPort @7315
     btkcOStreamGetPort @7322
     nmsRecArrCount @7366
+    ??$addressof@D@std@@YAPEADAEAD@Z @153
+    ??$addressof@PEAD@std@@YAPEAPEADAEAPEAD@Z @154
+    ??$addressof@PEAVbtkFSPath@@@std@@YAPEAPEAVbtkFSPath@@AEAPEAV1@@Z @156
+    ??$addressof@PEAVbtkImplLogger@@@std@@YAPEAPEAVbtkImplLogger@@AEAPEAV1@@Z @157
+    ??$_Unfancy@D@std@@YAPEADPEAD@Z @140
+    ??$_Unfancy@PEAVbtkImplLogger@@@std@@YAPEAPEAVbtkImplLogger@@PEAPEAV1@@Z @141
+    ??$_Unfancy@VbtkFSPath@@@std@@YAPEAVbtkFSPath@@PEAV1@@Z @143
+    ??$forward@AEAPEAD@std@@YAAEAPEADAEAPEAD@Z @203
+    ??$forward@AEAPEAVbtkFSPath@@@std@@YAAEAPEAVbtkFSPath@@AEAPEAV1@@Z @206
+    ??$forward@PEAVbtkImplLogger@@@std@@YA$$QEAPEAVbtkImplLogger@@AEAPEAV1@@Z @216
+    ??$forward@VbtkFSPath@@@std@@YA$$QEAVbtkFSPath@@AEAV1@@Z @222

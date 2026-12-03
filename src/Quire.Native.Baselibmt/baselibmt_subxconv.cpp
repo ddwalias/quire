@@ -2136,3 +2136,16 @@ bool xfakebuf::IsITimeout() { return false; }
 bool xstreambuf::IsITimeout() { return false; }
 bool xstreambuf::IsEof() { return eof; }
 std::basic_streambuf<char>* xstreambuf::GetBuf() { return buffer; }
+
+template char* std::addressof<char>(char&) noexcept;
+template char** std::addressof<char*>(char*&) noexcept;
+template btkFSPath** std::addressof<btkFSPath*>(btkFSPath*&) noexcept;
+template btkImplLogger** std::addressof<btkImplLogger*>(btkImplLogger*&) noexcept;
+template std::string* std::addressof<std::string>(std::string&) noexcept;
+template char* std::_Unfancy<char>(char*);
+template btkImplLogger** std::_Unfancy<btkImplLogger*>(btkImplLogger**);
+template btkFSPath* std::_Unfancy<btkFSPath>(btkFSPath*);
+template char*& std::forward<char*&>(char*&);
+template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&);
+template btkFSPath&& std::forward<btkFSPath>(btkFSPath&);
+template btkImplLogger*&& std::forward<btkImplLogger*>(btkImplLogger*&);
