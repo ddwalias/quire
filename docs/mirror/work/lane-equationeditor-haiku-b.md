@@ -5,7 +5,8 @@
 - Assembly: `Quire.EquationEditor` (managed members, `src/Quire.EquationEditor`). Release IL only.
 - Baseline (before this lane): `release_il.py --base main --project Quire.EquationEditor`
   PASS, 3218 checked, 0 failures; 587 generated stubs, 644 product-only, 53 unpaired, 23 unchanged-never-matched.
-- Latest gate on this branch (`--project Quire.EquationEditor`): PASS, 3236 checked, 0 failures.
+- Latest gate on this branch (`--project Quire.EquationEditor`, scratch run r8 before the rename commit): FAIL only on
+  `IdentifierNodeInfo.set_IdLabel` (parked below); 3238 checked. Every other changed member in r8 was exact.
 
 ## Landed in this lane (Release IL exact)
 
@@ -29,7 +30,16 @@
 Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.CreateUnitMath`, `MatrixNodeInfo`
 `ICloneable.Clone`, `LinearSegment` const `b`.
 
+- `SExpressionToMathNodeTransform.b(ParsedSExpression)` (identifier build via `ParsedSExpressionToInlineTransform`);
+  a named transform local gives the `callvirt` that Mathcad emits.
+- `MathNodeToStringTransformer` locals renamed to descriptive names (style lint); IL unchanged.
+
 ## Parked (re-verified in scratch builds, not in the repo)
+
+- `IdentifierNodeInfo.set_IdLabel`: Mathcad's undo delegate is the closure method `IdentifierNodeInfo/a::a()`, and
+  the redo is `a::b()`. Quire's closure class is `a` (type-map pins `IdentifierNodeInfo+a`), and C# rejects a method
+  named `a` inside a class named `a` (CS0542), so the undo method can only be `a__`. The ldftn name then differs
+  (gate: "calls differ at #3"). The setter was reverted to the generated stub; the closure is otherwise correct.
 
 - `LinearSegment` constructors (both): Mathcad stores `new s[2]` into the field before calling
   `Object::.ctor`; C# always emits the base constructor call first.
@@ -42,12 +52,10 @@ Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.Create
 
 ## Not yet attempted (open)
 
-- `IdentifierNodeInfo.set_IdLabel` (undo closure whose object stays on the stack across two delegate creations).
 - `MathNode.get_TreeList` and the iterator state machines (`MathNode+g_/h_/i_`, `TypeoverState+d_`,
   `MathNodeToRlTransformer+l_`, `SpecTableColumn+e_`), which need the Roslyn iterator layout.
 - `DefaultDescriptorTable` (f, e, b, a(string[]) and closure `c_`), `MathNodeToRlTransformer`, `EquationModel`,
-  `SpecTableColumn`, `SpecTableModel`, `XmlNodeToMathNodeTransform`, `SExpressionToMathNodeTransform.b`,
-  `NavigatorState.ToString`, `RootMathNode..ctor`, and the obfuscated `Native.PtcEquationEditor.*` types (400 stub members at lane start).
+  `SpecTableColumn`, `SpecTableModel`, `XmlNodeToMathNodeTransform`, `NavigatorState.ToString`, `RootMathNode..ctor`, and the obfuscated `Native.PtcEquationEditor.*` types (400 stub members at lane start).
 
 ## Harness
 
