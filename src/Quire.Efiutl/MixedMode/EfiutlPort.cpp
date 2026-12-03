@@ -923,5 +923,33 @@ namespace Quire::Native::Efiutl
             m_handles = nullptr;
         }
 
+        array<double>^ lookup(double* address)
+        {
+            if (m_handles == nullptr)
+            {
+                return nullptr;
+            }
+
+            int index = m_handles->Length - 1;
+            if (index >= 0)
+            {
+                do
+                {
+                    if (m_handles[index].m_pinnedPtr != address)
+                    {
+                        index += -1;
+                        continue;
+                    }
+
+                    System::Object^ target = m_handles[index].m_handle.Target;
+                    System::GC::KeepAlive(this);
+                    return static_cast<array<double>^>(target);
+                }
+                while (index >= 0);
+            }
+
+            return nullptr;
+        }
+
     };
 }
