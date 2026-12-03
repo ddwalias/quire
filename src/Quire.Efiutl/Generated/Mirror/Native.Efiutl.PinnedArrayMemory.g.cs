@@ -37,7 +37,5 @@ internal partial class PinnedArrayMemory
         public unsafe void* m_pinnedPtr;
         [global::Quire.Mirror.MirrorStub]
         public global::System.Runtime.InteropServices.GCHandle m_handle;
-        [global::Quire.Mirror.MirrorStub]
-        public handle(global::System.Runtime.InteropServices.GCHandle handle) { }
     }
 }

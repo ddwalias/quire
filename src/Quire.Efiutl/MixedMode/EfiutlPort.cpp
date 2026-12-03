@@ -819,3 +819,33 @@ namespace Quire::Efi
         }
     };
 }
+
+namespace Quire::Native::Efiutl
+{
+    [Quire::Mirror::MirrorOfAttribute("PinnedArrayMemory, efiutl")]
+    ref class PinnedArrayMemory
+    {
+    public:
+        [Quire::Mirror::MirrorOfAttribute("PinnedArrayMemory+handle, efiutl")]
+        value struct handle
+        {
+            void* m_pinnedPtr;
+            System::Runtime::InteropServices::GCHandle m_handle;
+
+            handle(System::Runtime::InteropServices::GCHandle value)
+            {
+                m_pinnedPtr = nullptr;
+                m_handle = value;
+            }
+        };
+
+        array<handle>^ m_handles;
+        int m_index;
+
+        [Quire::Mirror::MirrorStubAttribute]
+        PinnedArrayMemory()
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+    };
+}
