@@ -14,3 +14,5 @@ __pycache__/
 
 # D37: the vendor ChartDirector trial DLL is kept (third_party/ChartDirector/README.md)
 !third_party/ChartDirector/lib64/chartdir70.dll
+# Default IntDir of the mixed-mode C++/CLI projects when built outside the gates
+src/*/MixedMode/*/x64/
