@@ -43,4 +43,28 @@ int proRefColorSetTransmission(void* color, double value) { *(double*)((char*)co
 void* get_polynomial_coeffs(void* polynomial, void** output) { *output = (char*)polynomial + 8; return *output; }
 size_t hashmap_size(const void* map) { return map ? ((const size_t*)map)[2] : 0; }
 size_t hashset_size(const void* set) { return set ? ((const size_t*)set)[2] : 0; }
+char coreutils_data_1bfa40[1] = {0};
+char coreutils_data_2f2d30[7] = {0};
+char coreutils_data_1c1660[4] = {'4', '5', 0, 0};
+char* volatile coreutils_data_240038 = coreutils_data_1bfa40;
+char* volatile coreutils_data_240040 = coreutils_data_1bfa40;
+char* volatile coreutils_data_2434e0 = coreutils_data_1c1660;
+char* volatile coreutils_data_2f2f40 = coreutils_data_2f2d30;
+void* volatile coreutils_data_2f57e8 = nullptr;
+void* volatile coreutils_data_2f57e0 = nullptr;
+void* volatile coreutils_data_2f6160 = nullptr;
+
+char* product_title(void) { return coreutils_data_240038; }
+void set_appl_window_title(char* value) { coreutils_data_240040 = value; }
+char* get_Protk_MajVer_String(void) { return coreutils_data_2434e0; }
+char* msg_get_default_value(void) { return coreutils_data_2f2f40; }
+void* config_mapkey_get_admin_legacy_conflict_info(void) { return coreutils_data_2f57e8; }
+void* config_mapkey_get_user_legacy_conflict_info(void) { return coreutils_data_2f57e0; }
+void* tc_get_trail_critical_error_message(void) { return coreutils_data_2f6160; }
+
+int get_enable_it_15203978_lightpdm_research(void);
+int get_enable_it_16687990__lwpdm_mvp(void);
+int lwpdm_repos_enabled(void) { return get_enable_it_15203978_lightpdm_research(); }
+int lwpdm_sites_enabled(void) { return get_enable_it_16687990__lwpdm_mvp(); }
+
 }

@@ -347,3 +347,12 @@ EXPORTS
     trl_set_input_version @2563
     zap_set_digisign @2809
     zstorage_set_wrapper_generator @2967
+    config_mapkey_get_admin_legacy_conflict_info @485
+    config_mapkey_get_user_legacy_conflict_info @486
+    get_Protk_MajVer_String @920
+    lwpdm_repos_enabled @1471
+    lwpdm_sites_enabled @1472
+    msg_get_default_value @1579
+    product_title @1851
+    set_appl_window_title @2117
+    tc_get_trail_critical_error_message @2453
