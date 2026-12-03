@@ -11,8 +11,6 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.RibbonBorder, DevComponents.WpfRibbon")]
 public partial class RibbonBorder : global::System.Windows.Controls.Decorator
 {
-    [global::Quire.Mirror.MirrorStub]
-    public RibbonBorder() { }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.RibbonBorder+RenderOverlayBrushes, DevComponents.WpfRibbon")]
     private partial class RenderOverlayBrushes

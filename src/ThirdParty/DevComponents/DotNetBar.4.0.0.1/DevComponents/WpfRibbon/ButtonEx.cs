@@ -8,6 +8,13 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class ButtonEx
 {
     [MirrorVerified("Release IL")]
+    public ButtonEx()
+    {
+        m_PopupHandler = new ParentPopupControlImpl(this);
+        m_PopupHandler.InternalMenuModeChanged += PopupHandlerMenuModeChanged;
+    }
+
+    [MirrorVerified("Release IL")]
     private void PopupHandlerMenuModeChanged(object sender, EventArgs e) => OnInternalMenuModeChanged(e);
 
     [MirrorVerified("Release IL")]
@@ -48,4 +55,112 @@ public partial class ButtonEx
 
     [MirrorVerified("Release IL")]
     internal ButtonDropDown CurrentSelection => m_PopupHandler.CurrentSelection;
+
+    [MirrorVerified("Release IL")]
+    bool IPopupParentControl.IsPopupMode
+    {
+        get
+        {
+            return m_PopupHandler.IsPopupMode;
+        }
+        set
+        {
+            m_PopupHandler.IsPopupMode = value;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    bool IPopupParentControl.QueryMouseCapturePopupClose(DependencyObject sourceObject) => true;
+
+    [MirrorVerified("Release IL")]
+    private static void OnIsDefaultChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ButtonEx element = d as ButtonEx;
+        if ((bool)e.NewValue)
+        {
+            AccessKeyManager.Register("\r", element);
+        }
+        else
+        {
+            AccessKeyManager.Unregister("\r", element);
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    private static void OnIsCancelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ButtonEx element = d as ButtonEx;
+        if ((bool)e.NewValue)
+        {
+            AccessKeyManager.Register("\u001b", element);
+        }
+        else
+        {
+            AccessKeyManager.Unregister("\u001b", element);
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    protected override void SetPopupMode(bool popupMode)
+    {
+        IPopupParentControl popupParent = this;
+        if (popupParent.IsPopupMode != popupMode)
+        {
+            popupParent.IsPopupMode = popupMode;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    protected override bool IsItemItsOwnContainerOverride(object item)
+    {
+        if (item is ButtonDropDown)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    [MirrorVerified("Release IL")]
+    private static void OnIsSelectedChanged(object sender, RoutedPropertyChangedEventArgs<bool> e)
+    {
+        ButtonEx buttonEx = (ButtonEx)sender;
+        if (buttonEx != null)
+        {
+            buttonEx.OnSelectedChanged(sender, e);
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    protected virtual void InternalMouseButtonUp(MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is FrameworkElement frameworkElement && (frameworkElement == this || (object)frameworkElement.TemplatedParent == this))
+        {
+            return;
+        }
+        m_PopupHandler.ClosePopupOnMouseEvent(e);
+    }
+
+    [MirrorVerified("Release IL")]
+    protected internal virtual void OnInternalMenuModeChanged(EventArgs e)
+    {
+        if (!m_PopupHandler.IsPopupMode && IsPopupOpen)
+        {
+            IsPopupOpen = false;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    protected override eButtonRenderingState GetBorderRenderState()
+    {
+        eButtonRenderingState state = base.GetBorderRenderState();
+        if (IsKeyboardFocusWithin && (state == eButtonRenderingState.CheckedHover || state == eButtonRenderingState.Hover))
+        {
+            Rect rect = new Rect(default(Point), RenderSize);
+            if ((!IsMouseOver || !rect.Contains(Mouse.GetPosition(this))) && !IsHighlighted)
+            {
+                state = eButtonRenderingState.Normal;
+            }
+        }
+        return state;
+    }
 }

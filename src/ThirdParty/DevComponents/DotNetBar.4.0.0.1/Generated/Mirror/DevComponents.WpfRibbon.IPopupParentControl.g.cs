@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.IPopupParentControl, DevComponents.WpfRibbon")]
 internal partial interface IPopupParentControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    bool IsPopupMode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    bool QueryMouseCapturePopupClose(global::System.Windows.DependencyObject sourceObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

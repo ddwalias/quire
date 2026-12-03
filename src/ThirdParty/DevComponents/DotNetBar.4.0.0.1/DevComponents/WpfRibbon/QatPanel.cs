@@ -1,4 +1,12 @@
 #nullable disable
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using Quire.Mirror;
 
 namespace Quire.DevComponents.WpfRibbon;
@@ -6,8 +14,214 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class QatPanel
 {
     [MirrorVerified("Release IL")]
+    private UIElementCollection m_Children;
+
+    [MirrorVerified("Release IL")]
+    private ItemContainerGenerator m_ItemGenerator;
+
+    [MirrorVerified("Release IL")]
+    private List<UIElement> m_GeneratedChildren;
+
+    [MirrorVerified("Release IL")]
+    private bool m_ChildrenGenerated;
+
+    [MirrorVerified("Release IL")]
+    private Thickness m_OldMargin;
+
+    [MirrorVerified("Release IL")]
     public QatPanel() { }
 
     [MirrorVerified("Release IL")]
+    internal bool IsCompleteOverflow
+    {
+        get
+        {
+            if (m_Children != null && m_Children.Count == 0 && OverflowPanel != null && OverflowPanel.Children.Count > 0)
+            {
+                return true;
+            }
+            return false;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
     private Qat Qat => base.TemplatedParent as Qat;
+
+    [MirrorVerified("Release IL")]
+    internal List<UIElement> GeneratedChildren
+    {
+        get
+        {
+            if (m_GeneratedChildren == null)
+            {
+                m_GeneratedChildren = new List<UIElement>(10);
+            }
+            return m_GeneratedChildren;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    private QatOverflowPanel OverflowPanel
+    {
+        get
+        {
+            Qat qat = Qat;
+            if (qat != null)
+            {
+                return qat.OverflowPanel;
+            }
+            return null;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    protected override int VisualChildrenCount
+    {
+        get
+        {
+            if (m_Children == null)
+            {
+                return base.VisualChildrenCount;
+            }
+            return m_Children.Count;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    internal bool HasOnlyCustomizeItem
+    {
+        get
+        {
+            if (!m_ChildrenGenerated)
+            {
+                return false;
+            }
+            if (Children.Count == 1 && Children[0] is QatCustomizeButton)
+            {
+                return true;
+            }
+            return false;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    [Browsable(false)]
+    public new UIElementCollection Children
+    {
+        get
+        {
+            if (m_ChildrenGenerated)
+            {
+                return m_Children;
+            }
+            return base.Children;
+        }
+    }
+
+    [MirrorVerified("Release IL")]
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        if (!LayoutHelpers.IsEmpty(m_OldMargin))
+        {
+            Margin = m_OldMargin;
+            m_OldMargin = default;
+        }
+        GenerateChildren();
+        Size availableSize2 = new Size(double.PositiveInfinity, availableSize.Height);
+        bool isItemsHost = IsItemsHost;
+        QatOverflowPanel overflowPanel = OverflowPanel;
+        if (isItemsHost)
+        {
+            if (overflowPanel != null)
+            {
+                overflowPanel.Children.Clear();
+            }
+            m_Children.Clear();
+            foreach (UIElement generatedChild in m_GeneratedChildren)
+            {
+                m_Children.Add(generatedChild);
+                Qat.SetIsOverflowItem(generatedChild, false);
+            }
+        }
+        int num = m_GeneratedChildren.Count - 1;
+        bool flag = false;
+        Size result = default;
+        for (int i = 0; i <= num; i++)
+        {
+            UIElement uIElement = m_GeneratedChildren[i];
+            uIElement.Measure(availableSize2);
+            Size desiredSize = uIElement.DesiredSize;
+            desiredSize.Width = Math.Round(desiredSize.Width);
+            desiredSize.Height = Math.Round(desiredSize.Height);
+            if (flag || (LayoutHelpers.GreaterThan(desiredSize.Width + result.Width, availableSize.Width) && overflowPanel != null))
+            {
+                Qat.SetIsOverflowItem(uIElement, true);
+                flag = true;
+            }
+            else
+            {
+                result.Width += desiredSize.Width;
+                result.Height = Math.Max(desiredSize.Height, result.Height);
+            }
+        }
+        if (flag)
+        {
+            for (int num2 = num; num2 >= 0; num2--)
+            {
+                UIElement element = m_GeneratedChildren[num2];
+                if (Qat.GetIsOverflowItem(element))
+                {
+                    m_Children.Remove(element);
+                    overflowPanel.Children.Insert(0, element);
+                }
+            }
+        }
+        Qat qat = Qat;
+        if (qat != null)
+        {
+            qat.HasOverflowItems = flag;
+        }
+        if (IsCompleteOverflow && !LayoutHelpers.IsEmpty(Margin))
+        {
+            m_OldMargin = Margin;
+            Margin = default;
+        }
+        return result;
+    }
+
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's loop keeps the DesiredSize struct in a reused local slot and orders the Arrange arguments differently; alternate forms did not match")]
+    protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's generator loop calls List.Add before GenerateNext and keeps the overflow panel in a separate local; alternate while forms did not match")]
+    private void GenerateChildren() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorVerified("Release IL")]
+    private void OnItemsChanged(object sender, ItemsChangedEventArgs e)
+    {
+        NotifyCollectionChangedAction action = e.Action;
+        if ((uint)action <= 1u || action == NotifyCollectionChangedAction.Reset)
+        {
+            m_ChildrenGenerated = false;
+            GenerateChildren();
+        }
+        InvalidateMeasure();
+    }
+
+    [MirrorVerified("Release IL")]
+    protected override Visual GetVisualChild(int index)
+    {
+        if (index < 0 || index >= VisualChildrenCount)
+        {
+            throw new ArgumentOutOfRangeException("index", index, "Argument for Visual child is out of range");
+        }
+        if (m_Children == null)
+        {
+            return base.GetVisualChild(index);
+        }
+        return m_Children[index];
+    }
 }

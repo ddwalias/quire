@@ -155,6 +155,9 @@ internal partial class WinApi
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
     public partial class MONITORINFO
     {
+        [MirrorVerified("Release IL")]
+        public MONITORINFO() { }
+
         public int cbSize = Marshal.SizeOf(typeof(MONITORINFO));
 
         public RECT rcMonitor;

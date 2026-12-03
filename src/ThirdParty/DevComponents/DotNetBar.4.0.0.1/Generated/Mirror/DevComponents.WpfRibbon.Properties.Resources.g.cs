@@ -11,8 +11,4 @@ namespace Quire.DevComponents.WpfRibbon.Properties;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.Properties.Resources, DevComponents.WpfRibbon")]
 public partial class Resources
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Resources.ResourceManager resourceMan;
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Resources.ResourceManager ResourceManager { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }

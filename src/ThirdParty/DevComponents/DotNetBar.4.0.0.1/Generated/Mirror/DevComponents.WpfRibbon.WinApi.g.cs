@@ -145,8 +145,6 @@ internal partial class WinApi
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+MONITORINFO, DevComponents.WpfRibbon")]
     public partial class MONITORINFO
     {
-        [global::Quire.Mirror.MirrorStub]
-        public MONITORINFO() { }
     }
 
     [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.WinApi+POINT, DevComponents.WpfRibbon")]

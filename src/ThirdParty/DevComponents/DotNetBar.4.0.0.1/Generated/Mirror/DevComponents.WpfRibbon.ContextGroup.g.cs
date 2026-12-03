@@ -11,26 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ContextGroup, DevComponents.WpfRibbon")]
 public partial class ContextGroup : global::System.Windows.Controls.ContentControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    private const string LabelContentName = "PART_LabelContent";
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_IsGlassEnabled;
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Windows.Visibility TabsVisibility { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    internal bool IsOneTabVisible { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    internal bool IsGlassEnabled { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnStockColorChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void ApplyNewStockColor(global::Quire.DevComponents.WpfRibbon.eContextGroupColor c) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateStockForegroundColor() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnMouseLeftButtonDown(global::System.Windows.Input.MouseButtonEventArgs e) => base.OnMouseLeftButtonDown(e);
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnContentChanged(object oldContent, object newContent) => base.OnContentChanged(oldContent, newContent);
-    [global::Quire.Mirror.MirrorStub]
-    private void UpdateLabelGlassEffect() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,36 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.QatPanel, DevComponents.WpfRibbon")]
 public partial class QatPanel : global::System.Windows.Controls.Panel
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.UIElementCollection m_Children;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Controls.ItemContainerGenerator m_ItemGenerator;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.List<global::System.Windows.UIElement> m_GeneratedChildren;
-    [global::Quire.Mirror.MirrorStub]
-    private bool m_ChildrenGenerated;
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Windows.Thickness m_OldMargin;
-    [global::Quire.Mirror.MirrorStub]
-    internal bool IsCompleteOverflow { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Collections.Generic.List<global::System.Windows.UIElement> GeneratedChildren { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.DevComponents.WpfRibbon.QatOverflowPanel OverflowPanel { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    protected override int VisualChildrenCount { get => base.VisualChildrenCount; }
-    [global::Quire.Mirror.MirrorStub]
-    internal bool HasOnlyCustomizeItem { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Windows.Controls.UIElementCollection Children { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size MeasureOverride(global::System.Windows.Size availableSize) => base.MeasureOverride(availableSize);
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Size ArrangeOverride(global::System.Windows.Size finalSize) => base.ArrangeOverride(finalSize);
-    [global::Quire.Mirror.MirrorStub]
-    private void GenerateChildren() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void OnItemsChanged(object sender, global::System.Windows.Controls.Primitives.ItemsChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::System.Windows.Media.Visual GetVisualChild(int index) => base.GetVisualChild(index);
 }

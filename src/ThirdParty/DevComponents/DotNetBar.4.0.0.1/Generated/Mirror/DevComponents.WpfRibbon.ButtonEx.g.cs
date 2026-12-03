@@ -11,26 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ButtonEx, DevComponents.WpfRibbon")]
 public partial class ButtonEx : global::Quire.DevComponents.WpfRibbon.ButtonDropDown, global::Quire.DevComponents.WpfRibbon.IPopupParentControl
 {
-    [global::Quire.Mirror.MirrorStub]
-    bool global::Quire.DevComponents.WpfRibbon.IPopupParentControl.IsPopupMode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ButtonEx() { }
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnIsDefaultChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnIsCancelChanged(global::System.Windows.DependencyObject d, global::System.Windows.DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override void SetPopupMode(bool popupMode) => base.SetPopupMode(popupMode);
-    [global::Quire.Mirror.MirrorStub]
-    protected override bool IsItemItsOwnContainerOverride(object item) => base.IsItemItsOwnContainerOverride(item);
-    [global::Quire.Mirror.MirrorStub]
-    private static void OnIsSelectedChanged(object sender, global::System.Windows.RoutedPropertyChangedEventArgs<bool> e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected virtual void InternalMouseButtonUp(global::System.Windows.Input.MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected internal virtual void OnInternalMenuModeChanged(global::System.EventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    bool global::Quire.DevComponents.WpfRibbon.IPopupParentControl.QueryMouseCapturePopupClose(global::System.Windows.DependencyObject sourceObject) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::Quire.DevComponents.WpfRibbon.eButtonRenderingState GetBorderRenderState() => base.GetBorderRenderState();
 }

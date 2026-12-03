@@ -12,6 +12,9 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class RibbonTabBorder
 {
     [MirrorVerified("Release IL")]
+    public RibbonTabBorder() { }
+
+    [MirrorVerified("Release IL")]
     private static bool IsThicknessValid(object value) => LayoutHelpers.IsThicknessValid(value);
 
     [MirrorVerified("Release IL")]
