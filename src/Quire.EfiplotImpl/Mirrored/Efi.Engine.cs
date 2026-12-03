@@ -259,52 +259,52 @@ internal partial class Engine
 
     private void ScaleAxis(AxisOptions axis, AxisStats stats, bool equalScales)
     {
-        double num = 0.0;
-        double num2 = 0.0;
+        double lower = 0.0;
+        double upper = 0.0;
         if (axis.isULAuto())
         {
             if (equalScales)
             {
-                num2 = Util.MARKER;
+                upper = Util.MARKER;
             }
             else if (Util.MARKER == stats.QPmax)
             {
-                num2 = stats.max;
+                upper = stats.max;
             }
             else
             {
-                num2 = stats.QPmax;
+                upper = stats.QPmax;
             }
         }
         else
         {
-            num2 = axis.ul;
+            upper = axis.ul;
         }
         if (axis.isLLAuto())
         {
             if (equalScales)
             {
-                num = Util.MARKER;
+                lower = Util.MARKER;
             }
             else if (Util.MARKER == stats.QPmin)
             {
-                num = stats.min;
+                lower = stats.min;
             }
             else
             {
-                num = stats.QPmin;
+                lower = stats.QPmin;
             }
         }
         else
         {
-            num = axis.ll;
+            lower = axis.ll;
         }
-        if (Util.FuzzyEquals(num, num2))
+        if (Util.FuzzyEquals(lower, upper))
         {
-            MakeLimitsDifferent(axis, ref num, ref num2);
+            MakeLimitsDifferent(axis, ref lower, ref upper);
         }
-        stats.lowerLimit = num;
-        stats.upperLimit = num2;
+        stats.lowerLimit = lower;
+        stats.upperLimit = upper;
     }
 
     [global::Quire.Mirror.MirrorStub]
