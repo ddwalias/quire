@@ -3,6 +3,7 @@
 #include <string>
 #include <map>
 #include <vector>
+#include <algorithm>
 namespace std { class _Facet_base; }
 #define _CRT_SECURE_NO_WARNINGS
 #include <sys/timeb.h>
@@ -2293,6 +2294,8 @@ template std::_Uninitialized_backout_al<std::allocator<btkImplLogger*>>::~_Unini
 template void std::_Adl_verify_range<btkFSPath**, btkFSPath**>(btkFSPath** const&, btkFSPath** const&);
 template btkFSPath** std::_Copy_memmove<btkFSPath**, btkFSPath**>(btkFSPath**, btkFSPath**, btkFSPath**);
 template btkImplLogger** std::_Copy_memmove<btkImplLogger**, btkImplLogger**>(btkImplLogger**, btkImplLogger**, btkImplLogger**);
+template std::size_t const& std::min<std::size_t>(std::size_t const&, std::size_t const&);
+template std::_Facet_base*& std::forward<std::_Facet_base*&>(std::_Facet_base*&) noexcept;
 template BaselibStringTreeNode*& std::forward<BaselibStringTreeNode*&>(BaselibStringTreeNode*&) noexcept;
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&) noexcept;
 template char* const& std::forward<char* const&>(char* const&) noexcept;

@@ -201,7 +201,9 @@ Batch 96, landed as `19331300f`: constructors and `_Emplace_back` for path-point
 
 Batch 97, landed as `f44113fa5`: destructors for the path-pointer and allocator-backed logger-pointer uninitialized-backout helpers (2 exports). The native gate checked 636 functions with no failures or unverified targets.
 
-Batch 98 prepared: pointer-range verification and `std::_Copy_memmove` for path and logger pointers (3 exports). The native gate checked 639 functions with no failures or unverified targets; pending lane merge.
+Batch 98, landed as `a6dcb4d12`: pointer-range verification and `std::_Copy_memmove` for path and logger pointers (3 exports). The native gate checked 639 functions with no failures or unverified targets.
+
+Batch 99 prepared: `std::min<size_t>` and `std::forward` for facet pointers (2 exports). The native gate checked 641 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -217,4 +219,5 @@ Batch 98 prepared: pointer-range verification and `std::_Copy_memmove` for path 
 - `btkUBuf::getBuffer` remains parked after its 8-byte original (`mov rax, [rcx]; sub rax, 0x18; ret`) did not resolve from the current minimal class declaration; revisit after the `btkUBufData` type and symbol ownership are modeled.
 - `std::_Get_size_of_n<8/16/40/96>` remains parked: their explicit instantiations introduced 12 exception-related exports with byte mismatches or unverified call targets; removing the family restored a clean native gate.
 - `std::_Destroy_range<btkFSPath**, btkFSPath**>` remains parked after explicit instantiation left the decorated export unresolved at link time.
+- The five scalar `iosize` specializations remain parked: `sizeof(T)` candidates compile to 6-byte bodies, while the originals are 408–425 bytes and require the serializer's type-specific logic.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
