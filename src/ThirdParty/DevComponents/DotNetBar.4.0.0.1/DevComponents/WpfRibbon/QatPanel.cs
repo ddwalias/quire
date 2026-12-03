@@ -166,9 +166,9 @@ public partial class QatPanel
         }
         if (flag)
         {
-            for (int num2 = num; num2 >= 0; num2--)
+            for (int index = num; index >= 0; index--)
             {
-                UIElement element = m_GeneratedChildren[num2];
+                UIElement element = m_GeneratedChildren[index];
                 if (Qat.GetIsOverflowItem(element))
                 {
                     m_Children.Remove(element);
