@@ -1015,6 +1015,8 @@ private:
     int spinNum;
 };
 
+class btkSWBranch;
+
 class btkXArrayImpl {
 public:
     unsigned int _GetSize() const;
@@ -1679,6 +1681,18 @@ template class btkAutoPtr<LogStackAnchorT, FreeByCxxDelete<LogStackAnchorT>>;
 template class btkAutoPtr<btkLogger, FreeByRCRelease<btkLogger>>;
 template btkAutoPtr<char, btkStrAllocatorBase>::btkAutoPtr(btkAutoPtr<char, btkStrAllocatorBase>&&);
 template class btkRefCountable::Ptr<btkPrivateStorage::CryptorT>;
+template BaselibStringTreeNode*&& std::move<BaselibStringTreeNode*&>(BaselibStringTreeNode*&);
+template btkImplLogger*&& std::move<btkImplLogger*&>(btkImplLogger*&);
+template btkRefCountable::Ptr<btkPrivateStorage::CryptorT>&& std::move<btkRefCountable::Ptr<btkPrivateStorage::CryptorT>&>(btkRefCountable::Ptr<btkPrivateStorage::CryptorT>&);
+template std::allocator<char>&& std::move<std::allocator<char>&>(std::allocator<char>&);
+template std::allocator<BaselibStringTreeNode>&& std::move<std::allocator<BaselibStringTreeNode>&>(std::allocator<BaselibStringTreeNode>&);
+template std::string&& std::move<std::string&>(std::string&);
+template std::map<std::string, std::string>&& std::move<std::map<std::string, std::string>&>(std::map<std::string, std::string>&);
+template std::tuple<std::string&&>&& std::move<std::tuple<std::string&&>&>(std::tuple<std::string&&>&);
+template btkFSPath&& std::move<btkFSPath&>(btkFSPath&);
+template btkSWBranch&& std::move<btkSWBranch&>(btkSWBranch&);
+template btkSWVersion&& std::move<btkSWVersion&>(btkSWVersion&);
+template unsigned __int64&& std::move<unsigned __int64&>(unsigned __int64&);
 
 template<class T, class ArrayImpl, class IterImpl>
 T* btkXArrayBase<T, ArrayImpl, IterImpl>::GetDataPtr() const { return data; }

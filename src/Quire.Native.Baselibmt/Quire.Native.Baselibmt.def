@@ -585,3 +585,15 @@ EXPORTS
     ??0?$Ptr@UCryptorT@btkPrivateStorage@@@btkRefCountable@@QEAA@$$QEAV01@@Z @284
     ??C?$Ptr@UCryptorT@btkPrivateStorage@@@btkRefCountable@@QEBAPEAUCryptorT@btkPrivateStorage@@XZ @2205
     ?Value@?$Ptr@UCryptorT@btkPrivateStorage@@@btkRefCountable@@QEBAPEAUCryptorT@btkPrivateStorage@@XZ @5994
+    ??$move@AEAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@std@@YA$$QEAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@0@AEAPEAU10@@Z @234
+    ??$move@AEAPEAVbtkImplLogger@@@std@@YA$$QEAPEAVbtkImplLogger@@AEAPEAV1@@Z @235
+    ??$move@AEAV?$Ptr@UCryptorT@btkPrivateStorage@@@btkRefCountable@@@std@@YA$$QEAV?$Ptr@UCryptorT@btkPrivateStorage@@@btkRefCountable@@AEAV12@@Z @236
+    ??$move@AEAV?$allocator@D@std@@@std@@YA$$QEAV?$allocator@D@0@AEAV10@@Z @237
+    ??$move@AEAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@std@@@std@@YA$$QEAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@0@AEAV10@@Z @238
+    ??$move@AEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@YA$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@AEAV10@@Z @239
+    ??$move@AEAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@@std@@YA$$QEAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@0@AEAV10@@Z @241
+    ??$move@AEAV?$tuple@$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@YA$$QEAV?$tuple@$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@0@AEAV10@@Z @242
+    ??$move@AEAVbtkFSPath@@@std@@YA$$QEAVbtkFSPath@@AEAV1@@Z @243
+    ??$move@AEAVbtkSWBranch@@@std@@YA$$QEAVbtkSWBranch@@AEAV1@@Z @244
+    ??$move@AEAVbtkSWVersion@@@std@@YA$$QEAVbtkSWVersion@@AEAV1@@Z @245
+    ??$move@AEA_K@std@@YA$$QEA_KAEA_K@Z @246
