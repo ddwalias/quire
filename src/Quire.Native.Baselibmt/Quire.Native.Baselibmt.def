@@ -1,4 +1,18 @@
 EXPORTS
+    ?Write@btkDummyLogSubStream@@UEAAXPEAX_K@Z @6059
+    ?StartOp@btkDummyLogger@@UEAAXPEBD@Z @5718
+    ?Release@btkStdoutLogStream@@UEAAXXZ @5254
+    ?Release@btkDummyLogger@@UEAAXXZ @5244
+    ?Release@btkDummyLogSubStream@@UEAAXXZ @5243
+    ?Release@btkDummyLogStream@@UEAAXXZ @5241
+    ?Printf@btkDummyLogSubStream@@UEAAXPEBDPEAD@Z @5072
+    ?Flush@btkDummyLogSubStream@@UEAAXXZ @3737
+    ?FinishOp@btkDummyLogger@@UEAAXXZ @3697
+    ?DetachLogger@btkStdoutLogStream@@UEAAXPEAVbtkImplLogger@@@Z @3539
+    ?DetachLogger@btkDummyLogStream@@UEAAXPEAVbtkImplLogger@@@Z @3537
+    ?Close@btkDummyLogStream@@UEAAXXZ @3264
+    ?AttachLogger@btkStdoutLogStream@@UEAAXPEAVbtkImplLogger@@@Z @3127
+    ?AttachLogger@btkDummyLogStream@@UEAAXPEAVbtkImplLogger@@@Z @3125
     ??$btkMemCmp@D@@YAHPEBD0_K@Z @181
     ??$btkMemCopy@D@@YAPEADPEADPEBD_K@Z @183
     ??$btkMemCopy@_W@@YAPEA_WPEA_WPEB_W_K@Z @184

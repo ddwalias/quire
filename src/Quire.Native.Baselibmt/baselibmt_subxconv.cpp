@@ -1403,9 +1403,27 @@ struct __timeb64;
 
 class btkDummyLogStream {
 public:
+    virtual void AttachLogger(btkImplLogger*);
+    virtual void Close();
+    virtual void DetachLogger(btkImplLogger*);
+    virtual void Release();
     virtual bool LogMessage(__timeb64*, char, btkString const&, btkString const&, int, btkString const&);
     virtual bool MuteLoggersAreSuppressed() const;
     virtual LogLevelT GetVerboseLevel() const;
+};
+
+class btkStdoutLogStream {
+public:
+    virtual void AttachLogger(btkImplLogger*);
+    virtual void DetachLogger(btkImplLogger*);
+    virtual void Release();
+};
+
+class btkDummyLogger {
+public:
+    virtual void FinishOp();
+    virtual void Release();
+    virtual void StartOp(char const*);
 };
 
 class btkRegistryMSNode {
@@ -1428,6 +1446,11 @@ private:
 class btkDummyLogSubStream {
 protected:
     virtual bool OnClose();
+public:
+    virtual void Flush();
+    virtual void Printf(char const*, char*);
+    virtual void Release();
+    virtual void Write(void*, std::size_t);
 };
 
 class btkForkIStream {
@@ -2006,6 +2029,20 @@ LogLevelT btkDummyLogStream::GetVerboseLevel() const { return static_cast<LogLev
 bool btkDummyLogStream::LogMessage(__timeb64*, char, btkString const&, btkString const&, int, btkString const&) {
     return true;
 }
+void btkDummyLogStream::AttachLogger(btkImplLogger*) {}
+void btkDummyLogStream::Close() {}
+void btkDummyLogStream::DetachLogger(btkImplLogger*) {}
+void btkDummyLogStream::Release() {}
+void btkStdoutLogStream::AttachLogger(btkImplLogger*) {}
+void btkStdoutLogStream::DetachLogger(btkImplLogger*) {}
+void btkStdoutLogStream::Release() {}
+void btkDummyLogger::FinishOp() {}
+void btkDummyLogger::Release() {}
+void btkDummyLogger::StartOp(char const*) {}
+void btkDummyLogSubStream::Flush() {}
+void btkDummyLogSubStream::Printf(char const*, char*) {}
+void btkDummyLogSubStream::Release() {}
+void btkDummyLogSubStream::Write(void*, std::size_t) {}
 bool btkRegistryMSNode::NeedsDelete() const { return true; }
 void btkLogOptions::UseHourLogs(bool value) { useHourLogs = value; }
 void httpEntityHeader::Clear() { value = 0; }

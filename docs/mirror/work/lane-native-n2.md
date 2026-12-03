@@ -217,7 +217,9 @@ Batch 104, landed as `9edd989bf`: allocator deallocation and object deletion for
 
 Batch 105, landed as `a76b29289`: tree-node free-list release helper (1 export). The native gate checked 650 functions with no failures or unverified targets.
 
-Batch 106 prepared: byte compare/copy/move and wide-character copy/move helpers (5 exports). The native gate checked 655 functions with no failures or unverified targets; pending lane merge.
+Batch 106, landed as `6162d08f6`: byte compare/copy/move and wide-character copy/move helpers (5 exports). The native gate checked 655 functions with no failures or unverified targets.
+
+Batch 107 prepared: empty logging callbacks for dummy/stdout streams and logger substreams (14 exports). The native gate checked 669 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
