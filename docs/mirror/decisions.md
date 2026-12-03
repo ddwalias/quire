@@ -1,5 +1,9 @@
 # Current project decisions
 
+## D41: the ICU projects build with MSVC 14.24 (2026-12-03)
+
+The Rich headers of the original DLLs show that only ucore68, udata68 and ui18n68 were linked by the 2019 toolset (14.24, linker 28314); every other native original, the third-party libraries included, was linked by the same toolset family as the pinned one (D19). The native gate therefore builds the three ICU projects with MSVC 14.24 from a Visual Studio 2019 Build Tools instance (C:\BuildTools\VS16.11-msvc14.24, or QUIRE_MSVC_LEGACY_INSTANCE) and requires their DLLs to be linked by that toolset; all other native projects keep the main pin. Microsoft's 2019 channel ships the last 14.24 servicing build (linker 28326) under the folder 14.24.28314, not the original 28314, so the DLL check pins 28326. Install: vs_buildtools.exe (aka.ms/vs/16/release/vs_buildtools.exe) --installPath C:\BuildTools\VS16.11-msvc14.24 --add Microsoft.VisualStudio.Component.VC.14.24.x86.x64. The ICU projects must name v142, VCToolsVersion 14.24.28314 and TargetFrameworkVersion v4.8 in their project files and build scripts.
+
 ## D40: libraries PTC builds from source are built from source by Quire (2026-12-02)
 
 The user ruled that where PTC has a library's source and builds it itself, Quire does the same. PTC's own PDB paths decide

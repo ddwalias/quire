@@ -34,11 +34,36 @@ import uuid
 import native_bytes
 import native_linked
 from native_bytes import anonymous
-from release_il import RAW_BYTES, ROOT, git, mathcad_install, msbuild, msvc_mismatch, run
+from release_il import LINKER_PRODUCT, RAW_BYTES, ROOT, git, mathcad_install, msbuild, msvc_mismatch, rich_builds, run
 from layout import project_file, projects as layout_projects
 
 ASSEMBLY_MAP = Path('docs') / 'mirror' / 'assembly-map.json'
 MANIFEST = Path('docs') / 'mirror' / 'native' / 'internal-targets.json'
+
+
+# The ICU DLLs were linked by MSVC 14.24 (Visual Studio 2019 16.4; original linker build 28314), not by the
+# toolset every other original uses (D19), so these projects build with the 14.24 toolset (the 2019 channel ships its
+# last servicing build, linker 28326, under the folder 14.24.28314) in its own Build Tools instance.
+LEGACY_TOOLSET = {'Quire.Native.Ucore68', 'Quire.Native.Udata68', 'Quire.Native.Ui18n68'}
+LEGACY_VERSION = '14.24.28314'
+LEGACY_BUILD = 28326  # the installed 14.24 linker; as with the main toolset a candidate must be linked by the pinned build
+LEGACY_INSTANCE = Path(r'C:\BuildTools\VS16.11-msvc14.24')  # QUIRE_MSVC_LEGACY_INSTANCE overrides
+
+
+def legacy_instance(environ=os.environ):
+    """The Build Tools instance that has MSVC LEGACY_VERSION; fails closed when it is not installed."""
+    path = Path(environ.get('QUIRE_MSVC_LEGACY_INSTANCE') or LEGACY_INSTANCE)
+    if not (path / 'VC' / 'Tools' / 'MSVC' / LEGACY_VERSION / 'bin' / 'Hostx64' / 'x64' / 'cl.exe').is_file():
+        raise RuntimeError(f'MSVC {LEGACY_VERSION} not found under {path}: install the Visual Studio 2019 Build Tools '
+                           f'component Microsoft.VisualStudio.Component.VC.14.24.x86.x64 (docs/mirror/native)')
+    return path
+
+
+def legacy_mismatch(dll):
+    """Why a DLL was not linked by MSVC LEGACY_VERSION (None when it was)."""
+    linkers = {build for product, build in rich_builds(dll) if product == LINKER_PRODUCT}
+    return None if linkers == {LEGACY_BUILD} else f'linker builds {sorted(linkers)}; MSVC {LEGACY_VERSION} is required'
+
 
 
 def native_projects(root=ROOT):
@@ -68,12 +93,15 @@ def build(root, project, work, log, timeout, link_map=False, whole_program=None)
     out, obj = work / 'bin', work / 'obj'
     env = {**os.environ, '_LINK_': f'/MAP:{out / "candidate.map"}'} if link_map else None
     override = [] if whole_program is None else [f'-p:WholeProgramOptimization={str(whole_program).lower()}']
-    run([msbuild(), project_file(root, project, '.vcxproj'), '-t:Rebuild', '-p:Configuration=Release',
-         '-p:Platform=x64', f'-p:OutDir={out}{os.sep}', f'-p:IntDir={obj}{os.sep}', '-nologo', '-v:m', *override],
+    legacy = project in LEGACY_TOOLSET
+    tool = legacy_instance() / 'MSBuild' / 'Current' / 'Bin' / 'amd64' / 'MSBuild.exe' if legacy else msbuild()
+    toolset = ['-p:PlatformToolset=v142', f'-p:VCToolsVersion={LEGACY_VERSION}', '-p:TargetFrameworkVersion=v4.8'] if legacy else []
+    run([tool, project_file(root, project, '.vcxproj'), '-t:Rebuild', '-p:Configuration=Release',
+         '-p:Platform=x64', f'-p:OutDir={out}{os.sep}', f'-p:IntDir={obj}{os.sep}', '-nologo', '-v:m', *toolset, *override],
         root, log, timeout, env)
     dlls = sorted(out.glob('*.dll'))
     for dll in dlls:
-        if reason := msvc_mismatch(dll):
+        if reason := (legacy_mismatch if legacy else msvc_mismatch)(dll):
             raise RuntimeError(f'{dll.name}: {reason}')
     if link_map:
         if len(dlls) != 1 or not (out / 'candidate.map').is_file():
