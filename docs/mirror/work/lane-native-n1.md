@@ -159,6 +159,13 @@
 - Tried the standard bounded copy/pad loop for `btk_stpncpy`; it remained 64 vs 60 bytes. `native_permute.py` searched 345 variants (281 did not build), with no exact match; removed the candidate and parked the export pending its original control-flow and memset-call scheduling.
 - Added exact `btk_wcpncpy` using the original bounded source/destination offset, with zero-padding when the terminator appears before the count is exhausted. Strict two-project native gate passed with 1,166 checked; base counts were `rtlcoremt` 564/1,031 and `utfstrmt` 11/117; candidate counts are 565/1,031 and 11/117.
 
+## UTF-32 search revisit (2026-12-03)
+
+- Revisited `btk_u32schr` with a separate first-element check, a second loop shape, and 5 minutes of `native_permute.py` (305 attempts; 143 did not build). Builds remained 37/38 bytes against 35; inspecting the 37-byte candidate showed the first mismatch at `+0x3` (`JE` versus original `JNE`). A positive non-null guard preserved that mismatch, and the candidate was removed. The export remains parked because MSVC lays out its null return at the end instead of immediately before the scan; exact counts are unchanged at `rtlcoremt` 565/1,031 and `utfstrmt` 11/117.
+- Revisited `btk_u32scmp` with an offset-based code-unit comparison. The optimizer folded the first form to a direct load, differing at byte `+0x0` (`8B` versus original `48`); making the offset and load volatile expanded it to 57 bytes against 39. Both candidates were removed; the offset-register scheduling remains parked.
+- A null-initialized result-pointer form of `btk_u32schr` emitted 38 bytes against 35 and was removed; the branch-layout mismatch remains parked.
+- Tried `btk_u32spncpy` with the original pointer-offset loop and `memset` padding helper. The first mismatch is the zero-fill byte count: the compiler uses an 8-byte `LEA` for `count * 4` or `count <<= 2`, while the original uses `shl r8, 2`, leaving the candidate four bytes too long (72 vs 68). Removed the candidate and parked it pending a C shape that preserves the immediate shift; counts remain 565/1,031 and 11/117.
+
 ## Requests for the maintainer
 
 1. `native_gate.py` has no export-set parity check. This is intentional for in-progress projects, but it needs the check before the project claims completion.
