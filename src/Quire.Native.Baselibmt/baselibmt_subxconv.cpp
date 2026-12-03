@@ -1333,6 +1333,7 @@ private:
 
 struct TreeNodeT {
     bool IsEmpty() const;
+    bool IsRoot() const;
     void Retain();
 private:
     char reserved[16];
@@ -1453,9 +1454,24 @@ private:
 };
 
 class btkHTTPStreamBase {
+public:
+    int GetStatus();
+    bool IsChunked();
 protected:
     virtual bool DoUseURI(char const*, char const*, int, char const*);
     virtual bool OnAuthenticate(char const*, char const*, btkString&, btkString&, bool);
+private:
+    char reserved[0x254];
+    int status;
+    char reserved1[0x29];
+    bool chunked;
+};
+
+class btkPathTree {
+public:
+    bool IsDangling() const;
+private:
+    void* node;
 };
 
 class btkHTTPStream {
@@ -2180,6 +2196,7 @@ unsigned __int64 btkDNSMessage::GetBufSize() { return bufSize; }
 char* btkDNSMessage::GetDataBuf() { return data; }
 bool btkDNSMessage::IsEmpty() { return dataSize == 0; }
 bool TreeNodeT::IsEmpty() const { return size == 0; }
+bool TreeNodeT::IsRoot() const { return *reinterpret_cast<void* const*>(this) == this; }
 std::basic_streambuf<char>* btkIStream::GetIStreamBuf() { return streambuf; }
 char const* btkMBStrFunc::IstreamConv::GetResult() { return result; }
 btkEvent* btkEventProcessor::Event::GetEvent() { return event; }
@@ -2243,6 +2260,9 @@ bool btkNetBaseServer::OnInit() { return true; }
  btkNetBaseServer::ServerLoopAction btkNetBaseServer::OnRequest(btkSocketStream*, bool) { return static_cast<ServerLoopAction>(2); }
 bool btkHTTPStreamBase::DoUseURI(char const*, char const*, int, char const*) { return true; }
 bool btkHTTPStreamBase::OnAuthenticate(char const*, char const*, btkString&, btkString&, bool) { return false; }
+int btkHTTPStreamBase::GetStatus() { return status; }
+bool btkHTTPStreamBase::IsChunked() { return chunked; }
+bool btkPathTree::IsDangling() const { return node == nullptr; }
 bool btkHTTPStream::NeedsRedirection(char const*, btkString&) { return false; }
 bool btkProperties::IsAwareOf(char const*) const { return true; }
 bool btkNetThread::IsExitSignaled() { return true; }

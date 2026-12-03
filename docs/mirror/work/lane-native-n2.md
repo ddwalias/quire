@@ -268,6 +268,7 @@ Batch 133, landed as `3cee9d72f`: `dsArrayIter<trap>::MoveToNext` and `TreeNodeT
 Batch 134, landed as `684dc3082`: narrow/wide URI `is 8-bit`, `is digit`, and `is escape` predicates (5 exports). The native gate checked 765 functions with no failures or unverified targets.
 Batch 135, landed as `7ed9db01d`: narrow/wide URI hexadecimal digit predicates (2 exports). The native gate checked 767 functions with no failures or unverified targets.
 Batch 136 exploration produced no exact exports; after reverting URI nibble encode/decode candidates, the native gate still checked 767 functions with no failures or unverified targets.
+Batch 137 prepared: `btkHTTPStreamBase::GetStatus`, `IsChunked`, `btkPathTree::IsDangling`, and `TreeNodeT::IsRoot` (4 exports). The native gate checked 771 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -286,6 +287,7 @@ Batch 136 exploration produced no exact exports; after reverting URI nibble enco
 - The five scalar `iosize` specializations remain parked: `sizeof(T)` candidates compile to 6-byte bodies, while the originals are 408–425 bytes and require the serializer's type-specific logic.
 - The four `btkMapBase` indexed value accessors and four indexed key accessors remain parked: explicit template members compile to 15-byte and 10-byte bodies, respectively, against 19-byte and 11-byte originals.
 - The narrow and wide URI nibble encode/decode helpers remain parked: encode candidates select the alternate base immediate at the wrong offset, and decode candidates differ in their final branch instruction.
+- `btkFSEntry::IsAbsolute` and `btkFSPath::IsAbsolute` remain parked: both direct flag tests emit 12-byte candidates against 11-byte originals.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
 - `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.

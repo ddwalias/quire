@@ -1,4 +1,8 @@
 EXPORTS
+    ?GetStatus@btkHTTPStreamBase@@QEAAHXZ @4261
+    ?IsChunked@btkHTTPStreamBase@@QEAA_NXZ @4461
+    ?IsDangling@btkPathTree@@QEBA_NXZ @4464
+    ?IsRoot@TreeNodeT@@QEBA_NXZ @4580
     ?uriIsHexDigit@@YA_ND@Z @6871
     ?uriIsHexDigit@@YA_N_W@Z @6872
     ?uriIs8Bits@@YA_N_W@Z @6862
