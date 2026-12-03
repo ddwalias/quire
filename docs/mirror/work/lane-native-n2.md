@@ -207,7 +207,11 @@ Batch 99, landed as `5333e7769`: `std::min<size_t>` and `std::forward` for facet
 
 Batch 100, landed as `0611ceba9`: `std::endl` and `std::ends` for narrow streams (2 exports). The native gate checked 643 functions with no failures or unverified targets.
 
-Batch 101 prepared: allocator propagation and wrapped-iterator update for the tree allocator and path pointers (2 exports). The native gate checked 645 functions with no failures or unverified targets; pending lane merge.
+Batch 101, landed as `316eea307`: allocator propagation and wrapped-iterator update for the tree allocator and path pointers (2 exports). The native gate checked 645 functions with no failures or unverified targets.
+
+Batch 102 exploration produced no exact exports; after reverting candidates, the native gate checked 645 functions with no failures or unverified targets.
+
+Batch 103 prepared: uninitialized value-construction helper for path pointers (1 export). The native gate checked 647 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -225,4 +229,10 @@ Batch 101 prepared: allocator propagation and wrapped-iterator update for the tr
 - `std::_Destroy_range<btkFSPath**, btkFSPath**>` remains parked after explicit instantiation left the decorated export unresolved at link time.
 - The five scalar `iosize` specializations remain parked: `sizeof(T)` candidates compile to 6-byte bodies, while the originals are 408–425 bytes and require the serializer's type-specific logic.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
+- `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
+- `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.
+- `std::_Uninitialized_copy_unchecked` for path pointers remains parked: its candidate calls `memcpy`, while Mathcad calls the `memmove` import thunk.
+- The 16-byte allocation/deallocation helpers remain parked: both allocation candidates differ at their overflow branch, deallocation is shorter than the original, and the family introduces exception exports with byte mismatches and unverified targets.
+- The string-tree `_Kfn` key extractor remains parked after direct instantiation left its export unresolved and an explicit specialization did not match the standard-library declaration.
+- `std::_Tree<...>::_Lower_bound_duplicate` remains parked after direct member instantiation did not emit the exported symbol.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
