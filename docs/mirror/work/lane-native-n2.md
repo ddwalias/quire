@@ -258,7 +258,8 @@ Batch 124, landed as `b5ba2ca2d`: local logger release callback (1 export). The 
 Batch 125, landed as `4fe0ebd52`: empty queue state predicate (1 export). The native gate checked 744 functions with no failures or unverified targets.
 
 Batch 126, landed as `15b7a6b13`: socket stream buffer error accessor (1 export). The native gate checked 745 functions with no failures or unverified targets.
-Batch 127 prepared: `pointer_traits<char*>::pointer_to` and the char allocator copy-selection helper (2 exports). The native gate checked 747 functions with no failures or unverified targets; pending lane merge.
+Batch 127, landed as `564a7d5cd`: `pointer_traits<char*>::pointer_to` and the char allocator copy-selection helper (2 exports). The native gate checked 747 functions with no failures or unverified targets.
+Batch 128 prepared: `btkMBStrFunc::PrintfConv::GetResult` (1 export). The native gate checked 748 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

@@ -1252,6 +1252,7 @@ public:
     class PrintfConv {
     public:
         ~PrintfConv();
+        char const* GetResult();
     };
     class IstreamConv {
     public:
@@ -2249,6 +2250,7 @@ void btkLocalLogger::Release() {}
 btkSelectEvent* btkSelectEvent::GetSelectEvent() { return this; }
 void thrGuard::OnIdle() {}
 btkMBStrFunc::PrintfConv::~PrintfConv() {}
+char const* btkMBStrFunc::PrintfConv::GetResult() { return reinterpret_cast<char const*>(this); }
 void __empty_global_delete(void*) noexcept {}
 void __empty_global_delete(void*, std::size_t) noexcept {}
 void btkStrBufRegistryActivate(bool) {}

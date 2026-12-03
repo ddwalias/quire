@@ -1,4 +1,5 @@
 EXPORTS
+    ?GetResult@PrintfConv@btkMBStrFunc@@QEAAPEBDXZ @4179
     ?pointer_to@?$pointer_traits@PEAD@std@@SAPEADAEAD@Z @6683
     ?select_on_container_copy_construction@?$_Default_allocator_traits@V?$allocator@D@std@@@std@@SA?AV?$allocator@D@2@AEBV32@@Z @6737
     ?GetError@btkSocketStreamBuf@@QEAA?AW4errstatus@@XZ @3947
