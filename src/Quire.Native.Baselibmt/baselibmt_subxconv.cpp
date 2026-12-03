@@ -8,6 +8,10 @@
 
 template std::basic_string<char>::size_type std::basic_string<char>::size() const noexcept;
 using BaselibStringTree = std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>, std::allocator<std::pair<const std::string, std::string>>, false>>;
+using BaselibStringTreePair = std::pair<const std::string, std::string>;
+using BaselibStringTreeNode = std::_Tree_node<BaselibStringTreePair, void*>;
+using BaselibStringTreeValue = std::_Tree_val<std::_Tree_simple_types<BaselibStringTreePair>>;
+using BaselibStringValue = std::_String_val<std::_Simple_types<char>>;
 template std::size_t BaselibStringTree::size() const noexcept;
 template int std::_Narrow_char_traits<char, int>::eof() noexcept;
 
@@ -2151,3 +2155,11 @@ template btkFSPath&& std::forward<btkFSPath>(btkFSPath&);
 template btkImplLogger*&& std::forward<btkImplLogger*>(btkImplLogger*&);
 template std::size_t std::_Get_size_of_n<true>(std::size_t);
 template std::size_t std::_Convert_size<std::size_t, std::size_t>(std::size_t) noexcept;
+template const BaselibStringTreeValue* std::addressof<const BaselibStringTreeValue>(const BaselibStringTreeValue&) noexcept;
+template BaselibStringTreeNode** std::addressof<BaselibStringTreeNode*>(BaselibStringTreeNode*&) noexcept;
+template BaselibStringTreePair* std::addressof<BaselibStringTreePair>(BaselibStringTreePair&) noexcept;
+template std::_Container_proxy* std::addressof<std::_Container_proxy>(std::_Container_proxy&) noexcept;
+template BaselibStringValue* std::addressof<BaselibStringValue>(BaselibStringValue&) noexcept;
+template BaselibStringTree* std::addressof<BaselibStringTree>(BaselibStringTree&) noexcept;
+template BaselibStringTreeValue* std::addressof<BaselibStringTreeValue>(BaselibStringTreeValue&) noexcept;
+template std::basic_stringbuf<char>* std::addressof<std::basic_stringbuf<char>>(std::basic_stringbuf<char>&) noexcept;
