@@ -213,7 +213,9 @@ Batch 102 exploration produced no exact exports; after reverting candidates, the
 
 Batch 103, landed as `3cf09dac5`: uninitialized value-construction helper for path pointers (1 export). The native gate checked 647 functions with no failures or unverified targets.
 
-Batch 104 prepared: allocator deallocation and object deletion for container proxies (2 exports). The native gate checked 649 functions with no failures or unverified targets; pending lane merge.
+Batch 104, landed as `9edd989bf`: allocator deallocation and object deletion for container proxies (2 exports). The native gate checked 649 functions with no failures or unverified targets.
+
+Batch 105 prepared: tree-node free-list release helper (1 export). The native gate checked 650 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -237,4 +239,7 @@ Batch 104 prepared: allocator deallocation and object deletion for container pro
 - The 16-byte allocation/deallocation helpers remain parked: both allocation candidates differ at their overflow branch, deallocation is shorter than the original, and the family introduces exception exports with byte mismatches and unverified targets.
 - The string-tree `_Kfn` key extractor remains parked after direct instantiation left its export unresolved and an explicit specialization did not match the standard-library declaration.
 - `std::_Tree<...>::_Lower_bound_duplicate` remains parked after direct member instantiation did not emit the exported symbol.
+- `std::_Container_base12::_Alloc_proxy<std::allocator<std::_Container_proxy>>` remains parked after explicit instantiation left its decorated export unresolved at link time.
+- The tree-node `_Buyheadnode` helper remains parked: its candidate introduces exception exports with byte mismatches and an aligned allocation helper mismatch.
+- The tree-node `_Freenode` helper remains parked: the candidate body is 63 bytes against the 184-byte original and also materializes a mismatching string destructor.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

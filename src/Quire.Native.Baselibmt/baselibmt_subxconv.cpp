@@ -13,6 +13,7 @@ template std::basic_string<char>::size_type std::basic_string<char>::size() cons
 using BaselibStringTree = std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>, std::allocator<std::pair<const std::string, std::string>>, false>>;
 using BaselibStringTreePair = std::pair<const std::string, std::string>;
 using BaselibStringTreeNode = std::_Tree_node<BaselibStringTreePair, void*>;
+using BaselibStringTreeNodeType = std::_Tree_node<BaselibStringTreePair, void*>;
 using BaselibStringTreeValue = std::_Tree_val<std::_Tree_simple_types<BaselibStringTreePair>>;
 using BaselibStringValue = std::_String_val<std::_Simple_types<char>>;
 template std::size_t BaselibStringTree::size() const noexcept;
@@ -2304,6 +2305,7 @@ template void std::_Seek_wrapped<btkFSPath**, btkFSPath**>(btkFSPath**&, btkFSPa
 template btkFSPath** std::_Uninitialized_value_construct_n_unchecked1<btkFSPath**, std::size_t>(btkFSPath**, std::size_t);
 template void std::_Deallocate_plain<std::allocator<std::_Container_proxy>>(std::allocator<std::_Container_proxy>&, std::_Container_proxy* const) noexcept;
 template void std::_Delete_plain_internal<std::allocator<std::_Container_proxy>>(std::allocator<std::_Container_proxy>&, std::_Container_proxy* const) noexcept;
+template void BaselibStringTreeNodeType::_Freenode0<std::allocator<BaselibStringTreeNodeType>>(std::allocator<BaselibStringTreeNodeType>&, BaselibStringTreeNodeType*) noexcept;
 using BaselibStringTreeTraits = std::_Tmap_traits<std::string, std::string, std::less<std::string>, std::allocator<BaselibStringTreePair>, false>;
 template BaselibStringTreeNode*& std::forward<BaselibStringTreeNode*&>(BaselibStringTreeNode*&) noexcept;
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&) noexcept;
