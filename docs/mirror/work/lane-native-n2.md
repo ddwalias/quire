@@ -229,7 +229,9 @@ Batch 110, landed as `96dbb1d58`: empty string-buffer registry callbacks, empty 
 
 Batch 111 exploration produced no exact exports; after reverting candidates, the native gate checked 695 functions with no failures or unverified targets.
 
-Batch 112 prepared: the multibyte conversion helper destructor (1 export). The native gate checked 696 functions with no failures or unverified targets; pending lane merge.
+Batch 112, landed as `e6ade9abf`: the multibyte conversion helper destructor (1 export). The native gate checked 696 functions with no failures or unverified targets.
+
+Batch 113 prepared: `ScopeGuard` and `AutoCloser` pointer assignment and detach helpers (6 exports). The native gate checked 702 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

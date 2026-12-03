@@ -1,4 +1,10 @@
 EXPORTS
+    ?SetOpen@AutoCloser@btkFile@@QEAAXPEAV2@@Z @5595
+    ?SetOpen@AutoCloser@btkFile@@QEAAXAEAV2@@Z @5594
+    ?SetLocked@ScopeGuard@btkFLock@@QEAAXPEAV2@@Z @5565
+    ?SetLocked@ScopeGuard@btkFLock@@QEAAXAEAV2@@Z @5564
+    ?Detach@ScopeGuard@btkFLock@@QEAAXXZ @3525
+    ?Detach@AutoCloser@btkFile@@QEAAXXZ @3524
     ??1PrintfConv@btkMBStrFunc@@QEAA@XZ @1487
     ?btkStrBufRegistryDump@@YAXXZ @6449
     ?btkStrBufRegistryActivate@@YAX_N@Z @6448

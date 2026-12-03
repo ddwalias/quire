@@ -99,6 +99,14 @@ private:
 
 class btkFLock {
 public:
+    class ScopeGuard {
+    public:
+        void SetLocked(btkFLock&);
+        void SetLocked(btkFLock*);
+        void Detach();
+    private:
+        void* value;
+    };
     explicit operator bool() const;
     bool DoesOwnHandle() const;
 private:
@@ -110,6 +118,14 @@ private:
 
 class btkFile {
 public:
+    class AutoCloser {
+    public:
+        void SetOpen(btkFile&);
+        void SetOpen(btkFile*);
+        void Detach();
+    private:
+        void* value;
+    };
     explicit operator bool() const;
     operator void*() const;
 private:
@@ -1624,6 +1640,13 @@ private:
 };
 
 BtkSubXConv::BtkSubXConv() : rc(0) {}
+
+void btkFLock::ScopeGuard::SetLocked(btkFLock& other) { value = &other; }
+void btkFLock::ScopeGuard::SetLocked(btkFLock* other) { value = other; }
+void btkFLock::ScopeGuard::Detach() { value = nullptr; }
+void btkFile::AutoCloser::SetOpen(btkFile& other) { value = &other; }
+void btkFile::AutoCloser::SetOpen(btkFile* other) { value = other; }
+void btkFile::AutoCloser::Detach() { value = nullptr; }
 
 void BtkSubXConv::Cleanup() const {}
 
