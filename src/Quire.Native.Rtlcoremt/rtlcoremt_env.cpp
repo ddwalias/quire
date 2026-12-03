@@ -17,6 +17,7 @@ extern wchar_t const library_prefix_w[] = L"";
 extern char const processor_machine[] = "x86e_win64";
 extern wchar_t const processor_machine_w[] = L"x86e_win64";
 extern unsigned __int64 boot_time;
+extern unsigned int sys_limit_table[14] = {};
 
 
 char const* btkGetEnvLibPathName(void)
@@ -93,6 +94,14 @@ unsigned __int64 btkGetUpTime(void)
         start = current;
     }
     return current - start;
+}
+
+int btkGetSysLimit(int index)
+{
+    if (index >= 0 && index <= 13) {
+        return static_cast<int>(sys_limit_table[index]);
+    }
+    return -1;
 }
 
 wchar_t btkGetEnvSepW(void)

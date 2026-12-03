@@ -426,6 +426,10 @@
         "rva": "0x5d044",
         "size": 8
       },
+      "sys_limit_table": {
+        "rva": "0x5f528",
+        "size": 56
+      },
       "env_path_name": {
         "rva": "0x474a4",
         "size": 5

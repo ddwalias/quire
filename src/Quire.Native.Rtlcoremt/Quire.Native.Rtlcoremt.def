@@ -136,6 +136,7 @@ EXPORTS
     btkGetProMachine @440
     btkGetProMachineW @443
     btkGetProcessorStatus @444
+    btkGetSysLimit @450
     btkGetUpTime @457
     btkGetSwapSize @449
     btkGetTotalMemSize @451
