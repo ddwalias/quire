@@ -374,7 +374,31 @@ public partial class CollapsibleAreaControl
         {
             return !WhiteboardItems.OfType<ICalculationHideableChild>().Any((ICalculationHideableChild hideable) => !hideable.HideFromCalculationContext);
         }
-        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        set
+        {
+            // Release IL materializes the comparison (ceq; ldc.i4.0; ceq) before the early return; a stored changed flag gives that shape.
+            bool changed = HideFromCalculationContext != value;
+            if (!changed)
+            {
+                return;
+            }
+            CompoundCommand nestedCommand = new CompoundCommand();
+            DelegateFunction0<bool> doMethod = () =>
+            {
+                using (new CommandScope(nestedCommand))
+                {
+                    MathboardViewModel.ToggleHideFromCalculationContext();
+                }
+                FirePropertyChanged(new PropertyChangedEventArgs("HideFromCalculationContext"));
+                return true;
+            };
+            Delegate0 undoMethod = () =>
+            {
+                nestedCommand.Undo();
+                FirePropertyChanged(new PropertyChangedEventArgs("HideFromCalculationContext"));
+            };
+            CommandBuffer.Execute(new UndoableCommand("Change HideFromCalculationContext on CollapsibleArea", doMethod, undoMethod));
+        }
     }
 
     public Action GridCellSizeChangedAction { private get; set; }

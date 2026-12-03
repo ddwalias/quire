@@ -234,6 +234,8 @@ public partial class CollapsibleAreaViewModel
         return true;
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("the protect closure ends with ldc.i4.0; cgt.un after its IsNullOrEmpty<char> call (Mathcad), and no source form tried (direct return, != false, == true, bool local) emits it")]
     private void OnToggleProtectState(object arg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override Size StrictMinimumSize
