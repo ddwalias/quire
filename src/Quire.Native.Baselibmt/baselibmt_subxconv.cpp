@@ -64,6 +64,7 @@ protected:
     virtual void Recycle();
     void ClearError();
     void SetError(int);
+    btkObject& operator=(btkObject const&);
 private:
     bool operator==(btkObject const&) const;
     char reserved[4];
@@ -94,6 +95,7 @@ public:
     operator void*() const;
 private:
     void* handle;
+    btkMemMapping& operator=(btkMemMapping const&);
     bool operator==(btkMemMapping const&) const;
 };
 
@@ -495,6 +497,7 @@ public:
     class MapPropField;
     virtual unsigned __int64 Count() const;
 private:
+    btkPropertyMap& operator=(btkPropertyMap const&);
     char reserved[28];
     unsigned int count;
 };
@@ -536,7 +539,7 @@ private:
     unsigned int size;
 };
 
-class btkImplLogger { public: struct LogOp; };
+class btkImplLogger { public: struct LogOp; private: btkImplLogger& operator=(btkImplLogger const&); };
 
 template std::vector<btkImplLogger*>::pointer std::vector<btkImplLogger*>::_Unchecked_end() noexcept;
 template std::vector<btkImplLogger*>::pointer std::vector<btkImplLogger*>::_Unchecked_begin() noexcept;
@@ -793,6 +796,7 @@ public:
     char const* GetFullParentId() const;
     char const* GetId() const;
 private:
+    btkLogger& operator=(btkLogger const&);
     char reserved[16];
     char const* fullParentId;
     char const* fullId;
@@ -1224,6 +1228,8 @@ public:
 class btkLogStream {
 public:
     virtual int GetLogCount();
+private:
+    btkLogStream& operator=(btkLogStream const&);
 };
 
 class btkRegistryUnixNode {
@@ -1404,6 +1410,7 @@ public:
         unsigned int flags;
     };
     virtual bool IsAwareOf(char const*) const;
+    btkProperties& operator=(btkProperties const&);
 private:
     virtual BtkTypeT DoGetNewFieldType(char const*) const;
 };
@@ -1459,6 +1466,16 @@ private:
 
 struct __timeb64;
 
+class btkLocalLogger {
+private:
+    btkLocalLogger& operator=(btkLocalLogger const&);
+};
+
+class btkLoggable {
+private:
+    btkLoggable& operator=(btkLoggable const&);
+};
+
 class btkDummyLogStream {
 public:
     virtual void AttachLogger(btkImplLogger*);
@@ -1468,6 +1485,8 @@ public:
     virtual bool LogMessage(__timeb64*, char, btkString const&, btkString const&, int, btkString const&);
     virtual bool MuteLoggersAreSuppressed() const;
     virtual LogLevelT GetVerboseLevel() const;
+private:
+    btkDummyLogStream& operator=(btkDummyLogStream const&);
 };
 
 class btkStdoutLogStream {
@@ -1475,6 +1494,8 @@ public:
     virtual void AttachLogger(btkImplLogger*);
     virtual void DetachLogger(btkImplLogger*);
     virtual void Release();
+private:
+    btkStdoutLogStream& operator=(btkStdoutLogStream const&);
 };
 
 class btkDummyLogger {
@@ -1484,6 +1505,8 @@ public:
     virtual void FinishOp();
     virtual void Release();
     virtual void StartOp(char const*);
+private:
+    btkDummyLogger& operator=(btkDummyLogger const&);
 };
 
 class btkRegistryMSNode {
@@ -2134,6 +2157,18 @@ void btkDummyLogStream::AttachLogger(btkImplLogger*) {}
 void btkDummyLogStream::Close() {}
 void btkDummyLogStream::DetachLogger(btkImplLogger*) {}
 void btkDummyLogStream::Release() {}
+btkDummyLogStream& btkDummyLogStream::operator=(btkDummyLogStream const&) { return *this; }
+btkDummyLogger& btkDummyLogger::operator=(btkDummyLogger const&) { return *this; }
+btkImplLogger& btkImplLogger::operator=(btkImplLogger const&) { return *this; }
+btkLocalLogger& btkLocalLogger::operator=(btkLocalLogger const&) { return *this; }
+btkLogStream& btkLogStream::operator=(btkLogStream const&) { return *this; }
+btkLoggable& btkLoggable::operator=(btkLoggable const&) { return *this; }
+btkLogger& btkLogger::operator=(btkLogger const&) { return *this; }
+btkMemMapping& btkMemMapping::operator=(btkMemMapping const&) { return *this; }
+btkObject& btkObject::operator=(btkObject const&) { return *this; }
+btkProperties& btkProperties::operator=(btkProperties const&) { return *this; }
+btkPropertyMap& btkPropertyMap::operator=(btkPropertyMap const&) { return *this; }
+btkStdoutLogStream& btkStdoutLogStream::operator=(btkStdoutLogStream const&) { return *this; }
 void btkStdoutLogStream::AttachLogger(btkImplLogger*) {}
 void btkStdoutLogStream::DetachLogger(btkImplLogger*) {}
 void btkStdoutLogStream::Release() {}

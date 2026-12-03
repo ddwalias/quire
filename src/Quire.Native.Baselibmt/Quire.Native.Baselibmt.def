@@ -1,4 +1,16 @@
 EXPORTS
+    ??4btkStdoutLogStream@@AEAAAEAV0@AEBV0@@Z @1877
+    ??4btkPropertyMap@@AEAAAEAV0@AEBV0@@Z @1870
+    ??4btkProperties@@QEAAAEAV0@AEBV0@@Z @1869
+    ??4btkObject@@IEAAAEAV0@AEBV0@@Z @1866
+    ??4btkMemMapping@@AEAAAEAV0@AEBV0@@Z @1864
+    ??4btkLogger@@AEAAAEAV0@AEBV0@@Z @1861
+    ??4btkLoggable@@AEAAAEAV0@AEBV0@@Z @1860
+    ??4btkLogStream@@AEAAAEAV0@AEBV0@@Z @1859
+    ??4btkLocalLogger@@AEAAAEAV0@AEBV0@@Z @1857
+    ??4btkImplLogger@@AEAAAEAV0@AEBV0@@Z @1856
+    ??4btkDummyLogger@@AEAAAEAV0@AEBV0@@Z @1839
+    ??4btkDummyLogStream@@AEAAAEAV0@AEBV0@@Z @1838
     ?F_VERSION@btkSWVersion@@2IB @3669 DATA
     ?F_VERSION@btkSWLabel@@2IB @3668 DATA
     ?F_SUBVERSION@btkSWVersion@@2IB @3667 DATA
