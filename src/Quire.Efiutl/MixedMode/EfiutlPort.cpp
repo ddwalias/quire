@@ -378,6 +378,9 @@ namespace Quire::Efi
         [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_string, efiutl")]
         delegate bool predicate_string(System::String^ value);
 
+        [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_wchar, efiutl")]
+        delegate bool predicate_wchar(System::Char value);
+
         static bool is_string(System::Object^ value, predicate_string^ predicate, System::String^% result)
         {
             int matched = (::Efi::Error::is_string(value, result) && predicate(result)) ? 1 : 0;
@@ -393,6 +396,26 @@ namespace Quire::Efi
         {
             System::String^ result = nullptr;
             return ::Efi::Error::is_string(value, result);
+        }
+
+        static bool is_wchar(System::Object^ value, predicate_wchar^ predicate, System::Char* result)
+        {
+            int matched = 0;
+            System::String^ valueString = nullptr;
+            if (::Efi::Error::is_string(value, valueString) && valueString->Length == 1)
+            {
+                if (result != nullptr)
+                {
+                    *result = valueString[0];
+                }
+
+                if (predicate(*result))
+                {
+                    matched = 1;
+                }
+            }
+
+            return matched != 0;
         }
 
         static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param,

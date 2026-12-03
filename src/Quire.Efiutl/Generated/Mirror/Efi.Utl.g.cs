@@ -63,8 +63,6 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static sbyte as_char(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static unsafe bool is_wchar(object v, global::Quire.Efi.Utl.predicate_wchar p, char* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static unsafe bool is_wchar(object v, char* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static bool is_wchar(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
