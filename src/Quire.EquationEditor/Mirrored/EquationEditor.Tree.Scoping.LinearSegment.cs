@@ -7,6 +7,9 @@ namespace Quire.EquationEditor.Tree.Scoping;
 
 public partial class LinearSegment
 {
+    [MirrorName("b")]
+    private const int b_ = 1;
+
     public MathNode LeftNode
     {
         get => c[0].b();
@@ -35,9 +38,27 @@ public partial class LinearSegment
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls the obfuscated HasNodes accessor b(); Quire property accessor is get_HasNodes")]
-    public bool IsInSegment(MathNode node) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public bool IsInSegment(MathNode node)
+    {
+        // Mathcad's HasNodes accessor is the private b(); the IL calls it instead of a property getter.
+        if (!b())
+        {
+            return false;
+        }
+
+        LinkedList<MathNodeAnalysisHandle> handles = a();
+        return a(node, handles);
+    }
+
+    internal bool b()
+    {
+        if (LeftNode != null)
+        {
+            return RightNode != null;
+        }
+
+        return false;
+    }
 
     [MirrorVerified("Release IL")]
     protected bool a(MathNode node, LinkedList<MathNodeAnalysisHandle> handles)

@@ -33,7 +33,7 @@ public partial class ComboBoxInputControlData
 
     public IList<ValueTuple<string, IList<string>>> GroupByRows => Titles.Select(new Func<string, int, ValueTuple<string, IList<string>>>(a)).ToList();
 
-    IList<string> IComboBoxInputControlDataAdapter.Units => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    IList<string> IComboBoxInputControlDataAdapter.Units => Units?.Select(a_.h_ ?? (a_.h_ = a_.a__.g)).ToList();
 
     [System.Runtime.CompilerServices.SkipLocalsInit]
     public ComboBoxInputControlData()

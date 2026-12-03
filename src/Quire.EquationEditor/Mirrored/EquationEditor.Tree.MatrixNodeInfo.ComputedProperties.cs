@@ -2,7 +2,7 @@ namespace Quire.EquationEditor.Tree;
 
 public partial class MatrixNodeInfo
 {
-    private bool a(INodeInfo other)
+    bool INodeInfo.IsEquivalentTo(INodeInfo other)
     {
         if (!(other is MatrixNodeInfo))
         {
@@ -12,10 +12,7 @@ public partial class MatrixNodeInfo
         return IsEquivalentTo((MatrixNodeInfo)other);
     }
 
-    bool INodeInfo.IsEquivalentTo(INodeInfo other)
-    {
-        return a(other);
-    }
+    object global::System.ICloneable.Clone() => Clone();
 
     public virtual MatrixNodeInfo Clone()
     {

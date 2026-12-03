@@ -15,8 +15,6 @@ public partial class LinearSegment
     [global::Quire.Mirror.MirrorName("a")]
     private const int a_ = 0;
     [global::Quire.Mirror.MirrorStub]
-    private const int b = 1;
-    [global::Quire.Mirror.MirrorStub]
     private readonly global::Quire.Native.PtcEquationEditor.s[] c;
     [global::Quire.Mirror.MirrorStub]
     public LinearSegment() { }
