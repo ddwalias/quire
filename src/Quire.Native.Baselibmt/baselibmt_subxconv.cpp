@@ -1003,6 +1003,7 @@ public:
 
 class ftpReply {
 public:
+    bool IsPreliminaryOk();
     ftpReplyCode_t GetCode() const;
     btkClassXArray<btkString> const& GetText() const;
 private:
@@ -2496,6 +2497,10 @@ unsigned __int64 btkPropertyMap::Count() const { return count; }
 unsigned int btkFSList::GetSize() const { return size; }
 bool btkFSList::IsEmpty() const { return size == 0; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
+bool ftpReply::IsPreliminaryOk() {
+    int relativeCode = static_cast<int>(code) - 100;
+    return static_cast<unsigned int>(relativeCode) < 100;
+}
 btkClassXArray<btkString> const& ftpReply::GetText() const { return *reinterpret_cast<btkClassXArray<btkString> const*>(text); }
 BtkErrorT btkErrorInfo::GetCode() const { return code; }
 void btkErrorInfo::SetInfo(BtkErrorT error, LogLevelT, void*, char const*, ...) { code = error; }

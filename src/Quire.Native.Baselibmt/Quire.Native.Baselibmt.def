@@ -1,4 +1,5 @@
 EXPORTS
+    ?IsPreliminaryOk@ftpReply@@QEAA_NXZ @4566
     ?IsExpired@ListeningStream@@QEBA_NXZ @4508
     ?IsOpen@btkDNSDomainListFactory@@AEAA_NXZ @4546
     ?GetIndex@MOHandles@@QEAAHH@Z @4009

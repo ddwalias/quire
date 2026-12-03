@@ -277,7 +277,8 @@ Batch 142, landed as `dfc2ebb89`: `btkFileLogStream::GetFullBaseName` (1 export)
 Batch 143, landed as `e16ba727c`: `btkHTTPStreamBase::GetRequest` (1 export). The native gate checked 784 functions with no failures or unverified targets.
 Batch 144, landed as `ba4bb1c3c`: `btkHTTPStreamBase::GetResponseStream` (1 export). The native gate checked 785 functions with no failures or unverified targets.
 Batch 145, landed as `3d31dea7a`: `MOHandles::GetIndex` (1 export). The native gate checked 786 functions with no failures or unverified targets.
-Batch 146 prepared: `ListeningStream::IsExpired` and the private `btkDNSDomainListFactory::IsOpen` (2 exports). The native gate checked 788 functions with no failures or unverified targets; pending lane merge.
+Batch 146, landed as `49d0733c0`: `ListeningStream::IsExpired` and the private `btkDNSDomainListFactory::IsOpen` (2 exports). The native gate checked 788 functions with no failures or unverified targets.
+Batch 147 prepared: `ftpReply::IsPreliminaryOk` (1 export). The native gate checked 789 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
