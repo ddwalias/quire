@@ -571,3 +571,7 @@ EXPORTS
     ??4?$btkAutoPtr@_WU?$FreeByCxxArrDelete@_W@@@@QEAAAEAV0@PEA_W@Z @1813
     ??4?$btkAutoPtr@_WUbtkStdAllocatorBase@@@@QEAAAEAV0@PEA_W@Z @1814
     ??4?$btkAutoPtr@_WUbtkStrAllocatorBase@@@@QEAAAEAV0@PEA_W@Z @1815
+    ?GetSize@btkUBuf@@QEBAHXZ @4253
+    ?IsAttached@btkUBuf@@QEBA_NAEBV1@@Z @4451
+    ?bufferSize@btkUBuf@@AEBAAEAHXZ @6459
+    ?numRefs@btkUBuf@@AEBAAEAHXZ @6610

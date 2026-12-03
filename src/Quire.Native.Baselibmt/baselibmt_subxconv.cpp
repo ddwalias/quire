@@ -847,7 +847,11 @@ class btkUBuf {
 public:
     void* GetData() const;
     bool IsNull() const;
+    bool IsAttached(const btkUBuf&) const;
+    int GetSize() const;
 private:
+    int& bufferSize() const;
+    int& numRefs() const;
     void* data;
 };
 
@@ -2014,6 +2018,10 @@ void btkDNSHeader::SetQuery() { *reinterpret_cast<unsigned int*>(this) &= 0xff7f
 char* btkCBuf::GetData() const { return data; }
 void* btkUBuf::GetData() const { return data; }
 bool btkUBuf::IsNull() const { return data == nullptr; }
+bool btkUBuf::IsAttached(const btkUBuf& other) const { return data == other.data; }
+int btkUBuf::GetSize() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8); }
+int& btkUBuf::bufferSize() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 8); }
+int& btkUBuf::numRefs() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 0x18); }
 wchar_t* btkWBuf::GetData() const { return data; }
 int btkStreamBufferSize::GetBufferSize() { return size; }
 unsigned __int64 btkPropertyMap::Count() const { return count; }
