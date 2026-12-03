@@ -10,5 +10,6 @@ EXPORTS
     btk_u32clen @61
     btk_u32mcpy @64
     btk_u32mmove @65
+    btk_u32sctou32 @75
     btk_u32sdup @76
     btk_u32spcpy @84

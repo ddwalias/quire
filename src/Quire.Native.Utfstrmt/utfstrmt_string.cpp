@@ -39,6 +39,20 @@ int btk_u32clen(unsigned int const* character, void* error)
     return value != 0;
 }
 
+int btk_u32sctou32(unsigned int* destination, unsigned int const* source)
+{
+    if (source == nullptr) {
+        return 0;
+    }
+    unsigned int value = *source;
+    if ((value >= 0xd800 && value <= 0xdfff) || value >= 0x110000) {
+        errno = EILSEQ;
+        return -1;
+    }
+    *destination = value;
+    return value != 0;
+}
+
 unsigned int const* btk_u32mchr(unsigned int const* text, unsigned int value, size_t count)
 {
     while (count != 0) {
