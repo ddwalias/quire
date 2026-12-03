@@ -1,3 +1,4 @@
+#define _CRT_SECURE_NO_WARNINGS
 #include <streambuf>
 #include <memory>
 #include <string>
@@ -7,7 +8,6 @@
 #include <cstring>
 #include <ostream>
 namespace std { class _Facet_base; }
-#define _CRT_SECURE_NO_WARNINGS
 #define NOMINMAX
 #include <Windows.h>
 #include <sys/timeb.h>
@@ -353,6 +353,11 @@ protected:
 class btkWStrFunc {
 public:
     static int CharLen(wchar_t const*);
+    static int StrCSpn(wchar_t const*, wchar_t const*);
+    static int StrColl(wchar_t const*, wchar_t const*);
+    static int StrSpn(wchar_t const*, wchar_t const*);
+    static void StrToLower(wchar_t*);
+    static void StrToUpper(wchar_t*);
     class MBSConv {
     public:
         int GetSize();
@@ -1305,6 +1310,8 @@ private:
 
 class btkMBStrFunc {
 public:
+    static void StrToLower(char*);
+    static void StrToUpper(char*);
     class PrintfConv {
     public:
         ~PrintfConv();
@@ -1332,6 +1339,15 @@ public:
         int size;
     };
 };
+
+extern "C" __declspec(dllimport) std::size_t btk_mbscspn(char const*, char const*);
+extern "C" __declspec(dllimport) void btk_mbslwr(char*);
+extern "C" __declspec(dllimport) std::size_t btk_mbsspn(char const*, char const*);
+extern "C" __declspec(dllimport) void btk_mbsupr(char*);
+extern "C" __declspec(dllimport) int btk_strcasecoll(char const*, char const*);
+extern "C" __declspec(dllimport) int btk_wcscoll(wchar_t const*, wchar_t const*);
+extern "C" __declspec(dllimport) int btk_strlwr(char*);
+extern "C" __declspec(dllimport) int btk_strupr(char*);
 
 class btkLogStream {
 public:
@@ -2148,6 +2164,22 @@ bool btkFSEntryInfo::IsSymbolicLink() {
     return symbolicLink;
 }
 int btkWStrFunc::CharLen(wchar_t const*) { return 1; }
+int btkWStrFunc::StrCSpn(wchar_t const* text, wchar_t const* chars) { return static_cast<int>(wcscspn(text, chars)); }
+int btkWStrFunc::StrColl(wchar_t const* left, wchar_t const* right) { return btk_wcscoll(left, right); }
+int btkWStrFunc::StrSpn(wchar_t const* text, wchar_t const* chars) { return static_cast<int>(wcsspn(text, chars)); }
+void btkWStrFunc::StrToLower(wchar_t* text) { _wcslwr(text); }
+void btkWStrFunc::StrToUpper(wchar_t* text) { _wcsupr(text); }
+void btkMBStrFunc::StrToLower(char* text) { btk_mbslwr(text); }
+void btkMBStrFunc::StrToUpper(char* text) { btk_mbsupr(text); }
+int Strcasecmp(char const* left, char const* right) { return btk_strcasecoll(left, right); }
+int Strcasecmp(wchar_t const* left, wchar_t const* right) { return _wcsicmp(left, right); }
+int Strcspn(char const* text, char const* chars) { return static_cast<int>(strcspn(text, chars)); }
+std::size_t mbscspn(char const* text, char const* chars) { return btk_mbscspn(text, chars); }
+void mbslwr(char* text) { btk_mbslwr(text); }
+std::size_t mbsspn(char const* text, char const* chars) { return btk_mbsspn(text, chars); }
+void mbsupr(char* text) { btk_mbsupr(text); }
+void sbslwr(char* text) { btk_strlwr(text); }
+void sbsupr(char* text) { btk_strupr(text); }
 int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
 void btkCheckedMemoryBuffer::setCheckBufSize(int value) { if (value <= 0) return; checkBufSize = value; }
 int btkMBSFunc::isMBMode() { return 1; }
