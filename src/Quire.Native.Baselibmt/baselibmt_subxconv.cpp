@@ -901,6 +901,9 @@ public:
     bool IsNull() const;
     bool IsAttached(const btkUBuf&) const;
     int GetSize() const;
+protected:
+    void Attach(btkUBuf const&);
+    void Detach();
 private:
     int& bufferSize() const;
     int& numRefs() const;
@@ -2205,6 +2208,8 @@ char* btkCBuf::GetData() const { return data; }
 void* btkUBuf::GetData() const { return data; }
 bool btkUBuf::IsNull() const { return data == nullptr; }
 bool btkUBuf::IsAttached(const btkUBuf& other) const { return data == other.data; }
+void btkUBuf::Attach(btkUBuf const& other) { data = other.data; }
+void btkUBuf::Detach() { data = nullptr; }
 int btkUBuf::GetSize() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8); }
 int& btkUBuf::bufferSize() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 8); }
 int& btkUBuf::numRefs() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 0x18); }

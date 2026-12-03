@@ -1,4 +1,6 @@
 EXPORTS
+    ?Detach@btkUBuf@@IEAAXXZ @3532
+    ?Attach@btkUBuf@@IEAAXAEBV1@@Z @3123
     ?SetState@btkStreamBase@@MEAAXH@Z @5633
     ?SetFail@btkStreamBase@@QEAAXXZ @5515
     ?SetEofReached@xstreambuf@@IEAAXXZ @5510
