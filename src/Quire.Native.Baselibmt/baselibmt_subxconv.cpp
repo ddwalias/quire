@@ -2299,3 +2299,7 @@ template std::tuple<std::string&&>&& std::forward<std::tuple<std::string&&>>(std
 template std::tuple<>&& std::forward<std::tuple<>>(std::tuple<>&) noexcept;
 template btkFSPath&& std::forward<btkFSPath>(btkFSPath&) noexcept;
 template bool&& std::forward<bool>(bool&) noexcept;
+template auto std::_To_address<btkFSPath**>(btkFSPath** const&) noexcept;
+template auto std::_To_address<btkImplLogger**>(btkImplLogger** const&) noexcept;
+template decltype(auto) std::_Get_unwrapped<btkFSPath** const&>(btkFSPath** const&) noexcept;
+template decltype(auto) std::_Get_unwrapped<btkImplLogger** const&>(btkImplLogger** const&) noexcept;

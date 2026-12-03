@@ -613,3 +613,7 @@ EXPORTS
     ??$forward@V?$tuple@$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@YA$$QEAV?$tuple@$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@0@AEAV10@@Z @220
     ??$forward@V?$tuple@$$V@std@@@std@@YA$$QEAV?$tuple@$$V@0@AEAV10@@Z @221
     ??$forward@_N@std@@YA$$QEA_NAEA_N@Z @223
+    ??$_To_address@PEAPEAVbtkFSPath@@@std@@YA?A_PAEBQEAPEAVbtkFSPath@@@Z @135
+    ??$_To_address@PEAPEAVbtkImplLogger@@@std@@YA?A_PAEBQEAPEAVbtkImplLogger@@@Z @136
+    ??$_Get_unwrapped@AEBQEAPEAVbtkFSPath@@@std@@YA?A_TAEBQEAPEAVbtkFSPath@@@Z @120
+    ??$_Get_unwrapped@AEBQEAPEAVbtkImplLogger@@@std@@YA?A_TAEBQEAPEAVbtkImplLogger@@@Z @121

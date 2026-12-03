@@ -179,7 +179,9 @@ Batch 85, landed as `65fe66723`: `btkWinHTTPStreamBuf::IsITimeout` and `xbrowser
 
 Batch 86, landed as `a0735911b`: `btkStreamBase::IsEof`, `std::vector<btkImplLogger*>::_Unchecked_begin`, three narrow-character trait helpers, `btkRefCountable::Ptr<CryptorT>` move/arrow/value wrappers, and `std::move` wrappers for tree, string, allocator, and version types (20 exports). The native gate checked 595 functions with no failures or unverified targets.
 
-Batch 87 prepared: `std::forward` wrappers for tree nodes, strings, allocators, paths, logger pointers, and tuple helpers (16 exports). The native gate checked 611 functions with no failures or unverified targets; pending lane merge.
+Batch 87, landed as `88ee200d0`: `std::forward` wrappers for tree nodes, strings, allocators, paths, logger pointers, and tuple helpers (16 exports). The native gate checked 611 functions with no failures or unverified targets.
+
+Batch 88 prepared: `std::_To_address` and `std::_Get_unwrapped` wrappers for `btkFSPath**` and `btkImplLogger**` (4 exports). The native gate checked 615 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -191,5 +193,6 @@ Batch 87 prepared: `std::forward` wrappers for tree nodes, strings, allocators, 
 - The `std::basic_istream<char>::sentry` and `std::basic_ostream<char>::sentry` bool conversions are omitted after checking their 5-byte original bodies. Explicit member instantiation leaves both symbols unresolved; explicit class instantiation emits extra constructors and destructors with mismatched extents (86 vs 79 bytes, 148 vs 123 bytes, and 43 vs 36 bytes).
 - `std::_Deque_val<std::_Deque_simple_types<btkFSPath>>::_Map_distance` is omitted after checking its 5-byte original body; MSVC 14.51's deque instantiation emits a different owning class symbol, leaving the original export unresolved.
 - `std::addressof<const std::codecvt<char, char, std::_Mbstatet>>` remains parked: including `<locale>` to materialize it also instantiates two `time_get` overloads whose 316-byte candidates differ from their 182-byte originals. It is omitted until those dependent overloads can be modeled exactly.
+- `std::_Get_unwrapped_n<btkFSPath***&, __int64>` remains parked after verifying its 5-byte original body; explicit instantiation against MSVC 14.51's iterator helpers leaves the original symbol unresolved.
 - `btkUBuf::getBuffer` remains parked after its 8-byte original (`mov rax, [rcx]; sub rax, 0x18; ret`) did not resolve from the current minimal class declaration; revisit after the `btkUBufData` type and symbol ownership are modeled.
-- `BtkSubXConv::MapRC` and the other 7,013 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,009 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
