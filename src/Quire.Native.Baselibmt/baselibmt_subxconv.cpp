@@ -6,6 +6,8 @@
 #include <vector>
 #include <algorithm>
 #include <cstring>
+#include <winsock2.h>
+#include <mbstring.h>
 #include <ostream>
 namespace std { class _Facet_base; }
 #define NOMINMAX
@@ -1360,6 +1362,7 @@ extern "C" __declspec(dllimport) int btk_wcscoll(wchar_t const*, wchar_t const*)
 extern "C" __declspec(dllimport) int btk_strlwr(char*);
 extern "C" __declspec(dllimport) int btk_strupr(char*);
 extern "C" __declspec(dllimport) void* btkSysAlloc(std::size_t);
+extern "C" __declspec(dllimport) char* btkStrAlloc(std::size_t);
 extern "C" __declspec(dllimport) void btkSysFree(void*);
 extern "C" __declspec(dllimport) void btkFree(void*);
 extern "C" __declspec(dllimport) BOOL win32CopyFileA(LPCSTR, LPCSTR, BOOL);
@@ -2218,6 +2221,7 @@ void btkMBStrFunc::StrToUpper(char* text) { btk_mbsupr(text); }
 int Strcasecmp(char const* left, char const* right) { return btk_strcasecoll(left, right); }
 int Strcasecmp(wchar_t const* left, wchar_t const* right) { return _wcsicmp(left, right); }
 int Strcspn(char const* text, char const* chars) { return static_cast<int>(strcspn(text, chars)); }
+int Strcspn(wchar_t const* text, wchar_t const* chars) { return static_cast<int>(wcscspn(text, chars)); }
 int Strspn(char const* text, char const* chars) { return static_cast<int>(strspn(text, chars)); }
 int Strspn(wchar_t const* text, wchar_t const* chars) { return static_cast<int>(wcsspn(text, chars)); }
 std::size_t mbscspn(char const* text, char const* chars) { return btk_mbscspn(text, chars); }
@@ -2269,6 +2273,12 @@ extern "C" BOOL uRemoveDirectory(LPCSTR path) { return win32RemoveDirectoryA(pat
 extern "C" BOOL uSetCurrentDirectory(LPCSTR path) { return win32SetCurrentDirectoryA(path); }
 extern "C" BOOL uSetFileAttributes(LPCSTR path, DWORD attributes) { return win32SetFileAttributesA(path, attributes); }
 extern "C" BOOL uSetVolumeLabel(LPCSTR root, LPCSTR label) { return win32SetVolumeLabelA(root, label); }
+template<class T> T* AllocChars(std::size_t size) { return reinterpret_cast<T*>(btkStrAlloc(size)); }
+template char* AllocChars<char>(std::size_t);
+unsigned long hton_int(unsigned long value) { return htonl(value); }
+short hton_short(short value) { return static_cast<short>(htons(static_cast<unsigned short>(value))); }
+unsigned long ntoh_int(unsigned long value) { return ntohl(value); }
+short ntoh_short(short value) { return static_cast<short>(ntohs(static_cast<unsigned short>(value))); }
 int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
 void btkCheckedMemoryBuffer::setCheckBufSize(int value) { if (value <= 0) return; checkBufSize = value; }
 int btkMBSFunc::isMBMode() { return 1; }
