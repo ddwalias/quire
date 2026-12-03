@@ -5,6 +5,9 @@ internal partial class PinnedArrayMemory
     [global::Quire.Mirror.MirrorStub]
     public void alloc_handles(int min_handles) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
+    [global::Quire.Mirror.MirrorStub]
+    public unsafe double* pin(double[] values, int offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public partial struct handle
     {
         [global::Quire.Mirror.MirrorStub]

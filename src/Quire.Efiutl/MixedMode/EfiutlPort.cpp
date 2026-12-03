@@ -879,5 +879,31 @@ namespace Quire::Native::Efiutl
                 while (offset < count);
             }
         }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        handle% ensure_handle()
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        double* pin(array<double>^ values, int offset)
+        {
+            pin_ptr<double> pinned = &values[offset];
+            handle% entry = ensure_handle();
+            void* pinnedPointer;
+            if (offset == 0)
+            {
+                pinnedPointer = pinned;
+            }
+            else
+            {
+                pinnedPointer = nullptr;
+            }
+            entry.m_pinnedPtr = pinnedPointer;
+            entry.m_handle.Target = values;
+            return pinned;
+        }
+
     };
 }

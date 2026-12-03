@@ -20,8 +20,6 @@ internal partial class PinnedArrayMemory
     [global::Quire.Mirror.MirrorStub]
     public ref global::Quire.Native.Efiutl.PinnedArrayMemory.handle ensure_handle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public unsafe double* pin(double[] arr, int offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public unsafe void* alloc(ulong sz) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public void free_handles() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
