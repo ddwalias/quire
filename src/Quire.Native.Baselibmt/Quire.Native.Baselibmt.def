@@ -1,4 +1,6 @@
 EXPORTS
+    ?_Release@?$_Uninitialized_backout@PEAPEAVbtkFSPath@@@std@@QEAAPEAPEAVbtkFSPath@@XZ @6278
+    ?_Release@?$_Uninitialized_backout_al@V?$allocator@PEAVbtkImplLogger@@@std@@@std@@QEAAPEAPEAVbtkImplLogger@@XZ @6279
     ??$_Destroy_range@V?$allocator@PEAVbtkImplLogger@@@std@@@std@@YAXPEAPEAVbtkImplLogger@@QEAPEAV1@AEAV?$allocator@PEAVbtkImplLogger@@@0@@Z @101
     ??$_Construct_in_place@U_Container_proxy@std@@PEAU_Container_base12@2@@std@@YAXAEAU_Container_proxy@0@$$QEAPEAU_Container_base12@0@@Z @90
     ??$_Unfancy@U_Container_proxy@std@@@std@@YAPEAU_Container_proxy@0@PEAU10@@Z @142

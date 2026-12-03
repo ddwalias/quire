@@ -2282,6 +2282,8 @@ template void std::_Destroy_in_place<char*>(char*&);
 template void std::_Destroy_in_place<BaselibStringTreeNode*>(BaselibStringTreeNode*&);
 template void std::_Destroy_in_place<btkFSPath*>(btkFSPath*&);
 template void std::_Destroy_range<std::allocator<btkImplLogger*>>(btkImplLogger**, btkImplLogger** const, std::allocator<btkImplLogger*>&) noexcept;
+template btkFSPath** std::_Uninitialized_backout<btkFSPath**>::_Release();
+template btkImplLogger** std::_Uninitialized_backout_al<std::allocator<btkImplLogger*>>::_Release();
 template BaselibStringTreeNode*& std::forward<BaselibStringTreeNode*&>(BaselibStringTreeNode*&) noexcept;
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&) noexcept;
 template char* const& std::forward<char* const&>(char* const&) noexcept;

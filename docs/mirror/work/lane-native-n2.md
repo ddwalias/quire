@@ -193,7 +193,9 @@ Batch 92, landed as `875284538`: container-proxy construction/unfancy and logger
 
 Batch 93, landed as `6bb482b07`: `std::exchange` for a tree-node pointer lvalue (1 export). The native gate checked 627 functions with no failures or unverified targets.
 
-Batch 94 prepared: allocator-based `std::_Destroy_range` for `std::allocator<btkImplLogger*>` (1 export). The native gate checked 628 functions with no failures or unverified targets; pending lane merge.
+Batch 94, landed as `f365f17b2`: allocator-based `std::_Destroy_range` for `std::allocator<btkImplLogger*>` (1 export). The native gate checked 628 functions with no failures or unverified targets.
+
+Batch 95 prepared: `_Release` for the path-pointer and logger-pointer uninitialized-backout helpers (2 exports). The native gate checked 630 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
