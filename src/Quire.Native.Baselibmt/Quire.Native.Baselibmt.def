@@ -1,4 +1,6 @@
 EXPORTS
+    ?uriIsHexDigit@@YA_ND@Z @6871
+    ?uriIsHexDigit@@YA_N_W@Z @6872
     ?uriIs8Bits@@YA_N_W@Z @6862
     ?uriIsDigit@@YA_ND@Z @6865
     ?uriIsDigit@@YA_N_W@Z @6866

@@ -2073,6 +2073,12 @@ bool uriIsDigit(char value) { return static_cast<unsigned char>(value - '0') <= 
 bool uriIsDigit(wchar_t value) { return static_cast<unsigned short>(value - L'0') <= 9; }
 bool uriIsEscape(char value) { return value == '%'; }
 bool uriIsEscape(wchar_t value) { return value == L'%'; }
+bool uriIsHexDigit(char value) {
+    return static_cast<unsigned char>(value - '0') <= 9 || static_cast<unsigned char>((value | 0x20) - 'a') <= 5;
+}
+bool uriIsHexDigit(wchar_t value) {
+    return static_cast<unsigned short>(value - L'0') <= 9 || static_cast<unsigned short>((value | 0x20) - L'a') <= 5;
+}
 BtkErrorT WinRegPvtStorageImpl::Create(wchar_t const*, bool) { return static_cast<BtkErrorT>(0x20); }
 __int64 FileInfo_GetModTime(struct _stat64 const& info) { return info.st_mtime; }
 __int64 FileInfo_GetSize(struct _stat64 const& info) { return info.st_size; }
