@@ -275,7 +275,8 @@ Batch 140, landed as `c09fb4437`: `_External_Event::IsCreated`, `btkMemoryArray:
 Batch 141, landed as `fe4d7cc35`: `btkFileLogStream::GetLogCount`, `btkImplLogStream::GetVerboseLevel`, and `btkRegistryKey::IsReadOnly` (3 exports). The native gate checked 782 functions with no failures or unverified targets.
 Batch 142, landed as `dfc2ebb89`: `btkFileLogStream::GetFullBaseName` (1 export). The native gate checked 783 functions with no failures or unverified targets.
 Batch 143, landed as `e16ba727c`: `btkHTTPStreamBase::GetRequest` (1 export). The native gate checked 784 functions with no failures or unverified targets.
-Batch 144 prepared: `btkHTTPStreamBase::GetResponseStream` (1 export). The native gate checked 785 functions with no failures or unverified targets; pending lane merge.
+Batch 144, landed as `ba4bb1c3c`: `btkHTTPStreamBase::GetResponseStream` (1 export). The native gate checked 785 functions with no failures or unverified targets.
+Batch 145 prepared: `MOHandles::GetIndex` (1 export). The native gate checked 786 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

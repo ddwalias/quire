@@ -1076,9 +1076,10 @@ class MOHandles {
 public:
     int GetSize();
     void** GetHandles();
+    int GetIndex(int);
 private:
     int size;
-    char reserved[12];
+    int* indexTable;
     void* handles;
 };
 
@@ -2496,6 +2497,7 @@ bool btkMemoryArray::IsOpen() { return openState != nullptr; }
 bool _External_Event::IsCreated() { return state != reinterpret_cast<void*>(-1); }
 bool btkRegistryFile::IsReadOnly() { return readOnly == nullptr; }
 int MOHandles::GetSize() { return size; }
+int MOHandles::GetIndex(int index) { return indexTable[index]; }
 bool btkNMSRecord::IsInternal() const { return internal == 0xffffffffu; }
 bool btkNMSRecord::IsAssociated() const { return internal + 1u > 1u; }
 bool btkProperties::PropField::IsProtected() const { return flags & 1; }
