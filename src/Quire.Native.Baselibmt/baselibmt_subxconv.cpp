@@ -1466,6 +1466,8 @@ public:
 
 class btkDummyLogger {
 public:
+    virtual btkLogger* CreateNested(char const*, char const*, BtkErrorT*);
+    virtual btkLogger* CreateSibling(char const*, char const*, BtkErrorT*);
     virtual void FinishOp();
     virtual void Release();
     virtual void StartOp(char const*);
@@ -2101,6 +2103,8 @@ void btkStdoutLogStream::AttachLogger(btkImplLogger*) {}
 void btkStdoutLogStream::DetachLogger(btkImplLogger*) {}
 void btkStdoutLogStream::Release() {}
 void btkDummyLogger::FinishOp() {}
+btkLogger* btkDummyLogger::CreateNested(char const*, char const*, BtkErrorT*) { return reinterpret_cast<btkLogger*>(this); }
+btkLogger* btkDummyLogger::CreateSibling(char const*, char const*, BtkErrorT*) { return reinterpret_cast<btkLogger*>(this); }
 void btkDummyLogger::Release() {}
 void btkDummyLogger::StartOp(char const*) {}
 void btkDummyLogSubStream::Flush() {}

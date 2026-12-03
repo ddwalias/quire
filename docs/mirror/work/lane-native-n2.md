@@ -235,7 +235,9 @@ Batch 113, landed as `a2d1b0bf3`: `ScopeGuard` and `AutoCloser` pointer assignme
 
 Batch 114, landed as `5adedbb86`: stream EOF and status flag updates (3 exports). The native gate checked 705 functions with no failures or unverified targets.
 
-Batch 115 prepared: `btkUBuf` pointer attach and detach helpers (2 exports). The native gate checked 707 functions with no failures or unverified targets; pending lane merge.
+Batch 115, landed as `e8076c6c5`: `btkUBuf` pointer attach and detach helpers (2 exports). The native gate checked 707 functions with no failures or unverified targets.
+
+Batch 116 prepared: dummy logger nested/sibling creation stubs (2 exports). The native gate checked 709 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -266,5 +268,4 @@ Batch 115 prepared: `btkUBuf` pointer attach and detach helpers (2 exports). The
 - `btkPrivateStorage::BlobT` and `CryptorT` destructors remain parked: empty virtual destructor candidates are 11 bytes against three-byte originals and emit deleting destructors that also mismatch (43 vs 37 bytes).
 - `btkStrBuf::EndModify` remains parked after its empty virtual method declaration left the original three-byte export unresolved.
 - `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
-- `btkXArrayImpl::_FreeAllElems` remains parked: the empty virtual method body was not emitted from the minimal class declaration, leaving the original export unresolved at link time.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

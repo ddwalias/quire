@@ -1,4 +1,6 @@
 EXPORTS
+    ?CreateSibling@btkDummyLogger@@UEAAPEAVbtkLogger@@PEBD0PEAW4BtkErrorT@@@Z @3433
+    ?CreateNested@btkDummyLogger@@UEAAPEAVbtkLogger@@PEBD0PEAW4BtkErrorT@@@Z @3421
     ?Detach@btkUBuf@@IEAAXXZ @3532
     ?Attach@btkUBuf@@IEAAXAEBV1@@Z @3123
     ?SetState@btkStreamBase@@MEAAXH@Z @5633
