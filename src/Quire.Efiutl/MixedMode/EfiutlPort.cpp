@@ -326,6 +326,18 @@ namespace Efi {
         }
 
         __declspec(noinline)
+        Quire::Mcd::MatVal^ as_matrix(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            Quire::Mcd::MatVal^ matrix = dynamic_cast<Quire::Mcd::MatVal^>(value);
+            if (matrix == nullptr)
+            {
+                Throw(message, param);
+            }
+
+            return matrix;
+        }
+
+        __declspec(noinline)
         Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param, System::String^ message)
         {
             Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value);
@@ -446,6 +458,21 @@ namespace Quire::Efi
 
             ::Efi::Throw(message, param);
             return nullptr;
+        }
+
+        static Quire::Mcd::MatVal^ as_matrix(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            return ::Efi::Error::as_matrix(value, param, message);
+        }
+
+        static Quire::Mcd::MatVal^ as_matrix(System::Object^ value, unsigned int param)
+        {
+            return ::Efi::Error::as_matrix(value, param, "must be matrix");
+        }
+
+        static Quire::Mcd::MatVal^ as_matrix(System::Object^ value)
+        {
+            return ::Efi::Error::as_matrix(value, static_cast<unsigned int>(-1), "must be matrix");
         }
 
         static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param,

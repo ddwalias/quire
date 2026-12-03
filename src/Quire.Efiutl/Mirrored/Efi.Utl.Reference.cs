@@ -41,4 +41,16 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static bool as_bool(object value, uint param, string message, predicate_bool predicate) =>
         throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static global::Quire.Mcd.MatVal as_matrix(object value, uint param, string message) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static global::Quire.Mcd.MatVal as_matrix(object value, uint param) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    public static global::Quire.Mcd.MatVal as_matrix(object value) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
