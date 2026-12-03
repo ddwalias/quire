@@ -506,3 +506,22 @@ EXPORTS
     ??$_Destroy_in_place@PEAD@std@@YAXAEAPEAD@Z @97
     ??$_Destroy_in_place@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@std@@YAXAEAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@0@@Z @98
     ??$_Destroy_in_place@PEAVbtkFSPath@@@std@@YAXAEAPEAVbtkFSPath@@@Z @99
+    ??0?$btkAutoHandle@UDefaultHandleCloser@@PEAX@@QEAA@PEAX@Z @307
+    ??0?$btkAutoHandle@UDefaultHandleCloser@@PEAX@@QEAA@XZ @308
+    ??0?$btkAutoHandle@UPsHandleCloser@@PEAX@@QEAA@XZ @309
+    ??0?$btkAutoPtr@DU?$FreeByCxxArrDelete@D@@@@QEAA@PEAD@Z @310
+    ??0?$btkAutoPtr@DU?$FreeByCxxArrDelete@D@@@@QEAA@XZ @311
+    ??0?$btkAutoPtr@DUbtkStdAllocatorBase@@@@QEAA@XZ @312
+    ??0?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEAA@PEAD@Z @314
+    ??0?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEAA@XZ @315
+    ??0?$btkAutoPtr@KUbtkStdAllocatorBase@@@@QEAA@XZ @316
+    ??0?$btkAutoPtr@PEADU?$FreeZStringArray@D@@@@QEAA@PEAPEAD@Z @317
+    ??0?$btkAutoPtr@PEADU?$FreeZStringArray@D@@@@QEAA@XZ @318
+    ??0?$btkAutoPtr@PEA_WU?$FreeZStringArray@_W@@@@QEAA@PEAPEA_W@Z @319
+    ??0?$btkAutoPtr@PEA_WU?$FreeZStringArray@_W@@@@QEAA@XZ @320
+    ??0?$btkAutoPtr@U_SECURITY_DESCRIPTOR@@UbtkStdAllocatorBase@@@@QEAA@XZ @322
+    ??0?$btkAutoPtr@XUbtkSysAllocatorBase@@@@QEAA@PEAX@Z @325
+    ??0?$btkAutoPtr@XUbtkSysAllocatorBase@@@@QEAA@XZ @326
+    ??0?$btkAutoPtr@_WU?$FreeByCxxArrDelete@_W@@@@QEAA@XZ @327
+    ??0?$btkAutoPtr@_WUbtkStdAllocatorBase@@@@QEAA@XZ @328
+    ??0?$btkAutoPtr@_WUbtkStrAllocatorBase@@@@QEAA@XZ @329

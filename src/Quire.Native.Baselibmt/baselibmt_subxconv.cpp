@@ -362,6 +362,8 @@ struct _SECURITY_DESCRIPTOR;
 template<class Closer, class Handle>
 class btkAutoHandle {
 public:
+    btkAutoHandle() : handle(reinterpret_cast<Handle>(-1)) {}
+    explicit btkAutoHandle(Handle value) : handle(value) {}
     operator Handle() const;
 private:
     Handle handle;
@@ -370,6 +372,8 @@ private:
 template<class T, class Deleter>
 class btkAutoPtr {
 public:
+    btkAutoPtr() : value(nullptr) {}
+    explicit btkAutoPtr(T* pointer) : value(pointer) {}
     operator T*() const;
 private:
     T* value;
