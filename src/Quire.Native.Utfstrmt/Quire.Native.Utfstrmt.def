@@ -7,6 +7,7 @@ EXPORTS
     btk_u32snlen @82
     btk_u32srchr @86
     btk_u8sBeginsWith @99
+    btk_u32clen @61
     btk_u32mcpy @64
     btk_u32mmove @65
     btk_u32sdup @76

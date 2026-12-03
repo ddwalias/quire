@@ -1,6 +1,7 @@
 // Code-unit string helpers of utfstrmt.dll: length, bounded length, search, compare and copy over 32-bit units.
 
 #include <stddef.h>
+#include <errno.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -23,6 +24,19 @@ __int64 btk_u32snlen(unsigned int const* text, size_t maxCount)
         --maxCount;
     }
     return end - text;
+}
+
+int btk_u32clen(unsigned int const* character, void* error)
+{
+    if (character == nullptr || error == nullptr) {
+        return 0;
+    }
+    unsigned int value = *character;
+    if ((value >= 0xd800 && value <= 0xdfff) || value >= 0x110000) {
+        errno = EILSEQ;
+        return -1;
+    }
+    return value != 0;
 }
 
 unsigned int const* btk_u32mchr(unsigned int const* text, unsigned int value, size_t count)
