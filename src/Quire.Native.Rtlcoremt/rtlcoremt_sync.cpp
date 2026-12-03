@@ -138,7 +138,7 @@ bool btkCondVariable::DoesOwnCV() const
 
 bool btkCondVariable::IsInitialized() const
 {
-    return (state >> 7) & 1;
+    return (state & 0x80) != 0;
 }
 
 bool btkReRWLock::IsInitialized() const
@@ -154,12 +154,12 @@ bool btkTlsKey::DoesOwnKey() const
 
 bool btkSRWLock::IsInitialized() const
 {
-    return (state >> 7) & 1;
+    return (state & 0x80) != 0;
 }
 
 bool btkThrMutex::IsInitialized() const
 {
-    return (state >> 7) & 1;
+    return (state & 0x80) != 0;
 }
 
 bool btkTlsKey::IsInitialized() const
