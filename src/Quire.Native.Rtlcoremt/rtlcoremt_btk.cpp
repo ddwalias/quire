@@ -27,6 +27,29 @@ char* btk_stpcpy(char* destination, char const* source)
     return destination;
 }
 
+wchar_t* btk_wcpncpy(wchar_t* destination, wchar_t const* source, unsigned __int64 count)
+{
+    wchar_t* current = destination;
+    if (count != 0) {
+        // Keep the source/destination offset used by the original bounded-copy loop.
+        __int64 const sourceOffset = reinterpret_cast<__int64>(source) - reinterpret_cast<__int64>(destination);
+        while (count != 0) {
+            wchar_t value = *reinterpret_cast<wchar_t const*>(reinterpret_cast<__int64>(current) + sourceOffset);
+            *current = value;
+            if (value == 0) {
+                for (unsigned __int64 index = 0; index != count; ++index) {
+                    current[index] = 0;
+                }
+                break;
+            }
+            ++current;
+            --count;
+        }
+    }
+    return current;
+}
+
+
 int btkGetEndianess(void)
 {
     return 0;

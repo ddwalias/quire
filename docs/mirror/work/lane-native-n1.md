@@ -156,6 +156,8 @@
 - Owner: Lane N1 worker; branch `feature/codex-native-n1`.
 - Added exact `btk_stpcpy`. Its source uses a source/destination offset loop so Release preserves the original overlapping-copy address schedule and returns the terminator pointer.
 - Strict two-project native gate passed with 1,165 checked. Base counts were `rtlcoremt` 563/1,031 and `utfstrmt` 11/117; candidate counts are 564/1,031 and 11/117.
+- Tried the standard bounded copy/pad loop for `btk_stpncpy`; it remained 64 vs 60 bytes. `native_permute.py` searched 345 variants (281 did not build), with no exact match; removed the candidate and parked the export pending its original control-flow and memset-call scheduling.
+- Added exact `btk_wcpncpy` using the original bounded source/destination offset, with zero-padding when the terminator appears before the count is exhausted. Strict two-project native gate passed with 1,166 checked; base counts were `rtlcoremt` 564/1,031 and `utfstrmt` 11/117; candidate counts are 565/1,031 and 11/117.
 
 ## Requests for the maintainer
 
