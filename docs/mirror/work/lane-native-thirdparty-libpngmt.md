@@ -3,9 +3,9 @@
 - Owner: dispatched native image-library lane; branch `feature/native-thirdparty-20261202`.
 - Project: `Quire.Native.Libpngmt`, upstream libpng 1.6.58, linked against committed zlib-ng 2.2.4 source; PTC output name `libpngmt.dll`.
 - Release gate: `python tools/validation/native_gate.py --base main --project Quire.Native.Libpngmt`; PASS, 100 checked exports, report `.mirror-cache/native-gate-3ce670da129e/native.json`.
-- Original `libpngmt.dll` SHA-256: `db51e510efe4eeec1560698894a58c3de2331990590d213f242dabf2936e90bc`. Its Rich records include MSVC 19.24.33731; the required pinned candidate uses MSVC 19.51.36246.
+- Original `libpngmt.dll` SHA-256: `db51e510efe4eeec1560698894a58c3de2331990590d213f242dabf2936e90bc`. The Rich linker record is 33811, in the same toolset family as rtlcoremt and baselibmt; older object entries caused the prior 19.24.33731 misread.
 - Built upstream `png_shared` with `/O2 /Ob2 /DNDEBUG`, `/GL` (WholeProgramOptimization), `/MD`, and upstream x64 hardware optimizations enabled. A hardware-optimizations-off comparison produced the same initial failing set; no source-version or SIMD option change explained it. The original source is 1.6.58 per the committed source archive.
-- 151 exports are parked and omitted from the `.def`: 110 initially mismatched under the compiler-version gap, plus 41 dependent exports that stopped verifying when their callees were parked. The export closure was iteratively reduced until all retained exports passed; no gate exemption was used.
+- 151 exports remain parked and omitted from the `.def`: 110 mismatched in the full `/O2 /Ob2` comparison, plus 41 dependent exports that stopped verifying when their callees were parked. The full `/O1 /Ob2` trial increased failures to 174 (77 exact versus 141 exact for `/O2`); disabling hardware optimizations also did not resolve the initial mismatches. These are unresolved upstream/configuration differences, not toolset parks. The retained 100-export closure still passes; no gate exemption was used.
 
 ## Parked exports
 

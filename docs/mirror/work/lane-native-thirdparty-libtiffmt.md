@@ -3,9 +3,9 @@
 - Owner: dispatched native image-library lane; branch `feature/native-thirdparty-20261202`.
 - Project: `Quire.Native.Libtiffmt`, upstream LibTIFF 4.7.2 linked with zlib-ng 2.2.4 and IJG libjpeg 10; PTC output `libtiffmt.dll`.
 - Release gate: `python tools/validation/native_gate.py --base main --project Quire.Native.Libtiffmt`; PASS, 54 checked exports, report `.mirror-cache/native-gate-2f8524b3e10e/native.json`.
-- Original DLL SHA-256: `458157e03a3873e8d18b21ccf9a9b4e0cebb8deaf67c10f743b4ac804be479ee`; Rich records include MSVC 19.24.33731; candidate uses pinned 19.51.36246.
+- Original DLL SHA-256: `458157e03a3873e8d18b21ccf9a9b4e0cebb8deaf67c10f743b4ac804be479ee`; Rich linker record 33811 places the original in the same toolset family as rtlcoremt and baselibmt. The prior 19.24.33731 reading came from older object entries.
 - Build uses upstream 4.7.2 with tools/tests/contrib/docs/install disabled, deprecated API retained, and both JPEG and zlib enabled. The nested libjpeg dependency links using a separate full 167-name import definition so parked JPEG exports remain available to the TIFF link; the standalone libjpeg project keeps its 22 exact exports.
-- The original 116 body mismatches align with the compiler-version gap. A further 31 dependent exports were removed from the candidate `.def` during closure until all retained exports passed. 147 exports are parked in total; no gate exemption was used.
+- The 116 full-build mismatches are unresolved source/configuration differences, not toolset parks; 31 further exports depended on mismatching callees and were removed from the `.def`. A properly applied `/O1 /Ob2` trial (flags reset after nested dependency subdirectories) worsened the gate to 135 failures and 66 exact exports versus 116 failures and 85 exact exports under `/O2 /Ob2`. The retained 54-export closure passes; no gate exemption was used.
 
 ## Parked exports
 
