@@ -215,7 +215,9 @@ Batch 103, landed as `3cf09dac5`: uninitialized value-construction helper for pa
 
 Batch 104, landed as `9edd989bf`: allocator deallocation and object deletion for container proxies (2 exports). The native gate checked 649 functions with no failures or unverified targets.
 
-Batch 105 prepared: tree-node free-list release helper (1 export). The native gate checked 650 functions with no failures or unverified targets; pending lane merge.
+Batch 105, landed as `a76b29289`: tree-node free-list release helper (1 export). The native gate checked 650 functions with no failures or unverified targets.
+
+Batch 106 prepared: byte compare/copy/move and wide-character copy/move helpers (5 exports). The native gate checked 655 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -242,4 +244,5 @@ Batch 105 prepared: tree-node free-list release helper (1 export). The native ga
 - `std::_Container_base12::_Alloc_proxy<std::allocator<std::_Container_proxy>>` remains parked after explicit instantiation left its decorated export unresolved at link time.
 - The tree-node `_Buyheadnode` helper remains parked: its candidate introduces exception exports with byte mismatches and an aligned allocation helper mismatch.
 - The tree-node `_Freenode` helper remains parked: the candidate body is 63 bytes against the 184-byte original and also materializes a mismatching string destructor.
+- `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

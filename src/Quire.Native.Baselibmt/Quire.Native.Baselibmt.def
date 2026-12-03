@@ -1,4 +1,9 @@
 EXPORTS
+    ??$btkMemCmp@D@@YAHPEBD0_K@Z @181
+    ??$btkMemCopy@D@@YAPEADPEADPEBD_K@Z @183
+    ??$btkMemCopy@_W@@YAPEA_WPEA_WPEB_W_K@Z @184
+    ??$btkMemMove@D@@YAPEADPEADPEBD_K@Z @185
+    ??$btkMemMove@_W@@YAPEA_WPEA_WPEB_W_K@Z @186
     ??$_Freenode0@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@SAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@1@PEAU01@@Z @113
     ??$_Deallocate_plain@V?$allocator@U_Container_proxy@std@@@std@@@std@@YAXAEAV?$allocator@U_Container_proxy@std@@@0@QEAU_Container_proxy@0@@Z @95
     ??$_Delete_plain_internal@V?$allocator@U_Container_proxy@std@@@std@@@std@@YAXAEAV?$allocator@U_Container_proxy@std@@@0@QEAU_Container_proxy@0@@Z @96

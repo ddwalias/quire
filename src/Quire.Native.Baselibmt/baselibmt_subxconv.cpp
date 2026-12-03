@@ -4,12 +4,16 @@
 #include <map>
 #include <vector>
 #include <algorithm>
+#include <cstring>
 #include <ostream>
 namespace std { class _Facet_base; }
 #define _CRT_SECURE_NO_WARNINGS
 #include <sys/timeb.h>
 
 template std::basic_string<char>::size_type std::basic_string<char>::size() const noexcept;
+template<class T> int btkMemCmp(const T* left, const T* right, std::size_t count) { return std::memcmp(left, right, count * sizeof(T)); }
+template<class T> T* btkMemCopy(T* destination, const T* source, std::size_t count) { return static_cast<T*>(std::memcpy(destination, source, count * sizeof(T))); }
+template<class T> T* btkMemMove(T* destination, const T* source, std::size_t count) { return static_cast<T*>(std::memmove(destination, source, count * sizeof(T))); }
 using BaselibStringTree = std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>, std::allocator<std::pair<const std::string, std::string>>, false>>;
 using BaselibStringTreePair = std::pair<const std::string, std::string>;
 using BaselibStringTreeNode = std::_Tree_node<BaselibStringTreePair, void*>;
@@ -2306,6 +2310,11 @@ template btkFSPath** std::_Uninitialized_value_construct_n_unchecked1<btkFSPath*
 template void std::_Deallocate_plain<std::allocator<std::_Container_proxy>>(std::allocator<std::_Container_proxy>&, std::_Container_proxy* const) noexcept;
 template void std::_Delete_plain_internal<std::allocator<std::_Container_proxy>>(std::allocator<std::_Container_proxy>&, std::_Container_proxy* const) noexcept;
 template void BaselibStringTreeNodeType::_Freenode0<std::allocator<BaselibStringTreeNodeType>>(std::allocator<BaselibStringTreeNodeType>&, BaselibStringTreeNodeType*) noexcept;
+template int btkMemCmp<char>(const char*, const char*, std::size_t);
+template char* btkMemCopy<char>(char*, const char*, std::size_t);
+template wchar_t* btkMemCopy<wchar_t>(wchar_t*, const wchar_t*, std::size_t);
+template char* btkMemMove<char>(char*, const char*, std::size_t);
+template wchar_t* btkMemMove<wchar_t>(wchar_t*, const wchar_t*, std::size_t);
 using BaselibStringTreeTraits = std::_Tmap_traits<std::string, std::string, std::less<std::string>, std::allocator<BaselibStringTreePair>, false>;
 template BaselibStringTreeNode*& std::forward<BaselibStringTreeNode*&>(BaselibStringTreeNode*&) noexcept;
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&) noexcept;
