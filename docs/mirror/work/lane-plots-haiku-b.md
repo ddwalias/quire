@@ -16,3 +16,19 @@
 
 - Quire.Controls.Plots: about 60 generated stubs open (PlotControl, VisualDataCollection, EquationList, TraceModel, PlotModel, PlotTrace/ViewModel static initializers, Plot3D axis helpers, Presenter.PlotPresenter.HandleEquationAdded). Not yet attempted in this lane.
 - Quire.EfiplotImpl: remaining stubs listed in `docs/mirror/work/lane-Quire.Efi-lane.md` (parks re-verification pending).
+
+## Attempt — PlotControl placeholders (re-verified parks)
+
+- Four placeholders in `Mirrored/Controls.Plots.PlotControl.cs` were re-implemented from the decompile and checked with `--project Quire.Controls.Plots` (Release). None passed, so all were reverted and their `MirrorBlocked` parks kept:
+  - `PlotControlLoaded`: first difference at #29 (`brfalse` 101 vs 100, Quire 163 entries, Mathcad 162). Mathcad keeps the `expressionsHidden` bool on the evaluation stack across the calls; a C# local is stored and reloaded. Park confirmed.
+  - `ShowHidePseudoErrorFrame`: `bne.un.s` at #2 (Quire 57 entries, Mathcad 59). Park confirmed.
+  - `PreserveGraphHeightAfterShowingBelowLegend`: `ble.s` at #25 (Quire 62, Mathcad 64); the early-return form differs from Mathcad's nested branch layout. Park confirmed.
+  - `KeepGraphMinSize`: two shapes tried. Checking `PlotType` first fixed the field order, but the remaining difference is `callvirt` on `PlotTitle.get_ViewModel` where Mathcad emits `call` (PlotTitle is not sealed, and C# always emits `callvirt` for instance property calls). Park confirmed; this is a C#-emit limit.
+- Release IL result for the candidate with these four members in place: FAIL, 4916 checked, 4 failures (all four above), so nothing from that attempt landed.
+
+## Status at this checkpoint
+
+- Landed: Efi.Util batch (`main` 1000dac6d).
+- Re-verified parks: `Util.IsPureReal` (modopt IsConst on `mcabs`), and the four PlotControl members above.
+- Not attempted yet: the remaining Quire.Controls.Plots stubs (VisualDataCollection, EquationList, TraceModel, PlotModel/PlotTrace/PlotViewModel static initializers, PlotAxis3D helpers, PlotPresenter.HandleEquationAdded, PlotControl members other than the four above, and the `FixOutliers` overload in EfiplotImpl.Util).
+- Lane is incomplete; the remaining work continues in a follow-up batch.
