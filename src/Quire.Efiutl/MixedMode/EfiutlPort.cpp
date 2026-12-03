@@ -1,7 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <sdkddkver.h>
-
 #pragma warning(disable: 4100)
 #pragma warning(disable: 4018)
 #pragma warning(disable: 4701)
@@ -9,6 +8,11 @@
 namespace Efi {
     __declspec(noinline) void Throw(System::String^ message, unsigned __int64 code);
 }
+
+namespace Quire { namespace Efi { namespace User {
+    [Quire::Mirror::MirrorOfAttribute("Efi.User.Value, efiutl")]
+    public value struct Value {};
+}}}
 
 namespace Quire { namespace Efi { namespace User {
 
@@ -291,6 +295,13 @@ namespace Quire { namespace Efi { namespace User {
         __declspec(noinline) System::Object^ Hidden9(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8, System::Object^ arg9) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
         [Quire::Mirror::MirrorStubAttribute]
         __declspec(noinline) System::Object^ Hidden10(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8, System::Object^ arg9, System::Object^ arg10) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        void* MarshalArg(Quire::Efi::User::Value* loc, int n, System::Object^ arg)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
     };
 
 }}}
