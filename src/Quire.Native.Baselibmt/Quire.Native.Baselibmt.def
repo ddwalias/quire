@@ -1,4 +1,12 @@
 EXPORTS
+    ?F_VERSION@btkSWVersion@@2IB @3669 DATA
+    ?F_VERSION@btkSWLabel@@2IB @3668 DATA
+    ?F_SUBVERSION@btkSWVersion@@2IB @3667 DATA
+    ?F_SUBVERSION@btkSWLabel@@2IB @3666 DATA
+    ?F_REVNUM@btkSWVersion@@2IB @3663 DATA
+    ?F_REVNUM@btkSWLabel@@2IB @3662 DATA
+    ?F_POINT_RELEASE@btkSWVersion@@2IB @3661 DATA
+    ?F_POINT_RELEASE@btkSWLabel@@2IB @3660 DATA
     ?GetOHandle@btkSocketStream@@MEAAPEAXXZ @4116
     ?GetOHandle@OStream@btkProcess@@UEAAPEAXXZ @4113
     ?GetIHandle@btkSocketStream@@MEAAPEAXXZ @3995

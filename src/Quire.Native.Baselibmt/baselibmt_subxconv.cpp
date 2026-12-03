@@ -463,6 +463,8 @@ class btkNMSRecord;
 class btkSocketStream;
 class btkEvent;
 struct NetAddressT;
+class btkSWLabel;
+class btkSWVersion;
 class thrLocalObject;
 class thrMutex;
 struct btkLogArea;
@@ -1025,6 +1027,10 @@ enum VersionStyleT {};
 
 class btkSWLabel {
 public:
+    static const unsigned int F_POINT_RELEASE;
+    static const unsigned int F_REVNUM;
+    static const unsigned int F_SUBVERSION;
+    static const unsigned int F_VERSION;
     int Version() const;
     int PointRelease() const;
     int SubVersion() const;
@@ -1042,6 +1048,10 @@ private:
 
 class btkSWVersion {
 public:
+    static const unsigned int F_POINT_RELEASE;
+    static const unsigned int F_REVNUM;
+    static const unsigned int F_SUBVERSION;
+    static const unsigned int F_VERSION;
     int Version() const;
     int PointRelease() const;
     int SubVersion() const;
@@ -1660,6 +1670,15 @@ protected:
 };
 
 BtkSubXConv::BtkSubXConv() : rc(0) {}
+
+const unsigned int btkSWLabel::F_POINT_RELEASE = 2;
+const unsigned int btkSWLabel::F_REVNUM = 8;
+const unsigned int btkSWLabel::F_SUBVERSION = 4;
+const unsigned int btkSWLabel::F_VERSION = 1;
+const unsigned int btkSWVersion::F_POINT_RELEASE = 2;
+const unsigned int btkSWVersion::F_REVNUM = 8;
+const unsigned int btkSWVersion::F_SUBVERSION = 4;
+const unsigned int btkSWVersion::F_VERSION = 1;
 
 void* btkProcess::IStream::GetIHandle() { return reinterpret_cast<void*>(-1); }
 void* btkProcess::OStream::GetOHandle() { return reinterpret_cast<void*>(-1); }
