@@ -2299,6 +2299,8 @@ template std::size_t const& std::min<std::size_t>(std::size_t const&, std::size_
 template std::_Facet_base*& std::forward<std::_Facet_base*&>(std::_Facet_base*&) noexcept;
 template std::basic_ostream<char>& std::endl<char, std::char_traits<char>>(std::basic_ostream<char>&);
 template std::basic_ostream<char>& std::ends<char, std::char_traits<char>>(std::basic_ostream<char>&);
+template void std::_Pocma<std::allocator<BaselibStringTreeNode>>(std::allocator<BaselibStringTreeNode>&, std::allocator<BaselibStringTreeNode>&) noexcept;
+template void std::_Seek_wrapped<btkFSPath**, btkFSPath**>(btkFSPath**&, btkFSPath**&&);
 template BaselibStringTreeNode*& std::forward<BaselibStringTreeNode*&>(BaselibStringTreeNode*&) noexcept;
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&) noexcept;
 template char* const& std::forward<char* const&>(char* const&) noexcept;

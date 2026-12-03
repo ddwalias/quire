@@ -205,7 +205,9 @@ Batch 98, landed as `a6dcb4d12`: pointer-range verification and `std::_Copy_memm
 
 Batch 99, landed as `5333e7769`: `std::min<size_t>` and `std::forward` for facet pointers (2 exports). The native gate checked 641 functions with no failures or unverified targets.
 
-Batch 100 prepared: `std::endl` and `std::ends` for narrow streams (2 exports). The native gate checked 643 functions with no failures or unverified targets; pending lane merge.
+Batch 100, landed as `0611ceba9`: `std::endl` and `std::ends` for narrow streams (2 exports). The native gate checked 643 functions with no failures or unverified targets.
+
+Batch 101 prepared: allocator propagation and wrapped-iterator update for the tree allocator and path pointers (2 exports). The native gate checked 645 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -222,4 +224,5 @@ Batch 100 prepared: `std::endl` and `std::ends` for narrow streams (2 exports). 
 - `std::_Get_size_of_n<8/16/40/96>` remains parked: their explicit instantiations introduced 12 exception-related exports with byte mismatches or unverified call targets; removing the family restored a clean native gate.
 - `std::_Destroy_range<btkFSPath**, btkFSPath**>` remains parked after explicit instantiation left the decorated export unresolved at link time.
 - The five scalar `iosize` specializations remain parked: `sizeof(T)` candidates compile to 6-byte bodies, while the originals are 408–425 bytes and require the serializer's type-specific logic.
+- `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
