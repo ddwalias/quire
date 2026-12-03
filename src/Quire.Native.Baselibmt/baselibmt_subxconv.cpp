@@ -2290,6 +2290,9 @@ template void std::_Uninitialized_backout<btkFSPath**>::_Emplace_back<btkFSPath*
 template void std::_Uninitialized_backout_al<std::allocator<btkImplLogger*>>::_Emplace_back<btkImplLogger*>(btkImplLogger*&&);
 template std::_Uninitialized_backout<btkFSPath**>::~_Uninitialized_backout();
 template std::_Uninitialized_backout_al<std::allocator<btkImplLogger*>>::~_Uninitialized_backout_al();
+template void std::_Adl_verify_range<btkFSPath**, btkFSPath**>(btkFSPath** const&, btkFSPath** const&);
+template btkFSPath** std::_Copy_memmove<btkFSPath**, btkFSPath**>(btkFSPath**, btkFSPath**, btkFSPath**);
+template btkImplLogger** std::_Copy_memmove<btkImplLogger**, btkImplLogger**>(btkImplLogger**, btkImplLogger**, btkImplLogger**);
 template BaselibStringTreeNode*& std::forward<BaselibStringTreeNode*&>(BaselibStringTreeNode*&) noexcept;
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&) noexcept;
 template char* const& std::forward<char* const&>(char* const&) noexcept;

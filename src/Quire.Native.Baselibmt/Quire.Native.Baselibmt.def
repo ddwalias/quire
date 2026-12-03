@@ -1,4 +1,7 @@
 EXPORTS
+    ??$_Adl_verify_range@PEAPEAVbtkFSPath@@PEAPEAV1@@std@@YAXAEBQEAPEAVbtkFSPath@@0@Z @73
+    ??$_Copy_memmove@PEAPEAVbtkFSPath@@PEAPEAV1@@std@@YAPEAPEAVbtkFSPath@@PEAPEAV1@00@Z @92
+    ??$_Copy_memmove@PEAPEAVbtkImplLogger@@PEAPEAV1@@std@@YAPEAPEAVbtkImplLogger@@PEAPEAV1@00@Z @93
     ??1?$_Uninitialized_backout@PEAPEAVbtkFSPath@@@std@@QEAA@XZ @1199
     ??1?$_Uninitialized_backout_al@V?$allocator@PEAVbtkImplLogger@@@std@@@std@@QEAA@XZ @1200
     ??$_Emplace_back@AEAPEAVbtkFSPath@@@?$_Uninitialized_backout@PEAPEAVbtkFSPath@@@std@@QEAAXAEAPEAVbtkFSPath@@@Z @102
