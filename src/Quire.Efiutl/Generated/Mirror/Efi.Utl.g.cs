@@ -73,8 +73,6 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static char as_wchar(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static string as_string(object v, uint param, string msg, global::Quire.Efi.Utl.predicate_string p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static string as_string(object v, uint param, string msg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static string as_string(object v, uint param) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

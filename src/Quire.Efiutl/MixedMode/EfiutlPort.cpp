@@ -435,6 +435,19 @@ namespace Quire::Efi
             return 0;
         }
 
+        static System::String^ as_string(System::Object^ value, unsigned int param, System::String^ message,
+            predicate_string^ predicate)
+        {
+            System::String^ result = nullptr;
+            if (::Efi::Error::is_string(value, result) && predicate(result))
+            {
+                return result;
+            }
+
+            ::Efi::Throw(message, param);
+            return nullptr;
+        }
+
         static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param,
             System::String^ message, predicate_scalar^ predicate)
         {
