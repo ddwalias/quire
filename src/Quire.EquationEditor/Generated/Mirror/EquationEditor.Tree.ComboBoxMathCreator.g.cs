@@ -11,6 +11,4 @@ namespace Quire.EquationEditor.Tree;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.ComboBoxMathCreator, Ptc.EquationEditor")]
 public partial class ComboBoxMathCreator
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.MathNode CreateUnitMath(string value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
