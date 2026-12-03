@@ -281,7 +281,8 @@ Batch 146, landed as `49d0733c0`: `ListeningStream::IsExpired` and the private `
 Batch 147, landed as `ea8e10570`: `ftpReply::IsPreliminaryOk` (1 export). The native gate checked 789 functions with no failures or unverified targets.
 Batch 148, landed as `efe75d37e`: `btkWinHTTPStreamBuf::GetBufSize` and `xbrowserstreambuf::GetBufSize` (2 exports). The native gate checked 791 functions with no failures or unverified targets.
 Batch 149, landed as `b96e38be7`: Win32 event, process, and thread API forwarding wrappers (14 exports). The native gate checked 805 functions with no failures or unverified targets.
-Batch 150 prepared: wide string helper and multibyte string forwarding wrappers, narrow and wide case compare, span, lower/upper, and narrow `strcspn` (16 exports). The native gate checked 821 functions with no failures or unverified targets; pending lane merge.
+Batch 150, landed as `f84896415`: wide string helper and multibyte string forwarding wrappers, narrow and wide case compare, span, lower/upper, and narrow `strcspn` (16 exports). The native gate checked 821 functions with no failures or unverified targets.
+Batch 151 prepared: narrow and wide `strspn`, and narrow/wide string lower/upper helpers (6 exports). The native gate checked 827 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

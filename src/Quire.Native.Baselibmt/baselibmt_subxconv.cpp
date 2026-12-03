@@ -2174,12 +2174,18 @@ void btkMBStrFunc::StrToUpper(char* text) { btk_mbsupr(text); }
 int Strcasecmp(char const* left, char const* right) { return btk_strcasecoll(left, right); }
 int Strcasecmp(wchar_t const* left, wchar_t const* right) { return _wcsicmp(left, right); }
 int Strcspn(char const* text, char const* chars) { return static_cast<int>(strcspn(text, chars)); }
+int Strspn(char const* text, char const* chars) { return static_cast<int>(strspn(text, chars)); }
+int Strspn(wchar_t const* text, wchar_t const* chars) { return static_cast<int>(wcsspn(text, chars)); }
 std::size_t mbscspn(char const* text, char const* chars) { return btk_mbscspn(text, chars); }
 void mbslwr(char* text) { btk_mbslwr(text); }
 std::size_t mbsspn(char const* text, char const* chars) { return btk_mbsspn(text, chars); }
 void mbsupr(char* text) { btk_mbsupr(text); }
 void sbslwr(char* text) { btk_strlwr(text); }
 void sbsupr(char* text) { btk_strupr(text); }
+extern "C" void btkStringToLower(char* text) { btk_mbslwr(text); }
+extern "C" void btkStringToUpper(char* text) { btk_mbsupr(text); }
+extern "C" void btkWStringToLower(wchar_t* text) { _wcslwr(text); }
+extern "C" void btkWStringToUpper(wchar_t* text) { _wcsupr(text); }
 int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
 void btkCheckedMemoryBuffer::setCheckBufSize(int value) { if (value <= 0) return; checkBufSize = value; }
 int btkMBSFunc::isMBMode() { return 1; }

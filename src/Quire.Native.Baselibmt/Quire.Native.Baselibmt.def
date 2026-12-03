@@ -15,6 +15,12 @@ EXPORTS
     ?mbsupr@@YAXPEAD@Z @6592
     ?sbslwr@@YAXPEAD@Z @6722
     ?sbsupr@@YAXPEAD@Z @6723
+    ?Strspn@@YAHPEBD0@Z @5813
+    ?Strspn@@YAHPEB_W0@Z @5814
+    btkStringToLower @7264
+    btkStringToUpper @7265
+    btkWStringToLower @7296
+    btkWStringToUpper @7297
     ?Error_GetLast@@YAKXZ @3629
     ?Event_Free@@YAXPEAX@Z @3634
     ?Event_Reset@@YAXPEAX@Z @3636
