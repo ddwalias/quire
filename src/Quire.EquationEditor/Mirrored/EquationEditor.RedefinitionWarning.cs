@@ -16,7 +16,8 @@ public partial class RedefinitionWarning
     [MirrorName("b")]
     private string b_;
 
-    private IdLabels? c;
+    [MirrorName("c")]
+    private IdLabels? c_;
 
     private EngineDefType d;
 
@@ -32,7 +33,7 @@ public partial class RedefinitionWarning
 
     public string Id => b_;
 
-    public IdLabels? Label => c;
+    public IdLabels? Label => c_;
 
     public EngineDefType OldType => d;
 
@@ -56,9 +57,34 @@ public partial class RedefinitionWarning
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's object initializer calls the obfuscated private setters a to f, which Quire cannot call from an object initializer")]
-    public static RedefinitionWarning CreateMathNodeWarning(EngineRedefInfo redefInfo) => throw MirrorStub.NotImplemented();
+    public static RedefinitionWarning CreateMathNodeWarning(EngineRedefInfo redefInfo)
+    {
+        if (DebugTools.DevAssert(a(redefInfo.Name, out var parsed), null).Failed)
+        {
+            return null;
+        }
+        bool isUserDefined = redefInfo.OldLocation == null;
+        RedefinitionWarning warning = new RedefinitionWarning();
+        warning.a(redefInfo);
+        warning.c(parsed.identifierName);
+        warning.b(parsed.label);
+        warning.c(redefInfo.OldType);
+        warning.a(isUserDefined);
+        warning.b(a(isUserDefined, redefInfo.OldType, parsed.label));
+        return warning;
+    }
+
+    private void a(EngineRedefInfo value) => a_ = value;
+
+    private void c(string value) => b_ = value;
+
+    private void b(IdLabels? value) => c_ = value;
+
+    private void c(EngineDefType value) => d = value;
+
+    private void b(string value) => e = value;
+
+    private void a(bool value) => f = value;
 
     private static bool a(string A_0, out (string identifierName, IdLabels? label) A_1)
     {
