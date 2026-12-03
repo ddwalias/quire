@@ -1,4 +1,5 @@
 EXPORTS
+    ?GetFullBaseName@btkFileLogStream@@UEBAPEBDXZ @3974
     ?GetLogCount@btkFileLogStream@@UEAAHXZ @4059
     ?GetVerboseLevel@btkImplLogStream@@UEBA?AW4LogLevelT@@XZ @4305
     ?IsReadOnly@btkRegistryKey@@QEBA_NXZ @4575

@@ -1322,9 +1322,12 @@ private:
 
 class btkFileLogStream {
 public:
+    virtual char const* GetFullBaseName() const;
     virtual int GetLogCount();
 private:
-    char reserved[0x114];
+    char reserved[0x100];
+    char const* fullBaseName;
+    char reserved1[12];
     int logCount;
 };
 
@@ -2250,6 +2253,7 @@ int btkLogStream::GetLogCount() {
     return 0;
 }
 int btkFileLogStream::GetLogCount() { return logCount; }
+char const* btkFileLogStream::GetFullBaseName() const { return fullBaseName; }
 
 long btkRegistryUnixNode::GetMSWindowsError() const {
     return 0;
