@@ -1,4 +1,5 @@
 EXPORTS
+    ?GetResponseStream@btkHTTPStreamBase@@QEAAPEAVbtkICLStream@@XZ @4174
     ?GetRequest@btkHTTPStreamBase@@QEAAAEAVhttpRequest@@XZ @4169
     ?GetFullBaseName@btkFileLogStream@@UEBAPEBDXZ @3974
     ?GetLogCount@btkFileLogStream@@UEAAHXZ @4059

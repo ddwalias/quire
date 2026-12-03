@@ -1499,11 +1499,13 @@ public:
     int GetStatus();
     bool IsChunked();
     httpRequest& GetRequest();
+    btkICLStream* GetResponseStream();
 protected:
     virtual bool DoUseURI(char const*, char const*, int, char const*);
     virtual bool OnAuthenticate(char const*, char const*, btkString&, btkString&, bool);
 private:
-    char reserved[0x254];
+    char reserved[0x250];
+    int responseState;
     int status;
     char reserved1[0x29];
     bool chunked;
@@ -2313,6 +2315,7 @@ bool btkHTTPStreamBase::OnAuthenticate(char const*, char const*, btkString&, btk
 int btkHTTPStreamBase::GetStatus() { return status; }
 bool btkHTTPStreamBase::IsChunked() { return chunked; }
 httpRequest& btkHTTPStreamBase::GetRequest() { return *reinterpret_cast<httpRequest*>(reinterpret_cast<char*>(this) + 0x48); }
+btkICLStream* btkHTTPStreamBase::GetResponseStream() { return responseState == 2 ? reinterpret_cast<btkICLStream*>(this) : nullptr; }
 bool btkPathTree::IsDangling() const { return node == nullptr; }
 bool btkHTTPStream::NeedsRedirection(char const*, btkString&) { return false; }
 bool btkProperties::IsAwareOf(char const*) const { return true; }
