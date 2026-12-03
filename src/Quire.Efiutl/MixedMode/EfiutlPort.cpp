@@ -880,11 +880,15 @@ namespace Quire::Native::Efiutl
             }
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
         handle% ensure_handle()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
+            m_index++;
+            if (m_handles == nullptr || m_index >= m_handles->Length)
+            {
+                alloc_handles(m_index * 2);
+            }
+
+            return m_handles[m_index];
         }
 
         double* pin(array<double>^ values, int offset)
