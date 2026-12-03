@@ -533,6 +533,7 @@ class btkQueueIterImpl;
 class btkQueueImpl {
 protected:
     unsigned int _GetSize() const;
+    bool _IsEmpty() const;
     virtual void _FreeAllElems();
 private:
     char reserved[28];
@@ -2003,6 +2004,7 @@ template class btkStackBase<btkLogger*, btkXArrayImpl, btkIterImpl>;
 template class btkSetBase<btkEventProcessor::Event*, btkXArrayImpl, btkIterImpl>;
 template class btkSetBase<btkString, btkClassXArrayImpl, btkIterImpl>;
 unsigned int btkQueueImpl::_GetSize() const { return size; }
+bool btkQueueImpl::_IsEmpty() const { return size == 0; }
 void btkQueueImpl::_FreeAllElems() { size = 0; }
 
 void btkBaseEvent::SetSignaled(bool value) { signaled = value; }

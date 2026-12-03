@@ -253,7 +253,9 @@ Batch 122, landed as `114099dd0`: registry node subkey and value count accessors
 
 Batch 123 exploration produced no exact exports; after reverting candidates, the native gate checked 742 functions with no failures or unverified targets.
 
-Batch 124 prepared: local logger release callback (1 export). The native gate checked 743 functions with no failures or unverified targets; pending lane merge.
+Batch 124, landed as `b5ba2ca2d`: local logger release callback (1 export). The native gate checked 743 functions with no failures or unverified targets.
+
+Batch 125 prepared: empty queue state predicate (1 export). The native gate checked 744 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
