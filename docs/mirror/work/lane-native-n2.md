@@ -261,7 +261,8 @@ Batch 126, landed as `15b7a6b13`: socket stream buffer error accessor (1 export)
 Batch 127, landed as `564a7d5cd`: `pointer_traits<char*>::pointer_to` and the char allocator copy-selection helper (2 exports). The native gate checked 747 functions with no failures or unverified targets.
 Batch 128, landed as `2b82f23e6`: `btkMBStrFunc::PrintfConv::GetResult` (1 export). The native gate checked 748 functions with no failures or unverified targets.
 Batch 129, landed as `2b7e4f5d8`: `btkMemMapping` copy constructor and `Event_GetWaitHandle` (2 exports). The native gate checked 750 functions with no failures or unverified targets.
-Batch 130 prepared: `btkProperties` default and copy constructors with the original `novtable` layout (2 exports). The native gate checked 752 functions with no failures or unverified targets; pending lane merge.
+Batch 130, landed as `bc6880980`: `btkProperties` default and copy constructors with the original `novtable` layout (2 exports). The native gate checked 752 functions with no failures or unverified targets.
+Batch 131 exploration produced no exact exports; after reverting map indexed accessors, the native gate still checked 752 functions with no failures or unverified targets.
 
 ## Parked and remaining
 
@@ -278,6 +279,7 @@ Batch 130 prepared: `btkProperties` default and copy constructors with the origi
 - `std::_Get_size_of_n<8/16/40/96>` remains parked: their explicit instantiations introduced 12 exception-related exports with byte mismatches or unverified call targets; removing the family restored a clean native gate.
 - `std::_Destroy_range<btkFSPath**, btkFSPath**>` remains parked after explicit instantiation left the decorated export unresolved at link time.
 - The five scalar `iosize` specializations remain parked: `sizeof(T)` candidates compile to 6-byte bodies, while the originals are 408–425 bytes and require the serializer's type-specific logic.
+- The four `btkMapBase` indexed value accessors and four indexed key accessors remain parked: explicit template members compile to 15-byte and 10-byte bodies, respectively, against 19-byte and 11-byte originals.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
 - `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.
