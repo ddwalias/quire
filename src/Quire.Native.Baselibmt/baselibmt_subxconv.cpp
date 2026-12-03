@@ -8,6 +8,8 @@
 #include <ostream>
 namespace std { class _Facet_base; }
 #define _CRT_SECURE_NO_WARNINGS
+#define NOMINMAX
+#include <Windows.h>
 #include <sys/timeb.h>
 
 template std::basic_string<char>::size_type std::basic_string<char>::size() const noexcept;
@@ -856,6 +858,7 @@ using thrThreadCallback = void(__cdecl*)(thrThread*);
 using thrThreadUnhandledCallback = void(__cdecl*)(thrThread*, char*);
 class thrThread {
 public:
+    static unsigned long GetCurrentThreadId();
     void* GetData();
     thrThreadCallback GetOnExecute();
     thrThreadCallback GetOnTerminate();
@@ -2513,6 +2516,20 @@ bool ftpReply::IsPreliminaryOk() {
     int relativeCode = static_cast<int>(code) - 100;
     return static_cast<unsigned int>(relativeCode) < 100;
 }
+unsigned long Error_GetLast() { return ::GetLastError(); }
+void Event_Free(void* handle) { ::CloseHandle(handle); }
+void Event_Reset(void* handle) { ::ResetEvent(handle); }
+void Event_Set(void* handle) { ::SetEvent(handle); }
+void IOStream_Close(void* handle) { ::CloseHandle(handle); }
+unsigned long thrThread::GetCurrentThreadId() { return ::GetCurrentThreadId(); }
+void Process_Free(void* handle) { ::CloseHandle(handle); }
+void* Process_GetCurrent() { return ::GetCurrentProcess(); }
+unsigned long Process_GetCurrentId() { return ::GetCurrentProcessId(); }
+extern "C" void btkPsClose(void* handle) { ::CloseHandle(handle); }
+extern "C" void* btkPsGetCurProcess() { return ::GetCurrentProcess(); }
+extern "C" unsigned long btkPsGetCurProcessID() { return ::GetCurrentProcessId(); }
+extern "C" unsigned long btkPsGetProcessID(void* handle) { return ::GetProcessId(handle); }
+extern "C" unsigned long thrThread_GetCurrentThreadId() { return ::GetCurrentThreadId(); }
 btkClassXArray<btkString> const& ftpReply::GetText() const { return *reinterpret_cast<btkClassXArray<btkString> const*>(text); }
 BtkErrorT btkErrorInfo::GetCode() const { return code; }
 void btkErrorInfo::SetInfo(BtkErrorT error, LogLevelT, void*, char const*, ...) { code = error; }
