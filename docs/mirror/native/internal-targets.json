@@ -3550,6 +3550,14 @@
         "rva": "0x43df00",
         "size": 8
       },
+      "coreutils_data_43def0": {
+        "rva": "0x43def0",
+        "size": 8
+      },
+      "coreutils_data_43df08": {
+        "rva": "0x43df08",
+        "size": 8
+      },
       "coreutils_data_2f5c30": {
         "rva": "0x2f5c30",
         "size": 8

@@ -339,6 +339,8 @@ EXPORTS
     ptcs_len @1920
     set_msg_display_collect_func_ptr @2230
     set_msg_display_collect_string_func_ptr @2231
+    set_msg_next_msg_ui_flush_func_ptr @2232
+    set_msg_putwstr_func_ptr @2234
     set_plp_hook @2248
     set_stamp_maj_val @2281
     set_ugc_crash_func @2307
