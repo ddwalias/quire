@@ -1,4 +1,6 @@
 EXPORTS
+    ?GetBufSize@btkWinHTTPStreamBuf@@MEAA_KXZ @3847
+    ?GetBufSize@xbrowserstreambuf@@MEAA_KXZ @3848
     ?IsPreliminaryOk@ftpReply@@QEAA_NXZ @4566
     ?IsExpired@ListeningStream@@QEBA_NXZ @4508
     ?IsOpen@btkDNSDomainListFactory@@AEAA_NXZ @4546

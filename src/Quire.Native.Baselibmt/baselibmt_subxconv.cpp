@@ -1746,6 +1746,7 @@ protected:
 
 class xbrowserstreambuf {
 protected:
+    virtual unsigned __int64 GetBufSize();
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
     virtual void OnFreeTryOBuf();
@@ -1758,6 +1759,7 @@ private:
 
 class btkWinHTTPStreamBuf {
 protected:
+    virtual unsigned __int64 GetBufSize();
     virtual bool IsITimeout();
 private:
     // Match Mathcad's timeout byte at offset 0xE8.
@@ -2333,6 +2335,16 @@ int btkHTTPStreamBase::GetStatus() { return status; }
 bool btkHTTPStreamBase::IsChunked() { return chunked; }
 httpRequest& btkHTTPStreamBase::GetRequest() { return *reinterpret_cast<httpRequest*>(reinterpret_cast<char*>(this) + 0x48); }
 btkICLStream* btkHTTPStreamBase::GetResponseStream() { return responseState == 2 ? reinterpret_cast<btkICLStream*>(this) : nullptr; }
+unsigned __int64 xbrowserstreambuf::GetBufSize() {
+    auto buffer = *reinterpret_cast<char* const*>(reinterpret_cast<const char*>(this) + 0x20);
+    int offset = *reinterpret_cast<const int*>(buffer + 8);
+    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + offset + 0x28);
+}
+unsigned __int64 btkWinHTTPStreamBuf::GetBufSize() {
+    auto buffer = *reinterpret_cast<char* const*>(reinterpret_cast<const char*>(this) + 0x20);
+    int offset = *reinterpret_cast<const int*>(buffer + 8);
+    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + offset + 0x28);
+}
 bool btkPathTree::IsDangling() const { return node == nullptr; }
 bool btkHTTPStream::NeedsRedirection(char const*, btkString&) { return false; }
 bool btkProperties::IsAwareOf(char const*) const { return true; }
