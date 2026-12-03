@@ -191,7 +191,9 @@ Batch 91, landed as `467f6ea2f`: `std::exchange<std::_Facet_base*>` and `std::ma
 
 Batch 92, landed as `875284538`: container-proxy construction/unfancy and logger-pointer `std::_Unfancy_maybe_null` (3 exports). The native gate checked 626 functions with no failures or unverified targets.
 
-Batch 93 prepared: `std::exchange` for a tree-node pointer lvalue (1 export). The native gate checked 627 functions with no failures or unverified targets; pending lane merge.
+Batch 93, landed as `6bb482b07`: `std::exchange` for a tree-node pointer lvalue (1 export). The native gate checked 627 functions with no failures or unverified targets.
+
+Batch 94 prepared: allocator-based `std::_Destroy_range` for `std::allocator<btkImplLogger*>` (1 export). The native gate checked 628 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -206,4 +208,5 @@ Batch 93 prepared: `std::exchange` for a tree-node pointer lvalue (1 export). Th
 - `std::_Get_unwrapped_n<btkFSPath***&, __int64>` remains parked after verifying its 5-byte original body; explicit instantiation against MSVC 14.51's iterator helpers leaves the original symbol unresolved.
 - `btkUBuf::getBuffer` remains parked after its 8-byte original (`mov rax, [rcx]; sub rax, 0x18; ret`) did not resolve from the current minimal class declaration; revisit after the `btkUBufData` type and symbol ownership are modeled.
 - `std::_Get_size_of_n<8/16/40/96>` remains parked: their explicit instantiations introduced 12 exception-related exports with byte mismatches or unverified call targets; removing the family restored a clean native gate.
+- `std::_Destroy_range<btkFSPath**, btkFSPath**>` remains parked after explicit instantiation left the decorated export unresolved at link time.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
