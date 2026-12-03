@@ -6,6 +6,30 @@
 #pragma warning(disable: 4701)
 
 namespace Efi {
+    struct ImcAllocator
+    {
+        struct link
+        {
+        };
+
+        struct membuf
+        {
+            __declspec(noinline) membuf(link* next);
+            __declspec(noinline) char* buf();
+        };
+    };
+
+    __declspec(noinline) ImcAllocator::membuf::membuf(ImcAllocator::link* next)
+    {
+        *reinterpret_cast<unsigned __int64*>(this) = reinterpret_cast<unsigned __int64>(next);
+        *(reinterpret_cast<unsigned __int64*>(this) + 1) = 12;
+    }
+
+    __declspec(noinline) char* ImcAllocator::membuf::buf()
+    {
+        return reinterpret_cast<char*>(this) + 16;
+    }
+
     struct array_val
     {
         __declspec(noinline) int anr() const;
