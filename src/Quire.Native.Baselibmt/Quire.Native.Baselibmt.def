@@ -487,3 +487,5 @@ EXPORTS
     ??$forward@AEAPEAVbtkFSPath@@@std@@YAAEAPEAVbtkFSPath@@AEAPEAV1@@Z @206
     ??$forward@PEAVbtkImplLogger@@@std@@YA$$QEAPEAVbtkImplLogger@@AEAPEAV1@@Z @216
     ??$forward@VbtkFSPath@@@std@@YA$$QEAVbtkFSPath@@AEAV1@@Z @222
+    ??$_Convert_size@_K_K@std@@YA_K_K@Z @91
+    ??$_Get_size_of_n@$00@std@@YA_K_K@Z @115

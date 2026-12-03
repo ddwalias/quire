@@ -159,7 +159,9 @@ Batch 75, landed as `a37ff026f`: `std::_Narrow_char_traits<char, int>::eof` (1 e
 
 Batch 76, landed as `11f5b52a2`: `dsXArray<trap>::GetSize` (1 export). The method reads its containing object's size before the adjusted subobject pointer; the native gate checked 474 functions with no failures or unverified targets.
 
-Batch 77 prepared: standard-library pointer utilities (`std::addressof`, `std::_Unfancy`, and `std::forward`, 11 exports). Explicit template instantiations reproduce the original wrapper bodies; the native gate checked 485 functions with no failures or unverified targets; pending lane merge.
+Batch 77, landed as `21bcc634a`: standard-library pointer utilities (`std::addressof`, `std::_Unfancy`, and `std::forward`, 11 exports). Explicit template instantiations reproduce the original wrapper bodies; the native gate checked 485 functions with no failures or unverified targets.
+
+Batch 78 prepared: `std::_Get_size_of_n<true>` and `std::_Convert_size<size_t, size_t>` (2 exports). Both are identity conversions in the original; the native gate checked 487 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -170,4 +172,4 @@ Batch 77 prepared: standard-library pointer utilities (`std::addressof`, `std::_
 - `btkFSEntryInfo::IsDirectory` and `IsFile` are omitted after checking the original bodies (28 and 15 bytes): idiomatic field predicates compiled to 24 and 18 bytes; explicit branches plus a volatile field compiled to 24 and 14 bytes. Revisit with a source form that matches the original branch layout and byte-sized bool load.
 - The `std::basic_istream<char>::sentry` and `std::basic_ostream<char>::sentry` bool conversions are omitted after checking their 5-byte original bodies. Explicit member instantiation leaves both symbols unresolved; explicit class instantiation emits extra constructors and destructors with mismatched extents (86 vs 79 bytes, 148 vs 123 bytes, and 43 vs 36 bytes).
 - `std::_Deque_val<std::_Deque_simple_types<btkFSPath>>::_Map_distance` is omitted after checking its 5-byte original body; MSVC 14.51's deque instantiation emits a different owning class symbol, leaving the original export unresolved.
-- `BtkSubXConv::MapRC` and the other 7,139 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,137 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

@@ -2149,3 +2149,5 @@ template char*& std::forward<char*&>(char*&);
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&);
 template btkFSPath&& std::forward<btkFSPath>(btkFSPath&);
 template btkImplLogger*&& std::forward<btkImplLogger*>(btkImplLogger*&);
+template std::size_t std::_Get_size_of_n<true>(std::size_t);
+template std::size_t std::_Convert_size<std::size_t, std::size_t>(std::size_t) noexcept;
