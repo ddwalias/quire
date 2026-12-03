@@ -418,6 +418,23 @@ namespace Quire::Efi
             return matched != 0;
         }
 
+        static System::Char as_wchar(System::Object^ value, unsigned int param, System::String^ message,
+            predicate_wchar^ predicate)
+        {
+            System::String^ valueString = nullptr;
+            if (::Efi::Error::is_string(value, valueString) && valueString->Length == 1)
+            {
+                System::Char character = valueString[0];
+                if (predicate(character))
+                {
+                    return character;
+                }
+            }
+
+            ::Efi::Throw(message, param);
+            return 0;
+        }
+
         static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param,
             System::String^ message, predicate_scalar^ predicate)
         {
