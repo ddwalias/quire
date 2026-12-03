@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Quire.Mirror;
@@ -15,26 +16,38 @@ public partial class MathNodeToVisualNodeMap
     private MathNode d;
     private IVisualMathNode e;
 
-    public MathNode RootModelNode
-    {
-        get => d;
-        private set => d = value;
-    }
+    public MathNode RootModelNode => d;
 
-    public IVisualMathNode RootVisualNode
-    {
-        get => e;
-        private set => e = value;
-    }
+    public IVisualMathNode RootVisualNode => e;
 
     public MathNodeToVisualNodeMap(IVisualFactory factory, IEquationEditorSettings settings)
     {
         a_ = new j(factory, settings);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls the private RootModelNode setter as a(MathNode) with call; Quire property setter is set_RootModelNode")]
-    public void Regenerate(MathNode equationRootNode, IMathFormat MathFormatToApply, bool overideLabelColor, object LabelIdFormatDictionary) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    // Mathcad's property setters are the private methods a(...); Regenerate calls them with call, not set_*.
+    private void a(MathNode value) => d = value;
+
+    private void a(IVisualMathNode value) => e = value;
+
+    public void Regenerate(MathNode equationRootNode, IMathFormat MathFormatToApply, bool overideLabelColor, object LabelIdFormatDictionary)
+    {
+        if (equationRootNode == null)
+        {
+            throw new ArgumentNullException("equationRootNode");
+        }
+        a(equationRootNode);
+        a(a_.Transform(equationRootNode, ref b, MathFormatToApply, overideLabelColor, LabelIdFormatDictionary));
+        c = new Dictionary<IVisualMathNode, MathNode>(b.Count);
+        foreach (KeyValuePair<MathNode, IVisualMathNode> item in b)
+        {
+            if (item.Key.IsMonoLine)
+            {
+                item.Value.IsMonoLine = item.Key.IsMonoLine;
+            }
+            c[item.Value] = item.Key;
+        }
+    }
 
     public MathNode AssociateNode(IVisualMathNode visual)
     {
