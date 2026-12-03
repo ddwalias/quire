@@ -223,7 +223,9 @@ Batch 107, landed as `96bda07f1`: empty logging callbacks for dummy/stdout strea
 
 Batch 108, landed as `ebb31a6dd`: empty cleanup callbacks for stream buffers and the no-op timeout setter (7 exports). The native gate checked 676 functions with no failures or unverified targets.
 
-Batch 109 prepared: empty lifecycle hooks for streams, events, sockets, iterators, and memory file systems (14 exports). The native gate checked 690 functions with no failures or unverified targets; pending lane merge.
+Batch 109, landed as `918131424`: empty lifecycle hooks for streams, events, sockets, iterators, and memory file systems (14 exports). The native gate checked 690 functions with no failures or unverified targets.
+
+Batch 110 prepared: empty string-buffer registry callbacks, empty delete helpers, and the stream timeout setter (5 exports). The native gate checked 695 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

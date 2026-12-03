@@ -1,4 +1,9 @@
 EXPORTS
+    ?btkStrBufRegistryDump@@YAXXZ @6449
+    ?btkStrBufRegistryActivate@@YAX_N@Z @6448
+    ?__empty_global_delete@@YAXPEAX_K@Z @6331
+    ?__empty_global_delete@@YAXPEAX@Z @6330
+    ?SetITimeout@xstreambuf@@UEAAXVbtkTimeval@@@Z @5546
     ?_RemoveCurrent@btkQueueIterImpl@@UEAAXXZ @6292
     ?_RemoveCurrent@btkListIterImpl@@UEAAXXZ @6291
     ?Recycle@btkObject@@MEAAXXZ @5218

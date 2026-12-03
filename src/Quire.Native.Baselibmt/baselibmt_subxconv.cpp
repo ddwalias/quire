@@ -1609,6 +1609,7 @@ private:
 class xstreambuf {
 public:
     virtual bool IsITimeout();
+    virtual void SetITimeout(btkTimeval);
     bool IsEof();
     std::basic_streambuf<char>* GetBuf();
 private:
@@ -2071,6 +2072,10 @@ void btkDummyLogSubStream::Flush() {}
 void btkDummyLogSubStream::Printf(char const*, char*) {}
 void btkDummyLogSubStream::Release() {}
 void btkDummyLogSubStream::Write(void*, std::size_t) {}
+void __empty_global_delete(void*) noexcept {}
+void __empty_global_delete(void*, std::size_t) noexcept {}
+void btkStrBufRegistryActivate(bool) {}
+void btkStrBufRegistryDump() {}
 void btkObject::Recycle() {}
 void btkStreamBase::OnUseSerializer(btkIOSerializer*) {}
 void btkErrorInfo::Log() const {}
@@ -2086,6 +2091,7 @@ void btkNetThread::OnPostStart() {}
 void btkNetBaseThread::OnPostStart() {}
 void btkNetBaseThread::AtFork(bool) {}
 void xfakebuf::SetITimeout(btkTimeval) {}
+void xstreambuf::SetITimeout(btkTimeval) {}
 void xbrowserstreambuf::OnFreeTryOBuf() {}
 void xfakebuf::OnFreeTryOBuf() {}
 void xipipebuf::OnFreeTryOBuf() {}
