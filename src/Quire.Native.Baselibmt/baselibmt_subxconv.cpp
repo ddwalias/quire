@@ -2163,3 +2163,12 @@ template BaselibStringValue* std::addressof<BaselibStringValue>(BaselibStringVal
 template BaselibStringTree* std::addressof<BaselibStringTree>(BaselibStringTree&) noexcept;
 template BaselibStringTreeValue* std::addressof<BaselibStringTreeValue>(BaselibStringTreeValue&) noexcept;
 template std::basic_stringbuf<char>* std::addressof<std::basic_stringbuf<char>>(std::basic_stringbuf<char>&) noexcept;
+template void std::_Construct_in_place<char*, char*&>(char*&, char*&);
+template void std::_Construct_in_place<char*, char* const&>(char*&, char* const&);
+template void std::_Construct_in_place<BaselibStringTreeNode*, BaselibStringTreeNode*&>(BaselibStringTreeNode*&, BaselibStringTreeNode*&);
+template void std::_Construct_in_place<BaselibStringTreeNode*, BaselibStringTreeNode* const&>(BaselibStringTreeNode*&, BaselibStringTreeNode* const&);
+template void std::_Construct_in_place<btkFSPath*, btkFSPath*&>(btkFSPath*&, btkFSPath*&);
+template void std::_Construct_in_place<btkImplLogger*, btkImplLogger* const&>(btkImplLogger*&, btkImplLogger* const&);
+template void std::_Destroy_in_place<char*>(char*&);
+template void std::_Destroy_in_place<BaselibStringTreeNode*>(BaselibStringTreeNode*&);
+template void std::_Destroy_in_place<btkFSPath*>(btkFSPath*&);
