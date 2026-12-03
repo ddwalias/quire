@@ -18,12 +18,5 @@ public partial class SExpressionToRlTransform
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.SExpressionToRlTransform+a, Ptc.EquationEditor")]
     private sealed partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public static readonly global::Quire.EquationEditor.Tree.Transform.SExpressionToRlTransform.a_ a__;
-        [global::Quire.Mirror.MirrorStub]
-        public static global::System.Func<string, bool> b;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

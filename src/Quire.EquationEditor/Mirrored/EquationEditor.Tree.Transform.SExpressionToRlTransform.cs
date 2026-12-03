@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Quire.Mirror;
@@ -26,7 +27,7 @@ public partial class SExpressionToRlTransform
         try
         {
             IList<string> list = b.TransformForAggregateWithReplacementScalingFactor(node, null);
-            DebugTools.DevAssert(list.FirstOrDefault((string text) => text != null) == b.Transform(node), null);
+            DebugTools.DevAssert(list.FirstOrDefault(a_.b ?? (a_.b = a_.a__.a)) == b.Transform(node), null);
             return list[0];
         }
         catch
@@ -45,5 +46,19 @@ public partial class SExpressionToRlTransform
     {
         MathNode node = global::Quire.EquationEditor.Tree.SExpressionHelperUtilites.a(sExpr);
         return a(node);
+    }
+
+    // Mathcad caches the predicate in a compiler-style closure; keep the same caching so the delegate is created once.
+    private sealed partial class a_
+    {
+        [MirrorName("a")]
+        public static readonly a_ a__ = new a_();
+
+        public static Func<string, bool> b;
+
+        internal bool a(string A_0)
+        {
+            return A_0 != null;
+        }
     }
 }
