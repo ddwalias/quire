@@ -59,11 +59,11 @@ public static partial class MathNodeToStringTransformer
         // Mathcad keeps each case-section local in its own slot; declaring them up front stops Roslyn from reusing slots.
         string result = string.Empty;
         string text;
-        string text3;
-        string text6;
-        string text7;
-        string text4;
-        string text5;
+        string negatedOperand;
+        string leftOperand;
+        string rightOperand;
+        string numerator;
+        string denominator;
         if (node.ChildCount == 0 && node.CarriesValue)
         {
             text = null;
@@ -80,23 +80,23 @@ public static partial class MathNodeToStringTransformer
             {
                 case "NEGATION":
                 {
-                    text3 = a(node.Children.First(), dataType, isNegated);
-                    result = (text3 != null) ? (node.Descriptor.OperatorVisualRepresentation + text3) : null;
+                    negatedOperand = a(node.Children.First(), dataType, isNegated);
+                    result = (negatedOperand != null) ? (node.Descriptor.OperatorVisualRepresentation + negatedOperand) : null;
                     break;
                 }
                 case "SUBTRACTION":
                 case "ADDITION":
                 {
-                    text6 = a(node.Children.First(), dataType, isNegated: true);
-                    text7 = a(node.Children.Last(), dataType, isNegated: false, isSubtrahend: true);
-                    result = (text6 != null && text7 != null) ? (text6 + node.Descriptor.OperatorVisualRepresentation + text7) : null;
+                    leftOperand = a(node.Children.First(), dataType, isNegated: true);
+                    rightOperand = a(node.Children.Last(), dataType, isNegated: false, isSubtrahend: true);
+                    result = (leftOperand != null && rightOperand != null) ? (leftOperand + node.Descriptor.OperatorVisualRepresentation + rightOperand) : null;
                     break;
                 }
                 case "DIVISION":
                 {
-                    text4 = a(node.Children.First(), dataType, false, false);
-                    text5 = a(node.Children.Last(), dataType, false, false);
-                    result = (text4 != null && text5 != null) ? (text4 + node.Descriptor.OperatorVisualRepresentation + text5) : null;
+                    numerator = a(node.Children.First(), dataType, false, false);
+                    denominator = a(node.Children.Last(), dataType, false, false);
+                    result = (numerator != null && denominator != null) ? (numerator + node.Descriptor.OperatorVisualRepresentation + denominator) : null;
                     break;
                 }
                 case "MULTIPLICATION":
@@ -107,8 +107,8 @@ public static partial class MathNodeToStringTransformer
                         break;
                     }
                     {
-                        string text2 = a(node, out var isImaginary);
-                        result = (!isImaginary || !isNegated) ? text2 : null;
+                        string product = a(node, out var isImaginary);
+                        result = (!isImaginary || !isNegated) ? product : null;
                     }
                     break;
                 }
