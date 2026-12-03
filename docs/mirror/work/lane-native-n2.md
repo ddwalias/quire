@@ -282,7 +282,8 @@ Batch 147, landed as `ea8e10570`: `ftpReply::IsPreliminaryOk` (1 export). The na
 Batch 148, landed as `efe75d37e`: `btkWinHTTPStreamBuf::GetBufSize` and `xbrowserstreambuf::GetBufSize` (2 exports). The native gate checked 791 functions with no failures or unverified targets.
 Batch 149, landed as `b96e38be7`: Win32 event, process, and thread API forwarding wrappers (14 exports). The native gate checked 805 functions with no failures or unverified targets.
 Batch 150, landed as `f84896415`: wide string helper and multibyte string forwarding wrappers, narrow and wide case compare, span, lower/upper, and narrow `strcspn` (16 exports). The native gate checked 821 functions with no failures or unverified targets.
-Batch 151 prepared: narrow and wide `strspn`, and narrow/wide string lower/upper helpers (6 exports). The native gate checked 827 functions with no failures or unverified targets; pending lane merge.
+Batch 151, landed as `705e039b1`: narrow and wide `strspn`, and narrow/wide string lower/upper helpers (6 exports). The native gate checked 827 functions with no failures or unverified targets.
+Batch 152 prepared: six allocator `operator new` forwarders, `btkDNSMessage::Free`, and `btkStdAllocatorBase`/`btkSysAllocatorBase::Free` (9 exports). The native gate checked 836 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -303,6 +304,7 @@ Batch 151 prepared: narrow and wide `strspn`, and narrow/wide string lower/upper
 - The narrow and wide URI nibble encode/decode helpers remain parked: encode candidates select the alternate base immediate at the wrong offset, and decode candidates differ in their final branch instruction.
 - `btkFSEntry::IsAbsolute` and `btkFSPath::IsAbsolute` remain parked: both direct flag tests emit 12-byte candidates against 11-byte originals.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
+- Six btk lock/event allocator `operator delete` wrappers remain parked: their bodies compile to 16 bytes against seven-byte import jumps. `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
 - `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.
 - `std::_Uninitialized_copy_unchecked` for path pointers remains parked: its candidate calls `memcpy`, while Mathcad calls the `memmove` import thunk.

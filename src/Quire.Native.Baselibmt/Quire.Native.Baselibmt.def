@@ -21,6 +21,15 @@ EXPORTS
     btkStringToUpper @7265
     btkWStringToLower @7296
     btkWStringToUpper @7297
+    ??2btkFLock@@SAPEAX_K@Z @1788
+    ??2btkMutex@@SAPEAX_K@Z @1789
+    ??2btkSemaphore@@SAPEAX_K@Z @1790
+    ??2btkSpinLock@@SAPEAX_K@Z @1791
+    ??2btkThrEvent@@SAPEAX_K@Z @1792
+    ??2btkUniIdCtx@@SAPEAX_K@Z @1793
+    ?Free@btkDNSMessage@@SAXPEAU1@@Z @3792
+    ?Free@btkStdAllocatorBase@@SAXPEAX@Z @3795
+    ?Free@btkSysAllocatorBase@@SAXPEAX@Z @3798
     ?Error_GetLast@@YAKXZ @3629
     ?Event_Free@@YAXPEAX@Z @3634
     ?Event_Reset@@YAXPEAX@Z @3636

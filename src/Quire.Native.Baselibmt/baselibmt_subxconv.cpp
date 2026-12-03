@@ -107,6 +107,7 @@ private:
 
 class btkFLock {
 public:
+    void* operator new(std::size_t);
     class ScopeGuard {
     public:
         void SetLocked(btkFLock&);
@@ -142,6 +143,7 @@ private:
 
 class btkMutex {
 public:
+    void* operator new(std::size_t);
     explicit operator bool() const;
     operator void*() const;
 private:
@@ -152,6 +154,7 @@ private:
 
 class btkSemaphore {
 public:
+    void* operator new(std::size_t);
     explicit operator bool() const;
     operator void*() const;
     BtkErrorT QueryValue(unsigned int*);
@@ -173,6 +176,7 @@ struct _RTL_CRITICAL_SECTION;
 
 class btkSpinLock {
 public:
+    void* operator new(std::size_t);
     explicit operator bool() const;
     bool DoesOwnHandle() const;
     operator _RTL_CRITICAL_SECTION*() const;
@@ -185,6 +189,7 @@ private:
 
 class btkThrEvent {
 public:
+    void* operator new(std::size_t);
     explicit operator bool() const;
     operator void*() const;
 private:
@@ -421,9 +426,9 @@ private:
 
 struct DefaultHandleCloser {};
 struct PsHandleCloser {};
-struct btkStdAllocatorBase {};
-struct btkStrAllocatorBase {};
-struct btkSysAllocatorBase {};
+struct btkStdAllocatorBase { static void Free(void*); };
+struct btkStrAllocatorBase { static void Free(void*); };
+struct btkSysAllocatorBase { static void Free(void*); };
 template<class T> struct FreeByCxxArrDelete {};
 template<class T> struct FreeByCxxDelete {};
 template<class T> struct FreeByRCRelease {};
@@ -1287,8 +1292,9 @@ private:
     errstatus error;
 };
 
-class btkDNSMessage {
+struct btkDNSMessage {
 public:
+    static void Free(btkDNSMessage*);
     unsigned __int64 GetDataSize();
     unsigned __int64 GetBufSize();
     char* GetDataBuf();
@@ -1298,6 +1304,11 @@ private:
     unsigned __int64 dataSize;
     char reserved[12];
     char data[1];
+};
+
+class btkUniIdCtx {
+public:
+    void* operator new(std::size_t);
 };
 
 class btkIStream {
@@ -1348,6 +1359,9 @@ extern "C" __declspec(dllimport) int btk_strcasecoll(char const*, char const*);
 extern "C" __declspec(dllimport) int btk_wcscoll(wchar_t const*, wchar_t const*);
 extern "C" __declspec(dllimport) int btk_strlwr(char*);
 extern "C" __declspec(dllimport) int btk_strupr(char*);
+extern "C" __declspec(dllimport) void* btkSysAlloc(std::size_t);
+extern "C" __declspec(dllimport) void btkSysFree(void*);
+extern "C" __declspec(dllimport) void btkFree(void*);
 
 class btkLogStream {
 public:
@@ -2182,6 +2196,15 @@ std::size_t mbsspn(char const* text, char const* chars) { return btk_mbsspn(text
 void mbsupr(char* text) { btk_mbsupr(text); }
 void sbslwr(char* text) { btk_strlwr(text); }
 void sbsupr(char* text) { btk_strupr(text); }
+void* btkFLock::operator new(std::size_t size) { return btkSysAlloc(size); }
+void* btkMutex::operator new(std::size_t size) { return btkSysAlloc(size); }
+void* btkSemaphore::operator new(std::size_t size) { return btkSysAlloc(size); }
+void* btkSpinLock::operator new(std::size_t size) { return btkSysAlloc(size); }
+void* btkThrEvent::operator new(std::size_t size) { return btkSysAlloc(size); }
+void* btkUniIdCtx::operator new(std::size_t size) { return btkSysAlloc(size); }
+void btkDNSMessage::Free(btkDNSMessage* value) { btkFree(value); }
+void btkStdAllocatorBase::Free(void* value) { btkFree(value); }
+void btkSysAllocatorBase::Free(void* value) { btkSysFree(value); }
 extern "C" void btkStringToLower(char* text) { btk_mbslwr(text); }
 extern "C" void btkStringToUpper(char* text) { btk_mbsupr(text); }
 extern "C" void btkWStringToLower(wchar_t* text) { _wcslwr(text); }
