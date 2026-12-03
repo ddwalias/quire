@@ -7,5 +7,7 @@
 - Batch 3: implemented 28 constant-return, scalar/pointer accessor, struct-field, and direct global setter exports, plus 12 internal data targets.
 - Batch 4: implemented 9 pointer getters/setters and exact forwarding wrappers, with 10 verified pointer/string targets.
 - Batch 5: implemented 13 color, string and pointer-slot address getters with 13 internal data targets.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 605 checked (370 exports and 235 global data targets), no failures or regressions.
-- Remaining: 2,639 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Batch 6: implemented six more exact getters, a constant setter, and value helpers with five backing data targets.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 615 checked, no failures.
+- Parked: `get_enable_occlusion_culling`; Mathcad compares the global against a zeroed EAX then sets AL, while the pinned MSVC emits an immediate compare or load/test sequence for the equivalent C++ forms tried.
+- Remaining: 2,633 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.

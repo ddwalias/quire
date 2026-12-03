@@ -369,3 +369,9 @@ EXPORTS
     get_pre_wildfire_default_color @1148
     get_version_namenum_ @1256
     get_wildfire_default_color @1259
+    get_default_blended_bg_colors @972
+    get_designate_area_x_offset_factor @981
+    get_preselection_transparency @1150
+    get_true_color_index_value @1221
+    is_same_texture @1413
+    set_top_level_storage_error @2293

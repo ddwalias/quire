@@ -80,6 +80,11 @@ unsigned char coreutils_data_2431c9[16] = { 0x56, 0x65, 0x72, 0x73, 0x69, 0x6f, 
 void* volatile coreutils_data_2f57c8 = nullptr;
 void* volatile coreutils_data_2f5ba0 = nullptr;
 void* volatile coreutils_data_2f5be0 = nullptr;
+volatile double coreutils_data_27b9d0 = 1.0;
+volatile double coreutils_data_243690 = 0.7;
+volatile int coreutils_data_243684 = 0x20fbfbfc;
+volatile int coreutils_data_243698 = 0x20eef0f1;
+extern volatile int coreutils_data_450b80;
 void* get_def_sheet_metal_color(void) { return coreutils_data_247f40; }
 void* get_def_true_solid_color(void) { return coreutils_data_247e70; }
 void* get_default_color(void) { return coreutils_data_247c00; }
@@ -93,6 +98,13 @@ void* get_version_namenum_(void) { return coreutils_data_2431c9; }
 void* volatile* get_fname_array_ptr(void) { return &coreutils_data_2f57c8; }
 void* volatile* get_intchg_layer_funct(void) { return &coreutils_data_2f5ba0; }
 void* volatile* get_intchg_layer_simp(void) { return &coreutils_data_2f5be0; }
+
+double get_designate_area_x_offset_factor(void) { return coreutils_data_27b9d0; }
+double get_preselection_transparency(void) { return coreutils_data_243690; }
+void set_top_level_storage_error(void) { coreutils_data_450b80 = 1; }
+int get_default_blended_bg_colors(int* first, int* second) { *first = coreutils_data_243684; *second = coreutils_data_243698; return 0; }
+int get_true_color_index_value(int value) { return (value >> 24) & 31; }
+int is_same_texture(const void* first, const void* second) { return first == second; }
 
 }
 

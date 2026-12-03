@@ -426,16 +426,46 @@
         "rva": "0x5d044",
         "size": 8
       },
-      "env_path_name": { "rva": "0x474a4", "size": 5 },
-      "env_path_name_w": { "rva": "0x474b0", "size": 12 },
-      "library_extension": { "rva": "0x474bc", "size": 4 },
-      "library_extension_w": { "rva": "0x474c0", "size": 8 },
-      "executable_extension": { "rva": "0x474c8", "size": 4 },
-      "executable_extension_w": { "rva": "0x474d0", "size": 8 },
-      "library_prefix": { "rva": "0x46f66", "size": 3 },
-      "library_prefix_w": { "rva": "0x46f68", "size": 4 },
-      "processor_machine": { "rva": "0x472c8", "size": 16 },
-      "processor_machine_w": { "rva": "0x47360", "size": 22 },
+      "env_path_name": {
+        "rva": "0x474a4",
+        "size": 5
+      },
+      "env_path_name_w": {
+        "rva": "0x474b0",
+        "size": 12
+      },
+      "library_extension": {
+        "rva": "0x474bc",
+        "size": 4
+      },
+      "library_extension_w": {
+        "rva": "0x474c0",
+        "size": 8
+      },
+      "executable_extension": {
+        "rva": "0x474c8",
+        "size": 4
+      },
+      "executable_extension_w": {
+        "rva": "0x474d0",
+        "size": 8
+      },
+      "library_prefix": {
+        "rva": "0x46f66",
+        "size": 3
+      },
+      "library_prefix_w": {
+        "rva": "0x46f68",
+        "size": 4
+      },
+      "processor_machine": {
+        "rva": "0x472c8",
+        "size": 16
+      },
+      "processor_machine_w": {
+        "rva": "0x47360",
+        "size": 22
+      },
       "memmgr_inhouse_flag": {
         "rva": "0x62930",
         "size": 4
@@ -3623,6 +3653,22 @@
       "coreutils_data_2f5be0": {
         "rva": "0x2f5be0",
         "size": 8
+      },
+      "coreutils_data_27b9d0": {
+        "rva": "0x27b9d0",
+        "size": 8
+      },
+      "coreutils_data_243690": {
+        "rva": "0x243690",
+        "size": 8
+      },
+      "coreutils_data_243684": {
+        "rva": "0x243684",
+        "size": 4
+      },
+      "coreutils_data_243698": {
+        "rva": "0x243698",
+        "size": 4
       }
     }
   }
