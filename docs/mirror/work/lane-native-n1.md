@@ -168,6 +168,8 @@
 - Tried `btk_u32sncpy` using the same offset loop and `memset` helper. Correcting its return to the original destination reduced the candidate from 72 to 69 bytes, but the zero-fill byte-count lowering remains four bytes longer than the original 65-byte body; removed and parked it with `u32spncpy`.
 - Revisited `btk_stpncpy` with `memset` padding and an early return from the terminator branch; both forms remained 64 vs 60 bytes. The original keeps a count check and places the zero-fill call before the shared return, while Release hoists the memset block after the normal return; removed the candidate.
 - Revisited `btk_u32scpy` with the exact `u32spcpy` offset-loop shape and original-destination return. It reached 36 vs 35 bytes, but a 5-minute permutation run (478 attempts; 264 did not build) found no exact sequence. Removed the candidate; this copy loop remains parked at the one-byte codegen mismatch.
+- Tried `btk_u32scat` with a destination-end scan and offset-based append; it compiled to 67 vs 66 bytes, and 5 minutes of `native_permute.py` (391 attempts; 212 did not build) found no match. Removed it; strcat remains parked at a one-byte codegen mismatch.
+- `btkLibCtx::Retain` and `btkRefCountable::Retain` tail-jump to the same original helper at RVA `0x24700`, which belongs to the memory subsystem owner. I left that queue/refcount family untouched because it shares the owned helper.
 
 ## Requests for the maintainer
 
