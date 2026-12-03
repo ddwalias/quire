@@ -303,6 +303,29 @@ namespace Efi {
 
     namespace Error {
         __declspec(noinline)
+        bool is_string(System::Object^ value, System::String^% result)
+        {
+            if (value == nullptr)
+            {
+                return false;
+            }
+
+            System::String^ valueString = dynamic_cast<System::String^>(value);
+            if (valueString == nullptr)
+            {
+                valueString = static_cast<Quire::Mcd::DimVal^>(value)->IsString;
+            }
+
+            if (valueString != nullptr)
+            {
+                result = valueString;
+                return true;
+            }
+
+            return false;
+        }
+
+        __declspec(noinline)
         Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param, System::String^ message)
         {
             Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value);
@@ -351,6 +374,26 @@ namespace Quire::Efi
 
         [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_bool, efiutl")]
         delegate bool predicate_bool(bool value);
+
+        [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_string, efiutl")]
+        delegate bool predicate_string(System::String^ value);
+
+        static bool is_string(System::Object^ value, predicate_string^ predicate, System::String^% result)
+        {
+            int matched = (::Efi::Error::is_string(value, result) && predicate(result)) ? 1 : 0;
+            return matched != 0;
+        }
+
+        static bool is_string(System::Object^ value, System::String^% result)
+        {
+            return ::Efi::Error::is_string(value, result);
+        }
+
+        static bool is_string(System::Object^ value)
+        {
+            System::String^ result = nullptr;
+            return ::Efi::Error::is_string(value, result);
+        }
 
         static Quire::Mcd::NumVal^ as_scalar(System::Object^ value, unsigned int param,
             System::String^ message, predicate_scalar^ predicate)
