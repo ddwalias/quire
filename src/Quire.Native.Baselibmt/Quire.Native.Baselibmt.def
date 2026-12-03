@@ -1,4 +1,6 @@
 EXPORTS
+    ?OnIdle@thrGuard@@UEAAXXZ @4858
+    ?GetSelectEvent@btkSelectEvent@@MEAAPEAV1@XZ @4196
     ??4btkStdoutLogStream@@AEAAAEAV0@AEBV0@@Z @1877
     ??4btkPropertyMap@@AEAAAEAV0@AEBV0@@Z @1870
     ??4btkProperties@@QEAAAEAV0@AEBV0@@Z @1869

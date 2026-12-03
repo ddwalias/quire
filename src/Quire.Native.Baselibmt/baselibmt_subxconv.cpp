@@ -599,9 +599,16 @@ private:
 class btkSelectEvent {
 public:
     unsigned __int64 GetFILEDESCR();
+protected:
+    virtual btkSelectEvent* GetSelectEvent();
 private:
-    char reserved[16];
+    char reserved[8];
     void* fileDescr;
+};
+
+class thrGuard {
+public:
+    virtual void OnIdle();
 };
 
 class btkMemDir {
@@ -1083,6 +1090,9 @@ private:
     char reserved2[4];
     unsigned int size;
 };
+
+btkSelectEvent btkSelectEventVtableAnchor;
+thrGuard thrGuardVtableAnchor;
 
 class BlobImplT {
 public:
@@ -2181,6 +2191,8 @@ void btkDummyLogSubStream::Flush() {}
 void btkDummyLogSubStream::Printf(char const*, char*) {}
 void btkDummyLogSubStream::Release() {}
 void btkDummyLogSubStream::Write(void*, std::size_t) {}
+btkSelectEvent* btkSelectEvent::GetSelectEvent() { return this; }
+void thrGuard::OnIdle() {}
 btkMBStrFunc::PrintfConv::~PrintfConv() {}
 void __empty_global_delete(void*) noexcept {}
 void __empty_global_delete(void*, std::size_t) noexcept {}
