@@ -211,7 +211,9 @@ Batch 101, landed as `316eea307`: allocator propagation and wrapped-iterator upd
 
 Batch 102 exploration produced no exact exports; after reverting candidates, the native gate checked 645 functions with no failures or unverified targets.
 
-Batch 103 prepared: uninitialized value-construction helper for path pointers (1 export). The native gate checked 647 functions with no failures or unverified targets; pending lane merge.
+Batch 103, landed as `3cf09dac5`: uninitialized value-construction helper for path pointers (1 export). The native gate checked 647 functions with no failures or unverified targets.
+
+Batch 104 prepared: allocator deallocation and object deletion for container proxies (2 exports). The native gate checked 649 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

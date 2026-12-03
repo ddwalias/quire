@@ -1,4 +1,6 @@
 EXPORTS
+    ??$_Deallocate_plain@V?$allocator@U_Container_proxy@std@@@std@@@std@@YAXAEAV?$allocator@U_Container_proxy@std@@@0@QEAU_Container_proxy@0@@Z @95
+    ??$_Delete_plain_internal@V?$allocator@U_Container_proxy@std@@@std@@@std@@YAXAEAV?$allocator@U_Container_proxy@std@@@0@QEAU_Container_proxy@0@@Z @96
     ??$_Uninitialized_value_construct_n_unchecked1@PEAPEAVbtkFSPath@@_K@std@@YAPEAPEAVbtkFSPath@@PEAPEAV1@_K@Z @148
     ??$_Pocma@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@std@@@std@@YAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@0@0@Z @131
     ??$_Seek_wrapped@PEAPEAVbtkFSPath@@PEAPEAV1@@std@@YAXAEAPEAPEAVbtkFSPath@@$$QEAPEAPEAV1@@Z @134

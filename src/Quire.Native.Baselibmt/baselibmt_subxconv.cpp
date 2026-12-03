@@ -2302,6 +2302,8 @@ template std::basic_ostream<char>& std::ends<char, std::char_traits<char>>(std::
 template void std::_Pocma<std::allocator<BaselibStringTreeNode>>(std::allocator<BaselibStringTreeNode>&, std::allocator<BaselibStringTreeNode>&) noexcept;
 template void std::_Seek_wrapped<btkFSPath**, btkFSPath**>(btkFSPath**&, btkFSPath**&&);
 template btkFSPath** std::_Uninitialized_value_construct_n_unchecked1<btkFSPath**, std::size_t>(btkFSPath**, std::size_t);
+template void std::_Deallocate_plain<std::allocator<std::_Container_proxy>>(std::allocator<std::_Container_proxy>&, std::_Container_proxy* const) noexcept;
+template void std::_Delete_plain_internal<std::allocator<std::_Container_proxy>>(std::allocator<std::_Container_proxy>&, std::_Container_proxy* const) noexcept;
 using BaselibStringTreeTraits = std::_Tmap_traits<std::string, std::string, std::less<std::string>, std::allocator<BaselibStringTreePair>, false>;
 template BaselibStringTreeNode*& std::forward<BaselibStringTreeNode*&>(BaselibStringTreeNode*&) noexcept;
 template btkFSPath*& std::forward<btkFSPath*&>(btkFSPath*&) noexcept;
