@@ -1,5 +1,12 @@
 EXPORTS
     DGifExtensionToGCB @2
     DGifGetRecordType @13
+    EGifCloseFile @20
     EGifGCBToExtension @21
+    EGifPutCode @27
+    EGifPutCodeNext @28
+    EGifPutExtension @30
+    EGifPutExtensionBlock @31
+    EGifPutExtensionLeader @32
+    EGifPutExtensionTrailer @33
     GifFreeMapObject @45
