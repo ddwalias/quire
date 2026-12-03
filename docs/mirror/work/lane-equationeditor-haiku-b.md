@@ -39,7 +39,8 @@ Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.Create
 
 ## Parked (re-verified in scratch builds, not in the repo)
 
-- Closure methods named `a` inside a closure class `a` (`TransformMathNodeToComboBoxValues+a.a`, `IdentifierNodeInfo+a.a`):
+- Closure methods named `a` inside a closure class `a` (`TransformMathNodeToComboBoxValues+a.a`, `IdentifierNodeInfo+a.a`,
+  `MathNodeDescriptorTable+a.a` used by `GetFunctionOperatorDescriptor`):
   C# rejects the name (CS0542). `MirrorName` is field-only (`src/Quire.Mirror/MirrorAttributes.cs`), so the ldftn
   name cannot be mapped to `a`. Blocked by tooling, not by the code shape.
 
