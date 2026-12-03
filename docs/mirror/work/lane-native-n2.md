@@ -237,7 +237,9 @@ Batch 114, landed as `5adedbb86`: stream EOF and status flag updates (3 exports)
 
 Batch 115, landed as `e8076c6c5`: `btkUBuf` pointer attach and detach helpers (2 exports). The native gate checked 707 functions with no failures or unverified targets.
 
-Batch 116 prepared: dummy logger nested/sibling creation stubs (2 exports). The native gate checked 709 functions with no failures or unverified targets; pending lane merge.
+Batch 116, landed as `b5e54beb3`: dummy logger nested/sibling creation stubs (2 exports). The native gate checked 709 functions with no failures or unverified targets.
+
+Batch 117 prepared: invalid process and socket stream handle sentinels (4 exports). The native gate checked 713 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

@@ -1,4 +1,8 @@
 EXPORTS
+    ?GetOHandle@btkSocketStream@@MEAAPEAXXZ @4116
+    ?GetOHandle@OStream@btkProcess@@UEAAPEAXXZ @4113
+    ?GetIHandle@btkSocketStream@@MEAAPEAXXZ @3995
+    ?GetIHandle@IStream@btkProcess@@UEAAPEAXXZ @3992
     ?CreateSibling@btkDummyLogger@@UEAAPEAVbtkLogger@@PEBD0PEAW4BtkErrorT@@@Z @3433
     ?CreateNested@btkDummyLogger@@UEAAPEAVbtkLogger@@PEBD0PEAW4BtkErrorT@@@Z @3421
     ?Detach@btkUBuf@@IEAAXXZ @3532

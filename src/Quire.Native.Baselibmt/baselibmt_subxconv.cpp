@@ -1351,8 +1351,11 @@ private:
 class btkSocketStream {
 public:
     btkStreamSocket* GetStreamSocket() const;
+protected:
+    virtual void* GetIHandle();
+    virtual void* GetOHandle();
 private:
-    char reserved[88];
+    char reserved[80];
     btkStreamSocket* streamSocket;
 };
 
@@ -1484,6 +1487,14 @@ private:
 
 class btkProcess {
 public:
+    class IStream {
+    public:
+        virtual void* GetIHandle();
+    };
+    class OStream {
+    public:
+        virtual void* GetOHandle();
+    };
     unsigned long GetId() const;
 private:
     char reserved[24];
@@ -1649,6 +1660,11 @@ protected:
 };
 
 BtkSubXConv::BtkSubXConv() : rc(0) {}
+
+void* btkProcess::IStream::GetIHandle() { return reinterpret_cast<void*>(-1); }
+void* btkProcess::OStream::GetOHandle() { return reinterpret_cast<void*>(-1); }
+void* btkSocketStream::GetIHandle() { return reinterpret_cast<void*>(-1); }
+void* btkSocketStream::GetOHandle() { return reinterpret_cast<void*>(-1); }
 
 void btkFLock::ScopeGuard::SetLocked(btkFLock& other) { value = &other; }
 void btkFLock::ScopeGuard::SetLocked(btkFLock* other) { value = other; }
