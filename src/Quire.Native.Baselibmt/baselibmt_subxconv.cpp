@@ -1493,10 +1493,12 @@ private:
     void* info;
 };
 
+class httpRequest;
 class btkHTTPStreamBase {
 public:
     int GetStatus();
     bool IsChunked();
+    httpRequest& GetRequest();
 protected:
     virtual bool DoUseURI(char const*, char const*, int, char const*);
     virtual bool OnAuthenticate(char const*, char const*, btkString&, btkString&, bool);
@@ -2310,6 +2312,7 @@ bool btkHTTPStreamBase::DoUseURI(char const*, char const*, int, char const*) { r
 bool btkHTTPStreamBase::OnAuthenticate(char const*, char const*, btkString&, btkString&, bool) { return false; }
 int btkHTTPStreamBase::GetStatus() { return status; }
 bool btkHTTPStreamBase::IsChunked() { return chunked; }
+httpRequest& btkHTTPStreamBase::GetRequest() { return *reinterpret_cast<httpRequest*>(reinterpret_cast<char*>(this) + 0x48); }
 bool btkPathTree::IsDangling() const { return node == nullptr; }
 bool btkHTTPStream::NeedsRedirection(char const*, btkString&) { return false; }
 bool btkProperties::IsAwareOf(char const*) const { return true; }
