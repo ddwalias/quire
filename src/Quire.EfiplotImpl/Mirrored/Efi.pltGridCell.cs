@@ -308,6 +308,78 @@ internal partial class pltGridCell
         myIndex = otherValue | (nextValue << 1) | (currentValue << 2) | (calculatedValue << 3);
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs in local slots: Mathcad keeps shpPoint3D2 in slot 4 (nested, before the loop index in slot 5) and the if-block point in slot 3. Hoisting shpPoint3D2 to the branch block or moving the for header changes the slot of point (#21), and a for-scoped shpPoint3D2 puts the index in slot 4 (#43). Four shapes tried: for, while, hoisted, moved declaration.")]
+    public bool getCell() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private shpPoint3D getPoint(int ptNum)
+    {
+        double num2;
+        double num = 2.0 / (myZmax - myZmin);
+        double u = 0.0;
+        double v = 0.0;
+        switch (ptNum)
+        {
+            case 1:
+                u = (myLevel - myLLz) / (myLRz - myLLz);
+                v = 0.0;
+                break;
+            case 2:
+                u = 0.0;
+                v = (myLevel - myLLz) / (myULz - myLLz);
+                break;
+            case 3:
+                u = (myLevel - myULz) / (myURz - myULz);
+                v = 1.0;
+                break;
+            case 4:
+                u = 1.0;
+                v = (myLevel - myLRz) / (myURz - myLRz);
+                break;
+            case 5:
+                num2 = (myLevel - myLLz) / (myZavg - myLLz);
+                u = num2 / 2.0;
+                v = num2 / 2.0;
+                break;
+            case 6:
+                num2 = (myLevel - myULz) / (myZavg - myULz);
+                u = num2 / 2.0;
+                v = 1.0 - num2 / 2.0;
+                break;
+            case 7:
+                num2 = (myLevel - myURz) / (myZavg - myURz);
+                u = 1.0 - num2 / 2.0;
+                v = 1.0 - num2 / 2.0;
+                break;
+            case 8:
+                num2 = (myLevel - myLRz) / (myZavg - myLRz);
+                u = 1.0 - num2 / 2.0;
+                v = num2 / 2.0;
+                break;
+            case 9:
+                u = 1.0;
+                v = 0.0;
+                break;
+            case 10:
+                u = 0.0;
+                v = 0.0;
+                break;
+            case 11:
+                u = 0.0;
+                v = 1.0;
+                break;
+            case 12:
+                u = 1.0;
+                v = 1.0;
+                break;
+        }
+        shpPoint3D shpPoint3D2 = new shpPoint3D(myContPlot.Surf().NormalizedVertex(myCol - 1, myRow - 1));
+        shpPoint3D shpPoint3D3 = new shpPoint3D(myContPlot.Surf().NormalizedVertex(myCol, myRow - 1));
+        shpPoint3D shpPoint3D4 = new shpPoint3D(myContPlot.Surf().NormalizedVertex(myCol - 1, myRow));
+        shpPoint3D shpPoint3D5 = new shpPoint3D(myContPlot.Surf().NormalizedVertex(myCol, myRow));
+        return new shpPoint3D(X(u, v, shpPoint3D2.X(), shpPoint3D3.X(), shpPoint3D4.X(), shpPoint3D5.X()), Y(u, v, shpPoint3D2.Y(), shpPoint3D3.Y(), shpPoint3D4.Y(), shpPoint3D5.Y()), -1.0 + (myLevel - myZmin) * num);
+    }
+
     private double X(double u, double v, double x0, double x1, double x2, double x3)
     {
         return x0 + (x1 - x0) * u + (x2 - x0 + (x0 - x1 - x2 + x3) * u) * v;

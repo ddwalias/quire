@@ -11,10 +11,6 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.pltGridCell, efiplot_")]
 internal partial class pltGridCell
 {
-    [global::Quire.Mirror.MirrorStub]
-    public bool getCell() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Efi.shpPoint3D getPoint(int ptNum) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Efi.pltGridCell+EdgeID, efiplot_")]
     public enum EdgeID
