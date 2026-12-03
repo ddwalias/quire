@@ -7,6 +7,14 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class ButtonCommandParameter
 {
     [MirrorVerified("Release IL")]
+    static ButtonCommandParameter()
+    {
+        IsCheckedProperty = DependencyProperty.Register("IsChecked", typeof(bool), typeof(ButtonCommandParameter), new FrameworkPropertyMetadata(false));
+        TagProperty = DependencyProperty.Register("Tag", typeof(object), typeof(ButtonCommandParameter), new FrameworkPropertyMetadata(null));
+        ValueChangedProperty = DependencyProperty.Register("ValueChanged", typeof(bool), typeof(ButtonCommandParameter), new FrameworkPropertyMetadata(false));
+    }
+
+    [MirrorVerified("Release IL")]
     public ButtonCommandParameter() { }
 
     [MirrorVerified("Release IL")]

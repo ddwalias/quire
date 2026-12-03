@@ -8,6 +8,12 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class WindowBorder
 {
     [MirrorVerified("Release IL")]
+    static WindowBorder()
+    {
+        TransparentMarginProperty = DependencyProperty.Register("TransparentMargin", typeof(Thickness), typeof(WindowBorder), new FrameworkPropertyMetadata(default(Thickness), FrameworkPropertyMetadataOptions.AffectsRender));
+    }
+
+    [MirrorVerified("Release IL")]
     protected override void OnRender(DrawingContext dc)
     {
         Rect r = new Rect(RenderSize);

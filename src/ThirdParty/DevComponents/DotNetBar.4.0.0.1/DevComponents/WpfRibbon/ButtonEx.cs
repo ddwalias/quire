@@ -8,6 +8,20 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class ButtonEx
 {
     [MirrorVerified("Release IL")]
+    static ButtonEx()
+    {
+        FrameworkElement.DefaultStyleKeyProperty.OverrideMetadata(typeof(ButtonEx), new FrameworkPropertyMetadata(typeof(ButtonEx)));
+        IsDefaultProperty = DependencyProperty.Register("IsDefault", typeof(bool), typeof(ButtonEx), new FrameworkPropertyMetadata(false, OnIsDefaultChanged));
+        IsCancelProperty = DependencyProperty.Register("IsCancel", typeof(bool), typeof(ButtonEx), new FrameworkPropertyMetadata(false, OnIsCancelChanged));
+        EventManager.RegisterClassHandler(typeof(ButtonEx), ButtonDropDown.PreviewClickInternalEvent, new RoutedEventHandler(OnButtonDropDownPreviewClick));
+        EventManager.RegisterClassHandler(typeof(ButtonEx), Mouse.MouseDownEvent, new MouseButtonEventHandler(OnMouseButtonDown));
+        EventManager.RegisterClassHandler(typeof(ButtonEx), Mouse.MouseUpEvent, new MouseButtonEventHandler(OnMouseButtonUp));
+        EventManager.RegisterClassHandler(typeof(ButtonEx), Mouse.LostMouseCaptureEvent, new MouseEventHandler(OnLostMouseCapture));
+        EventManager.RegisterClassHandler(typeof(ButtonEx), BasePopupControl.IsSelectedChangedEvent, new RoutedPropertyChangedEventHandler<bool>(OnIsSelectedChanged));
+        InputMethod.IsInputMethodSuspendedProperty.OverrideMetadata(typeof(ButtonEx), new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.Inherits));
+    }
+
+    [MirrorVerified("Release IL")]
     public ButtonEx()
     {
         m_PopupHandler = new ParentPopupControlImpl(this);

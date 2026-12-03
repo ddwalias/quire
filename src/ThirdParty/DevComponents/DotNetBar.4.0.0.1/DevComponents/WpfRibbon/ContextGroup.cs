@@ -13,6 +13,15 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class ContextGroup
 {
     [MirrorVerified("Release IL")]
+    static ContextGroup()
+    {
+        FrameworkElement.DefaultStyleKeyProperty.OverrideMetadata(typeof(ContextGroup), new FrameworkPropertyMetadata(typeof(ContextGroup)));
+        StockColorProperty = DependencyProperty.Register("StockColor", typeof(eContextGroupColor), typeof(ContextGroup), new FrameworkPropertyMetadata(eContextGroupColor.Orange, FrameworkPropertyMetadataOptions.AffectsRender, OnStockColorChanged));
+        IsSimpleContentPropertyKey = DependencyProperty.RegisterReadOnly("IsSimpleContent", typeof(bool), typeof(ContextGroup), new FrameworkPropertyMetadata(false));
+        IsSimpleContentProperty = IsSimpleContentPropertyKey.DependencyProperty;
+    }
+
+    [MirrorVerified("Release IL")]
     private const string LabelContentName = "PART_LabelContent";
 
     [MirrorVerified("Release IL")]

@@ -11,6 +11,15 @@ namespace Quire.DevComponents.WpfRibbon;
 public partial class RibbonContentPanel
 {
     [MirrorVerified("Release IL")]
+    static RibbonContentPanel()
+    {
+        ContentPartProperty = DependencyProperty.RegisterAttached("ContentPart", typeof(eRibbonContentPart), typeof(RibbonContentPanel), new FrameworkPropertyMetadata(eRibbonContentPart.None, OnContentPartChanged), IsPartValid);
+        WindowBorderThicknessProperty = Ribbon.WindowBorderThicknessProperty.AddOwner(typeof(RibbonContentPanel), new FrameworkPropertyMetadata(new Thickness(3.0, 0.0, 3.0, 0.0), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender, OnWindowBorderThicknessChanged));
+        IsGlassEnabledProperty = DependencyProperty.Register("IsGlassEnabled", typeof(bool), typeof(RibbonContentPanel), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender, IsGlassEnabledChanged));
+        IsVisibleAutoChangedProperty = DependencyProperty.RegisterAttached("IsVisibleAutoChanged", typeof(bool), typeof(RibbonContentPanel), new PropertyMetadata(false));
+    }
+
+    [MirrorVerified("Release IL")]
     public static readonly DependencyProperty ContentPartProperty;
 
     [MirrorVerified("Release IL")]
