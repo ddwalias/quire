@@ -203,9 +203,24 @@ public partial class SExpressionToMathNodeTransform
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls Transform on the new ParsedSExpressionToInlineTransform with callvirt, which Roslyn emits as call for a new expression")]
-    private MathNode b(ParsedSExpression A_0) => throw MirrorStub.NotImplemented();
+    private MathNode b(ParsedSExpression A_0)
+    {
+        // A named transform gives the callvirt that Mathcad emits; a new-expression receiver is emitted as call.
+        var transform = new ParsedSExpressionToInlineTransform();
+        FormattedString formatted = FormattedString.CreateEditable(transform.Transform(A_0));
+        MathNode identifier = b_.a(formatted);
+        if (identifier == null)
+        {
+            throw new InvalidSExpression(string.Format("Failed to build identifier node from supplied expression: {0}", SExpressionParser.UnParse(A_0)));
+        }
+
+        if (identifier.DescriptorName != "IDENTIFIER")
+        {
+            throw new InvalidSExpression(string.Format("Expected identifier was actually a {0}: {1}", identifier.DescriptorName, SExpressionParser.UnParse(A_0)));
+        }
+
+        return identifier;
+    }
 
     private MathNode a(string A_0, ParsedSExpression A_1, MathNode[] A_2 = null)
     {
