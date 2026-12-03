@@ -1045,6 +1045,21 @@ private:
     void* openState;
 };
 
+class ListeningStream {
+public:
+    bool IsExpired() const;
+private:
+    char reserved[0x11c];
+    bool expired;
+};
+
+class btkDNSDomainListFactory {
+private:
+    bool IsOpen();
+    char reserved[0x28];
+    void* handle;
+};
+
 class _External_Event {
 public:
     bool IsCreated();
@@ -2494,6 +2509,8 @@ bool btkRegistry::IsReadOnly() { return *reinterpret_cast<const int*>(reinterpre
 bool btkRegistryKey::IsOpened() const { return handle != nullptr; }
 bool btkRegistryKey::IsReadOnly() const { return *reinterpret_cast<const int*>(*reinterpret_cast<const char* const*>(reinterpret_cast<const char*>(this) + 0x10) + 0x10) == 1; }
 bool btkMemoryArray::IsOpen() { return openState != nullptr; }
+bool ListeningStream::IsExpired() const { return expired; }
+bool btkDNSDomainListFactory::IsOpen() { return handle != nullptr; }
 bool _External_Event::IsCreated() { return state != reinterpret_cast<void*>(-1); }
 bool btkRegistryFile::IsReadOnly() { return readOnly == nullptr; }
 int MOHandles::GetSize() { return size; }

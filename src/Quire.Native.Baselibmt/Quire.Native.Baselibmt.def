@@ -1,4 +1,6 @@
 EXPORTS
+    ?IsExpired@ListeningStream@@QEBA_NXZ @4508
+    ?IsOpen@btkDNSDomainListFactory@@AEAA_NXZ @4546
     ?GetIndex@MOHandles@@QEAAHH@Z @4009
     ?GetResponseStream@btkHTTPStreamBase@@QEAAPEAVbtkICLStream@@XZ @4174
     ?GetRequest@btkHTTPStreamBase@@QEAAAEAVhttpRequest@@XZ @4169
