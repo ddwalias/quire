@@ -110,14 +110,26 @@ EXPORTS
     btkGetBootTime @406
     btkGetDefaultThreadStackSize @411
     btkGetEndianess @412
+    btkGetEnvLibPathName @413
+    btkGetEnvLibPathNameW @414
+    btkGetEnvPathName @415
+    btkGetEnvPathNameW @416
     btkGetEnvSep @417
     btkGetEnvSepW @418
+    btkGetExeExt @419
+    btkGetExeExtW @420
     btkGetIsOSWin64 @424
+    btkGetLibExt @427
+    btkGetLibExtW @428
+    btkGetLibPrefix @429
+    btkGetLibPrefixW @430
     btkGetMemPageSize @435
     btkGetMinThreadStackSize @436
     btkGetOSVersion @437
     btkGetPathSep @438
     btkGetPathSepW @439
+    btkGetProMachine @440
+    btkGetProMachineW @443
     btkGetProcessorStatus @444
     btkGetSwapSize @449
     btkGetTotalMemSize @451

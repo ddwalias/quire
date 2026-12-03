@@ -2,6 +2,77 @@
 
 extern "C" {
 
+extern char const env_path_name[] = "PATH";
+extern wchar_t const env_path_name_w[] = L"PATH";
+extern char const library_extension[] = "dll";
+extern wchar_t const library_extension_w[] = L"dll";
+extern char const executable_extension[] = "exe";
+extern wchar_t const executable_extension_w[] = L"exe";
+extern char const library_prefix[] = "";
+extern wchar_t const library_prefix_w[] = L"";
+extern char const processor_machine[] = "x86e_win64";
+extern wchar_t const processor_machine_w[] = L"x86e_win64";
+
+char const* btkGetEnvLibPathName(void)
+{
+    return env_path_name;
+}
+
+wchar_t const* btkGetEnvLibPathNameW(void)
+{
+    return env_path_name_w;
+}
+
+char const* btkGetEnvPathName(void)
+{
+    return env_path_name;
+}
+
+wchar_t const* btkGetEnvPathNameW(void)
+{
+    return env_path_name_w;
+}
+
+char const* btkGetExeExt(void)
+{
+    return executable_extension;
+}
+
+wchar_t const* btkGetExeExtW(void)
+{
+    return executable_extension_w;
+}
+
+char const* btkGetLibExt(void)
+{
+    return library_extension;
+}
+
+wchar_t const* btkGetLibExtW(void)
+{
+    return library_extension_w;
+}
+
+char const* btkGetLibPrefix(void)
+{
+    return library_prefix;
+}
+
+wchar_t const* btkGetLibPrefixW(void)
+{
+    return library_prefix_w;
+}
+
+char const* btkGetProMachine(void)
+{
+    return processor_machine;
+}
+
+wchar_t const* btkGetProMachineW(void)
+{
+    return processor_machine_w;
+}
+
 int btkGetIsOSWin64(void)
 {
     return 1;

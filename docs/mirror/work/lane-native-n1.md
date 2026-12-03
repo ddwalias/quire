@@ -10,7 +10,7 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 538 | 493 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 552 | 479 |
 | `Quire.Native.Utfstrmt` | 117 | 11 | 106 |
 
 ## MASM (approved by coordinator)
@@ -19,7 +19,7 @@
 
 ## Implemented (exact)
 
-`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); all mirrored atomic operations, including the six exact `And`/`Or`/`Xor` return-value forms; memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy/move assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor and copy/move assignment, `btkMPMCQueue::NodeT` copy/move assignment, `btkMPSCQueueBase` copy-assignment and `SetNonEmpty` dispatch, `btkMPSCQueueImpl` copy/move assignment, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; `btkTlsKey::GetKey`; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
+`rtlcoremt`: constants and platform queries; barriers (`btkMb*`); all mirrored atomic operations, including the six exact `And`/`Or`/`Xor` return-value forms; memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy/move assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor and copy/move assignment, `btkMPMCQueue::NodeT` copy/move assignment, `btkMPSCQueueBase` copy-assignment and `SetNonEmpty` dispatch, `btkMPSCQueueImpl` copy/move assignment, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; `btkTlsKey::GetKey`; `btkUnicodeIsEnabled`; `btk_wcsnrchr`; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
 
 `utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four), and `btk_u32spcpy` (volatile source load preserves the required SIB encoding).
 
@@ -29,7 +29,7 @@
 - `rtlcoremt` `btkStrReAlloc`, `btkStrFree` and `btkStrCopy` remain dependent on the parked allocator routines; `btkStrAlloc` is now exact and landed by the memory lane.
 - `rtlcoremt` `btkThrCtx::Retain`: the original extent holds 16 bytes of `int3` after a 5-byte body. Dropped.
 - `rtlcoremt` `btkCondVariable`/`btkSRWLock`/`btkThrMutex`/`btkTlsKey` `IsInitialized` (5): the original is 9 bytes; the candidate is 7 bytes, and a bitfield variant also failed.
-- `rtlcoremt` string-constant getters (`btkGetEnvLibPathName[W]`, `btkGetExeExt[W]`, `btkGetLibExt[W]`, `btkGetLibPrefix[W]`, `btkGetProMachine[W]`, `btkGetEnvPathName[W]`, `btkStdMemAPI`, `btkSysMemAPI`): they return addresses of string and table data, which needs data entries.
+- `rtlcoremt` memory API getters (`btkStdMemAPI`, `btkSysMemAPI`): they return addresses of allocator tables, which need data entries; those entries and functions remain under the memory lane's ownership.
 - `rtlcoremt` `btkRefCountable::Retain` and `btkLibCtx::Retain`: `add` plus `jmp` into internal code. Likely parked.
 - `utfstrmt`: `btk_u32scpy` (47 bytes against 35), `btk_u32scmp`, `btk_u32mcmp`, `btk_u32schr` (index-based loops; not reproduced after two shapes each). `btk_u32sclen` and `btk_u32mset` remain parked after simple forms failed. The `btkStrUtf*` conversion family needs `btkStrReAlloc`/`btkStrFree`/`btkStrCopy`, which are parked above.
 
@@ -38,7 +38,6 @@
 - `btkTlsKey` constructor `(DWORD, unsigned int)`: 31 bytes against 34. The original returns `this` after the stores; three store orders did not reproduce it. Parked.
 - `swap_pointers`: 13 bytes against 21. The original extent includes three padding bytes and an unexported 5-byte jump at +0x10, which the candidate cannot reproduce. Parked.
 - `btkGetSysLimit`: the candidate now matches the original instructions when compared without the internal-target manifest, but strict `native_gate` reports its table address (RVA `0x5F528`, 56 zero bytes) as unverified. Park until the maintainer adds the data target to `docs/mirror/native/internal-targets.json`; do not bypass the gate.
-- `btkUnicodeIsEnabled`: the original compares the flag byte against a zeroed `al` after `xor eax,eax`; three source forms gave either an 11-byte body or a dword access. Parked.
 - `btkThrMtx_Lock` and `btkThrMtx_Unlock`: virtual-dispatch forms emitted 36 bytes against 39; the first mismatch is at +4, where the candidate loads the handle into `rcx` and the original preserves it in `rdx`. Direct function-pointer dispatch emitted 33 bytes, and a volatile-state variant emitted 51. Removed these candidates; more source variants are needed.
 - `btkThrMtx_TryLock`: a virtual `int` return form emitted 58 vs 73 bytes; the first mismatch is likewise +4 (`rcx` instead of `rdx`). `native_permute.py` tried 155 variants (77 did not build) without improving the 0.6957 similarity. Removed the candidate; the mutex dispatch family remains parked.
 - `btkTlsKey::GetValue`: the first `TlsGetValue` form was 34 vs 36 bytes. `native_permute.py` made 305 attempts (197 did not build); its closest shape moved the first mismatch to +0x14, but exposed that the original calls `FlsGetValue`. After switching to `FlsGetValue`, the candidate is 37 vs 36 bytes with the remaining scheduling mismatch at +0x14; a second 238-attempt search did not improve it. Parked.
@@ -121,6 +120,7 @@
 - Tried `btk_wtoi_C` as a null-checked decimal parser with a bottom-tested wide-character loop; it emitted 57 vs 74 bytes and was removed. Exact counts remain 540/1,031 and 11/117.
 - Retried `btk_wcpcpy` with an idiomatic post-increment copy loop; its 42-byte candidate is five bytes longer than the original 37-byte loop. Removed it; current exact counts remain 540/1,031 and 11/117.
 - Tried the five lock/TLS `IsInitialized` getters together. The state-bit source emits 7 bytes against each original 9-byte body; each original adds `and al,1` after `shr al,7`. The permutation runner made no attempts, so all five remain parked. Exact counts remain 540/1,031 and 11/117.
+- Implemented the string-constant getters for the narrow and wide PATH, DLL/EXE extension, empty library prefix, and `x86e_win64` processor-machine strings. The functions return mapped data targets at their original RVAs, and the strict two-project gate passes with 1,152 checked. Exact counts are now `rtlcoremt` 552/1,031 and `utfstrmt` 11/117.
 
 ## Requests for the maintainer
 
