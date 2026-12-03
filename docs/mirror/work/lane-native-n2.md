@@ -181,7 +181,9 @@ Batch 86, landed as `a0735911b`: `btkStreamBase::IsEof`, `std::vector<btkImplLog
 
 Batch 87, landed as `88ee200d0`: `std::forward` wrappers for tree nodes, strings, allocators, paths, logger pointers, and tuple helpers (16 exports). The native gate checked 611 functions with no failures or unverified targets.
 
-Batch 88 prepared: `std::_To_address` and `std::_Get_unwrapped` wrappers for `btkFSPath**` and `btkImplLogger**` (4 exports). The native gate checked 615 functions with no failures or unverified targets; pending lane merge.
+Batch 88, landed as `9d03801ca`: `std::_To_address` and `std::_Get_unwrapped` wrappers for `btkFSPath**` and `btkImplLogger**` (4 exports). The native gate checked 615 functions with no failures or unverified targets.
+
+Batch 89 prepared: `std::exchange` wrappers for tree-node and container-proxy pointers (2 exports). The native gate checked 617 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -195,4 +197,4 @@ Batch 88 prepared: `std::_To_address` and `std::_Get_unwrapped` wrappers for `bt
 - `std::addressof<const std::codecvt<char, char, std::_Mbstatet>>` remains parked: including `<locale>` to materialize it also instantiates two `time_get` overloads whose 316-byte candidates differ from their 182-byte originals. It is omitted until those dependent overloads can be modeled exactly.
 - `std::_Get_unwrapped_n<btkFSPath***&, __int64>` remains parked after verifying its 5-byte original body; explicit instantiation against MSVC 14.51's iterator helpers leaves the original symbol unresolved.
 - `btkUBuf::getBuffer` remains parked after its 8-byte original (`mov rax, [rcx]; sub rax, 0x18; ret`) did not resolve from the current minimal class declaration; revisit after the `btkUBufData` type and symbol ownership are modeled.
-- `BtkSubXConv::MapRC` and the other 7,009 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,007 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

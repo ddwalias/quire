@@ -617,3 +617,5 @@ EXPORTS
     ??$_To_address@PEAPEAVbtkImplLogger@@@std@@YA?A_PAEBQEAPEAVbtkImplLogger@@@Z @136
     ??$_Get_unwrapped@AEBQEAPEAVbtkFSPath@@@std@@YA?A_TAEBQEAPEAVbtkFSPath@@@Z @120
     ??$_Get_unwrapped@AEBQEAPEAVbtkImplLogger@@@std@@YA?A_TAEBQEAPEAVbtkImplLogger@@@Z @121
+    ??$exchange@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@$$T@std@@YAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@0@AEAPEAU10@$$QEA$$T@Z @197
+    ??$exchange@PEAU_Container_proxy@std@@$$T@std@@YAPEAU_Container_proxy@0@AEAPEAU10@$$QEA$$T@Z @199

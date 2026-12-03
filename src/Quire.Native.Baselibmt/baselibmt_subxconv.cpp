@@ -2303,3 +2303,5 @@ template auto std::_To_address<btkFSPath**>(btkFSPath** const&) noexcept;
 template auto std::_To_address<btkImplLogger**>(btkImplLogger** const&) noexcept;
 template decltype(auto) std::_Get_unwrapped<btkFSPath** const&>(btkFSPath** const&) noexcept;
 template decltype(auto) std::_Get_unwrapped<btkImplLogger** const&>(btkImplLogger** const&) noexcept;
+template BaselibStringTreeNode* std::exchange<BaselibStringTreeNode*, std::nullptr_t>(BaselibStringTreeNode*&, std::nullptr_t&&) noexcept;
+template std::_Container_proxy* std::exchange<std::_Container_proxy*, std::nullptr_t>(std::_Container_proxy*&, std::nullptr_t&&) noexcept;
