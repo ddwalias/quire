@@ -82,6 +82,26 @@ namespace Quire::Native::EfidiffeqImpl
             return number->m_dim;
         }
 
+        Quire::Mcd::MatDim^ get_matdim(System::Object^ value)
+        {
+            Quire::Mcd::MatVal^ matrix = dynamic_cast<Quire::Mcd::MatVal^>(value);
+            if (matrix == nullptr)
+            {
+                if (Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value))
+                {
+                    matrix = Quire::Mcd::MatVal::Singleton(number);
+                }
+                else
+                {
+                    ::Efi::Throw("function value mismatch", 0);
+                }
+            }
+
+            Quire::Mcd::MatDim^ result = Quire::Mcd::MatDim::make(matrix);
+            System::GC::KeepAlive(this);
+            return result;
+        }
+
     public:
         Quire::Mcd::Dim^ m_xdim;
         Quire::Mcd::Dim^ m_tdim;
