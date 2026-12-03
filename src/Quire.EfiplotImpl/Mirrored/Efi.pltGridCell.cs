@@ -314,7 +314,7 @@ internal partial class pltGridCell
 
     private shpPoint3D getPoint(int ptNum)
     {
-        double num2;
+        double levelFraction;
         double num = 2.0 / (myZmax - myZmin);
         double u = 0.0;
         double v = 0.0;
@@ -337,24 +337,24 @@ internal partial class pltGridCell
                 v = (myLevel - myLRz) / (myURz - myLRz);
                 break;
             case 5:
-                num2 = (myLevel - myLLz) / (myZavg - myLLz);
-                u = num2 / 2.0;
-                v = num2 / 2.0;
+                levelFraction = (myLevel - myLLz) / (myZavg - myLLz);
+                u = levelFraction / 2.0;
+                v = levelFraction / 2.0;
                 break;
             case 6:
-                num2 = (myLevel - myULz) / (myZavg - myULz);
-                u = num2 / 2.0;
-                v = 1.0 - num2 / 2.0;
+                levelFraction = (myLevel - myULz) / (myZavg - myULz);
+                u = levelFraction / 2.0;
+                v = 1.0 - levelFraction / 2.0;
                 break;
             case 7:
-                num2 = (myLevel - myURz) / (myZavg - myURz);
-                u = 1.0 - num2 / 2.0;
-                v = 1.0 - num2 / 2.0;
+                levelFraction = (myLevel - myURz) / (myZavg - myURz);
+                u = 1.0 - levelFraction / 2.0;
+                v = 1.0 - levelFraction / 2.0;
                 break;
             case 8:
-                num2 = (myLevel - myLRz) / (myZavg - myLRz);
-                u = 1.0 - num2 / 2.0;
-                v = num2 / 2.0;
+                levelFraction = (myLevel - myLRz) / (myZavg - myLRz);
+                u = 1.0 - levelFraction / 2.0;
+                v = levelFraction / 2.0;
                 break;
             case 9:
                 u = 1.0;
