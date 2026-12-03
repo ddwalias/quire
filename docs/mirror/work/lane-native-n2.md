@@ -183,7 +183,9 @@ Batch 87, landed as `88ee200d0`: `std::forward` wrappers for tree nodes, strings
 
 Batch 88, landed as `9d03801ca`: `std::_To_address` and `std::_Get_unwrapped` wrappers for `btkFSPath**` and `btkImplLogger**` (4 exports). The native gate checked 615 functions with no failures or unverified targets.
 
-Batch 89 prepared: `std::exchange` wrappers for tree-node and container-proxy pointers (2 exports). The native gate checked 617 functions with no failures or unverified targets; pending lane merge.
+Batch 89, landed as `b80027d05`: `std::exchange` wrappers for tree-node and container-proxy pointers (2 exports). The native gate checked 617 functions with no failures or unverified targets.
+
+Batch 90 prepared: `std::_Idl_distance` for `btkFSPath**` and `std::forward_as_tuple` for empty and string rvalue tuples (3 exports). The native gate checked 620 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

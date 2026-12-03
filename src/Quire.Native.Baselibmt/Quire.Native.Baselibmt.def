@@ -617,5 +617,8 @@ EXPORTS
     ??$_To_address@PEAPEAVbtkImplLogger@@@std@@YA?A_PAEBQEAPEAVbtkImplLogger@@@Z @136
     ??$_Get_unwrapped@AEBQEAPEAVbtkFSPath@@@std@@YA?A_TAEBQEAPEAVbtkFSPath@@@Z @120
     ??$_Get_unwrapped@AEBQEAPEAVbtkImplLogger@@@std@@YA?A_TAEBQEAPEAVbtkImplLogger@@@Z @121
+    ??$_Idl_distance@PEAPEAVbtkFSPath@@PEAPEAV1@@std@@YA?A_PAEBQEAPEAVbtkFSPath@@0@Z @125
     ??$exchange@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@$$T@std@@YAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@0@AEAPEAU10@$$QEA$$T@Z @197
     ??$exchange@PEAU_Container_proxy@std@@$$T@std@@YAPEAU_Container_proxy@0@AEAPEAU10@$$QEA$$T@Z @199
+    ??$forward_as_tuple@$$V@std@@YA?AV?$tuple@$$V@0@XZ @224
+    ??$forward_as_tuple@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@YA?AV?$tuple@$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@0@$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z @225

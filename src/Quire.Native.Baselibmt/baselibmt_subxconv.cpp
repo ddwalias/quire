@@ -2305,3 +2305,6 @@ template decltype(auto) std::_Get_unwrapped<btkFSPath** const&>(btkFSPath** cons
 template decltype(auto) std::_Get_unwrapped<btkImplLogger** const&>(btkImplLogger** const&) noexcept;
 template BaselibStringTreeNode* std::exchange<BaselibStringTreeNode*, std::nullptr_t>(BaselibStringTreeNode*&, std::nullptr_t&&) noexcept;
 template std::_Container_proxy* std::exchange<std::_Container_proxy*, std::nullptr_t>(std::_Container_proxy*&, std::nullptr_t&&) noexcept;
+template auto std::_Idl_distance<btkFSPath**, btkFSPath**>(btkFSPath** const&, btkFSPath** const&);
+template std::tuple<> std::forward_as_tuple<>();
+template std::tuple<std::string&&> std::forward_as_tuple<std::string>(std::string&&);
