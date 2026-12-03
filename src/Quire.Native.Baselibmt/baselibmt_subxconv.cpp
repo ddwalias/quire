@@ -176,6 +176,11 @@ private:
 
 struct _RTL_CRITICAL_SECTION;
 
+struct thrMutexNative {
+    void Lock();
+    void Unlock();
+};
+
 class btkSpinLock {
 public:
     void* operator new(std::size_t);
@@ -430,7 +435,7 @@ struct DefaultHandleCloser {};
 struct PsHandleCloser {};
 struct btkStdAllocatorBase { static void Free(void*); };
 struct btkStrAllocatorBase { static void Free(void*); };
-struct btkSysAllocatorBase { static void Free(void*); };
+struct btkSysAllocatorBase { static void Free(void*); static void* ReAlloc(void*, std::size_t); };
 template<class T> struct FreeByCxxArrDelete {};
 template<class T> struct FreeByCxxDelete {};
 template<class T> struct FreeByRCRelease {};
@@ -1364,6 +1369,7 @@ extern "C" __declspec(dllimport) int btk_strupr(char*);
 extern "C" __declspec(dllimport) void* btkSysAlloc(std::size_t);
 extern "C" __declspec(dllimport) char* btkStrAlloc(std::size_t);
 extern "C" __declspec(dllimport) void btkSysFree(void*);
+extern "C" __declspec(dllimport) void* btkSysReAlloc(void*, std::size_t);
 extern "C" __declspec(dllimport) void btkFree(void*);
 extern "C" __declspec(dllimport) BOOL win32CopyFileA(LPCSTR, LPCSTR, BOOL);
 extern "C" __declspec(dllimport) BOOL win32CopyFileExA(LPCSTR, LPCSTR, LPPROGRESS_ROUTINE, LPVOID, LPBOOL, DWORD);
@@ -2239,6 +2245,9 @@ void* btkUniIdCtx::operator new(std::size_t size) { return btkSysAlloc(size); }
 void btkDNSMessage::Free(btkDNSMessage* value) { btkFree(value); }
 void btkStdAllocatorBase::Free(void* value) { btkFree(value); }
 void btkSysAllocatorBase::Free(void* value) { btkSysFree(value); }
+void* btkSysAllocatorBase::ReAlloc(void* value, std::size_t size) { return btkSysReAlloc(value, size); }
+void thrMutexNative::Lock() { EnterCriticalSection(reinterpret_cast<LPCRITICAL_SECTION>(this)); }
+void thrMutexNative::Unlock() { LeaveCriticalSection(reinterpret_cast<LPCRITICAL_SECTION>(this)); }
 extern "C" void btkStringToLower(char* text) { btk_mbslwr(text); }
 extern "C" void btkStringToUpper(char* text) { btk_mbsupr(text); }
 extern "C" void btkWStringToLower(wchar_t* text) { _wcslwr(text); }

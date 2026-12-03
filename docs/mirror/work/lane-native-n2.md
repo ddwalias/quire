@@ -285,7 +285,8 @@ Batch 150, landed as `f84896415`: wide string helper and multibyte string forwar
 Batch 151, landed as `705e039b1`: narrow and wide `strspn`, and narrow/wide string lower/upper helpers (6 exports). The native gate checked 827 functions with no failures or unverified targets.
 Batch 152, landed as `8b65c56f2`: six allocator `operator new` forwarders, `btkDNSMessage::Free`, and `btkStdAllocatorBase`/`btkSysAllocatorBase::Free` (9 exports). The native gate checked 836 functions with no failures or unverified targets.
 Batch 153, landed as `7f689f38f`: 30 narrow file, directory, and registry API forwarding exports (30 exports). The native gate checked 866 functions with no failures or unverified targets.
-Batch 154 prepared: the `AllocChars<char>` and wide `Strcspn` forwarders plus four byte-order conversion exports (6 exports). The native gate checked 872 functions with no failures or unverified targets; pending lane merge.
+Batch 154, landed as `77bbb12a3`: the `AllocChars<char>` and wide `Strcspn` forwarders plus four byte-order conversion exports (6 exports). The native gate checked 872 functions with no failures or unverified targets.
+Batch 155 prepared: `btkSysAllocatorBase::ReAlloc` and native mutex `Lock`/`Unlock` (3 exports). The native gate checked 875 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -307,6 +308,7 @@ Batch 154 prepared: the `AllocChars<char>` and wide `Strcspn` forwarders plus fo
 - `btkFSEntry::IsAbsolute` and `btkFSPath::IsAbsolute` remain parked: both direct flag tests emit 12-byte candidates against 11-byte originals.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
 - Six btk lock/event allocator `operator delete` wrappers remain parked: their bodies compile to 16 bytes against seven-byte import jumps. `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
+- `thrMutexNative`'s destructor remains parked: it compiles to 16 bytes against Mathcad's seven-byte `DeleteCriticalSection` import jump.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
 - `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.
 - `std::_Uninitialized_copy_unchecked` for path pointers remains parked: its candidate calls `memcpy`, while Mathcad calls the `memmove` import thunk.
