@@ -13,6 +13,4 @@ public partial struct NavigatorState
 {
     [global::Quire.Mirror.MirrorStub]
     public static readonly global::Quire.EquationEditor.Tree.Navigation.NavigatorState Empty;
-    [global::Quire.Mirror.MirrorStub]
-    public override string ToString() => base.ToString();
 }

@@ -98,4 +98,6 @@ public partial struct NavigatorState
             return ValueRange.Value.SelectionEnd;
         }
     }
+
+    public override string ToString() => string.Format("Node: {0}; Caret Side: {1}; Node Side: {2}; Enter From: {3}; Value Range: {4}", Current, CaretSide, NodeSide, EnterSide, ValueRange);
 }

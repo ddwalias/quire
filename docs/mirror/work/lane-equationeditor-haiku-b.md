@@ -33,6 +33,7 @@ Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.Create
 - `SExpressionToMathNodeTransform.b(ParsedSExpression)` (identifier build via `ParsedSExpressionToInlineTransform`);
   a named transform local gives the `callvirt` that Mathcad emits.
 - `RootMathNode()` parameterless constructor: `this(r.a_.c())` (Mathcad loads the static `r.a` and calls `r::c()`).
+- `NavigatorState.ToString`: `string.Format` with five arguments (the params-span overload matches Mathcad's IL).
 - `MathNodeToStringTransformer` locals renamed to descriptive names (style lint); IL unchanged.
 
 ## Parked (re-verified in scratch builds, not in the repo)
