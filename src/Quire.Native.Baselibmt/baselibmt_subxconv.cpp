@@ -749,9 +749,15 @@ private:
 class btkSocketStreamBuf {
 public:
     bool is_itimeout();
+    errstatus GetError();
 private:
     virtual void NativeLayout() = 0;
-    char reserved[32];
+    char reserved[0x18];
+    struct ErrorData {
+        char reserved[0x18];
+        errstatus error;
+    };
+    ErrorData* errorData;
     __int64 timeoutValue;
     bool timeout;
 };
@@ -2304,6 +2310,7 @@ bool btkIPipeSBuf::is_timeout() { return timeout; }
 bool btkOPipeSBuf::is_opened() const { return opened; }
 int btkMemoryControlOStreamBuf::getLength() { return length; }
 bool btkSocketStreamBuf::is_itimeout() { return timeout; }
+errstatus btkSocketStreamBuf::GetError() { return errorData->error; }
 btkFSEntryInfo* btkFSEntry::GetFSEntryInfo() { return nullptr; }
 bool btkFSEntry::IsSymbolicLink() { return false; }
 bool btkFSEntry::IsEmpty() const { return size <= 0; }

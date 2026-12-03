@@ -255,7 +255,9 @@ Batch 123 exploration produced no exact exports; after reverting candidates, the
 
 Batch 124, landed as `b5ba2ca2d`: local logger release callback (1 export). The native gate checked 743 functions with no failures or unverified targets.
 
-Batch 125 prepared: empty queue state predicate (1 export). The native gate checked 744 functions with no failures or unverified targets; pending lane merge.
+Batch 125, landed as `4fe0ebd52`: empty queue state predicate (1 export). The native gate checked 744 functions with no failures or unverified targets.
+
+Batch 126 prepared: socket stream buffer error accessor (1 export). The native gate checked 745 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

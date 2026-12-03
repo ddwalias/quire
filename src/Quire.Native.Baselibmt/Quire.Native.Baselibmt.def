@@ -1,4 +1,5 @@
 EXPORTS
+    ?GetError@btkSocketStreamBuf@@QEAA?AW4errstatus@@XZ @3947
     ?_IsEmpty@btkQueueImpl@@IEBA_NXZ @6241
     ?Release@btkLocalLogger@@EEAAXXZ @5251
     ?GetNValues@btkRegistryUnixNode@@UEAA_NAEAH@Z @4089
