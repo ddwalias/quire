@@ -21,4 +21,8 @@ internal partial class PdeDims
     public global::Quire.Mcd.MatDim GetVDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public void CheckReturn(global::Quire.Mcd.MatVal matrix) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    public void CheckDirichlet(global::Quire.Mcd.MatVal matrix, int col) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    public void CheckNeumann(global::Quire.Mcd.MatVal matrix, int col) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

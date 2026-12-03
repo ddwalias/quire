@@ -70,6 +70,13 @@ namespace Quire::Native::EfidiffeqImpl
     ref class PdeDims
     {
     private:
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        int to_int(System::Object^ value)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
         Quire::Mcd::Dim^ get_dim(System::Object^ value)
         {
             Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value);
@@ -143,6 +150,64 @@ namespace Quire::Native::EfidiffeqImpl
                     row++;
                 }
                 while (row < m_num_pde);
+            }
+
+            System::GC::KeepAlive(this);
+        }
+
+        void CheckDirichlet(Quire::Mcd::MatVal^ matrix, int col)
+        {
+            int index = 0;
+            Quire::Mcd::MatDim^ dimensions = get_matdim(matrix);
+            int row = 0;
+            if (0 < m_boundary_cond->Rows)
+            {
+                do
+                {
+                    Quire::Mcd::MatVal^ boundaryCondition = m_boundary_cond;
+                    int condition = to_int(boundaryCondition->mcd_get_2(row, col));
+                    if (condition == 2 || condition == 4)
+                    {
+                        Quire::Mcd::Dim^ expected = m_udim->dim(row, 0);
+                        int current = index;
+                        index++;
+                        Quire::Mcd::Dim^ actual = dimensions->dim(current, 0);
+                        Quire::Mcd::Dim::Eq(expected, actual, static_cast<unsigned int>(-1));
+                    }
+
+                    row++;
+                }
+                while (row < m_boundary_cond->Rows);
+            }
+
+            System::GC::KeepAlive(this);
+        }
+
+        void CheckNeumann(Quire::Mcd::MatVal^ matrix, int col)
+        {
+            int index = 0;
+            Quire::Mcd::NumVal^ unit = gcnew Quire::Mcd::NumVal(1.0);
+            unit->m_dim = m_xdim;
+            Quire::Mcd::MatDim^ dimensions = get_matdim(Quire::Efi::Matrix::mult(matrix, unit));
+            int row = 0;
+            if (0 < m_boundary_cond->Rows)
+            {
+                do
+                {
+                    Quire::Mcd::MatVal^ boundaryCondition = m_boundary_cond;
+                    int condition = to_int(boundaryCondition->mcd_get_2(row, col));
+                    if (condition == 3 || condition == 4)
+                    {
+                        Quire::Mcd::Dim^ expected = m_udim->dim(row, 0);
+                        int current = index;
+                        index++;
+                        Quire::Mcd::Dim^ actual = dimensions->dim(current, 0);
+                        Quire::Mcd::Dim::Eq(expected, actual, static_cast<unsigned int>(-1));
+                    }
+
+                    row++;
+                }
+                while (row < m_boundary_cond->Rows);
             }
 
             System::GC::KeepAlive(this);
