@@ -3571,6 +3571,58 @@
       "coreutils_data_1c1660": {
         "rva": "0x1c1660",
         "size": 4
+      },
+      "coreutils_data_247f40": {
+        "rva": "0x247f40",
+        "size": 32
+      },
+      "coreutils_data_247e70": {
+        "rva": "0x247e70",
+        "size": 32
+      },
+      "coreutils_data_247c00": {
+        "rva": "0x247c00",
+        "size": 32
+      },
+      "coreutils_data_247da0": {
+        "rva": "0x247da0",
+        "size": 32
+      },
+      "coreutils_data_248010": {
+        "rva": "0x248010",
+        "size": 32
+      },
+      "coreutils_data_247cd0": {
+        "rva": "0x247cd0",
+        "size": 32
+      },
+      "coreutils_data_247a60": {
+        "rva": "0x247a60",
+        "size": 32
+      },
+      "coreutils_data_2478c0": {
+        "rva": "0x2478c0",
+        "size": 32
+      },
+      "coreutils_data_1ed2c8": {
+        "rva": "0x1ed2c8",
+        "size": 24
+      },
+      "coreutils_data_2431c9": {
+        "rva": "0x2431c9",
+        "size": 16
+      },
+      "coreutils_data_2f57c8": {
+        "rva": "0x2f57c8",
+        "size": 8
+      },
+      "coreutils_data_2f5ba0": {
+        "rva": "0x2f5ba0",
+        "size": 8
+      },
+      "coreutils_data_2f5be0": {
+        "rva": "0x2f5be0",
+        "size": 8
       }
     }
   }

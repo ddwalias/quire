@@ -356,3 +356,16 @@ EXPORTS
     product_title @1851
     set_appl_window_title @2117
     tc_get_trail_critical_error_message @2453
+    get_db_name_intralink @965
+    get_def_sheet_metal_color @968
+    get_def_true_solid_color @970
+    get_default_color @973
+    get_default_facet_color @976
+    get_default_hilite_color @977
+    get_default_quilt_color @979
+    get_fname_array_ptr @1065
+    get_intchg_layer_funct @1081
+    get_intchg_layer_simp @1082
+    get_pre_wildfire_default_color @1148
+    get_version_namenum_ @1256
+    get_wildfire_default_color @1259
