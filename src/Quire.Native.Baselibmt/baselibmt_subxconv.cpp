@@ -1274,12 +1274,19 @@ class btkRegistryUnixNode {
 public:
     virtual long GetMSWindowsError() const;
     virtual bool NeedsDelete() const;
+    virtual bool GetNSubkeys(int&);
+    virtual bool GetNValues(int&);
     virtual btkRegistryNodeMap* GetKeyMapRef() const;
     virtual btkRegistryDataMap* GetValueMapRef() const;
 private:
+    struct MapStorage {
+        char reserved[20];
+        int count;
+        char remaining[32];
+    };
     char reserved[8];
-    char keyMap[56];
-    char valueMap[1];
+    MapStorage keyMap;
+    MapStorage valueMap;
 };
 
 enum UniIdTypeT {};
@@ -2136,6 +2143,8 @@ long btkRegistryUnixNode::GetMSWindowsError() const {
     return 0;
 }
 bool btkRegistryUnixNode::NeedsDelete() const { return false; }
+bool btkRegistryUnixNode::GetNSubkeys(int& count) { count = keyMap.count; return true; }
+bool btkRegistryUnixNode::GetNValues(int& count) { count = valueMap.count; return true; }
 
 UniIdTypeT btkUniId::GetType() const {
     return static_cast<UniIdTypeT>(0);
@@ -2357,8 +2366,8 @@ bool btkProperties::PropField::IsTransient() const { return (flags >> 1) & 1; }
 void** MOHandles::GetHandles() { return static_cast<void**>(handles); }
 btkXArray<btkMFSEntry*>* btkMemDir::GetContents() const { return contents; }
 xstreambuf* btkICLStream::GetIXStreamBuf() { return streamBuf; }
-btkRegistryNodeMap* btkRegistryUnixNode::GetKeyMapRef() const { return reinterpret_cast<btkRegistryNodeMap*>(const_cast<char*>(keyMap)); }
-btkRegistryDataMap* btkRegistryUnixNode::GetValueMapRef() const { return reinterpret_cast<btkRegistryDataMap*>(const_cast<char*>(valueMap)); }
+btkRegistryNodeMap* btkRegistryUnixNode::GetKeyMapRef() const { return reinterpret_cast<btkRegistryNodeMap*>(const_cast<btkRegistryUnixNode::MapStorage*>(&keyMap)); }
+btkRegistryDataMap* btkRegistryUnixNode::GetValueMapRef() const { return reinterpret_cast<btkRegistryDataMap*>(const_cast<btkRegistryUnixNode::MapStorage*>(&valueMap)); }
 unsigned __int64 btkSelectEvent::GetFILEDESCR() { return reinterpret_cast<unsigned __int64>(fileDescr); }
 void* btkMOEvent::GetHANDLE() { return handle; }
 void* btkWinHTTPConnection::GetHandle() const { return handle; }

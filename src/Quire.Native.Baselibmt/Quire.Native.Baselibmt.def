@@ -1,4 +1,6 @@
 EXPORTS
+    ?GetNValues@btkRegistryUnixNode@@UEAA_NAEAH@Z @4089
+    ?GetNSubkeys@btkRegistryUnixNode@@UEAA_NAEAH@Z @4087
     ?SetBufferSize@btkStreamBufferSize@@UEAA_NH@Z @5468
     ?GetSize@WSConv@btkMBStrFunc@@QEAAHXZ @4247
     ?GetSize@StrStreamConv@btkWStrFunc@@QEAAHXZ @4246
