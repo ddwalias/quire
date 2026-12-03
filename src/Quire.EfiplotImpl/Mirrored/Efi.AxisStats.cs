@@ -39,4 +39,8 @@ internal partial class AxisStats
             max1 = Math.Max(x, max1);
         }
     }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at #1: Mathcad duplicates the receiver (dup) before the first field store of a.lowerLimit; the plain assignment form emits ldarg.0 twice. Verified against Mathcad IL.")]
+    public static AxisStats Merge(AxisStats a, AxisStats b) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -11,6 +11,4 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.AxisStats, efiplot_")]
 internal partial class AxisStats
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Efi.AxisStats Merge(global::Quire.Efi.AxisStats a, global::Quire.Efi.AxisStats b) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

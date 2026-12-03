@@ -122,4 +122,18 @@ public partial class ContourUtil
         return (1.0 - s) * (1.0 + t) / 4.0;
 
     }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the scaled area in a local (stloc.s 4, ldloc, ret) before returning; a single-use local is optimized away in Release, so the return differs at #93. Verified against Mathcad IL.")]
+    public double polyArea(List<shpPoint3D> strip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        xs[count] = xs[0];
+        ys[count] = ys[0];
+        double area = 0.0;
+        for (int i = 0; i < count; i++)
+        {
+            area += (xs[i + 1] + xs[i]) * (ys[i + 1] - ys[i]);
+        }
+        double result = area * 0.5;
+        return result;
+    }
 }

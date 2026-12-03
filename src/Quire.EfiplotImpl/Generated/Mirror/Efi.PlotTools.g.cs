@@ -27,6 +27,4 @@ public partial class PlotTools
     private void fill_center_pts(global::Quire.Mpl.Run.Function Fy, global::Quire.Mpl.Run.Function Fx, global::Quire.Mcd.MatVal xci, ref global::Quire.Mcd.MatVal prm, ref global::Quire.Mcd.MatVal ys, ref global::Quire.Mcd.MatVal xs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private void adaptiveParametricSmoothing(global::Quire.Mpl.Run.Function Fy, global::Quire.Mpl.Run.Function Fx, global::Quire.Mcd.RngVal rng, ref global::Quire.Mcd.MatVal ys, ref global::Quire.Mcd.MatVal xs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public PlotTools() { }
 }

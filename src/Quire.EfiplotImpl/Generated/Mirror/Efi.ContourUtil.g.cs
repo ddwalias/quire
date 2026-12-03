@@ -18,7 +18,5 @@ public partial class ContourUtil
     [global::Quire.Mirror.MirrorStub]
     public global::Quire.Mcd.NumVal BGpoint(global::System.Collections.Generic.List<global::System.Collections.Generic.List<global::Quire.Efi.shpPoint3D>> allcontours, global::System.Collections.Generic.List<int> bCntrIdx, global::Quire.Efi.LRect3 rect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public double polyArea(global::System.Collections.Generic.List<global::Quire.Efi.shpPoint3D> strip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public void MakeBLoop(global::Quire.Efi.LRect3 rect, global::System.Collections.Generic.List<global::Quire.Efi.shpPoint3D> strip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
