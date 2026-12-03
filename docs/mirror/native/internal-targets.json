@@ -203,6 +203,14 @@
       "__real@416312d000000000": {
         "rva": "0xac908",
         "size": 8
+      },
+      "__real@41efffffffe00000": {
+        "rva": "0xac920",
+        "size": 8
+      },
+      "__xmm@ffffffffffffffffffffffffffffffff": {
+        "rva": "0xaca80",
+        "size": 16
       }
     }
   },

@@ -3,12 +3,15 @@
 ## Continuation update (2026-12-03)
 
 - **Owner / branch:** current dispatched worker; `feature/codex-native-efistatsci`.
-- **Members:** `mutil_realloc` now matches exactly; linked native gate passes 389 exports (report `.mirror-cache/native-gate-1f446692524a/native.json`). Baseline before this edit was 388.
+- **Members:** `mutil_realloc` landed exactly as commit `72f712a9`; main-checkout receipt `gate-il-c9e0988672da` records native gate PASS at 389 exports. Baseline before this edit was 388.
+- **New exact batch:** `matu8_bit_not`, `matu16_bit_not`, and `matu32_bit_not` match in the linked native gate; total exact count is 392/781 with no regressions (report `.mirror-cache/native-gate-1860b953111b/native.json`). The all-ones SIMD mask (16 bytes at RVA `0xaca80`) and `4294967295.0` threshold (8 bytes at RVA `0xac920`) are recorded by symbol and exact size in `internal-targets.json` to avoid adjacent-pool extent mismatches.
 - **Re-verified parks:** `matu8_read_raw` still fails after 108 permutation attempts (best similarity 0.9817; work-add operands differ). `imgdbl_grayscale_dilate` still fails (54 attempts, best 0.9709; candidate body 1067 bytes vs. original 1035). Both candidates were discarded. `allocRealColArr`/`allocImagColArr` (89/98 bytes) were tried together; both fail exact closure through the array-allocation helper, and `allocImagColArr` also differs in length (97 vs. 98 bytes). Their candidate code was discarded.
 - **Additional small dispatcher attempt:** `matuniv_bit_shift_left` (96 bytes) was tried once using the shared error-return source form; it failed at 133 bytes and was discarded. It remains parked with the recorded univ dispatcher/jump-table group.
-- **Remaining:** consumer-path and unimplemented exports continue smallest-first; no IL report applies to this native lane.
+- **Small image-moment attempt:** `imgdbl_moment_normalized` (208 bytes) was implemented from its call and branch sequence, then searched for five minutes (23 attempts); best similarity remained 0.7705 and the body stayed 212 bytes vs. 208. The companion `imguniv_moment_normalized` shim matched in isolation but calls this non-exact typed export, so neither candidate was retained under the closed-subset rule.
+- **Raised-cosine window attempt:** `sigdbl_window_raised_cosine` (713 bytes) was reconstructed from disassembly and tried in two source shapes, then searched for 31 permutation attempts. Best similarity was 0.4913 at 567 bytes; both typed and universal candidates were discarded because the typed export remained non-exact.
+- **Remaining:** 389 exports lack source implementations in the current inventory scan; 171 are on the consumer path. No IL report applies to this native lane.
 
-**Status: incomplete.** 388 of 781 exports pass the linked `/GL` gate (`native_linked.py`, D30). This batch added `imgu8_binary_dilate`; `pgn_chain_malloc` and `pgn_chain_realloc`, the six typed `mat*_write_raw` exports and four signal-window exports also pass. No regressions in the clean linked run.
+**Status: incomplete.** 392 of 781 exports pass the linked `/GL` gate (`native_linked.py`, D30), including the later exact `mutil_realloc` and three typed `bit_not` exports above. This batch added `imgu8_binary_dilate`; `pgn_chain_malloc` and `pgn_chain_realloc`, the six typed `mat*_write_raw` exports and four signal-window exports also pass. No regressions in the clean linked run.
 
 - **Owner:** Lane H (native, `efistatsci_.dll`)
 - **Branch:** `mirror/h-efistatsci-20261027b` (rebased to `main` at `0282a80d`; first batch landed as `75ba2925`)
@@ -34,7 +37,7 @@
 | `cast_to_cpx`, `matcpx_cast_to_dbl` | 3 | 3/3 OK | `mutils_cast_cpx.cpp`. Work `size * 4.0`; `matcpx_cast_to_dbl` loops separately for `clamp` (real part) and not (nonzero imaginary throws "overflow"). |
 | `matcpx_to_double` | cpx | 1/1 OK | In `mutils_cast_cpx.cpp`. Either output may be null (both null throws "null pointer"); two submat-style progress steps whose work `size + size` is recomputed, not accumulated. |
 | `cumulative_sum` | 7 typed | 7/7 OK | `mutils_cumsum.cpp`. Calls the typed `assign` export, then `d[i] = d[i - 1] + d[i]` over `dst`; work `0.0 + size`. `src` uses `check_src_f`; `dst` uses `validate` for dbl/flt/s32/u32 and `check_src_f` for s16/u16/u8. |
-| Bit operations | `bit_shift_left/right`, `bit_and/or/xor_scalar`, `bit_and/or/xor` for u8/u16/u32 | 24/24 OK | `mutils_bits.cpp`. Data and `dst->size` in locals before the shape test; the scalar has the element type; work `size * 3.0`. The binary forms check `a` with `check_src_f` and `b`/`dst` cols-first. This resolves the binary forms parked earlier. |
+| Bit operations | `bit_shift_left/right`, `bit_and/or/xor_scalar`, `bit_and/or/xor`, `bit_not` for u8/u16/u32 | 27/27 OK | `mutils_bits.cpp`. Data and `dst->size` in locals before the shape test; the scalar has the element type; work `size * 3.0`. The binary forms check `a` with `check_src_f` and `b`/`dst` cols-first. This resolves the binary forms parked earlier. |
 | `realloc` | 8 typed | 8/8 OK | `mutils_realloc.cpp`. `check_src_f`; new dims stored before the byte comparison; grows by `allocate_array` + `memcpy` of the new size. |
 | `abs` | dbl, flt, s32, s16 | 4/4 OK | `mutils_abs.cpp`. Bit-operation shape, `x >= 0 ? x : -x`. |
 | `range` | 7 typed | 7/7 OK | `mutils_range.cpp`. `check_src_f`; data/size locals; `max` tested for null before `min`; `*max = *min = data[0]`; updates through the pointers; work `size * 5.0`. Resolves the parked `range` family. |
@@ -138,10 +141,11 @@ Re-tested under D28 (`/EHa`, `_CRTIMP2`): every parked function keeps its size a
 
 ## Remaining work
 
-- 360 exports not yet implemented, plus the 79 parked above.
+- 389 exports lack source implementations in the current inventory scan, including the 79 recorded parks above.
 - The `siguniv_window_*` dispatchers (11) call typed `sigdbl_window_*` exports, so they cannot link until those exist; they wait for their typed exports.
 - `matuniv_wrap_data` and `matuniv_wrap_matrix` dispatch through a jump table over a nine-case type enum, with different field copies per case.
-- `mutil_realloc`: its `.pdata` extent conflicts with the code address (18-byte extent for a 71-byte body). Not implemented; parked for the maintainer.
+- `imgdbl_moment_normalized`: five-minute permutation search (23 attempts) found no exact source; best candidate remains 212 bytes against the 208-byte original. `imguniv_moment_normalized` remains parked behind it.
+- `sigdbl_window_raised_cosine`: two source attempts plus 31 permutation attempts found no exact source; best candidate remains 567 bytes against the 713-byte original. `siguniv_window_raised_cosine` remains parked behind it.
 
 ## Harness notes
 
