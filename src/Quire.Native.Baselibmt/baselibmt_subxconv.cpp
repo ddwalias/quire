@@ -368,8 +368,13 @@ public:
 };
 
 class btkCheckedMemoryBuffer {
+public:
+    void setCheckBufSize(int);
 protected:
     static int getDefaultCheckBufSize();
+private:
+    char reserved[4];
+    int checkBufSize;
 };
 
 class btkMBSFunc {
@@ -1083,6 +1088,7 @@ public:
     int RevNum() const;
     int SpinNum() const;
     VersionStyleT Style() const;
+    bool IsDefined() const;
 private:
     VersionStyleT style;
     int version;
@@ -1104,6 +1110,7 @@ public:
     int RevNum() const;
     int SpinNum() const;
     VersionStyleT Style() const;
+    bool IsDefined() const;
 private:
     VersionStyleT style;
     int version;
@@ -1791,10 +1798,12 @@ const unsigned int btkSWLabel::F_POINT_RELEASE = 2;
 const unsigned int btkSWLabel::F_REVNUM = 8;
 const unsigned int btkSWLabel::F_SUBVERSION = 4;
 const unsigned int btkSWLabel::F_VERSION = 1;
+bool btkSWLabel::IsDefined() const { return !(static_cast<unsigned int>(version) >> 31); }
 const unsigned int btkSWVersion::F_POINT_RELEASE = 2;
 const unsigned int btkSWVersion::F_REVNUM = 8;
 const unsigned int btkSWVersion::F_SUBVERSION = 4;
 const unsigned int btkSWVersion::F_VERSION = 1;
+bool btkSWVersion::IsDefined() const { return !(static_cast<unsigned int>(version) >> 31); }
 
 void* btkProcess::IStream::GetIHandle() { return reinterpret_cast<void*>(-1); }
 void* btkProcess::OStream::GetOHandle() { return reinterpret_cast<void*>(-1); }
@@ -2082,6 +2091,7 @@ bool btkFSEntryInfo::IsSymbolicLink() {
 }
 int btkWStrFunc::CharLen(wchar_t const*) { return 1; }
 int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
+void btkCheckedMemoryBuffer::setCheckBufSize(int value) { if (value <= 0) return; checkBufSize = value; }
 int btkMBSFunc::isMBMode() { return 1; }
 int btkSBSFunc::clen(char const*) { return 1; }
 int uriGetEscapedSize() { return 3; }

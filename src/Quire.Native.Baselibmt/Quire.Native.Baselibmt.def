@@ -1,4 +1,7 @@
 EXPORTS
+    ?setCheckBufSize@btkCheckedMemoryBuffer@@QEAAXH@Z @6741
+    ?IsDefined@btkSWLabel@@QEBA_NXZ @4465
+    ?IsDefined@btkSWVersion@@QEBA_NXZ @4466
     ?IsEof@@YA_NW4btkIORC@@@Z @4500
     ?IsSuccess@@YA_NW4btkIORC@@@Z @4586
     ?GetStatus@btkHTTPStreamBase@@QEAAHXZ @4261
