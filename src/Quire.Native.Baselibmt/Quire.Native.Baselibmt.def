@@ -1,4 +1,6 @@
 EXPORTS
+    ??0btkMemMapping@@AEAA@AEBV0@@Z @902
+    ?Event_GetWaitHandle@@YAPEAXPEAX@Z @3635
     ?GetResult@PrintfConv@btkMBStrFunc@@QEAAPEBDXZ @4179
     ?pointer_to@?$pointer_traits@PEAD@std@@SAPEADAEAD@Z @6683
     ?select_on_container_copy_construction@?$_Default_allocator_traits@V?$allocator@D@std@@@std@@SA?AV?$allocator@D@2@AEBV32@@Z @6737

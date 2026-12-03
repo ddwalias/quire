@@ -259,7 +259,8 @@ Batch 125, landed as `4fe0ebd52`: empty queue state predicate (1 export). The na
 
 Batch 126, landed as `15b7a6b13`: socket stream buffer error accessor (1 export). The native gate checked 745 functions with no failures or unverified targets.
 Batch 127, landed as `564a7d5cd`: `pointer_traits<char*>::pointer_to` and the char allocator copy-selection helper (2 exports). The native gate checked 747 functions with no failures or unverified targets.
-Batch 128 prepared: `btkMBStrFunc::PrintfConv::GetResult` (1 export). The native gate checked 748 functions with no failures or unverified targets; pending lane merge.
+Batch 128, landed as `2b82f23e6`: `btkMBStrFunc::PrintfConv::GetResult` (1 export). The native gate checked 748 functions with no failures or unverified targets.
+Batch 129 prepared: `btkMemMapping` copy constructor and `Event_GetWaitHandle` (2 exports). The native gate checked 750 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -290,5 +291,6 @@ Batch 128 prepared: `btkMBStrFunc::PrintfConv::GetResult` (1 export). The native
 - `btkXArrayImpl::_FreeAllElems` remains parked: the empty virtual method body was not emitted from the minimal class declaration, even with a global vtable anchor.
 - `btkStrBuf::EndModify` remains parked: the empty virtual method body was not emitted from the minimal class declaration, even with a global vtable anchor.
 - `thrGuard::SetIdleInterval`, `btkSocketStreamBuf::set_itimeout`, and `btkIPipeSBuf::set_timeout` remain parked: the by-value `btkTimeval` parameter emits a 20-byte candidate because its copy constructor materializes a local copy, against eight-byte originals.
+- The two `btkProperties` constructors remain parked: empty candidates still initialize the virtual base layout and emit 14-byte bodies against four-byte originals.
 - `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

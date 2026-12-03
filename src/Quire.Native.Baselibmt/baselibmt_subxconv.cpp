@@ -97,6 +97,7 @@ public:
     operator void*() const;
 private:
     void* handle;
+    btkMemMapping(const btkMemMapping&);
     btkMemMapping& operator=(btkMemMapping const&);
     bool operator==(btkMemMapping const&) const;
 };
@@ -1470,6 +1471,7 @@ public:
     };
     virtual bool IsAwareOf(char const*) const;
     btkProperties& operator=(btkProperties const&);
+protected:
 private:
     virtual BtkTypeT DoGetNewFieldType(char const*) const;
 };
@@ -1826,6 +1828,7 @@ BtkErrorT btkMemMapping::InvalidateRegion(void* base, unsigned __int64 length) {
     }
     return static_cast<BtkErrorT>(0);
 }
+btkMemMapping::btkMemMapping(const btkMemMapping&) {}
 bool btkMemMapping::operator==(btkMemMapping const&) const { return false; }
 
 btkFLock::operator bool() const { return handle != nullptr; }
@@ -2059,6 +2062,7 @@ int print_stack_to_file(char*, int) { return -1; }
 extern "C" __int64 thrCondition_GetUserCheckOrChange(thrCondition const* condition) { return condition->userCheckOrChange; }
 extern "C" void* thrThread_GetData(thrThread* thread) { return thread->GetData(); }
 extern "C" void* thrThread_GetUserExecute(thrThread* thread) { return *reinterpret_cast<void**>(reinterpret_cast<char*>(thread) + 0x78); }
+void* Event_GetWaitHandle(void* value) { return value; }
 std::basic_streambuf<char>* btkOStream::GetOStreamBuf() { return outputBuffer; }
 void* btkOPipeStream::GetOHandle() { return outputHandle; }
 unsigned __int64 btkByteSerializer::SzByte(signed char) { return 1; }
