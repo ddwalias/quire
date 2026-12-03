@@ -1,4 +1,5 @@
 EXPORTS
+    ??1PrintfConv@btkMBStrFunc@@QEAA@XZ @1487
     ?btkStrBufRegistryDump@@YAXXZ @6449
     ?btkStrBufRegistryActivate@@YAX_N@Z @6448
     ?__empty_global_delete@@YAXPEAX_K@Z @6331

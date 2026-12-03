@@ -719,6 +719,7 @@ private:
 
 class btkPrivateStorage {
 public:
+    struct BlobT;
     struct CryptorT;
     static btkPrivateStorage* Instance(btkPrivateStorage**, char const*, CryptorT*);
 };
@@ -1176,6 +1177,10 @@ private:
 
 class btkMBStrFunc {
 public:
+    class PrintfConv {
+    public:
+        ~PrintfConv();
+    };
     class IstreamConv {
     public:
         char const* GetResult();
@@ -2072,6 +2077,7 @@ void btkDummyLogSubStream::Flush() {}
 void btkDummyLogSubStream::Printf(char const*, char*) {}
 void btkDummyLogSubStream::Release() {}
 void btkDummyLogSubStream::Write(void*, std::size_t) {}
+btkMBStrFunc::PrintfConv::~PrintfConv() {}
 void __empty_global_delete(void*) noexcept {}
 void __empty_global_delete(void*, std::size_t) noexcept {}
 void btkStrBufRegistryActivate(bool) {}

@@ -225,7 +225,11 @@ Batch 108, landed as `ebb31a6dd`: empty cleanup callbacks for stream buffers and
 
 Batch 109, landed as `918131424`: empty lifecycle hooks for streams, events, sockets, iterators, and memory file systems (14 exports). The native gate checked 690 functions with no failures or unverified targets.
 
-Batch 110 prepared: empty string-buffer registry callbacks, empty delete helpers, and the stream timeout setter (5 exports). The native gate checked 695 functions with no failures or unverified targets; pending lane merge.
+Batch 110, landed as `96dbb1d58`: empty string-buffer registry callbacks, empty delete helpers, and the stream timeout setter (5 exports). The native gate checked 695 functions with no failures or unverified targets.
+
+Batch 111 exploration produced no exact exports; after reverting candidates, the native gate checked 695 functions with no failures or unverified targets.
+
+Batch 112 prepared: the multibyte conversion helper destructor (1 export). The native gate checked 696 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -253,5 +257,8 @@ Batch 110 prepared: empty string-buffer registry callbacks, empty delete helpers
 - The tree-node `_Buyheadnode` helper remains parked: its candidate introduces exception exports with byte mismatches and an aligned allocation helper mismatch.
 - The tree-node `_Freenode` helper remains parked: the candidate body is 63 bytes against the 184-byte original and also materializes a mismatching string destructor.
 - `btkXArrayImpl::_FreeAllElems` remains parked: the empty virtual method body was not emitted from the minimal class declaration, leaving the original export unresolved at link time.
+- `btkPrivateStorage::BlobT` and `CryptorT` destructors remain parked: empty virtual destructor candidates are 11 bytes against three-byte originals and emit deleting destructors that also mismatch (43 vs 37 bytes).
+- `btkStrBuf::EndModify` remains parked after its empty virtual method declaration left the original three-byte export unresolved.
 - `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
+- `btkXArrayImpl::_FreeAllElems` remains parked: the empty virtual method body was not emitted from the minimal class declaration, leaving the original export unresolved at link time.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
