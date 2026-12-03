@@ -227,6 +227,10 @@ public partial class MonteCarlo
         return false;
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad loads m_G before storing m_nomvals into a local and passes that local to Apply, so the call target stays on the stack across the store; Roslyn loads the local first, and the Function temp adds two instructions.")]
+    public MatVal Sample_() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private double sample(int vidx)
     {
         if (m_udist)

@@ -11,6 +11,4 @@ namespace Quire.DOE;
 [global::Quire.Mirror.MirrorOf("DOE.FractFact, efisixsigma_")]
 public partial class FractFact : global::Quire.DOE.DoeBase
 {
-    [global::Quire.Mirror.MirrorStub]
-    public FractFact(string gens, bool keepOldOrder) { }
 }

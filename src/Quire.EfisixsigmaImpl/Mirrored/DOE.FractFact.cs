@@ -57,6 +57,10 @@ public partial class FractFact
 
     public int nruns => m_nruns;
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Entry counts and branches match, but Mathcad's loop index lands in local slot 3 and the element in slot 5 with an int at slot 1, while Roslyn's slot reuse for the earlier loop indices puts the index in slot 5; no source form tried gave the slot order.")]
+    public FractFact(string gens, bool keepOldOrder) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public FractFact(int nfacts, int q, bool keepOldOrder)
     {
         if (nfacts > 26)

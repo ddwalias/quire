@@ -11,6 +11,10 @@ namespace Quire.Efi;
 
 public partial struct Sixsigma
 {
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the unsigned nfacts value on the evaluation stack across the IsDimOf check and the q computation, and keeps one MatVal local for both out-variable calls; C# cannot express the stack-held value, so Roslyn stores it in a local and the local slots differ.")]
+    private static MatVal fractfact_(object arg1, object arg2, bool keepOldOrder) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public static MatVal verifyGeneralDMatrixFormat(object arg1)
     {
         MatVal matVal = new MatVal(Utl.as_matrix(arg1, 1u));

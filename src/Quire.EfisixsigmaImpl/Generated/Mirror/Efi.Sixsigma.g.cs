@@ -15,6 +15,4 @@ public partial struct Sixsigma
 
     [global::Quire.Mirror.MirrorOf("Efi.Sixsigma+polyfit_del, efisixsigma_")]
     public delegate global::Quire.Mcd.NumVal polyfit_del(object arg);
-    [global::Quire.Mirror.MirrorStub]
-    private static global::Quire.Mcd.MatVal fractfact_(object arg1, object arg2, bool keepOldOrder) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

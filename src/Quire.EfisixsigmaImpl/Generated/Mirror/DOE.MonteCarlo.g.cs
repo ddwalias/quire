@@ -11,6 +11,4 @@ namespace Quire.DOE;
 [global::Quire.Mirror.MirrorOf("DOE.MonteCarlo, efisixsigma_")]
 public partial class MonteCarlo
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Mcd.MatVal Sample_() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
