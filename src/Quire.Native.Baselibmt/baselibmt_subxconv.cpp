@@ -1333,8 +1333,11 @@ private:
 
 struct TreeNodeT {
     bool IsEmpty() const;
+    void Retain();
 private:
-    char reserved[72];
+    char reserved[16];
+    int references;
+    char reserved1[52];
     int size;
 };
 template<class T> struct ArrDtorNone {};
@@ -1529,6 +1532,7 @@ template<class T>
 class dsArrayIter {
 public:
     virtual void SetAtFirst();
+    virtual void MoveToNext();
 private:
     int state;
 };
@@ -2306,7 +2310,10 @@ void httpRequestHeader::Clear() { value = 0; }
 void httpResponseHeader::Clear() { value = 0; }
 template<class T>
 void dsArrayIter<T>::SetAtFirst() { state = 0; }
+template<class T>
+void dsArrayIter<T>::MoveToNext() { ++state; }
 template class dsArrayIter<trap>;
+void TreeNodeT::Retain() { ++references; }
 long btkRegistryMSNode::GetMSWindowsError() const { return windowsError; }
 unsigned long btkProcess::GetId() const { return id; }
 bool btkDummyLogSubStream::OnClose() { return true; }

@@ -1,4 +1,6 @@
 EXPORTS
+    ?MoveToNext@?$dsArrayIter@Utrap@@@@UEAAXXZ @4746
+    ?Retain@TreeNodeT@@QEAAXXZ @5358
     ?GetSize@btkCBuf@@QEBAHXZ @4248
     ?GetSize@btkWBuf@@QEBAHXZ @4254
     ?GetSize@btkString@@QEBA_KXZ @4252
