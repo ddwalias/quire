@@ -6,6 +6,31 @@
 #pragma warning(disable: 4701)
 
 namespace Efi {
+    __declspec(noinline) int __cdecl nonint(double value)
+    {
+        if (value > 2147483647.0)
+        {
+            return 2;
+        }
+
+        if (value < -2147483648.0)
+        {
+            return 3;
+        }
+
+        if (static_cast<int>(System::Math::Floor(System::Math::Abs(value))) == 0 && value != 0.0)
+        {
+            return 1;
+        }
+
+        if (System::Math::Abs(value - System::Math::Floor(value + 0.1)) > 1E-10)
+        {
+            return 1;
+        }
+
+        return 0;
+    }
+
     __declspec(noinline) void Throw(System::String^ message, unsigned __int64 code);
 }
 
