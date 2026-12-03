@@ -2309,6 +2309,9 @@ template std::_Container_proxy* std::exchange<std::_Container_proxy*, std::nullp
 template std::_Facet_base* std::exchange<std::_Facet_base*, std::nullptr_t>(std::_Facet_base*&, std::nullptr_t&&) noexcept;
 template char* const& std::max<char*>(char* const&, char* const&);
 template std::size_t const& std::max<std::size_t>(std::size_t const&, std::size_t const&);
+template void std::_Construct_in_place<std::_Container_proxy, std::_Container_base12*>(std::_Container_proxy&, std::_Container_base12*&&);
+template std::_Container_proxy* std::_Unfancy<std::_Container_proxy>(std::_Container_proxy*);
+template btkImplLogger** std::_Unfancy_maybe_null<btkImplLogger*>(btkImplLogger**);
 template auto std::_Idl_distance<btkFSPath**, btkFSPath**>(btkFSPath** const&, btkFSPath** const&);
 template std::tuple<> std::forward_as_tuple<>();
 template std::tuple<std::string&&> std::forward_as_tuple<std::string>(std::string&&);

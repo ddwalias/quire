@@ -1,4 +1,7 @@
 EXPORTS
+    ??$_Construct_in_place@U_Container_proxy@std@@PEAU_Container_base12@2@@std@@YAXAEAU_Container_proxy@0@$$QEAPEAU_Container_base12@0@@Z @90
+    ??$_Unfancy@U_Container_proxy@std@@@std@@YAPEAU_Container_proxy@0@PEAU10@@Z @142
+    ??$_Unfancy_maybe_null@PEAVbtkImplLogger@@@std@@YAPEAPEAVbtkImplLogger@@PEAPEAV1@@Z @144
     ?GetSize@?$dsXArray@Utrap@@@@UEBAIXZ @4242
     ?eof@?$_Narrow_char_traits@DH@std@@SAHXZ @6507
     ?size@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@std@@QEBA_KXZ @6770
