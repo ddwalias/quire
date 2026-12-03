@@ -3,6 +3,9 @@ namespace Quire.Native.EfidiffeqImpl;
 internal partial class PdeDims
 {
     [global::Quire.Mirror.MirrorStub]
+    private global::Quire.Mcd.Dim get_dim(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
     public global::Quire.Mcd.Dim GetXDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public global::Quire.Mcd.Dim GetTDim() => throw global::Quire.Mirror.MirrorStub.NotImplemented();

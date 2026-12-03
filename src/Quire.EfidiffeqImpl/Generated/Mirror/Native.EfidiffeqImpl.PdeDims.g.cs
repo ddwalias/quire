@@ -28,8 +28,6 @@ internal partial class PdeDims
     [global::Quire.Mirror.MirrorStub]
     private global::Quire.Mcd.MatVal m_boundary_cond;
     [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Mcd.Dim get_dim(object x) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private global::Quire.Mcd.MatDim get_matdim(object m) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private int to_int(object x) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

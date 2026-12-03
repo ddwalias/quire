@@ -69,6 +69,19 @@ namespace Quire::Native::EfidiffeqImpl
     [Quire::Mirror::MirrorOfAttribute("PdeDims, efidiffeq_")]
     ref class PdeDims
     {
+    private:
+        Quire::Mcd::Dim^ get_dim(System::Object^ value)
+        {
+            Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value);
+            if (number == nullptr)
+            {
+                ::Efi::Throw("must be real", 0);
+            }
+
+            System::GC::KeepAlive(this);
+            return number->m_dim;
+        }
+
     public:
         Quire::Mcd::Dim^ m_xdim;
         Quire::Mcd::Dim^ m_tdim;
