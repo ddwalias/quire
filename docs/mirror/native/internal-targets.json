@@ -5,6 +5,15 @@
       "__real@412e848000000000": {
         "rva": "0x1020a0",
         "size": 8
+      },
+      "baselibmt_ao_cas_waiter": {
+        "rva": "0x206f0"
+      },
+      "baselibmt_ao_cas_event": {
+        "rva": "0x206f0"
+      },
+      "baselibmt_ao_swap_waiter": {
+        "rva": "0x20700"
       }
     }
   },

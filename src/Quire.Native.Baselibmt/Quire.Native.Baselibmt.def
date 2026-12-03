@@ -69,6 +69,9 @@ EXPORTS
     ?ReAlloc@btkSysAllocatorBase@@SAPEAXPEAX_K@Z @5167
     ?Lock@thrMutexNative@@QEAAXXZ @4632
     ?Unlock@thrMutexNative@@QEAAXXZ @5947
+    ??$btkAoCasPtr@U_ThrDoOnceWaiter@@@@YAPEAU_ThrDoOnceWaiter@@PEAPEAU0@PEBU0@PEAU0@@Z=baselibmt_ao_cas_waiter @178
+    ??$btkAoCasPtr@VbtkThrEvent@@@@YAPEAVbtkThrEvent@@PEAPEAV0@PEBV0@PEAV0@@Z=baselibmt_ao_cas_event @179
+    ??$btkAoSwapPtr@U_ThrDoOnceWaiter@@@@YAPEAU_ThrDoOnceWaiter@@PEAPEAU0@PEAU0@@Z=baselibmt_ao_swap_waiter @180
     ?Error_GetLast@@YAKXZ @3629
     ?Event_Free@@YAXPEAX@Z @3634
     ?Event_Reset@@YAXPEAX@Z @3636

@@ -287,6 +287,7 @@ Batch 152, landed as `8b65c56f2`: six allocator `operator new` forwarders, `btkD
 Batch 153, landed as `7f689f38f`: 30 narrow file, directory, and registry API forwarding exports (30 exports). The native gate checked 866 functions with no failures or unverified targets.
 Batch 154, landed as `77bbb12a3`: the `AllocChars<char>` and wide `Strcspn` forwarders plus four byte-order conversion exports (6 exports). The native gate checked 872 functions with no failures or unverified targets.
 Batch 155, landed as `8615814eb`: `btkSysAllocatorBase::ReAlloc` and native mutex `Lock`/`Unlock` (3 exports). The native gate checked 875 functions with no failures or unverified targets.
+Batch 156 prepared: MASM import thunks for the two `btkAoCasPtr` specializations and `btkAoSwapPtr` (3 exports). The native gate checked 878 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -309,7 +310,6 @@ Batch 155, landed as `8615814eb`: `btkSysAllocatorBase::ReAlloc` and native mute
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
 - Six btk lock/event allocator `operator delete` wrappers remain parked: their bodies compile to 16 bytes against seven-byte import jumps. `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
 - `thrMutexNative`'s destructor remains parked: it compiles to 16 bytes against Mathcad's seven-byte `DeleteCriticalSection` import jump.
-- The three `btkAoCasPtr`/`btkAoSwapPtr` template wrappers remain parked: a DLL import alias changes the recorded import name, and a direct imported function-pointer call compiles to ten bytes against the seven-byte jump.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
 - `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.
 - `std::_Uninitialized_copy_unchecked` for path pointers remains parked: its candidate calls `memcpy`, while Mathcad calls the `memmove` import thunk.
