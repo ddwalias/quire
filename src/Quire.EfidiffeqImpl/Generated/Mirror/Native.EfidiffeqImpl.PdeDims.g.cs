@@ -32,8 +32,6 @@ internal partial class PdeDims
     [global::Quire.Mirror.MirrorStub]
     public PdeDims(object left, object right, object start_time, object end_time, global::Quire.Mpl.Run.Function pinit_func, object oinit_vec, int num_pde, object boundary_cond) { }
     [global::Quire.Mirror.MirrorStub]
-    public void CheckReturn(global::Quire.Mcd.MatVal m) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public void CheckDirichlet(global::Quire.Mcd.MatVal m, int col) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public void CheckNeumann(global::Quire.Mcd.MatVal m, int col) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

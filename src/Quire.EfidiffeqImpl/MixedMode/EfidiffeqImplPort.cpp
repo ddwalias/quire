@@ -126,6 +126,27 @@ namespace Quire::Native::EfidiffeqImpl
         Quire::Mcd::MatDim^ GetUXDim() { return m_uxdim; }
         Quire::Mcd::MatDim^ GetUXXDim() { return m_uxxdim; }
         Quire::Mcd::MatDim^ GetVDim() { return m_vdim; }
+
+        void CheckReturn(Quire::Mcd::MatVal^ matrix)
+        {
+            Quire::Mcd::NumVal^ unit = gcnew Quire::Mcd::NumVal(1.0);
+            unit->m_dim = m_tdim;
+            Quire::Mcd::MatDim^ dimensions = get_matdim(Quire::Efi::Matrix::mult(matrix, unit));
+            int row = 0;
+            if (0 < m_num_pde)
+            {
+                do
+                {
+                    Quire::Mcd::Dim^ expected = m_udim->dim(row, 0);
+                    Quire::Mcd::Dim^ actual = dimensions->dim(row, 0);
+                    Quire::Mcd::Dim::Eq(actual, expected, static_cast<unsigned int>(-1));
+                    row++;
+                }
+                while (row < m_num_pde);
+            }
+
+            System::GC::KeepAlive(this);
+        }
     };
 }
 
