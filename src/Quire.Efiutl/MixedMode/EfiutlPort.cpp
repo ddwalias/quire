@@ -905,5 +905,23 @@ namespace Quire::Native::Efiutl
             return pinned;
         }
 
+        void free_handles()
+        {
+            int count = m_handles != nullptr ? m_handles->Length : 0;
+            int index = 0;
+            if (0 < count)
+            {
+                do
+                {
+                    m_handles[index].m_handle.Target = nullptr;
+                    m_handles[index].m_handle.Free();
+                    index++;
+                }
+                while (index < count);
+            }
+
+            m_handles = nullptr;
+        }
+
     };
 }

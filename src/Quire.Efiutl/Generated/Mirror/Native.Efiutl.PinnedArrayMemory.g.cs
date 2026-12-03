@@ -22,8 +22,6 @@ internal partial class PinnedArrayMemory
     [global::Quire.Mirror.MirrorStub]
     public unsafe void* alloc(ulong sz) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public void free_handles() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public unsafe double[] lookup(double* addr) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("PinnedArrayMemory+handle, efiutl")]
