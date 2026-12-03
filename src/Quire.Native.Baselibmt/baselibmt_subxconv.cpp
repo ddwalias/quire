@@ -356,8 +356,11 @@ struct btkStdAllocatorBase {};
 struct btkStrAllocatorBase {};
 struct btkSysAllocatorBase {};
 template<class T> struct FreeByCxxArrDelete {};
+template<class T> struct FreeByCxxDelete {};
+template<class T> struct FreeByRCRelease {};
 template<class T> struct FreeZStringArray {};
 struct _SECURITY_DESCRIPTOR;
+struct LogStackAnchorT;
 
 template<class Closer, class Handle>
 class btkAutoHandle {
@@ -374,6 +377,11 @@ class btkAutoPtr {
 public:
     btkAutoPtr() : value(nullptr) {}
     explicit btkAutoPtr(T* pointer) : value(pointer) {}
+    btkAutoPtr(btkAutoPtr&& other) {
+        T* pointer = other.value;
+        other.value = nullptr;
+        value = pointer;
+    }
     operator T*() const;
 private:
     T* value;
@@ -1598,6 +1606,10 @@ template class btkAutoPtr<void, btkSysAllocatorBase>;
 template class btkAutoPtr<wchar_t, FreeByCxxArrDelete<wchar_t>>;
 template class btkAutoPtr<wchar_t, btkStdAllocatorBase>;
 template class btkAutoPtr<wchar_t, btkStrAllocatorBase>;
+template btkAutoPtr<LogStackAnchorT, FreeByCxxDelete<LogStackAnchorT>>::btkAutoPtr(LogStackAnchorT*);
+template btkAutoPtr<btkLogger, FreeByRCRelease<btkLogger>>::btkAutoPtr();
+template btkAutoPtr<btkLogger, FreeByRCRelease<btkLogger>>::btkAutoPtr(btkLogger*);
+template btkAutoPtr<char, btkStrAllocatorBase>::btkAutoPtr(btkAutoPtr<char, btkStrAllocatorBase>&&);
 
 template<class T, class ArrayImpl, class IterImpl>
 T* btkXArrayBase<T, ArrayImpl, IterImpl>::GetDataPtr() const { return data; }

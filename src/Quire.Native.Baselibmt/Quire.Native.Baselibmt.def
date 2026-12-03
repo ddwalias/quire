@@ -525,3 +525,7 @@ EXPORTS
     ??0?$btkAutoPtr@_WU?$FreeByCxxArrDelete@_W@@@@QEAA@XZ @327
     ??0?$btkAutoPtr@_WUbtkStdAllocatorBase@@@@QEAA@XZ @328
     ??0?$btkAutoPtr@_WUbtkStrAllocatorBase@@@@QEAA@XZ @329
+    ??0?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEAA@$$QEAV0@@Z @313
+    ??0?$btkAutoPtr@ULogStackAnchorT@@U?$FreeByCxxDelete@ULogStackAnchorT@@@@@@QEAA@PEAULogStackAnchorT@@@Z @321
+    ??0?$btkAutoPtr@VbtkLogger@@U?$FreeByRCRelease@VbtkLogger@@@@@@QEAA@PEAVbtkLogger@@@Z @323
+    ??0?$btkAutoPtr@VbtkLogger@@U?$FreeByRCRelease@VbtkLogger@@@@@@QEAA@XZ @324
