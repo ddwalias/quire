@@ -11,6 +11,4 @@ namespace Quire.EquationEditor.Tree;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.RootMathNode, Ptc.EquationEditor")]
 public partial class RootMathNode : global::Quire.EquationEditor.Tree.MathNode, global::Quire.EquationEditor.Tree.IRootMathNode
 {
-    [global::Quire.Mirror.MirrorStub]
-    public RootMathNode() : this(default(global::Quire.EquationEditor.Tree.MathNode)) { }
 }

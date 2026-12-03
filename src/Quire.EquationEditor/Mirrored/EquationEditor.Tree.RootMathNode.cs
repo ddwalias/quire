@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using Quire.Native.PtcEquationEditor;
 
 namespace Quire.EquationEditor.Tree;
 
@@ -20,6 +21,11 @@ public partial class RootMathNode
 
     public RootMathNode(MathNode child)
         : base(k, new MathNode[] { child })
+    {
+    }
+
+    public RootMathNode()
+        : this(r.a_.c())
     {
     }
 

@@ -32,9 +32,14 @@ Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.Create
 
 - `SExpressionToMathNodeTransform.b(ParsedSExpression)` (identifier build via `ParsedSExpressionToInlineTransform`);
   a named transform local gives the `callvirt` that Mathcad emits.
+- `RootMathNode()` parameterless constructor: `this(r.a_.c())` (Mathcad loads the static `r.a` and calls `r::c()`).
 - `MathNodeToStringTransformer` locals renamed to descriptive names (style lint); IL unchanged.
 
 ## Parked (re-verified in scratch builds, not in the repo)
+
+- Closure methods named `a` inside a closure class `a` (`TransformMathNodeToComboBoxValues+a.a`, `IdentifierNodeInfo+a.a`):
+  C# rejects the name (CS0542). `MirrorName` is field-only (`src/Quire.Mirror/MirrorAttributes.cs`), so the ldftn
+  name cannot be mapped to `a`. Blocked by tooling, not by the code shape.
 
 - `IdentifierNodeInfo.set_IdLabel`: Mathcad's undo delegate is the closure method `IdentifierNodeInfo/a::a()`, and
   the redo is `a::b()`. Quire's closure class is `a` (type-map pins `IdentifierNodeInfo+a`), and C# rejects a method
