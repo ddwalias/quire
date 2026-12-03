@@ -310,7 +310,9 @@ public partial class Gallery
         base.OnPopupOpened(e);
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad does not reuse the using local's slot for the foreach enumerator disposable")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's pattern-local slots (category and renderSize) differ from Roslyn's declaration order; bottom-tested loop matches, pattern and as forms tried")]
     private void GeneratePopupGalleryItems(Panel p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual Label CreateCategoryLabel(string cat)

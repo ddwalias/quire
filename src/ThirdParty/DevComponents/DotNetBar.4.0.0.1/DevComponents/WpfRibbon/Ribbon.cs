@@ -1116,8 +1116,9 @@ public partial class Ribbon
         return true;
     }
 
+    [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad has one instruction fewer in the early-return paths; source form not found")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad has one instruction fewer on the early-return paths (bgt.s at #19); no source form reproduced it, while-loop and early-return nestings tried")]
     private int GetRibbonTabIndex(int start, int direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static void WindowBorderThicknessChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -1346,8 +1347,9 @@ public partial class Ribbon
         base.OnPreviewMouseRightButtonUp(e);
     }
 
+    [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Roslyn normalizes the !AutoExpand conditional to AutoExpand ? a : b; Mathcad keeps the negated brtrue layout")]
+    [global::Quire.Mirror.MirrorBlocked("Roslyn normalizes the !AutoExpand conditional and emits one fewer conditional branch than Mathcad (23 vs 24); both if and ternary forms tried")]
     private void SetupCustomizeContextMenu(ContextMenu cm, FrameworkElement elem) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public bool IsElementOnQat(FrameworkElement elem)
@@ -1451,9 +1453,39 @@ public partial class Ribbon
         OnAfterCustomizeQatDialog(e);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad emits ?? throw without the pop Roslyn adds")]
-    private string GetQatLayoutDescription() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string GetQatLayoutDescription()
+    {
+        ItemsControl obj = QuickAccessToolbar as ItemsControl;
+        if (obj == null)
+        {
+            throw new InvalidOperationException("Ribbon.QuickAccessToolbar property must be set to an ItemsControl so layout can be saved.");
+        }
+        StringBuilder stringBuilder = new StringBuilder();
+        if (IsQuickAccessToolbarBelow)
+        {
+            stringBuilder.Append("1");
+        }
+        else
+        {
+            stringBuilder.Append("0");
+        }
+        foreach (object item in (IEnumerable)obj.Items)
+        {
+            FrameworkElement frameworkElement = item as FrameworkElement;
+            if (frameworkElement.Name == "SysQatButton_")
+            {
+                throw new InvalidOperationException("RibbonBar control was added to Quick Access Toolbar but it did not have unique name set.");
+            }
+            if (frameworkElement.Name != "" && frameworkElement.Name != null)
+            {
+                stringBuilder.Append("," + frameworkElement.Name);
+                continue;
+            }
+            throw new InvalidOperationException("Cannot serialize layout for element of type " + item.GetType().ToString() + " becouse Name is not assigned");
+        }
+        return stringBuilder.ToString();
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad has one fewer local slot before the out-var parentTab; cause not found")]
@@ -1505,8 +1537,9 @@ public partial class Ribbon
         return null;
     }
 
+    [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad stores and reloads the ItemCopy local where Roslyn emits dup")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores and reloads the ItemCopy local (stloc then ldloc) where Roslyn emits dup; the explicit local form is already used")]
     public object CreateQatItemCopy(object element) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void AddToQat(object element)
@@ -1952,8 +1985,9 @@ public partial class Ribbon
         MergeDictionary(rd);
     }
 
+    [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad has one more instruction in the Resources conditional; source form not found")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad reads Application.Current.Resources with a different call and branch layout than Roslyn; direct, local and null-initialized forms tried")]
     private void MergeDictionary(ResourceDictionary rd) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public static void SetColorScheme(eRibbonVisualStyle colorTable)
@@ -1993,8 +2027,9 @@ public partial class Ribbon
         resourceDictionary.MergedDictionaries.Add(rd);
     }
 
+    [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the dead null initializer of an unused local")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the dead null initializer of an unused local; Roslyn drops unused stores, as for RibbonBackgroundChrome.GetSystemCaptionHeight")]
     private static ResourceDictionary GetColorTable(eRibbonVisualStyle colorTable) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static ResourceDictionary CreateColorScheme(ResourceDictionary rd, Color baseColor)
@@ -2164,8 +2199,9 @@ public partial class Ribbon
         m_PopupHandler.ClosePopupOnMouseEvent(e);
     }
 
+    [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad has one more instruction than any nesting of the early returns; source form not found")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's first conditional branch on the OriginalSource cast has the opposite sense to Roslyn's; direct as-cast and local forms tried")]
     private void InternalPreviewMouseButtonDown(MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void PopupHandlerInternalMenuModeChanged(object sender, EventArgs e)

@@ -337,7 +337,9 @@ public partial class RibbonBackgroundChrome
         base.OnMouseLeftButtonUp(e);
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad's local slot order (Point/Rect/double locals before the PointToScreen and Screen locals) is not reproducible from C# source")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's Rect, Point and Screen locals occupy different slots (first stloc at 11); Roslyn allocates in declaration order")]
     private bool StartWindowDragMove(bool handlingMouseDownEvent) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override void OnMouseRightButtonUp(MouseButtonEventArgs e)
@@ -659,6 +661,8 @@ public partial class RibbonBackgroundChrome
         HorizontalWindowBorderThickness = new Thickness(t.Left, 0.0, t.Right, 0.0);
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps an unused System.Drawing.Size local (initlocals, maxstack 2) that Roslyn drops")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps an unused System.Drawing.Size local (maxstack 2, initlocals); Roslyn drops unused locals even with an initializer")]
     private int GetSystemCaptionHeight() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

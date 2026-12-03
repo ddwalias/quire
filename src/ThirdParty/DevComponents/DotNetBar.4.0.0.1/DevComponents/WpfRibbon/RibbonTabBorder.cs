@@ -223,7 +223,9 @@ public partial class RibbonTabBorder
         return m_SeparatorPen;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad initializes the Size local with newobj+stloc where Roslyn emits an in-place ctor call")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad initializes the Size local with newobj plus stloc; Roslyn emits an in-place ctor call")]
     protected override Size MeasureOverride(Size constraint) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private Rect GetInnerRect(Rect r)

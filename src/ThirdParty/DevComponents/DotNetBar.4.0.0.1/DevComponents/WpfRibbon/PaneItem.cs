@@ -124,7 +124,9 @@ public partial class PaneItem
         PaneExpandedProperty = DependencyProperty.Register("PaneExpanded", typeof(bool), typeof(PaneItem), new FrameworkPropertyMetadata(true, PaneExpandedChanged));
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad initializes the Rect local with newobj+stloc where Roslyn emits an in-place ctor call")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad initializes the Rect local with newobj plus stloc; Roslyn emits an in-place ctor call for every local assignment form tried")]
     protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static void OnIsSelectedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -166,7 +168,9 @@ public partial class PaneItem
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the dead null store of the try-local and no nop; Roslyn emits the opposite")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the dead image=null store and a different try-local layout; Roslyn drops the store and reorders slots")]
     private Image LoadImage(string imageSource) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override void OnContentChanged(object oldContent, object newContent)
