@@ -169,7 +169,9 @@ Batch 80, landed as `2688b56d0`: `std::_Construct_in_place` and `std::_Destroy_i
 
 Batch 81, landed as `c7901e92a`: default and value constructors for the instantiated `btkAutoHandle` and `btkAutoPtr` types (19 exports). The native gate checked 523 functions with no failures or unverified targets.
 
-Batch 82 prepared: the `btkAutoPtr` move constructor and pointer constructors for `LogStackAnchorT` and `btkLogger` specializations (4 exports). The native gate checked 527 functions with no failures or unverified targets; pending lane merge.
+Batch 82, landed as `cef3cf4ae`: the `btkAutoPtr` move constructor and pointer constructors for `LogStackAnchorT` and `btkLogger` specializations (4 exports). The native gate checked 527 functions with no failures or unverified targets.
+
+Batch 83 prepared: `btkAutoHandle` and `btkAutoPtr` value/release, assignment, comparison, dereference, address, and `std::move` helpers (42 exports). The native gate checked 569 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -181,4 +183,4 @@ Batch 82 prepared: the `btkAutoPtr` move constructor and pointer constructors fo
 - The `std::basic_istream<char>::sentry` and `std::basic_ostream<char>::sentry` bool conversions are omitted after checking their 5-byte original bodies. Explicit member instantiation leaves both symbols unresolved; explicit class instantiation emits extra constructors and destructors with mismatched extents (86 vs 79 bytes, 148 vs 123 bytes, and 43 vs 36 bytes).
 - `std::_Deque_val<std::_Deque_simple_types<btkFSPath>>::_Map_distance` is omitted after checking its 5-byte original body; MSVC 14.51's deque instantiation emits a different owning class symbol, leaving the original export unresolved.
 - `std::addressof<const std::codecvt<char, char, std::_Mbstatet>>` remains parked: including `<locale>` to materialize it also instantiates two `time_get` overloads whose 316-byte candidates differ from their 182-byte originals. It is omitted until those dependent overloads can be modeled exactly.
-- `BtkSubXConv::MapRC` and the other 7,097 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- `BtkSubXConv::MapRC` and the other 7,055 exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.

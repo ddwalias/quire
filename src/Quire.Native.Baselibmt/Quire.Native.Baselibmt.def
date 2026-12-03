@@ -529,3 +529,45 @@ EXPORTS
     ??0?$btkAutoPtr@ULogStackAnchorT@@U?$FreeByCxxDelete@ULogStackAnchorT@@@@@@QEAA@PEAULogStackAnchorT@@@Z @321
     ??0?$btkAutoPtr@VbtkLogger@@U?$FreeByRCRelease@VbtkLogger@@@@@@QEAA@PEAVbtkLogger@@@Z @323
     ??0?$btkAutoPtr@VbtkLogger@@U?$FreeByRCRelease@VbtkLogger@@@@@@QEAA@XZ @324
+    ??$move@AEAV?$btkAutoPtr@DUbtkStrAllocatorBase@@@@@std@@YA$$QEAV?$btkAutoPtr@DUbtkStrAllocatorBase@@@@AEAV1@@Z @240
+    ??8?$btkAutoHandle@UDefaultHandleCloser@@PEAX@@QEBA_NPEAX@Z @2006
+    ??I?$btkAutoHandle@UDefaultHandleCloser@@PEAX@@QEAAPEAPEAXXZ @2229
+    ??I?$btkAutoHandle@UPsHandleCloser@@PEAX@@QEAAPEAPEAXXZ @2230
+    ?Value@?$btkAutoHandle@UDefaultHandleCloser@@PEAX@@QEBAPEAXXZ @5995
+    ?Value@?$btkAutoPtr@DUbtkStdAllocatorBase@@@@QEBAPEADXZ @5996
+    ?Value@?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEBAPEADXZ @5997
+    ?Value@?$btkAutoPtr@_WUbtkStdAllocatorBase@@@@QEBAPEA_WXZ @5998
+    ?Release@?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEAAPEADXZ @5231
+    ?Release@?$btkAutoPtr@KUbtkStdAllocatorBase@@@@QEAAPEAKXZ @5232
+    ?Release@?$btkAutoPtr@PEADU?$FreeZStringArray@D@@@@QEAAPEAPEADXZ @5233
+    ?Release@?$btkAutoPtr@PEA_WU?$FreeZStringArray@_W@@@@QEAAPEAPEA_WXZ @5234
+    ?Release@?$btkAutoPtr@XUbtkSysAllocatorBase@@@@QEAAPEAXXZ @5235
+    ??8?$btkAutoPtr@DUbtkStdAllocatorBase@@@@QEBA_NPEBD@Z @2007
+    ??8?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEBA_NPEBD@Z @2008
+    ??8?$btkAutoPtr@_WU?$FreeByCxxArrDelete@_W@@@@QEBA_NPEB_W@Z @2009
+    ??8?$btkAutoPtr@_WUbtkStdAllocatorBase@@@@QEBA_NPEB_W@Z @2010
+    ??8?$btkAutoPtr@_WUbtkStrAllocatorBase@@@@QEBA_NPEB_W@Z @2011
+    ??9?$btkAutoPtr@DUbtkStdAllocatorBase@@@@QEAA_NPEAD@Z @2063
+    ??9?$btkAutoPtr@PEADU?$FreeZStringArray@D@@@@QEAA_NPEAPEAD@Z @2064
+    ??9?$btkAutoPtr@PEA_WU?$FreeZStringArray@_W@@@@QEAA_NPEAPEA_W@Z @2065
+    ??9?$btkAutoPtr@ULogStackAnchorT@@U?$FreeByCxxDelete@ULogStackAnchorT@@@@@@QEAA_NPEAULogStackAnchorT@@@Z @2066
+    ??9?$btkAutoPtr@_WUbtkStdAllocatorBase@@@@QEAA_NPEA_W@Z @2067
+    ??C?$btkAutoPtr@ULogStackAnchorT@@U?$FreeByCxxDelete@ULogStackAnchorT@@@@@@QEBAPEAULogStackAnchorT@@XZ @2206
+    ??C?$btkAutoPtr@VbtkLogger@@U?$FreeByRCRelease@VbtkLogger@@@@@@QEBAPEAVbtkLogger@@XZ @2207
+    ??D?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEBAAEADXZ @2208
+    ??I?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEAAPEAPEADXZ @2231
+    ??I?$btkAutoPtr@KUbtkStdAllocatorBase@@@@QEAAPEAPEAKXZ @2232
+    ??I?$btkAutoPtr@_WUbtkStrAllocatorBase@@@@QEAAPEAPEA_WXZ @2233
+    ??4?$btkAutoPtr@DU?$FreeByCxxArrDelete@D@@@@QEAAAEAV0@PEAD@Z @1803
+    ??4?$btkAutoPtr@DUbtkStdAllocatorBase@@@@QEAAAEAV0@PEAD@Z @1804
+    ??4?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEAAAEAV0@$$QEAV0@@Z @1805
+    ??4?$btkAutoPtr@DUbtkStrAllocatorBase@@@@QEAAAEAV0@PEAD@Z @1806
+    ??4?$btkAutoPtr@KUbtkStdAllocatorBase@@@@QEAAAEAV0@PEAK@Z @1807
+    ??4?$btkAutoPtr@PEADU?$FreeZStringArray@D@@@@QEAAAEAV0@PEAPEAD@Z @1808
+    ??4?$btkAutoPtr@PEA_WU?$FreeZStringArray@_W@@@@QEAAAEAV0@PEAPEA_W@Z @1809
+    ??4?$btkAutoPtr@U_SECURITY_DESCRIPTOR@@UbtkStdAllocatorBase@@@@QEAAAEAV0@PEAU_SECURITY_DESCRIPTOR@@@Z @1810
+    ??4?$btkAutoPtr@VbtkLogger@@U?$FreeByRCRelease@VbtkLogger@@@@@@QEAAAEAV0@PEAVbtkLogger@@@Z @1811
+    ??4?$btkAutoPtr@XUbtkSysAllocatorBase@@@@QEAAAEAV0@PEAX@Z @1812
+    ??4?$btkAutoPtr@_WU?$FreeByCxxArrDelete@_W@@@@QEAAAEAV0@PEA_W@Z @1813
+    ??4?$btkAutoPtr@_WUbtkStdAllocatorBase@@@@QEAAAEAV0@PEA_W@Z @1814
+    ??4?$btkAutoPtr@_WUbtkStrAllocatorBase@@@@QEAAAEAV0@PEA_W@Z @1815

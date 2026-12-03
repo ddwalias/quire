@@ -367,6 +367,9 @@ class btkAutoHandle {
 public:
     btkAutoHandle() : handle(reinterpret_cast<Handle>(-1)) {}
     explicit btkAutoHandle(Handle value) : handle(value) {}
+    Handle Value() const { return handle; }
+    Handle* operator&() { return &handle; }
+    bool operator==(Handle value) const { return handle == value; }
     operator Handle() const;
 private:
     Handle handle;
@@ -381,6 +384,33 @@ public:
         T* pointer = other.value;
         other.value = nullptr;
         value = pointer;
+    }
+    T* Value() const { return value; }
+    T* Release() {
+        T* pointer = value;
+        value = nullptr;
+        return pointer;
+    }
+    T** operator&() { return &value; }
+    typename std::add_lvalue_reference<T>::type operator*() const {
+        if constexpr (std::is_void_v<T>) {
+            return;
+        } else {
+            return *value;
+        }
+    }
+    T* operator->() const { return value; }
+    bool operator==(const T* pointer) const { return value == pointer; }
+    bool operator!=(T* pointer) { return value != pointer; }
+    btkAutoPtr& operator=(T* pointer) {
+        value = pointer;
+        return *this;
+    }
+    btkAutoPtr& operator=(btkAutoPtr&& other) {
+        T* pointer = other.value;
+        other.value = nullptr;
+        value = pointer;
+        return *this;
     }
     operator T*() const;
 private:
@@ -1606,9 +1636,8 @@ template class btkAutoPtr<void, btkSysAllocatorBase>;
 template class btkAutoPtr<wchar_t, FreeByCxxArrDelete<wchar_t>>;
 template class btkAutoPtr<wchar_t, btkStdAllocatorBase>;
 template class btkAutoPtr<wchar_t, btkStrAllocatorBase>;
-template btkAutoPtr<LogStackAnchorT, FreeByCxxDelete<LogStackAnchorT>>::btkAutoPtr(LogStackAnchorT*);
-template btkAutoPtr<btkLogger, FreeByRCRelease<btkLogger>>::btkAutoPtr();
-template btkAutoPtr<btkLogger, FreeByRCRelease<btkLogger>>::btkAutoPtr(btkLogger*);
+template class btkAutoPtr<LogStackAnchorT, FreeByCxxDelete<LogStackAnchorT>>;
+template class btkAutoPtr<btkLogger, FreeByRCRelease<btkLogger>>;
 template btkAutoPtr<char, btkStrAllocatorBase>::btkAutoPtr(btkAutoPtr<char, btkStrAllocatorBase>&&);
 
 template<class T, class ArrayImpl, class IterImpl>
@@ -2171,6 +2200,7 @@ template btkFSPath&& std::forward<btkFSPath>(btkFSPath&);
 template btkImplLogger*&& std::forward<btkImplLogger*>(btkImplLogger*&);
 template std::size_t std::_Get_size_of_n<true>(std::size_t);
 template std::size_t std::_Convert_size<std::size_t, std::size_t>(std::size_t) noexcept;
+template btkAutoPtr<char, btkStrAllocatorBase>&& std::move<btkAutoPtr<char, btkStrAllocatorBase>&>(btkAutoPtr<char, btkStrAllocatorBase>&) noexcept;
 template const BaselibStringTreeValue* std::addressof<const BaselibStringTreeValue>(const BaselibStringTreeValue&) noexcept;
 template BaselibStringTreeNode** std::addressof<BaselibStringTreeNode*>(BaselibStringTreeNode*&) noexcept;
 template BaselibStringTreePair* std::addressof<BaselibStringTreePair>(BaselibStringTreePair&) noexcept;
