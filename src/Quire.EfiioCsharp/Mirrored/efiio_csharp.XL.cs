@@ -506,8 +506,8 @@ public partial class XL
             string text = val.ToString();
             if (s_UseSharedStrings)
             {
-                string text2 = GetSharedStringId(text, context).ToString();
-                SetTypedXmlNodeValue(cellNode, "s", text2, context);
+                string sharedStringId = GetSharedStringId(text, context).ToString();
+                SetTypedXmlNodeValue(cellNode, "s", sharedStringId, context);
             }
             else
             {
@@ -518,7 +518,7 @@ public partial class XL
         {
             NumVal numVal = val as NumVal;
             double real;
-            string text3;
+            string numberText;
             if (numVal.IsReal != 0)
             {
                 real = numVal.Real;
@@ -532,15 +532,15 @@ public partial class XL
                 }
                 return;
             }
-            text3 = numVal.ToString();
+            numberText = numVal.ToString();
             if (s_UseSharedStrings)
             {
-                string text4 = GetSharedStringId(text3, context).ToString();
-                SetTypedXmlNodeValue(cellNode, "s", text4, context);
+                string numberStringId = GetSharedStringId(numberText, context).ToString();
+                SetTypedXmlNodeValue(cellNode, "s", numberStringId, context);
             }
             else
             {
-                SetTypedXmlNodeValue(cellNode, "inlineStr", text3, context);
+                SetTypedXmlNodeValue(cellNode, "inlineStr", numberText, context);
             }
         }
         else
