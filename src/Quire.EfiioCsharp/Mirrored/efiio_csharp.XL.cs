@@ -19,6 +19,10 @@ namespace Quire.efiio_csharp;
 
 public partial class XL
 {
+    public XL()
+    {
+    }
+
     public partial class DocumentContext
     {
         public XmlNamespaceManager nsManager;
@@ -414,6 +418,135 @@ public partial class XL
     public static void EstablishWorksheetContext(Descriptor desc, Package xlPackage, out XmlDocument sheetDoc, out DocumentContext context)
     {
         EstablishWorksheetContext(desc, xlPackage, out sheetDoc, out context, for_write: false);
+    }
+
+    public static void EstablishWorksheetContext(Descriptor desc, Package xlPackage, out XmlDocument sheetDoc, out DocumentContext context, bool for_write)
+    {
+        context = new DocumentContext(xlPackage);
+        foreach (PackageRelationship current in xlPackage.GetRelationshipsByType("http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"))
+        {
+            context.documentUri = PackUriHelper.ResolvePartUri(new Uri("/", UriKind.Relative), current.TargetUri);
+            context.documentPart = xlPackage.GetPart(context.documentUri);
+            break;
+        }
+        if (context.documentPart == null)
+        {
+            AppException.Raise("Missing documentPart.");
+        }
+        XmlDocument xmlDocument = new XmlDocument();
+        xmlDocument.Load(context.documentPart.GetStream());
+        context.nt = xmlDocument.NameTable;
+        context.nsManager = new XmlNamespaceManager(context.nt);
+        context.nsManager.AddNamespace("", "http://schemas.openxmlformats.org/spreadsheetml/2006/main");
+        context.nsManager.AddNamespace("w", "http://schemas.openxmlformats.org/spreadsheetml/2006/main");
+        context.nsManager.AddNamespace("s", "http://schemas.openxmlformats.org/spreadsheetml/2006/main");
+        XmlNode xmlNode = (desc.HasSheetIndex ? FindSheet(desc.SheetIndex, xmlDocument, context, for_write) : FindSheet(desc.SheetName, xmlDocument, context));
+        if (xmlNode == null)
+        {
+            AppException.Raise("Sheet does not exist.", 2u);
+        }
+        XmlAttribute xmlAttribute = xmlNode.Attributes["r:id"];
+        if (xmlAttribute == null)
+        {
+            AppException.Raise("SheetNode has no id.");
+        }
+        string value = xmlAttribute.Value;
+        PackageRelationship relationship = context.documentPart.GetRelationship(value);
+        Uri partUri = PackUriHelper.ResolvePartUri(context.documentUri, relationship.TargetUri);
+        context.sheetPart = xlPackage.GetPart(partUri);
+        sheetDoc = new XmlDocument();
+        context.sheetDoc = sheetDoc;
+        Stream stream = context.sheetPart.GetStream();
+        sheetDoc.Load(stream);
+        stream.Close();
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's row and cell scan sets the blank-row exit and its loop branches in a layout the idiomatic and goto forms both miss; the first differing call is the BlankRows read at call 16 against Mathcad's FirstChild.")]
+    public static XmlNode[,] GetWorksheetNodes(bool doPadding, XmlDocument sheetDoc, DocumentContext context, Descriptor desc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps a loop int at local slot 7 ahead of the method-scope string, and Roslyn allocates the string first, so slots 7 and 8 swap from the first store.")]
+    public static void SetWorksheetContents(MatVal V, XmlDocument sheetDoc, DocumentContext context, Descriptor targetDesc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("The return inside try/finally: Roslyn spills V to a temporary local before leave, while Mathcad leaves the value on the evaluation stack.")]
+    public static object writeExcelInIsolatedContext(string file, string descriptor, MatVal V, string cwd, bool create_directories, bool overwrite_files) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public static void updateStringTable(DocumentContext context)
+    {
+        if (s_UseSharedStrings)
+        {
+            if (context.stringPart == null)
+            {
+                AppException.Raise("Missing shared string table.");
+            }
+            context.stringTableNode.RemoveAll();
+            XmlAttribute xmlAttribute = context.stringDoc.CreateAttribute("unique");
+            int count = context.sharedStrings_IntToString.Count;
+            xmlAttribute.Value = count.ToString();
+            context.stringTableNode.Attributes.Append(xmlAttribute);
+            foreach (int key in context.sharedStrings_IntToString.Keys)
+            {
+                XmlElement xmlElement = context.stringDoc.CreateElement("si", "http://schemas.openxmlformats.org/spreadsheetml/2006/main");
+                context.stringTableNode.AppendChild(xmlElement);
+                XmlElement xmlElement2 = context.stringDoc.CreateElement("t", "http://schemas.openxmlformats.org/spreadsheetml/2006/main");
+                xmlElement.AppendChild(xmlElement2);
+                xmlElement2.InnerText = GetSharedString(key, context);
+            }
+            Stream stream = context.stringPart.GetStream(FileMode.Create, FileAccess.Write);
+            context.stringDoc.Save(stream);
+        }
+    }
+
+    public static void setXmlNodeValue(XmlNode cellNode, object val, DocumentContext context)
+    {
+        if (val is StrVal)
+        {
+            string text = val.ToString();
+            if (s_UseSharedStrings)
+            {
+                string text2 = GetSharedStringId(text, context).ToString();
+                SetTypedXmlNodeValue(cellNode, "s", text2, context);
+            }
+            else
+            {
+                SetTypedXmlNodeValue(cellNode, "inlineStr", text, context);
+            }
+        }
+        else if (val is NumVal)
+        {
+            NumVal numVal = val as NumVal;
+            double real;
+            string text3;
+            if (numVal.IsReal != 0)
+            {
+                real = numVal.Real;
+                if (double.IsNaN(real))
+                {
+                    SetTypedXmlNodeValue(cellNode, "", "", context);
+                }
+                else
+                {
+                    SetTypedXmlNodeValue(cellNode, "n", real.ToString("R", NumberFormatInfo.InvariantInfo), context);
+                }
+                return;
+            }
+            text3 = numVal.ToString();
+            if (s_UseSharedStrings)
+            {
+                string text4 = GetSharedStringId(text3, context).ToString();
+                SetTypedXmlNodeValue(cellNode, "s", text4, context);
+            }
+            else
+            {
+                SetTypedXmlNodeValue(cellNode, "inlineStr", text3, context);
+            }
+        }
+        else
+        {
+            AppException.Raise("Cell value must be string or dimensionless real.");
+        }
     }
 
     public static string cellNodeContent(XmlNode cellNode, ref DocumentContext context)
