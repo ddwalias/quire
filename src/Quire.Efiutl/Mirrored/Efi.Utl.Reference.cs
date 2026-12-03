@@ -2,6 +2,10 @@ namespace Quire.Efi;
 
 public partial struct Utl
 {
+    [global::Quire.Mirror.MirrorStub]
+    public static char as_wchar(object value, uint param, string message, predicate_wchar predicate) =>
+        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     // Preserve the reference assembly API for dependent projects; the Release mixed-mode target provides these bodies.
     [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.NumVal as_scalar(object value, uint param, string message,
