@@ -6,6 +6,30 @@
 #pragma warning(disable: 4701)
 
 namespace Efi {
+    struct array_val
+    {
+        __declspec(noinline) int anr() const;
+        __declspec(noinline) bool has_ptrs() const;
+        __declspec(noinline) bool isRealMatrix() const;
+    };
+
+    __declspec(noinline) int array_val::anr() const
+    {
+        return *reinterpret_cast<const int*>(this);
+    }
+
+    __declspec(noinline) bool array_val::has_ptrs() const
+    {
+        const char* bytes = reinterpret_cast<const char*>(this);
+        return *reinterpret_cast<const unsigned __int64*>(bytes + 32) != 0;
+    }
+
+    __declspec(noinline) bool array_val::isRealMatrix() const
+    {
+        const char* bytes = reinterpret_cast<const char*>(this);
+        return *reinterpret_cast<const unsigned __int64*>(bytes + 24) == 0;
+    }
+
     __declspec(noinline) int __cdecl nonint(double value)
     {
         if (value > 2147483647.0)
