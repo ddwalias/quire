@@ -194,6 +194,7 @@ class btkString {
 public:
     operator char const*() const;
     bool IsEmpty() const;
+    unsigned __int64 GetSize() const;
 private:
     char const* data;
 };
@@ -201,6 +202,7 @@ private:
 class btkWString {
 public:
     operator wchar_t const*() const;
+    unsigned __int64 GetSize() const;
 private:
     wchar_t const* data;
 };
@@ -209,6 +211,7 @@ class btkWZString {
 public:
     operator wchar_t const*() const;
     bool IsNull() const;
+    unsigned __int64 GetSize() const;
 private:
     wchar_t const* data;
 };
@@ -218,6 +221,7 @@ public:
     operator char const*() const;
     bool IsNull() const;
     bool IsEmpty() const;
+    unsigned __int64 GetSize() const;
 private:
     char const* data;
 };
@@ -932,6 +936,7 @@ private:
 class btkCBuf {
 public:
     char* GetData() const;
+    int GetSize() const;
 private:
     char* data;
 };
@@ -954,6 +959,7 @@ private:
 class btkWBuf {
 public:
     wchar_t* GetData() const;
+    int GetSize() const;
 private:
     wchar_t* data;
 };
@@ -1864,16 +1870,20 @@ btkThrEvent::operator void*() const { return handle; }
 
 btkString::operator char const*() const { return data; }
 bool btkString::IsEmpty() const { return *data == '\0'; }
+unsigned __int64 btkString::GetSize() const { return static_cast<unsigned __int64>(*reinterpret_cast<const int*>(data - 8) - 1); }
 bool btkCSBuf::IsEmpty() const { return *data == '\0'; }
 bool btkCSBuf::IsNull() const { return data == nullptr; }
 bool btkWSBuf::IsEmpty() const { return *data == L'\0'; }
 bool btkWSBuf::IsNull() const { return data == nullptr; }
 btkWString::operator wchar_t const*() const { return data; }
+unsigned __int64 btkWString::GetSize() const { return static_cast<__int64>(static_cast<int>((static_cast<unsigned __int64>(static_cast<__int64>(*reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8))) >> 1)) - 1); }
 btkWZString::operator wchar_t const*() const { return data; }
 bool btkWZString::IsNull() const { return data == nullptr; }
+unsigned __int64 btkWZString::GetSize() const { return static_cast<__int64>(static_cast<int>((static_cast<unsigned __int64>(static_cast<__int64>(*reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8))) >> 1)) - 1); }
 btkZString::operator char const*() const { return data; }
 bool btkZString::IsNull() const { return data == nullptr; }
 bool btkZString::IsEmpty() const { return *data == '\0'; }
+unsigned __int64 btkZString::GetSize() const { return static_cast<unsigned __int64>(*reinterpret_cast<const int*>(data - 8) - 1); }
 btkTime::operator __int64() const { return value; }
 
 template<class Closer, class Handle>
@@ -2357,6 +2367,7 @@ int btkDNSHeader::GetResponseCode() const { return reinterpret_cast<unsigned cha
 bool btkDNSHeader::IsQuery() const { return ((*reinterpret_cast<unsigned int const*>(this) >> 23) & 1) == 0; }
 void btkDNSHeader::SetQuery() { *reinterpret_cast<unsigned int*>(this) &= 0xff7fffff; }
 char* btkCBuf::GetData() const { return data; }
+int btkCBuf::GetSize() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8) - 1; }
 void* btkUBuf::GetData() const { return data; }
 bool btkUBuf::IsNull() const { return data == nullptr; }
 bool btkUBuf::IsAttached(const btkUBuf& other) const { return data == other.data; }
@@ -2366,6 +2377,7 @@ int btkUBuf::GetSize() const { return *reinterpret_cast<const int*>(reinterpret_
 int& btkUBuf::bufferSize() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 8); }
 int& btkUBuf::numRefs() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 0x18); }
 wchar_t* btkWBuf::GetData() const { return data; }
+int btkWBuf::GetSize() const { return static_cast<int>((static_cast<unsigned __int64>(static_cast<__int64>(*reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8))) >> 1) - 1); }
 int btkStreamBufferSize::GetBufferSize() { return size; }
 bool btkStreamBufferSize::SetBufferSize(int value) { size = value; return true; }
 int btkWStrFunc::MBSConv::GetSize() { return size; }

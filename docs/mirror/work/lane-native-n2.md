@@ -263,6 +263,7 @@ Batch 128, landed as `2b82f23e6`: `btkMBStrFunc::PrintfConv::GetResult` (1 expor
 Batch 129, landed as `2b7e4f5d8`: `btkMemMapping` copy constructor and `Event_GetWaitHandle` (2 exports). The native gate checked 750 functions with no failures or unverified targets.
 Batch 130, landed as `bc6880980`: `btkProperties` default and copy constructors with the original `novtable` layout (2 exports). The native gate checked 752 functions with no failures or unverified targets.
 Batch 131 exploration produced no exact exports; after reverting map indexed accessors, the native gate still checked 752 functions with no failures or unverified targets.
+Batch 132 prepared: size getters for `btkCBuf`, `btkWBuf`, `btkString`, `btkWString`, `btkWZString`, and `btkZString` (6 exports). The native gate checked 758 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

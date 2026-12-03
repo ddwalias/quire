@@ -1,4 +1,10 @@
 EXPORTS
+    ?GetSize@btkCBuf@@QEBAHXZ @4248
+    ?GetSize@btkWBuf@@QEBAHXZ @4254
+    ?GetSize@btkString@@QEBA_KXZ @4252
+    ?GetSize@btkWString@@QEBA_KXZ @4255
+    ?GetSize@btkWZString@@QEBA_KXZ @4256
+    ?GetSize@btkZString@@QEBA_KXZ @4258
     ??0btkProperties@@IEAA@XZ @961
     ??0btkProperties@@QEAA@AEBV0@@Z @962
     ??0btkMemMapping@@AEAA@AEBV0@@Z @902
