@@ -30,6 +30,36 @@ EXPORTS
     ?Free@btkDNSMessage@@SAXPEAU1@@Z @3792
     ?Free@btkStdAllocatorBase@@SAXPEAX@Z @3795
     ?Free@btkSysAllocatorBase@@SAXPEAX@Z @3798
+    uCopyFile @7514
+    uCopyFileEx @7515
+    uCreateDirectory @7517
+    uCreateDirectoryEx @7518
+    uCreateFile @7521
+    uDeleteFile @7532
+    uExpandEnvironmentStrings @7538
+    uFindFirstFile @7540
+    uFindNextFile @7541
+    uGetComputerName @7550
+    uGetCurrentDirectory @7551
+    uGetFileAttributes @7557
+    uGetFullPathName @7558
+    uGetTempFileName @7568
+    uMoveFile @7587
+    uMoveFileEx @7588
+    uRegConnectRegistry @7594
+    uRegCreateKeyEx @7595
+    uRegDeleteKey @7596
+    uRegDeleteValue @7597
+    uRegEnumKeyEx @7598
+    uRegEnumValue @7599
+    uRegOpenKey @7600
+    uRegOpenKeyEx @7601
+    uRegQueryValueEx @7603
+    uRegSetValueEx @7604
+    uRemoveDirectory @7610
+    uSetCurrentDirectory @7614
+    uSetFileAttributes @7615
+    uSetVolumeLabel @7617
     ?Error_GetLast@@YAKXZ @3629
     ?Event_Free@@YAXPEAX@Z @3634
     ?Event_Reset@@YAXPEAX@Z @3636

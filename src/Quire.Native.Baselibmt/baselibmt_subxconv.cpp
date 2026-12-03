@@ -1362,6 +1362,36 @@ extern "C" __declspec(dllimport) int btk_strupr(char*);
 extern "C" __declspec(dllimport) void* btkSysAlloc(std::size_t);
 extern "C" __declspec(dllimport) void btkSysFree(void*);
 extern "C" __declspec(dllimport) void btkFree(void*);
+extern "C" __declspec(dllimport) BOOL win32CopyFileA(LPCSTR, LPCSTR, BOOL);
+extern "C" __declspec(dllimport) BOOL win32CopyFileExA(LPCSTR, LPCSTR, LPPROGRESS_ROUTINE, LPVOID, LPBOOL, DWORD);
+extern "C" __declspec(dllimport) BOOL win32CreateDirectoryA(LPCSTR, LPSECURITY_ATTRIBUTES);
+extern "C" __declspec(dllimport) BOOL win32CreateDirectoryExA(LPCSTR, LPCSTR, LPSECURITY_ATTRIBUTES);
+extern "C" __declspec(dllimport) HANDLE win32CreateFileA(LPCSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);
+extern "C" __declspec(dllimport) BOOL win32DeleteFileA(LPCSTR);
+extern "C" __declspec(dllimport) DWORD win32ExpandEnvironmentStringsA(LPCSTR, LPSTR, DWORD);
+extern "C" __declspec(dllimport) HANDLE win32FindFirstFileA(LPCSTR, LPWIN32_FIND_DATAA);
+extern "C" __declspec(dllimport) BOOL win32FindNextFileA(HANDLE, LPWIN32_FIND_DATAA);
+extern "C" __declspec(dllimport) BOOL win32GetComputerNameA(LPSTR, LPDWORD);
+extern "C" __declspec(dllimport) DWORD win32GetCurrentDirectoryA(DWORD, LPSTR);
+extern "C" __declspec(dllimport) DWORD win32GetFileAttributesA(LPCSTR);
+extern "C" __declspec(dllimport) DWORD win32GetFullPathNameA(LPCSTR, DWORD, LPSTR, LPSTR*);
+extern "C" __declspec(dllimport) UINT win32GetTempFileNameA(LPCSTR, LPCSTR, UINT, LPSTR);
+extern "C" __declspec(dllimport) BOOL win32MoveFileA(LPCSTR, LPCSTR);
+extern "C" __declspec(dllimport) BOOL win32MoveFileExA(LPCSTR, LPCSTR, DWORD);
+extern "C" __declspec(dllimport) LSTATUS win32RegConnectRegistryA(LPCSTR, HKEY, PHKEY);
+extern "C" __declspec(dllimport) LSTATUS win32RegCreateKeyExA(HKEY, LPCSTR, DWORD, LPSTR, DWORD, REGSAM, const LPSECURITY_ATTRIBUTES, PHKEY, LPDWORD);
+extern "C" __declspec(dllimport) LSTATUS win32RegDeleteKeyA(HKEY, LPCSTR);
+extern "C" __declspec(dllimport) LSTATUS win32RegDeleteValueA(HKEY, LPCSTR);
+extern "C" __declspec(dllimport) LSTATUS win32RegEnumKeyExA(HKEY, DWORD, LPSTR, LPDWORD, LPDWORD, LPSTR, LPDWORD, PFILETIME);
+extern "C" __declspec(dllimport) LSTATUS win32RegEnumValueA(HKEY, DWORD, LPSTR, LPDWORD, LPDWORD, LPDWORD, LPBYTE, LPDWORD);
+extern "C" __declspec(dllimport) LSTATUS win32RegOpenKeyA(HKEY, LPCSTR, PHKEY);
+extern "C" __declspec(dllimport) LSTATUS win32RegOpenKeyExA(HKEY, LPCSTR, DWORD, REGSAM, PHKEY);
+extern "C" __declspec(dllimport) LSTATUS win32RegQueryValueExA(HKEY, LPCSTR, LPDWORD, LPDWORD, LPBYTE, LPDWORD);
+extern "C" __declspec(dllimport) LSTATUS win32RegSetValueExA(HKEY, LPCSTR, DWORD, DWORD, const BYTE*, DWORD);
+extern "C" __declspec(dllimport) BOOL win32RemoveDirectoryA(LPCSTR);
+extern "C" __declspec(dllimport) BOOL win32SetCurrentDirectoryA(LPCSTR);
+extern "C" __declspec(dllimport) BOOL win32SetFileAttributesA(LPCSTR, DWORD);
+extern "C" __declspec(dllimport) BOOL win32SetVolumeLabelA(LPCSTR, LPCSTR);
 
 class btkLogStream {
 public:
@@ -2209,6 +2239,36 @@ extern "C" void btkStringToLower(char* text) { btk_mbslwr(text); }
 extern "C" void btkStringToUpper(char* text) { btk_mbsupr(text); }
 extern "C" void btkWStringToLower(wchar_t* text) { _wcslwr(text); }
 extern "C" void btkWStringToUpper(wchar_t* text) { _wcsupr(text); }
+extern "C" BOOL uCopyFile(LPCSTR existing, LPCSTR destination, BOOL failIfExists) { return win32CopyFileA(existing, destination, failIfExists); }
+extern "C" BOOL uCopyFileEx(LPCSTR existing, LPCSTR destination, LPPROGRESS_ROUTINE progress, LPVOID data, LPBOOL cancel, DWORD flags) { return win32CopyFileExA(existing, destination, progress, data, cancel, flags); }
+extern "C" BOOL uCreateDirectory(LPCSTR path, LPSECURITY_ATTRIBUTES attributes) { return win32CreateDirectoryA(path, attributes); }
+extern "C" BOOL uCreateDirectoryEx(LPCSTR templatePath, LPCSTR path, LPSECURITY_ATTRIBUTES attributes) { return win32CreateDirectoryExA(templatePath, path, attributes); }
+extern "C" HANDLE uCreateFile(LPCSTR path, DWORD access, DWORD sharing, LPSECURITY_ATTRIBUTES attributes, DWORD creation, DWORD flags, HANDLE templateFile) { return win32CreateFileA(path, access, sharing, attributes, creation, flags, templateFile); }
+extern "C" BOOL uDeleteFile(LPCSTR path) { return win32DeleteFileA(path); }
+extern "C" DWORD uExpandEnvironmentStrings(LPCSTR source, LPSTR destination, DWORD size) { return win32ExpandEnvironmentStringsA(source, destination, size); }
+extern "C" HANDLE uFindFirstFile(LPCSTR pattern, LPWIN32_FIND_DATAA data) { return win32FindFirstFileA(pattern, data); }
+extern "C" BOOL uFindNextFile(HANDLE search, LPWIN32_FIND_DATAA data) { return win32FindNextFileA(search, data); }
+extern "C" BOOL uGetComputerName(LPSTR name, LPDWORD size) { return win32GetComputerNameA(name, size); }
+extern "C" DWORD uGetCurrentDirectory(DWORD size, LPSTR path) { return win32GetCurrentDirectoryA(size, path); }
+extern "C" DWORD uGetFileAttributes(LPCSTR path) { return win32GetFileAttributesA(path); }
+extern "C" DWORD uGetFullPathName(LPCSTR path, DWORD size, LPSTR output, LPSTR* filePart) { return win32GetFullPathNameA(path, size, output, filePart); }
+extern "C" UINT uGetTempFileName(LPCSTR path, LPCSTR prefix, UINT unique, LPSTR output) { return win32GetTempFileNameA(path, prefix, unique, output); }
+extern "C" BOOL uMoveFile(LPCSTR existing, LPCSTR destination) { return win32MoveFileA(existing, destination); }
+extern "C" BOOL uMoveFileEx(LPCSTR existing, LPCSTR destination, DWORD flags) { return win32MoveFileExA(existing, destination, flags); }
+extern "C" LSTATUS uRegConnectRegistry(LPCSTR machine, HKEY key, PHKEY result) { return win32RegConnectRegistryA(machine, key, result); }
+extern "C" LSTATUS uRegCreateKeyEx(HKEY key, LPCSTR subkey, DWORD reserved, LPSTR className, DWORD options, REGSAM access, const LPSECURITY_ATTRIBUTES attributes, PHKEY result, LPDWORD disposition) { return win32RegCreateKeyExA(key, subkey, reserved, className, options, access, attributes, result, disposition); }
+extern "C" LSTATUS uRegDeleteKey(HKEY key, LPCSTR subkey) { return win32RegDeleteKeyA(key, subkey); }
+extern "C" LSTATUS uRegDeleteValue(HKEY key, LPCSTR value) { return win32RegDeleteValueA(key, value); }
+extern "C" LSTATUS uRegEnumKeyEx(HKEY key, DWORD index, LPSTR name, LPDWORD nameSize, LPDWORD reserved, LPSTR className, LPDWORD classSize, PFILETIME modified) { return win32RegEnumKeyExA(key, index, name, nameSize, reserved, className, classSize, modified); }
+extern "C" LSTATUS uRegEnumValue(HKEY key, DWORD index, LPSTR name, LPDWORD nameSize, LPDWORD reserved, LPDWORD type, LPBYTE data, LPDWORD dataSize) { return win32RegEnumValueA(key, index, name, nameSize, reserved, type, data, dataSize); }
+extern "C" LSTATUS uRegOpenKey(HKEY key, LPCSTR subkey, PHKEY result) { return win32RegOpenKeyA(key, subkey, result); }
+extern "C" LSTATUS uRegOpenKeyEx(HKEY key, LPCSTR subkey, DWORD options, REGSAM access, PHKEY result) { return win32RegOpenKeyExA(key, subkey, options, access, result); }
+extern "C" LSTATUS uRegQueryValueEx(HKEY key, LPCSTR value, LPDWORD reserved, LPDWORD type, LPBYTE data, LPDWORD dataSize) { return win32RegQueryValueExA(key, value, reserved, type, data, dataSize); }
+extern "C" LSTATUS uRegSetValueEx(HKEY key, LPCSTR value, DWORD reserved, DWORD type, const BYTE* data, DWORD dataSize) { return win32RegSetValueExA(key, value, reserved, type, data, dataSize); }
+extern "C" BOOL uRemoveDirectory(LPCSTR path) { return win32RemoveDirectoryA(path); }
+extern "C" BOOL uSetCurrentDirectory(LPCSTR path) { return win32SetCurrentDirectoryA(path); }
+extern "C" BOOL uSetFileAttributes(LPCSTR path, DWORD attributes) { return win32SetFileAttributesA(path, attributes); }
+extern "C" BOOL uSetVolumeLabel(LPCSTR root, LPCSTR label) { return win32SetVolumeLabelA(root, label); }
 int btkCheckedMemoryBuffer::getDefaultCheckBufSize() { return 0x20; }
 void btkCheckedMemoryBuffer::setCheckBufSize(int value) { if (value <= 0) return; checkBufSize = value; }
 int btkMBSFunc::isMBMode() { return 1; }

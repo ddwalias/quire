@@ -283,7 +283,8 @@ Batch 148, landed as `efe75d37e`: `btkWinHTTPStreamBuf::GetBufSize` and `xbrowse
 Batch 149, landed as `b96e38be7`: Win32 event, process, and thread API forwarding wrappers (14 exports). The native gate checked 805 functions with no failures or unverified targets.
 Batch 150, landed as `f84896415`: wide string helper and multibyte string forwarding wrappers, narrow and wide case compare, span, lower/upper, and narrow `strcspn` (16 exports). The native gate checked 821 functions with no failures or unverified targets.
 Batch 151, landed as `705e039b1`: narrow and wide `strspn`, and narrow/wide string lower/upper helpers (6 exports). The native gate checked 827 functions with no failures or unverified targets.
-Batch 152 prepared: six allocator `operator new` forwarders, `btkDNSMessage::Free`, and `btkStdAllocatorBase`/`btkSysAllocatorBase::Free` (9 exports). The native gate checked 836 functions with no failures or unverified targets; pending lane merge.
+Batch 152, landed as `8b65c56f2`: six allocator `operator new` forwarders, `btkDNSMessage::Free`, and `btkStdAllocatorBase`/`btkSysAllocatorBase::Free` (9 exports). The native gate checked 836 functions with no failures or unverified targets.
+Batch 153 prepared: 30 narrow file, directory, and registry API forwarding exports (30 exports). The native gate checked 866 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
