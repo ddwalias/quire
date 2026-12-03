@@ -141,8 +141,6 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static bool is_matrix(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Mcd.MatVal as_matrix(object v, uint param, string msg, global::Quire.Efi.Utl.predicate_matrix p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static bool is_smatrix(object v, global::Quire.Efi.Utl.predicate_smatrix p, ref global::Quire.Mcd.MatVal ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static bool is_smatrix(object v, ref global::Quire.Mcd.MatVal ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

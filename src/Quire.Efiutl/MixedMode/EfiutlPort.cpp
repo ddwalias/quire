@@ -390,6 +390,9 @@ namespace Quire::Efi
         [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_string, efiutl")]
         delegate bool predicate_string(System::String^ value);
 
+        [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_matrix, efiutl")]
+        delegate bool predicate_matrix(Quire::Mcd::MatVal^ value);
+
         [Quire::Mirror::MirrorOfAttribute("Efi.Utl+predicate_wchar, efiutl")]
         delegate bool predicate_wchar(System::Char value);
 
@@ -463,6 +466,19 @@ namespace Quire::Efi
         static Quire::Mcd::MatVal^ as_matrix(System::Object^ value, unsigned int param, System::String^ message)
         {
             return ::Efi::Error::as_matrix(value, param, message);
+        }
+
+        static Quire::Mcd::MatVal^ as_matrix(System::Object^ value, unsigned int param, System::String^ message,
+            predicate_matrix^ predicate)
+        {
+            Quire::Mcd::MatVal^ matrix = dynamic_cast<Quire::Mcd::MatVal^>(value);
+            if (matrix != nullptr && predicate(matrix))
+            {
+                return matrix;
+            }
+
+            ::Efi::Throw(message, param);
+            return nullptr;
         }
 
         static Quire::Mcd::MatVal^ as_matrix(System::Object^ value, unsigned int param)

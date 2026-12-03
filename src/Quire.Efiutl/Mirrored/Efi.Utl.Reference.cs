@@ -47,6 +47,10 @@ public partial struct Utl
         throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
+    public static global::Quire.Mcd.MatVal as_matrix(object value, uint param, string message,
+        predicate_matrix predicate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.MatVal as_matrix(object value, uint param) =>
         throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
