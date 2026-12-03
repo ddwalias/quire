@@ -25,12 +25,6 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static bool is_real(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static double as_real(object v, uint param, string msg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static double as_real(object v, uint param) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static double as_real(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static unsafe bool is_int(object v, global::Quire.Efi.Utl.predicate_int p, int* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static unsafe bool is_int(object v, int* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

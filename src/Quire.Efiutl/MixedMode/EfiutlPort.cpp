@@ -308,6 +308,23 @@ namespace Efi {
         };
 
         template<template<typename> class T>
+        __declspec(noinline) double as_real(System::Object^ value, unsigned int param, System::String^ message,
+            T<double>& test)
+        {
+            double result;
+            if (value != nullptr && static_cast<Quire::Mcd::DimVal^>(value)->IsReal != 0)
+            {
+                result = static_cast<Quire::Mcd::DimVal^>(value)->asReal();
+            }
+            else
+            {
+                Throw(message, param);
+            }
+
+            return result;
+        }
+
+        template<template<typename> class T>
         __declspec(noinline) bool as_bool(System::Object^ value, unsigned int param, System::String^ message,
             T<bool>& test)
         {
@@ -563,6 +580,26 @@ namespace Quire::Efi
 
             ::Efi::Throw(message, param);
             return 0.0;
+        }
+
+        static double as_real(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            ::Efi::Error::nothing<double> test;
+            return ::Efi::Error::as_real(value, param, message, test);
+        }
+
+        static double as_real(System::Object^ value, unsigned int param)
+        {
+            System::String^ message = "must be real";
+            ::Efi::Error::nothing<double> test;
+            return ::Efi::Error::as_real(value, param, message, test);
+        }
+
+        static double as_real(System::Object^ value)
+        {
+            System::String^ message = "must be real";
+            ::Efi::Error::nothing<double> test;
+            return ::Efi::Error::as_real(value, static_cast<unsigned int>(-1), message, test);
         }
 
         static int as_int(System::Object^ value, unsigned int param, System::String^ message)
