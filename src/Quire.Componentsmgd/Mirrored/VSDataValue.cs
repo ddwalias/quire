@@ -24,23 +24,159 @@ public partial class VSDataValue : MatrixValue, IVSDataType, IVSUnitData, IPersi
         ((global::Mathcad.IMatrixValue)this).SetElement((int)row, (int)col, element);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    public IVSDataType GetSubmatrix(uint srow, uint scol, VSDATABOUNDS bounds) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public IVSDataType GetSubmatrix(uint srow, uint scol, VSDATABOUNDS bounds)
+    {
+        MatVal eng = Matrix.SubMatrix(srow, srow + (uint)bounds.Rows, scol, scol + (uint)bounds.Cols);
+        object auto = VSValueFactory.Instance.EngineToAutomation(eng);
+        return VSValueFactory.Instance.AutomationToVSData(auto) as IVSDataType;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public void SetSubmatrix(uint drow, uint dcol, IVSDataType mat) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetSubmatrix(uint drow, uint dcol, IVSDataType mat)
+    {
+        MatVal matVal;
+        if (mat.Dimensions == 1)
+        {
+            matVal = VSValueFactory.Instance.AutomationToEngine(mat) as MatVal;
+        }
+        else
+        {
+            object auto = VSValueFactory.Instance.VSDataToAutomation(mat);
+            matVal = VSValueFactory.Instance.AutomationToEngine(auto) as MatVal;
+        }
+        if (matVal.Rows > Rows - drow || matVal.Cols > Cols - dcol)
+        {
+            matVal = matVal.SubMatrix(0u, (uint)Math.Min(matVal.Rows, Rows - drow), 0u, (uint)Math.Min(matVal.Cols, Cols - dcol));
+        }
+        Matrix.setblock((int)drow, (int)dcol, matVal);
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public void Load(global::System.Runtime.InteropServices.ComTypes.IStream pStm) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Load(System.Runtime.InteropServices.ComTypes.IStream pStm)
+    {
+        Load(pStm, old: false);
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public void Load(global::System.Runtime.InteropServices.ComTypes.IStream pStm, bool old) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Load(System.Runtime.InteropServices.ComTypes.IStream pStm, bool old)
+    {
+        try
+        {
+            if (pStm == null)
+            {
+                throw new ArgumentNullException();
+            }
+            BitStream bitStream = new BitStream(pStm);
+            bitStream.ReadUInt();
+            uint type = bitStream.ReadUInt();
+            bitStream.ReadUInt();
+            bitStream.ReadUInt();
+            bitStream.ReadUInt();
+            bitStream.ReadUInt();
+            uint cols = bitStream.ReadUInt() + 1;
+            uint rows = bitStream.ReadUInt() + 1;
+            bitStream.ReadUInt();
+            InitNew(rows, cols, type == 3);
+            for (int i = 0; i < cols; i++)
+            {
+                for (int j = 0; j < rows; j++)
+                {
+                    double r = bitStream.ReadDouble();
+                    if (MatVal.IsPtrNan(ref r))
+                    {
+                        string text = bitStream.ReadString(old);
+                        if (text != null)
+                        {
+                            Matrix.set_2(j, i, text);
+                            continue;
+                        }
+                        IVSDataType iVSDataType = new VSDataValue();
+                        ((IPersistStream)iVSDataType).Load(pStm);
+                        SetElement(j, i, iVSDataType);
+                    }
+                    else
+                    {
+                        Matrix.set_2(j, i, r);
+                    }
+                }
+            }
+            if (IsComplex)
+            {
+                bitStream.ReadUInt();
+                bitStream.ReadUInt();
+                for (int k = 0; k < cols; k++)
+                {
+                    for (int l = 0; l < rows; l++)
+                    {
+                        double imag = bitStream.ReadDouble();
+                        Matrix.set_2i(l, k, imag);
+                    }
+                }
+            }
+        }
+        finally
+        {
+            Marshal.ReleaseComObject(pStm);
+        }
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public void Save(global::System.Runtime.InteropServices.ComTypes.IStream pStm, bool fClearDirty) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Save(System.Runtime.InteropServices.ComTypes.IStream pStm, bool fClearDirty)
+    {
+        Save(pStm, fClearDirty, old: false);
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public void Save(global::System.Runtime.InteropServices.ComTypes.IStream pStm, bool fClearDirty, bool old) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void Save(System.Runtime.InteropServices.ComTypes.IStream pStm, bool fClearDirty, bool old)
+    {
+        try
+        {
+            if (pStm == null)
+            {
+                throw new ArgumentNullException();
+            }
+            BitStream bitStream = new BitStream(pStm);
+            bitStream.WriteUInt(1u);
+            bitStream.WriteUInt((uint)DataType);
+            bitStream.WriteUInt(8u);
+            bitStream.WriteUInt(Dimensions);
+            bitStream.WriteUInt(0u);
+            bitStream.WriteUInt(0u);
+            bitStream.WriteUInt((uint)(Matrix.Cols - 1));
+            bitStream.WriteUInt((uint)(Matrix.Rows - 1));
+            bitStream.WriteUInt((uint)(Matrix.Rows * Matrix.Cols));
+            for (int i = 0; i < Matrix.Cols; i++)
+            {
+                for (int j = 0; j < Matrix.Rows; j++)
+                {
+                    double r = Matrix.get_real(j, i);
+                    bitStream.WriteDouble(r);
+                    if (MatVal.IsPtrNan(ref r))
+                    {
+                        object obj = Matrix.get_2(j, i);
+                        if (obj is string)
+                        {
+                            bitStream.WriteString((string)obj, old);
+                            continue;
+                        }
+                        bitStream.WriteSome(MatrixMarker);
+                        ((IPersistStream)GetElement((uint)j, (uint)i)).Save(pStm, fClearDirty: false);
+                    }
+                }
+            }
+            if (IsComplex)
+            {
+                bitStream.WriteUInt(1u);
+                bitStream.WriteUInt((uint)(Matrix.Rows * Matrix.Cols));
+                for (int k = 0; k < Matrix.Cols; k++)
+                {
+                    for (int l = 0; l < Matrix.Rows; l++)
+                    {
+                        bitStream.WriteDouble(Matrix.get_imag(l, k));
+                    }
+                }
+            }
+        }
+        finally
+        {
+            Marshal.ReleaseComObject(pStm);
+        }
+    }
 
     public bool IsScalar
     {

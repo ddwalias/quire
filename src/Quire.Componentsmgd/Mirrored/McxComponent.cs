@@ -79,8 +79,29 @@ public partial class McxComponent
         return false;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    private bool FixInputs(ref object[] inputs, ref uint nInputs, ref uint nOutputs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool FixInputs(ref object[] inputs, ref uint nInputs, ref uint nOutputs)
+    {
+        if (inputs.Length == nInputs)
+        {
+            return false;
+        }
+        if (nInputs > 1 && inputs.Length == 1 && inputs[0] is global::Mathcad.IMatrixValue matrixValue && matrixValue.Cols == nInputs)
+        {
+            inputs = new object[nInputs];
+            for (int i = 0; i < nInputs; i++)
+            {
+                inputs[i] = matrixValue.GetElement(0, i);
+            }
+            return false;
+        }
+        if (nInputs == 1 && inputs.Length > 1)
+        {
+            nInputs = (uint)inputs.Length;
+            executive.SetNumPorts(nInputs, nOutputs, bNotify: false);
+            return true;
+        }
+        throw new Exception("Wrong number of Arguments");
+    }
 
     private void CreateInputQueue(uint nInputs, ref McxInput[] minputs, object[] inputs, UnitAction action)
     {
