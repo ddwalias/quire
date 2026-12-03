@@ -212,4 +212,107 @@ internal partial class Engine
         matVal2.set_1(3, matVal);
         return matVal2;
     }
+
+    private void MakeLimitsDifferent(AxisOptions options, ref double minV, ref double maxV)
+    {
+        if (options.isULAuto() && options.isLLAuto())
+        {
+            if (minV == 0.0)
+            {
+                minV = -1.0;
+                maxV = 1.0;
+            }
+            else if (minV < 0.0)
+            {
+                minV = (1.0 + AXIS_FUZZ) * minV;
+                maxV = (1.0 - AXIS_FUZZ) * maxV;
+            }
+            else
+            {
+                minV = (1.0 - AXIS_FUZZ) * minV;
+                maxV = (1.0 + AXIS_FUZZ) * maxV;
+            }
+        }
+        else if (options.isULAuto())
+        {
+            if (minV == 0.0)
+            {
+                maxV = 1.0;
+            }
+            else
+            {
+                maxV += AXIS_FUZZ * ((minV < 0.0) ? (-minV) : minV);
+            }
+        }
+        else if (options.isLLAuto())
+        {
+            if (maxV == 0.0)
+            {
+                minV = -1.0;
+            }
+            else
+            {
+                minV -= AXIS_FUZZ * ((maxV < 0.0) ? (-maxV) : maxV);
+            }
+        }
+    }
+
+    private void ScaleAxis(AxisOptions axis, AxisStats stats, bool equalScales)
+    {
+        double num = 0.0;
+        double num2 = 0.0;
+        if (axis.isULAuto())
+        {
+            if (equalScales)
+            {
+                num2 = Util.MARKER;
+            }
+            else if (Util.MARKER == stats.QPmax)
+            {
+                num2 = stats.max;
+            }
+            else
+            {
+                num2 = stats.QPmax;
+            }
+        }
+        else
+        {
+            num2 = axis.ul;
+        }
+        if (axis.isLLAuto())
+        {
+            if (equalScales)
+            {
+                num = Util.MARKER;
+            }
+            else if (Util.MARKER == stats.QPmin)
+            {
+                num = stats.min;
+            }
+            else
+            {
+                num = stats.QPmin;
+            }
+        }
+        else
+        {
+            num = axis.ll;
+        }
+        if (Util.FuzzyEquals(num, num2))
+        {
+            MakeLimitsDifferent(axis, ref num, ref num2);
+        }
+        stats.lowerLimit = num;
+        stats.upperLimit = num2;
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the cached array local: Mathcad reuses slot 4 (the first foreach temporary) for the second loop array; the bare block (and method-level or foreach-over-local forms) takes slot 7 instead. Verified against Mathcad IL.")]
+    private void FixOutliers() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: the labels path adds a stloc/ldloc temp around new MatVal(labels) (Quire 183 entries vs Mathcad 181); the string[] local alone does not remove it. Verified against Mathcad IL.")]
+    private static MatVal CreateStatsVector(AxisStats stats) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
 }
