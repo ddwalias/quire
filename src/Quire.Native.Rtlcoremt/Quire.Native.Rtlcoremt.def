@@ -131,6 +131,7 @@ EXPORTS
     btkGetProMachine @440
     btkGetProMachineW @443
     btkGetProcessorStatus @444
+    btkGetUpTime @457
     btkGetSwapSize @449
     btkGetTotalMemSize @451
     btkIsSegDataAllowed @458
@@ -166,6 +167,10 @@ EXPORTS
     btk_fullpath @616
     btk_funlockfile @617
     btk_fwide @618
+    btk_ioctlsocket_ionread @630
+    btk_setsockopt_nonblock @724
+    btk_setsockopt_inherit @723
+    btk_snwscanf @729
     btk_ismbslead @631
     btk_ismbstrail @632
     btk_makepath @647

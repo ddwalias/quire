@@ -1,5 +1,9 @@
 // Platform constants and thread-cleanup hooks of rtlcoremt.dll.
 
+#include <windows.h>
+#include <time.h>
+
+
 extern "C" {
 
 extern char const env_path_name[] = "PATH";
@@ -12,6 +16,8 @@ extern char const library_prefix[] = "";
 extern wchar_t const library_prefix_w[] = L"";
 extern char const processor_machine[] = "x86e_win64";
 extern wchar_t const processor_machine_w[] = L"x86e_win64";
+extern unsigned __int64 boot_time;
+
 
 char const* btkGetEnvLibPathName(void)
 {
@@ -76,6 +82,17 @@ wchar_t const* btkGetProMachineW(void)
 int btkGetIsOSWin64(void)
 {
     return 1;
+}
+
+unsigned __int64 btkGetUpTime(void)
+{
+    unsigned __int64 start = boot_time;
+    unsigned __int64 current = 0;
+    _time64(reinterpret_cast<__time64_t*>(&current));
+    if (start == 0) {
+        start = current;
+    }
+    return current - start;
 }
 
 wchar_t btkGetEnvSepW(void)

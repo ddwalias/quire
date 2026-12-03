@@ -122,6 +122,14 @@
 - Tried the five lock/TLS `IsInitialized` getters together. The state-bit source emits 7 bytes against each original 9-byte body; each original adds `and al,1` after `shr al,7`. The permutation runner made no attempts, so all five remain parked. Exact counts remain 540/1,031 and 11/117.
 - Implemented the string-constant getters for the narrow and wide PATH, DLL/EXE extension, empty library prefix, and `x86e_win64` processor-machine strings. The functions return mapped data targets at their original RVAs, and the strict two-project gate passes with 1,152 checked. Exact counts are now `rtlcoremt` 552/1,031 and `utfstrmt` 11/117.
 
+## Continuation batch (2026-12-03)
+
+- Owner: Lane N1 worker; branch `feature/codex-native-n1`.
+- Added exact `btk_snwscanf`, `btk_ioctlsocket_ionread`, `btk_setsockopt_nonblock`, `btk_setsockopt_inherit`, and `btkGetUpTime`. `btk_setsockopt_nonblock` requires a volatile local to reproduce the original stack access; `btkGetUpTime` reads `boot_time` and calls `_time64`. Strict gate passed with 1,157 checked; base counts were `rtlcoremt` 552/1,031 and `utfstrmt` 11/117, and the branch candidate is 557/1,031 and 11/117.
+- Tried `btkGetCPUInstrSetDisplayLabel` with a mapped pointer table and its original display strings. Strict gate rejected the data targets: the candidate's string extents differed, and placing the data also changed extents for existing environment string targets. Removed the function and target entries; it remains parked until its data layout can be reproduced without shifting existing targets.
+- Tried `btk_fileno`, `btk_feof`, and `btk_ferror` wrappers, but the linker showed these are already defined by the approved thunk assembly, so removed the duplicate C definitions.
+- This continuation adds five exact exports over current main (143 more than the initial 414/1,031 task count). Remaining parks and the memory-subsystem ownership above are unchanged.
+
 ## Requests for the maintainer
 
 1. `native_gate.py` has no export-set parity check. This is intentional for in-progress projects, but it needs the check before the project claims completion.

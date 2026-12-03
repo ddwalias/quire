@@ -4,6 +4,10 @@
 
 #include <intrin.h>
 #include <stdio.h>
+#include <winsock2.h>
+#include <windows.h>
+
+#pragma comment(lib, "wsock32.lib")
 
 extern "C" {
 
@@ -60,6 +64,31 @@ int btk_fwide(void* stream, int mode)
 {
     (void)stream;
     return mode;
+}
+
+int btk_snwscanf(wchar_t const* input, unsigned __int64 count, wchar_t const* format, ...)
+{
+    (void)input;
+    (void)count;
+    (void)format;
+    return 0;
+}
+
+int btk_ioctlsocket_ionread(SOCKET socket, u_long* bytes_available)
+{
+    return ioctlsocket(socket, FIONREAD, bytes_available);
+}
+
+int btk_setsockopt_nonblock(SOCKET socket, u_long enabled)
+{
+    volatile u_long option = enabled;
+    int result = ioctlsocket(socket, FIONBIO, const_cast<u_long*>(&option));
+    return result == SOCKET_ERROR ? SOCKET_ERROR : 0;
+}
+
+int btk_setsockopt_inherit(HANDLE handle, int inherit)
+{
+    return SetHandleInformation(handle, HANDLE_FLAG_INHERIT, inherit ? HANDLE_FLAG_INHERIT : 0) ? 0 : -1;
 }
 
 }
