@@ -1459,8 +1459,9 @@ protected:
     virtual ResponseCheckType checkResponse(bool);
 };
 
-class btkProperties {
+class __declspec(novtable) btkProperties {
 public:
+    btkProperties(btkProperties const&);
     class PropField {
     public:
         bool IsProtected() const;
@@ -1472,6 +1473,7 @@ public:
     virtual bool IsAwareOf(char const*) const;
     btkProperties& operator=(btkProperties const&);
 protected:
+    btkProperties();
 private:
     virtual BtkTypeT DoGetNewFieldType(char const*) const;
 };
@@ -2073,6 +2075,8 @@ unsigned __int64 btkByteSerializer::SzLong(__int64) { return 8; }
 unsigned __int64 btkByteSerializer::SzShort(short) { return 2; }
 BtkErrorT btkLogMemConfig::ReRead() { return static_cast<BtkErrorT>(0x20); }
 BtkErrorT btkSemaphore::QueryValue(unsigned int*) { return static_cast<BtkErrorT>(0x20); }
+btkProperties::btkProperties() {}
+btkProperties::btkProperties(btkProperties const&) {}
 BtkTypeT btkProperties::DoGetNewFieldType(char const*) const { return static_cast<BtkTypeT>(0x1f); }
 ResponseCheckType btkHTTPBrowserStream::checkResponse(bool) { return static_cast<ResponseCheckType>(2); }
 int xfakebuf::Read(void*, int) { return -1; }
