@@ -2307,6 +2307,7 @@ template decltype(auto) std::_Get_unwrapped<btkImplLogger** const&>(btkImplLogge
 template BaselibStringTreeNode* std::exchange<BaselibStringTreeNode*, std::nullptr_t>(BaselibStringTreeNode*&, std::nullptr_t&&) noexcept;
 template std::_Container_proxy* std::exchange<std::_Container_proxy*, std::nullptr_t>(std::_Container_proxy*&, std::nullptr_t&&) noexcept;
 template std::_Facet_base* std::exchange<std::_Facet_base*, std::nullptr_t>(std::_Facet_base*&, std::nullptr_t&&) noexcept;
+template BaselibStringTreeNode* std::exchange<BaselibStringTreeNode*, BaselibStringTreeNode*&>(BaselibStringTreeNode*&, BaselibStringTreeNode*&) noexcept;
 template char* const& std::max<char*>(char* const&, char* const&);
 template std::size_t const& std::max<std::size_t>(std::size_t const&, std::size_t const&);
 template void std::_Construct_in_place<std::_Container_proxy, std::_Container_base12*>(std::_Container_proxy&, std::_Container_base12*&&);

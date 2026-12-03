@@ -189,7 +189,9 @@ Batch 90, landed as `dca9e4f5a`: `std::_Idl_distance` for `btkFSPath**` and `std
 
 Batch 91, landed as `467f6ea2f`: `std::exchange<std::_Facet_base*>` and `std::max` for `char*` and `size_t` (3 exports). The native gate checked 623 functions with no failures or unverified targets.
 
-Batch 92 prepared: container-proxy construction/unfancy and logger-pointer `std::_Unfancy_maybe_null` (3 exports). The native gate checked 626 functions with no failures or unverified targets; pending lane merge.
+Batch 92, landed as `875284538`: container-proxy construction/unfancy and logger-pointer `std::_Unfancy_maybe_null` (3 exports). The native gate checked 626 functions with no failures or unverified targets.
+
+Batch 93 prepared: `std::exchange` for a tree-node pointer lvalue (1 export). The native gate checked 627 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
