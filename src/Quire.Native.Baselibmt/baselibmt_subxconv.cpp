@@ -623,6 +623,9 @@ private:
 class thrGuard {
 public:
     virtual void OnIdle();
+private:
+    char reserved[0x2c];
+    __int64 idleInterval;
 };
 
 class btkMemDir {
@@ -747,7 +750,8 @@ public:
     bool is_itimeout();
 private:
     virtual void NativeLayout() = 0;
-    char reserved[40];
+    char reserved[32];
+    __int64 timeoutValue;
     bool timeout;
 };
 
@@ -1513,8 +1517,11 @@ struct __timeb64;
 
 class btkLocalLogger {
 private:
+    virtual void Release();
     btkLocalLogger& operator=(btkLocalLogger const&);
 };
+
+btkLocalLogger btkLocalLoggerVtableAnchor;
 
 class btkLoggable {
 private:
@@ -2228,6 +2235,7 @@ void btkDummyLogSubStream::Flush() {}
 void btkDummyLogSubStream::Printf(char const*, char*) {}
 void btkDummyLogSubStream::Release() {}
 void btkDummyLogSubStream::Write(void*, std::size_t) {}
+void btkLocalLogger::Release() {}
 btkSelectEvent* btkSelectEvent::GetSelectEvent() { return this; }
 void thrGuard::OnIdle() {}
 btkMBStrFunc::PrintfConv::~PrintfConv() {}

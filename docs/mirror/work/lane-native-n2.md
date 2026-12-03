@@ -249,7 +249,11 @@ Batch 120, landed as `8be4b55fd`: idle and select-event callbacks (2 exports). T
 
 Batch 121, landed as `184c82fd0`: character conversion size accessors and the stream buffer size setter (5 exports). The native gate checked 740 functions with no failures or unverified targets.
 
-Batch 122 prepared: registry node subkey and value count accessors (2 exports). The native gate checked 742 functions with no failures or unverified targets; pending lane merge.
+Batch 122, landed as `114099dd0`: registry node subkey and value count accessors (2 exports). The native gate checked 742 functions with no failures or unverified targets.
+
+Batch 123 exploration produced no exact exports; after reverting candidates, the native gate checked 742 functions with no failures or unverified targets.
+
+Batch 124 prepared: local logger release callback (1 export). The native gate checked 743 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
@@ -279,5 +283,6 @@ Batch 122 prepared: registry node subkey and value count accessors (2 exports). 
 - `btkPrivateStorage::BlobT` and `CryptorT` destructors remain parked: empty virtual destructor candidates are 11 bytes against three-byte originals and emit deleting destructors that also mismatch (43 vs 37 bytes).
 - `btkXArrayImpl::_FreeAllElems` remains parked: the empty virtual method body was not emitted from the minimal class declaration, even with a global vtable anchor.
 - `btkStrBuf::EndModify` remains parked: the empty virtual method body was not emitted from the minimal class declaration, even with a global vtable anchor.
+- `thrGuard::SetIdleInterval`, `btkSocketStreamBuf::set_itimeout`, and `btkIPipeSBuf::set_timeout` remain parked: the by-value `btkTimeval` parameter emits a 20-byte candidate because its copy constructor materializes a local copy, against eight-byte originals.
 - `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
 - `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
