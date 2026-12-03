@@ -31,6 +31,6 @@
     <Link><SubSystem>Windows</SubSystem><GenerateDebugInformation>false</GenerateDebugInformation>
       <OptimizeReferences>true</OptimizeReferences><ModuleDefinitionFile>Quire.Native.CoreutilsSh.def</ModuleDefinitionFile></Link>
   </ItemDefinitionGroup>
-  <ItemGroup><ClCompile Include="coreutils_getters.cpp" /><ClCompile Include="coreutils_setters.cpp" /><ClCompile Include="coreutils_small.cpp" /><None Include="Quire.Native.CoreutilsSh.def" /></ItemGroup>
+  <ItemGroup><ClCompile Include="coreutils_float.cpp" /><ClCompile Include="coreutils_getters.cpp" /><ClCompile Include="coreutils_setters.cpp" /><ClCompile Include="coreutils_small.cpp" /><None Include="Quire.Native.CoreutilsSh.def" /></ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

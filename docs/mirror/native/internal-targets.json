@@ -3643,7 +3643,35 @@
         "rva": "0x1c1660",
         "size": 4
       },
-      "coreutils_data_247f40": {
+    "coreutils_data_2478b8": {
+      "rva": "0x2478b8",
+      "size": 8
+    },
+    "coreutils_data_247988": {
+      "rva": "0x247988",
+      "size": 8
+    },
+    "coreutils_data_1c2c48": {
+      "rva": "0x1c2c48",
+      "size": 8
+    },
+    "coreutils_data_1d7dc0": {
+      "rva": "0x1d7dc0",
+      "size": 8
+    },
+    "coreutils_data_1d8030": {
+      "rva": "0x1d8030",
+      "size": 8
+    },
+    "coreutils_data_1c2df8": {
+      "rva": "0x1c2df8",
+      "size": 8
+    },
+    "coreutils_data_1d7ea0": {
+      "rva": "0x1d7ea0",
+      "size": 8
+    },
+    "coreutils_data_247f40": {
         "rva": "0x247f40",
         "size": 32
       },

@@ -11,6 +11,7 @@
 - Batch 7: implemented `set_msg_next_msg_ui_flush_func_ptr` and `set_msg_putwstr_func_ptr` with their two eight-byte pointer slots. Both original bodies return zero after storing the pointer.
 - Batch 8: implemented `so_reinit`, which writes `-1` to its integer pointer.
 - Batch 9: implemented five exact global accessors/setters: `zap_engine_stop`, `zdummy_shm_api_bound`, `zstorage_set_disallow_legacy_browser`, `obj_saved_in_cur_dir`, and `override_orig_dir`; corrected the source extents for two existing string buffers and added the reviewed adjacent data target at RVA `0x2f2d3c`.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 628 checked, no failures.
+- Batch 10: added seven exact floating point helpers (`color_resolution`, `color_resolution_square`, `deg_to_rad`, `grad_to_rad`, `pro_get_nan`, `rad_to_deg`, and `rad_to_grad`) with seven byte-matched 8-byte constants in `coreutils_float.cpp`.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 642 checked, no failures.
 - Parked: `get_enable_occlusion_culling`; Mathcad compares the global against a zeroed EAX then sets AL, while the pinned MSVC emits an immediate compare or load/test sequence for the equivalent C++ forms tried.
-- Remaining: 2,625 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Remaining: 2,618 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.

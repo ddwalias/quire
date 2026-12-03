@@ -383,3 +383,10 @@ EXPORTS
     zap_engine_stop @2805
     zdummy_shm_api_bound @2825
     zstorage_set_disallow_legacy_browser @2966
+    color_resolution @457
+    color_resolution_square @458
+    deg_to_rad @773
+    grad_to_rad @1267
+    pro_get_nan @1777
+    rad_to_deg @1975
+    rad_to_grad @1976
