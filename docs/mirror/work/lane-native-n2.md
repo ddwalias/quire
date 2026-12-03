@@ -219,7 +219,9 @@ Batch 105, landed as `a76b29289`: tree-node free-list release helper (1 export).
 
 Batch 106, landed as `6162d08f6`: byte compare/copy/move and wide-character copy/move helpers (5 exports). The native gate checked 655 functions with no failures or unverified targets.
 
-Batch 107 prepared: empty logging callbacks for dummy/stdout streams and logger substreams (14 exports). The native gate checked 669 functions with no failures or unverified targets; pending lane merge.
+Batch 107, landed as `96bda07f1`: empty logging callbacks for dummy/stdout streams and logger substreams (14 exports). The native gate checked 669 functions with no failures or unverified targets.
+
+Batch 108 prepared: empty cleanup callbacks for stream buffers and the no-op timeout setter (7 exports). The native gate checked 676 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

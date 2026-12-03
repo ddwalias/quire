@@ -1502,6 +1502,7 @@ class xbrowserstreambuf {
 protected:
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual void OnFreeTryOBuf();
     virtual bool IsITimeout();
 private:
     // Match Mathcad's timeout byte at offset 0xE8.
@@ -1524,8 +1525,10 @@ protected:
     virtual unsigned __int64 GetBufSize();
     virtual unsigned __int64 SetBufSize(unsigned __int64);
     virtual bool IsITimeout();
+    virtual void SetITimeout(btkTimeval);
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual void OnFreeTryOBuf();
 };
 
 class xipipebuf {
@@ -1535,6 +1538,7 @@ private:
     virtual unsigned __int64 GetBufSize();
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual void OnFreeTryOBuf();
     virtual unsigned __int64 SetBufSize(unsigned __int64);
     char reserved[0x34];
     bool iTimeout;
@@ -1545,6 +1549,7 @@ private:
     virtual unsigned __int64 GetBufSize();
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual void OnFreeTryOBuf();
     virtual unsigned __int64 SetBufSize(unsigned __int64);
 };
 
@@ -1555,6 +1560,7 @@ private:
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryIBuf();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual void OnFreeTryIBuf();
     virtual unsigned __int64 SetBufSize(unsigned __int64);
 };
 
@@ -1565,6 +1571,7 @@ private:
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryIBuf();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual void OnFreeTryIBuf();
     virtual unsigned __int64 SetBufSize(unsigned __int64);
 };
 
@@ -2043,6 +2050,13 @@ void btkDummyLogSubStream::Flush() {}
 void btkDummyLogSubStream::Printf(char const*, char*) {}
 void btkDummyLogSubStream::Release() {}
 void btkDummyLogSubStream::Write(void*, std::size_t) {}
+void xfakebuf::SetITimeout(btkTimeval) {}
+void xbrowserstreambuf::OnFreeTryOBuf() {}
+void xfakebuf::OnFreeTryOBuf() {}
+void xipipebuf::OnFreeTryOBuf() {}
+void xistdbuf::OnFreeTryOBuf() {}
+void xopipebuf::OnFreeTryIBuf() {}
+void xostdbuf::OnFreeTryIBuf() {}
 bool btkRegistryMSNode::NeedsDelete() const { return true; }
 void btkLogOptions::UseHourLogs(bool value) { useHourLogs = value; }
 void httpEntityHeader::Clear() { value = 0; }

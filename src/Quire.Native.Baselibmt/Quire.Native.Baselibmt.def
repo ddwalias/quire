@@ -1,4 +1,11 @@
 EXPORTS
+    ?SetITimeout@xfakebuf@@MEAAXVbtkTimeval@@@Z @5543
+    ?OnFreeTryOBuf@xistdbuf@@EEAAXXZ @4834
+    ?OnFreeTryOBuf@xipipebuf@@EEAAXXZ @4833
+    ?OnFreeTryOBuf@xfakebuf@@MEAAXXZ @4832
+    ?OnFreeTryOBuf@xbrowserstreambuf@@MEAAXXZ @4831
+    ?OnFreeTryIBuf@xostdbuf@@EEAAXXZ @4828
+    ?OnFreeTryIBuf@xopipebuf@@EEAAXXZ @4827
     ?Write@btkDummyLogSubStream@@UEAAXPEAX_K@Z @6059
     ?StartOp@btkDummyLogger@@UEAAXPEBD@Z @5718
     ?Release@btkStdoutLogStream@@UEAAXXZ @5254
