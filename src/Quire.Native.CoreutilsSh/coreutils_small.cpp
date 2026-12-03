@@ -1,5 +1,7 @@
 extern "C" {
 extern volatile int coreutils_data_43d524;
+extern volatile int coreutils_data_444eac;
+extern volatile int coreutils_data_444fb4;
 volatile int coreutils_data_43a908 = 0;
 volatile int coreutils_data_43a6ec = 0;
 volatile int coreutils_data_2f342c = -1;
@@ -14,6 +16,8 @@ void* volatile coreutils_data_2f5c30 = nullptr;
 void* volatile coreutils_data_445368 = nullptr;
 void* volatile coreutils_data_2f6148 = nullptr;
 void* volatile coreutils_data_451238 = nullptr;
+volatile unsigned char coreutils_data_2f1a6e[4] = {1, 0, 0x49, 0};
+volatile unsigned char coreutils_data_450d8b[4] = {0};
 
 int get_abort_config_read(void) { return 0; }
 int get_polynomial_degree(const int* value) { return *value; }
@@ -47,8 +51,9 @@ int proRefColorSetTransmission(void* color, double value) { *(double*)((char*)co
 void* get_polynomial_coeffs(void* polynomial, void** output) { *output = (char*)polynomial + 8; return *output; }
 size_t hashmap_size(const void* map) { return map ? ((const size_t*)map)[2] : 0; }
 size_t hashset_size(const void* set) { return set ? ((const size_t*)set)[2] : 0; }
-char coreutils_data_1bfa40[1] = {0};
-char coreutils_data_2f2d30[7] = {0};
+char coreutils_data_1bfa40[4] = {0};
+char coreutils_data_2f2d30[12] = {0};
+char coreutils_data_2f2d3c[4] = {0};
 char coreutils_data_1c1660[4] = {'4', '5', 0, 0};
 char* volatile coreutils_data_240038 = coreutils_data_1bfa40;
 char* volatile coreutils_data_240040 = coreutils_data_1bfa40;
@@ -109,6 +114,11 @@ void set_top_level_storage_error(void) { coreutils_data_450b80 = 1; }
 int get_default_blended_bg_colors(int* first, int* second) { *first = coreutils_data_243684; *second = coreutils_data_243698; return 0; }
 int get_true_color_index_value(int value) { return (value >> 24) & 31; }
 void so_reinit(int* value) { *value = -1; }
+void zap_engine_stop(void) { coreutils_data_2f1a6e[0] = 0; }
+int zdummy_shm_api_bound(void) { return coreutils_data_450d8b[0]; }
+void zstorage_set_disallow_legacy_browser(void) { coreutils_data_450d8b[1] = 1; }
+int obj_saved_in_cur_dir(int value) { coreutils_data_444eac = value; return 0; }
+int override_orig_dir(int value) { coreutils_data_444fb4 = value; return 0; }
 int is_same_texture(const void* first, const void* second) { return first == second; }
 
 }

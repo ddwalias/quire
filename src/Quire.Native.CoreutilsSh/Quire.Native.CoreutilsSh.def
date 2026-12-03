@@ -378,3 +378,8 @@ EXPORTS
     is_same_texture @1413
     set_top_level_storage_error @2293
     so_reinit @2389
+    obj_saved_in_cur_dir @1631
+    override_orig_dir @1653
+    zap_engine_stop @2805
+    zdummy_shm_api_bound @2825
+    zstorage_set_disallow_legacy_browser @2966

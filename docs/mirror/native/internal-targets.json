@@ -3567,6 +3567,22 @@
         "rva": "0x43df08",
         "size": 8
       },
+      "coreutils_data_2f1a6e": {
+        "rva": "0x2f1a6e",
+        "size": 4
+      },
+      "coreutils_data_450d8b": {
+        "rva": "0x450d8b",
+        "size": 4
+      },
+      "coreutils_data_444eac": {
+        "rva": "0x444eac",
+        "size": 4
+      },
+      "coreutils_data_444fb4": {
+        "rva": "0x444fb4",
+        "size": 4
+      },
       "coreutils_data_2f5c30": {
         "rva": "0x2f5c30",
         "size": 8
@@ -3618,6 +3634,10 @@
       "coreutils_data_2f2d30": {
         "rva": "0x2f2d30",
         "size": 12
+      },
+      "coreutils_data_2f2d3c": {
+        "rva": "0x2f2d3c",
+        "size": 4
       },
       "coreutils_data_1c1660": {
         "rva": "0x1c1660",
