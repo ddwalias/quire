@@ -343,6 +343,20 @@ protected:
 class btkWStrFunc {
 public:
     static int CharLen(wchar_t const*);
+    class MBSConv {
+    public:
+        int GetSize();
+    private:
+        char reserved[0x4010];
+        int size;
+    };
+    class StrStreamConv {
+    public:
+        int GetSize();
+    private:
+        char reserved[0x6030];
+        int size;
+    };
 };
 
 class btkCheckedMemoryBuffer {
@@ -933,8 +947,8 @@ private:
 class btkStreamBufferSize {
 public:
     int GetBufferSize();
+    virtual bool SetBufferSize(int);
 private:
-    char reserved[8];
     int size;
 };
 
@@ -1232,6 +1246,20 @@ public:
     private:
         char reserved[8];
         char const* result;
+    };
+    class StrStreamConv {
+    public:
+        int GetSize();
+    private:
+        char reserved[0x2018];
+        int size;
+    };
+    class WSConv {
+    public:
+        int GetSize();
+    private:
+        char reserved[0x2010];
+        int size;
     };
 };
 
@@ -2301,6 +2329,11 @@ int& btkUBuf::bufferSize() const { return *reinterpret_cast<int*>(reinterpret_ca
 int& btkUBuf::numRefs() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 0x18); }
 wchar_t* btkWBuf::GetData() const { return data; }
 int btkStreamBufferSize::GetBufferSize() { return size; }
+bool btkStreamBufferSize::SetBufferSize(int value) { size = value; return true; }
+int btkWStrFunc::MBSConv::GetSize() { return size; }
+int btkWStrFunc::StrStreamConv::GetSize() { return size; }
+int btkMBStrFunc::StrStreamConv::GetSize() { return size; }
+int btkMBStrFunc::WSConv::GetSize() { return size; }
 unsigned __int64 btkPropertyMap::Count() const { return count; }
 unsigned int btkFSList::GetSize() const { return size; }
 bool btkFSList::IsEmpty() const { return size == 0; }

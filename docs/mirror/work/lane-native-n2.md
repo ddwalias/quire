@@ -245,7 +245,9 @@ Batch 118, landed as `25ff3bac0`: software-version constant data for labels and 
 
 Batch 119, landed as `171beb42d`: no-op assignment operators for logging, object, memory, and property types (12 exports). The native gate checked 733 functions with no failures or unverified targets.
 
-Batch 120 prepared: idle and select-event callbacks (2 exports). The native gate checked 735 functions with no failures or unverified targets; pending lane merge.
+Batch 120, landed as `8be4b55fd`: idle and select-event callbacks (2 exports). The native gate checked 735 functions with no failures or unverified targets.
+
+Batch 121 prepared: character conversion size accessors and the stream buffer size setter (5 exports). The native gate checked 740 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

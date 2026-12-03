@@ -1,4 +1,9 @@
 EXPORTS
+    ?SetBufferSize@btkStreamBufferSize@@UEAA_NH@Z @5468
+    ?GetSize@WSConv@btkMBStrFunc@@QEAAHXZ @4247
+    ?GetSize@StrStreamConv@btkWStrFunc@@QEAAHXZ @4246
+    ?GetSize@StrStreamConv@btkMBStrFunc@@QEAAHXZ @4245
+    ?GetSize@MBSConv@btkWStrFunc@@QEAAHXZ @4243
     ?OnIdle@thrGuard@@UEAAXXZ @4858
     ?GetSelectEvent@btkSelectEvent@@MEAAPEAV1@XZ @4196
     ??4btkStdoutLogStream@@AEAAAEAV0@AEBV0@@Z @1877
