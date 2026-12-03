@@ -575,3 +575,5 @@ EXPORTS
     ?IsAttached@btkUBuf@@QEBA_NAEBV1@@Z @4451
     ?bufferSize@btkUBuf@@AEBAAEAHXZ @6459
     ?numRefs@btkUBuf@@AEBAAEAHXZ @6610
+    ?IsITimeout@btkWinHTTPStreamBuf@@MEAA_NXZ @4515
+    ?IsITimeout@xbrowserstreambuf@@MEAA_NXZ @4516

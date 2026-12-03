@@ -1448,6 +1448,20 @@ class xbrowserstreambuf {
 protected:
     virtual btkBaseEvent* GetOutputEvent();
     virtual std::basic_streambuf<char>* OnGetTryOBuf();
+    virtual bool IsITimeout();
+private:
+    // Match Mathcad's timeout byte at offset 0xE8.
+    char reserved[0xe0];
+    bool iTimeout;
+};
+
+class btkWinHTTPStreamBuf {
+protected:
+    virtual bool IsITimeout();
+private:
+    // Match Mathcad's timeout byte at offset 0xE8.
+    char reserved[0xe0];
+    bool iTimeout;
 };
 
 class xfakebuf {
@@ -2182,9 +2196,11 @@ unsigned __int64 xsocketbuf::SetBufSize(unsigned __int64) {
 }
 bool xipipebuf::IsITimeout() { return iTimeout; }
 bool xsocketbuf::IsITimeout() { return iTimeout; }
+bool btkWinHTTPStreamBuf::IsITimeout() { return iTimeout; }
 
 btkBaseEvent* xbrowserstreambuf::GetOutputEvent() { return nullptr; }
 std::basic_streambuf<char>* xbrowserstreambuf::OnGetTryOBuf() { return nullptr; }
+bool xbrowserstreambuf::IsITimeout() { return iTimeout; }
 
 btkBaseEvent* xfakebuf::GetOutputEvent() { return nullptr; }
 unsigned __int64 xfakebuf::GetBufSize() { return 1; }
