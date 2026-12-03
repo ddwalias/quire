@@ -1,4 +1,6 @@
 EXPORTS
+    ??1?$_Uninitialized_backout@PEAPEAVbtkFSPath@@@std@@QEAA@XZ @1199
+    ??1?$_Uninitialized_backout_al@V?$allocator@PEAVbtkImplLogger@@@std@@@std@@QEAA@XZ @1200
     ??$_Emplace_back@AEAPEAVbtkFSPath@@@?$_Uninitialized_backout@PEAPEAVbtkFSPath@@@std@@QEAAXAEAPEAVbtkFSPath@@@Z @102
     ??$_Emplace_back@PEAVbtkImplLogger@@@?$_Uninitialized_backout_al@V?$allocator@PEAVbtkImplLogger@@@std@@@std@@QEAAX$$QEAPEAVbtkImplLogger@@@Z @103
     ??0?$_Uninitialized_backout@PEAPEAVbtkFSPath@@@std@@QEAA@PEAPEAVbtkFSPath@@@Z @292

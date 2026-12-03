@@ -197,7 +197,9 @@ Batch 94, landed as `f365f17b2`: allocator-based `std::_Destroy_range` for `std:
 
 Batch 95, landed as `49c654074`: `_Release` for the path-pointer and logger-pointer uninitialized-backout helpers (2 exports). The native gate checked 630 functions with no failures or unverified targets.
 
-Batch 96 prepared: constructors and `_Emplace_back` for path-pointer and allocator-backed logger-pointer uninitialized-backout helpers (4 exports). The native gate checked 634 functions with no failures or unverified targets; pending lane merge.
+Batch 96, landed as `19331300f`: constructors and `_Emplace_back` for path-pointer and allocator-backed logger-pointer uninitialized-backout helpers (4 exports). The native gate checked 634 functions with no failures or unverified targets.
+
+Batch 97 prepared: destructors for the path-pointer and allocator-backed logger-pointer uninitialized-backout helpers (2 exports). The native gate checked 636 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
