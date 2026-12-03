@@ -12,17 +12,5 @@ namespace Quire.Efi;
 internal static partial class Util
 {
     [global::Quire.Mirror.MirrorStub]
-    internal static readonly double MARKER;
-    [global::Quire.Mirror.MirrorStub]
-    internal static readonly double NEG_MARKER;
-    [global::Quire.Mirror.MirrorStub]
-    internal static readonly global::Quire.Mcd.NumVal VAL_NEG_MARKER;
-    [global::Quire.Mirror.MirrorStub]
-    internal static double ToDouble(object obj, int paramno) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static bool IsPureReal(global::Quire.Mcd.NumVal num) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static void CheckDim(object val, int tag, ref global::Quire.Mcd.Dim dim) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     internal static void FixOutliers(double[] values, int n, ref double lowerBound, ref double upperBound, out double median) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

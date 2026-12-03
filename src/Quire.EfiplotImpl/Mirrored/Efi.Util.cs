@@ -9,6 +9,9 @@ namespace Quire.Efi;
 
 internal static partial class Util
 {
+    internal static readonly double MARKER = 2E+307;
+    internal static readonly double NEG_MARKER = -MARKER;
+    internal static readonly NumVal VAL_NEG_MARKER = new NumVal(NEG_MARKER);
 
     internal static bool FuzzyEquals(double val, double tst)
     {
@@ -52,6 +55,41 @@ internal static partial class Util
     internal static double ToDouble(object obj)
     {
         return ToDouble(obj, -1);
+    }
+
+    internal static double ToDouble(object obj, int paramno)
+    {
+        if (obj == null)
+        {
+            return MARKER;
+        }
+        NumVal numVal = obj as NumVal;
+        if (numVal == null || ((DimVal)numVal).IsReal != 1)
+        {
+            if (paramno >= 0)
+            {
+                AppException.Raise("must be scalar", (uint)paramno);
+            }
+            else
+            {
+                return MARKER;
+            }
+        }
+        return numVal.Real;
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("mcabs is called with a modopt(IsConst) second ref argument in Mathcad's IL; C# cannot emit that modifier on a by-ref argument")]
+    internal static bool IsPureReal(NumVal num) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    internal static void CheckDim(object val, int tag, ref Dim dim)
+    {
+        DimVal dimVal = val as DimVal;
+        if (dimVal == null)
+        {
+            return;
+        }
+        dim = Dim.Eq(dim, dimVal.m_dim);
     }
 
     internal static object Evaluate(Function lambda)
