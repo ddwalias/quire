@@ -35,9 +35,14 @@ Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.Create
 - `RootMathNode()` parameterless constructor: `this(r.a_.c())` (Mathcad loads the static `r.a` and calls `r::c()`).
 - `NavigatorState.ToString`: `string.Format` with five arguments (the params-span overload matches Mathcad's IL).
 - `SExpressionToRlTransform+a_` closure (cached `Func<string,bool>` predicate and its static instance); the `a(MathNode)` call site uses `a_.b ?? (a_.b = a_.a__.a)`.
+- `InputControlNodeCreator.CreateInputField`: `r.d(r.a_, new InputScriptableWithInputNodeInfo(data), childrenNodes)`.
 - `MathNodeToStringTransformer` locals renamed to descriptive names (style lint); IL unchanged.
 
 ## Parked (re-verified in scratch builds, not in the repo)
+
+- `MathNodeSettings.AutoLabelIds` (get/set): Mathcad's `Properties.Settings.Default` getter is the obfuscated method `b()`
+  (its property is still named `Default`). C# names the getter `get_Default`, and the gate compares call names, so the
+  forwarding getter and setter cannot match without changing the public `Settings.Default` shape.
 
 - Closure methods named `a` inside a closure class `a` (`TransformMathNodeToComboBoxValues+a.a`, `IdentifierNodeInfo+a.a`,
   `MathNodeDescriptorTable+a.a` used by `GetFunctionOperatorDescriptor`):

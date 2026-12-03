@@ -11,6 +11,4 @@ namespace Quire.EquationEditor.Tree;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.InputControlNodeCreator, Ptc.EquationEditor")]
 public static partial class InputControlNodeCreator
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.EquationEditor.Tree.MathNode CreateInputField(global::Quire.EquationEditor.Tree.IInputControlData data, global::Quire.EquationEditor.Tree.MathNode[] childrenNodes = default) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
