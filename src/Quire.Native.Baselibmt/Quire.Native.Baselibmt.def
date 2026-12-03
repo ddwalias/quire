@@ -1,4 +1,7 @@
 EXPORTS
+    ?IsCreated@_External_Event@@QEAA_NXZ @4463
+    ?IsOpen@btkMemoryArray@@QEAA_NXZ @4547
+    ?IsReadOnly@btkRegistry@@QEAA_NXZ @4573
     ?setCheckBufSize@btkCheckedMemoryBuffer@@QEAAXH@Z @6741
     ?IsDefined@btkSWLabel@@QEBA_NXZ @4465
     ?IsDefined@btkSWVersion@@QEBA_NXZ @4466

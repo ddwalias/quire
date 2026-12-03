@@ -1025,11 +1025,28 @@ class btkRegistry {
 public:
     btkRegistryKey& GetRootKey();
     bool IsOpened();
+    bool IsReadOnly();
 private:
     char reserved[24];
     char rootKey[16];
     char reserved1[8];
     void* handle;
+};
+
+class btkMemoryArray {
+public:
+    bool IsOpen();
+private:
+    void* reserved;
+    void* openState;
+};
+
+class _External_Event {
+public:
+    bool IsCreated();
+private:
+    void* reserved;
+    void* state;
 };
 
 class btkRegistryFile {
@@ -2448,7 +2465,10 @@ btkRegistryKeyBase::ValueType btkRegistryData::GetType() { return type; }
 int btkRegistryData::GetLength() { return length; }
 btkRegistryKey& btkRegistry::GetRootKey() { return *reinterpret_cast<btkRegistryKey*>(rootKey); }
 bool btkRegistry::IsOpened() { return handle != nullptr; }
+bool btkRegistry::IsReadOnly() { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x10) == 1; }
 bool btkRegistryKey::IsOpened() const { return handle != nullptr; }
+bool btkMemoryArray::IsOpen() { return openState != nullptr; }
+bool _External_Event::IsCreated() { return state != reinterpret_cast<void*>(-1); }
 bool btkRegistryFile::IsReadOnly() { return readOnly == nullptr; }
 int MOHandles::GetSize() { return size; }
 bool btkNMSRecord::IsInternal() const { return internal == 0xffffffffu; }

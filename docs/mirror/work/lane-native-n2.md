@@ -270,7 +270,8 @@ Batch 135, landed as `7ed9db01d`: narrow/wide URI hexadecimal digit predicates (
 Batch 136 exploration produced no exact exports; after reverting URI nibble encode/decode candidates, the native gate still checked 767 functions with no failures or unverified targets.
 Batch 137, landed as `9551e0f42`: `btkHTTPStreamBase::GetStatus`, `IsChunked`, `btkPathTree::IsDangling`, and `TreeNodeT::IsRoot` (4 exports). The native gate checked 771 functions with no failures or unverified targets.
 Batch 138, landed as `fc8bd6e58`: `IsEof` and `IsSuccess` status comparisons (2 exports). The native gate checked 773 functions with no failures or unverified targets.
-Batch 139 prepared: both software-version `IsDefined` predicates and `btkCheckedMemoryBuffer::setCheckBufSize` (3 exports). The native gate checked 776 functions with no failures or unverified targets; pending lane merge.
+Batch 139, landed as `f93fa83ab`: both software-version `IsDefined` predicates and `btkCheckedMemoryBuffer::setCheckBufSize` (3 exports). The native gate checked 776 functions with no failures or unverified targets.
+Batch 140 prepared: `_External_Event::IsCreated`, `btkMemoryArray::IsOpen`, and `btkRegistry::IsReadOnly` (3 exports). The native gate checked 779 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
