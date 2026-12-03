@@ -1,0 +1,5222 @@
+# Xerces-C++ 3.3.0 / xercescmt checkpoint
+
+- Owner: dispatched worker task_f5b413209fb4.
+- Branch: feature/codex-native-thirdparty-20261202.
+- Project: src/Quire.Native.Xercescmt, building the committed Xerces-C++ 3.3.0 source archive as PTC xercescmt.dll; ABI namespace xercesc_3_2; original export inventory: 7,632 names and ordinals.
+- Best tested configuration: pinned MSVC 19.51.36246, x64 Release, /O2 /Gy /GS-, LTCG, Unicode, Windows transcoder, wchar_t XMLCh, SSE2, MFC debug overloads, and namespace xercesc_3_2. The original DLL Rich header records linker build 33811, in the same toolset family as rtlcoremt and baselibmt; this is not a toolset park.
+- Full-export Release native gate with all 7,632 original names and ordinals in the `.def`: FAIL, 7,632 checked; 3,757 exact; 3,875 mismatched; 0 regressions (`.mirror-cache/native-gate-0f12ed1ef867/native.json`). The mismatch set is 2,878 function-extent differences, 994 instruction/relocation differences, and 3 target identity or unverified-target failures. Trials of `/O2`, `/O1`, `/GS`, and `/GS-` did not improve the exact count.
+- The candidate's source-level `__declspec(dllexport)` caused MSVC to emit all 7,632 exports despite a trimmed `.def`; the project now strips the PE export table after linking, leaving only the 3,757 names and original ordinals from the `.def`. A scratch-copy check verified the rewritten table has 3,757 named exports.
+- Gate after trimming: FAIL, 3,757 checked; 2,426 exact; 1,331 export-reference identity failures (`.mirror-cache/native-gate-df6af0b4ab43/native.json`). Parked manifest entries cover all 3,875 removed exports (603 data entries include linker-map extents), but `native_linked.Comparison.target` checks `exports_at` before `entry_at`, so dropped exported targets still fail identity before their `parked` entry can match. Example: `??0AttributeList@xercesc_3_2@@QEAA@XZ` references original export `??_7AttributeList@xercesc_3_2@@6B@`, while the candidate has no export there; `??0ArrayIndexOutOfBoundsException@xercesc_3_2@@QEAA@AEBV01@@Z` references `??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z` and fails the same check. The gate/tool must remain unchanged, so this partial batch is unlanded.
+
+## Parked exports
+
+- ??0ASCIIRangeFactory@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0AbstractDOMParser@xercesc_3_2@@IEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0AbstractNumericFacetValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0AbstractNumericValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0AbstractStringValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0AnySimpleTypeDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0AnyURIDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0AnyURIDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ArrayIndexOutOfBoundsException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ArrayIndexOutOfBoundsException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ArrayIndexOutOfBoundsException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BMPattern@xercesc_3_2@@QEAA@QEB_WH_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BMPattern@xercesc_3_2@@QEAA@QEB_W_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0Base64BinaryDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0Base64BinaryDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinFileInputStream@xercesc_3_2@@QEAA@QEAXQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinFileInputStream@xercesc_3_2@@QEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinFileInputStream@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinFileOutputStream@xercesc_3_2@@QEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinFileOutputStream@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinHTTPInputStreamCommon@xercesc_3_2@@IEAA@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinHTTPURLInputStream@xercesc_3_2@@QEAA@AEBVXMLURL@1@PEBVXMLNetHTTPInfo@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinMemInputStream@xercesc_3_2@@QEAA@QEBE_KW4BufOpts@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BinMemOutputStream@xercesc_3_2@@QEAA@_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BitSet@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BlockRangeFactory@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BooleanDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0BooleanDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0CharToken@xercesc_3_2@@QEAA@W4tokType@Token@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ClosureToken@xercesc_3_2@@QEAA@W4tokType@Token@1@QEAV31@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ComplexTypeInfo@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ConcatToken@xercesc_3_2@@QEAA@QEAVToken@1@0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ContentLeafNameTypeVector@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ContentSpecNode@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ContentSpecNode@xercesc_3_2@@QEAA@QEAVQName@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ContentSpecNode@xercesc_3_2@@QEAA@QEAVQName@1@_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ContentSpecNode@xercesc_3_2@@QEAA@QEAVXMLElementDecl@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0Context@RegularExpression@xercesc_3_2@@QEAA@PEAV012@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMAttrImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMAttrImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMAttrNSImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W111@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMAttrNSImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMAttrNSImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMCDATASectionImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMCDATASectionImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMCDATASectionImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMCharacterDataImpl@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMCharacterDataImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMCharacterDataImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMCommentImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMCommentImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMConfigurationImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDeepNodeListImpl@xercesc_3_2@@QEAA@PEBVDOMNode@1@PEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDeepNodeListImpl@xercesc_3_2@@QEAA@PEBVDOMNode@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDocumentFragmentImpl@xercesc_3_2@@IEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDocumentFragmentImpl@xercesc_3_2@@IEAA@PEAVDOMDocument@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDocumentImpl@xercesc_3_2@@QEAA@PEAVDOMImplementation@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDocumentImpl@xercesc_3_2@@QEAA@PEB_W0PEAVDOMDocumentType@1@PEAVDOMImplementation@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDocumentTypeImpl@xercesc_3_2@@QEAA@AEBV01@_N1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDocumentTypeImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W11_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMDocumentTypeImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMElementImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMElementImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMElementNSImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W111@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMEntityImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMEntityImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMEntityReferenceImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMEntityReferenceImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMEntityReferenceImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMException@xercesc_3_2@@QEAA@FFQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMException@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMImplementationListImpl@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMLSException@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMLSParserImpl@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMLSSerializerImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMNodeImpl@xercesc_3_2@@QEAA@PEAVDOMNode@1@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMNodeImpl@xercesc_3_2@@QEAA@PEAVDOMNode@1@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMNotationImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMNotationImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMParentNode@xercesc_3_2@@QEAA@PEAVDOMNode@1@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMParentNode@xercesc_3_2@@QEAA@PEAVDOMNode@1@PEAVDOMDocument@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMProcessingInstructionImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMProcessingInstructionImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMRangeException@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMRangeImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMStringListImpl@xercesc_3_2@@QEAA@HPEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMTextImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMTextImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMTextImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMTypeInfoImpl@xercesc_3_2@@QEAA@PEAVDOMDocumentImpl@1@PEBVDOMPSVITypeInfo@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMXPathException@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMXPathExpressionImpl@xercesc_3_2@@QEAA@PEB_WPEBVDOMXPathNSResolver@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMXPathNSResolverImpl@xercesc_3_2@@QEAA@PEBVDOMNode@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DOMXPathResultImpl@xercesc_3_2@@QEAA@W4ResultType@DOMXPathResult@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDAttDef@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDAttDef@xercesc_3_2@@QEAA@QEB_W0W4AttTypes@XMLAttDef@1@W4DefAttTypes@31@0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDAttDef@xercesc_3_2@@QEAA@QEB_WW4AttTypes@XMLAttDef@1@W4DefAttTypes@31@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDAttDefList@xercesc_3_2@@QEAA@QEAV?$RefHashTableOf@VDTDAttDef@xercesc_3_2@@UStringHasher@2@@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDElementDecl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDElementDecl@xercesc_3_2@@QEAA@QEAVQName@1@W4ModelTypes@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDElementDecl@xercesc_3_2@@QEAA@QEB_WIW4ModelTypes@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDEntityDecl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDEntityDecl@xercesc_3_2@@QEAA@QEB_W_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDGrammar@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDScanner@xercesc_3_2@@QEAA@PEAVDTDGrammar@1@QEAVDocTypeHandler@1@QEAVMemoryManager@1@2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DTDValidator@xercesc_3_2@@QEAA@QEAVXMLErrorReporter@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DateDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DateDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DateTimeDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DateTimeDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DateTimeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DayDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DayDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DecimalDatatypeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DecimalDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DecimalDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DoubleDatatypeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DoubleDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DoubleDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DurationDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0DurationDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ENTITYDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ENTITYDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ElemStack@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0EmptyStackException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0EmptyStackException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0EmptyStackException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0FieldActivator@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0FieldActivator@xercesc_3_2@@QEAA@QEAVValueStoreCache@1@QEAVXPathMatcherStack@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0FieldValueMap@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0FloatDatatypeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0FloatDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0FloatDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0GeneralAttributeCheck@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0GrammarResolver@xercesc_3_2@@QEAA@QEAVXMLGrammarPool@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0HexBinaryDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0HexBinaryDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IDDatatypeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IDDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IDDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IDREFDatatypeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IDREFDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IDREFDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IOException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IOException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IOException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IdentityConstraintHandler@xercesc_3_2@@QEAA@QEAVXMLScanner@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IllegalArgumentException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IllegalArgumentException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0IllegalArgumentException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InMemMsgLoader@xercesc_3_2@@QEAA@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InputSource@xercesc_3_2@@IEAA@QEBD0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InputSource@xercesc_3_2@@IEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InputSource@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidCastException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidCastException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidCastException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidDatatypeFacetException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidDatatypeFacetException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidDatatypeFacetException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidDatatypeValueException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidDatatypeValueException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0InvalidDatatypeValueException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0KVStringPair@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0KVStringPair@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0KVStringPair@xercesc_3_2@@QEAA@QEB_W0_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0KVStringPair@xercesc_3_2@@QEAA@QEB_W_K01QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ListDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ListDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0LocalFileFormatTarget@xercesc_3_2@@QEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0LocalFileFormatTarget@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0LocalFileInputSource@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0LocalFileInputSource@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0MalformedURLException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0MalformedURLException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0MalformedURLException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0MemBufInputSource@xercesc_3_2@@QEAA@QEBE_KQEBD_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0MonthDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0MonthDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0MonthDayDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0MonthDayDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NCNameDatatypeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NCNameDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NCNameDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NOTATIONDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NOTATIONDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NameDatatypeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NameDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NameDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NamespaceScope@xercesc_3_2@@QEAA@QEBV01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NetAccessorException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NetAccessorException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NetAccessorException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NoSuchElementException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NoSuchElementException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NoSuchElementException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NullPointerException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NullPointerException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NullPointerException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NumberFormatException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NumberFormatException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0NumberFormatException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0OpFactory@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0PSVIAttribute@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0PSVIAttributeList@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0PSVIElement@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ParenToken@xercesc_3_2@@QEAA@W4tokType@Token@1@QEAV31@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ParseException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ParseException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ParseException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ParserForXMLSchema@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0QName@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0QName@xercesc_3_2@@QEAA@QEB_W0IQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0QNameDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0QNameDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0RangeToken@xercesc_3_2@@QEAA@W4tokType@Token@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0RangeTokenMap@xercesc_3_2@@IEAA@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0RegularExpression@xercesc_3_2@@QEAA@QEBD0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0RegularExpression@xercesc_3_2@@QEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0RegularExpression@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0RuntimeException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0RuntimeException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0RuntimeException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAX2XMLFilterImpl@xercesc_3_2@@QEAA@PEAVSAX2XMLReader@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAX2XMLReaderImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXException@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXException@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXException@xercesc_3_2@@QEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXException@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXNotRecognizedException@xercesc_3_2@@QEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXNotRecognizedException@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXNotSupportedException@xercesc_3_2@@QEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXNotSupportedException@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXParseException@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXParseException@xercesc_3_2@@QEAA@QEB_W00_K1QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXParseException@xercesc_3_2@@QEAA@QEB_WAEBVLocator@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SAXParser@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaAttDef@xercesc_3_2@@QEAA@PEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaAttDef@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaAttDef@xercesc_3_2@@QEAA@QEB_W0H0W4AttTypes@XMLAttDef@1@W4DefAttTypes@31@0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaAttDef@xercesc_3_2@@QEAA@QEB_W0HW4AttTypes@XMLAttDef@1@W4DefAttTypes@31@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaAttDefList@xercesc_3_2@@QEAA@QEAV?$RefHash2KeysTableOf@VSchemaAttDef@xercesc_3_2@@UStringHasher@2@@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaDateTimeException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaDateTimeException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaDateTimeException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaElementDecl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaElementDecl@xercesc_3_2@@QEAA@QEBVQName@1@W4ModelTypes@01@IQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaElementDecl@xercesc_3_2@@QEAA@QEB_W0HW4ModelTypes@01@IQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaGrammar@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaInfo@xercesc_3_2@@QEAA@GHHHQEBVNamespaceScope@1@QEB_W1QEBVDOMElement@1@PEAVXMLScanner@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SchemaValidator@xercesc_3_2@@QEAA@QEAVXMLErrorReporter@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0SelectorMatcher@xercesc_3_2@@AEAA@QEAVXercesXPath@1@QEAVIC_Selector@1@QEAVFieldActivator@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0StdInInputSource@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0StringDatatypeValidator@xercesc_3_2@@IEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@21@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0StringDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0StringDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0StringOp@xercesc_3_2@@QEAA@W4opType@Op@1@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0StringToken@xercesc_3_2@@QEAA@W4tokType@Token@1@QEB_WHQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TimeDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TimeDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TokenFactory@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TranscodeFromStr@xercesc_3_2@@QEAA@PEBE_KPEBDPEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TranscodeToStr@xercesc_3_2@@QEAA@PEB_WPEBDPEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TranscodeToStr@xercesc_3_2@@QEAA@PEB_W_KPEBDPEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TranscodingException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TranscodingException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TranscodingException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0TraverseSchema@xercesc_3_2@@QEAA@QEAVDOMElement@1@QEAVXMLStringPool@1@QEAVSchemaGrammar@1@QEAVGrammarResolver@1@PEAV?$RefHash2KeysTableOf@VSchemaInfo@xercesc_3_2@@UStringHasher@2@@1@4QEAVXMLScanner@1@QEB_WQEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVMemoryManager@1@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0URLInputSource@xercesc_3_2@@QEAA@AEBVXMLURL@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0URLInputSource@xercesc_3_2@@QEAA@QEB_W00QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0URLInputSource@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0URLInputSource@xercesc_3_2@@QEAA@QEB_WQEBD1QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0URLInputSource@xercesc_3_2@@QEAA@QEB_WQEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UTFDataFormatException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UTFDataFormatException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UTFDataFormatException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnexpectedEOFException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnexpectedEOFException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnexpectedEOFException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnicodeRangeFactory@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnionDatatypeValidator@xercesc_3_2@@QEAA@QEAV?$RefVectorOf@VDatatypeValidator@xercesc_3_2@@@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnionDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@QEAV?$RefVectorOf@VDatatypeValidator@xercesc_3_2@@@1@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnionDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnionOp@xercesc_3_2@@QEAA@W4opType@Op@1@_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnionToken@xercesc_3_2@@QEAA@W4tokType@Token@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnsupportedEncodingException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnsupportedEncodingException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0UnsupportedEncodingException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ValidationContextImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0ValueStore@xercesc_3_2@@QEAA@QEAVIdentityConstraint@1@QEAVXMLScanner@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0Win32LCPTranscoder@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0Win32TransService@xercesc_3_2@@QEAA@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0Win32Transcoder@xercesc_3_2@@QEAA@QEB_WI_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0Wrapper4DOMLSInput@xercesc_3_2@@QEAA@QEAVDOMLSInput@1@PEAVDOMLSResourceResolver@1@_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0Wrapper4InputSource@xercesc_3_2@@QEAA@QEAVInputSource@1@_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XIncludeLocation@xercesc_3_2@@QEAA@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLAbstractDoubleFloat@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLAttDef@xercesc_3_2@@IEAA@QEB_WW4AttTypes@01@W4DefAttTypes@01@0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLAttr@xercesc_3_2@@QEAA@IQEB_W00W4AttTypes@XMLAttDef@1@_NQEAVMemoryManager@1@PEAVDatatypeValidator@1@2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLAttr@xercesc_3_2@@QEAA@IQEB_W0W4AttTypes@XMLAttDef@1@_NQEAVMemoryManager@1@PEAVDatatypeValidator@1@2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLAttr@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLBigDecimal@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLBigDecimal@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLBigInteger@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLBigInteger@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDTDDescription@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDTDDescriptionImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDTDDescriptionImpl@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDateTime@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDateTime@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDateTime@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDateTime@xercesc_3_2@@QEAA@_J_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDouble@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLDouble@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLEBCDICTranscoder@xercesc_3_2@@QEAA@QEB_W_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLEntityDecl@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLEntityDecl@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLEntityDecl@xercesc_3_2@@QEAA@QEB_W_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLException@xercesc_3_2@@QEAA@QEBD_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLFloat@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLFloat@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLFormatter@xercesc_3_2@@QEAA@QEBD0QEAVXMLFormatTarget@1@W4EscapeFlags@01@W4UnRepFlags@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLFormatter@xercesc_3_2@@QEAA@QEBDQEAVXMLFormatTarget@1@W4EscapeFlags@01@W4UnRepFlags@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLFormatter@xercesc_3_2@@QEAA@QEB_W0QEAVXMLFormatTarget@1@W4EscapeFlags@01@W4UnRepFlags@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLFormatter@xercesc_3_2@@QEAA@QEB_WQEAVXMLFormatTarget@1@W4EscapeFlags@01@W4UnRepFlags@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLGrammarPoolImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLIBM1047Transcoder@xercesc_3_2@@QEAA@QEB_W_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLIBM1140Transcoder@xercesc_3_2@@QEAA@QEB_W_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLMutex@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLMutexLock@xercesc_3_2@@QEAA@QEAVXMLMutex@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLNotationDecl@xercesc_3_2@@QEAA@QEB_W000QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLPlatformUtilsException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLPlatformUtilsException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLPlatformUtilsException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLRangeFactory@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLReader@xercesc_3_2@@QEAA@QEB_W0QEAVBinInputStream@1@0W4RefFrom@01@W4Types@01@W4Sources@01@_N5_KW4XMLVersion@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLReader@xercesc_3_2@@QEAA@QEB_W0QEAVBinInputStream@1@W4Encodings@XMLRecognizer@1@W4RefFrom@01@W4Types@01@W4Sources@01@_N6_KW4XMLVersion@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLReader@xercesc_3_2@@QEAA@QEB_W0QEAVBinInputStream@1@W4RefFrom@01@W4Types@01@W4Sources@01@_N5_KW4XMLVersion@01@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLRefInfo@xercesc_3_2@@QEAA@QEB_W_N1QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLSchemaDescription@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLSchemaDescriptionImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLSchemaDescriptionImpl@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLStringPool@xercesc_3_2@@QEAA@IQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLStringPool@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLStringTokenizer@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLStringTokenizer@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLTranscoder@xercesc_3_2@@IEAA@QEB_W_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLURL@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLURL@xercesc_3_2@@QEAA@AEBV01@QEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLURL@xercesc_3_2@@QEAA@AEBV01@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLURL@xercesc_3_2@@QEAA@QEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLURL@xercesc_3_2@@QEAA@QEB_WQEBDQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XMLWin1252Transcoder@xercesc_3_2@@QEAA@QEB_W_KQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XPathException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XPathException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XPathException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XPathMatcherStack@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSAnnotation@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSAnnotation@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSAttributeDeclaration@xercesc_3_2@@QEAA@QEAVSchemaAttDef@1@QEAVXSSimpleTypeDefinition@1@QEAVXSAnnotation@1@QEAVXSModel@1@W4SCOPE@XSConstants@1@PEAVXSComplexTypeDefinition@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSAttributeGroupDefinition@xercesc_3_2@@QEAA@QEAVXercesAttGroupInfo@1@QEAV?$RefVectorOf@VXSAttributeUse@xercesc_3_2@@@1@QEAVXSWildcard@1@QEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSAttributeUse@xercesc_3_2@@QEAA@QEAVXSAttributeDeclaration@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSComplexTypeDefinition@xercesc_3_2@@QEAA@QEAVComplexTypeInfo@1@QEAVXSWildcard@1@QEAVXSSimpleTypeDefinition@1@QEAV?$RefVectorOf@VXSAttributeUse@xercesc_3_2@@@1@QEAVXSTypeDefinition@1@QEAVXSParticle@1@QEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSDDOMParser@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSDElementNSImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSElementDeclaration@xercesc_3_2@@QEAA@QEAVSchemaElementDecl@1@QEAVXSTypeDefinition@1@QEAV01@QEAVXSAnnotation@1@QEAV?$XSNamedMap@VXSIDCDefinition@xercesc_3_2@@@1@QEAVXSModel@1@W4SCOPE@XSConstants@1@QEAVXSComplexTypeDefinition@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSFacet@xercesc_3_2@@QEAA@W4FACET@XSSimpleTypeDefinition@1@QEB_W_NQEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSIDCDefinition@xercesc_3_2@@QEAA@QEAVIdentityConstraint@1@QEAV01@QEAVXSAnnotation@1@QEAV?$RefArrayVectorOf@_W@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSModel@xercesc_3_2@@QEAA@PEAV01@PEAVGrammarResolver@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSModel@xercesc_3_2@@QEAA@PEAVXMLGrammarPool@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSModelGroup@xercesc_3_2@@QEAA@W4COMPOSITOR_TYPE@01@QEAV?$RefVectorOf@VXSParticle@xercesc_3_2@@@1@QEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSModelGroupDefinition@xercesc_3_2@@QEAA@QEAVXercesGroupInfo@1@QEAVXSParticle@1@QEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSMultiValueFacet@xercesc_3_2@@QEAA@W4FACET@XSSimpleTypeDefinition@1@PEAV?$RefArrayVectorOf@_W@1@_NQEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSNamespaceItem@xercesc_3_2@@QEAA@QEAVXSModel@1@QEAVSchemaGrammar@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSNamespaceItem@xercesc_3_2@@QEAA@QEAVXSModel@1@QEB_WQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSNotationDeclaration@xercesc_3_2@@QEAA@QEAVXMLNotationDecl@1@QEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSObject@xercesc_3_2@@QEAA@W4COMPONENT_TYPE@XSConstants@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSObjectFactory@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSParticle@xercesc_3_2@@QEAA@W4TERM_TYPE@01@QEAVXSModel@1@QEAVXSObject@1@_K3_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSSimpleTypeDefinition@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@W4VARIETY@01@QEAVXSTypeDefinition@1@QEAV01@QEAV?$RefVectorOf@VXSSimpleTypeDefinition@xercesc_3_2@@@1@PEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSTypeDefinition@xercesc_3_2@@QEAA@W4TYPE_CATEGORY@01@QEAV01@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSWildcard@xercesc_3_2@@QEAA@QEAVSchemaAttDef@1@QEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSWildcard@xercesc_3_2@@QEAA@QEBVContentSpecNode@1@QEAVXSAnnotation@1@QEAVXSModel@1@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSerializationException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@0000PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSerializationException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSerializationException@xercesc_3_2@@QEAA@QEBD_KW4Codes@XMLExcepts@1@QEB_W333PEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSerializeEngine@xercesc_3_2@@QEAA@PEAVBinInputStream@1@QEAVXMLGrammarPool@1@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XSerializeEngine@xercesc_3_2@@QEAA@PEAVBinOutputStream@1@QEAVXMLGrammarPool@1@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XercesGroupInfo@xercesc_3_2@@QEAA@IIQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XercesGroupInfo@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XercesNodeTest@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XercesNodeTest@xercesc_3_2@@QEAA@FQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XercesNodeTest@xercesc_3_2@@QEAA@QEBVQName@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XercesNodeTest@xercesc_3_2@@QEAA@QEB_WIQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XercesStep@xercesc_3_2@@QEAA@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0XercesXPath@xercesc_3_2@@QEAA@QEB_WQEAVXMLStringPool@1@QEAVXercesNamespaceResolver@1@I_NQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0YearDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0YearDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0YearMonthDatatypeValidator@xercesc_3_2@@QEAA@QEAVDatatypeValidator@1@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@QEAV?$RefArrayVectorOf@_W@1@HQEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??0YearMonthDatatypeValidator@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1?$ArrayJanitor@E@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1?$ArrayJanitor@_W@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ASCIIRangeFactory@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1AnyURIDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ArrayIndexOutOfBoundsException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1Base64BinaryDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1BinFileInputStream@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1BinFileOutputStream@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1BinHTTPInputStreamCommon@xercesc_3_2@@MEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1BinHTTPURLInputStream@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1BinMemInputStream@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1BinMemOutputStream@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1BlockRangeFactory@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1CharToken@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ClosureToken@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ComplexTypeInfo@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ConcatToken@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DGXMLScanner@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMAttrImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMAttrNSImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMCDATASectionImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMCommentImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMDocumentFragmentImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMDocumentImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMDocumentTypeImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMElementImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMElementNSImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMEntityImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMEntityReferenceImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMLSException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMLSParserImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMNotationImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMParentNode@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMProcessingInstructionImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMRangeException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMTextImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMXPathException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMXPathExpressionImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMXPathNSResolver@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DOMXPathNSResolverImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DTDAttDef@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DTDElementDecl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DTDEntityDecl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DTDGrammar@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DTDScanner@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DatatypeValidatorFactory@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DateDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DateTimeDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DayDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DecimalDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DoubleDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1DurationDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ENTITYDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ElemStack@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1EmptyStackException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1EncodingValidator@xercesc_3_2@@AEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1FieldActivator@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1FieldMatcher@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1FieldValueMap@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1FloatDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1GeneralAttributeCheck@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1GrammarResolver@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1HexBinaryDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1IDDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1IDREFDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1IOException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1IllegalArgumentException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1InvalidCastException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1InvalidDatatypeFacetException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1InvalidDatatypeValueException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ListDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1LocalFileFormatTarget@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1LocalFileInputSource@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1MalformedURLException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1MemBufInputSource@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1MonthDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1MonthDayDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1NCNameDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1NOTATIONDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1NameDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1NamespaceScope@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1NetAccessorException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1NoSuchElementException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1NullPointerException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1NumberFormatException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ParenToken@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ParseException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ParserForXMLSchema@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1QNameDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1RangeToken@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ReaderMgr@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1RegularExpression@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1RuntimeException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SAX2XMLReaderImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SAXParser@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SchemaAttDef@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SchemaDateTimeException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SchemaElementDecl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SchemaGrammar@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SchemaInfo@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SchemaValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1SelectorMatcher@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1StdInInputSource@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1StringDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1StringToken@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1TimeDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1TranscodeFromStr@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1TranscodeToStr@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1TranscodingException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1TraverseSchema@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1URLInputSource@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1UTFDataFormatException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1UnexpectedEOFException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1UnicodeRangeFactory@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1UnionToken@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1UnsupportedEncodingException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ValidationContextImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ValueStore@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1ValueStoreCache@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1WFElemStack@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1WFXMLScanner@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1Win32LCPTranscoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1Win32TransService@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1Win32Transcoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1Wrapper4DOMLSInput@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XML256TableTranscoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XML88591Transcoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLASCIITranscoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLAbstractDoubleFloat@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLAttDef@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLAttr@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLBigDecimal@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLBufferMgr@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLChTranscoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLDTDDescription@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLDTDDescriptionImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLDateTime@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLDouble@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLEBCDICTranscoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLFloat@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLGrammarPoolImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLIBM1047Transcoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLIBM1140Transcoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLMutex@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLMutexLock@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLPlatformUtilsException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLRangeFactory@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLSchemaDescription@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLSchemaDescriptionImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLStringPool@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLStringTokenizer@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLUCS4Transcoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLUTF16Transcoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLUTF8Transcoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XMLWin1252Transcoder@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XPathException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XPathMatcherStack@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSAXMLScanner@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSAnnotation@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSAttributeDeclaration@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSAttributeGroupDefinition@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSAttributeUse@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSComplexTypeDefinition@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSDDOMParser@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSDElementNSImpl@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSElementDeclaration@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSFacet@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSIDCDefinition@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSModel@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSModelGroup@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSModelGroupDefinition@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSMultiValueFacet@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSNamespaceItem@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSNotationDeclaration@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSObjectFactory@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSParticle@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSSimpleTypeDefinition@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSTypeDefinition@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSWildcard@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSerializationException@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1XSerializeEngine@xercesc_3_2@@QEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1YearDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??1YearMonthDatatypeValidator@xercesc_3_2@@UEAA@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??4Context@RegularExpression@xercesc_3_2@@QEAAAEAV012@AEBV012@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??4SAXException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??4SAXParseException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??4XMLURL@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??4XercesNodeTest@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??4XercesStep@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAF@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAJ@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAK@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAM@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEAN@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??5XSerializeEngine@xercesc_3_2@@QEAAAEAV01@AEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@F@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@J@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@M@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??8IdentityConstraint@xercesc_3_2@@QEBA_NAEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??8QName@xercesc_3_2@@QEBA_NAEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??8XMLURL@xercesc_3_2@@QEBA_NAEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??8XercesLocationPath@xercesc_3_2@@QEBA_NAEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??8XercesXPath@xercesc_3_2@@QEBA_NAEBV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ASCIIRangeFactory@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AbstractDOMParser@xercesc_3_2@@6BDocTypeHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AbstractDOMParser@xercesc_3_2@@6BPSVIHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AbstractDOMParser@xercesc_3_2@@6BXMLDocumentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AbstractDOMParser@xercesc_3_2@@6BXMLEntityHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AbstractDOMParser@xercesc_3_2@@6BXMLErrorReporter@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AbstractNumericFacetValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AbstractNumericValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AbstractStringValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AnySimpleTypeDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AnyURIDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ArrayIndexOutOfBoundsException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7AttributeList@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Attributes@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Base64BinaryDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BinFileInputStream@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BinFileOutputStream@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BinHTTPInputStreamCommon@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BinHTTPURLInputStream@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BinInputStream@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BinMemInputStream@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BinMemOutputStream@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BinOutputStream@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BlockRangeFactory@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7BooleanDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7CharOp@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7CharToken@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ChildOp@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ClosureToken@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ComplexTypeInfo@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ConcatToken@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ContentHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ContentSpecNode@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DGXMLScanner@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMAttr@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMAttrImpl@xercesc_3_2@@6BDOMAttr@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMAttrImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMAttrImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMAttrMapImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMAttrNSImpl@xercesc_3_2@@6BDOMAttr@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMAttrNSImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMAttrNSImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMCDATASection@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMCDATASectionImpl@xercesc_3_2@@6BDOMCDATASection@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMCDATASectionImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMCDATASectionImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMCharacterData@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMComment@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMCommentImpl@xercesc_3_2@@6BDOMComment@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMCommentImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMCommentImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMConfiguration@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMConfigurationImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDeepNodeListImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocument@xercesc_3_2@@6BDOMDocumentRange@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocument@xercesc_3_2@@6BDOMDocumentTraversal@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocument@xercesc_3_2@@6BDOMNode@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocument@xercesc_3_2@@6BDOMXPathEvaluator@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentFragment@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentFragmentImpl@xercesc_3_2@@6BDOMDocumentFragment@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentFragmentImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentFragmentImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentImpl@xercesc_3_2@@6BDOMDocumentRange@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentImpl@xercesc_3_2@@6BDOMDocumentTraversal@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentImpl@xercesc_3_2@@6BDOMMemoryManager@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentImpl@xercesc_3_2@@6BDOMNode@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentImpl@xercesc_3_2@@6BDOMXPathEvaluator@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentRange@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentTraversal@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentType@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentTypeImpl@xercesc_3_2@@6BDOMDocumentType@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentTypeImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentTypeImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMDocumentTypeImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElement@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElementImpl@xercesc_3_2@@6BDOMElement@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElementImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElementImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElementImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElementNSImpl@xercesc_3_2@@6BDOMElement@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElementNSImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElementNSImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMElementNSImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntity@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntityImpl@xercesc_3_2@@6BDOMEntity@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntityImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntityImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntityReference@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntityReferenceImpl@xercesc_3_2@@6BDOMEntityReference@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntityReferenceImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntityReferenceImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMEntityReferenceImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMError@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMErrorHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMErrorImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMImplementation@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMImplementationImpl@xercesc_3_2@@6BDOMImplementation@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMImplementationImpl@xercesc_3_2@@6BDOMImplementationSource@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMImplementationLS@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMImplementationList@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMImplementationListImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMImplementationSource@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSInput@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSInputImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSOutput@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSOutputImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParser@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParserFilter@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParserImpl@xercesc_3_2@@6BDOMConfiguration@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParserImpl@xercesc_3_2@@6BDOMLSParser@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParserImpl@xercesc_3_2@@6BDocTypeHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParserImpl@xercesc_3_2@@6BPSVIHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParserImpl@xercesc_3_2@@6BXMLDocumentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParserImpl@xercesc_3_2@@6BXMLEntityHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSParserImpl@xercesc_3_2@@6BXMLErrorReporter@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSResourceResolver@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSSerializer@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSSerializerFilter@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSSerializerImpl@xercesc_3_2@@6BDOMConfiguration@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLSSerializerImpl@xercesc_3_2@@6BDOMLSSerializer@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLocator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMLocatorImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMMemoryManager@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNamedNodeMap@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNamedNodeMapImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNode@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNodeFilter@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNodeIterator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNodeIteratorImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNodeList@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNodeListImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNotation@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNotationImpl@xercesc_3_2@@6BDOMNotation@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMNotationImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMPSVITypeInfo@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMParentNode@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMProcessingInstruction@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMProcessingInstructionImpl@xercesc_3_2@@6BDOMProcessingInstruction@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMProcessingInstructionImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMProcessingInstructionImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMRange@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMRangeException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMRangeImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMStringList@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMStringListImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMText@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMTextImpl@xercesc_3_2@@6BDOMText@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMTextImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMTextImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMTreeWalker@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMTreeWalkerImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMTypeInfo@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMPSVITypeInfo@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMUserDataHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathEvaluator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathExpression@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathExpressionImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathNSResolver@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathNSResolverImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathNamespace@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathResult@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DOMXPathResultImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DTDAttDef@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DTDAttDefList@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DTDElementDecl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DTDEntityDecl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DTDGrammar@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DTDHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DTDScanner@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DTDValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DatatypeValidatorFactory@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DateDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DateTimeDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DateTimeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DayDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DecimalDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DeclHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DefaultHandler@xercesc_3_2@@6BContentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DefaultHandler@xercesc_3_2@@6BDTDHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DefaultHandler@xercesc_3_2@@6BDeclHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DefaultHandler@xercesc_3_2@@6BEntityResolver@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DefaultHandler@xercesc_3_2@@6BErrorHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DefaultHandler@xercesc_3_2@@6BLexicalHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DefaultPanicHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DocTypeHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DocumentHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DoubleDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7DurationDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ENTITYDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7EmptyStackException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7EntityResolver@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ErrorHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7FieldMatcher@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7FloatDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Grammar@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7HandlerBase@xercesc_3_2@@6BDTDHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7HandlerBase@xercesc_3_2@@6BDocumentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7HandlerBase@xercesc_3_2@@6BEntityResolver@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7HandlerBase@xercesc_3_2@@6BErrorHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7HasDOMChildImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7HasDOMNodeImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7HasDOMParentImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7HexBinaryDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IC_Field@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IC_Key@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IC_KeyRef@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IC_Selector@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IC_Unique@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IDDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IDREFDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IGXMLScanner@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IOException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IdentityConstraint@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IdentityConstraintHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7IllegalArgumentException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7InMemMsgLoader@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7InputSource@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7InvalidCastException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7InvalidDatatypeFacetException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7InvalidDatatypeValueException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7KVStringPair@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7LexicalHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ListDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7LocalFileFormatTarget@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7LocalFileInputSource@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Locator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7MalformedURLException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Match@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7MemBufFormatTarget@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7MemBufInputSource@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7MemoryManager@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7MemoryManagerImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ModifierOp@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7MonthDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7MonthDayDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7NCNameDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7NOTATIONDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7NameDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7NamespaceScope@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7NetAccessorException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7NoSuchElementException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7NullPointerException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7NumberFormatException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Op@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7PSVIAttribute@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7PSVIElement@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7PSVIHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7PSVIItem@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7PanicHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ParenToken@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ParseException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Parser@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ParserForXMLSchema@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7QName@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7QNameDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7RangeFactory@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7RangeOp@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7RangeToken@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ReaderMgr@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7RegularExpression@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7RegxParser@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7RuntimeException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLFilter@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLFilterImpl@xercesc_3_2@@6BContentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLFilterImpl@xercesc_3_2@@6BDTDHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLFilterImpl@xercesc_3_2@@6BEntityResolver@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLFilterImpl@xercesc_3_2@@6BErrorHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLFilterImpl@xercesc_3_2@@6BSAX2XMLFilter@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLReader@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLReaderImpl@xercesc_3_2@@6BDocTypeHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLReaderImpl@xercesc_3_2@@6BSAX2XMLReader@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLReaderImpl@xercesc_3_2@@6BXMLDocumentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLReaderImpl@xercesc_3_2@@6BXMLEntityHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAX2XMLReaderImpl@xercesc_3_2@@6BXMLErrorReporter@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXNotRecognizedException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXNotSupportedException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXParseException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXParser@xercesc_3_2@@6BDocTypeHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXParser@xercesc_3_2@@6BParser@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXParser@xercesc_3_2@@6BXMLDocumentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXParser@xercesc_3_2@@6BXMLEntityHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SAXParser@xercesc_3_2@@6BXMLErrorReporter@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SGXMLScanner@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SchemaAttDef@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SchemaAttDefList@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SchemaDateTimeException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SchemaElementDecl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SchemaGrammar@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SchemaValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SecurityManager@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7SelectorMatcher@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7StdInInputSource@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7StdOutFormatTarget@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7StringDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7StringOp@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7StringToken@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7TimeDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Token@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7TranscodingException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7URLInputSource@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7UTFDataFormatException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7UnexpectedEOFException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7UnicodeRangeFactory@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7UnionDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7UnionOp@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7UnionToken@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7UnsupportedEncodingException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ValidationContext@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7ValidationContextImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7VecAttrListImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7VecAttributesImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7WFXMLScanner@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Win32LCPTranscoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Win32TransService@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Win32Transcoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7WinSockNetAccessor@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Wrapper4DOMLSInput@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7Wrapper4InputSource@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XML256TableTranscoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XML88591Transcoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLASCIITranscoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLAbstractDoubleFloat@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLAttDef@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLAttDefList@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLBigDecimal@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLBufferFullHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLChTranscoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLContentModel@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLDTDDescription@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLDTDDescriptionImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLDateTime@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLDeleter@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLDocumentHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLDouble@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLEBCDICTranscoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLElementDecl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLEntityDecl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLEntityHandler@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLEntityResolver@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLErrorReporter@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLFloat@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLFormatTarget@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLGrammarDescription@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLGrammarPool@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLGrammarPoolImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLIBM1047Transcoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLIBM1140Transcoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLLCPTranscoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLMsgLoader@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLNetAccessor@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLNotationDecl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLNumber@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLPlatformUtilsException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLRangeFactory@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLRefInfo@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLScanner@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLSchemaDescription@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLSchemaDescriptionImpl@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLStringPool@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLSynchronizedStringPool@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLTransService@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLTranscoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLUCS4Transcoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLURL@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLUTF16Transcoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLUTF8Transcoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLUri@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XMLWin1252Transcoder@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XPathException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XPathMatcher@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XPathScanner@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XPathScannerForSchema@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSAXMLScanner@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSAnnotation@xercesc_3_2@@6BXSObject@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSAnnotation@xercesc_3_2@@6BXSerializable@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSAttributeDeclaration@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSAttributeGroupDefinition@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSAttributeUse@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSComplexTypeDefinition@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDDOMParser@xercesc_3_2@@6BDocTypeHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDDOMParser@xercesc_3_2@@6BPSVIHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDDOMParser@xercesc_3_2@@6BXMLDocumentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDDOMParser@xercesc_3_2@@6BXMLEntityHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDDOMParser@xercesc_3_2@@6BXMLErrorReporter@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDElementNSImpl@xercesc_3_2@@6BDOMElement@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDElementNSImpl@xercesc_3_2@@6BHasDOMChildImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDElementNSImpl@xercesc_3_2@@6BHasDOMNodeImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDElementNSImpl@xercesc_3_2@@6BHasDOMParentImpl@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDErrorReporter@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSDLocator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSElementDeclaration@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSFacet@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSIDCDefinition@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSModelGroup@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSModelGroupDefinition@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSMultiValueFacet@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSNotationDeclaration@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSObject@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSParticle@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSSimpleTypeDefinition@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSTypeDefinition@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSWildcard@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSerializable@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XSerializationException@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesAttGroupInfo@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesDOMParser@xercesc_3_2@@6BDocTypeHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesDOMParser@xercesc_3_2@@6BPSVIHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesDOMParser@xercesc_3_2@@6BXMLDocumentHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesDOMParser@xercesc_3_2@@6BXMLEntityHandler@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesDOMParser@xercesc_3_2@@6BXMLErrorReporter@1@@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesGroupInfo@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesLocationPath@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesNamespaceResolver@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesNodeTest@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesStep@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7XercesXPath@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7YearDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_7YearMonthDatatypeValidator@xercesc_3_2@@6B@ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FAnySimpleTypeDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FAnyURIDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FBase64BinaryDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FBinMemOutputStream@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FBooleanDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FContentLeafNameTypeVector@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FContext@RegularExpression@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDOMLSInputImpl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDOMLSOutputImpl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDOMTypeInfoImpl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDTDAttDef@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDTDElementDecl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDTDEntityDecl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDTDValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDatatypeValidatorFactory@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDateDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDateTimeDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDayDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDecimalDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDoubleDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FDurationDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FENTITYDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FFieldValueMap@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FFloatDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FGeneralAttributeCheck@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FHexBinaryDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FIC_Field@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FIC_KeyRef@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FIC_Selector@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FIDDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FIDREFDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FInputSource@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FKVStringPair@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FListDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FMemBufFormatTarget@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FMonthDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FMonthDayDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FNCNameDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FNOTATIONDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FNameDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FPSVIAttribute@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FPSVIElement@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FPSVIItem@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FParserForXMLSchema@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FQName@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FQNameDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FReaderMgr@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FRegxParser@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FSAXNotRecognizedException@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FSAXNotSupportedException@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FSchemaAttDef@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FSchemaAttDefList@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FSchemaElementDecl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FStdInInputSource@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FStringDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FTimeDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FUnionDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLAbstractDoubleFloat@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLAttDef@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLBigDecimal@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLBufferMgr@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLDTDDescription@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLDTDDescriptionImpl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLDouble@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLElementDecl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLEntityDecl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLFloat@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLGrammarDescription@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLNotationDecl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLRefInfo@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLSchemaDescription@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLSchemaDescriptionImpl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLURL@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXMLUri@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXSDErrorReporter@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXercesAttGroupInfo@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXercesDOMParser@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXercesLocationPath@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXercesNodeTest@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXercesStep@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FXercesXPath@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FYearDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_FYearMonthDatatypeValidator@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ??_OXSDElementNSImpl@xercesc_3_2@@QEAAXAEAV01@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?Assert@XSerializeEngine@xercesc_3_2@@AEBAX_NW4Codes@XMLExcepts@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?Cleanup@BinHTTPURLInputStream@xercesc_3_2@@SAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?INDETERMINATE@AbstractNumericFacetValidator@xercesc_3_2@@1HB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?INITIALSIZE@RangeToken@xercesc_3_2@@2IB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?INITIALSIZE@UnionToken@xercesc_3_2@@0GB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?Initialize@BinHTTPURLInputStream@xercesc_3_2@@CAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?Initialize@XMLPlatformUtils@xercesc_3_2@@SAXQEBD0QEAVPanicHandler@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?Initialize@XMLPlatformUtils@xercesc_3_2@@SAX_K00QEBD1QEAVPanicHandler@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?MARK_OR_RESERVED_CHARACTERS@XMLUri@xercesc_3_2@@0QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?PATH_CHARACTERS@XMLUri@xercesc_3_2@@0QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?REG_NAME_CHARACTERS@XMLUri@xercesc_3_2@@0QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?SINGLE_LINE@RegularExpression@xercesc_3_2@@2IB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?TOBERELEASED@DOMNodeImpl@xercesc_3_2@@2GB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?Terminate@XMLPlatformUtils@xercesc_3_2@@SAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?TextDecl@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?UTF16_MAX@Token@xercesc_3_2@@2HB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?XMLDecl@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W000@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?XMLDecl@DOMLSParserImpl@xercesc_3_2@@UEAAXQEB_W000@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?abort@DOMLSParserImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?acceptNode@DOMNodeIteratorImpl@xercesc_3_2@@IEAA_NPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?acceptNode@DOMTreeWalkerImpl@xercesc_3_2@@IEAAFPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?activateField@FieldActivator@xercesc_3_2@@QEAAPEAVXPathMatcher@2@QEAVIC_Field@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?activateIdentityConstraint@IdentityConstraintHandler@xercesc_3_2@@QEAAXQEAVSchemaElementDecl@2@HIQEB_WAEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_KPEAVValidationContext@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?activateSelectorFor@IdentityConstraintHandler@xercesc_3_2@@AEAAXQEAVIdentityConstraint@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?add@DOMImplementationListImpl@xercesc_3_2@@QEAAXPEAVDOMImplementation@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?add@DOMStringListImpl@xercesc_3_2@@QEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addAnnotation@SchemaGrammar@xercesc_3_2@@QEAAXQEAVXSAnnotation@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addAnyAttDef@XercesAttGroupInfo@xercesc_3_2@@QEAAXQEAVSchemaAttDef@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addAttDef@ComplexTypeInfo@xercesc_3_2@@QEAAXQEAVSchemaAttDef@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addAttDef@DTDAttDefList@xercesc_3_2@@AEAAXPEAVDTDAttDef@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addAttDef@DTDElementDecl@xercesc_3_2@@QEAAXQEAVDTDAttDef@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addAttDef@SchemaAttDefList@xercesc_3_2@@AEAAXPEAVSchemaAttDef@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addAttDef@XercesAttGroupInfo@xercesc_3_2@@QEAAXQEAVSchemaAttDef@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addAttrToIDNodeMap@DOMAttrImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addChild@ElemStack@xercesc_3_2@@QEAA_KQEAVQName@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addChild@Token@xercesc_3_2@@UEAAXQEAV12@QEAVTokenFactory@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addChild@UnionToken@xercesc_3_2@@UEAAXQEAVToken@2@QEAVTokenFactory@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addComponentToIdVector@XSModel@xercesc_3_2@@AEAAXQEAVXSObject@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addComponentToNamespace@XSModel@xercesc_3_2@@AEAAXQEAVXSNamespaceItem@2@QEAVXSObject@2@_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addDocumentURIToCurrentInclusionHistoryStack@XIncludeUtils@xercesc_3_2@@AEAA_NPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addDuration@XMLDateTime@xercesc_3_2@@CAXPEAV12@QEBV12@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addElement@ComplexTypeInfo@xercesc_3_2@@QEAAXQEAVSchemaElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addElement@UnionOp@xercesc_3_2@@QEAAXQEAVOp@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addElement@XercesGroupInfo@xercesc_3_2@@QEAAXQEAVSchemaElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addEncoding@XMLTransService@xercesc_3_2@@SAXQEB_WQEAVENameMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addFailedRedefine@SchemaInfo@xercesc_3_2@@QEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addField@IdentityConstraint@xercesc_3_2@@QEAAXQEAVIC_Field@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addGlobalPrefix@ElemStack@xercesc_3_2@@QEAAXQEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addGrammarToXSModel@XSModel@xercesc_3_2@@AEAAXPEAVXSNamespaceItem@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addId@ValidationContextImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addIdRef@ValidationContextImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addIdentityConstraint@SchemaElementDecl@xercesc_3_2@@QEAAXQEAVIdentityConstraint@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addImportedNS@TraverseSchema@xercesc_3_2@@AEAAXH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addKeywordMap@RangeTokenMap@xercesc_3_2@@QEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addLevel@ElemStack@xercesc_3_2@@QEAA_KQEAVXMLElementDecl@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addLevel@ElemStack@xercesc_3_2@@QEAA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addLevel@WFElemStack@xercesc_3_2@@QEAA_KQEB_WII@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addLevel@WFElemStack@xercesc_3_2@@QEAA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addLoadPool@XSerializeEngine@xercesc_3_2@@AEAAXQEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addMatcher@XPathMatcherStack@xercesc_3_2@@QEAAXQEAVXPathMatcher@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addNamespaceBinding@DOMXPathNSResolverImpl@xercesc_3_2@@UEAAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addNewEntry@XMLStringPool@xercesc_3_2@@AEAAIQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addOrFind@XMLStringPool@xercesc_3_2@@UEAAIQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addOrFind@XMLSynchronizedStringPool@xercesc_3_2@@UEAAIQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addOrFind@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSAttributeDeclaration@2@QEAVSchemaAttDef@2@QEAVXSModel@2@QEAVXSComplexTypeDefinition@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addOrFind@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSComplexTypeDefinition@2@QEAVComplexTypeInfo@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addOrFind@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSElementDeclaration@2@QEAVSchemaElementDecl@2@QEAVXSModel@2@QEAVXSComplexTypeDefinition@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addOrFind@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSIDCDefinition@2@QEAVIdentityConstraint@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addOrFind@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSNotationDeclaration@2@QEAVXMLNotationDecl@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addOrFind@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSSimpleTypeDefinition@2@QEAVDatatypeValidator@2@QEAVXSModel@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addPrefix@ElemStack@xercesc_3_2@@QEAAXQEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addPrefix@NamespaceScope@xercesc_3_2@@QEAAXQEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addPrefix@WFElemStack@xercesc_3_2@@QEAAXQEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addRange@RangeToken@xercesc_3_2@@UEAAXHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addRange@Token@xercesc_3_2@@UEAAXHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addRangeMap@RangeTokenMap@xercesc_3_2@@QEAAXQEB_WQEAVRangeFactory@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addRecursingType@SchemaInfo@xercesc_3_2@@QEAAXQEBVDOMElement@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addResult@DOMXPathResultImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addS4SToXSModel@XSModel@xercesc_3_2@@AEAAXQEAVXSNamespaceItem@2@QEAV?$RefHashTableOf@VDatatypeValidator@xercesc_3_2@@UStringHasher@2@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addSchemaInfo@SchemaInfo@xercesc_3_2@@QEAAXQEAV12@W4ListType@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addSource@DOMImplementationRegistry@xercesc_3_2@@SAXPEAVDOMImplementationSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addStep@XercesLocationPath@xercesc_3_2@@QEAAXQEAVXercesStep@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addStorePool@XSerializeEngine@xercesc_3_2@@AEAAXQEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addToken@XPathScanner@xercesc_3_2@@MEAAXQEAV?$ValueVectorOf@H@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addToken@XPathScannerForSchema@xercesc_3_2@@MEAAXQEAV?$ValueVectorOf@H@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?addValue@ValueStore@xercesc_3_2@@QEAAXQEAVFieldActivator@2@QEAVIC_Field@2@QEAVDatatypeValidator@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?adoptNode@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?alignBufCur@XSerializeEngine@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?alignPointerForNewBlockAllocation@XMLPlatformUtils@xercesc_3_2@@SA_K_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?allAreCleared@BitSet@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?allAreSet@BitSet@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?allMatches@RegularExpression@xercesc_3_2@@QEBAXQEB_W_K1PEAV?$RefVectorOf@VMatch@xercesc_3_2@@@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?allocate@DOMDocumentImpl@xercesc_3_2@@UEAAPEAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?allocate@DOMDocumentImpl@xercesc_3_2@@UEAAPEAX_KW4NodeObjectType@DOMMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?allocate@MemoryManagerImpl@xercesc_3_2@@UEAAPEAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?analyzeFirstCharacter@Token@xercesc_3_2@@QEAA?AW4firstCharacterOptions@12@QEAVRangeToken@2@HQEAVTokenFactory@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?andWith@BitSet@xercesc_3_2@@QEAAXAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?anyAttributeAt@XercesAttGroupInfo@xercesc_3_2@@QEAAPEAVSchemaAttDef@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?anyAttributeAt@XercesAttGroupInfo@xercesc_3_2@@QEBAPEBVSchemaAttDef@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?anyAttributeValidation@IGXMLScanner@xercesc_3_2@@AEAA_NPEAVSchemaAttDef@2@IAEA_N1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?anyAttributeValidation@SGXMLScanner@xercesc_3_2@@AEAA_NPEAVSchemaAttDef@2@IAEA_N1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?append@CharBuffer@xercesc_3_2@@QEAAXPEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?append@CharBuffer@xercesc_3_2@@QEAAXPEBD_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?append@ValueStore@xercesc_3_2@@QEAAXQEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?append@XMLBuffer@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?append@XMLBuffer@xercesc_3_2@@QEAAXQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMAttrImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMCommentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMDocumentTypeImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMEntityImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMEntityReferenceImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMNodeImpl@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMNotationImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChild@DOMTextImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendChildFast@DOMParentNode@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendDataFast@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendDataFast@DOMTextImpl@xercesc_3_2@@QEAAXPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?appendDecimalNumber@CharBuffer@xercesc_3_2@@QEAAXI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?applyFilter@DOMLSParserImpl@xercesc_3_2@@AEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?assignAdditionalFacet@AbstractNumericFacetValidator@xercesc_3_2@@MEAAXQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?assignAdditionalFacet@AbstractStringValidator@xercesc_3_2@@MEAAXQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?assignAdditionalFacet@DecimalDatatypeValidator@xercesc_3_2@@MEAAXQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?assignAdditionalFacet@StringDatatypeValidator@xercesc_3_2@@MEAAXQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?assignFacet@AbstractNumericFacetValidator@xercesc_3_2@@AEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?assignFacet@AbstractStringValidator@xercesc_3_2@@AEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?attDef@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@AEBVDTDAttDef@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?attDef@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@AEBVDTDAttDef@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?attWildCardIntersection@TraverseSchema@xercesc_3_2@@AEAAXQEAVSchemaAttDef@2@QEBV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?attWildCardUnion@TraverseSchema@xercesc_3_2@@AEAAXQEAVSchemaAttDef@2@QEBV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?attributeAt@XercesAttGroupInfo@xercesc_3_2@@QEAAPEAVSchemaAttDef@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?attributeAt@XercesAttGroupInfo@xercesc_3_2@@QEBAPEBVSchemaAttDef@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?base64Alphabet@Base64@xercesc_3_2@@0QBEB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?base64Inverse@Base64@xercesc_3_2@@0QBEB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?base64Padding@Base64@xercesc_3_2@@0EB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?basicAttrValueScan@IGXMLScanner@xercesc_3_2@@AEAA_NQEB_WAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?basicAttrValueScan@SGXMLScanner@xercesc_3_2@@AEAA_NQEB_WAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?basicEncodingProbe@XMLRecognizer@xercesc_3_2@@SA?AW4Encodings@12@QEBE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?bidOnBuffer@XMLBufferMgr@xercesc_3_2@@QEAAAEAVXMLBuffer@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?binToText@XMLString@xercesc_3_2@@SAXHQEAD_KIQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?binToText@XMLString@xercesc_3_2@@SAXJQEAD_KIQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?binToText@XMLString@xercesc_3_2@@SAXKQEAD_KIQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?binToText@XMLString@xercesc_3_2@@SAXKQEA_W_KIQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?boundsCheck@AbstractNumericValidator@xercesc_3_2@@IEAAXQEBVXMLNumber@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildAllParticles@XSObjectFactory@xercesc_3_2@@AEAAXQEBVContentSpecNode@2@QEAV?$RefVectorOf@VXSParticle@xercesc_3_2@@@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildAttList@DGXMLScanner@xercesc_3_2@@AEAA_K_KPEAVXMLElementDecl@2@AEAV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildAttList@IGXMLScanner@xercesc_3_2@@AEAA_KAEBV?$RefVectorOf@VKVStringPair@xercesc_3_2@@@2@_KPEAVXMLElementDecl@2@AEAV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildAttList@SGXMLScanner@xercesc_3_2@@IEAA_KAEBV?$RefVectorOf@VKVStringPair@xercesc_3_2@@@2@_KPEAVXMLElementDecl@2@AEAV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildChoiceSequenceParticles@XSObjectFactory@xercesc_3_2@@AEAAXQEBVContentSpecNode@2@QEAV?$RefVectorOf@VXSParticle@xercesc_3_2@@@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildFullText@XMLURL@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildFullText@XMLUri@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildNamespaceList@XSWildcard@xercesc_3_2@@AEAAXQEBVContentSpecNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildRanges@ASCIIRangeFactory@xercesc_3_2@@MEAAXPEAVRangeTokenMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildRanges@BlockRangeFactory@xercesc_3_2@@MEAAXPEAVRangeTokenMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildRanges@UnicodeRangeFactory@xercesc_3_2@@MEAAXPEAVRangeTokenMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildRanges@XMLRangeFactory@xercesc_3_2@@MEAAXPEAVRangeTokenMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildTokenRanges@RangeTokenMap@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildValidSubstitutionListB@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaElementDecl@2@1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?buildValidSubstitutionListF@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaElementDecl@2@1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cacheGrammar@XMLGrammarPoolImpl@xercesc_3_2@@UEAA_NQEAVGrammar@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cacheGrammarFromParse@GrammarResolver@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cacheGrammars@GrammarResolver@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cacheItem@DOMDeepNodeListImpl@xercesc_3_2@@QEAAPEAVDOMNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?callUserDataHandlers@DOMDocumentImpl@xercesc_3_2@@QEBAXPEBVDOMNodeImpl@2@W4DOMOperationType@DOMUserDataHandler@2@PEBVDOMNode@2@PEAV62@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?callUserDataHandlers@DOMNodeImpl@xercesc_3_2@@QEBAXW4DOMOperationType@DOMUserDataHandler@2@PEBVDOMNode@2@PEAV52@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canSetFeature@DOMLSSerializerImpl@xercesc_3_2@@IEBA_NH_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canSetParameter@DOMConfigurationImpl@xercesc_3_2@@UEBA_NPEB_WPEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canSetParameter@DOMConfigurationImpl@xercesc_3_2@@UEBA_NPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canSetParameter@DOMLSParserImpl@xercesc_3_2@@UEBA_NPEB_WPEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canSetParameter@DOMLSParserImpl@xercesc_3_2@@UEBA_NPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canSetParameter@DOMLSSerializerImpl@xercesc_3_2@@UEBA_NPEB_WPEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canSetParameter@DOMLSSerializerImpl@xercesc_3_2@@UEBA_NPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canTranscodeTo@Win32Transcoder@xercesc_3_2@@UEAA_NI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?canTranscodeTo@XML256TableTranscoder@xercesc_3_2@@UEAA_NI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?catString@XMLString@xercesc_3_2@@SAXQEA_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?changeRedefineGroup@TraverseSchema@xercesc_3_2@@AEAAHQEBVDOMElement@2@QEB_W1H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAdditionalFacet@StringDatatypeValidator@xercesc_3_2@@MEBAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAdditionalFacetConstraints@DecimalDatatypeValidator@xercesc_3_2@@MEBAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAdditionalFacetConstraints@StringDatatypeValidator@xercesc_3_2@@MEBAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAdditionalFacetConstraintsBase@DecimalDatatypeValidator@xercesc_3_2@@MEBAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAndFillBuffer@XSerializeEngine@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAndFlushBuffer@XSerializeEngine@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAttDerivationOK@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEBVComplexTypeInfo@2@1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAttDerivationOK@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEBVXercesAttGroupInfo@2@1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkAttributes@GeneralAttributeCheck@xercesc_3_2@@QEAAXQEBVDOMElement@2@GQEAVTraverseSchema@2@_NQEAV?$ValueVectorOf@PEAVDOMNode@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkBoundary@XMLFloat@xercesc_3_2@@MEAAXQEAD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@AbstractStringValidator@xercesc_3_2@@MEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@BooleanDatatypeValidator@xercesc_3_2@@EEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@DTDValidator@xercesc_3_2@@UEAA_NQEAVXMLElementDecl@2@QEAPEAVQName@2@_KPEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@DateTimeValidator@xercesc_3_2@@MEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@DecimalDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@DoubleDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@FloatDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@ListDatatypeValidator@xercesc_3_2@@AEAAXPEAV?$BaseRefVectorOf@_W@2@QEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@ListDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@NOTATIONDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@QNameDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@SchemaValidator@xercesc_3_2@@UEAA_NQEAVXMLElementDecl@2@QEAPEAVQName@2@_KPEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@TraverseSchema@xercesc_3_2@@AEAAPEAVDOMElement@2@QEBV32@QEAV32@_N_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkContent@UnionDatatypeValidator@xercesc_3_2@@EEAAXQEB_WQEAVValidationContext@2@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkElemDeclValueConstraint@TraverseSchema@xercesc_3_2@@AEAA_NQEBVDOMElement@2@QEAVSchemaElementDecl@2@QEB_WQEAVComplexTypeInfo@2@QEAVDatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkEntity@ValidationContextImpl@xercesc_3_2@@UEBAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkEnumerationRequiredNotation@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkFeature@DOMLSSerializerImpl@xercesc_3_2@@IEBA_NQEB_W_NAEAH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkFilter@DOMLSSerializerImpl@xercesc_3_2@@IEBA?AW4FilterAction@DOMNodeFilter@2@QEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkFixedFacet@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEB_WQEBVDatatypeValidator@2@AEAI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkForComplexTypeInfo@TraverseSchema@xercesc_3_2@@AEAAPEAVComplexTypeInfo@2@QEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkForEmptyTargetNamespace@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkForPERef@DTDScanner@xercesc_3_2@@AEAA_N_N0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkForPointlessOccurrences@SchemaValidator@xercesc_3_2@@AEAAPEAVContentSpecNode@2@QEAV32@W4NodeTypes@32@QEAV?$ValueVectorOf@PEAVContentSpecNode@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkForSelectedAttributes@XercesXPath@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkForSimpleTypeValidator@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEBVDOMElement@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkForSwapped@XMLReader@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkICRestriction@SchemaValidator@xercesc_3_2@@AEAAXQEBVSchemaElementDecl@2@0QEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkIDRefs@XMLScanner@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkIdentityConstraintContent@TraverseSchema@xercesc_3_2@@AEAAPEBVDOMElement@2@QEBV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkIndex@DOMRangeImpl@xercesc_3_2@@IEBAXPEBVDOMNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkInternalDTD@XMLScanner@xercesc_3_2@@IEAAX_NQEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkMapAndSum@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEBVContentSpecNode@2@QEAV?$ValueVectorOf@PEAVContentSpecNode@xercesc_3_2@@@2@HQEAV42@2HQEBVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkMinMax@TraverseSchema@xercesc_3_2@@AEAAHQEAVContentSpecNode@2@QEBVDOMElement@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkNSCompat@SchemaValidator@xercesc_3_2@@AEAAXQEBVContentSpecNode@2@0_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkNSRecurseCheckCardinality@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEBVContentSpecNode@2@QEAV?$ValueVectorOf@PEAVContentSpecNode@xercesc_3_2@@@2@HQEAV42@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkNSSubset@SchemaValidator@xercesc_3_2@@AEAAXQEBVContentSpecNode@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkNSSubsetChoiceRoot@SchemaValidator@xercesc_3_2@@AEAA_NQEBVContentSpecNode@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkNameAndTypeOK@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEBVContentSpecNode@2@H1HQEBVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkParticleDerivationOk@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEAVContentSpecNode@2@H1HQEBVComplexTypeInfo@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkReadOnly@DOMRangeImpl@xercesc_3_2@@IEAAXPEAVDOMNode@2@0_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkRecurse@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEBVContentSpecNode@2@HQEAV?$ValueVectorOf@PEAVContentSpecNode@xercesc_3_2@@@2@1H2QEBVComplexTypeInfo@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkRecurseAsIfGroup@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEAVContentSpecNode@2@HQEBV42@HQEAV?$ValueVectorOf@PEAVContentSpecNode@xercesc_3_2@@@2@QEBVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkRecurseUnordered@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEBVContentSpecNode@2@QEAV?$ValueVectorOf@PEAVContentSpecNode@xercesc_3_2@@@2@HQEAV42@2HQEBVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkRefElementConsistency@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEBVComplexTypeInfo@2@QEBVXercesGroupInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkTokenList@DTDValidator@xercesc_3_2@@AEAAXAEBVXMLAttDef@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkTrailingBytes@XMLUTF8Transcoder@xercesc_3_2@@AEBAXEII@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkTypeFromAnotherSchema@TraverseSchema@xercesc_3_2@@AEAAPEB_WQEBVDOMElement@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkTypesOK@SchemaValidator@xercesc_3_2@@AEAAXQEBVSchemaElementDecl@2@0QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkUniqueParticleAttribution@ComplexTypeInfo@xercesc_3_2@@QEAAXQEAVSchemaGrammar@2@QEAVGrammarResolver@2@QEAVXMLStringPool@2@QEAVXMLValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@AnyURIDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@Base64BinaryDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@ENTITYDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@HexBinaryDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@IDDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@IDREFDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@NCNameDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@NOTATIONDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@NameDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkValueSpace@QNameDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?checkXMLDecl@XMLScanner@xercesc_3_2@@QEAA_N_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?circularImportExist@SchemaInfo@xercesc_3_2@@QEAA_NI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classAbstractNumericFacetValidator@AbstractNumericFacetValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classAbstractNumericValidator@AbstractNumericValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classAbstractStringValidator@AbstractStringValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classAnySimpleTypeDatatypeValidator@AnySimpleTypeDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classAnyURIDatatypeValidator@AnyURIDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classBase64BinaryDatatypeValidator@Base64BinaryDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classBooleanDatatypeValidator@BooleanDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classComplexTypeInfo@ComplexTypeInfo@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classContentSpecNode@ContentSpecNode@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDTDAttDef@DTDAttDef@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDTDAttDefList@DTDAttDefList@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDTDElementDecl@DTDElementDecl@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDTDGrammar@DTDGrammar@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDatatypeValidator@DatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDatatypeValidatorFactory@DatatypeValidatorFactory@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDateDatatypeValidator@DateDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDateTimeDatatypeValidator@DateTimeDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDateTimeValidator@DateTimeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDayDatatypeValidator@DayDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDecimalDatatypeValidator@DecimalDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDoubleDatatypeValidator@DoubleDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classDurationDatatypeValidator@DurationDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classENTITYDatatypeValidator@ENTITYDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classFloatDatatypeValidator@FloatDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classGrammar@Grammar@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classHexBinaryDatatypeValidator@HexBinaryDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classIC_Field@IC_Field@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classIC_Key@IC_Key@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classIC_KeyRef@IC_KeyRef@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classIC_Selector@IC_Selector@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classIC_Unique@IC_Unique@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classIDDatatypeValidator@IDDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classIDREFDatatypeValidator@IDREFDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classIdentityConstraint@IdentityConstraint@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classKVStringPair@KVStringPair@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classListDatatypeValidator@ListDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classMonthDatatypeValidator@MonthDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classMonthDayDatatypeValidator@MonthDayDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classNCNameDatatypeValidator@NCNameDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classNOTATIONDatatypeValidator@NOTATIONDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classNameDatatypeValidator@NameDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classQName@QName@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classQNameDatatypeValidator@QNameDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classSchemaAttDef@SchemaAttDef@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classSchemaAttDefList@SchemaAttDefList@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classSchemaElementDecl@SchemaElementDecl@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classSchemaGrammar@SchemaGrammar@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classStringDatatypeValidator@StringDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classTimeDatatypeValidator@TimeDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classUnionDatatypeValidator@UnionDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLAbstractDoubleFloat@XMLAbstractDoubleFloat@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLAttDef@XMLAttDef@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLAttDefList@XMLAttDefList@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLBigDecimal@XMLBigDecimal@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLDTDDescription@XMLDTDDescription@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLDTDDescriptionImpl@XMLDTDDescriptionImpl@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLDateTime@XMLDateTime@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLDouble@XMLDouble@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLElementDecl@XMLElementDecl@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLEntityDecl@XMLEntityDecl@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLFloat@XMLFloat@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLGrammarDescription@XMLGrammarDescription@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLNotationDecl@XMLNotationDecl@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLNumber@XMLNumber@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLSchemaDescription@XMLSchemaDescription@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLSchemaDescriptionImpl@XMLSchemaDescriptionImpl@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLStringPool@XMLStringPool@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXMLUri@XMLUri@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXSAnnotation@XSAnnotation@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXercesAttGroupInfo@XercesAttGroupInfo@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXercesGroupInfo@XercesGroupInfo@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXercesNodeTest@XercesNodeTest@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classXercesXPath@XercesXPath@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classYearDatatypeValidator@YearDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?classYearMonthDatatypeValidator@YearMonthDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanStackBackTo@ReaderMgr@xercesc_3_2@@QEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@AbstractDOMParser@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@DGXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@DOMXPathExpressionImpl@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@DatatypeValidator@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@DatatypeValidatorFactory@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@FieldValueMap@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@IGXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@IdentityConstraintHandler@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@RangeTokenMap@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@RegularExpression@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@SAX2XMLReaderImpl@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@SAXParser@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@SGXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@SchemaGrammar@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@TraverseSchema@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@ValueStoreCache@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@WFXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@XMLAttDef@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@XMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@XMLStringTokenizer@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@XMLUri@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cleanUp@XPathMatcherStack@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?clear@BitSet@xercesc_3_2@@QEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?clear@ValueStore@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?clear@XMLGrammarPoolImpl@xercesc_3_2@@UEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?clearIdRefList@ValidationContextImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?clearTopLevelComponents@SchemaInfo@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneAttrMap@DOMAttrMapImpl@xercesc_3_2@@UEAAPEAV12@PEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneContent@DOMAttrMapImpl@xercesc_3_2@@MEAAXPEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneEntityRefTree@DOMEntityImpl@xercesc_3_2@@IEBAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneMap@DOMNamedNodeMapImpl@xercesc_3_2@@UEAAPEAV12@PEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMAttrNSImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMElementNSImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMEntityImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneNode@XSDElementNSImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneRange@DOMRangeImpl@xercesc_3_2@@UEBAPEAVDOMRange@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cloneString@DOMDocumentImpl@xercesc_3_2@@UEAAPEA_WPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?closeFile@XMLPlatformUtils@xercesc_3_2@@SAXPEAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?collapse@DOMRangeImpl@xercesc_3_2@@UEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?collapseWS@XMLString@xercesc_3_2@@SAXPEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?commonAncestorOf@DOMRangeImpl@xercesc_3_2@@IEBAPEBVDOMNode@2@PEBV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?commonInit@DGXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?commonInit@IGXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?commonInit@SGXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?commonInit@WFXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?commonInit@XMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compactRanges@RangeToken@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compactRanges@Token@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@AbstractStringValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@AnySimpleTypeDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@BooleanDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@DatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@DateTimeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@DecimalDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@DoubleDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@ENTITYDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@FloatDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@ListDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@NCNameDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@NameDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@UnionDatatypeValidator@xercesc_3_2@@UEAAHQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@XMLDateTime@xercesc_3_2@@SAHQEBV12@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compare@XMLDateTime@xercesc_3_2@@SAHQEBV12@0_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareBoundaryPoints@DOMRangeImpl@xercesc_3_2@@UEBAFW4CompareHow@DOMRange@2@PEBV42@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareIStringASCII@XMLString@xercesc_3_2@@SAHQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareNString@XMLString@xercesc_3_2@@SAHQEBD0_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareNString@XMLString@xercesc_3_2@@SAHQEB_W0_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareOrder@XMLDateTime@xercesc_3_2@@SAHQEBV12@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareResult@XMLDateTime@xercesc_3_2@@CAHQEBV12@0_NH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareSpecial@XMLAbstractDoubleFloat@xercesc_3_2@@CAHQEBV12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareString@XMLString@xercesc_3_2@@SAHQEBD0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareString@XMLString@xercesc_3_2@@SAHQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareValues@DecimalDatatypeValidator@xercesc_3_2@@MEAAHQEBVXMLNumber@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareValues@XMLAbstractDoubleFloat@xercesc_3_2@@KAHQEBV12@0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareValues@XMLBigDecimal@xercesc_3_2@@SAHQEBV12@0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareValues@XMLBigInteger@xercesc_3_2@@SAHQEBV12@0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compareValues@XMLBigInteger@xercesc_3_2@@SAHQEB_WAEBH01QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compile@RegularExpression@xercesc_3_2@@IEAAPEAVOp@2@QEBVToken@2@QEAV32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compileClosure@RegularExpression@xercesc_3_2@@IEAAPEAVOp@2@QEBVToken@2@QEAV32@_NW4tokType@42@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compileConcat@RegularExpression@xercesc_3_2@@IEAAPEAVOp@2@QEBVToken@2@QEAV32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compileParenthesis@RegularExpression@xercesc_3_2@@IEAAPEAVOp@2@QEBVToken@2@QEAV32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?compileUnion@RegularExpression@xercesc_3_2@@IEAAPEAVOp@2@QEBVToken@2@QEAV32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?complementRanges@RangeToken@xercesc_3_2@@SAPEAV12@QEAV12@QEAVTokenFactory@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?composeFromSurrogate@RegxUtil@xercesc_3_2@@SAH_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?conflict@XercesElementWildcard@xercesc_3_2@@SA_NQEAVSchemaGrammar@2@W4NodeTypes@ContentSpecNode@2@PEAVQName@2@12PEAVSubstitutionGroupComparator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?conglomerateWithBase@XMLURL@xercesc_3_2@@AEAA_NAEBV12@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?contains@ComplexTypeInfo@xercesc_3_2@@QEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?contains@DOMStringListImpl@xercesc_3_2@@UEBA_NPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?contains@ValueStore@xercesc_3_2@@QEAA_NQEBVFieldValueMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?containsAttribute@XercesAttGroupInfo@xercesc_3_2@@QEAA_NQEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?containsInfo@SchemaInfo@xercesc_3_2@@QEBA_NQEBV12@W4ListType@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?containsNameSpace@GrammarResolver@xercesc_3_2@@QEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?containsWhiteSpace@XMLChar1_0@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?containsWhiteSpace@XMLChar1_1@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?containsWhiteSpace@XMLReader@xercesc_3_2@@QEBA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?convert@XMLAbstractDoubleFloat@xercesc_3_2@@IEAAXQEAD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?convertContentSpecTree@ComplexTypeInfo@xercesc_3_2@@AEAAPEAVContentSpecNode@2@QEAV32@_N1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?copy@XMLDateTime@xercesc_3_2@@AEAAXAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?copyAttGroupAttributes@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVXercesAttGroupInfo@2@1QEAVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?copyGroupElements@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVXercesGroupInfo@2@1QEAVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?copyNString@XMLString@xercesc_3_2@@SA_NQEA_WQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?copyString@XMLString@xercesc_3_2@@SAXQEADQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?copyString@XMLString@xercesc_3_2@@SAXQEA_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?countTokens@XMLStringTokenizer@xercesc_3_2@@QEAAIXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createAnchorOp@OpFactory@xercesc_3_2@@QEAAPEAVCharOp@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createAttr@AbstractDOMParser@xercesc_3_2@@MEAAPEAVDOMAttr@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createAttrNS@AbstractDOMParser@xercesc_3_2@@MEAAPEAVDOMAttr@2@PEB_W000@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createAttribute@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMAttr@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createAttributeNS@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMAttr@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createBackReference@TokenFactory@xercesc_3_2@@QEAAPEAVStringToken@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createBackReferenceOp@OpFactory@xercesc_3_2@@QEAAPEAVCharOp@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createCDATASection@AbstractDOMParser@xercesc_3_2@@MEAAPEAVDOMCDATASection@2@PEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createCDATASection@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMCDATASection@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createCaptureOp@OpFactory@xercesc_3_2@@QEAAPEAVCharOp@2@HQEBVOp@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createChar@TokenFactory@xercesc_3_2@@QEAAPEAVCharToken@2@I_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createCharOp@OpFactory@xercesc_3_2@@QEAAPEAVCharOp@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createChildModel@DTDElementDecl@xercesc_3_2@@AEAAPEAVXMLContentModel@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createClosure@TokenFactory@xercesc_3_2@@QEAAPEAVClosureToken@2@QEAVToken@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createClosureOp@OpFactory@xercesc_3_2@@QEAAPEAVChildOp@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createComment@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMComment@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createConcat@TokenFactory@xercesc_3_2@@QEAAPEAVConcatToken@2@QEAVToken@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDTDDescription@XMLGrammarPoolImpl@xercesc_3_2@@UEAAPEAVXMLDTDDescription@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDTDGrammar@XMLGrammarPoolImpl@xercesc_3_2@@UEAAPEAVDTDGrammar@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDatatypeValidator@DatatypeValidatorFactory@xercesc_3_2@@QEAAPEAVDatatypeValidator@2@QEB_WQEAV32@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@_NH4QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDatatypeValidator@DatatypeValidatorFactory@xercesc_3_2@@QEAAPEAVDatatypeValidator@2@QEB_WQEAV?$RefVectorOf@VDatatypeValidator@xercesc_3_2@@@2@H_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDocument@DOMImplementationImpl@xercesc_3_2@@UEAAPEAVDOMDocument@2@PEB_W0PEAVDOMDocumentType@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDocument@DOMImplementationImpl@xercesc_3_2@@UEAAPEAVDOMDocument@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDocumentFragment@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMDocumentFragment@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDocumentType@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMDocumentType@2@PEB_W00@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDocumentType@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMDocumentType@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDocumentType@DOMImplementationImpl@xercesc_3_2@@UEAAPEAVDOMDocumentType@2@PEB_W00@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createDotOp@OpFactory@xercesc_3_2@@QEAAPEAVOp@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createElement@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMElement@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createElementNS@AbstractDOMParser@xercesc_3_2@@MEAAPEAVDOMElement@2@PEB_W000@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createElementNS@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMElement@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createElementNS@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMElement@2@PEB_W0_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createElementNSNode@XSDDOMParser@xercesc_3_2@@MEAAPEAVDOMElement@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createElementParticle@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSParticle@2@QEBVContentSpecNode@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createEntity@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMEntity@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createEntityReference@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMEntityReference@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createEntityReferenceByParser@DOMDocumentImpl@xercesc_3_2@@QEAAPEAVDOMEntityReference@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createExpression@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMXPathExpression@2@PEB_WPEBVDOMXPathNSResolver@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createHTTPRequest@BinHTTPInputStreamCommon@xercesc_3_2@@AEAAXAEBVXMLURL@2@PEBVXMLNetHTTPInfo@2@AEAVCharBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createIntEntReader@ReaderMgr@xercesc_3_2@@QEAAPEAVXMLReader@2@QEB_WW4RefFrom@32@W4Types@32@0_K_N4_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createLSInput@DOMImplementationImpl@xercesc_3_2@@UEAAPEAVDOMLSInput@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createLSOutput@DOMImplementationImpl@xercesc_3_2@@UEAAPEAVDOMLSOutput@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createLSParser@DOMImplementationImpl@xercesc_3_2@@UEAAPEAVDOMLSParser@2@W4DOMImplementationLSMode@DOMImplementationLS@2@QEB_WQEAVMemoryManager@2@QEAVXMLGrammarPool@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createLSSerializer@DOMImplementationImpl@xercesc_3_2@@UEAAPEAVDOMLSSerializer@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createMatcher@IC_Field@xercesc_3_2@@QEAAPEAVXPathMatcher@2@QEAVFieldActivator@2@QEAVValueStore@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createMatcher@IC_Selector@xercesc_3_2@@QEAAPEAVXPathMatcher@2@QEAVFieldActivator@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createModelGroupParticle@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSParticle@2@QEBVContentSpecNode@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createNSResolver@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMXPathNSResolver@2@PEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createNodeIterator@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMNodeIterator@2@PEAVDOMNode@2@KPEAVDOMNodeFilter@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createNonGreedyClosureOp@OpFactory@xercesc_3_2@@QEAAPEAVChildOp@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createNotation@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMNotation@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@AnySimpleTypeDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@AnyURIDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@Base64BinaryDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@BooleanDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@ComplexTypeInfo@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@ContentSpecNode@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DTDAttDef@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DTDAttDefList@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DTDElementDecl@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DTDEntityDecl@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DTDGrammar@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DatatypeValidatorFactory@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DateDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DateTimeDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DayDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DecimalDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DoubleDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@DurationDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@ENTITYDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@FloatDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@HexBinaryDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@IC_Field@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@IC_Key@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@IC_KeyRef@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@IC_Selector@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@IC_Unique@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@IDDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@IDREFDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@KVStringPair@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@ListDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@MonthDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@MonthDayDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@NCNameDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@NOTATIONDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@NameDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@QName@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@QNameDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@SchemaAttDef@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@SchemaAttDefList@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@SchemaElementDecl@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@SchemaGrammar@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@StringDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@TimeDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@UnionDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLBigDecimal@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLDTDDescriptionImpl@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLDateTime@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLDouble@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLFloat@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLNotationDecl@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLRefInfo@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLSchemaDescriptionImpl@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLStringPool@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XMLUri@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XSAnnotation@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XercesAttGroupInfo@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XercesGroupInfo@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XercesLocationPath@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XercesNodeTest@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XercesStep@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@XercesXPath@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@YearDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createObject@YearMonthDatatypeValidator@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createParenthesis@TokenFactory@xercesc_3_2@@QEAAPEAVParenToken@2@QEAVToken@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createProcessingInstruction@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMProcessingInstruction@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createQuestionOp@OpFactory@xercesc_3_2@@QEAAPEAVChildOp@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createRange@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMRange@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createRange@TokenFactory@xercesc_3_2@@QEAAPEAVRangeToken@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createRangeOp@OpFactory@xercesc_3_2@@QEAAPEAVRangeOp@2@QEBVToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createReader@ReaderMgr@xercesc_3_2@@QEAAPEAVXMLReader@2@AEBVInputSource@2@_NW4RefFrom@32@W4Types@32@W4Sources@32@1_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createReader@ReaderMgr@xercesc_3_2@@QEAAPEAVXMLReader@2@QEB_W00_NW4RefFrom@32@W4Types@32@W4Sources@32@AEAPEAVInputSource@2@1_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createReader@ReaderMgr@xercesc_3_2@@QEAAPEAVXMLReader@2@QEB_W0_NW4RefFrom@32@W4Types@32@W4Sources@32@AEAPEAVInputSource@2@1_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createSchemaDescription@XMLGrammarPoolImpl@xercesc_3_2@@UEAAPEAVXMLSchemaDescription@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createSchemaElementDecl@TraverseSchema@xercesc_3_2@@AEAAPEAVSchemaElementDecl@2@QEBVDOMElement@2@QEB_WAEA_NAEAPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createSchemaGrammar@XMLGrammarPoolImpl@xercesc_3_2@@UEAAPEAVSchemaGrammar@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createString@TokenFactory@xercesc_3_2@@QEAAPEAVStringToken@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createStringOp@OpFactory@xercesc_3_2@@QEAAPEAVStringOp@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createText@AbstractDOMParser@xercesc_3_2@@MEAAPEAVDOMText@2@PEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createTextNode@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMText@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createToken@TokenFactory@xercesc_3_2@@QEAAPEAVToken@2@W4tokType@32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createTreeWalker@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMTreeWalker@2@PEAVDOMNode@2@KPEAVDOMNodeFilter@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createUnion@TokenFactory@xercesc_3_2@@QEAAPEAVUnionToken@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createUnionOp@OpFactory@xercesc_3_2@@QEAAPEAVUnionOp@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createWildcardParticle@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSParticle@2@QEBVContentSpecNode@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createXMLReader@XMLReaderFactory@xercesc_3_2@@SAPEAVSAX2XMLReader@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createXMLReader@XMLReaderFactory@xercesc_3_2@@SAPEAVSAX2XMLReader@2@QEAVMemoryManager@2@QEAVXMLGrammarPool@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createXSAttGroupDefinition@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSAttributeGroupDefinition@2@QEAVXercesAttGroupInfo@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createXSAttributeUse@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSAttributeUse@2@QEAVXSAttributeDeclaration@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createXSModel@XMLGrammarPoolImpl@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createXSModelGroupDefinition@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSModelGroupDefinition@2@QEAVXercesGroupInfo@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createXSWildcard@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSWildcard@2@QEAVSchemaAttDef@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?createXSWildcard@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSWildcard@2@QEBVContentSpecNode@2@QEAVXSModel@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?curFilePos@XMLPlatformUtils@xercesc_3_2@@SA_KPEAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?curPos@BinFileInputStream@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?curPos@BinFileOutputStream@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?cut@XMLString@xercesc_3_2@@SAXQEA_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?deactivateContext@IdentityConstraintHandler@xercesc_3_2@@QEAAXQEAVSchemaElementDecl@2@QEB_WPEAVValidationContext@2@PEAVDatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?deallocate@MemoryManagerImpl@xercesc_3_2@@UEAAXPEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?decode@Base64@xercesc_3_2@@CAPEAEQEBEPEA_KAEAPEAEQEAVMemoryManager@2@W4Conformance@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?decode@Base64@xercesc_3_2@@SAPEAEQEBEPEA_KQEAVMemoryManager@2@W4Conformance@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?decodeEscaped@ParserForXMLSchema@xercesc_3_2@@MEAAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?decodeEscaped@RegxParser@xercesc_3_2@@MEAAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?decodeToXMLByte@Base64@xercesc_3_2@@SAPEAEQEB_WPEA_KQEAVMemoryManager@2@W4Conformance@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?decodeToXMLByte@HexBin@xercesc_3_2@@SAPEAEQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?decreaseDepth@NamespaceScope@xercesc_3_2@@QEAAIXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?defaultComplexTypeInfo@TraverseSchema@xercesc_3_2@@AEAAXQEAVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?deleteChildNode@ContentSpecNode@xercesc_3_2@@AEAAXPEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?deleteData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?deleteHeap@DOMDocumentImpl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?deserializeGrammars@XMLGrammarPoolImpl@xercesc_3_2@@UEAAXQEAVBinInputStream@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?detach@DOMRangeImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?divide@XMLBigInteger@xercesc_3_2@@QEAAXI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doCreateMap@RangeToken@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doDOMNodeXInclude@XIncludeUtils@xercesc_3_2@@AEAA_NPEAVDOMNode@2@PEAVDOMDocument@2@PEAVXMLEntityHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doInitDecode@XMLReader@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doTokenOverlap@RegularExpression@xercesc_3_2@@IEAA_NPEBVOp@2@PEAVToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doTraverseSchema@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doXIncludeDOMProcess@XIncludeDOMDocumentProcessor@xercesc_3_2@@QEAAPEAVDOMDocument@2@QEBV32@PEAVXMLErrorReporter@2@PEAVXMLEntityHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doXIncludeTEXTFileDOM@XIncludeUtils@xercesc_3_2@@AEAAPEAVDOMText@2@PEB_W00PEAVDOMNode@2@PEAVDOMDocument@2@PEAVXMLEntityHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doXIncludeXMLFileDOM@XIncludeUtils@xercesc_3_2@@AEAAPEAVDOMDocument@2@PEB_W0PEAVDOMNode@2@PEAV32@PEAVXMLEntityHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docCharacters@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docCharacters@DOMLSParserImpl@xercesc_3_2@@UEAAXQEB_W_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docCharacters@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docCharacters@SAXParser@xercesc_3_2@@UEAAXQEB_W_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docCharacters@XSDDOMParser@xercesc_3_2@@UEAAXQEB_W_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docComment@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docComment@DOMLSParserImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docComment@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docComment@XSDDOMParser@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docPI@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docPI@DOMLSParserImpl@xercesc_3_2@@UEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docPI@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?docPI@SAXParser@xercesc_3_2@@UEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doctypeComment@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doctypeDecl@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@QEB_W1_N2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doctypePI@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?doctypeWhitespace@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@ArrayIndexOutOfBoundsException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@EmptyStackException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@IOException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@IllegalArgumentException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@InvalidCastException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@InvalidDatatypeFacetException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@InvalidDatatypeValueException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@MalformedURLException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@NetAccessorException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@NoSuchElementException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@NullPointerException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@NumberFormatException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@ParseException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@RuntimeException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@SchemaDateTimeException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@TranscodingException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@UTFDataFormatException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@UnexpectedEOFException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@UnsupportedEncodingException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@XMLPlatformUtilsException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@XPathException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?duplicate@XSerializationException@xercesc_3_2@@UEBAPEAVXMLException@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementAt@ComplexTypeInfo@xercesc_3_2@@QEAAPEAVSchemaElementDecl@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementAt@ComplexTypeInfo@xercesc_3_2@@QEBAPEBVSchemaElementDecl@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementAt@Op@xercesc_3_2@@UEBAPEBV12@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementAt@UnionOp@xercesc_3_2@@UEBAPEBVOp@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementAt@XercesGroupInfo@xercesc_3_2@@QEAAPEAVSchemaElementDecl@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementAt@XercesGroupInfo@xercesc_3_2@@QEBAPEBVSchemaElementDecl@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementCount@XercesGroupInfo@xercesc_3_2@@QEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementDecl@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?elementDecl@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XMLScanner@xercesc_3_2@@QEAAXW4Codes@XMLErrs@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XMLScanner@xercesc_3_2@@QEAAXW4Codes@XMLErrs@2@QEBD111@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XMLScanner@xercesc_3_2@@QEAAXW4Codes@XMLErrs@2@QEB_W111@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XMLScanner@xercesc_3_2@@QEAAXW4Codes@XMLErrs@2@W43XMLExcepts@2@QEB_W222@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XMLValidator@xercesc_3_2@@QEAAXW4Codes@XMLValid@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XMLValidator@xercesc_3_2@@QEAAXW4Codes@XMLValid@2@QEBD111@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XMLValidator@xercesc_3_2@@QEAAXW4Codes@XMLValid@2@QEB_W111@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XMLValidator@xercesc_3_2@@QEAAXW4Codes@XMLValid@2@W43XMLExcepts@2@QEB_W222@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XSDErrorReporter@xercesc_3_2@@QEAAXAEBVXMLException@2@QEBVLocator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XSDErrorReporter@xercesc_3_2@@QEAAXIQEB_WQEBVLocator@2@0000QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?emitError@XSDErrorReporter@xercesc_3_2@@QEAAXIQEB_WQEBVLocator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?enableNELWS@XMLChar1_0@xercesc_3_2@@SAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?encode@AnyURIDatatypeValidator@xercesc_3_2@@AEAAXQEB_W_KAEAVXMLBuffer@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?encode@Base64@xercesc_3_2@@SAPEAEQEBE_KPEA_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?encodingForName@XMLRecognizer@xercesc_3_2@@SA?AW4Encodings@12@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endAnnotationElement@XSDDOMParser@xercesc_3_2@@AEAAXAEBVXMLElementDecl@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endAttList@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endDocumentFragment@ValueStore@xercesc_3_2@@QEAAXQEAVValueStoreCache@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElement@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@I_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElement@DOMLSParserImpl@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@I_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElement@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@I_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElement@SAXParser@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@I_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElement@SelectorMatcher@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@QEB_WPEAVValidationContext@2@PEAVDatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElement@ValueStoreCache@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElement@XPathMatcher@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@QEB_WPEAVValidationContext@2@PEAVDatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElementPSVI@IGXMLScanner@xercesc_3_2@@AEAAXQEAVSchemaElementDecl@2@QEAVDatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endElementPSVI@SGXMLScanner@xercesc_3_2@@AEAAXQEAVSchemaElementDecl@2@QEAVDatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endExtSubset@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endIntSubset@AbstractDOMParser@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endValueScopeFor@FieldActivator@xercesc_3_2@@QEAAXQEBVIdentityConstraint@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?endsWith@XMLString@xercesc_3_2@@SA_NQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureCapacity@BitSet@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureCapacity@CharBuffer@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureCapacity@MemBufFormatTarget@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureCapacity@XMLBuffer@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureLoadBuffer@XSerializeEngine@xercesc_3_2@@AEBAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureLoading@XSerializeEngine@xercesc_3_2@@AEBAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensurePointer@XSerializeEngine@xercesc_3_2@@AEBAXQEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureStoreBuffer@XSerializeEngine@xercesc_3_2@@AEBAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureStoring@XSerializeEngine@xercesc_3_2@@AEBAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ensureValidString@DOMLSSerializerImpl@xercesc_3_2@@IEAAXPEBVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?entityDecl@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVDTDEntityDecl@2@_N1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?entityDecl@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVDTDEntityDecl@2@_N1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?equals@BitSet@xercesc_3_2@@QEBA_NAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?equals@XMLString@xercesc_3_2@@SA_NPEBD0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?equals@XMLString@xercesc_3_2@@SA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?error@DOMLSParserImpl@xercesc_3_2@@UEAAXIQEB_WW4ErrTypes@XMLErrorReporter@2@000_K2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?error@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXIQEB_WW4ErrTypes@XMLErrorReporter@2@000_K2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?error@SAXParser@xercesc_3_2@@UEAAXIQEB_WW4ErrTypes@XMLErrorReporter@2@000_K2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?error@XercesDOMParser@xercesc_3_2@@UEAAXIQEB_WW4ErrTypes@XMLErrorReporter@2@000_K2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?evaluate@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMXPathResult@2@PEB_WPEBVDOMNode@2@PEBVDOMXPathNSResolver@2@W4ResultType@32@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?evaluate@DOMXPathExpressionImpl@xercesc_3_2@@UEBAPEAVDOMXPathResult@2@PEBVDOMNode@2@W4ResultType@32@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?exists@XMLStringPool@xercesc_3_2@@UEBA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?exists@XMLSynchronizedStringPool@xercesc_3_2@@UEBA_NI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?exists@XMLSynchronizedStringPool@xercesc_3_2@@UEBA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expand@RangeToken@xercesc_3_2@@AEAAXI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expandContentModel@ComplexTypeInfo@xercesc_3_2@@AEAAPEAVContentSpecNode@2@QEAV32@HH_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expandMap@ElemStack@xercesc_3_2@@AEAAXQEAUStackElem@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expandMap@NamespaceScope@xercesc_3_2@@AEAAXQEAUStackElem@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expandMap@WFElemStack@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expandPERef@DTDScanner@xercesc_3_2@@AEAA_N_N000@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expandRegistryToFullSchemaSet@DatatypeValidatorFactory@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expandStack@ElemStack@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?expandStack@WFElemStack@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fDEFAULT_VALUES@DOMConfigurationImpl@xercesc_3_2@@2GB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fatalError@DefaultHandler@xercesc_3_2@@UEAAXAEBVSAXParseException@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fatalError@HandlerBase@xercesc_3_2@@UEAAXAEBVSAXParseException@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?faultInAttDefList@ComplexTypeInfo@xercesc_3_2@@AEBAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?faultInAttDefList@DTDElementDecl@xercesc_3_2@@AEBAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?faultInAttr@SchemaValidator@xercesc_3_2@@UEBAXAEAVXMLAttr@2@AEBVXMLAttDef@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgATTVAL_ID@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgATT_FIXED@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgATT_FORM@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgATT_XPATH@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgAg@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgAttr@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgAttributeDeclaration@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgBooleanValueSpaceArraySize@XMLUni@xercesc_3_2@@2_KB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgByteMaxInc@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMComments@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMDisallowDoctype@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMElementContentWhitespace@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMIgnoreUnknownCharacterDenormalization@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMWRTCanonicalForm@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMWRTSplitCdataSections@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMWRTValidation@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMWRTWhitespaceInElementContent@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDOMXMLDeclaration@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgDT_ANYSIMPLETYPE@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgEString@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgElemAttTable@GeneralAttributeCheck@xercesc_3_2@@0PAY0CC@GA — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgIDRefString@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgINT_MIN_VALUE@SchemaSymbols@xercesc_3_2@@2HB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgIdentityConstraintDefinition@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgLT@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgLangPattern@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgLocal@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgLocalHostString@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgLongMaxInc@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgMinExclusive@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgMyName@WinSockNetAccessor@xercesc_3_2@@0QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgNegINFString@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgNegOne@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgNegZeroString@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgPCDataElemId@XMLElementDecl@xercesc_3_2@@2IB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgPCDataElemName@XMLElementDecl@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgQuot@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgRedefIdentifier@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgRegEx_XOption@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgSGXMLScanner@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgSYMBOL_OR@XPathSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgSYMBOL_PRECEDING@XPathSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgShortMinInc@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgSubstitutionGroupAffiliation@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgUCS4PreLen@XMLRecognizer@xercesc_3_2@@2_KB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgURI_XSI@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgUTF16BPre@XMLRecognizer@xercesc_3_2@@2QBEB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgUTF8BOM@XMLRecognizer@xercesc_3_2@@2QBDB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgValueOne@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgValueZero@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgVersion1@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgVersion1_1@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgWhiteSpace@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXIIIncludeNamespaceURI@XIncludeUtils@xercesc_3_2@@0QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXIIncludeAcceptLanguageAttrName@XIncludeUtils@xercesc_3_2@@0QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXIIncludeParseAttrTextValue@XIncludeUtils@xercesc_3_2@@0QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXMLChEncodingString@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXMLChNull@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXMLDeclStringCR@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXMLDeclStringHTabU@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXMLErrDomain@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXMLNSString@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXSI_NONAMESPACESCHEMALOCACTION@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXSI_NONAMESPACESCHEMALOCATION@SchemaSymbols@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesCacheGrammarFromParse@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesContinueAfterFatalError@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesDOMHasPSVIInfo@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesDisableDefaultEntityResolution@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesDoXInclude@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesDynamic@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesEntityResolver@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesHandleMultipleImports@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesIgnoreAnnotations@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesIgnoreCachedDTD@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesParserUseDocumentFromImplementation@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesSchema@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesUserAdoptsDOMDocument@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercesValidateAnnotations@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercescDefaultLocale@XMLUni@xercesc_3_2@@2QBDB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXercescInterfaceDOMMemoryManager@XMLUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXml@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fgXsi@PSVIUni@xercesc_3_2@@2QB_WB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fileSize@XMLPlatformUtils@xercesc_3_2@@SA_KPEAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fillBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fillString@XMLDateTime@xercesc_3_2@@AEBAXAEAPEA_WH_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fillYearString@XMLDateTime@xercesc_3_2@@AEBAHAEAPEA_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAny@XMLString@xercesc_3_2@@SAPEA_WQEA_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAny@XMLString@xercesc_3_2@@SAPEB_WQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDef@DTDAttDefList@xercesc_3_2@@UEAAPEAVXMLAttDef@2@IQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDef@DTDAttDefList@xercesc_3_2@@UEAAPEAVXMLAttDef@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDef@DTDAttDefList@xercesc_3_2@@UEBAPEBVXMLAttDef@2@IQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDef@DTDAttDefList@xercesc_3_2@@UEBAPEBVXMLAttDef@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDef@SchemaAttDefList@xercesc_3_2@@UEAAPEAVXMLAttDef@2@IQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDef@SchemaAttDefList@xercesc_3_2@@UEAAPEAVXMLAttDef@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDef@SchemaAttDefList@xercesc_3_2@@UEBAPEBVXMLAttDef@2@IQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDef@SchemaAttDefList@xercesc_3_2@@UEBAPEBVXMLAttDef@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDefLocalPart@SchemaAttDefList@xercesc_3_2@@QEAAPEAVXMLAttDef@2@IQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findAttDefLocalPart@SchemaAttDefList@xercesc_3_2@@QEBAPEBVXMLAttDef@2@IQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findDTValidator@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEBVDOMElement@2@QEB_W1H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findFixedString@Token@xercesc_3_2@@QEAAPEAV12@HAEAH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findHeader@BinHTTPInputStreamCommon@xercesc_3_2@@IEAAPEA_WPEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findNamePoint@DOMAttrMapImpl@xercesc_3_2@@UEBAHPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findNamePoint@DOMAttrMapImpl@xercesc_3_2@@UEBAHPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findOrAddElemDecl@DTDGrammar@xercesc_3_2@@UEAAPEAVXMLElementDecl@2@IQEB_W00IAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findOrAddElemDecl@SchemaGrammar@xercesc_3_2@@UEAAPEAVXMLElementDecl@2@IQEB_W00IAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?findUTCSign@XMLDateTime@xercesc_3_2@@AEAAH_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fixRedefinedSchema@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaInfo@2@QEB_W2H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?fixURI@XMLString@xercesc_3_2@@SAXQEB_WQEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?flush@LocalFileFormatTarget@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?flushAll@XMLStringPool@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?flushBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?formatBuf@XMLFormatter@xercesc_3_2@@QEAAXQEB_W_KW4EscapeFlags@12@W4UnRepFlags@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?formatContentModel@ComplexTypeInfo@xercesc_3_2@@AEBAPEA_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?formatContentModel@DTDElementDecl@xercesc_3_2@@AEBAPEA_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?formatSpec@ContentSpecNode@xercesc_3_2@@QEBAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?formatString@XMLAbstractDoubleFloat@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?freeInclusionHistory@XIncludeUtils@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?gEpsilonFakeId@XMLContentModel@xercesc_3_2@@2IB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?g_DtdValidatedENUMERATIONAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A — code-generation/source/layout mismatch (not attributed to toolset).
+- ?gatherChildren@SchemaValidator@xercesc_3_2@@AEAAXW4NodeTypes@ContentSpecNode@2@QEAV42@QEAV?$ValueVectorOf@PEAVContentSpecNode@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?genAnonTypeName@TraverseSchema@xercesc_3_2@@AEAAPEB_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?generateSyntheticAnnotation@TraverseSchema@xercesc_3_2@@AEAAPEAVXSAnnotation@2@QEBVDOMElement@2@PEAV?$ValueVectorOf@PEAVDOMNode@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?get@BitSet@xercesc_3_2@@QEBA_N_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAbstract@XSElementDeclaration@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getActValDateTimes@XSValue@xercesc_3_2@@CAPEAV12@QEB_WW4DataType@12@AEAW4Status@12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getActValNumerics@XSValue@xercesc_3_2@@CAPEAV12@QEB_WW4DataType@12@AEAW4Status@12@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getActValStrings@XSValue@xercesc_3_2@@CAPEAV12@QEB_WW4DataType@12@AEAW4Status@12@W4XMLVersion@12@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getActualNumericValue@XSValue@xercesc_3_2@@CA_NQEB_WAEAW4Status@12@AEATt_value@12@QEAVMemoryManager@2@W4DataType@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getActualValue@PSVIItem@xercesc_3_2@@UEBAPEAVXSValue@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getActualValue@XSValue@xercesc_3_2@@SAPEAV12@QEB_WW4DataType@12@AEAW4Status@12@W4XMLVersion@12@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAnnotation@SchemaGrammar@xercesc_3_2@@QEAAPEAVXSAnnotation@2@QEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAnnotation@SchemaGrammar@xercesc_3_2@@QEAAPEAVXSAnnotation@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAnnotation@SchemaGrammar@xercesc_3_2@@QEBAPEBVXSAnnotation@2@QEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAnnotation@SchemaGrammar@xercesc_3_2@@QEBAPEBVXSAnnotation@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAnnotationFromModel@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSAnnotation@2@QEAVXSModel@2@QEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@ComplexTypeInfo@xercesc_3_2@@QEAAPEAVSchemaAttDef@2@QEB_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@ComplexTypeInfo@xercesc_3_2@@QEBAPEBVSchemaAttDef@2@QEB_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@DTDAttDefList@xercesc_3_2@@UEAAAEAVXMLAttDef@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@DTDAttDefList@xercesc_3_2@@UEBAAEBVXMLAttDef@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@DTDElementDecl@xercesc_3_2@@QEAAPEAVDTDAttDef@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@DTDElementDecl@xercesc_3_2@@QEBAPEBVDTDAttDef@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@SchemaAttDefList@xercesc_3_2@@UEAAAEAVXMLAttDef@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@SchemaAttDefList@xercesc_3_2@@UEBAAEBVXMLAttDef@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@SchemaElementDecl@xercesc_3_2@@QEAAPEAVSchemaAttDef@2@QEB_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@SchemaElementDecl@xercesc_3_2@@QEBAPEBVSchemaAttDef@2@QEB_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDef@XercesAttGroupInfo@xercesc_3_2@@QEBAPEBVSchemaAttDef@2@QEB_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDefList@DTDElementDecl@xercesc_3_2@@UEBAAEAVXMLAttDefList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttDefList@SchemaElementDecl@xercesc_3_2@@UEBAAEAVXMLAttDefList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttTypeString@XMLAttDef@xercesc_3_2@@SAPEB_WW4AttTypes@12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttrDatatypeValidatorNS@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEBVDOMElement@2@PEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributeDeclaration@XSModel@xercesc_3_2@@QEAAPEAVXSAttributeDeclaration@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributeDeclaration@XSNamespaceItem@xercesc_3_2@@QEAAPEAVXSAttributeDeclaration@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributeGroup@XSModel@xercesc_3_2@@QEAAPEAVXSAttributeGroupDefinition@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributeGroup@XSNamespaceItem@xercesc_3_2@@QEAAPEAVXSAttributeGroupDefinition@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributeNameAtIndex@PSVIAttributeList@xercesc_3_2@@QEAAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributeNamespaceAtIndex@PSVIAttributeList@xercesc_3_2@@QEAAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributePSVIAtIndex@PSVIAttributeList@xercesc_3_2@@QEAAPEAVPSVIAttribute@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributePSVIByName@PSVIAttributeList@xercesc_3_2@@QEAAPEAVPSVIAttribute@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMEntityImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAttributes@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMNamedNodeMap@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getAvailableBufferCount@XMLBufferMgr@xercesc_3_2@@QEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBaseURI@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBaseURI@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBaseURI@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBaseURI@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBaseURI@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBaseURI@DOMElementImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBaseURI@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBooleanValue@DOMXPathResultImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getBuiltInBaseValidator@DatatypeValidatorFactory@xercesc_3_2@@SAPEAVDatatypeValidator@2@QEBV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanRepDateTimes@XSValue@xercesc_3_2@@CAPEA_WQEB_WW4DataType@12@AEAW4Status@12@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanRepGroup@DatatypeValidatorFactory@xercesc_3_2@@SA?AW4CanRepGroup@XMLCanRepGroup@2@QEBVDatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanRepNumerics@XSValue@xercesc_3_2@@CAPEA_WQEB_WW4DataType@12@AEAW4Status@12@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanRepStrings@XSValue@xercesc_3_2@@CAPEA_WQEB_WW4DataType@12@AEAW4Status@12@W4XMLVersion@12@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@Base64@xercesc_3_2@@SAPEA_WQEB_WQEAVMemoryManager@2@W4Conformance@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@BooleanDatatypeValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@DatatypeValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@DateDatatypeValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@DateTimeDatatypeValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@DecimalDatatypeValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@HexBin@xercesc_3_2@@SAPEA_WQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@ListDatatypeValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@TimeDatatypeValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@UnionDatatypeValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@XMLAbstractDoubleFloat@xercesc_3_2@@SAPEA_WQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@XMLBigDecimal@xercesc_3_2@@SAPEA_WQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@XMLBigInteger@xercesc_3_2@@SAPEA_WQEB_WQEAVMemoryManager@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCanonicalRepresentation@XSValue@xercesc_3_2@@SAPEA_WQEB_WW4DataType@12@AEAW4Status@12@W4XMLVersion@12@_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCaseInsensitiveToken@RangeToken@xercesc_3_2@@QEAAPEAV12@QEAVTokenFactory@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCharDataOpts@SchemaElementDecl@xercesc_3_2@@UEBA?AW4CharDataOpts@XMLElementDecl@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCharRef@XMLFormatter@xercesc_3_2@@AEAAPEBEAEA_KAEAPEAEPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChild@ConcatToken@xercesc_3_2@@UEBAPEAVToken@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChild@Op@xercesc_3_2@@UEBAPEBV12@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChild@UnionToken@xercesc_3_2@@UEBAPEAVToken@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodeImpl@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAVDOMChildNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodeImpl@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEBVDOMChildNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodeImpl@DOMCommentImpl@xercesc_3_2@@UEAAPEAVDOMChildNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodeImpl@DOMCommentImpl@xercesc_3_2@@UEBAPEBVDOMChildNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodeImpl@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAPEAVDOMChildNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodeImpl@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEBVDOMChildNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodeImpl@DOMTextImpl@xercesc_3_2@@UEAAPEAVDOMChildNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodeImpl@DOMTextImpl@xercesc_3_2@@UEBAPEBVDOMChildNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMEntityImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getChildNodes@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCollapsed@DOMRangeImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getComponentsByNamespace@XSModel@xercesc_3_2@@QEAAPEAV?$XSNamedMap@VXSObject@xercesc_3_2@@@2@W4COMPONENT_TYPE@XSConstants@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getContainingNodeImpl@DOMParentNode@xercesc_3_2@@AEBAPEBVDOMNodeImpl@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getContentType@BinHTTPInputStreamCommon@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCurrentDirectory@XMLPlatformUtils@xercesc_3_2@@SAPEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getCurrentTypeInfo@SchemaValidator@xercesc_3_2@@QEBAPEAVComplexTypeInfo@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDOMImplementation@DOMImplementationImpl@xercesc_3_2@@UEBAPEAVDOMImplementation@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDOMImplementation@DOMImplementationRegistry@xercesc_3_2@@SAPEAVDOMImplementation@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDOMImplementationList@DOMImplementationImpl@xercesc_3_2@@UEBAPEAVDOMImplementationList@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDOMImplementationList@DOMImplementationRegistry@xercesc_3_2@@SAPEAVDOMImplementationList@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getData2@Op@xercesc_3_2@@UEBAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getData@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getData@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getData@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getData@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getData@Op@xercesc_3_2@@UEBAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDataLength@Base64@xercesc_3_2@@SAHQEB_WQEAVMemoryManager@2@W4Conformance@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDataLength@HexBin@xercesc_3_2@@SAHQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDataType@XSValue@xercesc_3_2@@SA?AW4DataType@12@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDatatypeValidator@DatatypeValidatorFactory@xercesc_3_2@@QEBAPEAVDatatypeValidator@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDatatypeValidator@GrammarResolver@xercesc_3_2@@QEAAPEAVDatatypeValidator@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDatatypeValidator@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDatatypeValidatorAt@FieldValueMap@xercesc_3_2@@QEBAPEAVDatatypeValidator@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDatatypeValidatorFor@FieldValueMap@xercesc_3_2@@QEBAPEAVDatatypeValidator@2@QEBVIC_Field@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDate@XMLDateTime@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDateCanonicalRepresentation@XMLDateTime@xercesc_3_2@@QEBAPEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDateTimeCanonicalRepresentation@XMLDateTime@xercesc_3_2@@QEBAPEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDeepNodeList@DOMDocumentImpl@xercesc_3_2@@QEAAPEAVDOMNodeList@2@PEBVDOMNode@2@PEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDeepNodeList@DOMDocumentImpl@xercesc_3_2@@QEAAPEAVDOMNodeList@2@PEBVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDefAttTypeString@XMLAttDef@xercesc_3_2@@SAPEB_WW4DefAttTypes@12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDefaultScanner@XMLScannerResolver@xercesc_3_2@@SAPEAVXMLScanner@2@QEAVXMLValidator@2@QEAVGrammarResolver@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDocTypeHandler@XMLScanner@xercesc_3_2@@QEAAPEAVDocTypeHandler@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDocTypeHandler@XMLScanner@xercesc_3_2@@QEBAPEBVDocTypeHandler@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getDot@TokenFactory@xercesc_3_2@@QEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemDecl@DTDGrammar@xercesc_3_2@@UEAAPEAVXMLElementDecl@2@I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemDecl@DTDGrammar@xercesc_3_2@@UEAAPEAVXMLElementDecl@2@IQEB_W0I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemDecl@DTDGrammar@xercesc_3_2@@UEBAPEBVXMLElementDecl@2@I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemDecl@DTDGrammar@xercesc_3_2@@UEBAPEBVXMLElementDecl@2@IQEB_W0I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemDecl@SchemaGrammar@xercesc_3_2@@UEAAPEAVXMLElementDecl@2@I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemDecl@SchemaGrammar@xercesc_3_2@@UEAAPEAVXMLElementDecl@2@IQEB_W0I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemDecl@SchemaGrammar@xercesc_3_2@@UEBAPEBVXMLElementDecl@2@I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemDecl@SchemaGrammar@xercesc_3_2@@UEBAPEBVXMLElementDecl@2@IQEB_W0I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemEnumerator@DTDGrammar@xercesc_3_2@@QEBA?AV?$NameIdPoolEnumerator@VDTDElementDecl@xercesc_3_2@@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemEnumerator@SchemaGrammar@xercesc_3_2@@QEBA?AV?$RefHash3KeysIdPoolEnumerator@VSchemaElementDecl@xercesc_3_2@@UStringHasher@2@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemId@DTDGrammar@xercesc_3_2@@UEBA_KIQEB_W0I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElemId@SchemaGrammar@xercesc_3_2@@UEBA_KIQEB_W0I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElementAttValue@TraverseSchema@xercesc_3_2@@AEAAPEB_WQEBVDOMElement@2@QEB_WW4ValidatorType@DatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElementById@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMElement@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElementComplexTypeInfo@TraverseSchema@xercesc_3_2@@AEAAPEAVComplexTypeInfo@2@QEBVDOMElement@2@QEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElementDeclaration@XSModel@xercesc_3_2@@QEAAPEAVXSElementDeclaration@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElementDeclaration@XSNamespaceItem@xercesc_3_2@@QEAAPEAVXSElementDeclaration@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElementTypeValidator@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEBVDOMElement@2@QEB_WAEA_N1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElementsByTagNameNS@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getElementsByTagNameNS@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getEncoding@BinHTTPInputStreamCommon@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getEndContainer@DOMRangeImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getEndOffset@DOMRangeImpl@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getEndPos@Match@xercesc_3_2@@QEBAHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getEntityDecl@DTDGrammar@xercesc_3_2@@QEAAPEAVDTDEntityDecl@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getEntityDecl@DTDGrammar@xercesc_3_2@@QEBAPEBVDTDEntityDecl@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getEntityEnumerator@DTDGrammar@xercesc_3_2@@QEBA?AV?$NameIdPoolEnumerator@VDTDEntityDecl@xercesc_3_2@@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getEpoch@XMLDateTime@xercesc_3_2@@QEBA_J_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFacetId@GeneralAttributeCheck@xercesc_3_2@@QEAAGQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMAttrImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMCommentImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMDocumentImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMElementImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMElementNSImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMEntityImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMNotationImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@DOMTextImpl@xercesc_3_2@@UEBAPEAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeature@SAX2XMLReaderImpl@xercesc_3_2@@UEBA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFeatureFlag@DOMConfigurationImpl@xercesc_3_2@@IEBA?AW4DOMConfigurationFeature@12@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFieldAt@IdentityConstraint@xercesc_3_2@@QEAAPEAVIC_Field@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFieldAt@IdentityConstraint@xercesc_3_2@@QEBAPEBVIC_Field@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChild@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstChildElementNS@XUtil@xercesc_3_2@@SAPEAVDOMElement@2@QEBVDOMNode@2@QEAPEB_WQEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFirstElementChild@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMElement@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFormattedContentModel@SchemaElementDecl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getFullPath@XMLPlatformUtils@xercesc_3_2@@SAPEA_WQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getGlobalElemDecl@TraverseSchema@xercesc_3_2@@AEAAPEAVSchemaElementDecl@2@QEBVDOMElement@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getGlobalValueStoreFor@ValueStoreCache@xercesc_3_2@@QEAAPEAVValueStore@2@QEBVIdentityConstraint@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getGrammar@GrammarResolver@xercesc_3_2@@QEAAPEAVGrammar@2@QEAVXMLGrammarDescription@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getGrammar@GrammarResolver@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getGrammarEnumerator@GrammarResolver@xercesc_3_2@@QEBA?AV?$RefHashTableOfEnumerator@VGrammar@xercesc_3_2@@UStringHasher@2@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getGrammarEnumerator@XMLGrammarPoolImpl@xercesc_3_2@@UEBA?AV?$RefHashTableOfEnumerator@VGrammar@xercesc_3_2@@UStringHasher@2@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getId@Win32TransService@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getId@XMLStringPool@xercesc_3_2@@UEBAIQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getId@XMLSynchronizedStringPool@xercesc_3_2@@UEBAIQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getIdentityConstraintAt@SchemaElementDecl@xercesc_3_2@@QEBAPEAVIdentityConstraint@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getImportInfo@SchemaInfo@xercesc_3_2@@QEBAPEAV12@I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getImportingListEnumerator@SchemaInfo@xercesc_3_2@@QEBA?AV?$BaseRefVectorEnumerator@VSchemaInfo@xercesc_3_2@@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getIndex@VecAttributesImpl@xercesc_3_2@@UEBAHQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getIndex@VecAttributesImpl@xercesc_3_2@@UEBAHQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getIndex@VecAttributesImpl@xercesc_3_2@@UEBA_NQEB_W0AEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getIndex@VecAttributesImpl@xercesc_3_2@@UEBA_NQEB_WAEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getInitialDepth@XPathMatcher@xercesc_3_2@@UEBAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getIntegerValue@DOMXPathResultImpl@xercesc_3_2@@UEBAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getInvalidIteratorState@DOMXPathResultImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastChild@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastChild@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastChild@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastChild@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastChild@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastChild@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastElementChild@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMElement@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastExtEntity@ReaderMgr@xercesc_3_2@@AEBAPEBVXMLReader@2@AEAPEBVXMLEntityDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLastExtEntityInfo@ReaderMgr@xercesc_3_2@@QEBAXAEAULastExtEntityInfo@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLeafNameAt@ContentLeafNameTypeVector@xercesc_3_2@@QEBAPEAVQName@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLeafTypeAt@ContentLeafNameTypeVector@xercesc_3_2@@QEBA?AW4NodeTypes@ContentSpecNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLength@Base64BinaryDatatypeValidator@xercesc_3_2@@MEBA_KQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLength@DOMCDATASectionImpl@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLength@DOMCommentImpl@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLength@DOMNamedNodeMapImpl@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLength@DOMNodeListImpl@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLength@DOMTextImpl@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLength@HexBinaryDatatypeValidator@xercesc_3_2@@MEBA_KQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLexicalFacetValue@XSSimpleTypeDefinition@xercesc_3_2@@QEAAPEB_WW4FACET@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLineBegin@TokenFactory@xercesc_3_2@@QEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLineEnd@TokenFactory@xercesc_3_2@@QEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLiteral@Op@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMElementImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMElementNSImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMEntityImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMNotationImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalName@VecAttributesImpl@xercesc_3_2@@UEBAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getLocalPart@TraverseSchema@xercesc_3_2@@AEAAPEB_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getMatcherAt@XPathMatcherStack@xercesc_3_2@@QEBAPEAVXPathMatcher@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getMaxLength@Token@xercesc_3_2@@QEBAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getMaxTotalRange@ContentSpecNode@xercesc_3_2@@QEBAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getMayMatch@FieldActivator@xercesc_3_2@@QEAA_NQEAVIC_Field@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getMessage@OutOfMemoryException@xercesc_3_2@@QEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getMinLength@Token@xercesc_3_2@@QEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getModelGroup@XSModelGroupDefinition@xercesc_3_2@@QEAAPEAVXSModelGroup@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getModelGroupDefinition@XSModel@xercesc_3_2@@QEAAPEAVXSModelGroupDefinition@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getModelGroupDefinition@XSNamespaceItem@xercesc_3_2@@QEAAPEAVXSModelGroupDefinition@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNCName@XMLReader@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getName@VecAttrListImpl@xercesc_3_2@@UEBAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getName@XMLReader@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamedItem@DOMAttrMapImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamedItem@DOMNamedNodeMapImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamedItemNS@DOMAttrMapImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamedItemNS@DOMNamedNodeMapImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceForPrefix@NamespaceScope@xercesc_3_2@@UEBAIQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSAttributeDeclaration@xercesc_3_2@@UEAAPEAVXSNamespaceItem@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSAttributeGroupDefinition@xercesc_3_2@@UEAAPEAVXSNamespaceItem@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSComplexTypeDefinition@xercesc_3_2@@UEAAPEAVXSNamespaceItem@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSElementDeclaration@xercesc_3_2@@UEAAPEAVXSNamespaceItem@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSIDCDefinition@xercesc_3_2@@UEAAPEAVXSNamespaceItem@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSModel@xercesc_3_2@@QEAAPEAVXSNamespaceItem@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSModelGroupDefinition@xercesc_3_2@@UEAAPEAVXSNamespaceItem@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSNotationDeclaration@xercesc_3_2@@UEAAPEAVXSNamespaceItem@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceItem@XSSimpleTypeDefinition@xercesc_3_2@@UEAAPEAVXSNamespaceItem@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceMap@ElemStack@xercesc_3_2@@QEBAPEAV?$ValueVectorOf@PEAUPrefMapElem@xercesc_3_2@@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMElementImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMEntityImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMNotationImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNamespaceURI@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextChar@ReaderMgr@xercesc_3_2@@QEAA_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextElementSibling@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMElement@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMEntityImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSibling@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNextSiblingElementNS@XUtil@xercesc_3_2@@SAPEAVDOMElement@2@QEBVDOMNode@2@QEAPEB_WQEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNillable@XSElementDeclaration@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNoGroups@Match@xercesc_3_2@@QEBAHXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeImpl@DOMNotationImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeImpl@DOMNotationImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeName@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeName@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeName@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeName@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeName@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMElementImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMEntityImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMNotationImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNodeValue@DOMXPathResultImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNotationDecl@DTDGrammar@xercesc_3_2@@UEAAPEAVXMLNotationDecl@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNotationDecl@DTDGrammar@xercesc_3_2@@UEBAPEBVXMLNotationDecl@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNotationDecl@SchemaGrammar@xercesc_3_2@@UEAAPEAVXMLNotationDecl@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNotationDecl@SchemaGrammar@xercesc_3_2@@UEBAPEBVXMLNotationDecl@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNotationDeclaration@XSModel@xercesc_3_2@@QEAAPEAVXSNotationDeclaration@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNotationDeclaration@XSNamespaceItem@xercesc_3_2@@QEAAPEAVXSNotationDeclaration@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNotationEnumerator@DTDGrammar@xercesc_3_2@@QEBA?AV?$NameIdPoolEnumerator@VXMLNotationDecl@xercesc_3_2@@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNotationEnumerator@SchemaGrammar@xercesc_3_2@@QEBA?AV?$NameIdPoolEnumerator@VXMLNotationDecl@xercesc_3_2@@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNumberValue@DOMXPathResultImpl@xercesc_3_2@@UEBANXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getNumericProperty@DOMTypeInfoImpl@xercesc_3_2@@UEBAHW4PSVIProperty@DOMPSVITypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getObjectFromMap@XSObjectFactory@xercesc_3_2@@AEAAPEAVXSObject@2@PEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getOptionValue@RegularExpression@xercesc_3_2@@SAH_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getOwnerDocument@DOMNodeImpl@xercesc_3_2@@QEBAPEAVDOMDocument@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getOwnerElement@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMElement@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPSVIAttributeToFill@PSVIAttributeList@xercesc_3_2@@QEAAPEAVPSVIAttribute@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPanicReasonString@PanicHandler@xercesc_3_2@@SAPEBDW4PanicReasons@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParameter@DOMLSParserImpl@xercesc_3_2@@UEBAPEBXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParameter@DOMLSSerializerImpl@xercesc_3_2@@UEBAPEBXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMChildNode@xercesc_3_2@@QEBAPEAVDOMNode@2@PEBV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMEntityImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNode@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNodeImpl@DOMAttrImpl@xercesc_3_2@@UEAAPEAVDOMParentNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNodeImpl@DOMAttrImpl@xercesc_3_2@@UEBAPEBVDOMParentNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNodeImpl@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAPEAVDOMParentNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNodeImpl@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEBVDOMParentNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNodeImpl@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMParentNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNodeImpl@DOMDocumentImpl@xercesc_3_2@@UEBAPEBVDOMParentNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNodeImpl@DOMEntityImpl@xercesc_3_2@@UEAAPEAVDOMParentNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getParentNodeImpl@DOMEntityImpl@xercesc_3_2@@UEBAPEBVDOMParentNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPooledNString@DOMDocumentImpl@xercesc_3_2@@QEAAPEB_WPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPooledString@DOMDocumentImpl@xercesc_3_2@@QEAAPEB_WPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPortNum@XMLURL@xercesc_3_2@@QEBAIXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMElementImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMEntityImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMNotationImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPrefix@TraverseSchema@xercesc_3_2@@AEAAPEB_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousElementSibling@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMElement@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMChildNode@xercesc_3_2@@QEBAPEAVDOMNode@2@PEBV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMEntityImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPreviousSibling@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getProperty@SAX2XMLReaderImpl@xercesc_3_2@@UEBAPEAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getProtocolName@XMLURL@xercesc_3_2@@QEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getPublicId@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getQName@VecAttributesImpl@xercesc_3_2@@UEBAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getQuotedString@DTDScanner@xercesc_3_2@@AEAA_NAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getQuotedString@XMLScanner@xercesc_3_2@@AEAA_NAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRange@RangeTokenMap@xercesc_3_2@@IEAAPEAVRangeToken@2@QEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRange@TokenFactory@xercesc_3_2@@QEAAPEAVRangeToken@2@QEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRangeToken@RangeTokenElemMap@xercesc_3_2@@QEBAPEAVRangeToken@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRawBuffer@BinMemOutputStream@xercesc_3_2@@QEBAPEBEXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRawBuffer@MemBufFormatTarget@xercesc_3_2@@QEBAPEBEXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRawName@QName@xercesc_3_2@@QEAAPEA_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRawName@QName@xercesc_3_2@@QEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getReaderDepth@ReaderMgr@xercesc_3_2@@QEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRedefineNewTypeName@TraverseSchema@xercesc_3_2@@AEAAXQEB_WHAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getReferencedGrammarEnumerator@GrammarResolver@xercesc_3_2@@QEBA?AV?$RefHashTableOfEnumerator@VGrammar@xercesc_3_2@@UStringHasher@2@@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRegexParser@RegularExpression@xercesc_3_2@@MEAAPEAVRegxParser@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getRetVal@XMLDateTime@xercesc_3_2@@CAHHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSchemaTypeInfo@DOMAttrImpl@xercesc_3_2@@UEBAPEBVDOMTypeInfo@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSchemaTypeInfo@DOMElementNSImpl@xercesc_3_2@@UEBAPEBVDOMTypeInfo@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSelectedNode@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSize@BinFileInputStream@xercesc_3_2@@QEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSize@BinFileOutputStream@xercesc_3_2@@QEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSize@Op@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSize@UnionOp@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSnapshotLength@DOMXPathResultImpl@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSpaces@ReaderMgr@xercesc_3_2@@QEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSpecified@DOMAttrImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSrcFile@OutOfMemoryException@xercesc_3_2@@QEBAPEBDXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSrcFile@XMLException@xercesc_3_2@@QEBAPEBDXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getSrcOffset@XMLReader@xercesc_3_2@@QEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getStartContainer@DOMRangeImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getStartOffset@DOMRangeImpl@xercesc_3_2@@UEBA_KXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getStartPos@Match@xercesc_3_2@@QEBAHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getStep@XercesLocationPath@xercesc_3_2@@QEBAPEAVXercesStep@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getStringCount@XMLSynchronizedStringPool@xercesc_3_2@@UEBAIXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getStringProperty@DOMTypeInfoImpl@xercesc_3_2@@UEBAPEB_WW4PSVIProperty@DOMPSVITypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getStringValue@DOMXPathResultImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEA_WAEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTextValue@DOMAttrImpl@xercesc_3_2@@IEBAXPEAVDOMNode@2@AEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTime@XMLDateTime@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTimeCanonicalRepresentation@XMLDateTime@xercesc_3_2@@QEBAPEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTimeZone@XMLDateTime@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getToken@Op@xercesc_3_2@@UEBAPEBVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTokenForShorthand@RegxParser@xercesc_3_2@@IEAAPEAVRangeToken@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTopLevelComponent@SchemaInfo@xercesc_3_2@@QEAAPEAVDOMElement@2@GQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTopLevelComponent@SchemaInfo@xercesc_3_2@@QEAAPEAVDOMElement@2@GQEB_W0PEAPEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTotalDigit@XMLBigInteger@xercesc_3_2@@QEBAIXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getType@OutOfMemoryException@xercesc_3_2@@QEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getType@VecAttrListImpl@xercesc_3_2@@UEBAPEB_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getType@VecAttrListImpl@xercesc_3_2@@UEBAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getType@VecAttributesImpl@xercesc_3_2@@UEBAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTypeDefinition@XSModel@xercesc_3_2@@QEAAPEAVXSTypeDefinition@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTypeDefinition@XSNamespaceItem@xercesc_3_2@@QEAAPEAVXSTypeDefinition@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTypeInfo@DOMXPathResultImpl@xercesc_3_2@@UEBAPEBVDOMTypeInfo@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getTypeInfoFromNS@TraverseSchema@xercesc_3_2@@AEAAPEAVComplexTypeInfo@2@QEBVDOMElement@2@QEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getURI@VecAttributesImpl@xercesc_3_2@@UEBAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getURIForPrefix@ValidationContextImpl@xercesc_3_2@@UEAAPEB_WPEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getURIStringPool@XMLGrammarPoolImpl@xercesc_3_2@@UEAAPEAVXMLStringPool@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getURIText@DOMLSParserImpl@xercesc_3_2@@UEBAPEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getURIText@SAX2XMLReaderImpl@xercesc_3_2@@UEBAPEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getURIText@SAXParser@xercesc_3_2@@QEBAPEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getURIText@XMLScanner@xercesc_3_2@@QEBA_NIAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getURIText@XercesDOMParser@xercesc_3_2@@QEBAPEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUniCategory@UnicodeRangeFactory@xercesc_3_2@@SAGG@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUpToCharOrWS@ReaderMgr@xercesc_3_2@@QEAAXAEAVXMLBuffer@2@_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUpToCharOrWS@XMLReader@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMAttrImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMCommentImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMDocumentImpl@xercesc_3_2@@QEBAPEAXPEBVDOMNodeImpl@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMDocumentImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMElementImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMEntityImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMNodeImpl@xercesc_3_2@@QEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMNotationImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getUserData@DOMTextImpl@xercesc_3_2@@UEBAPEAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValidationContext@XMLScanner@xercesc_3_2@@QEAAPEAVValidationContext@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValue@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValue@VecAttrListImpl@xercesc_3_2@@UEBAPEB_WQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValue@VecAttrListImpl@xercesc_3_2@@UEBAPEB_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValue@VecAttrListImpl@xercesc_3_2@@UEBAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValue@VecAttributesImpl@xercesc_3_2@@UEBAPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValueAt@FieldValueMap@xercesc_3_2@@QEBAPEA_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValueFor@FieldValueMap@xercesc_3_2@@QEBAPEA_WQEBVIC_Field@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValueForId@XMLStringPool@xercesc_3_2@@UEBAPEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValueForId@XMLSynchronizedStringPool@xercesc_3_2@@UEBAPEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValueStoreFor@ValueStoreCache@xercesc_3_2@@QEAAPEAVValueStore@2@QEBVIC_Field@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getValueStoreFor@ValueStoreCache@xercesc_3_2@@QEAAPEAVValueStore@2@QEBVIdentityConstraint@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getWholeText@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getWholeText@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getXSModel@GrammarResolver@xercesc_3_2@@QEAAPEAVXSModel@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getXSObject@XSModel@xercesc_3_2@@QEAAPEAVXSObject@2@PEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getXmlVersion@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getXmlVersion@DOMEntityImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?getYearMonth@XMLDateTime@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?handleAttributesPSVI@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W0PEAVPSVIAttributeList@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?handleEOL@XMLReader@xercesc_3_2@@AEAAXAEA_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?handleElementPSVI@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W0PEAVPSVIElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?handleUnEscapedChars@XMLFormatter@xercesc_3_2@@AEAA_KPEB_W_KW4UnRepFlags@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAllContent@ContentSpecNode@xercesc_3_2@@QEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMAttrImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMCDATASectionImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMCommentImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMDocumentFragmentImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMDocumentImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMDocumentTypeImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMEntityImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMEntityReferenceImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMNotationImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMProcessingInstructionImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasAttributes@DOMTextImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMAttrImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMCDATASectionImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMCommentImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMDocumentFragmentImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMDocumentImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMDocumentTypeImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMElementImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMEntityReferenceImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMNotationImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMProcessingInstructionImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasChildNodes@DOMTextImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasFeature@DOMImplementationImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasUserData@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hasUserData@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hash@BitSet@xercesc_3_2@@QEBA_K_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hash@XMLString@xercesc_3_2@@SA_KQEBD_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hash@XMLString@xercesc_3_2@@SA_KQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?hexChar@RegxParser@xercesc_3_2@@AEAAHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ignorableWhitespace@AbstractDOMParser@xercesc_3_2@@UEAAXQEB_W_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ignorableWhitespace@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ignorableWhitespace@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ignorableWhitespace@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?ignorableWhitespace@SAXParser@xercesc_3_2@@UEAAXQEB_W_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?importNode@DOMDocumentImpl@xercesc_3_2@@MEAAPEAVDOMNode@2@PEBV32@_N1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inEscapeList@XMLFormatter@xercesc_3_2@@AEAA_NW4EscapeFlags@12@_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?increaseDepth@NamespaceScope@xercesc_3_2@@QEAAIXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?indexOf@DOMRangeImpl@xercesc_3_2@@IEBA_KPEBVDOMNode@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?indexOf@FieldValueMap@xercesc_3_2@@QEBA_NQEBVIC_Field@2@AEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?indexOf@XMLDateTime@xercesc_3_2@@AEBAH_K0_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?indexOf@XMLString@xercesc_3_2@@SAHQEBDD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?indexOf@XMLString@xercesc_3_2@@SAHQEBDD_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?indexOf@XMLString@xercesc_3_2@@SAHQEB_W_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?indexOf@XMLString@xercesc_3_2@@SAHQEB_W_W_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?indexofQualifiedName@DOMDocumentImpl@xercesc_3_2@@SAHPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inheritAdditionalFacet@DecimalDatatypeValidator@xercesc_3_2@@MEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inheritFacet@AbstractNumericFacetValidator@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inheritFacet@AbstractStringValidator@xercesc_3_2@@MEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?init@AbstractNumericValidator@xercesc_3_2@@IEAAXQEAV?$RefArrayVectorOf@_W@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?init@TraverseSchema@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?init@UnionDatatypeValidator@xercesc_3_2@@AEAAXQEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?init@ValueStoreCache@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?init@XMLAbstractDoubleFloat@xercesc_3_2@@IEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?init@XPathMatcher@xercesc_3_2@@AEAAXQEAVXercesXPath@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initCanRepRegistory@DatatypeValidatorFactory@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initTransService@XMLTransService@xercesc_3_2@@MEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initValueStoresFor@ValueStoreCache@xercesc_3_2@@QEAAXQEAVSchemaElementDecl@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initialize@AbstractDOMParser@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initialize@BMPattern@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initialize@GeneralAttributeCheck@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initialize@Match@xercesc_3_2@@AEAAXAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initialize@SAX2XMLReaderImpl@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initialize@SAXParser@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initialize@XMLUri@xercesc_3_2@@AEAAXAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initialize@XMLUri@xercesc_3_2@@AEAAXQEBV12@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeAuthority@XMLUri@xercesc_3_2@@AEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeComplexTypeInfo@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeDOMDocumentTypeImpl@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeDOMHeap@XMLInitializer@xercesc_3_2@@CAX_K00@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeDOMImplementationImpl@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeDOMImplementationRegistry@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeDOMNodeListImpl@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeDOMNormalizer@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeDTDGrammar@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeDatatypeValidatorFactory@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeEncodingValidator@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeKeywordMap@ASCIIRangeFactory@xercesc_3_2@@UEAAXPEAVRangeTokenMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeKeywordMap@BlockRangeFactory@xercesc_3_2@@UEAAXPEAVRangeTokenMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeKeywordMap@UnicodeRangeFactory@xercesc_3_2@@UEAAXPEAVRangeTokenMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeKeywordMap@XMLRangeFactory@xercesc_3_2@@UEAAXPEAVRangeTokenMap@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializePath@XMLUri@xercesc_3_2@@AEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeRangeTokenMap@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeRegistry@EncodingValidator@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeRegistry@RangeTokenMap@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeRegistry@XSValue@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeScheme@XMLUri@xercesc_3_2@@AEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeStaticData@XMLInitializer@xercesc_3_2@@KAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeTransService@XMLInitializer@xercesc_3_2@@KAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeXInclude@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeXMLException@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeXMLScanner@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeXMLValidator@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeXSDErrorReporter@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?initializeXSValue@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertBefore@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertBefore@DOMCommentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertBefore@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertBefore@DOMNodeImpl@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertBefore@DOMNotationImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertBefore@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertBefore@DOMTextImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_KPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?insertNode@DOMRangeImpl@xercesc_3_2@@UEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inspectFacet@AbstractNumericFacetValidator@xercesc_3_2@@AEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inspectFacet@AbstractStringValidator@xercesc_3_2@@AEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inspectFacetBase@AbstractNumericFacetValidator@xercesc_3_2@@AEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inspectFacetBase@AbstractStringValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inspectFacetBase@ListDatatypeValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?inspectFacetBase@QNameDatatypeValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?installAdvDocHandler@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVXMLDocumentHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?installAdvDocHandler@SAXParser@xercesc_3_2@@QEAAXQEAVXMLDocumentHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?intersectRanges@RangeToken@xercesc_3_2@@UEAAXQEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?intersectRanges@Token@xercesc_3_2@@UEAAXQEAVRangeToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isAllSpaces@XMLChar1_0@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isAllSpaces@XMLChar1_1@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isAllSpaces@XMLReader@xercesc_3_2@@QEBA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isAllowedByWildcard@SubstitutionGroupComparator@xercesc_3_2@@QEAA_NQEAVSchemaGrammar@2@QEAVQName@2@I_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isArrayByteHex@HexBin@xercesc_3_2@@SA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isAtomic@UnionDatatypeValidator@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isAttrOrAttrGroup@TraverseSchema@xercesc_3_2@@AEAA_NQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isBaseFromAnotherSchema@TraverseSchema@xercesc_3_2@@AEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isChildNode@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isConformantSchemeName@XMLUri@xercesc_3_2@@CA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isConformantSchemeName@XMLUri@xercesc_3_2@@CA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isConformantUserInfo@XMLUri@xercesc_3_2@@CAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isDefaultNamespacePrefixDeclared@DOMLSSerializerImpl@xercesc_3_2@@IEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isDelimeter@XMLStringTokenizer@xercesc_3_2@@AEAA_N_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isDerivedFrom@DOMTypeInfoImpl@xercesc_3_2@@UEBA_NPEB_W0W4DerivationMethods@DOMTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isEqualNode@DOMDocumentTypeImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isEqualNode@DOMElementImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isEqualNode@DOMEntityReferenceImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isEqualNode@DOMNodeImpl@xercesc_3_2@@QEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isEqualNode@DOMParentNode@xercesc_3_2@@QEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isEquivalentTo@SubstitutionGroupComparator@xercesc_3_2@@QEAA_NQEBVQName@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isFailedRedefine@SchemaInfo@xercesc_3_2@@QEAA_NQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isFirstChild@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isFirstChild@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isFirstNCNameChar@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isFirstNCNameChar@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isFirstNameChar@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isFirstNameChar@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isId@DOMAttrImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isIdAttr@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isIdAttr@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isIdentityConstraintName@TraverseSchema@xercesc_3_2@@AEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isIgnorableWhitespace@DOMCDATASectionImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isIgnorableWhitespace@DOMTextImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isImportingNS@TraverseSchema@xercesc_3_2@@AEAA_NH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isInCurrentInclusionHistoryStack@XIncludeUtils@xercesc_3_2@@AEAA_NPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isInList@XMLString@xercesc_3_2@@SA_NQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isKidOK@DOMDocumentImpl@xercesc_3_2@@SA_NPEBVDOMNode@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isLeafNode@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isMatched@XPathMatcher@xercesc_3_2@@QEAAEXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isNCNameChar@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isNCNameChar@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isNameChar@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isNameChar@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isNamespaceBindingActive@DOMLSSerializerImpl@xercesc_3_2@@IEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isNode@DOMXPathResultImpl@xercesc_3_2@@UEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isOccurrenceRangeOK@SchemaValidator@xercesc_3_2@@AEAA_NHHHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isOwned@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isOwned@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isPad@Base64@xercesc_3_2@@CA_NAEBE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isPathCharacter@XMLUri@xercesc_3_2@@CA_N_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isPlainContentChar@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isPlainContentChar@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isPrefixUnknown@ValidationContextImpl@xercesc_3_2@@UEAA_NPEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isPublicIdChar@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isPublicIdChar@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isPublicIdChar@XMLReader@xercesc_3_2@@QEBA_N_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isReadOnly@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isReadOnly@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isRelative@XMLPlatformUtils@xercesc_3_2@@SA_NQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isReservedCharacter@XMLUri@xercesc_3_2@@CA_N_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isReservedOrUnreservedCharacter@XMLUri@xercesc_3_2@@CA_N_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMAttrImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMCDATASectionImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMCommentImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMDocumentFragmentImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMDocumentImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMDocumentTypeImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMElementImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMEntityImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMEntityReferenceImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMNotationImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMProcessingInstructionImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSameNode@DOMTextImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isShorterThan@Token@xercesc_3_2@@AEAA_NQEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSpecified@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSpecified@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isStrictIANAEncoding@XMLPlatformUtils@xercesc_3_2@@SA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSubstitutableBy@UnionDatatypeValidator@xercesc_3_2@@UEAA_NQEBVDatatypeValidator@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSubstitutionGroupValid@TraverseSchema@xercesc_3_2@@AEAA_NQEBVDOMElement@2@QEBVSchemaElementDecl@2@QEBVComplexTypeInfo@2@QEBVDatatypeValidator@2@QEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMAttrImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMCDATASectionImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMCommentImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMDocumentFragmentImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMDocumentImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMDocumentTypeImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMElementImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMElementNSImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMEntityImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMEntityReferenceImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMNotationImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMProcessingInstructionImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isSupported@DOMTextImpl@xercesc_3_2@@UEBA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isToBeReleased@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isToBeReleased@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isURIString@XMLUri@xercesc_3_2@@SA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isUnreservedCharacter@XMLUri@xercesc_3_2@@CA_N_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidAncestorType@DOMRangeImpl@xercesc_3_2@@IEBA_NPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidEncName@XMLString@xercesc_3_2@@SA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidEncoding@EncodingValidator@xercesc_3_2@@QEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidNCName@XMLChar1_0@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidNCName@XMLChar1_1@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidNOTATION@XMLString@xercesc_3_2@@SA_NQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidName@XMLChar1_0@xercesc_3_2@@SA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidName@XMLChar1_0@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidName@XMLChar1_1@xercesc_3_2@@SA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidName@XMLChar1_1@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidNmtoken@XMLChar1_0@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidNmtoken@XMLChar1_1@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidQName@XMLChar1_0@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidQName@XMLChar1_1@xercesc_3_2@@SA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidRegistryBasedAuthority@XMLUri@xercesc_3_2@@CA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidRegistryBasedAuthority@XMLUri@xercesc_3_2@@CA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidServerBasedAuthority@XMLUri@xercesc_3_2@@CA_NQEB_WH0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidServerBasedAuthority@XMLUri@xercesc_3_2@@CA_NQEB_W_KH01@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidURI@XMLUri@xercesc_3_2@@SA_NQEBV12@QEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isValidURI@XMLUri@xercesc_3_2@@SA_N_NQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isWSCollapsed@XMLString@xercesc_3_2@@SA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isWSReplaced@XMLString@xercesc_3_2@@SA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isWellFormedAddress@XMLUri@xercesc_3_2@@CA_NQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isWellFormedAddress@XMLUri@xercesc_3_2@@CA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isWellFormedIPv4Address@XMLUri@xercesc_3_2@@CA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isWellFormedIPv6Reference@XMLUri@xercesc_3_2@@CA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isWildCardSubset@TraverseSchema@xercesc_3_2@@AEAA_NQEBVSchemaAttDef@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isXIFallbackDOMNode@XIncludeUtils@xercesc_3_2@@CA_NPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isXIFallbackElement@XIncludeUtils@xercesc_3_2@@CA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isXIIncludeDOMNode@XIncludeUtils@xercesc_3_2@@CA_NPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isXIIncludeElement@XIncludeUtils@xercesc_3_2@@CA_NPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isXMLChar@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isXMLChar@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?isXMLName@DOMDocumentImpl@xercesc_3_2@@QEAA_NPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?item@DOMNamedNodeMapImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?item@DOMNodeListImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?iterateNext@DOMXPathResultImpl@xercesc_3_2@@UEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?keyAt@FieldValueMap@xercesc_3_2@@QEBAPEAVIC_Field@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lastChild@DOMParentNode@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lastChild@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lastIndexOf@XMLString@xercesc_3_2@@SAHQEBDD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lastIndexOf@XMLString@xercesc_3_2@@SAHQEBDD_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lastIndexOf@XMLString@xercesc_3_2@@SAHQEB_W_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lastIndexOf@XMLString@xercesc_3_2@@SAHQEB_W_W_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?laxElementValidation@IGXMLScanner@xercesc_3_2@@AEAA_NPEAVQName@2@PEAVContentLeafNameTypeVector@2@QEBVXMLContentModel@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?laxElementValidation@SGXMLScanner@xercesc_3_2@@IEAA_NPEAVQName@2@PEAVContentLeafNameTypeVector@2@QEBVXMLContentModel@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?load@XProtoType@xercesc_3_2@@SAXAEAVXSerializeEngine@2@QEAEQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadAMsgSet@XMLPlatformUtils@xercesc_3_2@@CAPEAVXMLMsgLoader@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadClusive@AbstractNumericFacetValidator@xercesc_3_2@@AEAAXAEAVXSerializeEngine@2@AEA_NAEAPEAVXMLNumber@2@W4NumberType@42@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadDTDGrammar@DGXMLScanner@xercesc_3_2@@AEAAPEAVGrammar@2@AEBVInputSource@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadDTDGrammar@IGXMLScanner@xercesc_3_2@@AEAAPEAVGrammar@2@AEBVInputSource@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadDV@DatatypeValidator@xercesc_3_2@@SAPEAV12@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadElementDecl@XMLElementDecl@xercesc_3_2@@SAPEAV12@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@DGXMLScanner@xercesc_3_2@@UEAAPEAVGrammar@2@AEBVInputSource@2@F_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@DOMLSParserImpl@xercesc_3_2@@UEAAPEAVGrammar@2@PEBVDOMLSInput@2@W4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@DOMLSParserImpl@xercesc_3_2@@UEAAPEAVGrammar@2@QEBDW4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@DOMLSParserImpl@xercesc_3_2@@UEAAPEAVGrammar@2@QEB_WW4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@Grammar@xercesc_3_2@@SAPEAV12@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@IGXMLScanner@xercesc_3_2@@UEAAPEAVGrammar@2@AEBVInputSource@2@F_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@SAX2XMLReaderImpl@xercesc_3_2@@UEAAPEAVGrammar@2@AEBVInputSource@2@W4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@SAX2XMLReaderImpl@xercesc_3_2@@UEAAPEAVGrammar@2@QEBDW4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@SAX2XMLReaderImpl@xercesc_3_2@@UEAAPEAVGrammar@2@QEB_WW4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@SAXParser@xercesc_3_2@@QEAAPEAVGrammar@2@AEBVInputSource@2@W4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@SAXParser@xercesc_3_2@@QEAAPEAVGrammar@2@QEBDW4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@SAXParser@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_WW4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@SGXMLScanner@xercesc_3_2@@UEAAPEAVGrammar@2@AEBVInputSource@2@F_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@XMLScanner@xercesc_3_2@@QEAAPEAVGrammar@2@QEBDF_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@XMLScanner@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_WF_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@XercesDOMParser@xercesc_3_2@@QEAAPEAVGrammar@2@AEBVInputSource@2@W4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@XercesDOMParser@xercesc_3_2@@QEAAPEAVGrammar@2@QEBDW4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadGrammar@XercesDOMParser@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_WW4GrammarType@32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadIC@IdentityConstraint@xercesc_3_2@@SAPEAV12@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadMsg@InMemMsgLoader@xercesc_3_2@@UEAA_NIQEA_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadMsg@InMemMsgLoader@xercesc_3_2@@UEAA_NIQEA_W_KQEBD222QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$NameIdPool@VDTDElementDecl@xercesc_3_2@@@2@HHAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$NameIdPool@VDTDEntityDecl@xercesc_3_2@@@2@HHAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$NameIdPool@VXMLNotationDecl@xercesc_3_2@@@2@HHAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefArrayVectorOf@_W@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHash2KeysTableOf@V?$ValueVectorOf@PEAVSchemaElementDecl@xercesc_3_2@@@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHash2KeysTableOf@VSchemaAttDef@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHash3KeysIdPool@VSchemaElementDecl@xercesc_3_2@@UStringHasher@2@@2@H_NHAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VComplexTypeInfo@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VDTDAttDef@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VDatatypeValidator@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VGrammar@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VXMLAttDef@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VXMLRefInfo@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VXSAnnotation@xercesc_3_2@@UPtrHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VXercesAttGroupInfo@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefHashTableOf@VXercesGroupInfo@xercesc_3_2@@UStringHasher@2@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VContentSpecNode@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VDatatypeValidator@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VIC_Field@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VIdentityConstraint@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VSchemaAttDef@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VSchemaElementDecl@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VXMLNumber@xercesc_3_2@@@2@H_NW4NumberType@XMLNumber@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VXercesLocationPath@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$RefVectorOf@VXercesStep@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$ValueVectorOf@I@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadObject@XTemplateSerializer@xercesc_3_2@@SAXPEAPEAV?$ValueVectorOf@PEAVSchemaElementDecl@xercesc_3_2@@@2@H_NAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadXMLSchemaGrammar@IGXMLScanner@xercesc_3_2@@AEAAPEAVGrammar@2@AEBVInputSource@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?loadXMLSchemaGrammar@SGXMLScanner@xercesc_3_2@@AEAAPEAVGrammar@2@AEBVInputSource@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lock@XMLMutex@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lockPool@XMLGrammarPoolImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookingAtSpace@ReaderMgr@xercesc_3_2@@QEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookupByName@XMLURL@xercesc_3_2@@SA?AW4Protocols@12@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookupLoadPool@XSerializeEngine@xercesc_3_2@@AEBAPEAVXSerializable@2@I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookupNamespaceURI@DOMXPathNSResolverImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WQEB_WPEAVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookupPrefix@DOMXPathNSResolverImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lookupStorePool@XSerializeEngine@xercesc_3_2@@AEBAIQEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?lowerCaseASCII@XMLString@xercesc_3_2@@SAXQEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeContentModel@ComplexTypeInfo@xercesc_3_2@@AEAAPEAVXMLContentModel@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeContentModel@DTDElementDecl@xercesc_3_2@@AEAAPEAVXMLContentModel@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeFileMgr@XMLPlatformUtils@xercesc_3_2@@SAPEAVXMLFileMgr@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeMutexMgr@XMLPlatformUtils@xercesc_3_2@@SAPEAVXMLMutexMgr@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeNetAccessor@XMLPlatformUtils@xercesc_3_2@@CAPEAVXMLNetAccessor@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeNew@WinSockNetAccessor@xercesc_3_2@@UEAAPEAVBinInputStream@2@AEBVXMLURL@2@PEBVXMLNetHTTPInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeNewLCPTranscoder@Win32TransService@xercesc_3_2@@UEAAPEAVXMLLCPTranscoder@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeNewStream@XMLURL@xercesc_3_2@@QEBAPEAVBinInputStream@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeNewTranscoderFor@XMLTransService@xercesc_3_2@@QEAAPEAVXMLTranscoder@2@QEBDAEAW4Codes@12@_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeNewTranscoderFor@XMLTransService@xercesc_3_2@@QEAAPEAVXMLTranscoder@2@QEB_WAEAW4Codes@12@_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeNewTranscoderFor@XMLTransService@xercesc_3_2@@QEAAPEAVXMLTranscoder@2@W4Encodings@XMLRecognizer@2@AEAW4Codes@12@_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeNewXMLTranscoder@Win32TransService@xercesc_3_2@@MEAAPEAVXMLTranscoder@2@QEB_WAEAW4Codes@XMLTransService@2@_KQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeRelativeTo@XMLURL@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeStream@LocalFileInputSource@xercesc_3_2@@UEBAPEAVBinInputStream@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeStream@MemBufInputSource@xercesc_3_2@@UEBAPEAVBinInputStream@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeStream@StdInInputSource@xercesc_3_2@@UEBAPEAVBinInputStream@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeStream@Wrapper4DOMLSInput@xercesc_3_2@@UEBAPEAVBinInputStream@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeTransService@XMLPlatformUtils@xercesc_3_2@@CAPEAVXMLTransService@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?makeUName@XMLString@xercesc_3_2@@SAPEA_WQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?mapPrefix@DOMNodeImpl@xercesc_3_2@@SAPEB_WPEB_W0F@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?mapPrefixToURI@ElemStack@xercesc_3_2@@QEBAIQEB_WAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?mapPrefixToURI@WFElemStack@xercesc_3_2@@QEBAIQEB_WAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?match@RangeToken@xercesc_3_2@@QEAA_NH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?match@RegularExpression@xercesc_3_2@@IEBAHQEAVContext@12@QEBVOp@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchAnchor@RegularExpression@xercesc_3_2@@IEBA_NQEAVContext@12@H_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchBackReference@RegularExpression@xercesc_3_2@@IEBA_NQEAVContext@12@HAEA_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchCapture@RegularExpression@xercesc_3_2@@IEBAHQEAVContext@12@QEBVOp@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchChar@RegularExpression@xercesc_3_2@@IEBA_NQEAVContext@12@HAEA_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchDot@RegularExpression@xercesc_3_2@@IEBA_NQEAVContext@12@AEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchIgnoreCase@RegularExpression@xercesc_3_2@@IEBA_NHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchRange@RegularExpression@xercesc_3_2@@IEBA_NQEAVContext@12@QEBVOp@2@AEA_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchString@RegularExpression@xercesc_3_2@@IEBA_NQEAVContext@12@QEB_WAEA_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matchUnion@RegularExpression@xercesc_3_2@@IEBAHQEAVContext@12@QEBVOp@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matched@FieldMatcher@xercesc_3_2@@UEAAXQEB_WQEAVDatatypeValidator@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matches@BMPattern@xercesc_3_2@@QEBAHQEB_W_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matches@RegularExpression@xercesc_3_2@@QEBA_NQEBDQEAVMatch@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matches@RegularExpression@xercesc_3_2@@QEBA_NQEBDQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matches@RegularExpression@xercesc_3_2@@QEBA_NQEBD_K1QEAVMatch@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matches@RegularExpression@xercesc_3_2@@QEBA_NQEBD_K1QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?matches@RegularExpression@xercesc_3_2@@QEBA_NQEB_W_K1QEAVMatch@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?mergeRanges@RangeToken@xercesc_3_2@@UEAAXQEBVToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?mergeRanges@Token@xercesc_3_2@@UEAAXQEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?movePlainContentChars@ReaderMgr@xercesc_3_2@@QEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?movePlainContentChars@XMLReader@xercesc_3_2@@QEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?moveSpecifiedAttributes@DOMAttrMapImpl@xercesc_3_2@@QEAAXPEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?multiply@XMLBigInteger@xercesc_3_2@@QEAAXI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?nameForEncoding@XMLRecognizer@xercesc_3_2@@SAPEB_WW4Encodings@12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?needToLoadObject@XSerializeEngine@xercesc_3_2@@QEAA_NPEAPEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?needToStoreObject@XSerializeEngine@xercesc_3_2@@QEAA_NQEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?needsSyncChildren@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?needsSyncChildren@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?needsSyncData@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?needsSyncData@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@AnySimpleTypeDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@AnyURIDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@Base64BinaryDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@BooleanDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@DateDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@DateTimeDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@DayDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@DecimalDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@DoubleDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@DurationDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@ENTITYDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@FloatDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@HexBinaryDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@IDDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@IDREFDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@ListDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@MonthDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@MonthDayDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@NCNameDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@NOTATIONDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@NameDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@QNameDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@StringDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@TimeDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@UnionDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@YearDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?newInstance@YearMonthDatatypeValidator@xercesc_3_2@@UEAAPEAVDatatypeValidator@2@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@QEAV?$RefArrayVectorOf@_W@2@HQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?nextCh@Context@RegularExpression@xercesc_3_2@@QEAA_NAEAHAEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?nextMatchingElementAfter@DOMDeepNodeListImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?nextNode@DOMNodeIteratorImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?nextNode@DOMNodeIteratorImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?nextNode@DOMRangeImpl@xercesc_3_2@@IEBAPEAVDOMNode@2@PEBV32@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?nextToken@XMLStringTokenizer@xercesc_3_2@@QEAAPEA_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalize@DOMCDATASectionImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalize@DOMCommentImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalize@DOMNotationImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalize@DOMParentNode@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalize@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalize@DOMTextImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalize@XMLDateTime@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeAttRawValue@IGXMLScanner@xercesc_3_2@@AEAA_NQEB_W0AEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeAttRawValue@SGXMLScanner@xercesc_3_2@@AEAA_NQEB_W0AEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeAttValue@IGXMLScanner@xercesc_3_2@@AEAA_NQEBVXMLAttDef@2@QEB_W1AEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeAttValue@SGXMLScanner@xercesc_3_2@@AEAA_NQEBVXMLAttDef@2@QEB_W1AEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeContent@Base64BinaryDatatypeValidator@xercesc_3_2@@MEBAXQEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeDecimalPoint@XMLAbstractDoubleFloat@xercesc_3_2@@SAXQEAD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeDocument@DOMDocumentImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeEnumeration@AbstractStringValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeEnumeration@Base64BinaryDatatypeValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeURI@XMLUri@xercesc_3_2@@SAXQEB_WAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeWhiteSpace@SchemaValidator@xercesc_3_2@@QEAAXPEAVDatatypeValidator@2@QEB_WAEAVXMLBuffer@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?normalizeZero@XMLAbstractDoubleFloat@xercesc_3_2@@AEAAXQEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?notationDecl@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVXMLNotationDecl@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?numericSign@XSValue@xercesc_3_2@@0QB_NB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?openFile@XMLPlatformUtils@xercesc_3_2@@SAPEAXQEBDQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?openFile@XMLPlatformUtils@xercesc_3_2@@SAPEAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?openFileToWrite@XMLPlatformUtils@xercesc_3_2@@SAPEAXQEBDQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?openFileToWrite@XMLPlatformUtils@xercesc_3_2@@SAPEAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?openRedefinedSchema@TraverseSchema@xercesc_3_2@@AEAA_NQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?openStdInHandle@XMLPlatformUtils@xercesc_3_2@@SAPEAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?orWith@BitSet@xercesc_3_2@@QEAAXAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?orphanGrammar@GrammarResolver@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?orphanGrammar@XMLGrammarPoolImpl@xercesc_3_2@@UEAAPEAVGrammar@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?panic@DefaultPanicHandler@xercesc_3_2@@UEAAXW4PanicReasons@PanicHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parentNode@DOMTreeWalkerImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@AbstractDOMParser@xercesc_3_2@@QEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@AbstractDOMParser@xercesc_3_2@@QEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@AbstractDOMParser@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@DOMLSParserImpl@xercesc_3_2@@UEAAPEAVDOMDocument@2@PEBVDOMLSInput@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@DateDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@DateTimeDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@DayDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@DurationDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@MonthDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@MonthDayDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@RegxParser@xercesc_3_2@@QEAAPEAVToken@2@QEB_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@SAXParser@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@SAXParser@xercesc_3_2@@UEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@SAXParser@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@TimeDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@XMLURL@xercesc_3_2@@AEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@XMLURL@xercesc_3_2@@SA_NQEB_WAEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@YearDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parse@YearMonthDatatypeValidator@xercesc_3_2@@MEAAPEAVXMLDateTime@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseAtom@RegxParser@xercesc_3_2@@AEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseBigInteger@XMLBigInteger@xercesc_3_2@@SAXQEB_WQEA_WAEAHQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseBlockSet@TraverseSchema@xercesc_3_2@@AEAAHQEBVDOMElement@2@H_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseCharacterClass@RegxParser@xercesc_3_2@@IEAAPEAVRangeToken@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseDOMNodeDoingXInclude@XIncludeUtils@xercesc_3_2@@AEAA_NPEAVDOMNode@2@PEAVDOMDocument@2@PEAVXMLEntityHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseDate@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseDateTime@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseDay@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseDecimal@XMLBigDecimal@xercesc_3_2@@SAXQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseDecimal@XMLBigDecimal@xercesc_3_2@@SAXQEB_WQEA_WAEAH22QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseDuration@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseExpression@XercesXPath@xercesc_3_2@@AEAAXQEAVXMLStringPool@2@QEAVXercesNamespaceResolver@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFactor@RegxParser@xercesc_3_2@@AEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFinalSet@TraverseSchema@xercesc_3_2@@AEAAHQEBVDOMElement@2@H_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@AbstractDOMParser@xercesc_3_2@@QEAA_NAEBVInputSource@2@AEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@AbstractDOMParser@xercesc_3_2@@QEAA_NQEBDAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@AbstractDOMParser@xercesc_3_2@@QEAA_NQEB_WAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@SAX2XMLReaderImpl@xercesc_3_2@@UEAA_NAEBVInputSource@2@AEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@SAX2XMLReaderImpl@xercesc_3_2@@UEAA_NQEBDAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@SAX2XMLReaderImpl@xercesc_3_2@@UEAA_NQEB_WAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@SAXParser@xercesc_3_2@@QEAA_NAEBVInputSource@2@AEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@SAXParser@xercesc_3_2@@QEAA_NQEBDAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseFirst@SAXParser@xercesc_3_2@@QEAA_NQEB_WAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseInt@XMLDateTime@xercesc_3_2@@AEBAH_K0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseInt@XMLString@xercesc_3_2@@SAHQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseIntYear@XMLDateTime@xercesc_3_2@@AEBAH_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseMiliSecond@XMLDateTime@xercesc_3_2@@AEBAN_K0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseMonth@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseMonthDay@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseOptions@RegularExpression@xercesc_3_2@@IEAAHQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseRegx@RegxParser@xercesc_3_2@@IEAAPEAVToken@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseSchemaLocation@IGXMLScanner@xercesc_3_2@@AEAAXQEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseSchemaLocation@SGXMLScanner@xercesc_3_2@@AEAAXQEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseTerm@RegxParser@xercesc_3_2@@AEAAPEAVToken@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseTime@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseTimeZone@XMLDateTime@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseURI@DOMLSParserImpl@xercesc_3_2@@UEAAPEAVDOMDocument@2@QEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseURI@DOMLSParserImpl@xercesc_3_2@@UEAAPEAVDOMDocument@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseWithContext@DOMLSParserImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEBVDOMLSInput@2@PEAV32@W4ActionType@DOMLSParser@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseYear@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?parseYearMonth@XMLDateTime@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?patternMatch@XMLString@xercesc_3_2@@SAHQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?peekNextChar@ReaderMgr@xercesc_3_2@@QEAA_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?peekString@ReaderMgr@xercesc_3_2@@QEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?peekString@XMLReader@xercesc_3_2@@QEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?popBuffer@DOMDocumentImpl@xercesc_3_2@@QEAAPEAVDOMBuffer@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?popContext@XPathMatcherStack@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?popCurrentTypeNameStack@TraverseSchema@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?popFromCurrentInclusionHistoryStack@XIncludeUtils@xercesc_3_2@@AEAAPEAUXIncludeHistoryNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?popReader@ReaderMgr@xercesc_3_2@@AEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?popTop@ElemStack@xercesc_3_2@@QEAAPEBUStackElem@12@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?popTop@WFElemStack@xercesc_3_2@@QEAAPEBUStackElem@12@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?preContentValidation@DTDValidator@xercesc_3_2@@UEAAX_N0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?preContentValidation@SchemaValidator@xercesc_3_2@@UEAAX_N0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?prepare@RegularExpression@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?prependPath@XIncludeLocation@xercesc_3_2@@QEAAPEB_WPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?preprocessChildren@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?preprocessImport@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?preprocessInclude@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?preprocessRedefine@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?preprocessSchema@TraverseSchema@xercesc_3_2@@AEAAXQEAVDOMElement@2@QEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?previousNode@DOMNodeIteratorImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?previousNode@DOMNodeIteratorImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?previousNode@DOMTreeWalkerImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?printIndent@DOMLSSerializerImpl@xercesc_3_2@@IEAAXI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?printNewLine@DOMLSSerializerImpl@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?procCdataSection@DOMLSSerializerImpl@xercesc_3_2@@IEAAXQEB_WQEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?procUnrepCharInCdataSection@DOMLSSerializerImpl@xercesc_3_2@@IEAAXQEB_WQEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processAttUse@XSObjectFactory@xercesc_3_2@@AEAAXQEAVSchemaAttDef@2@QEAVXSAttributeUse@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processAttValue@TraverseSchema@xercesc_3_2@@AEAAXQEB_WAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processAttributeDeclRef@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVComplexTypeInfo@2@QEB_W222@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processAttributeGroupRef@TraverseSchema@xercesc_3_2@@AEAAPEAVXercesAttGroupInfo@2@QEBVDOMElement@2@QEB_WQEAVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processAttributes@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@0QEAVComplexTypeInfo@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processAuthority@XMLUri@xercesc_3_2@@CA_NQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processBOM@DOMLSSerializerImpl@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processBackReference@ParserForXMLSchema@xercesc_3_2@@MEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processBackReference@RegxParser@xercesc_3_2@@MEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processBacksolidus_pP@RegxParser@xercesc_3_2@@IEAAPEAVRangeToken@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processBaseTypeInfo@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEB_W11QEAVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processCaret@ParserForXMLSchema@xercesc_3_2@@MEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processChildren@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processComplexContent@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEB_W0QEAVComplexTypeInfo@2@1_N3@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processDollar@ParserForXMLSchema@xercesc_3_2@@MEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processElemDeclAttrs@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaElementDecl@2@AEAPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processElemDeclIC@TraverseSchema@xercesc_3_2@@AEAAXQEAVDOMElement@2@QEAVSchemaElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processElementDeclRef@TraverseSchema@xercesc_3_2@@AEAAPEAVSchemaElementDecl@2@QEBVDOMElement@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processElements@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVComplexTypeInfo@2@1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processElements@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVXercesGroupInfo@2@QEAVComplexTypeInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processFacets@XSObjectFactory@xercesc_3_2@@AEAAXQEAVDatatypeValidator@2@QEAVXSModel@2@QEAVXSSimpleTypeDefinition@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processGroupRef@TraverseSchema@xercesc_3_2@@AEAAPEAVXercesGroupInfo@2@QEBVDOMElement@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processNext@RegxParser@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processNode@DOMLSSerializerImpl@xercesc_3_2@@IEAAXQEBVDOMNode@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processParen@ParserForXMLSchema@xercesc_3_2@@MEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processParen@RegxParser@xercesc_3_2@@MEAAPEAVToken@2@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processPath@XMLUri@xercesc_3_2@@CA_NQEB_W_K_N2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processPlus@ParserForXMLSchema@xercesc_3_2@@MEAAPEAVToken@2@QEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processPlus@RegxParser@xercesc_3_2@@MEAAPEAVToken@2@QEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processQuestion@ParserForXMLSchema@xercesc_3_2@@MEAAPEAVToken@2@QEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processQuestion@RegxParser@xercesc_3_2@@MEAAPEAVToken@2@QEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processSchemaLocation@IGXMLScanner@xercesc_3_2@@AEAAXQEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processScheme@XMLUri@xercesc_3_2@@CA_NQEB_WAEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processStar@ParserForXMLSchema@xercesc_3_2@@MEAAPEAVToken@2@QEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processStar@RegxParser@xercesc_3_2@@MEAAPEAVToken@2@QEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?processSubstitutionGroup@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaElementDecl@2@AEAPEAVComplexTypeInfo@2@AEAPEAVDatatypeValidator@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?pumpCount@XSerializeEngine@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?pushContext@XPathMatcherStack@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?pushReaderAdoptEntity@ReaderMgr@xercesc_3_2@@QEAA_NQEAVXMLReader@2@QEAVXMLEntityDecl@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?put@FieldValueMap@xercesc_3_2@@QEAAXQEAVIC_Field@2@QEAVDatatypeValidator@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putAnnotation@SchemaGrammar@xercesc_3_2@@QEAAXPEAXQEAVXSAnnotation@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putElemDecl@DTDGrammar@xercesc_3_2@@UEAAPEAVXMLElementDecl@2@IQEB_W00I_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putElemDecl@DTDGrammar@xercesc_3_2@@UEAA_KQEAVXMLElementDecl@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putElemDecl@SchemaGrammar@xercesc_3_2@@UEAAPEAVXMLElementDecl@2@IQEB_W00I_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putElemDecl@SchemaGrammar@xercesc_3_2@@UEAA_KQEAVXMLElementDecl@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putEntityDecl@DTDGrammar@xercesc_3_2@@QEBA_KQEAVDTDEntityDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putGrammar@GrammarResolver@xercesc_3_2@@QEAAXQEAVGrammar@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putGroupElemDecl@SchemaGrammar@xercesc_3_2@@QEBA_KQEAVXMLElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putNotationDecl@DTDGrammar@xercesc_3_2@@UEBA_KQEAVXMLNotationDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putNotationDecl@SchemaGrammar@xercesc_3_2@@UEBA_KQEAVXMLNotationDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?putObjectInMap@XSObjectFactory@xercesc_3_2@@AEAAXPEAXQEAVXSObject@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?quadsPerLine@Base64@xercesc_3_2@@0IB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?rawAttrScan@IGXMLScanner@xercesc_3_2@@AEAA_KQEB_WAEAV?$RefVectorOf@VKVStringPair@xercesc_3_2@@@2@AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?rawAttrScan@SGXMLScanner@xercesc_3_2@@IEAA_KQEB_WAEAV?$RefVectorOf@VKVStringPair@xercesc_3_2@@@2@AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?read@XSerializeEngine@xercesc_3_2@@QEAAPEAVXSerializable@2@QEAVXProtoType@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?read@XSerializeEngine@xercesc_3_2@@QEAAXQEAE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?read@XSerializeEngine@xercesc_3_2@@QEAA_NQEAVXProtoType@2@PEAI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readBytes@BinFileInputStream@xercesc_3_2@@UEAA_KQEAE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readBytes@BinHTTPInputStreamCommon@xercesc_3_2@@UEAA_KQEAE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readBytes@BinMemInputStream@xercesc_3_2@@UEAA_KQEAE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readFileBuffer@XMLPlatformUtils@xercesc_3_2@@SA_KPEAX_KQEAEQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readInt64@XSerializeEngine@xercesc_3_2@@QEAAXAEA_J@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readOnly@DOMAttrMapImpl@xercesc_3_2@@IEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readOnly@DOMNamedNodeMapImpl@xercesc_3_2@@IEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readSize@XSerializeEngine@xercesc_3_2@@QEAAXAEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readString@XSerializeEngine@xercesc_3_2@@QEAAXAEAPEAEAEA_K1_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readString@XSerializeEngine@xercesc_3_2@@QEAAXAEAPEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readString@XSerializeEngine@xercesc_3_2@@QEAAXAEAPEA_WAEA_K1_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readString@XSerializeEngine@xercesc_3_2@@QEAAXAEAPEA_WAEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?readUInt64@XSerializeEngine@xercesc_3_2@@QEAAXAEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?receiveReplacedText@DOMRangeImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?recognizeNEL@XMLPlatformUtils@xercesc_3_2@@SAX_NQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reconcileDefaultAttributes@DOMAttrMapImpl@xercesc_3_2@@QEAAXPEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?recurseTreeAndCheck@DOMRangeImpl@xercesc_3_2@@IEAAXPEAVDOMNode@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?refreshCharBuffer@XMLReader@xercesc_3_2@@QEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?refreshRawBuffer@XMLReader@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?regionIMatches@XMLString@xercesc_3_2@@SA_NQEB_WH0H_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?regionMatches@XMLString@xercesc_3_2@@SA_NQEB_WH0H_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?registerObject@XSerializeEngine@xercesc_3_2@@QEAAXQEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMAttrImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMAttrNSImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMCDATASectionImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMCommentImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMDocumentImpl@xercesc_3_2@@UEAAXPEAVDOMNode@2@W4NodeObjectType@DOMMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMDocumentImpl@xercesc_3_2@@UEAAXPEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMDocumentImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMDocumentTypeImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMElementImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMElementNSImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMEntityImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMEntityReferenceImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMNodeImpl@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMNotationImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMParentNode@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?release@DOMTextImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?releaseBuffer@DOMDocumentImpl@xercesc_3_2@@QEAAXPEAVDOMBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?releaseBuffer@XMLBufferMgr@xercesc_3_2@@QEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?releaseDocNotifyUserData@DOMDocumentImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeAdvDocHandler@SAX2XMLReaderImpl@xercesc_3_2@@UEAA_NQEAVXMLDocumentHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeAdvDocHandler@SAXParser@xercesc_3_2@@QEAA_NQEAVXMLDocumentHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeAttrFromIDNodeMap@DOMAttrImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeAttribute@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeAttributeNS@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeAttributeNode@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMAttr@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeChild@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeChild@DOMCommentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeChild@DOMNodeImpl@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeChild@DOMNotationImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeChild@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeChild@DOMTextImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeDotDotSlash@XMLPlatformUtils@xercesc_3_2@@SAXQEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeDotSlash@XMLPlatformUtils@xercesc_3_2@@SAXQEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeNamedItem@DOMAttrMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeNamedItem@DOMNamedNodeMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeNamedItemAt@DOMAttrMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeNamedItemNS@DOMAttrMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeNamedItemNS@DOMNamedNodeMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeNode@DOMNodeIteratorImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeNodeIterator@DOMDocumentImpl@xercesc_3_2@@UEAAXPEAVDOMNodeIteratorImpl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeRange@DOMDocumentImpl@xercesc_3_2@@UEAAXPEAVDOMRangeImpl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?removeWS@XMLString@xercesc_3_2@@SAXPEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?rename@DOMAttrImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?rename@DOMAttrNSImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?rename@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?rename@DOMElementNSImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?renameNode@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@PEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?renameRedefinedComponents@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaInfo@2@1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replace@RegularExpression@xercesc_3_2@@QEBAPEA_WQEBD0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replace@RegularExpression@xercesc_3_2@@QEBAPEA_WQEBD0_K1QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replace@RegularExpression@xercesc_3_2@@QEBAPEA_WQEB_W0_K1QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMAttrImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMCommentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMDocumentTypeImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMEntityImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMEntityReferenceImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMNodeImpl@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMNotationImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceChild@DOMTextImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceTokens@XMLString@xercesc_3_2@@SA_KQEA_W_KQEB_W222QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceWS@XMLString@xercesc_3_2@@SAXPEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceWholeText@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAVDOMText@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replaceWholeText@DOMTextImpl@xercesc_3_2@@UEAAPEAVDOMText@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?replicate@XMLString@xercesc_3_2@@SAPEADQEBDQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reportError@DOMLSSerializerImpl@xercesc_3_2@@IEAA_NQEBVDOMNode@2@W4ErrorSeverity@DOMError@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reportError@DOMLSSerializerImpl@xercesc_3_2@@IEAA_NQEBVDOMNode@2@W4ErrorSeverity@DOMError@2@W4Codes@XMLDOMMsg@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reportError@XIncludeUtils@xercesc_3_2@@AEAA_NQEBVDOMNode@2@W4Codes@XMLErrs@2@QEB_W2@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reportSchemaError@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@AEBVXMLException@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reportSchemaError@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEB_WH1111@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reportSchemaError@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEB_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reserve@DOMAttrMapImpl@xercesc_3_2@@QEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@?$ArrayJanitor@E@xercesc_3_2@@QEAAXPEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@?$ArrayJanitor@E@xercesc_3_2@@QEAAXPEAEQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@?$ArrayJanitor@_W@xercesc_3_2@@QEAAXPEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@?$ArrayJanitor@_W@xercesc_3_2@@QEAAXPEA_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@AbstractDOMParser@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@BinFileInputStream@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@BinFileOutputStream@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@BinMemOutputStream@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@Context@RegularExpression@xercesc_3_2@@QEAAXQEB_W_K11HI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@DTDGrammar@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@ElemStack@xercesc_3_2@@QEAAXIIII@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@GrammarResolver@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@IdentityConstraintHandler@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@MemBufFormatTarget@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@ReaderMgr@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@SchemaGrammar@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@WFElemStack@xercesc_3_2@@QEAAXIIII@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reset@XMLDateTime@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetCachedGrammar@GrammarResolver@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetCachedGrammar@IGXMLScanner@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetCachedGrammar@SGXMLScanner@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetCachedGrammarPool@DOMLSParserImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetCachedGrammarPool@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetCachedGrammarPool@SAXParser@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetCachedGrammarPool@XercesDOMParser@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetErrors@SAX2XMLFilterImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetFile@XMLPlatformUtils@xercesc_3_2@@SAXPEAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetPool@AbstractDOMParser@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resetRegistry@DatatypeValidatorFactory@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resizeContentSpecOrgURI@ComplexTypeInfo@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resizeElemState@IGXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resizeElemState@SGXMLScanner@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resizeRawAttrColonList@IGXMLScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resizeRawAttrColonList@SGXMLScanner@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveEntity@DOMLSParserImpl@xercesc_3_2@@UEAAPEAVInputSource@2@PEAVXMLResourceIdentifier@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveEntity@XSDDOMParser@xercesc_3_2@@UEAAPEAVInputSource@2@PEAVXMLResourceIdentifier@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolvePrefix@XMLScanner@xercesc_3_2@@IEAAIQEB_WW4MapModes@ElemStack@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolvePrefixToURI@TraverseSchema@xercesc_3_2@@AEAAPEB_WQEBVDOMElement@2@QEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveQName@XMLScanner@xercesc_3_2@@QEAAIQEB_WAEAVXMLBuffer@2@W4MapModes@ElemStack@2@AEAH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveQNameWithColon@XMLScanner@xercesc_3_2@@IEAAIQEB_WAEAVXMLBuffer@2@W4MapModes@ElemStack@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveScanner@XMLScannerResolver@xercesc_3_2@@SAPEAVXMLScanner@2@QEB_WQEAVXMLDocumentHandler@2@QEAVDocTypeHandler@2@QEAVXMLEntityHandler@2@QEAVXMLErrorReporter@2@QEAVXMLValidator@2@QEAVGrammarResolver@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveScanner@XMLScannerResolver@xercesc_3_2@@SAPEAVXMLScanner@2@QEB_WQEAVXMLValidator@2@QEAVGrammarResolver@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveSchemaGrammar@IGXMLScanner@xercesc_3_2@@AEAAXQEB_W0_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveSchemaGrammar@SGXMLScanner@xercesc_3_2@@AEAAXQEB_W0_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveSchemaLocation@TraverseSchema@xercesc_3_2@@AEAAPEAVInputSource@2@QEB_WW4ResourceIdentifierType@XMLResourceIdentifier@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveSystemId@DGXMLScanner@xercesc_3_2@@EEAAPEAVInputSource@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveSystemId@IGXMLScanner@xercesc_3_2@@EEAAPEAVInputSource@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?resolveSystemId@SGXMLScanner@xercesc_3_2@@EEAAPEAVInputSource@2@QEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?retrieveGrammar@XMLGrammarPoolImpl@xercesc_3_2@@UEAAPEAVGrammar@2@QEAVXMLGrammarDescription@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?retrieveNamespaceMapping@TraverseSchema@xercesc_3_2@@AEAA_NQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?reverseTreeOrderBitPattern@DOMNodeImpl@xercesc_3_2@@QEBAFF@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanAttDef@DTDScanner@xercesc_3_2@@AEAAPEAVXMLAttDef@2@AEAVDTDElementDecl@2@AEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanAttListDecl@DTDScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanAttValue@DGXMLScanner@xercesc_3_2@@AEAA_NQEBVXMLAttDef@2@QEB_WAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanAttValue@DTDScanner@xercesc_3_2@@AEAA_NQEB_WAEAVXMLBuffer@2@W4AttTypes@XMLAttDef@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanAttValue@IGXMLScanner@xercesc_3_2@@AEAA_NQEBVXMLAttDef@2@QEB_WAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanAttValue@WFXMLScanner@xercesc_3_2@@AEAA_NQEB_WAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanAttrListforNameSpaces@DGXMLScanner@xercesc_3_2@@AEAAXPEAV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_KPEAVXMLElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCDSection@DGXMLScanner@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCDSection@IGXMLScanner@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCDSection@SGXMLScanner@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCDSection@WFXMLScanner@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCharData@DGXMLScanner@xercesc_3_2@@EEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCharData@IGXMLScanner@xercesc_3_2@@EEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCharData@SGXMLScanner@xercesc_3_2@@EEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCharData@WFXMLScanner@xercesc_3_2@@EEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCharRef@DTDScanner@xercesc_3_2@@AEAA_NAEA_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanCharRef@XMLScanner@xercesc_3_2@@IEAA_NAEA_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanChildren@DTDScanner@xercesc_3_2@@AEAAPEAVContentSpecNode@2@AEBVDTDElementDecl@2@AEAVXMLBuffer@2@AEAI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanComment@DTDScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanComment@XMLScanner@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanContent@DGXMLScanner@xercesc_3_2@@AEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanContent@IGXMLScanner@xercesc_3_2@@AEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanContent@SGXMLScanner@xercesc_3_2@@AEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanContent@WFXMLScanner@xercesc_3_2@@AEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanContentSpec@DTDScanner@xercesc_3_2@@AEAA_NAEAVDTDElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDefaultDecl@DTDScanner@xercesc_3_2@@AEAAXAEAVDTDAttDef@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocTypeDecl@DGXMLScanner@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocTypeDecl@IGXMLScanner@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocTypeDecl@SGXMLScanner@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocTypeDecl@WFXMLScanner@xercesc_3_2@@EEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocument@DGXMLScanner@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocument@IGXMLScanner@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocument@SGXMLScanner@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocument@WFXMLScanner@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocument@XMLScanner@xercesc_3_2@@QEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanDocument@XMLScanner@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanElementDecl@DTDScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEndTag@DGXMLScanner@xercesc_3_2@@AEAAXAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEndTag@IGXMLScanner@xercesc_3_2@@AEAAXAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEndTag@SGXMLScanner@xercesc_3_2@@MEAAXAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEndTag@WFXMLScanner@xercesc_3_2@@AEAAXAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEndTag@XSAXMLScanner@xercesc_3_2@@MEAAXAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEntityDecl@DTDScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEntityDef@DTDScanner@xercesc_3_2@@AEAA_NAEAVDTDEntityDecl@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEntityLiteral@DTDScanner@xercesc_3_2@@AEAA_NAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEntityRef@DGXMLScanner@xercesc_3_2@@EEAA?AW4EntityExpRes@XMLScanner@2@_NAEA_W1AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEntityRef@DTDScanner@xercesc_3_2@@AEAA?AW4EntityExpRes@12@AEA_W0AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEntityRef@IGXMLScanner@xercesc_3_2@@EEAA?AW4EntityExpRes@XMLScanner@2@_NAEA_W1AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEntityRef@SGXMLScanner@xercesc_3_2@@EEAA?AW4EntityExpRes@XMLScanner@2@_NAEA_W1AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEntityRef@WFXMLScanner@xercesc_3_2@@EEAA?AW4EntityExpRes@XMLScanner@2@_NAEA_W1AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEnumeration@DTDScanner@xercesc_3_2@@AEAA_NAEBVDTDAttDef@2@AEAVXMLBuffer@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanEq@XMLScanner@xercesc_3_2@@IEAA_N_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanExpression@XPathScanner@xercesc_3_2@@QEAA_NQEB_W_K_KQEAV?$ValueVectorOf@H@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanExtSubsetDecl@DTDScanner@xercesc_3_2@@QEAAX_N0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanFirst@XMLScanner@xercesc_3_2@@QEAA_NAEBVInputSource@2@AEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanFirst@XMLScanner@xercesc_3_2@@QEAA_NQEBDAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanFirst@XMLScanner@xercesc_3_2@@QEAA_NQEB_WAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanHexSequence@XMLUri@xercesc_3_2@@CAHQEB_W_K1AEAH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanId@DTDScanner@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@0W4IDTypes@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanIgnoredSection@DTDScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanInternalSubset@DTDScanner@xercesc_3_2@@QEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanMarkupDecl@DTDScanner@xercesc_3_2@@AEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanMiscellaneous@XMLScanner@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanMixed@DTDScanner@xercesc_3_2@@AEAA_NAEAVDTDElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanNCName@XPathScanner@xercesc_3_2@@AEAA_KQEB_W_K_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanNext@DGXMLScanner@xercesc_3_2@@UEAA_NAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanNext@IGXMLScanner@xercesc_3_2@@UEAA_NAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanNext@SGXMLScanner@xercesc_3_2@@UEAA_NAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanNext@WFXMLScanner@xercesc_3_2@@UEAA_NAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanNotationDecl@DTDScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanNumber@XPathScanner@xercesc_3_2@@AEAA_KQEB_W_K_KQEAV?$ValueVectorOf@H@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanPI@DTDScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanPI@XMLScanner@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanProlog@XMLScanner@xercesc_3_2@@IEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanPublicLiteral@DTDScanner@xercesc_3_2@@AEAA_NAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanRawAttrListforNameSpaces@IGXMLScanner@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanRawAttrListforNameSpaces@SGXMLScanner@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanRawAttrListforNameSpaces@XSAXMLScanner@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanReset@DGXMLScanner@xercesc_3_2@@EEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanReset@IGXMLScanner@xercesc_3_2@@EEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanReset@SGXMLScanner@xercesc_3_2@@MEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanReset@WFXMLScanner@xercesc_3_2@@EEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanReset@XMLScanner@xercesc_3_2@@QEAAXAEAVXMLPScanToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanReset@XSAXMLScanner@xercesc_3_2@@MEAAXAEBVInputSource@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanStartTag@DGXMLScanner@xercesc_3_2@@AEAA_NAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanStartTag@IGXMLScanner@xercesc_3_2@@AEAA_NAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanStartTag@SGXMLScanner@xercesc_3_2@@MEAA_NAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanStartTag@WFXMLScanner@xercesc_3_2@@AEAA_NAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanStartTag@XSAXMLScanner@xercesc_3_2@@MEAA_NAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanStartTagNS@DGXMLScanner@xercesc_3_2@@AEAA_NAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanStartTagNS@IGXMLScanner@xercesc_3_2@@AEAA_NAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanStartTagNS@WFXMLScanner@xercesc_3_2@@AEAA_NAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanSystemLiteral@DTDScanner@xercesc_3_2@@AEAA_NAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanTextDecl@DTDScanner@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanUpToWSOr@XMLScanner@xercesc_3_2@@AEAA_KAEAVXMLBuffer@2@_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?scanXMLDecl@XMLScanner@xercesc_3_2@@IEAAXW4DeclTypes@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?searchMiliSeconds@XMLDateTime@xercesc_3_2@@AEBAXAEAPEA_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?searchSlashDotDotSlash@XMLPlatformUtils@xercesc_3_2@@CAHQEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?selectNode@DOMRangeImpl@xercesc_3_2@@UEAAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?selectNodeContents@DOMRangeImpl@xercesc_3_2@@UEAAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?send@BinHTTPURLInputStream@xercesc_3_2@@UEAA_NPEBD_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sendCharData@DGXMLScanner@xercesc_3_2@@EEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sendCharData@IGXMLScanner@xercesc_3_2@@EEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sendCharData@SGXMLScanner@xercesc_3_2@@EEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sendCharData@WFXMLScanner@xercesc_3_2@@EEAAXAEAVXMLBuffer@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sendRequest@BinHTTPInputStreamCommon@xercesc_3_2@@IEAAHAEBVXMLURL@2@PEBVXMLNetHTTPInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?senseNextToken@XMLScanner@xercesc_3_2@@IEAA?AW4XMLTokens@12@AEA_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@AbstractNumericFacetValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@AbstractStringValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@ComplexTypeInfo@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@ContentSpecNode@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DTDAttDef@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DTDAttDefList@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DTDElementDecl@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DTDEntityDecl@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DTDGrammar@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DateTimeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DecimalDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@DoubleDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@ENTITYDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@FloatDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@IC_Field@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@IC_KeyRef@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@IC_Selector@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@IDDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@IDREFDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@IdentityConstraint@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@KVStringPair@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@NCNameDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@NameDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@QName@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@SchemaAttDef@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@SchemaAttDefList@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@SchemaElementDecl@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@SchemaGrammar@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@UnionDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLAbstractDoubleFloat@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLAttDef@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLBigDecimal@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLDTDDescription@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLDTDDescriptionImpl@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLDateTime@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLElementDecl@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLEntityDecl@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLNotationDecl@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLRefInfo@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLSchemaDescription@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLSchemaDescriptionImpl@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLStringPool@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XMLUri@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XSAnnotation@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XercesAttGroupInfo@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XercesGroupInfo@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XercesStep@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serialize@XercesXPath@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?serializeGrammars@XMLGrammarPoolImpl@xercesc_3_2@@UEAAXQEAVBinOutputStream@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?set@BitSet@xercesc_3_2@@QEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?set@CharBuffer@xercesc_3_2@@QEAAXPEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?set@KVStringPair@xercesc_3_2@@QEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?set@KVStringPair@xercesc_3_2@@QEAAXQEB_W_K01@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?set@XMLAttr@xercesc_3_2@@QEAAXIQEB_W00W4AttTypes@XMLAttDef@2@PEAVDatatypeValidator@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?set@XMLAttr@xercesc_3_2@@QEAAXIQEB_W0W4AttTypes@XMLAttDef@2@PEAVDatatypeValidator@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?set@XMLBuffer@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setAttName@SchemaAttDef@xercesc_3_2@@QEAAXQEB_W0H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setAttrDupChkRegistry@XMLScanner@xercesc_3_2@@IEAAXAEB_KAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setAttribute@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setAttributeNS@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W00@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setAttributeNode@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMAttr@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setAttributeNodeNS@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMAttr@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setBaseURI@DOMLSInputImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setBaseURI@XMLEntityDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setBaseURI@XMLNotationDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setBuffer@XMLDateTime@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setCurrentNode@DOMTreeWalkerImpl@xercesc_3_2@@UEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setCurrentSchemaElemName@ElemStack@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDTDHandler@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVDTDHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDTDHandler@SAXParser@xercesc_3_2@@UEAAXQEAVDTDHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setData@DOMCDATASectionImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setData@DOMCommentImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setData@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setData@DOMTextImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDatatypeBuffer@SchemaValidator@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDecimalValue@XMLBigDecimal@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDeclarationHandler@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVDeclHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDefaultAttributeNode@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMAttr@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDefaultAttributeNodeNS@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMAttr@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDefaultValue@SchemaElementDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setDocumentType@DOMDocumentImpl@xercesc_3_2@@QEAAXPEAVDOMDocumentType@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setElement@ContentSpecNode@xercesc_3_2@@QEAAXQEAVQName@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setElement@ElemStack@xercesc_3_2@@QEAAXQEAVXMLElementDecl@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setElement@WFElemStack@xercesc_3_2@@QEAAXQEB_WII@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setElementName@XMLElementDecl@xercesc_3_2@@QEAAXQEBVQName@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setElementName@XMLElementDecl@xercesc_3_2@@QEAAXQEB_W0H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setElementName@XMLElementDecl@xercesc_3_2@@QEAAXQEB_WH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEnclosingElementName@XMLSchemaDescriptionImpl@xercesc_3_2@@UEAAXQEAVQName@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEncoding@DOMLSInputImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEncoding@DOMLSOutputImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEncoding@InputSource@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEncoding@XMLReader@xercesc_3_2@@QEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEnd@DOMRangeImpl@xercesc_3_2@@UEAAXPEBVDOMNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEndAfter@DOMRangeImpl@xercesc_3_2@@UEAAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEndBefore@DOMRangeImpl@xercesc_3_2@@UEAAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEndContainer@DOMRangeImpl@xercesc_3_2@@IEAAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEndOffset@DOMRangeImpl@xercesc_3_2@@IEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEndPos@Match@xercesc_3_2@@QEAAXHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEntityResolver@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVEntityResolver@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEntityResolver@SAXParser@xercesc_3_2@@UEAAXQEAVEntityResolver@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEntityResolver@XercesDOMParser@xercesc_3_2@@QEAAXQEAVEntityResolver@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEnumeration@DateTimeValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEnumeration@DecimalDatatypeValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEnumeration@DoubleDatatypeValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEnumeration@FloatDatatypeValidator@xercesc_3_2@@MEAAXQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setEnumeration@XMLAttDef@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setErrorHandler@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVErrorHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setErrorHandler@SAXParser@xercesc_3_2@@UEAAXQEAVErrorHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setExternalNoNamespaceSchemaLocation@AbstractDOMParser@xercesc_3_2@@QEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setExternalNoNamespaceSchemaLocation@SAXParser@xercesc_3_2@@QEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setExternalNoNamespaceSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setExternalNoNamespaceSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setExternalSchemaLocation@AbstractDOMParser@xercesc_3_2@@QEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setExternalSchemaLocation@SAXParser@xercesc_3_2@@QEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setExternalSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setExternalSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setFeature@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setFragment@XMLUri@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setHost@XMLUri@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setIdAttribute@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setIdAttributeNS@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W0_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setIdAttributeNode@DOMElementImpl@xercesc_3_2@@UEAAXPEBVDOMAttr@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setIdRefList@ValidationContextImpl@xercesc_3_2@@UEAAXQEAV?$RefHashTableOf@VXMLRefInfo@xercesc_3_2@@UStringHasher@2@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setIgnorableWhitespace@DOMTextImpl@xercesc_3_2@@MEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setInputBufferSize@SAX2XMLReaderImpl@xercesc_3_2@@UEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setInputBufferSize@SAXParser@xercesc_3_2@@QEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setInputBufferSize@XMLScanner@xercesc_3_2@@QEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setInternalSubset@DOMDocumentTypeImpl@xercesc_3_2@@MEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setIsChildNode@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setIsLeafNode@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setKey@KVStringPair@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setKey@KVStringPair@xercesc_3_2@@QEAAXQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setLexicalHandler@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVLexicalHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setLocale@XMLMsgLoader@xercesc_3_2@@SAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setLocationHints@XMLSchemaDescriptionImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMaxExclusive@DecimalDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMaxExclusive@DoubleDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMaxExclusive@FloatDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMaxInclusive@DecimalDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMaxInclusive@DoubleDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMaxInclusive@FloatDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMayMatch@FieldActivator@xercesc_3_2@@QEAAXQEAVIC_Field@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMemoryAllocationBlockSize@DOMDocumentImpl@xercesc_3_2@@UEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMinExclusive@DecimalDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMinExclusive@DoubleDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMinExclusive@FloatDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMinInclusive@DecimalDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMinInclusive@DoubleDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setMinInclusive@FloatDatatypeValidator@xercesc_3_2@@MEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNLSHome@XMLMsgLoader@xercesc_3_2@@SAXQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNLocalPart@QName@xercesc_3_2@@QEAAXPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNPrefix@QName@xercesc_3_2@@QEAAXPEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setName@DOMAttrNSImpl@xercesc_3_2@@QEAAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setName@DOMElementNSImpl@xercesc_3_2@@QEAAXPEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setName@DTDAttDef@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setName@QName@xercesc_3_2@@QEAAXQEB_W0I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setName@QName@xercesc_3_2@@QEAAXQEB_WI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setName@XMLAttr@xercesc_3_2@@QEAAXIQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setName@XMLEntityDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setName@XMLNotationDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNamedItem@DOMAttrMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNamedItem@DOMNamedNodeMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNamedItemFast@DOMAttrMapImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNamedItemNS@DOMAttrMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNamedItemNS@DOMNamedNodeMapImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNamedItemNSFast@DOMAttrMapImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNamespaceList@SchemaAttDef@xercesc_3_2@@QEAAXQEBV?$ValueVectorOf@I@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNewLine@DOMLSSerializerImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNext@XSAnnotation@xercesc_3_2@@QEAAXQEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNoGroups@Match@xercesc_3_2@@QEAAXH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMCDATASectionImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMCommentImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMDocumentImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMDocumentTypeImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMEntityImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMEntityReferenceImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMNotationImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNodeValue@DOMTextImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNotationName@XMLEntityDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setNumericProperty@DOMTypeInfoImpl@xercesc_3_2@@UEAAXW4PSVIProperty@DOMPSVITypeInfo@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setOwnerDocument@DOMDocumentTypeImpl@xercesc_3_2@@UEAAXPEAVDOMDocument@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setOwnerDocument@DOMNodeImpl@xercesc_3_2@@QEAAXPEAVDOMDocument@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setOwnerElement@DOMAttrImpl@xercesc_3_2@@QEAAXPEAVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setParameter@DOMConfigurationImpl@xercesc_3_2@@UEAAXPEB_WPEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setParameter@DOMConfigurationImpl@xercesc_3_2@@UEAAXPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setParameter@DOMLSParserImpl@xercesc_3_2@@UEAAXPEB_WPEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setParameter@DOMLSParserImpl@xercesc_3_2@@UEAAXPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setParameter@DOMLSSerializerImpl@xercesc_3_2@@UEAAXPEB_WPEBX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setParameter@DOMLSSerializerImpl@xercesc_3_2@@UEAAXPEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setParent@SAX2XMLFilterImpl@xercesc_3_2@@UEAAXPEAVSAX2XMLReader@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPath@XMLUri@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPattern@DatatypeValidator@xercesc_3_2@@IEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPattern@RegularExpression@xercesc_3_2@@IEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPort@XMLUri@xercesc_3_2@@QEAAXH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPosition@XMLException@xercesc_3_2@@QEAAXQEBD_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMAttrImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMAttrNSImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMCDATASectionImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMCommentImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMDocumentImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMDocumentTypeImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMElementNSImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMEntityImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMEntityReferenceImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMNotationImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPrefix@DOMTextImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setProperty@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_WPEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPublicId@DOMDocumentTypeImpl@xercesc_3_2@@MEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPublicId@DOMLSInputImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPublicId@DOMNotationImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPublicId@InputSource@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPublicId@XMLEntityDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setPublicId@XMLNotationDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setQueryString@XMLUri@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setRangeToken@RangeTokenMap@xercesc_3_2@@QEAAXQEB_WQEAVRangeToken@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setRangeValues@RangeToken@xercesc_3_2@@QEAAXQEAHI@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setReadOnly@DOMAttrMapImpl@xercesc_3_2@@UEAAX_N0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setReadOnly@DOMEntityReferenceImpl@xercesc_3_2@@UEAAX_N0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setReadOnly@DOMNamedNodeMapImpl@xercesc_3_2@@UEAAX_N0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setReadOnly@DOMNodeImpl@xercesc_3_2@@QEAAX_N0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setRegBasedAuthority@XMLUri@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setRelatedException@DOMErrorImpl@xercesc_3_2@@QEBAXPEAX@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setRootElemName@XMLScanner@xercesc_3_2@@QEAAXPEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setRootName@XMLDTDDescriptionImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setScheme@XMLUri@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSecurityManager@AbstractDOMParser@xercesc_3_2@@QEAAXQEAVSecurityManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSecurityManager@SAXParser@xercesc_3_2@@QEAAXQEAVSecurityManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSpecified@DOMAttrImpl@xercesc_3_2@@UEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setStart@DOMRangeImpl@xercesc_3_2@@UEAAXPEBVDOMNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setStartAfter@DOMRangeImpl@xercesc_3_2@@UEAAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setStartBefore@DOMRangeImpl@xercesc_3_2@@UEAAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setStartContainer@DOMRangeImpl@xercesc_3_2@@IEAAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setStartOffset@DOMRangeImpl@xercesc_3_2@@IEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setStartPos@Match@xercesc_3_2@@QEAAXHH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setString@StringToken@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setStringProperty@DOMTypeInfoImpl@xercesc_3_2@@UEAAXW4PSVIProperty@DOMPSVITypeInfo@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@DOMDocumentTypeImpl@xercesc_3_2@@MEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@DOMLSInputImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@DOMLSOutputImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@DOMNotationImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@InputSource@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@XMLDTDDescriptionImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@XMLEntityDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@XMLNotationDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setSystemId@XSAnnotation@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setTargetNamespace@SchemaGrammar@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setTargetNamespace@XMLSchemaDescriptionImpl@xercesc_3_2@@UEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setTriggeringComponent@XMLSchemaDescriptionImpl@xercesc_3_2@@UEAAXQEAVQName@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setTypeName@ComplexTypeInfo@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setTypeName@DatatypeValidator@xercesc_3_2@@QEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setTypeName@DatatypeValidator@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setURL@XMLURL@xercesc_3_2@@QEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setURL@XMLURL@xercesc_3_2@@QEAA_NQEB_W0AEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMAttrImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMCommentImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMDocumentImpl@xercesc_3_2@@QEAAPEAXPEAVDOMNodeImpl@2@PEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMDocumentImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMDocumentTypeImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMElementImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMEntityImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMEntityReferenceImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMNodeImpl@xercesc_3_2@@QEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMNotationImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserData@DOMTextImpl@xercesc_3_2@@UEAAPEAXPEB_WPEAXPEAVDOMUserDataHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setUserInfo@XMLUri@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValue@DOMAttrImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValue@DOMNodeImpl@xercesc_3_2@@QEAAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValue@DOMNodeImpl@xercesc_3_2@@QEBA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValue@KVStringPair@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValue@KVStringPair@xercesc_3_2@@QEAAXQEB_W_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValue@XMLAttDef@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValue@XMLAttr@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValue@XMLEntityDecl@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValueFast@DOMAttrImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValues@ContentLeafNameTypeVector@xercesc_3_2@@QEAAXQEAPEAVQName@2@QEAW4NodeTypes@ContentSpecNode@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setValues@QName@xercesc_3_2@@QEAAXAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setVector@VecAttrListImpl@xercesc_3_2@@QEAAXQEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setVector@VecAttributesImpl@xercesc_3_2@@QEAAXQEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_KQEBVXMLScanner@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setXMLEntityResolver@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVXMLEntityResolver@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setXMLEntityResolver@SAXParser@xercesc_3_2@@UEAAXQEAVXMLEntityResolver@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setXMLEntityResolver@XercesDOMParser@xercesc_3_2@@QEAAXQEAVXMLEntityResolver@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setXmlVersion@DOMDocumentImpl@xercesc_3_2@@UEAAXPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setXsiType@SchemaValidator@xercesc_3_2@@QEAAXQEB_W0I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?setupDefaultAttributes@DOMElementImpl@xercesc_3_2@@MEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sizeToText@XMLString@xercesc_3_2@@SAX_KQEAD0IQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sizeToText@XMLString@xercesc_3_2@@SAX_KQEA_W0IQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skipIfQuote@ReaderMgr@xercesc_3_2@@QEAA_NAEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skipPastSpaces@ReaderMgr@xercesc_3_2@@QEAAXAEA_N_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skipPastSpaces@ReaderMgr@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skipQuotedString@ReaderMgr@xercesc_3_2@@QEAAX_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skipUntilIn@ReaderMgr@xercesc_3_2@@QEAA_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skipUntilInOrWS@ReaderMgr@xercesc_3_2@@QEAA_WQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skippedChar@ReaderMgr@xercesc_3_2@@QEAA_N_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skippedSpace@ReaderMgr@xercesc_3_2@@QEAA_NXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skippedString@ReaderMgr@xercesc_3_2@@QEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skippedString@XMLReader@xercesc_3_2@@QEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?skippedStringLong@XMLReader@xercesc_3_2@@QEAA_NPEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?snapshotItem@DOMXPathResultImpl@xercesc_3_2@@UEAA_N_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sortRanges@RangeToken@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?sortRanges@Token@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?specialFormat@XMLFormatter@xercesc_3_2@@AEAAXQEB_W_KW4EscapeFlags@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?splitText@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAVDOMText@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?splitText@DOMCommentImpl@xercesc_3_2@@QEAAPEAVDOMComment@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?splitText@DOMProcessingInstructionImpl@xercesc_3_2@@QEAAPEAVDOMProcessingInstruction@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?splitText@DOMTextImpl@xercesc_3_2@@UEAAPEAVDOMText@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startAnnotation@XSDDOMParser@xercesc_3_2@@AEAAXAEBVXMLElementDecl@2@AEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startAnnotationElement@XSDDOMParser@xercesc_3_2@@AEAAXAEBVXMLElementDecl@2@AEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startAttList@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startDocument@AbstractDOMParser@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startDocument@DOMLSParserImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startDocument@ValueStoreCache@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startDocumentFragment@SelectorMatcher@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startDocumentFragment@XPathMatcher@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startElement@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@IQEB_WAEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_K_N4@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startElement@DOMLSParserImpl@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@IQEB_WAEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_K_N4@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startElement@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@IQEB_WAEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_K_N4@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startElement@SAXParser@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@IQEB_WAEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_K_N4@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startElement@SelectorMatcher@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@IQEB_WAEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_KPEAVValidationContext@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startElement@ValueStoreCache@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startElement@XPathMatcher@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@IQEB_WAEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_KPEAVValidationContext@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startElement@XSDDOMParser@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@IQEB_WAEBV?$RefVectorOf@VXMLAttr@xercesc_3_2@@@2@_K_N4@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startEntityReference@AbstractDOMParser@xercesc_3_2@@UEAAXAEBVXMLEntityDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startEntityReference@DOMLSParserImpl@xercesc_3_2@@UEAAXAEBVXMLEntityDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startExtSubset@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startValueScope@ValueStore@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startValueScopeFor@FieldActivator@xercesc_3_2@@QEAAXQEBVIdentityConstraint@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startsWith@XMLString@xercesc_3_2@@SA_NQEBD0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startsWith@XMLString@xercesc_3_2@@SA_NQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startsWithI@XMLString@xercesc_3_2@@SA_NQEBD0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?startsWithI@XMLString@xercesc_3_2@@SA_NQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?staticGetRange@TokenFactory@xercesc_3_2@@SAPEAVRangeToken@2@QEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?staticInitialize@RegularExpression@xercesc_3_2@@SAXPEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?store@XProtoType@xercesc_3_2@@QEBAXAEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeClusive@AbstractNumericFacetValidator@xercesc_3_2@@AEAAXAEAVXSerializeEngine@2@_NPEAVXMLNumber@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeDV@DatatypeValidator@xercesc_3_2@@SAXAEAVXSerializeEngine@2@QEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeElementDecl@XMLElementDecl@xercesc_3_2@@SAXAEAVXSerializeEngine@2@QEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeGrammar@Grammar@xercesc_3_2@@SAXAEAVXSerializeEngine@2@QEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeIC@IdentityConstraint@xercesc_3_2@@SAXAEAVXSerializeEngine@2@QEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$NameIdPool@VDTDElementDecl@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$NameIdPool@VDTDEntityDecl@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$NameIdPool@VXMLNotationDecl@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefArrayVectorOf@_W@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHash2KeysTableOf@V?$ValueVectorOf@PEAVSchemaElementDecl@xercesc_3_2@@@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHash2KeysTableOf@VSchemaAttDef@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHash3KeysIdPool@VSchemaElementDecl@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VComplexTypeInfo@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VDTDAttDef@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VDatatypeValidator@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VGrammar@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VXMLAttDef@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VXMLRefInfo@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VXSAnnotation@xercesc_3_2@@UPtrHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VXercesAttGroupInfo@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VXercesGroupInfo@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VContentSpecNode@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VDatatypeValidator@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VIC_Field@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VIdentityConstraint@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VSchemaAttDef@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VSchemaElementDecl@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VXMLNumber@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VXercesLocationPath@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VXercesStep@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$ValueVectorOf@I@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$ValueVectorOf@PEAVSchemaElementDecl@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?strictIANAEncoding@XMLPlatformUtils@xercesc_3_2@@SAX_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?stringLen@XMLString@xercesc_3_2@@SA_KQEBD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?stripExtendedComment@RegxUtil@xercesc_3_2@@SAPEA_WQEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?subInExp@RegularExpression@xercesc_3_2@@IEBAXQEB_W0PEBVMatch@2@AEAVXMLBuffer@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?subString@XMLString@xercesc_3_2@@SAXQEADQEBD_K2QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?subString@XMLString@xercesc_3_2@@SAXQEA_WQEB_W_K22QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?substringData@DOMCharacterDataImpl@xercesc_3_2@@QEBAPEB_WPEBVDOMNode@2@_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?subtractRanges@RangeToken@xercesc_3_2@@UEAAXQEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?subtractRanges@Token@xercesc_3_2@@UEAAXQEAVRangeToken@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?surroundContents@DOMRangeImpl@xercesc_3_2@@UEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?switchGrammar@IGXMLScanner@xercesc_3_2@@AEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?switchGrammar@SGXMLScanner@xercesc_3_2@@AEAA_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?switchGrammar@XSAXMLScanner@xercesc_3_2@@AEAAXQEB_W_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateDOMDocumentTypeImpl@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateDOMImplementationRegistry@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateDTDGrammar@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateDatatypeValidatorFactory@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateEncodingValidator@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateGeneralAttributeCheck@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateRangeTokenMap@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateStaticData@XMLInitializer@xercesc_3_2@@KAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateTransService@XMLInitializer@xercesc_3_2@@KAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateXMLScanner@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?terminateXSValue@XMLInitializer@xercesc_3_2@@CAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?testNode@DOMXPathExpressionImpl@xercesc_3_2@@IEBA_NPEAVXPathMatcher@2@PEAVDOMXPathResultImpl@2@PEAVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?textToBin@XMLString@xercesc_3_2@@SA_NQEB_WAEAIQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?toCompare@XMLBigDecimal@xercesc_3_2@@QEBAHAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?toString@DOMRangeImpl@xercesc_3_2@@UEBAPEB_WXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?toWriteBufferLen@XSerializeEngine@xercesc_3_2@@2_NB — code-generation/source/layout mismatch (not attributed to toolset).
+- ?tokenize@RegularExpression@xercesc_3_2@@QEBAPEAV?$RefArrayVectorOf@_W@2@QEBDQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?tokenize@RegularExpression@xercesc_3_2@@QEBAPEAV?$RefArrayVectorOf@_W@2@QEBD_K1QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?tokenize@RegularExpression@xercesc_3_2@@QEBAPEAV?$RefArrayVectorOf@_W@2@QEB_W_K1QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?tokenizeString@XMLString@xercesc_3_2@@SAPEAV?$BaseRefVectorOf@_W@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?tokenizeString@XMLString@xercesc_3_2@@SAPEAV?$BaseRefVectorOf@_W@2@QEB_W_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?topElement@ElemStack@xercesc_3_2@@QEBAPEBUStackElem@12@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?topElement@WFElemStack@xercesc_3_2@@QEBAPEBUStackElem@12@XZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcode@TranscodeFromStr@xercesc_3_2@@AEAAXPEBE_KPEAVXMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcode@TranscodeToStr@xercesc_3_2@@AEAAXPEB_W_KPEAVXMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcode@Win32LCPTranscoder@xercesc_3_2@@UEAAPEA_WQEBDQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeFrom@Win32Transcoder@xercesc_3_2@@UEAA_KQEBE_KQEA_W1AEA_KQEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeFrom@XML256TableTranscoder@xercesc_3_2@@UEAA_KQEBE_KQEA_W1AEA_KQEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeFrom@XML88591Transcoder@xercesc_3_2@@UEAA_KQEBE_KQEA_W1AEA_KQEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeFrom@XMLASCIITranscoder@xercesc_3_2@@UEAA_KQEBE_KQEA_W1AEA_KQEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeFrom@XMLUCS4Transcoder@xercesc_3_2@@UEAA_KQEBE_KQEA_W1AEA_KQEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeFrom@XMLUTF16Transcoder@xercesc_3_2@@UEAA_KQEBE_KQEA_W1AEA_KQEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeFrom@XMLUTF8Transcoder@xercesc_3_2@@UEAA_KQEBE_KQEA_W1AEA_KQEAE@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeTo@Win32Transcoder@xercesc_3_2@@UEAA_KQEB_W_KQEAE1AEA_KW4UnRepOpts@XMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeTo@XML256TableTranscoder@xercesc_3_2@@UEAA_KQEB_W_KQEAE1AEA_KW4UnRepOpts@XMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeTo@XML88591Transcoder@xercesc_3_2@@UEAA_KQEB_W_KQEAE1AEA_KW4UnRepOpts@XMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeTo@XMLASCIITranscoder@xercesc_3_2@@UEAA_KQEB_W_KQEAE1AEA_KW4UnRepOpts@XMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeTo@XMLUCS4Transcoder@xercesc_3_2@@UEAA_KQEB_W_KQEAE1AEA_KW4UnRepOpts@XMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeTo@XMLUTF16Transcoder@xercesc_3_2@@UEAA_KQEB_W_KQEAE1AEA_KW4UnRepOpts@XMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transcodeTo@XMLUTF8Transcoder@xercesc_3_2@@UEAA_KQEB_W_KQEAE1AEA_KW4UnRepOpts@XMLTranscoder@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transferUserData@DOMDocumentImpl@xercesc_3_2@@QEAAXPEAVDOMNodeImpl@2@0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?transplant@ValueStoreCache@xercesc_3_2@@QEAAXQEAVIdentityConstraint@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseAll@TraverseSchema@xercesc_3_2@@AEAAPEAVContentSpecNode@2@QEBVDOMElement@2@AEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseAnnotationDecl@TraverseSchema@xercesc_3_2@@AEAAPEAVXSAnnotation@2@QEBVDOMElement@2@QEAV?$ValueVectorOf@PEAVDOMNode@xercesc_3_2@@@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseAny@TraverseSchema@xercesc_3_2@@AEAAPEAVContentSpecNode@2@QEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseAnyAttribute@TraverseSchema@xercesc_3_2@@AEAAPEAVSchemaAttDef@2@QEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseAttributeDecl@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVComplexTypeInfo@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseAttributeGroupDecl@TraverseSchema@xercesc_3_2@@AEAAPEAVXercesAttGroupInfo@2@QEBVDOMElement@2@QEAVComplexTypeInfo@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseAttributeGroupDeclNS@TraverseSchema@xercesc_3_2@@AEAAPEAVXercesAttGroupInfo@2@QEBVDOMElement@2@QEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseByList@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEBVDOMElement@2@0QEB_W1HQEAV?$Janitor@VXSAnnotation@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseByRestriction@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEBVDOMElement@2@0QEB_W1HQEAV?$Janitor@VXSAnnotation@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseByUnion@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEBVDOMElement@2@0QEB_W1HHQEAV?$Janitor@VXSAnnotation@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseChoiceSequence@TraverseSchema@xercesc_3_2@@AEAAPEAVContentSpecNode@2@QEBVDOMElement@2@HAEA_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseCommonAncestors@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMDocumentFragment@2@PEAVDOMNode@2@0H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseCommonEndContainer@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMDocumentFragment@2@PEAVDOMNode@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseCommonStartContainer@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMDocumentFragment@2@PEAVDOMNode@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseComplexContentDecl@TraverseSchema@xercesc_3_2@@AEAAXQEB_WQEBVDOMElement@2@QEAVComplexTypeInfo@2@_NQEAV?$Janitor@VXSAnnotation@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseComplexTypeDecl@TraverseSchema@xercesc_3_2@@AEAAHQEBVDOMElement@2@_NQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseContents@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMDocumentFragment@2@W4TraversalType@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseElementDecl@TraverseSchema@xercesc_3_2@@AEAAPEAVSchemaElementDecl@2@QEBVDOMElement@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseGroupDecl@TraverseSchema@xercesc_3_2@@AEAAPEAVXercesGroupInfo@2@QEBVDOMElement@2@_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseIdentityConstraint@TraverseSchema@xercesc_3_2@@AEAA_NQEAVIdentityConstraint@2@QEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseImport@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseInclude@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseKey@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseKeyRef@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseLeftBoundary@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseNode@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@_N1H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseNotationDecl@TraverseSchema@xercesc_3_2@@AEAAPEB_WQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseNotationDecl@TraverseSchema@xercesc_3_2@@AEAAPEB_WQEBVDOMElement@2@QEB_W1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseRedefine@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseRightBoundary@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseSameContainer@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMDocumentFragment@2@H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseSchemaHeader@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseSimpleContentDecl@TraverseSchema@xercesc_3_2@@AEAAXQEB_W0QEBVDOMElement@2@QEAVComplexTypeInfo@2@QEAV?$Janitor@VXSAnnotation@xercesc_3_2@@@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseSimpleTypeDecl@TraverseSchema@xercesc_3_2@@AEAAPEAVDatatypeValidator@2@QEBVDOMElement@2@_NH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseTextNode@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@_NH@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?traverseUnique@TraverseSchema@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEAVSchemaElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?trim@XMLString@xercesc_3_2@@SAXQEAD@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?trim@XMLString@xercesc_3_2@@SAXQEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?unlock@XMLMutex@xercesc_3_2@@QEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?unlockPool@XMLGrammarPoolImpl@xercesc_3_2@@UEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateImportingInfo@SchemaInfo@xercesc_3_2@@QEAAXQEAV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateNSMap@DGXMLScanner@xercesc_3_2@@AEAAXQEB_W00@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateNSMap@IGXMLScanner@xercesc_3_2@@AEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateNSMap@IGXMLScanner@xercesc_3_2@@AEAAXQEB_W0H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateNSMap@SGXMLScanner@xercesc_3_2@@IEAAXQEB_W0@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateNSMap@SGXMLScanner@xercesc_3_2@@IEAAXQEB_W0H@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateRangeForDeletedNode@DOMRangeImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateRangeForDeletedText@DOMRangeImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateRangeForInsertedNode@DOMRangeImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateRangeForInsertedText@DOMRangeImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@_K1@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?updateSplitInfo@DOMRangeImpl@xercesc_3_2@@QEAAXPEAVDOMNode@2@0_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?upperCaseASCII@XMLString@xercesc_3_2@@SAXQEA_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?useImplementation@AbstractDOMParser@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?useRepeatingLeafNodes@ComplexTypeInfo@xercesc_3_2@@AEAA_NPEAVContentSpecNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?useScanner@AbstractDOMParser@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?useScanner@SAXParser@xercesc_3_2@@QEAAXQEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validate@ENTITYDatatypeValidator@xercesc_3_2@@UEAAXQEB_WQEAVValidationContext@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validate@GeneralAttributeCheck@xercesc_3_2@@AEAAXQEBVDOMElement@2@QEB_W1FQEAVTraverseSchema@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validate@IDDatatypeValidator@xercesc_3_2@@UEAAXQEB_WQEAVValidationContext@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validate@IDREFDatatypeValidator@xercesc_3_2@@UEAAXQEB_WQEAVValidationContext@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validate@NCNameDatatypeValidator@xercesc_3_2@@UEAAXQEB_WQEAVValidationContext@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validate@NameDatatypeValidator@xercesc_3_2@@UEAAXQEB_WQEAVValidationContext@2@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validate@XSValue@xercesc_3_2@@SA_NQEB_WW4DataType@12@AEAW4Status@12@W4XMLVersion@12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateAnnotations@TraverseSchema@xercesc_3_2@@AEAAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateAttrValue@DTDValidator@xercesc_3_2@@UEAAXPEBVXMLAttDef@2@QEB_W_NPEBVXMLElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateAttrValue@SchemaValidator@xercesc_3_2@@UEAAXPEBVXMLAttDef@2@QEB_W_NPEBVXMLElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateDateTime@XMLDateTime@xercesc_3_2@@AEBAXXZ — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateDateTimes@XSValue@xercesc_3_2@@CA_NQEB_WW4DataType@12@AEAW4Status@12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateElement@SchemaValidator@xercesc_3_2@@UEAAXPEBVXMLElementDecl@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateNode@DOMRangeImpl@xercesc_3_2@@IEBAXPEBVDOMNode@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateNumerics@XSValue@xercesc_3_2@@CA_NQEB_WW4DataType@12@AEAW4Status@12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateRedefineNameChange@TraverseSchema@xercesc_3_2@@AEAA_NQEBVDOMElement@2@QEB_W1HQEAVSchemaInfo@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateRegion@XMLString@xercesc_3_2@@CA_NQEB_WH0H_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?validateStrings@XSValue@xercesc_3_2@@CA_NQEB_WW4DataType@12@AEAW4Status@12@W4XMLVersion@12@QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?valueSpaceCheck@ListDatatypeValidator@xercesc_3_2@@AEBA_NPEAV?$BaseRefVectorOf@_W@2@QEB_WQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?weavePaths@XMLPlatformUtils@xercesc_3_2@@SAPEA_WQEB_W0QEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?wildcardAllowsNamespace@TraverseSchema@xercesc_3_2@@AEAA_NQEBVSchemaAttDef@2@I@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?write@DOMLSSerializerImpl@xercesc_3_2@@UEAA_NPEBVDOMNode@2@QEAVDOMLSOutput@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?write@XSerializeEngine@xercesc_3_2@@QEAAXQEAVXProtoType@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?write@XSerializeEngine@xercesc_3_2@@QEAAXQEAVXSerializable@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?write@XSerializeEngine@xercesc_3_2@@QEAAXQEBE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeAnnotation@XSAnnotation@xercesc_3_2@@QEAAXPEAVContentHandler@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeAnnotation@XSAnnotation@xercesc_3_2@@QEAAXPEAVDOMNode@2@W4ANNOTATION_TARGET@12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeBufferToFile@XMLPlatformUtils@xercesc_3_2@@SAXQEAX_KQEBEQEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeBytes@BinFileOutputStream@xercesc_3_2@@UEAAXQEBE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeBytes@BinMemOutputStream@xercesc_3_2@@UEAAXQEBE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeCharRef@XMLFormatter@xercesc_3_2@@AEAAXAEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeCharRef@XMLFormatter@xercesc_3_2@@AEAAX_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeChars@LocalFileFormatTarget@xercesc_3_2@@UEAAXQEBE_KQEAVXMLFormatter@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeChars@MemBufFormatTarget@xercesc_3_2@@UEAAXQEBE_KQEAVXMLFormatter@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeChars@StdOutFormatTarget@xercesc_3_2@@UEAAXQEBE_KQEAVXMLFormatter@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeString@XSerializeEngine@xercesc_3_2@@QEAAXQEBE_K_N@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeToString@DOMLSSerializerImpl@xercesc_3_2@@UEAAPEA_WPEBVDOMNode@2@PEAVMemoryManager@2@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?writeToURI@DOMLSSerializerImpl@xercesc_3_2@@UEAA_NPEBVDOMNode@2@PEB_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?xcodeMoreChars@XMLReader@xercesc_3_2@@AEAA_KQEA_WQEAE_K@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?xlatOneTo@XML256TableTranscoder@xercesc_3_2@@IEBAE_W@Z — code-generation/source/layout mismatch (not attributed to toolset).
+- ?xorWith@BitSet@xercesc_3_2@@QEAAXAEBV12@@Z — code-generation/source/layout mismatch (not attributed to toolset).
+
+### Additional parks introduced by export filtering
+
+These 1,331 names were exact in the full-export comparison but fail after the DLL is filtered to the 3,757-name `.def` because their referenced target is an export removed from the candidate. The gate failure class is export-reference identity; this is a separate park set from the 3,875 source/code mismatches listed above.
+- `??0ArrayIndexOutOfBoundsException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0AttributeList@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7AttributeList@xercesc_3_2@@6B@']).
+- `??0Attributes@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Attributes@xercesc_3_2@@6B@']).
+- `??0BinInputStream@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7BinInputStream@xercesc_3_2@@6B@']).
+- `??0BinOutputStream@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7BinOutputStream@xercesc_3_2@@6B@']).
+- `??0BitSet@xercesc_3_2@@QEAA@_KQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x16: export [] != original ['?ensureCapacity@BitSet@xercesc_3_2@@AEAAX_K@Z']).
+- `??0CharOp@xercesc_3_2@@QEAA@W4opType@Op@1@HQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7CharOp@xercesc_3_2@@6B@']).
+- `??0ChildOp@xercesc_3_2@@QEAA@W4opType@Op@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7ChildOp@xercesc_3_2@@6B@']).
+- `??0ContentHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7ContentHandler@xercesc_3_2@@6B@']).
+- `??0ContentLeafNameTypeVector@xercesc_3_2@@QEAA@QEAPEAVQName@1@QEAW4NodeTypes@ContentSpecNode@1@_KQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x1f: export [] != original ['?setValues@ContentLeafNameTypeVector@xercesc_3_2@@QEAAXQEAPEAVQName@2@QEAW4NodeTypes@ContentSpecNode@2@_K@Z']).
+- `??0ContentSpecNode@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7ContentSpecNode@xercesc_3_2@@6B@']).
+- `??0ContentSpecNode@xercesc_3_2@@QEAA@W4NodeTypes@01@QEAV01@1_N2QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7ContentSpecNode@xercesc_3_2@@6B@']).
+- `??0DGXMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x41: export [] != original ['??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z']).
+- `??0DGXMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0xd: export [] != original ['??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z']).
+- `??0DOMAttr@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMAttr@xercesc_3_2@@6B@']).
+- `??0DOMAttr@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMAttr@xercesc_3_2@@6B@']).
+- `??0DOMAttrMapImpl@xercesc_3_2@@QEAA@PEAVDOMNode@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMAttrMapImpl@xercesc_3_2@@6B@']).
+- `??0DOMAttrMapImpl@xercesc_3_2@@QEAA@PEAVDOMNode@1@PEBV01@@Z` � export-reference identity mismatch (+0x15: export [] != original ['??_7DOMAttrMapImpl@xercesc_3_2@@6B@']).
+- `??0DOMAttrNSImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z` � export-reference identity mismatch (+0x10: export [] != original ['??0DOMAttrImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??0DOMCDATASection@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMCDATASection@xercesc_3_2@@6B@']).
+- `??0DOMCDATASection@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMCDATASection@xercesc_3_2@@6B@']).
+- `??0DOMCharacterData@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMCharacterData@xercesc_3_2@@6B@']).
+- `??0DOMCharacterData@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMCharacterData@xercesc_3_2@@6B@']).
+- `??0DOMComment@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMComment@xercesc_3_2@@6B@']).
+- `??0DOMConfiguration@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMConfiguration@xercesc_3_2@@6B@']).
+- `??0DOMDocument@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMDocument@xercesc_3_2@@6BDOMDocumentRange@1@@']).
+- `??0DOMDocumentFragment@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMDocumentFragment@xercesc_3_2@@6B@']).
+- `??0DOMDocumentRange@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMDocumentRange@xercesc_3_2@@6B@']).
+- `??0DOMDocumentTraversal@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMDocumentTraversal@xercesc_3_2@@6B@']).
+- `??0DOMDocumentType@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (length 82 != original 14).
+- `??0DOMElement@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMElement@xercesc_3_2@@6B@']).
+- `??0DOMElement@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMElement@xercesc_3_2@@6B@']).
+- `??0DOMElementNSImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z` � export-reference identity mismatch (+0x10: export [] != original ['??0DOMElementImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??0DOMElementNSImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W1@Z` � export-reference identity mismatch (+0x20: export [] != original ['??0DOMElementImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z']).
+- `??0DOMElementNSImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0DOMElementImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z']).
+- `??0DOMEntity@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMEntity@xercesc_3_2@@6B@']).
+- `??0DOMEntity@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMEntity@xercesc_3_2@@6B@']).
+- `??0DOMEntityReference@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMEntityReference@xercesc_3_2@@6B@']).
+- `??0DOMEntityReference@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMEntityReference@xercesc_3_2@@6B@']).
+- `??0DOMError@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMError@xercesc_3_2@@6B@']).
+- `??0DOMErrorHandler@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMErrorHandler@xercesc_3_2@@6B@']).
+- `??0DOMErrorImpl@xercesc_3_2@@QEAA@W4ErrorSeverity@DOMError@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMErrorImpl@xercesc_3_2@@6B@']).
+- `??0DOMErrorImpl@xercesc_3_2@@QEAA@W4ErrorSeverity@DOMError@1@PEB_W1PEAX@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMErrorImpl@xercesc_3_2@@6B@']).
+- `??0DOMErrorImpl@xercesc_3_2@@QEAA@W4ErrorSeverity@DOMError@1@QEB_WQEAVDOMLocator@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMErrorImpl@xercesc_3_2@@6B@']).
+- `??0DOMException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0xa: export [] != original ['??_7DOMException@xercesc_3_2@@6B@']).
+- `??0DOMImplementation@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementation@xercesc_3_2@@6B@']).
+- `??0DOMImplementationImpl@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationImpl@xercesc_3_2@@6BDOMImplementation@1@@']).
+- `??0DOMImplementationLS@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationLS@xercesc_3_2@@6B@']).
+- `??0DOMImplementationList@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationList@xercesc_3_2@@6B@']).
+- `??0DOMImplementationSource@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationSource@xercesc_3_2@@6B@']).
+- `??0DOMLSException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0xe: export [] != original ['??_7DOMLSException@xercesc_3_2@@6B@']).
+- `??0DOMLSException@xercesc_3_2@@QEAA@FFQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x1d: export [] != original ['??0DOMException@xercesc_3_2@@QEAA@FFQEAVMemoryManager@1@@Z']).
+- `??0DOMLSInput@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSInput@xercesc_3_2@@6B@']).
+- `??0DOMLSInputImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSInputImpl@xercesc_3_2@@6B@']).
+- `??0DOMLSOutput@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSOutput@xercesc_3_2@@6B@']).
+- `??0DOMLSOutputImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSOutputImpl@xercesc_3_2@@6B@']).
+- `??0DOMLSParser@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSParser@xercesc_3_2@@6B@']).
+- `??0DOMLSParserFilter@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSParserFilter@xercesc_3_2@@6B@']).
+- `??0DOMLSResourceResolver@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSResourceResolver@xercesc_3_2@@6B@']).
+- `??0DOMLSSerializer@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSSerializer@xercesc_3_2@@6B@']).
+- `??0DOMLSSerializerFilter@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSSerializerFilter@xercesc_3_2@@6B@']).
+- `??0DOMLocator@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLocator@xercesc_3_2@@6B@']).
+- `??0DOMLocatorImpl@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLocatorImpl@xercesc_3_2@@6B@']).
+- `??0DOMLocatorImpl@xercesc_3_2@@QEAA@_K0QEAVDOMNode@1@QEB_W00@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLocatorImpl@xercesc_3_2@@6B@']).
+- `??0DOMMemoryManager@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMMemoryManager@xercesc_3_2@@6B@']).
+- `??0DOMNamedNodeMap@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNamedNodeMap@xercesc_3_2@@6B@']).
+- `??0DOMNamedNodeMapImpl@xercesc_3_2@@QEAA@PEAVDOMNode@1@@Z` � export-reference identity mismatch (+0xd: export [] != original ['??_7DOMNamedNodeMapImpl@xercesc_3_2@@6B@']).
+- `??0DOMNode@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??0DOMNode@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??0DOMNodeFilter@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeFilter@xercesc_3_2@@6B@']).
+- `??0DOMNodeIterator@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeIterator@xercesc_3_2@@6B@']).
+- `??0DOMNodeIterator@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeIterator@xercesc_3_2@@6B@']).
+- `??0DOMNodeIteratorImpl@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeIteratorImpl@xercesc_3_2@@6B@']).
+- `??0DOMNodeIteratorImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEAVDOMNode@1@KPEAVDOMNodeFilter@1@_N@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeIteratorImpl@xercesc_3_2@@6B@']).
+- `??0DOMNodeList@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeList@xercesc_3_2@@6B@']).
+- `??0DOMNodeListImpl@xercesc_3_2@@QEAA@PEAVDOMParentNode@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeListImpl@xercesc_3_2@@6B@']).
+- `??0DOMNotation@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNotation@xercesc_3_2@@6B@']).
+- `??0DOMNotation@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNotation@xercesc_3_2@@6B@']).
+- `??0DOMPSVITypeInfo@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMPSVITypeInfo@xercesc_3_2@@6B@']).
+- `??0DOMProcessingInstruction@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMProcessingInstruction@xercesc_3_2@@6B@']).
+- `??0DOMProcessingInstruction@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMProcessingInstruction@xercesc_3_2@@6B@']).
+- `??0DOMRange@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMRange@xercesc_3_2@@6B@']).
+- `??0DOMRange@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMRange@xercesc_3_2@@6B@']).
+- `??0DOMRangeException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0xe: export [] != original ['??_7DOMRangeException@xercesc_3_2@@6B@']).
+- `??0DOMRangeException@xercesc_3_2@@QEAA@FFQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x1d: export [] != original ['??0DOMException@xercesc_3_2@@QEAA@FFQEAVMemoryManager@1@@Z']).
+- `??0DOMRangeImpl@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMRangeImpl@xercesc_3_2@@6B@']).
+- `??0DOMStringList@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMStringList@xercesc_3_2@@6B@']).
+- `??0DOMText@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMText@xercesc_3_2@@6B@']).
+- `??0DOMText@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMText@xercesc_3_2@@6B@']).
+- `??0DOMTreeWalker@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTreeWalker@xercesc_3_2@@6B@']).
+- `??0DOMTreeWalker@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTreeWalker@xercesc_3_2@@6B@']).
+- `??0DOMTreeWalkerImpl@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTreeWalkerImpl@xercesc_3_2@@6B@']).
+- `??0DOMTreeWalkerImpl@xercesc_3_2@@QEAA@PEAVDOMNode@1@KPEAVDOMNodeFilter@1@_N@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTreeWalkerImpl@xercesc_3_2@@6B@']).
+- `??0DOMTypeInfo@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTypeInfo@xercesc_3_2@@6B@']).
+- `??0DOMTypeInfoImpl@xercesc_3_2@@QEAA@PEB_W0@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `??0DOMUserDataHandler@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMUserDataHandler@xercesc_3_2@@6B@']).
+- `??0DOMXPathEvaluator@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMXPathEvaluator@xercesc_3_2@@6B@']).
+- `??0DOMXPathException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0xe: export [] != original ['??_7DOMXPathException@xercesc_3_2@@6B@']).
+- `??0DOMXPathException@xercesc_3_2@@QEAA@FFQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x1d: export [] != original ['??0DOMException@xercesc_3_2@@QEAA@FFQEAVMemoryManager@1@@Z']).
+- `??0DOMXPathExpression@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMXPathExpression@xercesc_3_2@@6B@']).
+- `??0DOMXPathNSResolver@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (length 27 != original 14).
+- `??0DOMXPathNamespace@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMXPathNamespace@xercesc_3_2@@6B@']).
+- `??0DOMXPathResult@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMXPathResult@xercesc_3_2@@6B@']).
+- `??0DTDAttDefList@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DTDAttDefList@xercesc_3_2@@6B@']).
+- `??0DTDEntityDecl@xercesc_3_2@@QEAA@QEB_W0_NQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x16: export [] != original ['??0XMLEntityDecl@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??0DTDEntityDecl@xercesc_3_2@@QEAA@QEB_W_W_N2@Z` � export-reference identity mismatch (+0x18: export [] != original ['??0XMLEntityDecl@xercesc_3_2@@QEAA@QEB_W_WQEAVMemoryManager@1@@Z']).
+- `??0DTDHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DTDHandler@xercesc_3_2@@6B@']).
+- `??0DatatypeValidator@xercesc_3_2@@IEAA@QEAV01@QEAV?$RefHashTableOf@VKVStringPair@xercesc_3_2@@UStringHasher@2@@1@HW4ValidatorType@01@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DatatypeValidator@xercesc_3_2@@6B@']).
+- `??0DatatypeValidatorFactory@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7DatatypeValidatorFactory@xercesc_3_2@@6B@']).
+- `??0DeclHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DeclHandler@xercesc_3_2@@6B@']).
+- `??0DefaultHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DefaultHandler@xercesc_3_2@@6BEntityResolver@1@@']).
+- `??0DefaultPanicHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DefaultPanicHandler@xercesc_3_2@@6B@']).
+- `??0DocTypeHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DocTypeHandler@xercesc_3_2@@6B@']).
+- `??0DocumentHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DocumentHandler@xercesc_3_2@@6B@']).
+- `??0EmptyStackException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0EncodingValidator@xercesc_3_2@@AEAA@XZ` � export-reference identity mismatch (+0x10: export [] != original ['?initializeRegistry@EncodingValidator@xercesc_3_2@@AEAAXXZ']).
+- `??0EntityResolver@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7EntityResolver@xercesc_3_2@@6B@']).
+- `??0ErrorHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7ErrorHandler@xercesc_3_2@@6B@']).
+- `??0FieldMatcher@xercesc_3_2@@AEAA@QEAVXercesXPath@1@QEAVIC_Field@1@QEAVValueStore@1@QEAVFieldActivator@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x25: export [] != original ['??_7FieldMatcher@xercesc_3_2@@6B@']).
+- `??0Grammar@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Grammar@xercesc_3_2@@6B@']).
+- `??0HandlerBase@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7HandlerBase@xercesc_3_2@@6BEntityResolver@1@@']).
+- `??0HasDOMChildImpl@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMChildImpl@xercesc_3_2@@6B@']).
+- `??0HasDOMChildImpl@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMChildImpl@xercesc_3_2@@6B@']).
+- `??0HasDOMNodeImpl@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMNodeImpl@xercesc_3_2@@6B@']).
+- `??0HasDOMNodeImpl@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMNodeImpl@xercesc_3_2@@6B@']).
+- `??0HasDOMParentImpl@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMParentImpl@xercesc_3_2@@6B@']).
+- `??0HasDOMParentImpl@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMParentImpl@xercesc_3_2@@6B@']).
+- `??0IC_Field@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7IC_Field@xercesc_3_2@@6B@']).
+- `??0IC_Field@xercesc_3_2@@QEAA@QEAVXercesXPath@1@QEAVIdentityConstraint@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7IC_Field@xercesc_3_2@@6B@']).
+- `??0IC_Key@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x11: export [] != original ['??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??0IC_Key@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??0IC_KeyRef@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x11: export [] != original ['??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??0IC_KeyRef@xercesc_3_2@@QEAA@QEB_W0QEAVIdentityConstraint@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x15: export [] != original ['??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??0IC_Selector@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7IC_Selector@xercesc_3_2@@6B@']).
+- `??0IC_Selector@xercesc_3_2@@QEAA@QEAVXercesXPath@1@QEAVIdentityConstraint@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7IC_Selector@xercesc_3_2@@6B@']).
+- `??0IC_Unique@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x11: export [] != original ['??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??0IC_Unique@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??0IGXMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x47: export [] != original ['??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z']).
+- `??0IGXMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x1a: export [] != original ['??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z']).
+- `??0IOException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0IllegalArgumentException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0InputSource@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7InputSource@xercesc_3_2@@6B@']).
+- `??0InputSource@xercesc_3_2@@IEAA@QEB_WQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0xa: export [] != original ['??_7InputSource@xercesc_3_2@@6B@']).
+- `??0InvalidCastException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0InvalidDatatypeFacetException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0InvalidDatatypeValueException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0KVStringPair@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7KVStringPair@xercesc_3_2@@6B@']).
+- `??0LexicalHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7LexicalHandler@xercesc_3_2@@6B@']).
+- `??0Locator@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Locator@xercesc_3_2@@6B@']).
+- `??0MalformedURLException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0Match@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x6: export [] != original ['??_7Match@xercesc_3_2@@6B@']).
+- `??0Match@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7Match@xercesc_3_2@@6B@']).
+- `??0MemBufFormatTarget@xercesc_3_2@@QEAA@_KQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0xd: export [] != original ['??_7MemBufFormatTarget@xercesc_3_2@@6B@']).
+- `??0MemBufInputSource@xercesc_3_2@@QEAA@QEBE_KQEB_W_NQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x25: export [] != original ['??_7MemBufInputSource@xercesc_3_2@@6B@']).
+- `??0MemoryManager@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7MemoryManager@xercesc_3_2@@6B@']).
+- `??0MemoryManagerImpl@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 81 != original 14).
+- `??0ModifierOp@xercesc_3_2@@QEAA@W4opType@Op@1@HHQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x13: export [] != original ['??_7ModifierOp@xercesc_3_2@@6B@']).
+- `??0NamespaceScope@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x15: export [] != original ['??_7NamespaceScope@xercesc_3_2@@6B@']).
+- `??0NetAccessorException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0NoSuchElementException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0NullPointerException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0NumberFormatException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0Op@xercesc_3_2@@IEAA@W4opType@01@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7Op@xercesc_3_2@@6B@']).
+- `??0OutOfMemoryException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??0OutOfMemoryException@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 23 != original 4).
+- `??0PSVIHandler@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7PSVIHandler@xercesc_3_2@@6B@']).
+- `??0PSVIItem@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7PSVIItem@xercesc_3_2@@6B@']).
+- `??0PanicHandler@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7PanicHandler@xercesc_3_2@@6B@']).
+- `??0ParseException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0Parser@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Parser@xercesc_3_2@@6B@']).
+- `??0QName@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7QName@xercesc_3_2@@6B@']).
+- `??0QName@xercesc_3_2@@QEAA@QEB_WIQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0xd: export [] != original ['??_7QName@xercesc_3_2@@6B@']).
+- `??0RangeFactory@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7RangeFactory@xercesc_3_2@@6B@']).
+- `??0RangeOp@xercesc_3_2@@QEAA@W4opType@Op@1@QEBVToken@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7RangeOp@xercesc_3_2@@6B@']).
+- `??0ReaderMgr@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7ReaderMgr@xercesc_3_2@@6B@']).
+- `??0RegularExpression@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x24: export [] != original ['??_7RegularExpression@xercesc_3_2@@6B@']).
+- `??0RegxParser@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7RegxParser@xercesc_3_2@@6B@']).
+- `??0RuntimeException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0SAX2XMLFilter@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7SAX2XMLFilter@xercesc_3_2@@6B@']).
+- `??0SAX2XMLReader@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7SAX2XMLReader@xercesc_3_2@@6B@']).
+- `??0SAXNotRecognizedException@xercesc_3_2@@QEAA@$$QEAV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0SAXNotRecognizedException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0SAXNotRecognizedException@xercesc_3_2@@QEAA@AEBVSAXException@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0SAXNotRecognizedException@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??0SAXNotSupportedException@xercesc_3_2@@QEAA@$$QEAV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0SAXNotSupportedException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0SAXNotSupportedException@xercesc_3_2@@QEAA@AEBVSAXException@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0SAXNotSupportedException@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??0SGXMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x47: export [] != original ['??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z']).
+- `??0SGXMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x1a: export [] != original ['??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z']).
+- `??0SchemaAttDefList@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7SchemaAttDefList@xercesc_3_2@@6B@']).
+- `??0SchemaDateTimeException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0SecurityManager@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7SecurityManager@xercesc_3_2@@6B@']).
+- `??0StdOutFormatTarget@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7StdOutFormatTarget@xercesc_3_2@@6B@']).
+- `??0Token@xercesc_3_2@@QEAA@W4tokType@01@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7Token@xercesc_3_2@@6B@']).
+- `??0TranscodeFromStr@xercesc_3_2@@QEAA@PEBE_KPEAVXMLTranscoder@1@PEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x23: export [] != original ['?transcode@TranscodeFromStr@xercesc_3_2@@AEAAXPEBE_KPEAVXMLTranscoder@2@@Z']).
+- `??0TranscodeToStr@xercesc_3_2@@QEAA@PEB_WPEAVXMLTranscoder@1@PEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x49: export [] != original ['?transcode@TranscodeToStr@xercesc_3_2@@AEAAXPEB_W_KPEAVXMLTranscoder@2@@Z']).
+- `??0TranscodeToStr@xercesc_3_2@@QEAA@PEB_W_KPEAVXMLTranscoder@1@PEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x23: export [] != original ['?transcode@TranscodeToStr@xercesc_3_2@@AEAAXPEB_W_KPEAVXMLTranscoder@2@@Z']).
+- `??0TranscodingException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0UTFDataFormatException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0UnexpectedEOFException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0UnsupportedEncodingException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0ValidationContext@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7ValidationContext@xercesc_3_2@@6B@']).
+- `??0ValueStoreCache@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x27: export [] != original ['?cleanUp@ValueStoreCache@xercesc_3_2@@AEAAXXZ']).
+- `??0VecAttrListImpl@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7VecAttrListImpl@xercesc_3_2@@6B@']).
+- `??0VecAttributesImpl@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7VecAttributesImpl@xercesc_3_2@@6B@']).
+- `??0WFElemStack@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x49: export [] != original ['??0XMLStringPool@xercesc_3_2@@QEAA@IQEAVMemoryManager@1@@Z']).
+- `??0WFXMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x41: export [] != original ['??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLDocumentHandler@1@QEAVDocTypeHandler@1@QEAVXMLEntityHandler@1@QEAVXMLErrorReporter@1@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z']).
+- `??0WFXMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0xd: export [] != original ['??0XMLScanner@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVGrammarResolver@1@QEAVMemoryManager@1@@Z']).
+- `??0WinSockNetAccessor@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7WinSockNetAccessor@xercesc_3_2@@6B@']).
+- `??0XML256TableTranscoder@xercesc_3_2@@IEAA@QEB_W_K0QEBUTransRec@XMLTransService@1@1QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x15: export [] != original ['??0XMLTranscoder@xercesc_3_2@@IEAA@QEB_W_KQEAVMemoryManager@1@@Z']).
+- `??0XML88591Transcoder@xercesc_3_2@@QEAA@QEB_W_KQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLTranscoder@xercesc_3_2@@IEAA@QEB_W_KQEAVMemoryManager@1@@Z']).
+- `??0XMLASCIITranscoder@xercesc_3_2@@QEAA@QEB_W_KQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLTranscoder@xercesc_3_2@@IEAA@QEB_W_KQEAVMemoryManager@1@@Z']).
+- `??0XMLAttDef@xercesc_3_2@@IEAA@W4AttTypes@01@W4DefAttTypes@01@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLAttDef@xercesc_3_2@@6B@']).
+- `??0XMLAttDefList@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (length 76 != original 18).
+- `??0XMLBufferFullHandler@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLBufferFullHandler@xercesc_3_2@@6B@']).
+- `??0XMLBufferFullHandler@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLBufferFullHandler@xercesc_3_2@@6B@']).
+- `??0XMLChTranscoder@xercesc_3_2@@QEAA@QEB_W_KQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLTranscoder@xercesc_3_2@@IEAA@QEB_W_KQEAVMemoryManager@1@@Z']).
+- `??0XMLContentModel@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLContentModel@xercesc_3_2@@6B@']).
+- `??0XMLDeleter@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLDeleter@xercesc_3_2@@6B@']).
+- `??0XMLDocumentHandler@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLDocumentHandler@xercesc_3_2@@6B@']).
+- `??0XMLElementDecl@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLElementDecl@xercesc_3_2@@6B@']).
+- `??0XMLEntityDecl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLEntityDecl@xercesc_3_2@@6B@']).
+- `??0XMLEntityHandler@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLEntityHandler@xercesc_3_2@@6B@']).
+- `??0XMLEntityResolver@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLEntityResolver@xercesc_3_2@@6B@']).
+- `??0XMLErrorReporter@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLErrorReporter@xercesc_3_2@@6B@']).
+- `??0XMLException@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7XMLException@xercesc_3_2@@6B@']).
+- `??0XMLFormatTarget@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLFormatTarget@xercesc_3_2@@6B@']).
+- `??0XMLGrammarDescription@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLGrammarDescription@xercesc_3_2@@6B@']).
+- `??0XMLGrammarPool@xercesc_3_2@@IEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLGrammarPool@xercesc_3_2@@6B@']).
+- `??0XMLLCPTranscoder@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLLCPTranscoder@xercesc_3_2@@6B@']).
+- `??0XMLMsgLoader@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLMsgLoader@xercesc_3_2@@6B@']).
+- `??0XMLNetAccessor@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLNetAccessor@xercesc_3_2@@6B@']).
+- `??0XMLNotationDecl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLNotationDecl@xercesc_3_2@@6B@']).
+- `??0XMLNumber@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLNumber@xercesc_3_2@@6B@']).
+- `??0XMLNumber@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLNumber@xercesc_3_2@@6B@']).
+- `??0XMLPlatformUtilsException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0XMLRefInfo@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (length 50 != original 32).
+- `??0XMLSynchronizedStringPool@xercesc_3_2@@QEAA@PEBVXMLStringPool@1@IQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x25: export [] != original ['??0XMLStringPool@xercesc_3_2@@QEAA@IQEAVMemoryManager@1@@Z']).
+- `??0XMLTransService@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLTransService@xercesc_3_2@@6B@']).
+- `??0XMLUCS4Transcoder@xercesc_3_2@@QEAA@QEB_W_K_NQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x16: export [] != original ['??0XMLTranscoder@xercesc_3_2@@IEAA@QEB_W_KQEAVMemoryManager@1@@Z']).
+- `??0XMLURL@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLURL@xercesc_3_2@@6B@']).
+- `??0XMLURL@xercesc_3_2@@QEAA@QEB_W0QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??_7XMLURL@xercesc_3_2@@6B@']).
+- `??0XMLURL@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x10: export [] != original ['??_7XMLURL@xercesc_3_2@@6B@']).
+- `??0XMLUTF16Transcoder@xercesc_3_2@@QEAA@QEB_W_K_NQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x16: export [] != original ['??0XMLTranscoder@xercesc_3_2@@IEAA@QEB_W_KQEAVMemoryManager@1@@Z']).
+- `??0XMLUTF8Transcoder@xercesc_3_2@@QEAA@QEB_W_KQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLTranscoder@xercesc_3_2@@IEAA@QEB_W_KQEAVMemoryManager@1@@Z']).
+- `??0XMLUri@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0xd: export [] != original ['??_7XMLUri@xercesc_3_2@@6B@']).
+- `??0XMLUri@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLUri@xercesc_3_2@@6B@']).
+- `??0XMLUri@xercesc_3_2@@QEAA@QEBV01@QEB_WQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0xd: export [] != original ['??_7XMLUri@xercesc_3_2@@6B@']).
+- `??0XMLUri@xercesc_3_2@@QEAA@QEB_WQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0xd: export [] != original ['??_7XMLUri@xercesc_3_2@@6B@']).
+- `??0XMLValidator@xercesc_3_2@@IEAA@QEAVXMLErrorReporter@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLValidator@xercesc_3_2@@6B@']).
+- `??0XMemory@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (length 23 != original 4).
+- `??0XPathException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0XPathMatcher@xercesc_3_2@@QEAA@QEAVXercesXPath@1@QEAVIdentityConstraint@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??_7XPathMatcher@xercesc_3_2@@6B@']).
+- `??0XPathMatcher@xercesc_3_2@@QEAA@QEAVXercesXPath@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??_7XPathMatcher@xercesc_3_2@@6B@']).
+- `??0XPathScanner@xercesc_3_2@@QEAA@QEAVXMLStringPool@1@@Z` � export-reference identity mismatch (+0x6: export [] != original ['??_7XPathScanner@xercesc_3_2@@6B@']).
+- `??0XPathScannerForSchema@xercesc_3_2@@QEAA@QEAVXMLStringPool@1@@Z` � export-reference identity mismatch (+0x6: export [] != original ['??_7XPathScanner@xercesc_3_2@@6B@']).
+- `??0XSAXMLScanner@xercesc_3_2@@IEAA@QEAVGrammarResolver@1@QEAVXMLStringPool@1@QEAVSchemaGrammar@1@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x2d: export [] != original ['??_7XSAXMLScanner@xercesc_3_2@@6B@']).
+- `??0XSDElementNSImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z` � export-reference identity mismatch (+0x15: export [] != original ['??_7XSDElementNSImpl@xercesc_3_2@@6BDOMElement@1@@']).
+- `??0XSDElementNSImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W1_K2@Z` � export-reference identity mismatch (+0xe: export [] != original ['??_7XSDElementNSImpl@xercesc_3_2@@6BDOMElement@1@@']).
+- `??0XSDErrorReporter@xercesc_3_2@@QEAA@QEAVXMLErrorReporter@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSDErrorReporter@xercesc_3_2@@6B@']).
+- `??0XSDLocator@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSDLocator@xercesc_3_2@@6B@']).
+- `??0XSerializable@xercesc_3_2@@IEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSerializable@xercesc_3_2@@6B@']).
+- `??0XSerializable@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSerializable@xercesc_3_2@@6B@']).
+- `??0XSerializationException@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0XMLException@xercesc_3_2@@QEAA@AEBV01@@Z']).
+- `??0XUtil@xercesc_3_2@@AEAA@XZ` � export-reference identity mismatch (length 23 != original 4).
+- `??0XercesAttGroupInfo@xercesc_3_2@@QEAA@IIQEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesAttGroupInfo@xercesc_3_2@@6B@']).
+- `??0XercesAttGroupInfo@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesAttGroupInfo@xercesc_3_2@@6B@']).
+- `??0XercesDOMParser@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??0AbstractDOMParser@xercesc_3_2@@IEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z']).
+- `??0XercesLocationPath@xercesc_3_2@@QEAA@QEAV?$RefVectorOf@VXercesStep@xercesc_3_2@@@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesLocationPath@xercesc_3_2@@6B@']).
+- `??0XercesLocationPath@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesLocationPath@xercesc_3_2@@6B@']).
+- `??0XercesNamespaceResolver@xercesc_3_2@@QEAA@$$QEAV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesNamespaceResolver@xercesc_3_2@@6B@']).
+- `??0XercesNamespaceResolver@xercesc_3_2@@QEAA@AEBV01@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesNamespaceResolver@xercesc_3_2@@6B@']).
+- `??0XercesNamespaceResolver@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesNamespaceResolver@xercesc_3_2@@6B@']).
+- `??0XercesNodeTest@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesNodeTest@xercesc_3_2@@6B@']).
+- `??0XercesStep@xercesc_3_2@@QEAA@GQEAVXercesNodeTest@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesStep@xercesc_3_2@@6B@']).
+- `??0XercesStep@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesStep@xercesc_3_2@@6B@']).
+- `??0XercesXPath@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesXPath@xercesc_3_2@@6B@']).
+- `??1AbstractDOMParser@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7AbstractDOMParser@xercesc_3_2@@6BXMLDocumentHandler@1@@']).
+- `??1AbstractNumericFacetValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0xa: export [] != original ['??_7AbstractNumericFacetValidator@xercesc_3_2@@6B@']).
+- `??1AbstractNumericValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (length 153 != original 15).
+- `??1AbstractStringValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0xd: export [] != original ['??_7AbstractStringValidator@xercesc_3_2@@6B@']).
+- `??1AnySimpleTypeDatatypeValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7AnySimpleTypeDatatypeValidator@xercesc_3_2@@6B@']).
+- `??1AttributeList@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7AttributeList@xercesc_3_2@@6B@']).
+- `??1Attributes@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Attributes@xercesc_3_2@@6B@']).
+- `??1BinInputStream@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7BinInputStream@xercesc_3_2@@6B@']).
+- `??1BinOutputStream@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7BinOutputStream@xercesc_3_2@@6B@']).
+- `??1BooleanDatatypeValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7BooleanDatatypeValidator@xercesc_3_2@@6B@']).
+- `??1CharOp@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Op@xercesc_3_2@@6B@']).
+- `??1ChildOp@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Op@xercesc_3_2@@6B@']).
+- `??1ContentHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7ContentHandler@xercesc_3_2@@6B@']).
+- `??1ContentSpecNode@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7ContentSpecNode@xercesc_3_2@@6B@']).
+- `??1DOMAttr@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMAttrMapImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNamedNodeMap@xercesc_3_2@@6B@']).
+- `??1DOMCDATASection@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMCharacterData@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMCharacterDataImpl@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1DOMChildNode@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1DOMComment@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMConfiguration@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMConfiguration@xercesc_3_2@@6B@']).
+- `??1DOMConfigurationImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7DOMConfigurationImpl@xercesc_3_2@@6B@']).
+- `??1DOMDeepNodeListImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeList@xercesc_3_2@@6B@']).
+- `??1DOMDocument@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMDocumentFragment@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMDocumentRange@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMDocumentRange@xercesc_3_2@@6B@']).
+- `??1DOMDocumentTraversal@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMDocumentTraversal@xercesc_3_2@@6B@']).
+- `??1DOMDocumentType@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMElement@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMEntity@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMEntityReference@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMError@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMError@xercesc_3_2@@6B@']).
+- `??1DOMErrorHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMErrorHandler@xercesc_3_2@@6B@']).
+- `??1DOMErrorImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0xa: export [] != original ['??_7DOMErrorImpl@xercesc_3_2@@6B@']).
+- `??1DOMException@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x4: export [] != original ['??_7DOMException@xercesc_3_2@@6B@']).
+- `??1DOMImplementation@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationLS@xercesc_3_2@@6B@']).
+- `??1DOMImplementationImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationSource@xercesc_3_2@@6B@']).
+- `??1DOMImplementationLS@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationLS@xercesc_3_2@@6B@']).
+- `??1DOMImplementationList@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationList@xercesc_3_2@@6B@']).
+- `??1DOMImplementationListImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7DOMImplementationListImpl@xercesc_3_2@@6B@']).
+- `??1DOMImplementationSource@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMImplementationSource@xercesc_3_2@@6B@']).
+- `??1DOMLSInput@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSInput@xercesc_3_2@@6B@']).
+- `??1DOMLSInputImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7DOMLSInputImpl@xercesc_3_2@@6B@']).
+- `??1DOMLSOutput@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSOutput@xercesc_3_2@@6B@']).
+- `??1DOMLSOutputImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7DOMLSOutputImpl@xercesc_3_2@@6B@']).
+- `??1DOMLSParser@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSParser@xercesc_3_2@@6B@']).
+- `??1DOMLSParserFilter@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSParserFilter@xercesc_3_2@@6B@']).
+- `??1DOMLSResourceResolver@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSResourceResolver@xercesc_3_2@@6B@']).
+- `??1DOMLSSerializer@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLSSerializer@xercesc_3_2@@6B@']).
+- `??1DOMLSSerializerFilter@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeFilter@xercesc_3_2@@6B@']).
+- `??1DOMLSSerializerImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7DOMLSSerializerImpl@xercesc_3_2@@6BDOMLSSerializer@1@@']).
+- `??1DOMLocator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLocator@xercesc_3_2@@6B@']).
+- `??1DOMLocatorImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMLocator@xercesc_3_2@@6B@']).
+- `??1DOMMemoryManager@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMMemoryManager@xercesc_3_2@@6B@']).
+- `??1DOMNamedNodeMap@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNamedNodeMap@xercesc_3_2@@6B@']).
+- `??1DOMNamedNodeMapImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNamedNodeMap@xercesc_3_2@@6B@']).
+- `??1DOMNode@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMNodeFilter@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeFilter@xercesc_3_2@@6B@']).
+- `??1DOMNodeImpl@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1DOMNodeIterator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeIterator@xercesc_3_2@@6B@']).
+- `??1DOMNodeIteratorImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeIterator@xercesc_3_2@@6B@']).
+- `??1DOMNodeList@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeList@xercesc_3_2@@6B@']).
+- `??1DOMNodeListImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNodeList@xercesc_3_2@@6B@']).
+- `??1DOMNotation@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMPSVITypeInfo@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMPSVITypeInfo@xercesc_3_2@@6B@']).
+- `??1DOMProcessingInstruction@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMRange@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMRange@xercesc_3_2@@6B@']).
+- `??1DOMRangeImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMRange@xercesc_3_2@@6B@']).
+- `??1DOMStringList@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMStringList@xercesc_3_2@@6B@']).
+- `??1DOMStringListImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7DOMStringListImpl@xercesc_3_2@@6B@']).
+- `??1DOMText@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMTreeWalker@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTreeWalker@xercesc_3_2@@6B@']).
+- `??1DOMTreeWalkerImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTreeWalker@xercesc_3_2@@6B@']).
+- `??1DOMTypeInfo@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMTypeInfo@xercesc_3_2@@6B@']).
+- `??1DOMTypeInfoImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (length 83 != original 22).
+- `??1DOMUserDataHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMUserDataHandler@xercesc_3_2@@6B@']).
+- `??1DOMXPathEvaluator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMXPathEvaluator@xercesc_3_2@@6B@']).
+- `??1DOMXPathExpression@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMXPathExpression@xercesc_3_2@@6B@']).
+- `??1DOMXPathNamespace@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMNode@xercesc_3_2@@6B@']).
+- `??1DOMXPathResult@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DOMXPathResult@xercesc_3_2@@6B@']).
+- `??1DOMXPathResultImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7DOMXPathResultImpl@xercesc_3_2@@6B@']).
+- `??1DTDAttDefList@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7DTDAttDefList@xercesc_3_2@@6B@']).
+- `??1DTDHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DTDHandler@xercesc_3_2@@6B@']).
+- `??1DTDValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLValidator@xercesc_3_2@@6B@']).
+- `??1DateTimeValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DateTimeValidator@xercesc_3_2@@6B@']).
+- `??1DeclHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DeclHandler@xercesc_3_2@@6B@']).
+- `??1DefaultHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DeclHandler@xercesc_3_2@@6B@']).
+- `??1DefaultPanicHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7PanicHandler@xercesc_3_2@@6B@']).
+- `??1DocTypeHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DocTypeHandler@xercesc_3_2@@6B@']).
+- `??1DocumentHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7DocumentHandler@xercesc_3_2@@6B@']).
+- `??1EndOfEntityException@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1EntityResolver@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7EntityResolver@xercesc_3_2@@6B@']).
+- `??1ErrorHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7ErrorHandler@xercesc_3_2@@6B@']).
+- `??1Grammar@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSerializable@xercesc_3_2@@6B@']).
+- `??1HandlerBase@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7ErrorHandler@xercesc_3_2@@6B@']).
+- `??1HasDOMChildImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMChildImpl@xercesc_3_2@@6B@']).
+- `??1HasDOMNodeImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMNodeImpl@xercesc_3_2@@6B@']).
+- `??1HasDOMParentImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7HasDOMParentImpl@xercesc_3_2@@6B@']).
+- `??1IC_Field@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7IC_Field@xercesc_3_2@@6B@']).
+- `??1IC_Key@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7IC_Key@xercesc_3_2@@6B@']).
+- `??1IC_KeyRef@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7IC_KeyRef@xercesc_3_2@@6B@']).
+- `??1IC_Selector@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7IC_Selector@xercesc_3_2@@6B@']).
+- `??1IC_Unique@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7IC_Unique@xercesc_3_2@@6B@']).
+- `??1IGXMLScanner@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7IGXMLScanner@xercesc_3_2@@6B@']).
+- `??1IdentityConstraint@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7IdentityConstraint@xercesc_3_2@@6B@']).
+- `??1IdentityConstraintHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7IdentityConstraintHandler@xercesc_3_2@@6B@']).
+- `??1InMemMsgLoader@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7InMemMsgLoader@xercesc_3_2@@6B@']).
+- `??1InputSource@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7InputSource@xercesc_3_2@@6B@']).
+- `??1KVStringPair@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7KVStringPair@xercesc_3_2@@6B@']).
+- `??1LexicalHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7LexicalHandler@xercesc_3_2@@6B@']).
+- `??1Locator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Locator@xercesc_3_2@@6B@']).
+- `??1Match@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7Match@xercesc_3_2@@6B@']).
+- `??1MemBufFormatTarget@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7MemBufFormatTarget@xercesc_3_2@@6B@']).
+- `??1MemoryManager@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7MemoryManager@xercesc_3_2@@6B@']).
+- `??1MemoryManagerImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7MemoryManager@xercesc_3_2@@6B@']).
+- `??1ModifierOp@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Op@xercesc_3_2@@6B@']).
+- `??1Op@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Op@xercesc_3_2@@6B@']).
+- `??1OutOfMemoryException@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1PSVIAttribute@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7PSVIAttribute@xercesc_3_2@@6B@']).
+- `??1PSVIElement@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7PSVIElement@xercesc_3_2@@6B@']).
+- `??1PSVIHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7PSVIHandler@xercesc_3_2@@6B@']).
+- `??1PSVIItem@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7PSVIItem@xercesc_3_2@@6B@']).
+- `??1PanicHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7PanicHandler@xercesc_3_2@@6B@']).
+- `??1Parser@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Parser@xercesc_3_2@@6B@']).
+- `??1QName@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7QName@xercesc_3_2@@6B@']).
+- `??1RangeFactory@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7RangeFactory@xercesc_3_2@@6B@']).
+- `??1RangeOp@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Op@xercesc_3_2@@6B@']).
+- `??1RangeTokenElemMap@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1RangeTokenMap@xercesc_3_2@@IEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['?cleanUp@RangeTokenMap@xercesc_3_2@@AEAAXXZ']).
+- `??1RegxParser@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7RegxParser@xercesc_3_2@@6B@']).
+- `??1RegxUtil@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1SAX2XMLFilter@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7SAX2XMLReader@xercesc_3_2@@6B@']).
+- `??1SAX2XMLFilterImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7ErrorHandler@xercesc_3_2@@6B@']).
+- `??1SAX2XMLReader@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7SAX2XMLReader@xercesc_3_2@@6B@']).
+- `??1SAXException@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x8: export [] != original ['??_7SAXException@xercesc_3_2@@6B@']).
+- `??1SAXNotRecognizedException@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x8: export [] != original ['??_7SAXException@xercesc_3_2@@6B@']).
+- `??1SAXNotSupportedException@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x8: export [] != original ['??_7SAXException@xercesc_3_2@@6B@']).
+- `??1SAXParseException@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7SAXParseException@xercesc_3_2@@6B@']).
+- `??1SGXMLScanner@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7SGXMLScanner@xercesc_3_2@@6B@']).
+- `??1SchemaAttDefList@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7SchemaAttDefList@xercesc_3_2@@6B@']).
+- `??1SecurityManager@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7SecurityManager@xercesc_3_2@@6B@']).
+- `??1StdOutFormatTarget@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7StdOutFormatTarget@xercesc_3_2@@6B@']).
+- `??1StringOp@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7StringOp@xercesc_3_2@@6B@']).
+- `??1SubstitutionGroupComparator@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1Token@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Token@xercesc_3_2@@6B@']).
+- `??1UnionDatatypeValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0xa: export [] != original ['??_7UnionDatatypeValidator@xercesc_3_2@@6B@']).
+- `??1UnionOp@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7UnionOp@xercesc_3_2@@6B@']).
+- `??1ValidationContext@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7ValidationContext@xercesc_3_2@@6B@']).
+- `??1VecAttrListImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0xa: export [] != original ['??_7VecAttrListImpl@xercesc_3_2@@6B@']).
+- `??1VecAttributesImpl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0xa: export [] != original ['??_7VecAttributesImpl@xercesc_3_2@@6B@']).
+- `??1WinSockNetAccessor@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7WinSockNetAccessor@xercesc_3_2@@6B@']).
+- `??1Wrapper4InputSource@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0xa: export [] != original ['??_7Wrapper4InputSource@xercesc_3_2@@6B@']).
+- `??1XIncludeUtils@xercesc_3_2@@AEAA@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?freeInclusionHistory@XIncludeUtils@xercesc_3_2@@AEAAXXZ']).
+- `??1XMLAttDefList@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSerializable@xercesc_3_2@@6B@']).
+- `??1XMLBufferFullHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLBufferFullHandler@xercesc_3_2@@6B@']).
+- `??1XMLCanRepGroup@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1XMLContentModel@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLContentModel@xercesc_3_2@@6B@']).
+- `??1XMLDeleter@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLDeleter@xercesc_3_2@@6B@']).
+- `??1XMLDocumentHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLDocumentHandler@xercesc_3_2@@6B@']).
+- `??1XMLElementDecl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7XMLElementDecl@xercesc_3_2@@6B@']).
+- `??1XMLEntityDecl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7XMLEntityDecl@xercesc_3_2@@6B@']).
+- `??1XMLEntityHandler@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLEntityHandler@xercesc_3_2@@6B@']).
+- `??1XMLEntityResolver@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLEntityResolver@xercesc_3_2@@6B@']).
+- `??1XMLErrorReporter@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLErrorReporter@xercesc_3_2@@6B@']).
+- `??1XMLException@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7XMLException@xercesc_3_2@@6B@']).
+- `??1XMLFormatTarget@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLFormatTarget@xercesc_3_2@@6B@']).
+- `??1XMLGrammarDescription@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSerializable@xercesc_3_2@@6B@']).
+- `??1XMLGrammarPool@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLGrammarPool@xercesc_3_2@@6B@']).
+- `??1XMLInteger@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1XMLLCPTranscoder@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLLCPTranscoder@xercesc_3_2@@6B@']).
+- `??1XMLMsgLoader@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLMsgLoader@xercesc_3_2@@6B@']).
+- `??1XMLNetAccessor@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLNetAccessor@xercesc_3_2@@6B@']).
+- `??1XMLNotationDecl@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7XMLNotationDecl@xercesc_3_2@@6B@']).
+- `??1XMLNumber@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSerializable@xercesc_3_2@@6B@']).
+- `??1XMLPScanToken@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1XMLRefInfo@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7XMLRefInfo@xercesc_3_2@@6B@']).
+- `??1XMLResourceIdentifier@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1XMLScanner@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7XMLScanner@xercesc_3_2@@6B@']).
+- `??1XMLSynchronizedStringPool@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7XMLSynchronizedStringPool@xercesc_3_2@@6B@']).
+- `??1XMLTransService@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (length 27 != original 11).
+- `??1XMLTranscoder@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x8: export [] != original ['??_7XMLTranscoder@xercesc_3_2@@6B@']).
+- `??1XMLURL@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x4: export [] != original ['??_7XMLURL@xercesc_3_2@@6B@']).
+- `??1XMLUniCharacter@xercesc_3_2@@QEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1XMLUri@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7XMLUri@xercesc_3_2@@6B@']).
+- `??1XMLValidator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLValidator@xercesc_3_2@@6B@']).
+- `??1XPathMatcher@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7XPathMatcher@xercesc_3_2@@6B@']).
+- `??1XPathScanner@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XPathScanner@xercesc_3_2@@6B@']).
+- `??1XPathScannerForSchema@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XPathScanner@xercesc_3_2@@6B@']).
+- `??1XSDErrorReporter@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (length 39 != original 11).
+- `??1XSDLocator@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7Locator@xercesc_3_2@@6B@']).
+- `??1XSObject@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSObject@xercesc_3_2@@6B@']).
+- `??1XSerializable@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XSerializable@xercesc_3_2@@6B@']).
+- `??1XUtil@xercesc_3_2@@AEAA@XZ` � export-reference identity mismatch (length 56 != original 3).
+- `??1XercesAttGroupInfo@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7XercesAttGroupInfo@xercesc_3_2@@6B@']).
+- `??1XercesDOMParser@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XercesDOMParser@xercesc_3_2@@6BXMLDocumentHandler@1@@']).
+- `??1XercesGroupInfo@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7XercesGroupInfo@xercesc_3_2@@6B@']).
+- `??1XercesLocationPath@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7XercesLocationPath@xercesc_3_2@@6B@']).
+- `??1XercesNodeTest@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7XercesNodeTest@xercesc_3_2@@6B@']).
+- `??1XercesStep@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x6: export [] != original ['??_7XercesStep@xercesc_3_2@@6B@']).
+- `??1XercesXPath@xercesc_3_2@@UEAA@XZ` � export-reference identity mismatch (+0x9: export [] != original ['??_7XercesXPath@xercesc_3_2@@6B@']).
+- `??3XMemory@xercesc_3_2@@SAXPEAX0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `??4ArrayIndexOutOfBoundsException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4Base64@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4DOMImplementationRegistry@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4DOMImplementationRegistry@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4EmptyStackException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4IOException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4IllegalArgumentException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4InvalidCastException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4InvalidDatatypeFacetException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4InvalidDatatypeValueException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4MalformedURLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4Match@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['?initialize@Match@xercesc_3_2@@AEAAXAEBV12@@Z']).
+- `??4NetAccessorException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4NoSuchElementException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4NullPointerException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4NumberFormatException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4OutOfMemoryException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4PSVIDefs@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4PSVIDefs@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4PSVIUni@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4PSVIUni@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4ParseException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4RegxUtil@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4RuntimeException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4SAXNotRecognizedException@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4SAXException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4SAXNotRecognizedException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4SAXException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4SAXNotSupportedException@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4SAXException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4SAXNotSupportedException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4SAXException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4SchemaDateTimeException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4SchemaSymbols@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4SchemaSymbols@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4TranscodingException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4UTFDataFormatException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4UnexpectedEOFException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4UnsupportedEncodingException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4XIncludeDOMDocumentProcessor@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XIncludeDOMDocumentProcessor@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLBufferFullHandler@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLChar1_0@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLChar1_0@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLChar1_1@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLChar1_1@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLDateTime@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0xe: export [] != original ['?copy@XMLDateTime@xercesc_3_2@@AEAAXAEBV12@@Z']).
+- `??4XMLPlatformUtils@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLPlatformUtils@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLPlatformUtilsException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4XMLScannerResolver@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLString@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLUni@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLUni@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLUniCharacter@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMLUri@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x10: export [] != original ['?cleanUp@XMLUri@xercesc_3_2@@AEAAXXZ']).
+- `??4XMemory@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XMemory@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XPathException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4XPathSymbols@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XPathSymbols@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XSConstants@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XSConstants@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XSerializationException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (+0x9: export [] != original ['??4XMLException@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z']).
+- `??4XUtil@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XercesElementWildcard@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XercesNamespaceResolver@xercesc_3_2@@QEAAAEAV01@$$QEAV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??4XercesNamespaceResolver@xercesc_3_2@@QEAAAEAV01@AEBV01@@Z` � export-reference identity mismatch (length 23 != original 4).
+- `??6XMLFormatter@xercesc_3_2@@QEAAAEAV01@QEB_W@Z` � export-reference identity mismatch (+0x44: export [] != original ['?formatBuf@XMLFormatter@xercesc_3_2@@QEAAXQEB_W_KW4EscapeFlags@12@W4UnRepFlags@12@@Z']).
+- `??6XMLFormatter@xercesc_3_2@@QEAAAEAV01@_W@Z` � export-reference identity mismatch (+0x2e: export [] != original ['?formatBuf@XMLFormatter@xercesc_3_2@@QEAAXQEB_W_KW4EscapeFlags@12@W4UnRepFlags@12@@Z']).
+- `??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@D@Z` � export-reference identity mismatch (+0x1d: export [] != original ['?flushBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ']).
+- `??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@E@Z` � export-reference identity mismatch (+0x1d: export [] != original ['?flushBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ']).
+- `??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@_N@Z` � export-reference identity mismatch (+0x1d: export [] != original ['?flushBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ']).
+- `??8IC_Field@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x8: export [] != original ['??8XercesXPath@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??8IC_Selector@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x8: export [] != original ['??8XercesXPath@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??8XMLBigInteger@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x8: export [] != original ['?compareValues@XMLBigInteger@xercesc_3_2@@SAHQEBV12@0QEAVMemoryManager@2@@Z']).
+- `??8XercesNodeTest@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x1d: export [] != original ['??8QName@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??8XercesStep@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x3d: export [] != original ['??8QName@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??9IC_Field@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0xc: export [] != original ['??8XercesXPath@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??9IC_Selector@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0xc: export [] != original ['??8XercesXPath@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??9IdentityConstraint@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x4: export [] != original ['??8IdentityConstraint@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??9XMLURL@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x4: export [] != original ['??8XMLURL@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??9XercesLocationPath@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x4: export [] != original ['??8XercesLocationPath@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??9XercesNodeTest@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x2d: export [] != original ['??8QName@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??9XercesStep@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x4d: export [] != original ['??8QName@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??9XercesXPath@xercesc_3_2@@QEBA_NAEBV01@@Z` � export-reference identity mismatch (+0x4: export [] != original ['??8XercesXPath@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `??_FAbstractDOMParser@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0xc: export [] != original ['??0AbstractDOMParser@xercesc_3_2@@IEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z']).
+- `??_FComplexTypeInfo@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0ComplexTypeInfo@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FContentSpecNode@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??_7ContentSpecNode@xercesc_3_2@@6B@']).
+- `??_FDOMConfigurationImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0DOMConfigurationImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FDOMLSParserImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0xc: export [] != original ['??0DOMLSParserImpl@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z']).
+- `??_FDOMLSSerializerImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0DOMLSSerializerImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FDOMXPathNSResolverImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 38 != original 14).
+- `??_FDTDAttDefList@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0xb: export [] != original ['??_7DTDAttDefList@xercesc_3_2@@6B@']).
+- `??_FDTDGrammar@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 585 != original 12).
+- `??_FElemStack@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0ElemStack@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FIC_Key@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x15: export [] != original ['??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??_FIC_Unique@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x15: export [] != original ['??0IdentityConstraint@xercesc_3_2@@IEAA@QEB_W0QEAVMemoryManager@1@@Z']).
+- `??_FMatch@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??_7Match@xercesc_3_2@@6B@']).
+- `??_FOpFactory@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0OpFactory@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FPSVIAttributeList@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0PSVIAttributeList@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FSAX2XMLReaderImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0xa: export [] != original ['??0SAX2XMLReaderImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z']).
+- `??_FSAXException@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0SAXException@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FSAXParser@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0xc: export [] != original ['??0SAXParser@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z']).
+- `??_FSchemaGrammar@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0SchemaGrammar@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FSchemaValidator@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x9: export [] != original ['??0SchemaValidator@xercesc_3_2@@QEAA@QEAVXMLErrorReporter@1@QEAVMemoryManager@1@@Z']).
+- `??_FTokenFactory@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 28 != original 12).
+- `??_FValidationContext@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??_7ValidationContext@xercesc_3_2@@6B@']).
+- `??_FValidationContextImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0ValidationContextImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FValueStoreCache@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 140 != original 12).
+- `??_FXMLAttDefList@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??_7XMLAttDefList@xercesc_3_2@@6B@']).
+- `??_FXMLAttr@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0XMLAttr@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FXMLGrammarPool@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??_7XMLGrammarPool@xercesc_3_2@@6B@']).
+- `??_FXMLGrammarPoolImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0XMLGrammarPoolImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FXMLMutex@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0XMLMutex@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FXMLStringPool@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 619 != original 17).
+- `??_FXMLValidator@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x0: export [] != original ['??_7XMLValidator@xercesc_3_2@@6B@']).
+- `??_FXPathMatcherStack@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['??0XPathMatcherStack@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `??_FXSDDOMParser@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0xc: export [] != original ['??0XSDDOMParser@xercesc_3_2@@QEAA@QEAVXMLValidator@1@QEAVMemoryManager@1@QEAVXMLGrammarPool@1@@Z']).
+- `??_FXSObjectFactory@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 70 != original 12).
+- `??_FXercesGroupInfo@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 55 != original 12).
+- `??_ODOMAttrImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x3: export [] != original ['??0DOMAttrImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??_ODOMAttrNSImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x13: export [] != original ['??0DOMAttrImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??_ODOMCDATASectionImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x3: export [] != original ['??0DOMCDATASectionImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??_ODOMElementImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x3: export [] != original ['??0DOMElementImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??_ODOMEntityImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x3: export [] != original ['??0DOMEntityImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??_ODOMEntityReferenceImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x3: export [] != original ['??0DOMEntityReferenceImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??_ODOMNotationImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x3: export [] != original ['??0DOMNotationImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??_ODOMProcessingInstructionImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x3: export [] != original ['??0DOMProcessingInstructionImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `??_ODOMTextImpl@xercesc_3_2@@QEAAXAEAV01@@Z` � export-reference identity mismatch (+0x3: export [] != original ['??0DOMTextImpl@xercesc_3_2@@QEAA@AEBV01@_N@Z']).
+- `?TextDecl@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?TextDecl@SAXParser@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?addCategory@RangeTokenMap@xercesc_3_2@@QEAAXQEB_W@Z` � export-reference identity mismatch (length 25 != original 11).
+- `?addGlobalPrefix@XMLScanner@xercesc_3_2@@QEAAXQEB_WI@Z` � export-reference identity mismatch (+0x7: export [] != original ['?addGlobalPrefix@ElemStack@xercesc_3_2@@QEAAXQEB_WI@Z']).
+- `?alignAdjust@XSerializeEngine@xercesc_3_2@@AEBA_K_K@Z` � export-reference identity mismatch (length 67 != original 25).
+- `?append@XMLBuffer@xercesc_3_2@@QEAAX_W@Z` � export-reference identity mismatch (+0x1e: export [] != original ['?ensureCapacity@XMLBuffer@xercesc_3_2@@AEAAX_K@Z']).
+- `?appendChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z']).
+- `?appendData@DOMCDATASectionImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0xd: export [] != original ['?appendData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W@Z']).
+- `?appendData@DOMCommentImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0xd: export [] != original ['?appendData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W@Z']).
+- `?appendData@DOMTextImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0xd: export [] != original ['?appendData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W@Z']).
+- `?appendData@DOMTextImpl@xercesc_3_2@@UEAAXPEB_W_K@Z` � export-reference identity mismatch (+0x10: export [] != original ['?appendData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W_K@Z']).
+- `?attDef@SAXParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@AEBVDTDAttDef@2@_N@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?attributeDecl@DefaultHandler@xercesc_3_2@@UEAAXQEB_W0000@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?binToText@XMLString@xercesc_3_2@@SAXHQEA_W_KIQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 110 != original 28).
+- `?binToText@XMLString@xercesc_3_2@@SAXIQEAD_KIQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 42 != original 5).
+- `?binToText@XMLString@xercesc_3_2@@SAXIQEA_W_KIQEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x0: export [] != original ['?binToText@XMLString@xercesc_3_2@@SAXKQEA_W_KIQEAVMemoryManager@2@@Z']).
+- `?binToText@XMLString@xercesc_3_2@@SAXJQEA_W_KIQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 110 != original 28).
+- `?canTranscodeTo@XML88591Transcoder@xercesc_3_2@@UEAA_NI@Z` � export-reference identity mismatch (length 66 != original 10).
+- `?characters@DefaultHandler@xercesc_3_2@@UEAAXQEB_W_K@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?characters@HandlerBase@xercesc_3_2@@UEAAXQEB_W_K@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?checkAdditionalFacet@AbstractStringValidator@xercesc_3_2@@MEBAXQEB_WQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?checkAdditionalFacetConstraints@AbstractNumericFacetValidator@xercesc_3_2@@MEBAXQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?checkAdditionalFacetConstraints@AbstractStringValidator@xercesc_3_2@@MEBAXQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?checkAdditionalFacetConstraintsBase@AbstractNumericFacetValidator@xercesc_3_2@@MEBAXQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?checkBoundary@XMLDouble@xercesc_3_2@@MEAAXQEAD@Z` � export-reference identity mismatch (+0x0: export [] != original ['?convert@XMLAbstractDoubleFloat@xercesc_3_2@@IEAAXQEAD@Z']).
+- `?checkParticleDerivation@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEBVComplexTypeInfo@2@@Z` � export-reference identity mismatch (+0x49: export [] != original ['?checkParticleDerivationOk@SchemaValidator@xercesc_3_2@@AEAAXQEAVSchemaGrammar@2@QEAVContentSpecNode@2@H1HQEBVComplexTypeInfo@2@_N@Z']).
+- `?checkValueSpace@ListDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?checkValueSpace@StringDatatypeValidator@xercesc_3_2@@MEAAXQEB_WQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?classDTDEntityDecl@DTDEntityDecl@xercesc_3_2@@2VXProtoType@2@A` � export-reference identity mismatch (data +0x8: export [] != original ['?createObject@DTDEntityDecl@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z']).
+- `?classXMLRefInfo@XMLRefInfo@xercesc_3_2@@2VXProtoType@2@A` � export-reference identity mismatch (data +0x8: export [] != original ['?createObject@XMLRefInfo@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z']).
+- `?classXercesLocationPath@XercesLocationPath@xercesc_3_2@@2VXProtoType@2@A` � export-reference identity mismatch (data +0x8: export [] != original ['?createObject@XercesLocationPath@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z']).
+- `?classXercesStep@XercesStep@xercesc_3_2@@2VXProtoType@2@A` � export-reference identity mismatch (data +0x8: export [] != original ['?createObject@XercesStep@xercesc_3_2@@SAPEAVXSerializable@2@PEAVMemoryManager@2@@Z']).
+- `?cleanup@ContentSpecNode@xercesc_3_2@@AEAAXXZ` � export-reference identity mismatch (+0x1e: export [] != original ['?deleteChildNode@ContentSpecNode@xercesc_3_2@@AEAAXPEAV12@@Z']).
+- `?cloneChildren@DOMParentNode@xercesc_3_2@@QEAAXPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x34: export [] != original ['?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z']).
+- `?cloneContents@DOMRangeImpl@xercesc_3_2@@UEBAPEAVDOMDocumentFragment@2@XZ` � export-reference identity mismatch (+0x5: export [] != original ['?traverseContents@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMDocumentFragment@2@W4TraversalType@12@@Z']).
+- `?comment@DefaultHandler@xercesc_3_2@@UEAAXQEB_W_K@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?compareDates@DateTimeValidator@xercesc_3_2@@MEAAHQEBVXMLDateTime@2@0_N@Z` � export-reference identity mismatch (+0x6: export [] != original ['?compare@XMLDateTime@xercesc_3_2@@SAHQEBV12@0@Z']).
+- `?compareDates@DurationDatatypeValidator@xercesc_3_2@@MEAAHQEBVXMLDateTime@2@0_N@Z` � export-reference identity mismatch (+0xd: export [] != original ['?compare@XMLDateTime@xercesc_3_2@@SAHQEBV12@0_N@Z']).
+- `?compareDocumentPosition@DOMAttrImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMCDATASectionImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMCommentImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMDocumentImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMDocumentTypeImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMElementImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMEntityImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMEntityReferenceImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMNotationImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareDocumentPosition@DOMTextImpl@xercesc_3_2@@UEBAFPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareDocumentPosition@DOMNodeImpl@xercesc_3_2@@QEBAFPEBVDOMNode@2@@Z']).
+- `?compareIString@XMLString@xercesc_3_2@@SAHQEBD0@Z` � export-reference identity mismatch (length 29 != original 7).
+- `?compareIString@XMLString@xercesc_3_2@@SAHQEB_W0@Z` � export-reference identity mismatch (length 270 != original 23).
+- `?compareNIString@Win32TransService@xercesc_3_2@@UEAAHQEB_W0_K@Z` � export-reference identity mismatch (length 40 != original 19).
+- `?compareNIString@XMLString@xercesc_3_2@@SAHQEBD0_K@Z` � export-reference identity mismatch (length 151 != original 15).
+- `?compareNIString@XMLString@xercesc_3_2@@SAHQEB_W0_K@Z` � export-reference identity mismatch (length 169 != original 26).
+- `?compareValues@DoubleDatatypeValidator@xercesc_3_2@@MEAAHQEBVXMLNumber@2@0@Z` � export-reference identity mismatch (+0xd: export [] != original ['?compareValues@XMLAbstractDoubleFloat@xercesc_3_2@@KAHQEBV12@0QEAVMemoryManager@2@@Z']).
+- `?compareValues@FloatDatatypeValidator@xercesc_3_2@@MEAAHQEBVXMLNumber@2@0@Z` � export-reference identity mismatch (+0xd: export [] != original ['?compareValues@XMLAbstractDoubleFloat@xercesc_3_2@@KAHQEBV12@0QEAVMemoryManager@2@@Z']).
+- `?compareValues@XMLDouble@xercesc_3_2@@SAHQEBV12@0@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareValues@XMLAbstractDoubleFloat@xercesc_3_2@@KAHQEBV12@0QEAVMemoryManager@2@@Z']).
+- `?compareValues@XMLFloat@xercesc_3_2@@SAHQEBV12@0@Z` � export-reference identity mismatch (+0x4: export [] != original ['?compareValues@XMLAbstractDoubleFloat@xercesc_3_2@@KAHQEBV12@0QEAVMemoryManager@2@@Z']).
+- `?compile@RegularExpression@xercesc_3_2@@IEAAXQEBVToken@2@@Z` � export-reference identity mismatch (+0x1d: export [] != original ['?compile@RegularExpression@xercesc_3_2@@IEAAPEAVOp@2@QEBVToken@2@QEAV32@_N@Z']).
+- `?createElement@AbstractDOMParser@xercesc_3_2@@MEAAPEAVDOMElement@2@PEB_W@Z` � export-reference identity mismatch (+0x4e: export [] != original ['??0DOMElementImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z']).
+- `?createElementNoCheck@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMElement@2@PEB_W@Z` � export-reference identity mismatch (+0x3a: export [] != original ['??0DOMElementImpl@xercesc_3_2@@QEAA@PEAVDOMDocument@1@PEB_W@Z']).
+- `?createMap@RangeToken@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x5: export [] != original ['?doCreateMap@RangeToken@xercesc_3_2@@AEAAXXZ']).
+- `?curPos@BinMemInputStream@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?deleteContents@DOMRangeImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x5: export [] != original ['?traverseContents@DOMRangeImpl@xercesc_3_2@@IEAAPEAVDOMDocumentFragment@2@W4TraversalType@12@@Z']).
+- `?deleteData@DOMCDATASectionImpl@xercesc_3_2@@UEAAX_K0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?deleteData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1@Z']).
+- `?deleteData@DOMCommentImpl@xercesc_3_2@@UEAAX_K0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?deleteData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1@Z']).
+- `?deleteData@DOMProcessingInstructionImpl@xercesc_3_2@@QEAAX_K0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?deleteData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1@Z']).
+- `?deleteData@DOMTextImpl@xercesc_3_2@@UEAAX_K0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?deleteData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1@Z']).
+- `?derivedFrom@XSTypeDefinition@xercesc_3_2@@QEAA_NPEB_W0@Z` � export-reference identity mismatch (+0x1b: export [] != original ['?getTypeDefinition@XSModel@xercesc_3_2@@QEAAPEAVXSTypeDefinition@2@PEB_W0@Z']).
+- `?doctypeComment@SAXParser@xercesc_3_2@@UEAAXQEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?doctypeDecl@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@QEB_W1_N2@Z` � export-reference identity mismatch (+0x55: export [] != original ['?getRawName@QName@xercesc_3_2@@QEAAPEA_WXZ', '?getRawName@QName@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?doctypeDecl@SAXParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@QEB_W1_N2@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?doctypePI@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?doctypePI@SAXParser@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?doctypeWhitespace@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEB_W_K@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?doctypeWhitespace@SAXParser@xercesc_3_2@@UEAAXQEB_W_K@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?duplicateValue@ValueStore@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x52: export [] != original ['?emitError@XMLValidator@xercesc_3_2@@QEAAXW4Codes@XMLValid@2@QEB_W111@Z']).
+- `?elementDecl@DefaultHandler@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?elementDecl@SAXParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@_N@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endAttList@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endAttList@SAXParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endCDATA@DefaultHandler@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endDTD@DefaultHandler@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endDocument@DefaultHandler@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endDocument@HandlerBase@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endDocument@IdentityConstraintHandler@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endDocument@ValueStoreCache@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endElement@DefaultHandler@xercesc_3_2@@UEAAXQEB_W00@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endElement@HandlerBase@xercesc_3_2@@UEAAXQEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endElement@XSDDOMParser@xercesc_3_2@@UEAAXAEBVXMLElementDecl@2@I_NQEB_W@Z` � export-reference identity mismatch (+0x32: export [] != original ['?endAnnotationElement@XSDDOMParser@xercesc_3_2@@AEAAXAEBVXMLElementDecl@2@_N@Z']).
+- `?endEntity@DefaultHandler@xercesc_3_2@@UEAAXQEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endEntityReference@XSDDOMParser@xercesc_3_2@@UEAAXAEBVXMLEntityDecl@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endExtSubset@AbstractDOMParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endExtSubset@SAXParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endInputSource@DOMLSParserImpl@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endInputSource@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endInputSource@SAXParser@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endInputSource@XercesDOMParser@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endIntSubset@SAXParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?endPrefixMapping@DefaultHandler@xercesc_3_2@@UEAAXQEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?endValueScope@ValueStore@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7d: export [] != original ['?emitError@XMLValidator@xercesc_3_2@@QEAAXW4Codes@XMLValid@2@QEB_W111@Z']).
+- `?equalsN@XMLString@xercesc_3_2@@SA_NPEBD0_K@Z` � export-reference identity mismatch (length 266 != original 89).
+- `?equalsN@XMLString@xercesc_3_2@@SA_NPEB_W0_K@Z` � export-reference identity mismatch (length 179 != original 97).
+- `?error@DefaultHandler@xercesc_3_2@@UEAAXAEBVSAXParseException@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?error@HandlerBase@xercesc_3_2@@UEAAXAEBVSAXParseException@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?error@SAX2XMLFilterImpl@xercesc_3_2@@UEAAXAEBVSAXParseException@2@@Z` � export-reference identity mismatch (length 97 != original 17).
+- `?error@XSDDOMParser@xercesc_3_2@@UEAAXIQEB_WW4ErrTypes@XMLErrorReporter@2@000_K2@Z` � export-reference identity mismatch (length 117 != original 33).
+- `?externalEntityDecl@DefaultHandler@xercesc_3_2@@UEAAXQEB_W00@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?extractContents@DOMRangeImpl@xercesc_3_2@@UEAAPEAVDOMDocumentFragment@2@XZ` � export-reference identity mismatch (+0x1e: export [] != original ['?checkReadOnly@DOMRangeImpl@xercesc_3_2@@IEAAXPEAVDOMNode@2@0_K1@Z']).
+- `?fAttNames@GeneralAttributeCheck@xercesc_3_2@@0PAPEB_WA` � export-reference identity mismatch (data +0x48: export [] != original ['?fgATT_FIXED@SchemaSymbols@xercesc_3_2@@2QB_WB']).
+- `?faultInAttr@DTDValidator@xercesc_3_2@@UEBAXAEAVXMLAttr@2@AEBVXMLAttDef@2@@Z` � export-reference identity mismatch (+0x2d: export [] != original ['?setName@QName@xercesc_3_2@@QEAAXQEB_WI@Z']).
+- `?flush@XMLFormatTarget@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?flush@XSerializeEngine@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x4: export [] != original ['?flushBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ']).
+- `?flushAll@XMLSynchronizedStringPool@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x0: export [] != original ['?flushAll@XMLStringPool@xercesc_3_2@@UEAAXXZ']).
+- `?g_DtdNotValidatedAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedCDATAAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedENTITIESAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedENTITYAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedElement@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedIDAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedIDREFAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedIDREFSAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedNMTOKENAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedNMTOKENSAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?g_DtdValidatedNOTATIONAttribute@DOMTypeInfoImpl@xercesc_3_2@@2V12@A` � export-reference identity mismatch (data +0x0: export [] != original ['??_7DOMTypeInfoImpl@xercesc_3_2@@6BDOMTypeInfo@1@@']).
+- `?getAxisType@XercesStep@xercesc_3_2@@QEBAGXZ` � export-reference identity mismatch (length 41 != original 5).
+- `?getBuiltinDatatypeValidatorFactory@GrammarResolver@xercesc_3_2@@QEAAPEAVDatatypeValidatorFactory@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getCanonicalRepresentation@AbstractNumericValidator@xercesc_3_2@@UEBAPEB_WQEB_WQEAVMemoryManager@2@_N@Z` � export-reference identity mismatch (+0x51: export [] != original ['?getCanonicalRepresentation@XMLAbstractDoubleFloat@xercesc_3_2@@SAPEA_WQEB_WQEAVMemoryManager@2@@Z']).
+- `?getCategoryId@RangeTokenElemMap@xercesc_3_2@@QEBAIXZ` � export-reference identity mismatch (length 25 != original 3).
+- `?getChild@ChildOp@xercesc_3_2@@UEBAPEBVOp@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getChild@ClosureToken@xercesc_3_2@@UEBAPEAVToken@2@_K@Z` � export-reference identity mismatch (length 35 != original 5).
+- `?getChild@ParenToken@xercesc_3_2@@UEBAPEAVToken@2@_K@Z` � export-reference identity mismatch (length 35 != original 5).
+- `?getChildNodes@DOMNodeImpl@xercesc_3_2@@QEBAPEAVDOMNodeList@2@XZ` � export-reference identity mismatch (length 39 != original 8).
+- `?getCode@OutOfMemoryException@xercesc_3_2@@QEBA?AW4Codes@XMLExcepts@2@XZ` � export-reference identity mismatch (length 40 != original 6).
+- `?getColumnNumber@ReaderMgr@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (+0x1e: export [] != original ['?getLastExtEntity@ReaderMgr@xercesc_3_2@@AEBAPEBVXMLReader@2@AEAPEBVXMLEntityDecl@2@@Z']).
+- `?getCommonAncestorContainer@DOMRangeImpl@xercesc_3_2@@UEBAPEBVDOMNode@2@XZ` � export-reference identity mismatch (+0x8: export [] != original ['?commonAncestorOf@DOMRangeImpl@xercesc_3_2@@IEBAPEBVDOMNode@2@PEBV32@0@Z']).
+- `?getComponents@XSNamespaceItem@xercesc_3_2@@QEAAPEAV?$XSNamedMap@VXSObject@xercesc_3_2@@@2@W4COMPONENT_TYPE@XSConstants@2@@Z` � export-reference identity mismatch (length 1154 != original 9).
+- `?getConstraintValue@XSElementDeclaration@xercesc_3_2@@QEAAPEB_WXZ` � export-reference identity mismatch (length 27 != original 9).
+- `?getContentModel@ComplexTypeInfo@xercesc_3_2@@QEAAPEAVXMLContentModel@2@_N@Z` � export-reference identity mismatch (+0x1b: export [] != original ['?makeContentModel@ComplexTypeInfo@xercesc_3_2@@AEAAPEAVXMLContentModel@2@_N@Z']).
+- `?getContentModel@DTDElementDecl@xercesc_3_2@@UEAAPEAVXMLContentModel@2@XZ` � export-reference identity mismatch (+0x12: export [] != original ['?makeContentModel@DTDElementDecl@xercesc_3_2@@AEAAPEAVXMLContentModel@2@XZ']).
+- `?getContentModel@SchemaElementDecl@xercesc_3_2@@UEAAPEAVXMLContentModel@2@XZ` � export-reference identity mismatch (+0x26: export [] != original ['?makeContentModel@ComplexTypeInfo@xercesc_3_2@@AEAAPEAVXMLContentModel@2@_N@Z']).
+- `?getCurrentEncodingStr@ReaderMgr@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (+0x9: export [] != original ['?getLastExtEntity@ReaderMgr@xercesc_3_2@@AEBAPEBVXMLReader@2@AEAPEBVXMLEntityDecl@2@@Z']).
+- `?getCurrentEntity@ReaderMgr@xercesc_3_2@@QEAAPEAVXMLEntityDecl@2@XZ` � export-reference identity mismatch (length 40 != original 15).
+- `?getCurrentEntity@ReaderMgr@xercesc_3_2@@QEBAPEBVXMLEntityDecl@2@XZ` � export-reference identity mismatch (length 40 != original 15).
+- `?getCurrentGrammarType@XMLScanner@xercesc_3_2@@UEBA?AW4GrammarType@Grammar@2@XZ` � export-reference identity mismatch (length 81 != original 6).
+- `?getDOMConfig@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMConfiguration@2@XZ` � export-reference identity mismatch (+0x3c: export [] != original ['??0DOMConfigurationImpl@xercesc_3_2@@QEAA@QEAVMemoryManager@1@@Z']).
+- `?getDatatypeRegistry@SchemaGrammar@xercesc_3_2@@QEAAPEAVDatatypeValidatorFactory@2@XZ` � export-reference identity mismatch (length 134 != original 5).
+- `?getElementsByTagName@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@PEB_W@Z` � export-reference identity mismatch (+0x17: export [] != original ['?getDeepNodeList@DOMDocumentImpl@xercesc_3_2@@QEAAPEAVDOMNodeList@2@PEBVDOMNode@2@PEB_W@Z']).
+- `?getElementsByTagName@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNodeList@2@PEB_W@Z` � export-reference identity mismatch (+0x1b: export [] != original ['?getDeepNodeList@DOMDocumentImpl@xercesc_3_2@@QEAAPEAVDOMNodeList@2@PEBVDOMNode@2@PEB_W@Z']).
+- `?getEmptyNamespaceId@ElemStack@xercesc_3_2@@QEAAIXZ` � export-reference identity mismatch (length 25 != original 3).
+- `?getEncoding@Wrapper4DOMLSInput@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x6: export [] != original ['?fgXMLChEncodingString@XMLUni@xercesc_3_2@@2QB_WB']).
+- `?getEntityDeclPool@DTDGrammar@xercesc_3_2@@QEAAPEAV?$NameIdPool@VDTDEntityDecl@xercesc_3_2@@@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getEntityDeclPool@DTDGrammar@xercesc_3_2@@QEBAPEBV?$NameIdPool@VDTDEntityDecl@xercesc_3_2@@@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getEscapeFlags@XMLFormatter@xercesc_3_2@@QEBA?AW4EscapeFlags@12@XZ` � export-reference identity mismatch (length 25 != original 3).
+- `?getExceptionMemoryManager@MemoryManagerImpl@xercesc_3_2@@UEAAPEAVMemoryManager@2@XZ` � export-reference identity mismatch (length 23 != original 4).
+- `?getFilter@DOMNodeIteratorImpl@xercesc_3_2@@UEAAPEAVDOMNodeFilter@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getFirst@ContentSpecNode@xercesc_3_2@@QEAAPEAV12@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getFirst@ContentSpecNode@xercesc_3_2@@QEBAPEBV12@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getFirstChild@DOMEntityImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ` � export-reference identity mismatch (+0x9: export [] != original ['?cloneEntityRefTree@DOMEntityImpl@xercesc_3_2@@IEBAXXZ']).
+- `?getFirstChild@DOMTreeWalkerImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x40: export [] != original ['?acceptNode@DOMTreeWalkerImpl@xercesc_3_2@@IEAAFPEAVDOMNode@2@@Z']).
+- `?getFormattedContentModel@ComplexTypeInfo@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (+0x15: export [] != original ['?formatContentModel@ComplexTypeInfo@xercesc_3_2@@AEBAPEA_WXZ']).
+- `?getFormattedContentModel@DTDElementDecl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x12: export [] != original ['?formatContentModel@DTDElementDecl@xercesc_3_2@@AEBAPEA_WXZ']).
+- `?getFormattedString@XMLAbstractDoubleFloat@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x20: export [] != original ['?formatString@XMLAbstractDoubleFloat@xercesc_3_2@@AEAAXXZ']).
+- `?getFormattedString@XMLBigDecimal@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getFullName@SchemaAttDef@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 95 != original 9).
+- `?getFullName@XMLElementDecl@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getRawName@QName@xercesc_3_2@@QEAAPEA_WXZ', '?getRawName@QName@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getGrammar@DOMLSParserImpl@xercesc_3_2@@UEBAPEAVGrammar@2@QEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?getGrammar@GrammarResolver@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z']).
+- `?getGrammar@SAX2XMLReaderImpl@xercesc_3_2@@UEAAPEAVGrammar@2@QEB_W@Z` � export-reference identity mismatch (+0x7: export [] != original ['?getGrammar@GrammarResolver@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z']).
+- `?getGrammar@SAXParser@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z` � export-reference identity mismatch (+0x7: export [] != original ['?getGrammar@GrammarResolver@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z']).
+- `?getGrammar@XercesDOMParser@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?getGrammar@GrammarResolver@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z']).
+- `?getGroup@XMLCanRepGroup@xercesc_3_2@@QEBA?AW4CanRepGroup@12@XZ` � export-reference identity mismatch (length 25 != original 3).
+- `?getHost@XMLUri@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getId@WinSockNetAccessor@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x0: export [] != original ['?fgMyName@WinSockNetAccessor@xercesc_3_2@@0QB_WB']).
+- `?getId@XMLElementDecl@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getId@XSObject@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getIsSchemaSpecified@PSVIItem@xercesc_3_2@@QEBA_NXZ` � export-reference identity mismatch (length 52 != original 5).
+- `?getIssueFatalErrorIfNotFound@DOMLSInputImpl@xercesc_3_2@@UEBA_NXZ` � export-reference identity mismatch (length 52 != original 5).
+- `?getKey@DTDElementDecl@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getRawName@QName@xercesc_3_2@@QEAAPEA_WXZ', '?getRawName@QName@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getKey@XMLEntityDecl@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getLastChild@DOMAttrImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ` � export-reference identity mismatch (length 25 != original 9).
+- `?getLastChild@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ` � export-reference identity mismatch (length 25 != original 9).
+- `?getLastChild@DOMDocumentImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ` � export-reference identity mismatch (length 25 != original 9).
+- `?getLastChild@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?getLastChild@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNode@2@XZ', '?lastChild@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNode@2@XZ']).
+- `?getLastChild@DOMElementImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?getLastChild@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNode@2@XZ', '?lastChild@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNode@2@XZ']).
+- `?getLastChild@DOMEntityImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ` � export-reference identity mismatch (+0x9: export [] != original ['?cloneEntityRefTree@DOMEntityImpl@xercesc_3_2@@IEBAXXZ']).
+- `?getLastChild@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?getLastChild@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNode@2@XZ', '?lastChild@DOMParentNode@xercesc_3_2@@QEBAPEAVDOMNode@2@XZ']).
+- `?getLastChild@DOMTreeWalkerImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x40: export [] != original ['?acceptNode@DOMTreeWalkerImpl@xercesc_3_2@@IEAAFPEAVDOMNode@2@@Z']).
+- `?getLength@ListDatatypeValidator@xercesc_3_2@@MEBA_KQEB_WQEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0xc: export [] != original ['?tokenizeString@XMLString@xercesc_3_2@@SAPEAV?$BaseRefVectorOf@_W@2@QEB_WQEAVMemoryManager@2@@Z']).
+- `?getLineNumber@ReaderMgr@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (+0x1e: export [] != original ['?getLastExtEntity@ReaderMgr@xercesc_3_2@@AEBAPEBVXMLReader@2@AEAPEBVXMLEntityDecl@2@@Z']).
+- `?getLineNumber@SAXParseException@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getLiteral@StringOp@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getLocationHints@XMLSchemaDescriptionImpl@xercesc_3_2@@UEBAPEBV?$RefArrayVectorOf@_W@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getLowWaterMark@XMLScanner@xercesc_3_2@@QEBAAEB_KXZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getMatcherCount@XPathMatcherStack@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (length 25 != original 3).
+- `?getMaxOccursUnbounded@XSParticle@xercesc_3_2@@QEBA_NXZ` � export-reference identity mismatch (length 60 != original 5).
+- `?getMemoryAllocationBlockSize@DOMDocumentImpl@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (length 110 != original 8).
+- `?getMessage@XMLException@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getName@ReaderMgr@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@@Z` � export-reference identity mismatch (+0xe: export [] != original ['?getName@XMLReader@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@_N@Z']).
+- `?getName@SGXMLScanner@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x0: export [] != original ['?fgSGXMLScanner@XMLUni@xercesc_3_2@@2QB_WB']).
+- `?getName@XMLEntityDecl@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getNameSpace@XMLResourceIdentifier@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getNameToken@ReaderMgr@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@@Z` � export-reference identity mismatch (+0xe: export [] != original ['?getName@XMLReader@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@_N@Z']).
+- `?getNamespace@XSModelGroupDefinition@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 55 != original 25).
+- `?getNamespaceContext@XMLScanner@xercesc_3_2@@QEBAPEAV?$ValueVectorOf@PEAUPrefMapElem@xercesc_3_2@@@2@XZ` � export-reference identity mismatch (+0x7: export [] != original ['?getNamespaceMap@ElemStack@xercesc_3_2@@QEBAPEAV?$ValueVectorOf@PEAUPrefMapElem@xercesc_3_2@@@2@XZ']).
+- `?getNextChar@XMLReader@xercesc_3_2@@QEAA_NAEA_W@Z` � export-reference identity mismatch (+0x25: export [] != original ['?refreshCharBuffer@XMLReader@xercesc_3_2@@QEAA_NXZ']).
+- `?getNextCharIfNot@XMLReader@xercesc_3_2@@QEAA_N_WAEA_W@Z` � export-reference identity mismatch (+0x2d: export [] != original ['?refreshCharBuffer@XMLReader@xercesc_3_2@@QEAA_NXZ']).
+- `?getNextSibling@DOMTreeWalkerImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x5c: export [] != original ['?acceptNode@DOMTreeWalkerImpl@xercesc_3_2@@IEAAFPEAVDOMNode@2@@Z']).
+- `?getNodeImpl@DOMAttrImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMAttrImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMCDATASectionImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMCommentImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMCommentImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMDocumentImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMEntityImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMEntityImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMTextImpl@xercesc_3_2@@UEAAPEAVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeImpl@DOMTextImpl@xercesc_3_2@@UEBAPEBVDOMNodeImpl@2@XZ` � export-reference identity mismatch (length 81 != original 5).
+- `?getNodeIterators@DOMDocumentImpl@xercesc_3_2@@UEBAPEAV?$RefVectorOf@VDOMNodeIteratorImpl@xercesc_3_2@@@2@XZ` � export-reference identity mismatch (length 75 != original 8).
+- `?getNodeType@DOMAttrImpl@xercesc_3_2@@UEBA?AW4NodeType@DOMNode@2@XZ` � export-reference identity mismatch (length 81 != original 6).
+- `?getNodeType@DOMCDATASectionImpl@xercesc_3_2@@UEBA?AW4NodeType@DOMNode@2@XZ` � export-reference identity mismatch (length 26 != original 6).
+- `?getNodeValue@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 26 != original 10).
+- `?getOwnerDocument@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEAVDOMDocument@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?getOwnerDocument@DOMNodeImpl@xercesc_3_2@@QEBAPEAVDOMDocument@2@XZ']).
+- `?getOwnerDocument@DOMCommentImpl@xercesc_3_2@@UEBAPEAVDOMDocument@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?getOwnerDocument@DOMNodeImpl@xercesc_3_2@@QEBAPEAVDOMDocument@2@XZ']).
+- `?getOwnerDocument@DOMNotationImpl@xercesc_3_2@@UEBAPEAVDOMDocument@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?getOwnerDocument@DOMNodeImpl@xercesc_3_2@@QEBAPEAVDOMDocument@2@XZ']).
+- `?getOwnerDocument@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEAVDOMDocument@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?getOwnerDocument@DOMNodeImpl@xercesc_3_2@@QEBAPEAVDOMDocument@2@XZ']).
+- `?getOwnerDocument@DOMTextImpl@xercesc_3_2@@UEBAPEAVDOMDocument@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?getOwnerDocument@DOMNodeImpl@xercesc_3_2@@QEBAPEAVDOMDocument@2@XZ']).
+- `?getParameter@DOMConfigurationImpl@xercesc_3_2@@UEBAPEBXPEB_W@Z` � export-reference identity mismatch (+0x12: export [] != original ['?getFeatureFlag@DOMConfigurationImpl@xercesc_3_2@@IEBA?AW4DOMConfigurationFeature@12@PEB_W@Z']).
+- `?getParentNode@DOMTreeWalkerImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x32: export [] != original ['?acceptNode@DOMTreeWalkerImpl@xercesc_3_2@@IEAAFPEAVDOMNode@2@@Z']).
+- `?getPassword@XMLURL@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getPreviousSibling@DOMTreeWalkerImpl@xercesc_3_2@@IEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x5c: export [] != original ['?acceptNode@DOMTreeWalkerImpl@xercesc_3_2@@IEAAFPEAVDOMNode@2@@Z']).
+- `?getProcessed@SchemaInfo@xercesc_3_2@@QEBA_NXZ` � export-reference identity mismatch (length 50 != original 5).
+- `?getProhibitedSubstitutions@XSComplexTypeDefinition@xercesc_3_2@@QEBAFXZ` � export-reference identity mismatch (length 85 != original 5).
+- `?getProtoType@AbstractNumericFacetValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classAbstractNumericFacetValidator@AbstractNumericFacetValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@AbstractNumericValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classAbstractNumericValidator@AbstractNumericValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@AbstractStringValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classAbstractStringValidator@AbstractStringValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@AnySimpleTypeDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classAnySimpleTypeDatatypeValidator@AnySimpleTypeDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@AnyURIDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classAnyURIDatatypeValidator@AnyURIDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@Base64BinaryDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 103 != original 8).
+- `?getProtoType@BooleanDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classBooleanDatatypeValidator@BooleanDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@ComplexTypeInfo@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classComplexTypeInfo@ComplexTypeInfo@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@ContentSpecNode@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classContentSpecNode@ContentSpecNode@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DTDAttDef@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDTDAttDef@DTDAttDef@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DTDAttDefList@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDTDAttDefList@DTDAttDefList@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DTDElementDecl@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDTDElementDecl@DTDElementDecl@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DTDGrammar@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDTDGrammar@DTDGrammar@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDatatypeValidator@DatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DatatypeValidatorFactory@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDatatypeValidatorFactory@DatatypeValidatorFactory@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DateDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDateDatatypeValidator@DateDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DateTimeDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 153 != original 8).
+- `?getProtoType@DateTimeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDateTimeValidator@DateTimeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DayDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDayDatatypeValidator@DayDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DecimalDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDecimalDatatypeValidator@DecimalDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DoubleDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classDoubleDatatypeValidator@DoubleDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@DurationDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 131 != original 8).
+- `?getProtoType@ENTITYDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 151 != original 8).
+- `?getProtoType@FloatDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classFloatDatatypeValidator@FloatDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@Grammar@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classGrammar@Grammar@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@HexBinaryDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 131 != original 8).
+- `?getProtoType@IC_Field@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classIC_Field@IC_Field@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@IC_Key@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classIC_Key@IC_Key@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@IC_KeyRef@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classIC_KeyRef@IC_KeyRef@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@IC_Selector@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classIC_Selector@IC_Selector@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@IC_Unique@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classIC_Unique@IC_Unique@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@IDDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 131 != original 8).
+- `?getProtoType@IDREFDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classIDREFDatatypeValidator@IDREFDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@IdentityConstraint@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classIdentityConstraint@IdentityConstraint@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@KVStringPair@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classKVStringPair@KVStringPair@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@ListDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 151 != original 8).
+- `?getProtoType@MonthDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 151 != original 8).
+- `?getProtoType@MonthDayDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 131 != original 8).
+- `?getProtoType@NCNameDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 131 != original 8).
+- `?getProtoType@NOTATIONDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 131 != original 8).
+- `?getProtoType@NameDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 131 != original 8).
+- `?getProtoType@QName@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classQName@QName@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@QNameDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 127 != original 8).
+- `?getProtoType@SchemaAttDef@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classSchemaAttDef@SchemaAttDef@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@SchemaAttDefList@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classSchemaAttDefList@SchemaAttDefList@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@SchemaElementDecl@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classSchemaElementDecl@SchemaElementDecl@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@SchemaGrammar@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classSchemaGrammar@SchemaGrammar@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@StringDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 151 != original 8).
+- `?getProtoType@TimeDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classTimeDatatypeValidator@TimeDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@UnionDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classUnionDatatypeValidator@UnionDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLAbstractDoubleFloat@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLAbstractDoubleFloat@XMLAbstractDoubleFloat@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLAttDef@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLAttDef@XMLAttDef@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLAttDefList@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLAttDefList@XMLAttDefList@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLBigDecimal@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 55 != original 8).
+- `?getProtoType@XMLDTDDescription@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLDTDDescription@XMLDTDDescription@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLDTDDescriptionImpl@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLDTDDescriptionImpl@XMLDTDDescriptionImpl@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLDateTime@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLDateTime@XMLDateTime@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLDouble@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 62 != original 8).
+- `?getProtoType@XMLElementDecl@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLElementDecl@XMLElementDecl@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLEntityDecl@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLEntityDecl@XMLEntityDecl@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLFloat@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 62 != original 8).
+- `?getProtoType@XMLGrammarDescription@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLGrammarDescription@XMLGrammarDescription@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLNotationDecl@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLNotationDecl@XMLNotationDecl@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLNumber@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLNumber@XMLNumber@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLSchemaDescription@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLSchemaDescription@XMLSchemaDescription@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLSchemaDescriptionImpl@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLSchemaDescriptionImpl@XMLSchemaDescriptionImpl@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLStringPool@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLStringPool@XMLStringPool@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XMLUri@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXMLUri@XMLUri@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XSAnnotation@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXSAnnotation@XSAnnotation@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XercesAttGroupInfo@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXercesAttGroupInfo@XercesAttGroupInfo@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XercesGroupInfo@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXercesGroupInfo@XercesGroupInfo@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XercesNodeTest@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXercesNodeTest@XercesNodeTest@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@XercesXPath@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classXercesXPath@XercesXPath@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getProtoType@YearDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (length 151 != original 8).
+- `?getProtoType@YearMonthDatatypeValidator@xercesc_3_2@@UEBAPEAVXProtoType@2@XZ` � export-reference identity mismatch (+0x0: export [] != original ['?classYearMonthDatatypeValidator@YearMonthDatatypeValidator@xercesc_3_2@@2VXProtoType@2@A']).
+- `?getPublicId@DOMLSInputImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getPublicId@ReaderMgr@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x23: export [] != original ['?getLastExtEntity@ReaderMgr@xercesc_3_2@@AEBAPEBVXMLReader@2@AEAPEBVXMLEntityDecl@2@@Z']).
+- `?getPublicId@XMLNotationDecl@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getPublicId@XSDLocator@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getQName@XMLAttr@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getRawName@QName@xercesc_3_2@@QEAAPEA_WXZ', '?getRawName@QName@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getQName@XMLReader@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@PEAH@Z` � export-reference identity mismatch (+0x18: export [] != original ['?getNCName@XMLReader@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@@Z']).
+- `?getRanges@DOMDocumentImpl@xercesc_3_2@@UEBAPEAV?$RefVectorOf@VDOMRangeImpl@xercesc_3_2@@@2@XZ` � export-reference identity mismatch (length 75 != original 8).
+- `?getRawData@XMLAbstractDoubleFloat@xercesc_3_2@@UEBAPEA_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getRawData@XMLBigDecimal@xercesc_3_2@@UEBAPEA_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getResourceIdentifierType@XMLResourceIdentifier@xercesc_3_2@@QEBA?AW4ResourceIdentifierType@12@XZ` � export-reference identity mismatch (length 25 != original 3).
+- `?getRoot@DOMTreeWalkerImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getSawFatal@XSDDOMParser@xercesc_3_2@@QEBA_NXZ` � export-reference identity mismatch (length 41 != original 8).
+- `?getScanner@XMLValidator@xercesc_3_2@@IEAAPEAVXMLScanner@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getScanner@XMLValidator@xercesc_3_2@@IEBAPEBVXMLScanner@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getSchemaDefault@PSVIItem@xercesc_3_2@@QEAAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getSchemaLocation@DOMConfigurationImpl@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getSign@XMLBigInteger@xercesc_3_2@@QEBAHXZ` � export-reference identity mismatch (length 25 != original 3).
+- `?getSize@BinMemOutputStream@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getSpaces@XMLReader@xercesc_3_2@@QEAA_NAEAVXMLBuffer@2@@Z` � export-reference identity mismatch (+0x68: export [] != original ['?handleEOL@XMLReader@xercesc_3_2@@AEAAXAEA_W_N@Z']).
+- `?getSrcOffset@DOMLSParserImpl@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (+0x11: export [] != original ['?getSrcOffset@XMLReader@xercesc_3_2@@QEBA_KXZ']).
+- `?getSrcOffset@ReaderMgr@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (+0x7: export [] != original ['?getSrcOffset@XMLReader@xercesc_3_2@@QEBA_KXZ']).
+- `?getSrcOffset@SAX2XMLReaderImpl@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (+0x11: export [] != original ['?getSrcOffset@XMLReader@xercesc_3_2@@QEBA_KXZ']).
+- `?getSrcOffset@SAXParser@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (+0x11: export [] != original ['?getSrcOffset@XMLReader@xercesc_3_2@@QEBA_KXZ']).
+- `?getSrcOffset@XMLScanner@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (+0xa: export [] != original ['?getSrcOffset@XMLReader@xercesc_3_2@@QEBA_KXZ']).
+- `?getSrcOffset@XercesDOMParser@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (+0xe: export [] != original ['?getSrcOffset@XMLReader@xercesc_3_2@@QEBA_KXZ']).
+- `?getString@StringToken@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getSystemId@InputSource@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getSystemId@ReaderMgr@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x23: export [] != original ['?getLastExtEntity@ReaderMgr@xercesc_3_2@@AEBAPEBVXMLReader@2@AEAPEBVXMLEntityDecl@2@@Z']).
+- `?getSystemId@Wrapper4InputSource@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 25 != original 11).
+- `?getTargetNSURIString@SchemaInfo@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getTargetNamespace@DTDGrammar@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 218 != original 8).
+- `?getTextContent@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMElementImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMEntityImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMNotationImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getTextContent@DOMTextImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (+0x4: export [] != original ['?getTextContent@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WXZ']).
+- `?getThrowEOE@ReaderMgr@xercesc_3_2@@QEBA_NXZ` � export-reference identity mismatch (length 52 != original 5).
+- `?getToken@RangeOp@xercesc_3_2@@UEBAPEBVToken@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getTranscoder@XMLFormatter@xercesc_3_2@@QEAAPEAVXMLTranscoder@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getTranscoder@XMLFormatter@xercesc_3_2@@QEBAPEBVXMLTranscoder@2@XZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getType@DOMErrorImpl@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getType@IC_KeyRef@xercesc_3_2@@UEBAFXZ` � export-reference identity mismatch (length 81 != original 6).
+- `?getType@NumberFormatException@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 62 != original 8).
+- `?getType@ParseException@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 79 != original 8).
+- `?getType@SchemaDateTimeException@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 83 != original 8).
+- `?getType@UTFDataFormatException@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 255 != original 8).
+- `?getType@XMLPlatformUtilsException@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 34 != original 8).
+- `?getType@XPathException@xercesc_3_2@@UEBAPEB_WXZ` � export-reference identity mismatch (length 118 != original 8).
+- `?getType@XercesNodeTest@xercesc_3_2@@QEBAFXZ` � export-reference identity mismatch (length 41 != original 5).
+- `?getURIStringPool@XMLScanner@xercesc_3_2@@QEAAPEAVXMLStringPool@2@XZ` � export-reference identity mismatch (length 75 != original 8).
+- `?getURIStringPool@XMLScanner@xercesc_3_2@@QEBAPEBVXMLStringPool@2@XZ` � export-reference identity mismatch (length 75 != original 8).
+- `?getURLText@XMLURL@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (+0x10: export [] != original ['?buildFullText@XMLURL@xercesc_3_2@@AEAAXXZ']).
+- `?getUriText@XMLUri@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (+0x10: export [] != original ['?buildFullText@XMLUri@xercesc_3_2@@AEAAXXZ']).
+- `?getUtf16Offset@DOMLocatorImpl@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getValidated@DTDGrammar@xercesc_3_2@@UEBA_NXZ` � export-reference identity mismatch (length 52 != original 5).
+- `?getValidationContext@SchemaInfo@xercesc_3_2@@QEBAPEAVValidationContext@2@XZ` � export-reference identity mismatch (length 220 != original 8).
+- `?getValue@KVStringPair@xercesc_3_2@@QEAAPEA_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getValue@KVStringPair@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getValue@XMLAbstractDoubleFloat@xercesc_3_2@@QEBANXZ` � export-reference identity mismatch (length 59 != original 6).
+- `?getValue@XMLAttDef@xercesc_3_2@@QEBAPEB_WXZ` � export-reference identity mismatch (length 35 != original 5).
+- `?getXmlnsString@DOMNodeImpl@xercesc_3_2@@SAPEB_WXZ` � export-reference identity mismatch (+0x0: export [] != original ['?fgXMLNSString@XMLUni@xercesc_3_2@@2QB_WB']).
+- `?handlePartialElementPSVI@PSVIHandler@xercesc_3_2@@UEAAXQEB_W0PEAVPSVIElement@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?hasChildNodes@DOMEntityImpl@xercesc_3_2@@UEBA_NXZ` � export-reference identity mismatch (+0x9: export [] != original ['?cloneEntityRefTree@DOMEntityImpl@xercesc_3_2@@IEBAXXZ']).
+- `?hasMoreTokens@XMLStringTokenizer@xercesc_3_2@@QEAA_NXZ` � export-reference identity mismatch (+0x4: export [] != original ['?countTokens@XMLStringTokenizer@xercesc_3_2@@QEAAIXZ']).
+- `?ignorableWhitespace@DefaultHandler@xercesc_3_2@@UEAAXQEB_W_K@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?ignorableWhitespace@HandlerBase@xercesc_3_2@@UEAAXQEB_W_K@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?ignorableWhitespace@XSDDOMParser@xercesc_3_2@@UEAAXQEB_W_K_N@Z` � export-reference identity mismatch (+0x1c: export [] != original ['?append@XMLBuffer@xercesc_3_2@@QEAAXQEB_W_K@Z']).
+- `?inheritAdditionalFacet@AbstractNumericFacetValidator@xercesc_3_2@@MEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?inheritAdditionalFacet@AbstractStringValidator@xercesc_3_2@@MEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?inheritFacet@ListDatatypeValidator@xercesc_3_2@@MEAAXXZ` � export-reference identity mismatch (+0x8: export [] != original ['?inheritFacet@AbstractStringValidator@xercesc_3_2@@MEAAXXZ']).
+- `?init@AbstractNumericFacetValidator@xercesc_3_2@@IEAAXQEAV?$RefArrayVectorOf@_W@2@QEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x23: export [] != original ['?assignFacet@AbstractNumericFacetValidator@xercesc_3_2@@AEAAXQEAVMemoryManager@2@@Z']).
+- `?init@AbstractStringValidator@xercesc_3_2@@IEAAXQEAV?$RefArrayVectorOf@_W@2@QEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x63: export [] != original ['?assignFacet@AbstractStringValidator@xercesc_3_2@@AEAAXQEAVMemoryManager@2@@Z']).
+- `?init@XPathScanner@xercesc_3_2@@AEAAXXZ` � export-reference identity mismatch (+0x1e: export [] != original ['?fgSYMBOL_OR@XPathSymbols@xercesc_3_2@@2QB_WB']).
+- `?initializeGeneralAttributeCheck@XMLInitializer@xercesc_3_2@@CAXXZ` � export-reference identity mismatch (+0x0: export [] != original ['?initialize@GeneralAttributeCheck@xercesc_3_2@@CAXXZ']).
+- `?initializeRegularExpression@XMLInitializer@xercesc_3_2@@CAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['?staticInitialize@RegularExpression@xercesc_3_2@@SAXPEAVMemoryManager@2@@Z']).
+- `?insertBefore@DOMAttrImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z` � export-reference identity mismatch (+0x4: export [] != original ['?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z']).
+- `?insertBefore@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z` � export-reference identity mismatch (+0x4: export [] != original ['?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z']).
+- `?insertBefore@DOMDocumentTypeImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z` � export-reference identity mismatch (+0x4: export [] != original ['?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z']).
+- `?insertBefore@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z` � export-reference identity mismatch (+0x4: export [] != original ['?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z']).
+- `?insertBefore@DOMEntityImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z` � export-reference identity mismatch (+0x18: export [] != original ['?cloneEntityRefTree@DOMEntityImpl@xercesc_3_2@@IEBAXXZ']).
+- `?insertBefore@DOMEntityReferenceImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z` � export-reference identity mismatch (+0x4: export [] != original ['?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z']).
+- `?insertData@DOMCDATASectionImpl@xercesc_3_2@@UEAAX_KPEB_W@Z` � export-reference identity mismatch (+0x10: export [] != original ['?insertData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_KPEB_W@Z']).
+- `?insertData@DOMCommentImpl@xercesc_3_2@@UEAAX_KPEB_W@Z` � export-reference identity mismatch (+0x10: export [] != original ['?insertData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_KPEB_W@Z']).
+- `?insertData@DOMTextImpl@xercesc_3_2@@UEAAX_KPEB_W@Z` � export-reference identity mismatch (+0x10: export [] != original ['?insertData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_KPEB_W@Z']).
+- `?installAdvDocHandler@SAX2XMLFilterImpl@xercesc_3_2@@UEAAXQEAVXMLDocumentHandler@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?intValue@XMLBigInteger@xercesc_3_2@@QEBAHXZ` � export-reference identity mismatch (+0x16: export [] != original ['?textToBin@XMLString@xercesc_3_2@@SA_NQEB_WAEAIQEAVMemoryManager@2@@Z']).
+- `?intValue@XMLInteger@xercesc_3_2@@QEBAHXZ` � export-reference identity mismatch (length 25 != original 3).
+- `?internalEntityDecl@DefaultHandler@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?isData@Base64@xercesc_3_2@@CA_NAEBE@Z` � export-reference identity mismatch (+0x3: export [] != original ['?base64Inverse@Base64@xercesc_3_2@@0QBEB']).
+- `?isDefaultNamespace@DOMAttrImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMCDATASectionImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMCommentImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMDocumentFragmentImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMDocumentImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMDocumentTypeImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMElementImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMEntityImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMEntityReferenceImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMNotationImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMProcessingInstructionImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDefaultNamespace@DOMTextImpl@xercesc_3_2@@UEBA_NPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isDefaultNamespace@DOMNodeImpl@xercesc_3_2@@QEBA_NPEB_W@Z']).
+- `?isDisallowedSubstitution@XSElementDeclaration@xercesc_3_2@@QEAA_NW4DERIVATION_TYPE@XSConstants@2@@Z` � export-reference identity mismatch (length 28 != original 10).
+- `?isEOLChar@RegxUtil@xercesc_3_2@@SA_N_W@Z` � export-reference identity mismatch (length 52 != original 32).
+- `?isEmpty@DTDAttDefList@xercesc_3_2@@UEBA_NXZ` � export-reference identity mismatch (length 206 != original 13).
+- `?isEmpty@SchemaAttDefList@xercesc_3_2@@UEBA_NXZ` � export-reference identity mismatch (length 280 != original 13).
+- `?isEqualNode@DOMAttrImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isEqualNode@DOMParentNode@xercesc_3_2@@QEBA_NPEBVDOMNode@2@@Z']).
+- `?isEqualNode@DOMCDATASectionImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (length 25 != original 9).
+- `?isEqualNode@DOMCommentImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (length 25 != original 9).
+- `?isEqualNode@DOMDocumentFragmentImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isEqualNode@DOMParentNode@xercesc_3_2@@QEBA_NPEBVDOMNode@2@@Z']).
+- `?isEqualNode@DOMDocumentImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isEqualNode@DOMParentNode@xercesc_3_2@@QEBA_NPEBVDOMNode@2@@Z']).
+- `?isEqualNode@DOMEntityImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x10: export [] != original ['?cloneEntityRefTree@DOMEntityImpl@xercesc_3_2@@IEBAXXZ']).
+- `?isEqualNode@DOMNotationImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?isEqualNode@DOMNodeImpl@xercesc_3_2@@QEBA_NPEBVDOMNode@2@@Z']).
+- `?isEqualNode@DOMProcessingInstructionImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (length 25 != original 9).
+- `?isEqualNode@DOMTextImpl@xercesc_3_2@@UEBA_NPEBVDOMNode@2@@Z` � export-reference identity mismatch (length 25 != original 9).
+- `?isFixedFacet@XSSimpleTypeDefinition@xercesc_3_2@@QEAA_NW4FACET@12@@Z` � export-reference identity mismatch (length 62 != original 7).
+- `?isNELRecognized@XMLChar1_0@xercesc_3_2@@SA_NXZ` � export-reference identity mismatch (length 384 != original 8).
+- `?isNELRecognized@XMLPlatformUtils@xercesc_3_2@@SA_NXZ` � export-reference identity mismatch (length 384 != original 8).
+- `?isNormalized@XMLDateTime@xercesc_3_2@@AEBA_NXZ` � export-reference identity mismatch (length 187 != original 8).
+- `?isReadingExternalEntity@DTDScanner@xercesc_3_2@@AEAA_NXZ` � export-reference identity mismatch (length 65 != original 23).
+- `?isSet@RegxParser@xercesc_3_2@@IEAA_NH@Z` � export-reference identity mismatch (length 131 != original 11).
+- `?isSpecialStartTagChar@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z` � export-reference identity mismatch (length 96 != original 28).
+- `?isSpecialStartTagChar@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z` � export-reference identity mismatch (length 96 != original 28).
+- `?isWordChar@RegxUtil@xercesc_3_2@@SA_N_W@Z` � export-reference identity mismatch (length 99 != original 45).
+- `?isXMLLetter@XMLChar1_0@xercesc_3_2@@SA_N_W0@Z` � export-reference identity mismatch (length 416 != original 39).
+- `?isXMLLetter@XMLChar1_1@xercesc_3_2@@SA_N_W0@Z` � export-reference identity mismatch (length 416 != original 39).
+- `?item@DOMDeepNodeListImpl@xercesc_3_2@@UEBAPEAVDOMNode@2@_K@Z` � export-reference identity mismatch (+0x0: export [] != original ['?cacheItem@DOMDeepNodeListImpl@xercesc_3_2@@QEAAPEAVDOMNode@2@_K@Z']).
+- `?loadMsg@InMemMsgLoader@xercesc_3_2@@UEAA_NIQEA_W_KQEB_W222QEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x5c: export [] != original ['?replaceTokens@XMLString@xercesc_3_2@@SA_KQEA_W_KQEB_W222QEAVMemoryManager@2@@Z']).
+- `?loadMsgSet@XMLPlatformUtils@xercesc_3_2@@SAPEAVXMLMsgLoader@2@QEB_W@Z` � export-reference identity mismatch (+0x0: export [] != original ['?loadAMsgSet@XMLPlatformUtils@xercesc_3_2@@CAPEAVXMLMsgLoader@2@QEB_W@Z']).
+- `?loadNumber@XMLNumber@xercesc_3_2@@SAPEAV12@W4NumberType@12@AEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 159 != original 85).
+- `?lookingAtChar@ReaderMgr@xercesc_3_2@@QEAA_N_W@Z` � export-reference identity mismatch (+0x9: export [] != original ['?peekNextChar@ReaderMgr@xercesc_3_2@@QEAA_WXZ']).
+- `?lookupNamespaceURI@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMElementImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMEntityImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMNotationImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (length 33 != original 9).
+- `?lookupNamespaceURI@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupNamespaceURI@DOMTextImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupNamespaceURI@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMAttrImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMCommentImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMDocumentFragmentImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMDocumentImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMDocumentTypeImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMElementImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMEntityImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMEntityReferenceImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMNotationImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMProcessingInstructionImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lookupPrefix@DOMTextImpl@xercesc_3_2@@UEBAPEB_WPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?lookupPrefix@DOMNodeImpl@xercesc_3_2@@QEBAPEB_WPEB_W@Z']).
+- `?lowerCase@XMLString@xercesc_3_2@@SAXQEA_W@Z` � export-reference identity mismatch (length 78 != original 17).
+- `?makeRelativeTo@XMLURL@xercesc_3_2@@QEAAXAEBV12@@Z` � export-reference identity mismatch (+0x18: export [] != original ['?conglomerateWithBase@XMLURL@xercesc_3_2@@AEAA_NAEBV12@_N@Z']).
+- `?makeStream@URLInputSource@xercesc_3_2@@UEBAPEAVBinInputStream@2@XZ` � export-reference identity mismatch (+0x4: export [] != original ['?makeNewStream@XMLURL@xercesc_3_2@@QEBAPEAVBinInputStream@2@XZ']).
+- `?match@CharToken@xercesc_3_2@@QEAA_NH@Z` � export-reference identity mismatch (length 41 != original 7).
+- `?matched@XPathMatcher@xercesc_3_2@@MEAAXQEB_WQEAVDatatypeValidator@2@_N@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?matches@RegularExpression@xercesc_3_2@@QEBA_NQEB_WQEAVMatch@2@QEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x43: export [] != original ['?matches@RegularExpression@xercesc_3_2@@QEBA_NQEB_W_K1QEAVMatch@2@QEAVMemoryManager@2@@Z']).
+- `?matches@RegularExpression@xercesc_3_2@@QEBA_NQEB_WQEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x38: export [] != original ['?matches@RegularExpression@xercesc_3_2@@QEBA_NQEB_W_K1QEAVMatch@2@QEAVMemoryManager@2@@Z']).
+- `?matches@RegularExpression@xercesc_3_2@@QEBA_NQEB_W_K1QEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x17: export [] != original ['?matches@RegularExpression@xercesc_3_2@@QEBA_NQEB_W_K1QEAVMatch@2@QEAVMemoryManager@2@@Z']).
+- `?matches@XPathMatcher@xercesc_3_2@@IEAA_NPEBVXercesNodeTest@2@PEBVQName@2@@Z` � export-reference identity mismatch (+0x14: export [] != original ['??8QName@xercesc_3_2@@QEBA_NAEBV01@@Z']).
+- `?nextNode@DOMTreeWalkerImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@XZ` � export-reference identity mismatch (+0x6f: export [] != original ['?acceptNode@DOMTreeWalkerImpl@xercesc_3_2@@IEAAFPEAVDOMNode@2@@Z']).
+- `?normalize@DOMAttrImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x4: export [] != original ['?normalize@DOMParentNode@xercesc_3_2@@QEAAXXZ']).
+- `?normalize@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x4: export [] != original ['?normalize@DOMParentNode@xercesc_3_2@@QEAAXXZ']).
+- `?normalize@DOMDocumentImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x4: export [] != original ['?normalize@DOMParentNode@xercesc_3_2@@QEAAXXZ']).
+- `?normalize@DOMDocumentTypeImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x4: export [] != original ['?normalize@DOMParentNode@xercesc_3_2@@QEAAXXZ']).
+- `?normalize@DOMElementImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x4: export [] != original ['?normalize@DOMParentNode@xercesc_3_2@@QEAAXXZ']).
+- `?normalize@DOMEntityImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x9: export [] != original ['?cloneEntityRefTree@DOMEntityImpl@xercesc_3_2@@IEBAXXZ']).
+- `?normalize@DOMEntityReferenceImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x4: export [] != original ['?normalize@DOMParentNode@xercesc_3_2@@QEAAXXZ']).
+- `?normalize@DOMNodeImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?normalizeContent@AbstractStringValidator@xercesc_3_2@@MEBAXQEA_WQEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?notationDecl@DefaultHandler@xercesc_3_2@@UEAAXQEB_W00@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?notationDecl@HandlerBase@xercesc_3_2@@UEAAXQEB_W00@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?notationDecl@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVXMLNotationDecl@2@_N@Z` � export-reference identity mismatch (length 75 != original 37).
+- `?parse@DateDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseDate@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parse@DateTimeDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseDateTime@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parse@DayDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseDay@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parse@DurationDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseDuration@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parse@MonthDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseMonth@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parse@MonthDayDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseMonthDay@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parse@TimeDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseTime@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parse@YearDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseYear@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parse@YearMonthDatatypeValidator@xercesc_3_2@@MEAAXQEAVXMLDateTime@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?parseYearMonth@XMLDateTime@xercesc_3_2@@QEAAXXZ']).
+- `?parseReset@AbstractDOMParser@xercesc_3_2@@QEAAXAEAVXMLPScanToken@2@@Z` � export-reference identity mismatch (+0xd: export [] != original ['?scanReset@XMLScanner@xercesc_3_2@@QEAAXAEAVXMLPScanToken@2@@Z']).
+- `?parseReset@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEAVXMLPScanToken@2@@Z` � export-reference identity mismatch (+0x7: export [] != original ['?scanReset@XMLScanner@xercesc_3_2@@QEAAXAEAVXMLPScanToken@2@@Z']).
+- `?parseReset@SAXParser@xercesc_3_2@@QEAAXAEAVXMLPScanToken@2@@Z` � export-reference identity mismatch (+0x7: export [] != original ['?scanReset@XMLScanner@xercesc_3_2@@QEAAXAEAVXMLPScanToken@2@@Z']).
+- `?peekNextChar@XMLReader@xercesc_3_2@@QEAA_NAEA_W@Z` � export-reference identity mismatch (+0x1c: export [] != original ['?refreshCharBuffer@XMLReader@xercesc_3_2@@QEAA_NXZ']).
+- `?postParseValidation@DTDValidator@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?postParseValidation@SchemaValidator@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?processCaret@RegxParser@xercesc_3_2@@MEAAPEAVToken@2@XZ` � export-reference identity mismatch (+0x9: export [] != original ['?processNext@RegxParser@xercesc_3_2@@IEAAXXZ']).
+- `?processDollar@RegxParser@xercesc_3_2@@MEAAPEAVToken@2@XZ` � export-reference identity mismatch (+0x9: export [] != original ['?processNext@RegxParser@xercesc_3_2@@IEAAXXZ']).
+- `?processNode@DOMLSSerializerImpl@xercesc_3_2@@IEAAXQEBVDOMNode@2@@Z` � export-reference identity mismatch (length 41 != original 8).
+- `?processingInstruction@DefaultHandler@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?processingInstruction@HandlerBase@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?pushReader@ReaderMgr@xercesc_3_2@@QEAA_NQEAVXMLReader@2@QEAVXMLEntityDecl@2@@Z` � export-reference identity mismatch (+0x3: export [] != original ['?pushReaderAdoptEntity@ReaderMgr@xercesc_3_2@@QEAA_NQEAVXMLReader@2@QEAVXMLEntityDecl@2@_N@Z']).
+- `?read@XSerializeEngine@xercesc_3_2@@QEAAXQEA_W_K@Z` � export-reference identity mismatch (+0x3: export [] != original ['?read@XSerializeEngine@xercesc_3_2@@QEAAXQEAE_K@Z']).
+- `?readString@XSerializeEngine@xercesc_3_2@@QEAAXAEAPEAE@Z` � export-reference identity mismatch (+0x13: export [] != original ['?readString@XSerializeEngine@xercesc_3_2@@QEAAXAEAPEAEAEA_K1_N@Z']).
+- `?readString@XSerializeEngine@xercesc_3_2@@QEAAXAEAPEAEAEA_K@Z` � export-reference identity mismatch (+0xe: export [] != original ['?readString@XSerializeEngine@xercesc_3_2@@QEAAXAEAPEAEAEA_K1_N@Z']).
+- `?release@DOMTreeWalkerImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?releaseBuffer@DOMCharacterDataImpl@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['?releaseBuffer@DOMDocumentImpl@xercesc_3_2@@QEAAXPEAVDOMBuffer@2@@Z']).
+- `?removeChar@XMLString@xercesc_3_2@@SAXQEB_WAEB_WAEAVXMLBuffer@2@@Z` � export-reference identity mismatch (+0x4c: export [] != original ['?ensureCapacity@XMLBuffer@xercesc_3_2@@AEAAX_K@Z']).
+- `?removeChild@DOMAttrImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?removeChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z']).
+- `?removeChild@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?removeChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z']).
+- `?removeChild@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x14: export [] != original ['?removeChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z']).
+- `?removeChild@DOMDocumentTypeImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?removeChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z']).
+- `?removeChild@DOMElementImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?removeChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z']).
+- `?removeChild@DOMEntityImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x10: export [] != original ['?cloneEntityRefTree@DOMEntityImpl@xercesc_3_2@@IEBAXXZ']).
+- `?removeChild@DOMEntityReferenceImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@@Z` � export-reference identity mismatch (+0x4: export [] != original ['?removeChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z']).
+- `?replace@RegularExpression@xercesc_3_2@@QEBAPEA_WQEB_W0QEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x38: export [] != original ['?replace@RegularExpression@xercesc_3_2@@QEBAPEA_WQEB_W0_K1QEAVMemoryManager@2@@Z']).
+- `?replaceChild@DOMDocumentImpl@xercesc_3_2@@UEAAPEAVDOMNode@2@PEAV32@0@Z` � export-reference identity mismatch (+0xa1: export [] != original ['?removeChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@@Z']).
+- `?replaceChild@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?insertBefore@DOMParentNode@xercesc_3_2@@QEAAPEAVDOMNode@2@PEAV32@0@Z']).
+- `?replaceData@DOMCDATASectionImpl@xercesc_3_2@@UEAAX_K0PEB_W@Z` � export-reference identity mismatch (+0x19: export [] != original ['?replaceData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1PEB_W@Z']).
+- `?replaceData@DOMCommentImpl@xercesc_3_2@@UEAAX_K0PEB_W@Z` � export-reference identity mismatch (+0x19: export [] != original ['?replaceData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1PEB_W@Z']).
+- `?replaceData@DOMTextImpl@xercesc_3_2@@UEAAX_K0PEB_W@Z` � export-reference identity mismatch (+0x19: export [] != original ['?replaceData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@_K1PEB_W@Z']).
+- `?reportNilError@ValueStore@xercesc_3_2@@QEAAXQEAVIdentityConstraint@2@@Z` � export-reference identity mismatch (+0x47: export [] != original ['?emitError@XMLValidator@xercesc_3_2@@QEAAXW4Codes@XMLValid@2@QEB_W111@Z']).
+- `?reportSchemaError@TraverseSchema@xercesc_3_2@@AEAAXQEBVXSDLocator@2@QEB_WH1111@Z` � export-reference identity mismatch (+0x54: export [] != original ['?emitError@XSDErrorReporter@xercesc_3_2@@QEAAXIQEB_WQEBVLocator@2@0000QEAVMemoryManager@2@@Z']).
+- `?reportSchemaError@TraverseSchema@xercesc_3_2@@AEAAXQEBVXSDLocator@2@QEB_WH@Z` � export-reference identity mismatch (+0xf: export [] != original ['?emitError@XSDErrorReporter@xercesc_3_2@@QEAAXIQEB_WQEBVLocator@2@@Z']).
+- `?reset@DTDAttDef@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?reset@DTDValidator@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?reset@NamespaceScope@xercesc_3_2@@QEAAXI@Z` � export-reference identity mismatch (+0x31: export [] != original ['?increaseDepth@NamespaceScope@xercesc_3_2@@QEAAIXZ']).
+- `?reset@SchemaAttDef@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetCachedGrammar@XMLScanner@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetDocType@DefaultHandler@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetDocType@HandlerBase@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetDocument@AbstractDOMParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x0: export [] != original ['?reset@AbstractDOMParser@xercesc_3_2@@QEAAXXZ']).
+- `?resetDocument@DefaultHandler@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetDocument@HandlerBase@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetDocumentPool@DOMLSParserImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (+0x7: export [] != original ['?resetPool@AbstractDOMParser@xercesc_3_2@@IEAAXXZ']).
+- `?resetDocumentPool@XercesDOMParser@xercesc_3_2@@QEAAXXZ` � export-reference identity mismatch (+0x0: export [] != original ['?resetPool@AbstractDOMParser@xercesc_3_2@@IEAAXXZ']).
+- `?resetEntities@DOMLSParserImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetEntities@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetEntities@SAXParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetEntities@XercesDOMParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetErrors@DOMLSParserImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetErrors@DefaultHandler@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetErrors@HandlerBase@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?resetErrors@XercesDOMParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?restoreSchemaInfo@TraverseSchema@xercesc_3_2@@AEAAXQEAVSchemaInfo@2@W4ListType@32@I@Z` � export-reference identity mismatch (+0x4e: export [] != original ['?getGrammar@GrammarResolver@xercesc_3_2@@QEAAPEAVGrammar@2@QEB_W@Z']).
+- `?scanEq@DTDScanner@xercesc_3_2@@AEAA_NXZ` � export-reference identity mismatch (+0xd: export [] != original ['?skipPastSpaces@ReaderMgr@xercesc_3_2@@QEAAXXZ']).
+- `?serialize@AbstractNumericValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (+0x0: export [] != original ['?serialize@AbstractNumericFacetValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z']).
+- `?serialize@AnySimpleTypeDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@AnyURIDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@Base64BinaryDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@BooleanDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@DatatypeValidatorFactory@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (+0xd: export [] != original ['?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefHashTableOf@VDatatypeValidator@xercesc_3_2@@UStringHasher@2@@2@AEAVXSerializeEngine@2@@Z']).
+- `?serialize@DateDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?serialize@DateTimeDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?serialize@DayDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?serialize@DurationDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?serialize@Grammar@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?serialize@HexBinaryDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@IC_Key@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (+0x0: export [] != original ['?serialize@IdentityConstraint@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z']).
+- `?serialize@IC_Unique@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (+0x0: export [] != original ['?serialize@IdentityConstraint@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z']).
+- `?serialize@ListDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@MonthDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?serialize@MonthDayDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?serialize@NOTATIONDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@QNameDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@StringDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 259 != original 5).
+- `?serialize@TimeDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?serialize@XMLAttDefList@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?serialize@XMLDouble@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (+0x0: export [] != original ['?serialize@XMLAbstractDoubleFloat@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z']).
+- `?serialize@XMLFloat@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (+0x0: export [] != original ['?serialize@XMLAbstractDoubleFloat@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z']).
+- `?serialize@XMLGrammarDescription@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?serialize@XMLNumber@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?serialize@XSerializable@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?serialize@XercesLocationPath@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (+0xd: export [] != original ['?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VContentSpecNode@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z', '?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VIC_Field@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z', '?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VSchemaAttDef@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z', '?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VSchemaElementDecl@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z', '?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VXMLNumber@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z', '?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VXercesLocationPath@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z', '?storeObject@XTemplateSerializer@xercesc_3_2@@SAXQEAV?$RefVectorOf@VXercesStep@xercesc_3_2@@@2@AEAVXSerializeEngine@2@@Z']).
+- `?serialize@XercesNodeTest@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (+0x20: export [] != original ['??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@F@Z', '??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@_W@Z']).
+- `?serialize@YearDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?serialize@YearMonthDatatypeValidator@xercesc_3_2@@UEAAXAEAVXSerializeEngine@2@@Z` � export-reference identity mismatch (length 151 != original 5).
+- `?set@XMLBuffer@xercesc_3_2@@QEAAXQEB_W_K@Z` � export-reference identity mismatch (+0x7: export [] != original ['?append@XMLBuffer@xercesc_3_2@@QEAAXQEB_W_K@Z']).
+- `?setAdoptSecond@ContentSpecNode@xercesc_3_2@@QEAAX_N@Z` � export-reference identity mismatch (length 43 != original 4).
+- `?setAttWithTypeId@ComplexTypeInfo@xercesc_3_2@@QEAAX_N@Z` � export-reference identity mismatch (length 153 != original 4).
+- `?setBaseURI@DOMEntityImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x5d: export [] != original ['?fixURI@XMLString@xercesc_3_2@@SAXQEB_WQEA_W@Z']).
+- `?setBaseURI@DOMNotationImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x69: export [] != original ['?fixURI@XMLString@xercesc_3_2@@SAXQEB_WQEA_W@Z']).
+- `?setBaseURI@Wrapper4InputSource@xercesc_3_2@@UEAAXQEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setByteStream@Wrapper4InputSource@xercesc_3_2@@UEAAXPEAVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setContentHandler@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVContentHandler@2@@Z` � export-reference identity mismatch (length 195 != original 63).
+- `?setContentModel@SchemaElementDecl@xercesc_3_2@@UEAAXQEAVXMLContentModel@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setContentSpec@SchemaElementDecl@xercesc_3_2@@UEAAXPEAVContentSpecNode@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setCreateEntityReferenceNodes@AbstractDOMParser@xercesc_3_2@@QEAAX_N@Z` � export-reference identity mismatch (length 75 != original 4).
+- `?setCreateReason@XMLElementDecl@xercesc_3_2@@QEAAXW4CreateReasons@12@@Z` � export-reference identity mismatch (length 49 != original 4).
+- `?setData@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W@Z` � export-reference identity mismatch (+0x0: export [] != original ['?setNodeValue@DOMCharacterDataImpl@xercesc_3_2@@QEAAXPEBVDOMNode@2@PEB_W@Z']).
+- `?setDeclarationHandler@SAX2XMLFilterImpl@xercesc_3_2@@UEAAXQEAVDeclHandler@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setDocumentHandler@SAXParser@xercesc_3_2@@UEAAXQEAVDocumentHandler@2@@Z` � export-reference identity mismatch (length 195 != original 63).
+- `?setDocumentLocator@DefaultHandler@xercesc_3_2@@UEAAXQEBVLocator@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setDocumentLocator@HandlerBase@xercesc_3_2@@UEAAXQEBVLocator@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setDocumentURI@DOMDocumentImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4e: export [] != original ['?fixURI@XMLString@xercesc_3_2@@SAXQEB_WQEA_W@Z']).
+- `?setElemStack@ValidationContext@xercesc_3_2@@UEAAXPEAVElemStack@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setEnclosingCT@SchemaAttDef@xercesc_3_2@@QEAAXPEAVComplexTypeInfo@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setErrorHandler@XercesDOMParser@xercesc_3_2@@QEAAXQEAVErrorHandler@2@@Z` � export-reference identity mismatch (length 226 != original 66).
+- `?setErrorReporter@SchemaValidator@xercesc_3_2@@QEAAXQEAVXMLErrorReporter@2@@Z` � export-reference identity mismatch (length 49 != original 12).
+- `?setErrorReporter@XMLScanner@xercesc_3_2@@QEAAXQEAVXMLErrorReporter@2@@Z` � export-reference identity mismatch (length 129 != original 8).
+- `?setExternalElemDeclaration@XMLElementDecl@xercesc_3_2@@QEAAX_N@Z` � export-reference identity mismatch (length 75 != original 4).
+- `?setExternalNoNamespaceSchemaLocation@AbstractDOMParser@xercesc_3_2@@QEAAXQEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setExternalNoNamespaceSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEB_W@Z']).
+- `?setExternalNoNamespaceSchemaLocation@SAXParser@xercesc_3_2@@QEAAXQEB_W@Z` � export-reference identity mismatch (+0x7: export [] != original ['?setExternalNoNamespaceSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEB_W@Z']).
+- `?setExternalSchemaLocation@AbstractDOMParser@xercesc_3_2@@QEAAXQEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setExternalSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEB_W@Z']).
+- `?setExternalSchemaLocation@SAXParser@xercesc_3_2@@QEAAXQEB_W@Z` � export-reference identity mismatch (+0x7: export [] != original ['?setExternalSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEB_W@Z']).
+- `?setFinalSet@ComplexTypeInfo@xercesc_3_2@@QEAAXH@Z` � export-reference identity mismatch (length 49 != original 4).
+- `?setFractionDigits@DecimalDatatypeValidator@xercesc_3_2@@AEAAXI@Z` � export-reference identity mismatch (length 1950 != original 7).
+- `?setFullHandler@XMLBuffer@xercesc_3_2@@QEAAXPEAVXMLBufferFullHandler@2@_K@Z` � export-reference identity mismatch (+0x23: export [] != original ['?ensureCapacity@XMLBuffer@xercesc_3_2@@AEAAX_K@Z']).
+- `?setInputBufferSize@SAX2XMLReader@xercesc_3_2@@UEAAX_K@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setIssueFatalErrorIfNotFound@InputSource@xercesc_3_2@@UEAAX_N@Z` � export-reference identity mismatch (length 75 != original 4).
+- `?setLength@AbstractStringValidator@xercesc_3_2@@IEAAX_K@Z` � export-reference identity mismatch (length 204 != original 5).
+- `?setLexicalHandler@SAX2XMLFilterImpl@xercesc_3_2@@UEAAXQEAVLexicalHandler@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setLoadExternalDTD@XMLScanner@xercesc_3_2@@QEAAX_N@Z` � export-reference identity mismatch (length 75 != original 4).
+- `?setLocalPart@QName@xercesc_3_2@@QEAAXPEB_W@Z` � export-reference identity mismatch (+0x8: export [] != original ['?setNLocalPart@QName@xercesc_3_2@@QEAAXPEB_W_K@Z']).
+- `?setMax@Token@xercesc_3_2@@UEAAXH@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setMin@ClosureToken@xercesc_3_2@@UEAAXH@Z` � export-reference identity mismatch (length 49 != original 4).
+- `?setMin@Token@xercesc_3_2@@UEAAXH@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setModelType@DTDElementDecl@xercesc_3_2@@QEAAXW4ModelTypes@12@@Z` � export-reference identity mismatch (length 82 != original 4).
+- `?setModelType@SchemaElementDecl@xercesc_3_2@@QEAAXW4ModelTypes@12@@Z` � export-reference identity mismatch (length 82 != original 4).
+- `?setNamespaceScope@ValidationContext@xercesc_3_2@@UEAAXPEAVNamespaceScope@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setNamespaceURI@IdentityConstraint@xercesc_3_2@@QEAAXH@Z` � export-reference identity mismatch (length 82 != original 4).
+- `?setNodeValue@DOMAttrImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (length 53 != original 10).
+- `?setNodeValue@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setNumeric@DatatypeValidator@xercesc_3_2@@IEAAX_N@Z` � export-reference identity mismatch (length 153 != original 4).
+- `?setPSVIHandler@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXQEAVPSVIHandler@2@@Z` � export-reference identity mismatch (length 277 != original 22).
+- `?setPSVIHandler@SAXParser@xercesc_3_2@@UEAAXQEAVPSVIHandler@2@@Z` � export-reference identity mismatch (length 178 != original 22).
+- `?setParseSettings@XMLScanner@xercesc_3_2@@QEAAXQEAV12@@Z` � export-reference identity mismatch (+0xcc: export [] != original ['?setExternalSchemaLocation@XMLScanner@xercesc_3_2@@QEAAXQEB_W@Z']).
+- `?setPrefix@QName@xercesc_3_2@@QEAAXPEB_W@Z` � export-reference identity mismatch (+0x8: export [] != original ['?setNPrefix@QName@xercesc_3_2@@QEAAXPEB_W_K@Z']).
+- `?setPrimitiveType@XSSimpleTypeDefinition@xercesc_3_2@@AEAAXQEAV12@@Z` � export-reference identity mismatch (length 204 != original 5).
+- `?setRangeToken@RangeTokenElemMap@xercesc_3_2@@QEAAXQEAVRangeToken@2@_N@Z` � export-reference identity mismatch (length 36 != original 15).
+- `?setReadOnly@DOMDocumentTypeImpl@xercesc_3_2@@UEAAX_N0@Z` � export-reference identity mismatch (+0x14: export [] != original ['?setReadOnly@DOMNodeImpl@xercesc_3_2@@QEAAX_N0@Z']).
+- `?setReadOnly@DOMElementImpl@xercesc_3_2@@UEAAX_N0@Z` � export-reference identity mismatch (+0x14: export [] != original ['?setReadOnly@DOMNodeImpl@xercesc_3_2@@QEAAX_N0@Z']).
+- `?setScanner@ValidationContext@xercesc_3_2@@UEAAXPEAVXMLScanner@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setSchemaTypeInfo@DOMAttrImpl@xercesc_3_2@@UEAAXPEBVDOMTypeInfoImpl@2@@Z` � export-reference identity mismatch (length 204 != original 5).
+- `?setSchemaTypeInfo@DOMElementNSImpl@xercesc_3_2@@UEAAXPEBVDOMTypeInfoImpl@2@@Z` � export-reference identity mismatch (length 129 != original 8).
+- `?setStandardUriConformant@XMLScanner@xercesc_3_2@@QEAAX_N@Z` � export-reference identity mismatch (length 90 != original 10).
+- `?setStringData@DOMLSInputImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x7: export [] != original ['?fgXMLChEncodingString@XMLUni@xercesc_3_2@@2QB_WB']).
+- `?setStringData@Wrapper4InputSource@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setSystemId@XMLDTDDescription@xercesc_3_2@@UEAAXQEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?setTextContent@DOMAttrImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMCDATASectionImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMCommentImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMDocumentFragmentImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMDocumentImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMDocumentTypeImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMElementImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMEntityImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMEntityReferenceImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMNotationImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMProcessingInstructionImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setTextContent@DOMTextImpl@xercesc_3_2@@UEAAXPEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?setTextContent@DOMNodeImpl@xercesc_3_2@@QEAAXPEB_W@Z']).
+- `?setType@ContentSpecNode@xercesc_3_2@@QEAAXW4NodeTypes@12@@Z` � export-reference identity mismatch (length 82 != original 4).
+- `?setURCharRef@DOMLSSerializerImpl@xercesc_3_2@@IEAAXXZ` � export-reference identity mismatch (length 68 != original 12).
+- `?setURL@XMLURL@xercesc_3_2@@QEAAXAEBV12@QEB_W@Z` � export-reference identity mismatch (+0x23: export [] != original ['?parse@XMLURL@xercesc_3_2@@AEAAXQEB_W@Z']).
+- `?setURL@XMLURL@xercesc_3_2@@QEAAXQEB_W@Z` � export-reference identity mismatch (+0x25: export [] != original ['?parse@XMLURL@xercesc_3_2@@AEAAXQEB_W@Z']).
+- `?setUnRepFlags@XMLFormatter@xercesc_3_2@@QEAAXW4UnRepFlags@12@@Z` � export-reference identity mismatch (length 49 != original 4).
+- `?setValidity@PSVIItem@xercesc_3_2@@QEAAXW4VALIDITY_STATE@12@@Z` � export-reference identity mismatch (length 82 != original 4).
+- `?setXmlStandalone@DOMDocumentImpl@xercesc_3_2@@UEAAX_N@Z` � export-reference identity mismatch (length 24 != original 7).
+- `?size@BitSet@xercesc_3_2@@QEBA_KXZ` � export-reference identity mismatch (length 100 != original 9).
+- `?size@ConcatToken@xercesc_3_2@@UEBA_KXZ` � export-reference identity mismatch (length 81 != original 6).
+- `?skipIfQuote@XMLReader@xercesc_3_2@@QEAA_NAEA_W@Z` � export-reference identity mismatch (+0x1c: export [] != original ['?refreshCharBuffer@XMLReader@xercesc_3_2@@QEAA_NXZ']).
+- `?skipPastChar@ReaderMgr@xercesc_3_2@@QEAAX_W@Z` � export-reference identity mismatch (+0x13: export [] != original ['?getNextChar@ReaderMgr@xercesc_3_2@@QEAA_WXZ']).
+- `?skipSpaces@XMLReader@xercesc_3_2@@QEAA_NAEA_N_N@Z` � export-reference identity mismatch (+0x6b: export [] != original ['?handleEOL@XMLReader@xercesc_3_2@@AEAAXAEA_W_N@Z']).
+- `?skipToChar@ReaderMgr@xercesc_3_2@@QEAAX_W@Z` � export-reference identity mismatch (+0x13: export [] != original ['?getNextChar@ReaderMgr@xercesc_3_2@@QEAA_WXZ']).
+- `?skippedChar@XMLReader@xercesc_3_2@@QEAA_N_W@Z` � export-reference identity mismatch (+0x1c: export [] != original ['?refreshCharBuffer@XMLReader@xercesc_3_2@@QEAA_NXZ']).
+- `?skippedEntity@DefaultHandler@xercesc_3_2@@UEAAXQEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?skippedSpace@XMLReader@xercesc_3_2@@QEAA_NXZ` � export-reference identity mismatch (+0x15: export [] != original ['?refreshCharBuffer@XMLReader@xercesc_3_2@@QEAA_NXZ']).
+- `?skippedStringLong@ReaderMgr@xercesc_3_2@@QEAA_NQEB_W@Z` � export-reference identity mismatch (+0x4: export [] != original ['?skippedStringLong@XMLReader@xercesc_3_2@@QEAA_NPEB_W@Z']).
+- `?startAttList@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startAttList@SAXParser@xercesc_3_2@@UEAAXAEBVDTDElementDecl@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startCDATA@DefaultHandler@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?startDTD@DefaultHandler@xercesc_3_2@@UEAAXQEB_W00@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startDocument@DefaultHandler@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?startDocument@HandlerBase@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?startElement@DefaultHandler@xercesc_3_2@@UEAAXQEB_W00AEBVAttributes@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startElement@HandlerBase@xercesc_3_2@@UEAAXQEB_WAEAVAttributeList@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startEntity@DefaultHandler@xercesc_3_2@@UEAAXQEB_W@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startEntityReference@XSDDOMParser@xercesc_3_2@@UEAAXAEBVXMLEntityDecl@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startExtSubset@AbstractDOMParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?startExtSubset@SAXParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?startInputSource@DOMLSParserImpl@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startInputSource@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startInputSource@SAXParser@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startInputSource@XercesDOMParser@xercesc_3_2@@UEAAXAEBVInputSource@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?startIntSubset@SAX2XMLReaderImpl@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?startIntSubset@SAXParser@xercesc_3_2@@UEAAXXZ` � export-reference identity mismatch (length 56 != original 3).
+- `?startPrefixMapping@DefaultHandler@xercesc_3_2@@UEAAXQEB_W0@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?subString@XMLString@xercesc_3_2@@SAXQEA_WQEB_W_K2QEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x3a: export [] != original ['?subString@XMLString@xercesc_3_2@@SAXQEA_WQEB_W_K22QEAVMemoryManager@2@@Z']).
+- `?substringData@DOMCDATASectionImpl@xercesc_3_2@@UEBAPEB_W_K0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?substringData@DOMCharacterDataImpl@xercesc_3_2@@QEBAPEB_WPEBVDOMNode@2@_K1@Z']).
+- `?substringData@DOMCommentImpl@xercesc_3_2@@UEBAPEB_W_K0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?substringData@DOMCharacterDataImpl@xercesc_3_2@@QEBAPEB_WPEBVDOMNode@2@_K1@Z']).
+- `?substringData@DOMProcessingInstructionImpl@xercesc_3_2@@QEBAPEB_W_K0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?substringData@DOMCharacterDataImpl@xercesc_3_2@@QEBAPEB_WPEBVDOMNode@2@_K1@Z']).
+- `?substringData@DOMTextImpl@xercesc_3_2@@UEBAPEB_W_K0@Z` � export-reference identity mismatch (+0x10: export [] != original ['?substringData@DOMCharacterDataImpl@xercesc_3_2@@QEBAPEB_WPEBVDOMNode@2@_K1@Z']).
+- `?tokenize@RegularExpression@xercesc_3_2@@QEBAPEAV?$RefArrayVectorOf@_W@2@QEB_WQEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x14: export [] != original ['?tokenize@RegularExpression@xercesc_3_2@@QEBAPEAV?$RefArrayVectorOf@_W@2@QEB_W_K1QEAVMemoryManager@2@@Z']).
+- `?trace@XSerializeEngine@xercesc_3_2@@QEBAXPEAD@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?unparsedEntityDecl@DefaultHandler@xercesc_3_2@@UEAAXQEB_W000@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?unparsedEntityDecl@HandlerBase@xercesc_3_2@@UEAAXQEB_W000@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?updateValidity@PSVIAttribute@xercesc_3_2@@QEAAXW4VALIDITY_STATE@PSVIItem@2@@Z` � export-reference identity mismatch (length 82 != original 4).
+- `?upperCase@XMLString@xercesc_3_2@@SAXQEA_W@Z` � export-reference identity mismatch (length 78 != original 17).
+- `?uriInWildcard@XercesElementWildcard@xercesc_3_2@@CA_NQEAVSchemaGrammar@2@PEAVQName@2@IW4NodeTypes@ContentSpecNode@2@PEAVSubstitutionGroupComparator@2@@Z` � export-reference identity mismatch (+0x2e: export [] != original ['?isAllowedByWildcard@SubstitutionGroupComparator@xercesc_3_2@@QEAA_NQEAVSchemaGrammar@2@QEAVQName@2@I_N@Z']).
+- `?validate@AnySimpleTypeDatatypeValidator@xercesc_3_2@@UEAAXQEB_WQEAVValidationContext@2@QEAVMemoryManager@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?validate@ListDatatypeValidator@xercesc_3_2@@UEAAXQEB_WQEAVValidationContext@2@QEAVMemoryManager@2@@Z` � export-reference identity mismatch (+0x2b: export [] != original ['?tokenizeString@XMLString@xercesc_3_2@@SAPEAV?$BaseRefVectorOf@_W@2@QEB_WQEAVMemoryManager@2@@Z']).
+- `?validateElement@DTDValidator@xercesc_3_2@@UEAAXPEBVXMLElementDecl@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?warning@DefaultHandler@xercesc_3_2@@UEAAXAEBVSAXParseException@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?warning@HandlerBase@xercesc_3_2@@UEAAXAEBVSAXParseException@2@@Z` � export-reference identity mismatch (length 56 != original 3).
+- `?write@XSerializeEngine@xercesc_3_2@@QEAAXQEB_W_K@Z` � export-reference identity mismatch (+0x3: export [] != original ['?write@XSerializeEngine@xercesc_3_2@@QEAAXQEBE_K@Z']).
+- `?writeInt64@XSerializeEngine@xercesc_3_2@@QEAAX_J@Z` � export-reference identity mismatch (+0x1e: export [] != original ['?flushBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ']).
+- `?writeSize@XSerializeEngine@xercesc_3_2@@QEAAX_K@Z` � export-reference identity mismatch (+0x1e: export [] != original ['?flushBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ']).
+- `?writeString@XSerializeEngine@xercesc_3_2@@QEAAXQEB_W_K_N@Z` � export-reference identity mismatch (+0x22: export [] != original ['??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@H@Z', '??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@I@Z', '??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@J@Z', '??6XSerializeEngine@xercesc_3_2@@QEAAAEAV01@K@Z']).
+- `?writeUInt64@XSerializeEngine@xercesc_3_2@@QEAAX_K@Z` � export-reference identity mismatch (+0x1e: export [] != original ['?flushBuffer@XSerializeEngine@xercesc_3_2@@AEAAXXZ']).

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{5D7335AF-85D2-46BE-89D7-5601CEB11503}</ProjectGuid>
+    <RootNamespace>Quire.Native.Xercescmt</RootNamespace>
+    <ProjectName>Quire.Native.Xercescmt</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\bin\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\..\.mirror-cache\obj\xercescmt\</IntDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Quire.Native.Xercescmt.def" />
+    <None Include="xercescmt-override.cmake" />
+    <None Include="xercescmt-windows-cache.cmake" />
+    <None Include="build_xercescmt.cmd" />
+    <None Include="configure_xercescmt.py" />
+    <None Include="trim_xercescmt_exports.py" />
+  </ItemGroup>
+  <Target Name="BuildXercesCmt" BeforeTargets="Build">
+    <Exec Command="call &quot;$(ProjectDir)build_xercescmt.cmd&quot; &quot;$(OutDir)&quot; &quot;$(IntDir)&quot;" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
