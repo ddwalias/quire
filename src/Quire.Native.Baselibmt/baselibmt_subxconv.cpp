@@ -14,6 +14,9 @@ using BaselibStringTreeValue = std::_Tree_val<std::_Tree_simple_types<BaselibStr
 using BaselibStringValue = std::_String_val<std::_Simple_types<char>>;
 template std::size_t BaselibStringTree::size() const noexcept;
 template int std::_Narrow_char_traits<char, int>::eof() noexcept;
+template char std::_Narrow_char_traits<char, int>::to_char_type(int) noexcept;
+template int std::_Narrow_char_traits<char, int>::to_int_type(char) noexcept;
+template void std::_Narrow_char_traits<char, int>::assign(char&, const char&) noexcept;
 
 class BtkSubXConv {
 public:
@@ -339,6 +342,7 @@ public:
     bool IsBad();
     bool IsGood();
     bool IsOpen();
+    bool IsEof();
 private:
     char reserved[8];
     btkIOSerializer* serializer;
@@ -503,6 +507,7 @@ private:
 class btkImplLogger { public: struct LogOp; };
 
 template std::vector<btkImplLogger*>::pointer std::vector<btkImplLogger*>::_Unchecked_end() noexcept;
+template std::vector<btkImplLogger*>::pointer std::vector<btkImplLogger*>::_Unchecked_begin() noexcept;
 
 template<class T, class ArrayImpl, class IterImpl>
 class btkXArrayBase {
@@ -2209,6 +2214,8 @@ bool xfakebuf::IsITimeout() { return false; }
 bool xstreambuf::IsITimeout() { return false; }
 bool xstreambuf::IsEof() { return eof; }
 std::basic_streambuf<char>* xstreambuf::GetBuf() { return buffer; }
+// Mathcad masks the EOF status byte to its low bit.
+bool btkStreamBase::IsEof() { return isEof & 1; }
 
 template char* std::addressof<char>(char&) noexcept;
 template char** std::addressof<char*>(char*&) noexcept;

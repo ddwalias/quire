@@ -577,3 +577,8 @@ EXPORTS
     ?numRefs@btkUBuf@@AEBAAEAHXZ @6610
     ?IsITimeout@btkWinHTTPStreamBuf@@MEAA_NXZ @4515
     ?IsITimeout@xbrowserstreambuf@@MEAA_NXZ @4516
+    ?IsEof@btkStreamBase@@QEAA_NXZ @4501
+    ?_Unchecked_begin@?$vector@PEAVbtkImplLogger@@V?$allocator@PEAVbtkImplLogger@@@std@@@std@@QEAAPEAPEAVbtkImplLogger@@XZ @6323
+    ?to_char_type@?$_Narrow_char_traits@DH@std@@SADH@Z @6814
+    ?to_int_type@?$_Narrow_char_traits@DH@std@@SAHD@Z @6815
+    ?assign@?$_Narrow_char_traits@DH@std@@SAXAEADAEBD@Z @6347
