@@ -5,17 +5,53 @@
 - Assembly: `Quire.EquationEditor` (managed members, `src/Quire.EquationEditor`). Release IL only.
 - Baseline (before this lane): `release_il.py --base main --project Quire.EquationEditor`
   PASS, 3218 checked, 0 failures; 587 generated stubs, 644 product-only, 53 unpaired, 23 unchanged-never-matched.
+- Latest gate on this branch (`--project Quire.EquationEditor`): PASS, 3236 checked, 0 failures.
 
-## Batch 1: RedefinitionWarning
+## Landed in this lane (Release IL exact)
 
-- `CreateMathNodeWarning` (static) implemented in `Mirrored/EquationEditor.RedefinitionWarning.cs`, with the
-  six private setters `a(EngineRedefInfo)`, `c(string)`, `b(IdLabels?)`, `c(EngineDefType)`, `b(string)`, `a(bool)`.
-- The field `c` became `c_` with `[MirrorName("c")]` (it clashed with the `c(...)` setters, which Mathcad has
-  as a field and method of the same name, legal in IL only).
-- The old park (object initializer cannot call private setters) was wrong: a builder chain of named setter
-  calls on a local produces the same IL.
+- `RedefinitionWarning.CreateMathNodeWarning` and its six private setters `a(EngineRedefInfo)`, `c(string)`,
+  `b(IdLabels?)`, `c(EngineDefType)`, `b(string)`, `a(bool)`. The field `c` became `c_` with `MirrorName("c")`
+  (the setter `c(...)` clashes with the field name in C#). The old park ("object initializer cannot call private
+  setters") was wrong: a builder chain of setter calls on a local gives the same IL.
+- `MathNodeToVisualNodeMap.Regenerate`, and the property setters as the private methods `a(MathNode)` and
+  `a(IVisualMathNode)` that Mathcad calls (`RootModelNode`/`RootVisualNode` are now get-only properties).
+- `ComboBoxMathCreator.CreateUnitMath`. The `??`/`?.` chain keeps the value on the stack; Roslyn
+  produces the same IL with a named local, so the old "stack value" park was wrong.
+- `ComboBoxInputControlData` explicit `IComboBoxInputControlDataAdapter.Units` (cache field `h_`, lambda `g`).
+- `MatrixNodeInfo`: explicit `INodeInfo.IsEquivalentTo` now carries the body (the helper `a(INodeInfo)` is gone);
+  explicit `ICloneable.Clone` bridge.
+- `LinearSegment.IsInSegment` and the private `b()` (Mathcad's HasNodes accessor). The constant `b` became
+  `b_` with `MirrorName("b")` (same clash as above).
+- `MathNodeToStringTransformer`: `a(MathNode, ComboBoxCellDataType?)` (switch expression),
+  `a(MathNode, ComboBoxCellDataType?, bool, bool)` (case-section locals declared up front, and the MULTIPLICATION
+  temp in a nested block, so Roslyn assigns the same slots), and `a(MathNode)` (tuple local without `= default`).
 
-## Remaining (see the batches below as they land)
+Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.CreateUnitMath`, `MatrixNodeInfo`
+`ICloneable.Clone`, `LinearSegment` const `b`.
 
-- Readable `Quire.EquationEditor.*` types still open: see the stub list in the next batches.
-- Native `Quire.Native.PtcEquationEditor.*` types: 400 stub members at the start of this lane.
+## Parked (re-verified in scratch builds, not in the repo)
+
+- `LinearSegment` constructors (both): Mathcad stores `new s[2]` into the field before calling
+  `Object::.ctor`; C# always emits the base constructor call first.
+- `MathNodeToStringTransformer.a(MathNode, out bool)`: the decompiled source gives a different branch layout.
+  Nested, guard and combined forms were tried; Mathcad has one shared `ldnull; ret` site and a DevAssert
+  bool condition that none of them reproduced.
+- `IResultTreeFormatter` members (6 + properties): Mathcad declares them `public abstract`; Quire needs
+  `internal` access because the parameters are internal `Native.PtcEquationEditor` classes, and C# cannot
+  declare a public interface member with an internal parameter type.
+
+## Not yet attempted (open)
+
+- `IdentifierNodeInfo.set_IdLabel` (undo closure whose object stays on the stack across two delegate creations).
+- `MathNode.get_TreeList` and the iterator state machines (`MathNode+g_/h_/i_`, `TypeoverState+d_`,
+  `MathNodeToRlTransformer+l_`, `SpecTableColumn+e_`), which need the Roslyn iterator layout.
+- `DefaultDescriptorTable` (f, e, b, a(string[]) and closure `c_`), `MathNodeToRlTransformer`, `EquationModel`,
+  `SpecTableColumn`, `SpecTableModel`, `XmlNodeToMathNodeTransform`, `SExpressionToMathNodeTransform.b`,
+  `NavigatorState.ToString`, `RootMathNode..ctor`, and the obfuscated `Native.PtcEquationEditor.*` types (400 stub members at lane start).
+
+## Harness
+
+Shape experiments use a scratch console project outside the repo (`scratchpad/exp`), compiled in Release and
+compared against the Mathcad IL with a normalizer (opcodes, call names, branch targets; local slots kept).
+That turned up that Roslyn in Release drops a named local that is assigned once and read later, and that
+hoisting case-section locals keeps slot numbers identical to the original.
