@@ -231,7 +231,9 @@ Batch 111 exploration produced no exact exports; after reverting candidates, the
 
 Batch 112, landed as `e6ade9abf`: the multibyte conversion helper destructor (1 export). The native gate checked 696 functions with no failures or unverified targets.
 
-Batch 113 prepared: `ScopeGuard` and `AutoCloser` pointer assignment and detach helpers (6 exports). The native gate checked 702 functions with no failures or unverified targets; pending lane merge.
+Batch 113, landed as `a2d1b0bf3`: `ScopeGuard` and `AutoCloser` pointer assignment and detach helpers (6 exports). The native gate checked 702 functions with no failures or unverified targets.
+
+Batch 114 prepared: stream EOF and status flag updates (3 exports). The native gate checked 705 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 

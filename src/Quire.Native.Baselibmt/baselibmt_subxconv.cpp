@@ -368,8 +368,10 @@ public:
     bool IsGood();
     bool IsOpen();
     bool IsEof();
+    void SetFail();
 protected:
     virtual void OnUseSerializer(btkIOSerializer*);
+    virtual void SetState(int);
 private:
     char reserved[8];
     btkIOSerializer* serializer;
@@ -1637,6 +1639,8 @@ private:
     std::basic_streambuf<char>* buffer;
     bool reserved;
     bool eof;
+protected:
+    void SetEofReached();
 };
 
 BtkSubXConv::BtkSubXConv() : rc(0) {}
@@ -2107,6 +2111,8 @@ void btkStrBufRegistryActivate(bool) {}
 void btkStrBufRegistryDump() {}
 void btkObject::Recycle() {}
 void btkStreamBase::OnUseSerializer(btkIOSerializer*) {}
+void btkStreamBase::SetFail() { status |= 2; }
+void btkStreamBase::SetState(int value) { status |= value; }
 void btkErrorInfo::Log() const {}
 void btkErrorInfo::LogTo(btkLogger*) const {}
 void btkMemFSys::OnCreateEntry(btkMFSEntry*) {}
@@ -2121,6 +2127,7 @@ void btkNetBaseThread::OnPostStart() {}
 void btkNetBaseThread::AtFork(bool) {}
 void xfakebuf::SetITimeout(btkTimeval) {}
 void xstreambuf::SetITimeout(btkTimeval) {}
+void xstreambuf::SetEofReached() { eof = true; }
 void xbrowserstreambuf::OnFreeTryOBuf() {}
 void xfakebuf::OnFreeTryOBuf() {}
 void xipipebuf::OnFreeTryOBuf() {}

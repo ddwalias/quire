@@ -1,4 +1,7 @@
 EXPORTS
+    ?SetState@btkStreamBase@@MEAAXH@Z @5633
+    ?SetFail@btkStreamBase@@QEAAXXZ @5515
+    ?SetEofReached@xstreambuf@@IEAAXXZ @5510
     ?SetOpen@AutoCloser@btkFile@@QEAAXPEAV2@@Z @5595
     ?SetOpen@AutoCloser@btkFile@@QEAAXAEAV2@@Z @5594
     ?SetLocked@ScopeGuard@btkFLock@@QEAAXPEAV2@@Z @5565
