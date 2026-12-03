@@ -74,6 +74,4 @@ public partial struct DiffEq
     public static object numol_alt(object A_0, object A_1, object A_2, object A_3, object A_4, object A_5, object A_6, global::Quire.Mpl.Run.Function A_7, global::Quire.Mpl.Run.Function A_8, object A_9, global::Quire.Mpl.Run.Function A_10, global::Quire.Mpl.Run.Function A_11, global::Quire.Mpl.Run.Function A_12, global::Quire.Mpl.Run.Function A_13) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.MatVal numol_help1(object A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Mcd.MatVal numol_help2(int A_0, string A_1, object A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -1,5 +1,46 @@
 #include <vcclr.h>
 
+namespace Efi
+{
+    __declspec(noinline) void Throw(System::String^ message, unsigned __int64 code)
+    {
+        Quire::Mpl::Run::AppException::Raise(message, static_cast<unsigned int>(code));
+    }
+
+    namespace Error
+    {
+        __declspec(noinline)
+        Quire::Mcd::MatVal^ as_matrix(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            Quire::Mcd::MatVal^ matrix = dynamic_cast<Quire::Mcd::MatVal^>(value);
+            if (matrix == nullptr)
+            {
+                Throw(message, param);
+            }
+
+            return matrix;
+        }
+    }
+}
+
+__declspec(noinline) Quire::Mcd::NumVal^ is_num(System::Object^ value)
+{
+    Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value);
+    if (number != nullptr && number->Data.ip == 0.0)
+    {
+        return number;
+    }
+
+    System::String^ isString = static_cast<Quire::Mcd::DimVal^>(value)->IsString;
+    if (isString && isString->Equals("NA"))
+    {
+        return nullptr;
+    }
+
+    Efi::Throw("invalid bc_func matrix", 9);
+    return nullptr;
+}
+
 namespace Quire::Mcd
 {
     [Quire::Mirror::MirrorOfAttribute("Mcd.EnforceOrder, efidiffeq_")]
@@ -17,6 +58,63 @@ namespace Quire::Mcd
         {
             // The original call omits castclass on its DimVal receiver.
             return static_cast<DimVal^>(value)->dv(m_d);
+        }
+    };
+}
+
+namespace Quire::Efi
+{
+    [Quire::Mirror::MirrorOfAttribute("Efi.DiffEq, efidiffeq_")]
+    public value struct DiffEq
+    {
+    public:
+        static Quire::Mcd::MatVal^ numol_help2(int column, System::String^ kind, System::Object^ value)
+        {
+            Quire::Mcd::MatVal^ matrix = ::Efi::Error::as_matrix(value, 9, "invalid bc_func matrix");
+            if (matrix->Cols < 3)
+            {
+                ::Efi::Throw("invalid bc_func matrix", 9);
+            }
+
+            auto values = gcnew array<double>(matrix->Rows);
+            int count = 0;
+            int row = 0;
+            Quire::Mcd::NumVal^ number = nullptr;
+            System::String^ isString = nullptr;
+            if (0 < matrix->Rows)
+            {
+                while (true)
+                {
+                    isString = static_cast<Quire::Mcd::DimVal^>(matrix->get_2(row, 2))->IsString;
+                    if (isString)
+                    {
+                        number = ::is_num(matrix->get_2(row, column));
+                        if (isString->Equals(kind) && number != nullptr)
+                        {
+                            values[count] = number->Data.rp;
+                            count++;
+                        }
+
+                        row++;
+                        if (row < matrix->Rows)
+                        {
+                            continue;
+                        }
+
+                        if (count == 0)
+                        {
+                            break;
+                        }
+
+                        return gcnew Quire::Mcd::MatVal(values, nullptr, count, 1, matrix->Rows);
+                    }
+
+                    ::Efi::Throw("invalid bc_func matrix", 9);
+                    break;
+                }
+            }
+
+            return gcnew Quire::Mcd::MatVal();
         }
     };
 }
