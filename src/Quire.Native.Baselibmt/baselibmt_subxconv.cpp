@@ -711,6 +711,22 @@ public:
     static btkPrivateStorage* Instance(btkPrivateStorage**, char const*, CryptorT*);
 };
 
+namespace btkRefCountable {
+template<class T>
+class Ptr {
+public:
+    Ptr(Ptr&& other) {
+        T* pointer = other.value;
+        other.value = nullptr;
+        value = pointer;
+    }
+    T* operator->() const { return value; }
+    T* Value() const { return value; }
+private:
+    T* value;
+};
+}
+
 class WinRegPvtStorageImpl {
 public:
     virtual btkPrivateStorage* ResetCryptor(btkPrivateStorage::CryptorT*);
@@ -1662,6 +1678,7 @@ template class btkAutoPtr<wchar_t, btkStrAllocatorBase>;
 template class btkAutoPtr<LogStackAnchorT, FreeByCxxDelete<LogStackAnchorT>>;
 template class btkAutoPtr<btkLogger, FreeByRCRelease<btkLogger>>;
 template btkAutoPtr<char, btkStrAllocatorBase>::btkAutoPtr(btkAutoPtr<char, btkStrAllocatorBase>&&);
+template class btkRefCountable::Ptr<btkPrivateStorage::CryptorT>;
 
 template<class T, class ArrayImpl, class IterImpl>
 T* btkXArrayBase<T, ArrayImpl, IterImpl>::GetDataPtr() const { return data; }

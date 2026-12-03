@@ -582,3 +582,6 @@ EXPORTS
     ?to_char_type@?$_Narrow_char_traits@DH@std@@SADH@Z @6814
     ?to_int_type@?$_Narrow_char_traits@DH@std@@SAHD@Z @6815
     ?assign@?$_Narrow_char_traits@DH@std@@SAXAEADAEBD@Z @6347
+    ??0?$Ptr@UCryptorT@btkPrivateStorage@@@btkRefCountable@@QEAA@$$QEAV01@@Z @284
+    ??C?$Ptr@UCryptorT@btkPrivateStorage@@@btkRefCountable@@QEBAPEAUCryptorT@btkPrivateStorage@@XZ @2205
+    ?Value@?$Ptr@UCryptorT@btkPrivateStorage@@@btkRefCountable@@QEBAPEAUCryptorT@btkPrivateStorage@@XZ @5994
