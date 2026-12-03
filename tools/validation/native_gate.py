@@ -42,12 +42,12 @@ MANIFEST = Path('docs') / 'mirror' / 'native' / 'internal-targets.json'
 
 
 # The ICU DLLs were linked by MSVC 14.24 (Visual Studio 2019 16.4; original linker build 28314), not by the
-# toolset every other original uses (D19), so these projects build with the 14.24 toolset (the 2019 channel ships its
-# last servicing build, linker 28326, under the folder 14.24.28314) in its own Build Tools instance.
+# toolset every other original uses (D19), so these projects build with that exact toolset (the 16.4.0 Build Tools,
+# compiler 19.24.28314) in its own Build Tools instance.
 LEGACY_TOOLSET = {'Quire.Native.Ucore68', 'Quire.Native.Udata68', 'Quire.Native.Ui18n68'}
 LEGACY_VERSION = '14.24.28314'
-LEGACY_BUILD = 28326  # the installed 14.24 linker; as with the main toolset a candidate must be linked by the pinned build
-LEGACY_INSTANCE = Path(r'C:\BuildTools\VS16.11-msvc14.24')  # QUIRE_MSVC_LEGACY_INSTANCE overrides
+LEGACY_BUILD = 28314  # as with the main toolset, a candidate must be linked by the pinned build
+LEGACY_INSTANCE = Path(r'C:\BuildTools\VS16.4-msvc')  # QUIRE_MSVC_LEGACY_INSTANCE overrides
 
 
 def legacy_instance(environ=os.environ):
