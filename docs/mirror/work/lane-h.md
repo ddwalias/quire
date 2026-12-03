@@ -1,5 +1,13 @@
 # Lane H: efistatsci_.dll → Quire.Native.EfistatsciImpl
 
+## Continuation update (2026-12-03)
+
+- **Owner / branch:** current dispatched worker; `feature/codex-native-efistatsci`.
+- **Members:** `mutil_realloc` now matches exactly; linked native gate passes 389 exports (report `.mirror-cache/native-gate-1f446692524a/native.json`). Baseline before this edit was 388.
+- **Re-verified parks:** `matu8_read_raw` still fails after 108 permutation attempts (best similarity 0.9817; work-add operands differ). `imgdbl_grayscale_dilate` still fails (54 attempts, best 0.9709; candidate body 1067 bytes vs. original 1035). Both candidates were discarded. `allocRealColArr`/`allocImagColArr` (89/98 bytes) were tried together; both fail exact closure through the array-allocation helper, and `allocImagColArr` also differs in length (97 vs. 98 bytes). Their candidate code was discarded.
+- **Additional small dispatcher attempt:** `matuniv_bit_shift_left` (96 bytes) was tried once using the shared error-return source form; it failed at 133 bytes and was discarded. It remains parked with the recorded univ dispatcher/jump-table group.
+- **Remaining:** consumer-path and unimplemented exports continue smallest-first; no IL report applies to this native lane.
+
 **Status: incomplete.** 388 of 781 exports pass the linked `/GL` gate (`native_linked.py`, D30). This batch added `imgu8_binary_dilate`; `pgn_chain_malloc` and `pgn_chain_realloc`, the six typed `mat*_write_raw` exports and four signal-window exports also pass. No regressions in the clean linked run.
 
 - **Owner:** Lane H (native, `efistatsci_.dll`)
