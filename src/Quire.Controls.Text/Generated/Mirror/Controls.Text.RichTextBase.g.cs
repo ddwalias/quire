@@ -15,29 +15,5 @@ public partial class RichTextBase : global::System.Windows.Controls.RichTextBox,
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Text.RichTextBase+SyncTextChangedCommand, Ptc.Controls.Text")]
     protected partial class SyncTextChangedCommand : global::Quire.Undo.UndoableCommand, global::Quire.Undo.IUndoableCommandWithSideEffects, global::Quire.Undo.IUndoableCommand
     {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly string _undoTextStyleKey;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Windows.Media.Brush _undoHighlightColor;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Windows.Media.Brush _redoHighlightColor;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly string _redoTextStyleKey;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Controls.Text.RichTextBase _owner;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Collections.Generic.IList<string> _undoRunsTextStyleKey;
-        [global::Quire.Mirror.MirrorStub]
-        private global::System.Collections.Generic.IList<string> _redoRunsTextStyleKey;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly bool _shouldWpfRecreateScriptsOnUndo;
-        [global::Quire.Mirror.MirrorStub]
-        private bool _shouldWpfRecreateScriptsOnRedo;
-        [global::Quire.Mirror.MirrorStub]
-        public SyncTextChangedCommand(global::Quire.Controls.Text.RichTextBase owner, string undoTextStyleKey, global::System.Collections.Generic.IList<string> undoRunsTextStyleKey, global::System.Windows.Media.Brush undoHighlightColor, string redoTextStyleKey, bool shouldWpfRecreateScriptsOnUndo) : base(default(string), default(global::Quire.DelegateFunction0<bool>), default(global::Quire.Delegate0)) { }
-        [global::Quire.Mirror.MirrorStub]
-        public override void Undo() => base.Undo();
-        [global::Quire.Mirror.MirrorStub]
-        public override void Redo() => base.Redo();
     }
 }

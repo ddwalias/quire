@@ -2474,4 +2474,129 @@ public partial class RichTextBase
         }
     }
 
+    protected partial class SyncTextChangedCommand
+    {
+        private readonly string _undoTextStyleKey;
+        private readonly global::System.Windows.Media.Brush _undoHighlightColor;
+        private global::System.Windows.Media.Brush _redoHighlightColor;
+        private readonly string _redoTextStyleKey;
+        private readonly RichTextBase _owner;
+        private readonly global::System.Collections.Generic.IList<string> _undoRunsTextStyleKey;
+        private global::System.Collections.Generic.IList<string> _redoRunsTextStyleKey;
+        private readonly bool _shouldWpfRecreateScriptsOnUndo;
+        private bool _shouldWpfRecreateScriptsOnRedo;
+
+        public SyncTextChangedCommand(RichTextBase owner, string undoTextStyleKey, global::System.Collections.Generic.IList<string> undoRunsTextStyleKey, global::System.Windows.Media.Brush undoHighlightColor, string redoTextStyleKey, bool shouldWpfRecreateScriptsOnUndo)
+            : base("Text changed", () => true, () =>
+            {
+                owner.Undo();
+            }, () =>
+            {
+                owner.Redo();
+            })
+        {
+            _undoTextStyleKey = undoTextStyleKey;
+            _undoHighlightColor = undoHighlightColor;
+            _redoTextStyleKey = redoTextStyleKey;
+            _undoRunsTextStyleKey = undoRunsTextStyleKey;
+            _owner = owner;
+            _shouldWpfRecreateScriptsOnUndo = shouldWpfRecreateScriptsOnUndo;
+        }
+
+        public override void Undo()
+        {
+            global::System.Collections.Generic.List<CustomScriptRunBase> source = _owner.TextRange.EnumerateInlinesInRange<CustomScriptRunBase>().ToList();
+            if (_shouldWpfRecreateScriptsOnUndo)
+            {
+                _owner.WpfRecreateScripts = true;
+            }
+            try
+            {
+                base.Undo();
+            }
+            finally
+            {
+                if (_shouldWpfRecreateScriptsOnUndo)
+                {
+                    _owner.WpfRecreateScripts = false;
+                }
+            }
+            _shouldWpfRecreateScriptsOnRedo = source.Any((CustomScriptRunBase customScript) => customScript.ElementStart.DocumentStart.Parent == null);
+            if (_owner.CurrentTextFormat != null)
+            {
+                _owner.CurrentTextFormat.StyleKey = _undoTextStyleKey;
+            }
+            if (_undoHighlightColor != null && ((object)_owner.Document.Background)?.ToString() != ((object)_undoHighlightColor).ToString())
+            {
+                _redoHighlightColor = _owner.Document.Background;
+                _owner.Document.Background = _undoHighlightColor;
+            }
+            global::System.Collections.Generic.List<global::System.Windows.Documents.Run> list = _owner.TextRange.EnumerateRunsInRange().ToList();
+            _redoRunsTextStyleKey = new global::System.Collections.Generic.List<string>(list.Count);
+            int num = 0;
+            foreach (global::System.Windows.Documents.Run item in list)
+            {
+                if (num < _undoRunsTextStyleKey?.Count)
+                {
+                    _redoRunsTextStyleKey.Add((string)item.Tag);
+                    global::Quire.TextElementAttachedProperties.SetStyleKey(item, _undoRunsTextStyleKey[num]);
+                    item.Tag = _undoRunsTextStyleKey[num];
+                }
+                if (_undoRunsTextStyleKey == null && list.Count() == 1)
+                {
+                    global::Quire.TextElementAttachedProperties.SetStyleKey(item, _undoTextStyleKey);
+                    item.Tag = _undoTextStyleKey;
+                }
+                num++;
+            }
+            global::System.Collections.Generic.List<global::System.Windows.Documents.Run> source2 = new global::System.Windows.Documents.TextRange(_owner.CaretPosition, _owner.CaretPosition).EnumerateRunsInRange().ToList();
+            if (source2.Any() && _owner.CurrentTextFormat != null)
+            {
+                _owner.CurrentTextFormat.StyleKey = (string)source2.First().Tag;
+            }
+        }
+
+        public override void Redo()
+        {
+            if (_shouldWpfRecreateScriptsOnRedo)
+            {
+                _owner.WpfRecreateScripts = true;
+            }
+            try
+            {
+                base.Redo();
+            }
+            finally
+            {
+                if (_shouldWpfRecreateScriptsOnRedo)
+                {
+                    _owner.WpfRecreateScripts = false;
+                }
+            }
+            if (_owner.CurrentTextFormat != null)
+            {
+                _owner.CurrentTextFormat.StyleKey = _redoTextStyleKey;
+            }
+            if (_redoHighlightColor != null)
+            {
+                _owner.Document.Background = _redoHighlightColor;
+            }
+            global::System.Collections.Generic.IEnumerable<global::System.Windows.Documents.Run> enumerable = _owner.TextRange.EnumerateRunsInRange();
+            int num = 0;
+            foreach (global::System.Windows.Documents.Run item in enumerable)
+            {
+                if (num < _redoRunsTextStyleKey?.Count)
+                {
+                    global::Quire.TextElementAttachedProperties.SetStyleKey(item, _redoRunsTextStyleKey[num]);
+                    item.Tag = _redoRunsTextStyleKey[num];
+                }
+                if (_redoRunsTextStyleKey == null && enumerable.Count() == 1)
+                {
+                    global::Quire.TextElementAttachedProperties.SetStyleKey(item, _redoTextStyleKey);
+                    item.Tag = _redoTextStyleKey;
+                }
+                num++;
+            }
+        }
+    }
 }

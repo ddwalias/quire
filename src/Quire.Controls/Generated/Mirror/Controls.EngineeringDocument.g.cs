@@ -11,9 +11,6 @@ namespace Quire.Controls;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.EngineeringDocument, Ptc.Controls")]
 public partial class EngineeringDocument : global::System.Windows.Controls.ContentControl, global::Quire.Controls.Core.IEngineeringDocument, global::System.IDisposable, global::System.ComponentModel.INotifyPropertyChanged, global::Quire.Controls.Core.IRegionFactoryOwner
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Exception SaveFileAndUpdateCWDState(string fileName, global::Quire.Controls.Core.IDocumentSaveOptions options, out bool wasRenamed) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.EngineeringDocument+RootDecorator, Ptc.Controls")]
     private partial class RootDecorator : global::System.Windows.Documents.AdornerDecorator, global::Quire.Wpf.IAlignedRoot
     {
