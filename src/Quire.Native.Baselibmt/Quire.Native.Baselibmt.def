@@ -1,4 +1,7 @@
 EXPORTS
+    ?GetLogCount@btkFileLogStream@@UEAAHXZ @4059
+    ?GetVerboseLevel@btkImplLogStream@@UEBA?AW4LogLevelT@@XZ @4305
+    ?IsReadOnly@btkRegistryKey@@QEBA_NXZ @4575
     ?IsCreated@_External_Event@@QEAA_NXZ @4463
     ?IsOpen@btkMemoryArray@@QEAA_NXZ @4547
     ?IsReadOnly@btkRegistry@@QEAA_NXZ @4573

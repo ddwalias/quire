@@ -825,9 +825,12 @@ private:
 class btkImplLogStream {
 public:
     virtual bool MuteLoggersAreSuppressed() const;
+    virtual LogLevelT GetVerboseLevel() const;
 private:
     char reserved[0x62];
     bool muted;
+    char reserved1[0x25];
+    LogLevelT verboseLevel;
 };
 
 class btkIMPStreamBuf {
@@ -1016,6 +1019,7 @@ public:
 class btkRegistryKey {
 public:
     bool IsOpened() const;
+    bool IsReadOnly() const;
 private:
     char reserved[24];
     void* handle;
@@ -1314,6 +1318,14 @@ public:
     virtual int GetLogCount();
 private:
     btkLogStream& operator=(btkLogStream const&);
+};
+
+class btkFileLogStream {
+public:
+    virtual int GetLogCount();
+private:
+    char reserved[0x114];
+    int logCount;
 };
 
 class btkRegistryUnixNode {
@@ -2130,6 +2142,7 @@ __int64 FileInfo_GetModTime(struct _stat64 const& info) { return info.st_mtime; 
 __int64 FileInfo_GetSize(struct _stat64 const& info) { return info.st_size; }
 bool btkMTSession::IsFinished() { return finished; }
 bool btkImplLogStream::MuteLoggersAreSuppressed() const { return muted; }
+LogLevelT btkImplLogStream::GetVerboseLevel() const { return verboseLevel; }
 int btkIMPStreamBuf::overflow(int) { return -1; }
 int print_stack_to_file(char*, int) { return -1; }
 extern "C" __int64 thrCondition_GetUserCheckOrChange(thrCondition const* condition) { return condition->userCheckOrChange; }
@@ -2236,6 +2249,7 @@ void* btkMappedRegion::Base() const { return base; }
 int btkLogStream::GetLogCount() {
     return 0;
 }
+int btkFileLogStream::GetLogCount() { return logCount; }
 
 long btkRegistryUnixNode::GetMSWindowsError() const {
     return 0;
@@ -2467,6 +2481,7 @@ btkRegistryKey& btkRegistry::GetRootKey() { return *reinterpret_cast<btkRegistry
 bool btkRegistry::IsOpened() { return handle != nullptr; }
 bool btkRegistry::IsReadOnly() { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x10) == 1; }
 bool btkRegistryKey::IsOpened() const { return handle != nullptr; }
+bool btkRegistryKey::IsReadOnly() const { return *reinterpret_cast<const int*>(*reinterpret_cast<const char* const*>(reinterpret_cast<const char*>(this) + 0x10) + 0x10) == 1; }
 bool btkMemoryArray::IsOpen() { return openState != nullptr; }
 bool _External_Event::IsCreated() { return state != reinterpret_cast<void*>(-1); }
 bool btkRegistryFile::IsReadOnly() { return readOnly == nullptr; }
