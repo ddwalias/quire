@@ -44,6 +44,7 @@ public:
 enum BtkErrorT {};
 enum BtkTypeT {};
 enum ResponseCheckType {};
+enum btkIORC {};
 
 class btkOStream;
 
@@ -2095,6 +2096,8 @@ bool uriIsHexDigit(char value) {
 bool uriIsHexDigit(wchar_t value) {
     return static_cast<unsigned short>(value - L'0') <= 9 || static_cast<unsigned short>((value | 0x20) - L'a') <= 5;
 }
+bool IsEof(btkIORC result) { return result == static_cast<btkIORC>(2); }
+bool IsSuccess(btkIORC result) { return result == static_cast<btkIORC>(0); }
 BtkErrorT WinRegPvtStorageImpl::Create(wchar_t const*, bool) { return static_cast<BtkErrorT>(0x20); }
 __int64 FileInfo_GetModTime(struct _stat64 const& info) { return info.st_mtime; }
 __int64 FileInfo_GetSize(struct _stat64 const& info) { return info.st_size; }

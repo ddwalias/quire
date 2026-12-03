@@ -1,4 +1,6 @@
 EXPORTS
+    ?IsEof@@YA_NW4btkIORC@@@Z @4500
+    ?IsSuccess@@YA_NW4btkIORC@@@Z @4586
     ?GetStatus@btkHTTPStreamBase@@QEAAHXZ @4261
     ?IsChunked@btkHTTPStreamBase@@QEAA_NXZ @4461
     ?IsDangling@btkPathTree@@QEBA_NXZ @4464

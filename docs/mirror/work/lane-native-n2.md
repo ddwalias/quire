@@ -268,7 +268,8 @@ Batch 133, landed as `3cee9d72f`: `dsArrayIter<trap>::MoveToNext` and `TreeNodeT
 Batch 134, landed as `684dc3082`: narrow/wide URI `is 8-bit`, `is digit`, and `is escape` predicates (5 exports). The native gate checked 765 functions with no failures or unverified targets.
 Batch 135, landed as `7ed9db01d`: narrow/wide URI hexadecimal digit predicates (2 exports). The native gate checked 767 functions with no failures or unverified targets.
 Batch 136 exploration produced no exact exports; after reverting URI nibble encode/decode candidates, the native gate still checked 767 functions with no failures or unverified targets.
-Batch 137 prepared: `btkHTTPStreamBase::GetStatus`, `IsChunked`, `btkPathTree::IsDangling`, and `TreeNodeT::IsRoot` (4 exports). The native gate checked 771 functions with no failures or unverified targets; pending lane merge.
+Batch 137, landed as `9551e0f42`: `btkHTTPStreamBase::GetStatus`, `IsChunked`, `btkPathTree::IsDangling`, and `TreeNodeT::IsRoot` (4 exports). The native gate checked 771 functions with no failures or unverified targets.
+Batch 138 prepared: `IsEof` and `IsSuccess` status comparisons (2 exports). The native gate checked 773 functions with no failures or unverified targets; pending lane merge.
 
 ## Parked and remaining
 
