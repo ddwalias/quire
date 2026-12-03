@@ -17,11 +17,9 @@ $dependencyBin = Join-Path $dependencyRoot "bin"
 $dependencyObj = Join-Path $dependencyRoot "obj"
 $msbuild = Join-Path $MSBuildBinPath "MSBuild.exe"
 $dataProject = Join-Path $repository "src\Quire.Native.Udata68\Quire.Native.Udata68.vcxproj"
-$defPath = if ($Component -eq "common") {
-    Join-Path $repository "src\Quire.Native.Ucore68\Quire.Native.Ucore68.def"
-} else {
-    Join-Path $repository "src\Quire.Native.Ui18n68\Quire.Native.Ui18n68.def"
-}
+$commonDefPath = Join-Path $repository "src\Quire.Native.Ucore68\Quire.Native.Ucore68.def"
+$i18nDefPath = Join-Path $repository "src\Quire.Native.Ui18n68\Quire.Native.Ui18n68.def"
+$defPath = if ($Component -eq "common") { $commonDefPath } else { $i18nDefPath }
 
 function Set-IcuReleaseFlags([string]$ProjectText) {
     if (-not $ProjectText.Contains("<LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>")) {
@@ -61,10 +59,10 @@ $projectFile = if ($Component -eq "common") {
     $commonProject = Join-Path $source "common\common.vcxproj"
     $commonText = [IO.File]::ReadAllText($commonProject)
     $commonText = $commonText.Replace("icuuc68.dll", "ucore68.dll").Replace("icuuc.lib", "ucore68.lib")
-    $commonText = Set-IcuModuleDefinition $commonText $defPath
+    $commonText = Set-IcuModuleDefinition $commonText $commonDefPath
     $commonText = [regex]::Replace($commonText, '<ItemGroup><ClCompile Include="[^"]*icu_atomic_exports\.cpp" /></ItemGroup>', '')
     $commonText = Set-IcuReleaseFlags $commonText
-    $commonText = Set-IcuExportFilter $commonText $commonProject $defPath
+    $commonText = Set-IcuExportFilter $commonText $commonProject $commonDefPath
     [IO.File]::WriteAllText($commonProject, $commonText, [Text.Encoding]::UTF8)
     & $msbuild $commonProject -t:Rebuild -p:Configuration=Release -p:Platform=x64 -p:PlatformToolset=v142 -p:VCToolsVersion=14.24.28314 -p:TargetFrameworkVersion=v4.8 "-p:SolutionDir=$(Join-Path $source 'allinone')" -nologo -v:m | Out-Host
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

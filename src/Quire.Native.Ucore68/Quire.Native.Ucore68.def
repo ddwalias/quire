@@ -1,15 +1,70 @@
 LIBRARY ucore68.dll
 EXPORTS
+    ??0?$MaybeStackArray@D$0CI@@icu_68@@QEAA@XZ @3
+    ??0?$_Atomic_storage@H$03@std@@QEAA@H@Z @4
+    ??0?$atomic@H@std@@QEAA@H@Z @8
+    ??0IDNAInfo@icu_68@@QEAA@XZ @88
+    ??0LocaleBased@icu_68@@QEAA@PEAD0@Z @103
+    ??0LocaleBased@icu_68@@QEAA@PEBD0@Z @104
+    ??0LocaleMatcher@icu_68@@QEAA@$$QEAV01@@Z @115
+    ??0ReorderingBuffer@icu_68@@QEAA@AEBVNormalizer2Impl@1@AEAVUnicodeString@1@@Z @132
+    ??0Result@LocaleMatcher@icu_68@@AEAA@PEBVLocale@2@0HHC@Z @154
+    ??0Result@LocaleMatcher@icu_68@@QEAA@$$QEAV012@@Z @155
+    ??0StringPiece@icu_68@@QEAA@AEBV01@H@Z @189
+    ??0StringPiece@icu_68@@QEAA@AEBV01@HH@Z @190
+    ??0StringPiece@icu_68@@QEAA@PEBD@Z @192
     ??1Builder@LocaleMatcher@icu_68@@QEAA@XZ @278
+    ??1Result@LocaleMatcher@icu_68@@QEAA@XZ @329
+    ??2UMemory@icu_68@@SAPEAX_KPEAX@Z @364
+    ??4?$_Atomic_pointer@PEAVmutex@std@@@std@@QEAAAEAU01@$$QEAU01@@Z @374
+    ??4?$_Atomic_pointer@PEAVmutex@std@@@std@@QEAAAEAU01@AEBU01@@Z @375
+    ??4?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEAAAEAU01@$$QEAU01@@Z @378
+    ??4?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEAAAEAU01@AEBU01@@Z @379
+    ??4BytesDictionaryMatcher@icu_68@@QEAAAEAV01@AEBV01@@Z @389
+    ??4CacheKeyBase@icu_68@@QEAAAEAV01@AEBV01@@Z @390
+    ??4Char16Ptr@icu_68@@QEAAAEAV01@AEBV01@@Z @391
+    ??4CharacterIterator@icu_68@@IEAAAEAV01@AEBV01@@Z @393
+    ??4ConstChar16Ptr@icu_68@@QEAAAEAV01@AEBV01@@Z @394
+    ??4DateInterval@icu_68@@QEAAAEAV01@AEBV01@@Z @395
+    ??4ErrorCode@icu_68@@QEAAAEAV01@AEBV01@@Z @401
+    ??4Iterator@BytesTrie@icu_68@@QEAAAEAV012@AEBV012@@Z @412
+    ??4LocaleBased@icu_68@@QEAAAEAV01@$$QEAV01@@Z @418
+    ??4LocaleBuilder@icu_68@@QEAAAEAV01@AEBV01@@Z @420
+    ??4ParsePosition@icu_68@@QEAAAEAV01@AEBV01@@Z @431
+    ??4ResourceArray@icu_68@@QEAAAEAV01@$$QEAV01@@Z @437
+    ??4ResourceArray@icu_68@@QEAAAEAV01@AEBV01@@Z @438
+    ??4ResourceTable@icu_68@@QEAAAEAV01@$$QEAV01@@Z @440
+    ??4ResourceTable@icu_68@@QEAAAEAV01@AEBV01@@Z @441
     ??4Result@LocaleMatcher@icu_68@@QEAAAEAV012@$$QEAV012@@Z @444
+    ??4UCharsDictionaryMatcher@icu_68@@QEAAAEAV01@AEBV01@@Z @455
+    ??8DateInterval@icu_68@@UEBACAEBV01@@Z @469
+    ??8Locale@icu_68@@QEBACAEBV01@@Z @470
+    ??8ParsePosition@icu_68@@QEBACAEBV01@@Z @473
+    ??8UVector32@icu_68@@QEAACAEBV01@@Z @478
+    ??8UVector64@icu_68@@QEAACAEBV01@@Z @479
     ??8UVector@icu_68@@QEAACAEBV01@@Z @480
     ??9BreakIterator@icu_68@@QEBACAEBV01@@Z @484
     ??9CacheKeyBase@icu_68@@QEBACAEBV01@@Z @485
     ??9DateInterval@icu_68@@QEBACAEBV01@@Z @487
     ??9ForwardCharacterIterator@icu_68@@QEBACAEBV01@@Z @488
+    ??9ParsePosition@icu_68@@QEBACAEBV01@@Z @492
     ??9RuleBasedBreakIterator@icu_68@@QEBACAEBVBreakIterator@1@@Z @493
     ??9StringEnumeration@icu_68@@UEBACAEBV01@@Z @494
+    ??9UVector64@icu_68@@QEAACAEBV01@@Z @496
+    ??A?$MaybeStackArray@D$0CI@@icu_68@@QEAAAEAD_J@Z @500
+    ??A?$MaybeStackArray@D$0CI@@icu_68@@QEBAAEBD_J@Z @501
+    ??ACharString@icu_68@@QEBADH@Z @502
+    ??AUnicodeString@icu_68@@QEBA_SH@Z @504
+    ??B?$atomic@H@std@@QEBAHXZ @505
+    ??B?$atomic@H@std@@QEDAHXZ @506
+    ??B?$atomic@PEAVmutex@std@@@std@@QEBAPEAVmutex@1@XZ @507
+    ??B?$atomic@PEAVmutex@std@@@std@@QEDAPEAVmutex@1@XZ @508
+    ??BChar16Ptr@icu_68@@QEBAPEA_SXZ @509
+    ??BConstChar16Ptr@icu_68@@QEBAPEB_SXZ @510
+    ??RCStr@icu_68@@QEBAPEBDXZ @534
+    ?GetAppendBuffer@CheckedArrayByteSink@icu_68@@UEAAPEADHHPEADHPEAH@Z @631
     ?INITIAL_CAPACITY@UnicodeSet@icu_68@@0HB @632
+    ?Reset@CheckedArrayByteSink@icu_68@@UEAAAEAV12@XZ @637
     ?TRANSFORM_NONE@DictionaryData@icu_68@@2HB @639
     ?TRANSFORM_TYPE_MASK@DictionaryData@icu_68@@2HB @641
     ?TRANSFORM_TYPE_OFFSET@DictionaryData@icu_68@@2HB @642
@@ -17,29 +72,157 @@ EXPORTS
     ?TRIE_TYPE_BYTES@DictionaryData@icu_68@@2HB @644
     ?TRIE_TYPE_MASK@DictionaryData@icu_68@@2HB @645
     ?TRIE_TYPE_UCHARS@DictionaryData@icu_68@@2HB @646
+    ?_Negate@?$_Atomic_integral_facade@H@std@@SAHH@Z @647
+    ?_fetch@UnifiedCache@icu_68@@AEBAXPEBUUHashElement@@AEAPEBVSharedObject@2@AEAW4UErrorCode@@@Z @652
+    ?_inProgress@UnifiedCache@icu_68@@AEBACPEBUUHashElement@@@Z @656
+    ?_inProgress@UnifiedCache@icu_68@@AEBACPEBVSharedObject@2@W4UErrorCode@@@Z @657
+    ?_registerPrimary@UnifiedCache@icu_68@@AEBAXPEBVCacheKeyBase@2@PEBVSharedObject@2@@Z @667
+    ?addHardRef@UnifiedCache@icu_68@@AEBAHPEBVSharedObject@2@@Z @688
+    ?addRef@UnicodeString@icu_68@@AEAAXXZ @697
     ?append@BytesTrie@icu_68@@CAXAEAVByteSink@2@H@Z @707
     ?appendCodePoint@Appendable@icu_68@@UEAACH@Z @725
     ?appendTwoBytes@ByteSinkUtil@icu_68@@SAXHAEAVByteSink@2@@Z @743
     ?branchNext@UCharsTrie@icu_68@@AEAA?AW4UStringTrieResult@@PEB_SHH@Z @769
+    ?char32At@Replaceable@icu_68@@QEBAHH@Z @794
+    ?charAt@Replaceable@icu_68@@QEBA_SH@Z @796
+    ?charAt@UnicodeString@icu_68@@QEBA_SH@Z @798
+    ?clear@BytesTrieBuilder@icu_68@@QEAAAEAV12@XZ @803
+    ?clear@CharString@icu_68@@QEAAAEAV12@XZ @804
+    ?clear@MessagePattern@icu_68@@QEAAXXZ @806
+    ?clear@StringPiece@icu_68@@QEAAXXZ @807
+    ?clear@UCharsTrieBuilder@icu_68@@QEAAAEAV12@XZ @808
+    ?clearBuffer@Normalizer@icu_68@@AEAAXXZ @810
     ?clearExtensions@LocaleBuilder@icu_68@@QEAAAEAV12@XZ @812
+    ?clearPatternAndSetApostropheMode@MessagePattern@icu_68@@QEAAXW4UMessagePatternApostropheMode@@@Z @813
+    ?combine@Normalizer2Impl@icu_68@@CAHPEBGH@Z @832
     ?compare@StringPiece@icu_68@@QEAAHV12@@Z @835
     ?containsAll@UVector32@icu_68@@QEBACAEBV12@@Z @896
     ?containsNone@UVector32@icu_68@@QEBACAEBV12@@Z @900
+    ?copyErrorTo@Builder@LocaleMatcher@icu_68@@QEBACAEAW4UErrorCode@@@Z @910
+    ?copyErrorTo@Edits@icu_68@@QEBACAEAW4UErrorCode@@@Z @911
+    ?copyErrorTo@LocaleBuilder@icu_68@@QEBACAEAW4UErrorCode@@@Z @912
     ?countElementUnits@BytesTrieBuilder@icu_68@@EEBAHHHH@Z @925
     ?countElementUnits@UCharsTrieBuilder@icu_68@@EEBAHHHH@Z @926
+    ?countFactories@ICUService@icu_68@@IEBAHXZ @927
+    ?countParts@MessagePattern@icu_68@@QEBAHXZ @928
     ?createBufferClone@RuleBasedBreakIterator@icu_68@@UEAAPEAV12@PEAXAEAHAEAW4UErrorCode@@@Z @933
+    ?current@BytesTrie@icu_68@@QEBA?AW4UStringTrieResult@@XZ @963
+    ?current@UCharCharacterIterator@icu_68@@UEBA_SXZ @966
+    ?current@UCharsTrie@icu_68@@QEBA?AW4UStringTrieResult@@XZ @967
+    ?currentID@ICUServiceKey@icu_68@@UEBAAEAVUnicodeString@2@AEAV32@@Z @970
+    ?data@CharString@icu_68@@QEAAPEADXZ @973
+    ?data@CharString@icu_68@@QEBAPEBDXZ @974
+    ?data@StringPiece@icu_68@@QEBAPEBDXZ @975
+    ?destinationIndex@Iterator@Edits@icu_68@@QEBAHXZ @987
+    ?doCharAt@UnicodeString@icu_68@@AEBA_SH@Z @993
+    ?elementAt@UVector@icu_68@@QEBAPEAXH@Z @1014
+    ?elementAti@UVector@icu_68@@QEBAHH@Z @1017
+    ?empty@StringPiece@icu_68@@QEBACXZ @1018
+    ?empty@UStack@icu_68@@QEBACXZ @1019
+    ?empty@UVector32@icu_68@@QEBACXZ @1020
+    ?endIndex@Normalizer@icu_68@@QEBAHXZ @1022
+    ?equalNodes@StringTrieBuilder@icu_68@@SACPEBX0@Z @1039
     ?equals@ReorderingBuffer@icu_68@@QEBACPEBE0@Z @1041
+    ?equals@UVector32@icu_68@@QEBACAEBV12@@Z @1043
+    ?fallback@ICUServiceKey@icu_68@@UEAACXZ @1068
+    ?findCodePoint@UnicodeSet@icu_68@@AEBAHH@Z @1099
+    ?first32@UCharCharacterIterator@icu_68@@UEAAHXZ @1112
     ?first32PostInc@UCharCharacterIterator@icu_68@@UEAAHXZ @1114
     ?gListHead@UMutex@icu_68@@0PEAV12@EA @1141
+    ?get@Char16Ptr@icu_68@@QEBAPEA_SXZ @1142
+    ?get@ConstChar16Ptr@icu_68@@QEBAPEB_SXZ @1143
     ?get@ICUService@icu_68@@QEBAPEAVUObject@2@AEBVUnicodeString@2@AEAW4UErrorCode@@@Z @1150
     ?get@ICUService@icu_68@@QEBAPEAVUObject@2@AEBVUnicodeString@2@PEAV42@AEAW4UErrorCode@@@Z @1151
+    ?getAlgorithmicDelta@Normalizer2Impl@icu_68@@AEBAHG@Z @1155
+    ?getAlias@?$MaybeStackArray@D$0CI@@icu_68@@QEBAPEADXZ @1156
+    ?getArrayLimit@?$MaybeStackArray@D$0CI@@icu_68@@QEBAPEADXZ @1165
+    ?getBuffer@UVector32@icu_68@@QEBAPEAHXZ @1182
+    ?getBuffer@UVector64@icu_68@@QEBAPEA_JXZ @1183
+    ?getCC@Normalizer2Impl@icu_68@@QEBAEG@Z @1186
+    ?getCCFromNoNo@Normalizer2Impl@icu_68@@AEBAEG@Z @1187
+    ?getCCFromNormalYesOrMaybe@Normalizer2Impl@icu_68@@SAEG@Z @1188
+    ?getCCFromYesOrMaybe@Normalizer2Impl@icu_68@@SAEG@Z @1189
+    ?getCharAt@UnicodeString@icu_68@@MEBA_SH@Z @1202
+    ?getCombiningClass@Normalizer2@icu_68@@UEBAEH@Z @1210
+    ?getDesiredLocale@Result@LocaleMatcher@icu_68@@QEBAPEBVLocale@3@XZ @1221
+    ?getElementStringLength@BytesTrieBuilder@icu_68@@EEBAHH@Z @1268
+    ?getElementStringLength@UCharsTrieBuilder@icu_68@@EEBAHH@Z @1269
+    ?getElementUnit@BytesTrieBuilder@icu_68@@EEBA_SHH@Z @1270
+    ?getElementUnit@UCharsTrieBuilder@icu_68@@EEBA_SHH@Z @1271
+    ?getElementValue@BytesTrieBuilder@icu_68@@EEBAHH@Z @1272
+    ?getElementValue@UCharsTrieBuilder@icu_68@@EEBAHH@Z @1273
+    ?getErrors@IDNAInfo@icu_68@@QEBAIXZ @1278
+    ?getKey@ICUService@icu_68@@QEBAPEAVUObject@2@AEAVICUServiceKey@2@AEAW4UErrorCode@@@Z @1308
+    ?getKeyAndValue@ResourceTable@icu_68@@QEBACHAEAPEBDAEAVResourceValue@2@@Z @1312
+    ?getLastCC@ReorderingBuffer@icu_68@@QEBAEXZ @1320
+    ?getLength@LocalePriorityList@icu_68@@QEBAHXZ @1322
+    ?getLimit@ReorderingBuffer@icu_68@@QEAAPEA_SXZ @1325
     ?getLimitOfLinearMatch@UCharsTrieBuilder@icu_68@@EEBAHHHH@Z @1327
+    ?getMapping@Normalizer2Impl@icu_68@@AEBAPEBGG@Z @1337
+    ?getRangeCount@UnicodeSet@icu_68@@UEBAHXZ @1375
+    ?getRangeEnd@UnicodeSet@icu_68@@UEBAHH@Z @1376
+    ?getRangeStart@UnicodeSet@icu_68@@UEBAHH@Z @1377
+    ?getRawDecomposition@Hangul@icu_68@@SAXHQEA_S@Z @1379
+    ?getRawDecomposition@Normalizer2@icu_68@@UEBACHAEAVUnicodeString@2@@Z @1380
+    ?getRuleStatusVec@BreakIterator@icu_68@@UEAAHPEAHHAEAW4UErrorCode@@@Z @1387
+    ?getStart@ReorderingBuffer@icu_68@@QEAAPEA_SXZ @1398
     ?getString@Iterator@BytesTrie@icu_68@@QEBA?AVStringPiece@3@XZ @1428
+    ?getTimestamp@ICUService@icu_68@@IEBAHXZ @1450
+    ?getTrailCCFromCompYesAndZeroCC@Normalizer2Impl@icu_68@@AEBAEG@Z @1453
+    ?getType@UCharsDictionaryMatcher@icu_68@@UEBAHXZ @1456
+    ?getValue@Iterator@BytesTrie@icu_68@@QEBAHXZ @1465
+    ?hangulLVT@Normalizer2Impl@icu_68@@AEBAGXZ @1487
+    ?hasCompBoundaryBefore@Normalizer2Impl@icu_68@@AEBACHG@Z @1495
+    ?hasErrors@IDNAInfo@icu_68@@QEBACXZ @1501
+    ?hasMetaData@UnicodeString@icu_68@@UEBACXZ @1506
+    ?hasNamedArguments@MessagePattern@icu_68@@QEBACXZ @1508
+    ?hasNext@Iterator@BytesTrie@icu_68@@QEBACXZ @1509
+    ?hasNext@Iterator@UCharsTrie@icu_68@@QEBACXZ @1510
+    ?hasNext@UCharCharacterIterator@icu_68@@UEAACXZ @1512
+    ?hasNumberedArguments@MessagePattern@icu_68@@QEBACXZ @1513
+    ?hasPrevious@UCharCharacterIterator@icu_68@@UEAACXZ @1514
+    ?hasShortLength@UnicodeString@icu_68@@AEBACXZ @1515
+    ?hasStrings@UnicodeSet@icu_68@@AEBACXZ @1516
+    ?hashCode@UnicodeSet@icu_68@@UEBAHXZ @1524
+    ?inMessageFormatPattern@MessagePattern@icu_68@@AEAACH@Z @1527
+    ?inTopLevelChoiceMessage@MessagePattern@icu_68@@AEAACHW4UMessagePatternArgType@@@Z @1528
+    ?indexOf@UVector32@icu_68@@QEBAHHH@Z @1529
+    ?indexOf@UnicodeSet@icu_68@@QEBAHH@Z @1533
     ?indexOfElementWithNextUnit@BytesTrieBuilder@icu_68@@EEBAHHH_S@Z @1547
+    ?init@Normalizer2Impl@icu_68@@QEAAXPEBHPEBUUCPTrie@@PEBGPEBE@Z @1552
+    ?isAlgorithmicNoNo@Normalizer2Impl@icu_68@@QEBACG@Z @1573
+    ?isArgTypeChar@MessagePattern@icu_68@@CACH@Z @1574
+    ?isBogus@StringPair@icu_68@@QEBACXZ @1576
+    ?isBogus@UnicodeSet@icu_68@@QEBACXZ @1577
+    ?isBogus@UnicodeString@icu_68@@QEBACXZ @1578
+    ?isBufferClone@BreakIterator@icu_68@@QEAACXZ @1580
     ?isChoice@MessagePattern@icu_68@@AEAACH@Z @1583
+    ?isCompNo@Normalizer2Impl@icu_68@@QEBACG@Z @1585
+    ?isCompYesAndZeroCC@Normalizer2Impl@icu_68@@AEBACG@Z @1586
+    ?isDecompNoAlgorithmic@Normalizer2Impl@icu_68@@AEBACG@Z @1588
+    ?isDecompYes@Normalizer2Impl@icu_68@@QEBACG@Z @1589
+    ?isDecompYesAndZeroCC@Normalizer2Impl@icu_68@@AEBACG@Z @1590
+    ?isDefault@ICUService@icu_68@@UEBACXZ @1591
+    ?isEmpty@ReorderingBuffer@icu_68@@QEBACXZ @1593
+    ?isEmpty@UVector32@icu_68@@QEBACXZ @1594
+    ?isEmpty@UVector64@icu_68@@QEBACXZ @1595
+    ?isEmpty@UVector@icu_68@@QEBACXZ @1596
+    ?isEmpty@UnicodeSet@icu_68@@UEBACXZ @1597
+    ?isFailure@ErrorCode@icu_68@@QEBACXZ @1600
+    ?isFrozen@UnicodeSet@icu_68@@QEBACXZ @1604
+    ?isJamoVT@Normalizer2Impl@icu_68@@CACG@Z @1617
+    ?isMaybe@Normalizer2Impl@icu_68@@AEBACG@Z @1619
+    ?isMaybeOrNonZeroCC@Normalizer2Impl@icu_68@@AEBACG@Z @1620
+    ?isMostDecompYesAndZeroCC@Normalizer2Impl@icu_68@@AEBACG@Z @1621
     ?isOrdinal@MessagePattern@icu_68@@AEAACH@Z @1627
     ?isPlural@MessagePattern@icu_68@@AEAACH@Z @1628
     ?isSelect@MessagePattern@icu_68@@AEAACH@Z @1630
+    ?isString@UnicodeSetIterator@icu_68@@QEBACXZ @1631
+    ?isSuccess@ErrorCode@icu_68@@QEBACXZ @1632
+    ?isTrailCC01ForCompBoundaryAfter@Normalizer2Impl@icu_68@@AEBACG@Z @1635
+    ?isTransitionalDifferent@IDNAInfo@icu_68@@QEBACXZ @1636
+    ?isUnprintable@ICU_Utility@icu_68@@SACH@Z @1637
+    ?jdkAposMode@MessageImpl@icu_68@@SACAEBVMessagePattern@2@@Z @1645
     ?kFiveByteDeltaLead@BytesTrie@icu_68@@0HB @1648
     ?kFiveByteValueLead@BytesTrie@icu_68@@0HB @1649
     ?kFourByteDeltaLead@BytesTrie@icu_68@@0HB @1650
@@ -81,36 +264,224 @@ EXPORTS
     ?kThreeUnitValueLead@UCharsTrie@icu_68@@0HB @1690
     ?kValueIsFinal@BytesTrie@icu_68@@0HB @1691
     ?kValueIsFinal@UCharsTrie@icu_68@@0HB @1692
+    ?kind@LocaleKey@icu_68@@UEBAHXZ @1694
+    ?last@UCharCharacterIterator@icu_68@@UEAA_SXZ @1700
+    ?lastElementi@UVector32@icu_68@@QEBAHXZ @1702
+    ?lastElementi@UVector64@icu_68@@QEBA_JXZ @1703
+    ?length@CharString@icu_68@@QEBAHXZ @1720
+    ?length@ReorderingBuffer@icu_68@@QEBAHXZ @1721
+    ?load@?$_Atomic_storage@H$03@std@@QEBAHW4memory_order@2@@Z @1726
+    ?load@?$_Atomic_storage@H$03@std@@QEBAHXZ @1727
+    ?load@?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEBAPEAVmutex@2@W4memory_order@2@@Z @1728
+    ?load@?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEBAPEAVmutex@2@XZ @1729
+    ?load@?$atomic@H@std@@QEDAHW4memory_order@2@@Z @1730
+    ?load@?$atomic@H@std@@QEDAHXZ @1731
+    ?load@?$atomic@PEAVmutex@std@@@std@@QEDAPEAVmutex@2@W4memory_order@2@@Z @1732
+    ?load@?$atomic@PEAVmutex@std@@@std@@QEDAPEAVmutex@2@XZ @1733
+    ?localeAt@LocalePriorityList@icu_68@@QEBAPEBVLocale@2@H@Z @1735
+    ?mapAlgorithmic@Normalizer2Impl@icu_68@@AEBAHHG@Z @1745
+    ?matchNodesCanHaveValues@BytesTrieBuilder@icu_68@@EEBACXZ @1746
     ?matches@UnicodeFilter@icu_68@@UEAA?AW4UMatchDegree@2@AEBVReplaceable@2@AEAHHC@Z @1751
     ?move32@UCharCharacterIterator@icu_68@@UEAAHHW4EOrigin@CharacterIterator@2@@Z @1757
+    ?move@UCharCharacterIterator@icu_68@@UEAAHHW4EOrigin@CharacterIterator@2@@Z @1758
     ?next32@UCharCharacterIterator@icu_68@@UEAAHXZ @1764
     ?next32PostInc@UCharCharacterIterator@icu_68@@UEAAHXZ @1765
     ?next@RuleBasedBreakIterator@icu_68@@UEAAHH@Z @1775
+    ?nextCapacity@UnicodeSet@icu_68@@CAHH@Z @1783
+    ?noNext@Iterator@Edits@icu_68@@AEAACXZ @1793
+    ?norm16HasCompBoundaryAfter@Normalizer2Impl@icu_68@@AEBACGC@Z @1794
+    ?norm16HasCompBoundaryBefore@Normalizer2Impl@icu_68@@AEBACG@Z @1795
+    ?norm16HasDecompBoundaryAfter@Normalizer2Impl@icu_68@@QEBACG@Z @1796
+    ?norm16HasDecompBoundaryBefore@Normalizer2Impl@icu_68@@QEBACG@Z @1797
+    ?notifyListener@ICUService@icu_68@@MEBAXAEAVEventListener@2@@Z @1808
+    ?orphanLocaleAt@LocalePriorityList@icu_68@@QEAAPEAVLocale@2@H@Z @1813
     ?parseArgNumber@MessagePattern@icu_68@@CAHAEBVUnicodeString@2@HH@Z @1820
+    ?peeki@UVector32@icu_68@@QEBAHXZ @1841
+    ?pinIndex@UnicodeString@icu_68@@AEBAXAEAH@Z @1843
+    ?pinIndices@UnicodeString@icu_68@@AEBAXAEAH0@Z @1844
+    ?popFrame@UVector32@icu_68@@QEAAPEAHH@Z @1846
+    ?popFrame@UVector64@icu_68@@QEAAPEA_JH@Z @1847
+    ?popi@UVector32@icu_68@@QEAAHXZ @1849
+    ?popi@UVector64@icu_68@@QEAA_JXZ @1850
+    ?postParse@MessagePattern@icu_68@@AEAAXXZ @1851
+    ?prefix@ICUServiceKey@icu_68@@UEBAAEAVUnicodeString@2@AEAV32@@Z @1854
+    ?previous@UCharCharacterIterator@icu_68@@UEAA_SXZ @1860
+    ?readLength@Iterator@Edits@icu_68@@AEAAHH@Z @1875
+    ?readValue@BytesTrie@icu_68@@CAHPEBEH@Z @1877
     ?registerInstance@ICUService@icu_68@@QEAAPEBXPEAVUObject@2@AEBVUnicodeString@2@AEAW4UErrorCode@@@Z @1891
+    ?releaseBuffer@UnicodeString@icu_68@@QEAAXH@Z @1897
+    ?remove@ReorderingBuffer@icu_68@@QEAAXXZ @1900
+    ?remove@UnicodeString@icu_68@@QEAAAEAV12@XZ @1906
     ?removeAllElements@UVector@icu_68@@QEAAXXZ @1914
+    ?removeHardRef@UnifiedCache@icu_68@@AEBAHPEBVSharedObject@2@@Z @1920
+    ?removeRef@UnicodeString@icu_68@@AEAAHXZ @1923
+    ?removeSuffix@ReorderingBuffer@icu_68@@QEAAXH@Z @1925
+    ?remove_prefix@StringPiece@icu_68@@QEAAXH@Z @1927
+    ?remove_suffix@StringPiece@icu_68@@QEAAXH@Z @1928
+    ?replacementIndex@Iterator@Edits@icu_68@@QEBAHXZ @1938
+    ?reset@BytesTrie@icu_68@@QEAAAEAV12@XZ @1946
+    ?reset@Edits@icu_68@@QEAAXXZ @1948
+    ?reset@ErrorCode@icu_68@@QEAA?AW4UErrorCode@@XZ @1949
+    ?reset@IDNAInfo@icu_68@@AEAAXXZ @1951
+    ?reset@UCharsTrie@icu_68@@QEAAAEAV12@XZ @1955
+    ?resetToStackArray@?$MaybeStackArray@D$0CI@@icu_68@@AEAAXXZ @1960
+    ?resetToState64@UCharsTrie@icu_68@@QEAAAEAV12@_K@Z @1962
+    ?resetToState@BytesTrie@icu_68@@QEAAAEAV12@AEBVState@12@@Z @1963
+    ?resetToState@UCharsTrie@icu_68@@QEAAAEAV12@AEBVState@12@@Z @1964
+    ?set@ErrorCode@icu_68@@QEAAXW4UErrorCode@@@Z @1981
+    ?setComparer@UVector@icu_68@@QEAAP6ACTUElement@@0@ZP6AC00@Z@Z @1988
+    ?setDeleter@UVector@icu_68@@QEAAP6AXPEAX@ZP6AX0@Z@Z @1992
+    ?setDemotionPerDesiredLocale@Builder@LocaleMatcher@icu_68@@QEAAAEAV123@W4ULocMatchDemotion@@@Z @1993
+    ?setDirection@Builder@LocaleMatcher@icu_68@@QEAAAEAV123@W4ULocMatchDirection@@@Z @1994
+    ?setElementAt@UVector32@icu_68@@QEAAXHH@Z @1995
+    ?setElementAt@UVector64@icu_68@@QEAAX_JH@Z @1996
+    ?setErrorIndex@ParsePosition@icu_68@@QEAAXH@Z @1999
+    ?setFavorSubtag@Builder@LocaleMatcher@icu_68@@QEAAAEAV123@W4ULocMatchFavorSubtag@@@Z @2002
+    ?setIndex32@UCharCharacterIterator@icu_68@@UEAAHH@Z @2004
+    ?setIndex@ParsePosition@icu_68@@QEAAXH@Z @2005
+    ?setIndex@UCharCharacterIterator@icu_68@@UEAA_SH@Z @2006
     ?setIndexOnly@Normalizer@icu_68@@QEAAXH@Z @2007
+    ?setIterator@ReorderingBuffer@icu_68@@AEAAXXZ @2008
+    ?setLastUnit@Edits@icu_68@@AEAAXH@Z @2014
     ?setNoDefaultLocale@Builder@LocaleMatcher@icu_68@@QEAAAEAV123@XZ @2023
+    ?setReorderingLimit@ReorderingBuffer@icu_68@@QEAAXPEA_S@Z @2029
+    ?setText@UCharCharacterIterator@icu_68@@QEAAXVConstChar16Ptr@2@H@Z @2044
+    ?setZeroLength@UnicodeString@icu_68@@AEAAXXZ @2065
+    ?skipDelta@BytesTrie@icu_68@@CAPEBEPEBE@Z @2072
+    ?skipDelta@UCharsTrie@icu_68@@CAPEB_SPEB_S@Z @2073
     ?skipDouble@MessagePattern@icu_68@@AEAAHH@Z @2074
     ?skipElementsBySomeUnits@BytesTrieBuilder@icu_68@@EEBAHHHH@Z @2075
+    ?skipNodeValue@UCharsTrie@icu_68@@CAPEB_SPEB_SH@Z @2079
+    ?skipValue@BytesTrie@icu_68@@CAPEBEPEBE@Z @2081
+    ?skipValue@BytesTrie@icu_68@@CAPEBEPEBEH@Z @2082
+    ?skipValue@UCharsTrie@icu_68@@CAPEB_SPEB_S@Z @2083
+    ?skipValue@UCharsTrie@icu_68@@CAPEB_SPEB_SH@Z @2084
+    ?startIndex@Normalizer@icu_68@@QEBAHXZ @2109
+    ?stop@BytesTrie@icu_68@@AEAAXXZ @2114
+    ?stop@UCharsTrie@icu_68@@AEAAXXZ @2115
+    ?store@?$_Atomic_storage@H$03@std@@QEAAXH@Z @2116
+    ?store@?$_Atomic_storage@H$03@std@@QEAAXHW4memory_order@2@@Z @2117
+    ?store@?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEAAXQEAVmutex@2@@Z @2118
+    ?store@?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEAAXQEAVmutex@2@W4memory_order@2@@Z @2119
+    ?store@?$atomic@H@std@@QECAXH@Z @2120
+    ?store@?$atomic@H@std@@QECAXHW4memory_order@2@@Z @2121
+    ?store@?$atomic@PEAVmutex@std@@@std@@QECAXQEAVmutex@2@@Z @2122
+    ?store@?$atomic@PEAVmutex@std@@@std@@QECAXQEAVmutex@2@W4memory_order@2@@Z @2123
+    ?stringsSize@UnicodeSet@icu_68@@AEBAHXZ @2125
+    ?swapBuffers@UnicodeSet@icu_68@@AEAAXXZ @2129
+    ?toStringPiece@CharString@icu_68@@QEBA?AVStringPiece@2@XZ @2144
+    ?transform@BytesDictionaryMatcher@icu_68@@AEBAHH@Z @2159
+    ?unBogus@UnicodeString@icu_68@@AEAAXXZ @2168
+    ?updateNextIndexes@Iterator@Edits@icu_68@@AEAAXXZ @2177
+    ?updatePreviousIndexes@Iterator@Edits@icu_68@@AEAAXXZ @2178
+    ?valueResult@BytesTrie@icu_68@@CA?AW4UStringTrieResult@@H@Z @2193
+    ?valueResult@UCharsTrie@icu_68@@CA?AW4UStringTrieResult@@H@Z @2194
+    ?wrapIteratorWithFilter@FilteredBreakIteratorBuilder@icu_68@@QEAAPEAVBreakIterator@2@PEAV32@AEAW4UErrorCode@@@Z @2195
     res_getTableItemByIndex_68 @2233
+    u_isISOControl_68 @2286
     u_memset_68 @2320
+    u_setAtomicIncDecFunctions_68 @2322
+    u_setMutexFunctions_68 @2325
     u_strCompareIter_68 @2329
+    u_strncat_68 @2363
+    u_strncmp_68 @2365
+    u_strncpy_68 @2366
+    u_terminateChars_68 @2374
+    u_terminateUChar32s_68 @2375
+    u_terminateUChars_68 @2376
+    u_terminateWChars_68 @2377
+    ubidi_getLength_68 @2396
+    ubrk_close_68 @2434
+    ubrk_first_68 @2437
+    ubrk_last_68 @2445
+    ubrk_next_68 @2446
     ubrk_safeClone_68 @2453
+    ubrk_setUText_68 @2455
+    ucache_compareKeys_68 @2457
+    ucache_deleteKey_68 @2458
+    ucache_hashKeys_68 @2459
+    ucasemap_getBreakIterator_68 @2473
+    ucasemap_getOptions_68 @2475
     ucasemap_setBreakIterator_68 @2477
+    ucasemap_setOptions_68 @2479
+    ucnv_getMaxCharSize_68 @2519
+    ucnv_getMinCharSize_68 @2520
     ucnv_getName_68 @2521
+    ucnv_getPlatform_68 @2523
+    ucnv_getStarters_68 @2526
+    ucnv_setFallback_68 @2549
+    ucnv_setFromUCallBack_68 @2550
+    ucnv_setToUCallBack_68 @2553
+    ucnv_usesFallback_68 @2561
+    ucptrie_getType_68 @2575
+    ucptrie_getValueWidth_68 @2576
+    udata_getRawMemory_68 @2604
     udata_printError_68 @2609
+    udata_readInt16_68 @2610
+    udata_readInt32_68 @2611
+    uenum_count_68 @2619
     uenum_next_68 @2621
+    uenum_reset_68 @2625
+    uenum_unext_68 @2627
+    uhash_compareChars_68 @2630
+    uhash_compareLong_68 @2632
+    uhash_compareUChars_68 @2633
     uhash_nextElement_68 @2655
     uhash_removeAll_68 @2660
     uhash_removeElement_68 @2661
+    uhash_setKeyComparator_68 @2664
+    uhash_setKeyDeleter_68 @2665
+    uhash_setKeyHasher_68 @2666
+    uhash_setValueComparator_68 @2668
+    uhash_setValueDeleter_68 @2669
+    uidna_close_68 @2672
+    uiter_getState_68 @2686
     uiter_previous32_68 @2688
+    uiter_setState_68 @2691
+    uldn_close_68 @2695
+    uldn_getContext_68 @2696
+    uldn_getDialectHandling_68 @2697
     uldn_getLocale_68 @2698
+    ulist_count_keyword_values_68 @2713
+    umutablecptrie_get_68 @2786
+    unorm2_close_68 @2791
+    unorm2_composePair_68 @2792
+    unorm2_getCombiningClass_68 @2793
+    uprv_asciitolower_68 @2823
+    uprv_deleteUObject_68 @2832
+    uprv_ebcdictolower_68 @2841
+    uprv_int32Comparator_68 @2857
+    uprv_isASCIILetter_68 @2858
+    uprv_max_68 @2869
+    uprv_min_68 @2871
     uprv_stableBinarySearch_68 @2881
+    uprv_stricmp_68 @2883
+    uprv_strnicmp_68 @2885
+    uprv_toupper_68 @2888
+    uprv_uint16Comparator_68 @2893
+    uprv_uint32Comparator_68 @2894
+    upvec_getArray_68 @2900
+    upvec_getRow_68 @2901
+    ures_getKey_68 @2917
+    ures_getLocaleByType_68 @2919
+    ures_getLocaleInternal_68 @2920
+    ures_getLocale_68 @2921
+    uset_getSerializedRangeCount_68 @2994
     uset_getSerializedRange_68 @2995
+    uset_isFrozen_68 @2999
     uset_serializedContains_68 @3013
     utext_clone_68 @3031
+    utext_copy_68 @3033
     utext_current32_68 @3034
     utext_equals_68 @3035
+    utext_extract_68 @3036
+    utext_freeze_68 @3037
+    utext_getNativeIndex_68 @3038
+    utext_hasMetaData_68 @3040
+    utext_isLengthExpensive_68 @3041
+    utext_isWritable_68 @3042
+    utext_nativeLength_68 @3044
+    utext_replace_68 @3055
     utext_setNativeIndex_68 @3056
     utf8_countTrailBytes_68 @3060
+    utrie2_isFrozen_68 @3084

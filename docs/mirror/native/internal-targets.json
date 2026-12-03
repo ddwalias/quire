@@ -3778,10 +3778,6 @@
         "rva": "0x37ee0",
         "parked": true
       },
-      "?readLength@Iterator@Edits@icu_68@@AEAAHH@Z": {
-        "rva": "0x16b00",
-        "parked": true
-      },
       "??0ErrorCode@icu_68@@QEAA@AEBV01@@Z": {
         "rva": "0x16d80",
         "parked": true
@@ -3796,10 +3792,6 @@
       },
       "uset_toPattern_68": {
         "rva": "0xcd990",
-        "parked": true
-      },
-      "?isFrozen@UnicodeSet@icu_68@@QEBACXZ": {
-        "rva": "0x3bf0",
         "parked": true
       },
       "?normalize@FilteredNormalizer2@icu_68@@AEBAAEAVUnicodeString@2@AEBV32@AEAV32@W4USetSpanCondition@@AEAW4UErrorCode@@@Z": {
@@ -3874,10 +3866,6 @@
         "rva": "0xb8990",
         "parked": true
       },
-      "upvec_getRow_68": {
-        "rva": "0x41d00",
-        "parked": true
-      },
       "?maybeTrace@ResourceTracer@icu_68@@QEBAXPEBD@Z": {
         "rva": "0x1080",
         "parked": true
@@ -3918,18 +3906,6 @@
         "rva": "0xdf430",
         "parked": true
       },
-      "?hasPrevious@UCharCharacterIterator@icu_68@@UEAACXZ": {
-        "rva": "0x6be50",
-        "parked": true
-      },
-      "?charAt@UnicodeString@icu_68@@QEBA_SH@Z": {
-        "rva": "0x1da0",
-        "parked": true
-      },
-      "?setElementAt@UVector32@icu_68@@QEAAXHH@Z": {
-        "rva": "0xed0a0",
-        "parked": true
-      },
       "?lastIndexOf@UnicodeString@icu_68@@QEBAHVConstChar16Ptr@2@HHH@Z": {
         "rva": "0x3fc0",
         "parked": true
@@ -3946,32 +3922,12 @@
         "rva": "0x1b40",
         "parked": true
       },
-      "?reset@Edits@icu_68@@QEAAXXZ": {
-        "rva": "0x16b50",
-        "parked": true
-      },
-      "?getRuleStatusVec@BreakIterator@icu_68@@UEAAHPEAHHAEAW4UErrorCode@@@Z": {
-        "rva": "0x9d50",
-        "parked": true
-      },
-      "?isTrailCC01ForCompBoundaryAfter@Normalizer2Impl@icu_68@@AEBACG@Z": {
-        "rva": "0xf140",
-        "parked": true
-      },
       "ubiditransform_close_68": {
         "rva": "0x5e4c0",
         "parked": true
       },
       "?isJamo@Hangul@icu_68@@SACH@Z": {
         "rva": "0xf060",
-        "parked": true
-      },
-      "??0?$MaybeStackArray@D$0CI@@icu_68@@QEAA@XZ": {
-        "rva": "0x6180",
-        "parked": true
-      },
-      "ures_getLocale_68": {
-        "rva": "0xc7d00",
         "parked": true
       },
       "u_getPropertyName_68": {
@@ -3982,20 +3938,12 @@
         "rva": "0xcd320",
         "parked": true
       },
-      "??B?$atomic@H@std@@QEDAHXZ": {
-        "rva": "0x68d0",
-        "parked": true
-      },
       "?fetch_sub@?$_Atomic_pointer@PEAVmutex@std@@@std@@QEAAPEAVmutex@2@_JW4memory_order@2@@Z": {
         "rva": "0x7220",
         "parked": true
       },
       "?createWithCanonicalFallback@LocaleKey@icu_68@@SAPEAV12@PEBVUnicodeString@2@0HAEAW4UErrorCode@@@Z": {
         "rva": "0x51f90",
-        "parked": true
-      },
-      "??8DateInterval@icu_68@@UEBACAEBV01@@Z": {
-        "rva": "0x15680",
         "parked": true
       },
       "uloc_isRightToLeft_68": {
@@ -4050,10 +3998,6 @@
         "rva": "0xccdc0",
         "parked": true
       },
-      "?isTransitionalDifferent@IDNAInfo@icu_68@@QEBACXZ": {
-        "rva": "0xe80b0",
-        "parked": true
-      },
       "uiter_setUTF8_68": {
         "rva": "0x9c690",
         "parked": true
@@ -4072,10 +4016,6 @@
       },
       "?isNormalizedUTF8@FilteredNormalizer2@icu_68@@UEBACVStringPiece@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x18b80",
-        "parked": true
-      },
-      "?setDirection@Builder@LocaleMatcher@icu_68@@QEAAAEAV123@W4ULocMatchDirection@@@Z": {
-        "rva": "0x1b4a0",
         "parked": true
       },
       "?ref@StackUResourceBundle@icu_68@@QEAAAEAUUResourceBundle@@XZ": {
@@ -4182,10 +4122,6 @@
         "rva": "0xc9f0",
         "parked": true
       },
-      "??4ResourceTable@icu_68@@QEAAAEAV01@$$QEAV01@@Z": {
-        "rva": "0x6740",
-        "parked": true
-      },
       "uset_set_68": {
         "rva": "0xcd5f0",
         "parked": true
@@ -4214,10 +4150,6 @@
         "rva": "0x6f9c0",
         "parked": true
       },
-      "??8UVector32@icu_68@@QEAACAEBV01@@Z": {
-        "rva": "0xec9f0",
-        "parked": true
-      },
       "?_putNew@UnifiedCache@icu_68@@AEBAXAEBVCacheKeyBase@2@PEBVSharedObject@2@W4UErrorCode@@AEAW45@@Z": {
         "rva": "0xad950",
         "parked": true
@@ -4228,10 +4160,6 @@
       },
       "ubidi_setReorderingMode_68": {
         "rva": "0x5b9f0",
-        "parked": true
-      },
-      "?mapAlgorithmic@Normalizer2Impl@icu_68@@AEBAHHG@Z": {
-        "rva": "0xf190",
         "parked": true
       },
       "?build@BytesTrieBuilder@icu_68@@QEAAPEAVBytesTrie@2@W4UStringTrieBuildOption@@AEAW4UErrorCode@@@Z": {
@@ -4306,10 +4234,6 @@
         "rva": "0x40cf0",
         "parked": true
       },
-      "?getElementValue@BytesTrieBuilder@icu_68@@EEBAHH@Z": {
-        "rva": "0xc750",
-        "parked": true
-      },
       "usprep_open_68": {
         "rva": "0xd0d80",
         "parked": true
@@ -4324,14 +4248,6 @@
       },
       "udata_setAppData_68": {
         "rva": "0x969c0",
-        "parked": true
-      },
-      "?popFrame@UVector32@icu_68@@QEAAPEAHH@Z": {
-        "rva": "0x7d10",
-        "parked": true
-      },
-      "?_fetch@UnifiedCache@icu_68@@AEBAXPEBUUHashElement@@AEAPEBVSharedObject@2@AEAW4UErrorCode@@@Z": {
-        "rva": "0xad290",
         "parked": true
       },
       "?setMode@Normalizer@icu_68@@QEAAXW4UNormalizationMode@@@Z": {
@@ -4358,14 +4274,6 @@
         "rva": "0x5af90",
         "parked": true
       },
-      "?hangulLVT@Normalizer2Impl@icu_68@@AEBAGXZ": {
-        "rva": "0xed20",
-        "parked": true
-      },
-      "?hasErrors@IDNAInfo@icu_68@@QEBACXZ": {
-        "rva": "0xe7ed0",
-        "parked": true
-      },
       "?GetAppendBuffer@CharStringByteSink@icu_68@@UEAAPEADHHPEADHPEAH@Z": {
         "rva": "0xa750",
         "parked": true
@@ -4382,16 +4290,8 @@
         "rva": "0xe33a0",
         "parked": true
       },
-      "uset_isFrozen_68": {
-        "rva": "0x3bf0",
-        "parked": true
-      },
       "?appendZeroCC@ReorderingBuffer@icu_68@@QEAACPEB_S0AEAW4UErrorCode@@@Z": {
         "rva": "0x38f10",
-        "parked": true
-      },
-      "utext_replace_68": {
-        "rva": "0xde2b0",
         "parked": true
       },
       "?removeListener@ICUNotifier@icu_68@@UEAAXPEBVEventListener@2@AEAW4UErrorCode@@@Z": {
@@ -4416,10 +4316,6 @@
       },
       "uprv_pow_68": {
         "rva": "0x43bb0",
-        "parked": true
-      },
-      "?equals@UVector32@icu_68@@QEBACAEBV12@@Z": {
-        "rva": "0xec9f0",
         "parked": true
       },
       "?addAll@UnicodeSet@icu_68@@UEAAAEAV12@AEBV12@@Z": {
@@ -4454,10 +4350,6 @@
         "rva": "0x28760",
         "parked": true
       },
-      "?getAlgorithmicDelta@Normalizer2Impl@icu_68@@AEBAHG@Z": {
-        "rva": "0xdff0",
-        "parked": true
-      },
       "?hasChange@Iterator@Edits@icu_68@@QEBACXZ": {
         "rva": "0xb010",
         "parked": true
@@ -4472,10 +4364,6 @@
       },
       "?fetch_and@?$_Atomic_integral@H$03@std@@QEAAHHW4memory_order@2@@Z": {
         "rva": "0x71d0",
-        "parked": true
-      },
-      "?pinIndex@UnicodeString@icu_68@@AEBAXAEAH@Z": {
-        "rva": "0x4750",
         "parked": true
       },
       "?hasFCDBoundaryBefore@Normalizer2Impl@icu_68@@QEBACH@Z": {
@@ -4538,16 +4426,8 @@
         "rva": "0xd16a0",
         "parked": true
       },
-      "?wrapIteratorWithFilter@FilteredBreakIteratorBuilder@icu_68@@QEAAPEAVBreakIterator@2@PEAV32@AEAW4UErrorCode@@@Z": {
-        "rva": "0xa510",
-        "parked": true
-      },
       "?getNorm16@Normalizer2Impl@icu_68@@QEBAGH@Z": {
         "rva": "0xeb00",
-        "parked": true
-      },
-      "uprv_toupper_68": {
-        "rva": "0x12170",
         "parked": true
       },
       "??0SimpleFilteredBreakIteratorBuilder@icu_68@@QEAA@AEBVLocale@1@AEAW4UErrorCode@@@Z": {
@@ -4556,10 +4436,6 @@
       },
       "?applyPatternIgnoreSpace@UnicodeSet@icu_68@@AEAAXAEBVUnicodeString@2@AEAVParsePosition@2@PEBVSymbolTable@2@AEAW4UErrorCode@@@Z": {
         "rva": "0xb4760",
-        "parked": true
-      },
-      "uprv_int32Comparator_68": {
-        "rva": "0x575e0",
         "parked": true
       },
       "uset_removeAllStrings_68": {
@@ -4604,10 +4480,6 @@
       },
       "uloc_getScript_68": {
         "rva": "0x9e590",
-        "parked": true
-      },
-      "?empty@StringPiece@icu_68@@QEBACXZ": {
-        "rva": "0x2f20",
         "parked": true
       },
       "uhash_find_68": {
@@ -4664,10 +4536,6 @@
       },
       "?oldLength@Iterator@Edits@icu_68@@QEBAHXZ": {
         "rva": "0x2580",
-        "parked": true
-      },
-      "u_terminateUChar32s_68": {
-        "rva": "0xd7c20",
         "parked": true
       },
       "??0UObject@icu_68@@QEAA@AEBV01@@Z": {
@@ -4774,16 +4642,8 @@
         "rva": "0x3370",
         "parked": true
       },
-      "utext_hasMetaData_68": {
-        "rva": "0xdd2e0",
-        "parked": true
-      },
       "?getBuffer@UnicodeString@icu_68@@QEBAPEB_SXZ": {
         "rva": "0x3350",
-        "parked": true
-      },
-      "?data@CharString@icu_68@@QEBAPEBDXZ": {
-        "rva": "0x1de0",
         "parked": true
       },
       "?handleDefault@ICUService@icu_68@@MEBAPEAVUObject@2@AEBVICUServiceKey@2@PEAVUnicodeString@2@AEAW4UErrorCode@@@Z": {
@@ -4850,10 +4710,6 @@
         "rva": "0x40b0",
         "parked": true
       },
-      "??0StringPiece@icu_68@@QEAA@PEBD@Z": {
-        "rva": "0x55490",
-        "parked": true
-      },
       "?hasCompBoundaryAfter@Normalizer2Impl@icu_68@@QEBACHC@Z": {
         "rva": "0xed30",
         "parked": true
@@ -4864,10 +4720,6 @@
       },
       "?lastIndexOf@UnicodeString@icu_68@@QEBAHPEB_SHHHH@Z": {
         "rva": "0xbb5a0",
-        "parked": true
-      },
-      "utext_nativeLength_68": {
-        "rva": "0xdd400",
         "parked": true
       },
       "?compact@UnicodeSet@icu_68@@UEAAAEAV12@XZ": {
@@ -4906,10 +4758,6 @@
         "rva": "0x4cf0",
         "parked": true
       },
-      "?getStart@ReorderingBuffer@icu_68@@QEAAPEA_SXZ": {
-        "rva": "0xecf0",
-        "parked": true
-      },
       "?nextNormalize@Normalizer@icu_68@@AEAACXZ": {
         "rva": "0x401e0",
         "parked": true
@@ -4926,24 +4774,12 @@
         "rva": "0x43bd0",
         "parked": true
       },
-      "?getElementStringLength@BytesTrieBuilder@icu_68@@EEBAHH@Z": {
-        "rva": "0xc6d0",
-        "parked": true
-      },
       "??0ResourceBundle@icu_68@@QEAA@AEBVUnicodeString@1@AEBVLocale@1@AEAW4UErrorCode@@@Z": {
         "rva": "0x4f650",
         "parked": true
       },
       "??_4?$_Atomic_integral_facade@H@std@@QECAHH@Z": {
         "rva": "0x69d0",
-        "parked": true
-      },
-      "??0Result@LocaleMatcher@icu_68@@AEAA@PEBVLocale@2@0HHC@Z": {
-        "rva": "0x1a460",
-        "parked": true
-      },
-      "??4BytesDictionaryMatcher@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x6640",
         "parked": true
       },
       "?next@Iterator@Edits@icu_68@@QEAACAEAW4UErrorCode@@@Z": {
@@ -4964,10 +4800,6 @@
       },
       "ucurr_getName_68": {
         "rva": "0x935f0",
-        "parked": true
-      },
-      "??A?$MaybeStackArray@D$0CI@@icu_68@@QEBAAEBD_J@Z": {
-        "rva": "0x68a0",
         "parked": true
       },
       "?build@StringTrieBuilder@icu_68@@IEAAXW4UStringTrieBuildOption@@HAEAW4UErrorCode@@@Z": {
@@ -4994,16 +4826,8 @@
         "rva": "0x983d0",
         "parked": true
       },
-      "?getRawDecomposition@Hangul@icu_68@@SAXHQEA_S@Z": {
-        "rva": "0xebb0",
-        "parked": true
-      },
       "??0SimpleLocaleKeyFactory@icu_68@@QEAA@PEAVUObject@1@AEBVUnicodeString@1@HH@Z": {
         "rva": "0x53510",
-        "parked": true
-      },
-      "?skipNodeValue@UCharsTrie@icu_68@@CAPEB_SPEB_SH@Z": {
-        "rva": "0x80a0",
         "parked": true
       },
       "?getStaticClassID@DateInterval@icu_68@@SAPEAXXZ": {
@@ -5048,10 +4872,6 @@
       },
       "??4?$_Atomic_integral_facade@H@std@@QEAAAEAU01@AEBU01@@Z": {
         "rva": "0x6610",
-        "parked": true
-      },
-      "ucnv_getMaxCharSize_68": {
-        "rva": "0x6ec20",
         "parked": true
       },
       "?init@Normalizer@icu_68@@AEAAXXZ": {
@@ -5150,10 +4970,6 @@
         "rva": "0x9c770",
         "parked": true
       },
-      "?last@UCharCharacterIterator@icu_68@@UEAA_SXZ": {
-        "rva": "0x6bf00",
-        "parked": true
-      },
       "?containsNone@UnicodeSet@icu_68@@QEBACHH@Z": {
         "rva": "0xb05a0",
         "parked": true
@@ -5180,10 +4996,6 @@
       },
       "??0ICULocaleService@icu_68@@QEAA@AEBVUnicodeString@1@@Z": {
         "rva": "0x52770",
-        "parked": true
-      },
-      "?replacementIndex@Iterator@Edits@icu_68@@QEBAHXZ": {
-        "rva": "0xb070",
         "parked": true
       },
       "ucnv_isFixedWidth_68": {
@@ -5246,14 +5058,6 @@
         "rva": "0x1090",
         "parked": true
       },
-      "?skipValue@BytesTrie@icu_68@@CAPEBEPEBEH@Z": {
-        "rva": "0x8100",
-        "parked": true
-      },
-      "?load@?$_Atomic_storage@H$03@std@@QEBAHXZ": {
-        "rva": "0x68d0",
-        "parked": true
-      },
       "?getDynamicClassID@UVector@icu_68@@UEBAPEAXXZ": {
         "rva": "0xebf60",
         "parked": true
@@ -5296,10 +5100,6 @@
       },
       "?moveIndex32@UnicodeString@icu_68@@QEBAHHH@Z": {
         "rva": "0xbb680",
-        "parked": true
-      },
-      "uhash_compareUChars_68": {
-        "rva": "0x98470",
         "parked": true
       },
       "ubrk_getRuleStatusVec_68": {
@@ -5350,10 +5150,6 @@
         "rva": "0x79cd0",
         "parked": true
       },
-      "?countParts@MessagePattern@icu_68@@QEBAHXZ": {
-        "rva": "0x32cb0",
-        "parked": true
-      },
       "u_strFromUTF8WithSub_68": {
         "rva": "0xd9320",
         "parked": true
@@ -5364,14 +5160,6 @@
       },
       "?compare_exchange_weak@?$atomic@PEAVmutex@std@@@std@@QECA_NAEAPEAVmutex@2@QEAV32@W4memory_order@2@2@Z": {
         "rva": "0x7040",
-        "parked": true
-      },
-      "?findCodePoint@UnicodeSet@icu_68@@AEBAHH@Z": {
-        "rva": "0xb0c90",
-        "parked": true
-      },
-      "??B?$atomic@PEAVmutex@std@@@std@@QEBAPEAVmutex@1@XZ": {
-        "rva": "0x1de0",
         "parked": true
       },
       "ucnv_getDefaultName_68": {
@@ -5390,10 +5178,6 @@
         "rva": "0x11050",
         "parked": true
       },
-      "uidna_close_68": {
-        "rva": "0x8270",
-        "parked": true
-      },
       "?format@SimpleFormatter@icu_68@@QEBAAEAVUnicodeString@2@AEBV32@0AEAV32@AEAW4UErrorCode@@@Z": {
         "rva": "0x54040",
         "parked": true
@@ -5408,10 +5192,6 @@
       },
       "?getCanonStartSet@Normalizer2Impl@icu_68@@QEBACHAEAVUnicodeSet@2@@Z": {
         "rva": "0x3d7a0",
-        "parked": true
-      },
-      "ures_getLocaleInternal_68": {
-        "rva": "0xc7d00",
         "parked": true
       },
       "?findNextFCDBoundary@Normalizer2Impl@icu_68@@AEBAPEB_SPEB_S0@Z": {
@@ -5452,14 +5232,6 @@
       },
       "?doCaseCompare@UnicodeString@icu_68@@AEBACHHAEBV12@HHI@Z": {
         "rva": "0x2d30",
-        "parked": true
-      },
-      "?hasCompBoundaryBefore@Normalizer2Impl@icu_68@@AEBACHG@Z": {
-        "rva": "0xeda0",
-        "parked": true
-      },
-      "?swapBuffers@UnicodeSet@icu_68@@AEAAXXZ": {
-        "rva": "0xb2ac0",
         "parked": true
       },
       "?decomposeShort@Normalizer2Impl@icu_68@@AEBAPEB_SPEB_S0CCAEAVReorderingBuffer@2@AEAW4UErrorCode@@@Z": {
@@ -5506,10 +5278,6 @@
         "rva": "0x20de0",
         "parked": true
       },
-      "?unBogus@UnicodeString@icu_68@@AEAAXXZ": {
-        "rva": "0xbc610",
-        "parked": true
-      },
       "ucasemap_getLocale_68": {
         "rva": "0x9cb0",
         "parked": true
@@ -5530,10 +5298,6 @@
         "rva": "0xed760",
         "parked": true
       },
-      "?isArgTypeChar@MessagePattern@icu_68@@CACH@Z": {
-        "rva": "0x32f50",
-        "parked": true
-      },
       "uprv_tzname_68": {
         "rva": "0x43c60",
         "parked": true
@@ -5544,10 +5308,6 @@
       },
       "?getSupportedIndex@Result@LocaleMatcher@icu_68@@QEBAHXZ": {
         "rva": "0x2590",
-        "parked": true
-      },
-      "?isDecompYes@Normalizer2Impl@icu_68@@QEBACG@Z": {
-        "rva": "0xef30",
         "parked": true
       },
       "?handleSafePrevious@RuleBasedBreakIterator@icu_68@@AEAAHH@Z": {
@@ -5598,16 +5358,8 @@
         "rva": "0x7a0e0",
         "parked": true
       },
-      "?doCharAt@UnicodeString@icu_68@@AEBA_SH@Z": {
-        "rva": "0x1da0",
-        "parked": true
-      },
       "?insertElementAt@UVector32@icu_68@@QEAAXHHAEAW4UErrorCode@@@Z": {
         "rva": "0xece30",
-        "parked": true
-      },
-      "ucnv_getPlatform_68": {
-        "rva": "0x6f050",
         "parked": true
       },
       "uprv_malloc_68": {
@@ -5654,10 +5406,6 @@
         "rva": "0x1d340",
         "parked": true
       },
-      "?resetToState64@UCharsTrie@icu_68@@QEAAAEAV12@_K@Z": {
-        "rva": "0x7f10",
-        "parked": true
-      },
       "utrace_vformat_68": {
         "rva": "0xe02e0",
         "parked": true
@@ -5666,20 +5414,12 @@
         "rva": "0x20f0",
         "parked": true
       },
-      "udata_readInt32_68": {
-        "rva": "0x97730",
-        "parked": true
-      },
       "ucase_toFullFolding_68": {
         "rva": "0x61270",
         "parked": true
       },
       "??1ICUServiceFactory@icu_68@@UEAA@XZ": {
         "rva": "0x503f0",
-        "parked": true
-      },
-      "?hasNext@Iterator@BytesTrie@icu_68@@QEBACXZ": {
-        "rva": "0xd250",
         "parked": true
       },
       "?build@SimpleFilteredBreakIteratorBuilder@icu_68@@UEAAPEAVBreakIterator@2@PEAV32@AEAW4UErrorCode@@@Z": {
@@ -5730,10 +5470,6 @@
         "rva": "0xecf80",
         "parked": true
       },
-      "??4ParsePosition@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x40990",
-        "parked": true
-      },
       "??8StringEnumeration@icu_68@@UEBACAEBV01@@Z": {
         "rva": "0xd5f10",
         "parked": true
@@ -5782,10 +5518,6 @@
         "rva": "0x4c30",
         "parked": true
       },
-      "uiter_getState_68": {
-        "rva": "0x9c1e0",
-        "parked": true
-      },
       "?getType@ResourceBundle@icu_68@@QEBA?AW4UResType@@XZ": {
         "rva": "0x4f4f0",
         "parked": true
@@ -5798,20 +5530,12 @@
         "rva": "0x268f0",
         "parked": true
       },
-      "?skipDelta@UCharsTrie@icu_68@@CAPEB_SPEB_S@Z": {
-        "rva": "0x8070",
-        "parked": true
-      },
       "??0DictionaryMatcher@icu_68@@QEAA@AEBV01@@Z": {
         "rva": "0x6380",
         "parked": true
       },
       "?size@UVector@icu_68@@QEBAHXZ": {
         "rva": "0x40b0",
-        "parked": true
-      },
-      "?_Negate@?$_Atomic_integral_facade@H@std@@SAHH@Z": {
-        "rva": "0x6f40",
         "parked": true
       },
       "?getKorean@Locale@icu_68@@SAAEBV12@XZ": {
@@ -5836,10 +5560,6 @@
       },
       "ulist_reset_keyword_values_iterator_68": {
         "rva": "0x9cc20",
-        "parked": true
-      },
-      "?currentID@ICUServiceKey@icu_68@@UEBAAEAVUnicodeString@2@AEAV32@@Z": {
-        "rva": "0x508a0",
         "parked": true
       },
       "??Z?$_Atomic_pointer@PEAVmutex@std@@@std@@QECAPEAVmutex@1@_J@Z": {
@@ -5870,16 +5590,8 @@
         "rva": "0xbea50",
         "parked": true
       },
-      "?equalNodes@StringTrieBuilder@icu_68@@SACPEBX0@Z": {
-        "rva": "0x55be0",
-        "parked": true
-      },
       "ubidi_isInverse_68": {
         "rva": "0x5ad70",
-        "parked": true
-      },
-      "utext_copy_68": {
-        "rva": "0xdd050",
         "parked": true
       },
       "?cloneData@CharString@icu_68@@QEBAPEADAEAW4UErrorCode@@@Z": {
@@ -5894,10 +5606,6 @@
         "rva": "0x3bb0",
         "parked": true
       },
-      "uldn_close_68": {
-        "rva": "0x8270",
-        "parked": true
-      },
       "uiter_setCharacterIterator_68": {
         "rva": "0x9c2e0",
         "parked": true
@@ -5906,16 +5614,8 @@
         "rva": "0xc3a60",
         "parked": true
       },
-      "?copyErrorTo@LocaleBuilder@icu_68@@QEBACAEAW4UErrorCode@@@Z": {
-        "rva": "0x1b0b0",
-        "parked": true
-      },
       "??3UMemory@icu_68@@SAXPEAXPEBDH@Z": {
         "rva": "0xbfa80",
-        "parked": true
-      },
-      "uhash_setValueDeleter_68": {
-        "rva": "0x98d60",
         "parked": true
       },
       "?fetch_add@?$_Atomic_integral@H$03@std@@QEAAHHW4memory_order@2@@Z": {
@@ -5932,10 +5632,6 @@
       },
       "ucasemap_utf8ToUpper_68": {
         "rva": "0x66b30",
-        "parked": true
-      },
-      "?getBuffer@UVector64@icu_68@@QEBAPEA_JXZ": {
-        "rva": "0x7370",
         "parked": true
       },
       "?getDynamicClassID@Locale@icu_68@@UEBAPEAXXZ": {
@@ -5958,16 +5654,8 @@
         "rva": "0x6ba50",
         "parked": true
       },
-      "?isDecompYesAndZeroCC@Normalizer2Impl@icu_68@@AEBACG@Z": {
-        "rva": "0xef50",
-        "parked": true
-      },
       "?indexOf@UnicodeString@icu_68@@QEBAHH@Z": {
         "rva": "0x3630",
-        "parked": true
-      },
-      "utext_extract_68": {
-        "rva": "0xdd1f0",
         "parked": true
       },
       "ubidi_setLine_68": {
@@ -6032,10 +5720,6 @@
       },
       "??0Iterator@Edits@icu_68@@AEAA@PEBGHCC@Z": {
         "rva": "0x157f0",
-        "parked": true
-      },
-      "uprv_asciitolower_68": {
-        "rva": "0x11f50",
         "parked": true
       },
       "??1Iterator@Locale@icu_68@@UEAA@XZ": {
@@ -6118,10 +5802,6 @@
         "rva": "0x1aa0",
         "parked": true
       },
-      "?resetToStackArray@?$MaybeStackArray@D$0CI@@icu_68@@AEAAXXZ": {
-        "rva": "0x7ec0",
-        "parked": true
-      },
       "udata_getInfo_68": {
         "rva": "0x968b0",
         "parked": true
@@ -6174,10 +5854,6 @@
         "rva": "0xaa00",
         "parked": true
       },
-      "?setErrorIndex@ParsePosition@icu_68@@QEAAXH@Z": {
-        "rva": "0x40af0",
-        "parked": true
-      },
       "??4Iterator@UCharsTrie@icu_68@@QEAAAEAV012@AEBV012@@Z": {
         "rva": "0x6690",
         "parked": true
@@ -6196,10 +5872,6 @@
       },
       "?createKey@ICULocaleService@icu_68@@MEBAPEAVICUServiceKey@2@PEBVUnicodeString@2@HAEAW4UErrorCode@@@Z": {
         "rva": "0x52a90",
-        "parked": true
-      },
-      "uldn_getDialectHandling_68": {
-        "rva": "0x25f50",
         "parked": true
       },
       "??1DateInterval@icu_68@@UEAA@XZ": {
@@ -6258,20 +5930,12 @@
         "rva": "0xc620",
         "parked": true
       },
-      "?getAlias@?$MaybeStackArray@D$0CI@@icu_68@@QEBAPEADXZ": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "?getIndex@Normalizer@icu_68@@QEBAHXZ": {
         "rva": "0x3ff00",
         "parked": true
       },
       "??4ICUNotifier@icu_68@@QEAAAEAV01@AEBV01@@Z": {
         "rva": "0x8ac0",
-        "parked": true
-      },
-      "ubidi_getLength_68": {
-        "rva": "0x5a930",
         "parked": true
       },
       "?toUpper@CaseMap@icu_68@@SAHPEBDIPEB_SHPEA_SHPEAVEdits@2@AEAW4UErrorCode@@@Z": {
@@ -6302,20 +5966,12 @@
         "rva": "0xbaa60",
         "parked": true
       },
-      "?load@?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEBAPEAVmutex@2@W4memory_order@2@@Z": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "?getLocaleID@BreakIterator@icu_68@@QEBAPEBDW4ULocDataLocaleType@@AEAW4UErrorCode@@@Z": {
         "rva": "0x9d00",
         "parked": true
       },
       "?getAlias@StackUResourceBundle@icu_68@@QEAAPEAUUResourceBundle@@XZ": {
         "rva": "0x1090",
-        "parked": true
-      },
-      "?endIndex@Normalizer@icu_68@@QEBAHXZ": {
-        "rva": "0x3fe90",
         "parked": true
       },
       "?indexOf@UnicodeString@icu_68@@QEBAHPEB_SHH@Z": {
@@ -6336,10 +5992,6 @@
       },
       "??0StringCharacterIterator@icu_68@@QEAA@AEBVUnicodeString@1@H@Z": {
         "rva": "0x4fe20",
-        "parked": true
-      },
-      "?setIndex@UCharCharacterIterator@icu_68@@UEAA_SH@Z": {
-        "rva": "0x6c4d0",
         "parked": true
       },
       "ures_getAllItemsWithFallback_68": {
@@ -6410,16 +6062,8 @@
         "rva": "0x50ba0",
         "parked": true
       },
-      "?isEmpty@UnicodeSet@icu_68@@UEBACXZ": {
-        "rva": "0xb0f90",
-        "parked": true
-      },
       "?create@SimpleFactory@icu_68@@UEBAPEAVUObject@2@AEBVICUServiceKey@2@PEBVICUService@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x50620",
-        "parked": true
-      },
-      "utext_isLengthExpensive_68": {
-        "rva": "0xdd2f0",
         "parked": true
       },
       "??F?$_Atomic_pointer@PEAVmutex@std@@@std@@QECAPEAVmutex@1@H@Z": {
@@ -6450,20 +6094,12 @@
         "rva": "0xad240",
         "parked": true
       },
-      "ubrk_setUText_68": {
-        "rva": "0x5fcd0",
-        "parked": true
-      },
       "u_releaseDefaultConverter_68": {
         "rva": "0xd1b10",
         "parked": true
       },
       "??0BytesTrie@icu_68@@QEAA@AEBV01@@Z": {
         "rva": "0x6220",
-        "parked": true
-      },
-      "umutablecptrie_get_68": {
-        "rva": "0xa9180",
         "parked": true
       },
       "?loadRange@UnicodeSetIterator@icu_68@@MEAAXH@Z": {
@@ -6574,10 +6210,6 @@
         "rva": "0x9820",
         "parked": true
       },
-      "?getTimestamp@ICUService@icu_68@@IEBAHXZ": {
-        "rva": "0x51590",
-        "parked": true
-      },
       "?create@StringPair@icu_68@@SAPEAV12@AEBVUnicodeString@2@0AEAW4UErrorCode@@@Z": {
         "rva": "0x506b0",
         "parked": true
@@ -6598,20 +6230,12 @@
         "rva": "0x901e0",
         "parked": true
       },
-      "utrie2_isFrozen_68": {
-        "rva": "0xe3750",
-        "parked": true
-      },
       "?get@ErrorCode@icu_68@@QEBA?AW4UErrorCode@@XZ": {
         "rva": "0x40b0",
         "parked": true
       },
       "?appendCodeUnit@UnicodeStringAppendable@icu_68@@UEAAC_S@Z": {
         "rva": "0xb93e0",
-        "parked": true
-      },
-      "?getKeyAndValue@ResourceTable@icu_68@@QEBACHAEAPEBDAEAVResourceValue@2@@Z": {
-        "rva": "0xca470",
         "parked": true
       },
       "??0UnifiedCache@icu_68@@QEAA@AEAW4UErrorCode@@@Z": {
@@ -6674,10 +6298,6 @@
         "rva": "0x37ab0",
         "parked": true
       },
-      "?_inProgress@UnifiedCache@icu_68@@AEBACPEBVSharedObject@2@W4UErrorCode@@@Z": {
-        "rva": "0xad500",
-        "parked": true
-      },
       "?compare_exchange_strong@?$atomic@PEAVmutex@std@@@std@@QECA_NAEAPEAVmutex@2@QEAV32@@Z": {
         "rva": "0x7040",
         "parked": true
@@ -6710,16 +6330,8 @@
         "rva": "0x50190",
         "parked": true
       },
-      "?store@?$atomic@H@std@@QECAXH@Z": {
-        "rva": "0x81a0",
-        "parked": true
-      },
       "?get@ICULocaleService@icu_68@@QEBAPEAVUObject@2@AEBVLocale@2@HAEAW4UErrorCode@@@Z": {
         "rva": "0x52af0",
-        "parked": true
-      },
-      "?clear@StringPiece@icu_68@@QEAAXXZ": {
-        "rva": "0x2800",
         "parked": true
       },
       "?setKeywordValue@Locale@icu_68@@QEAAXVStringPiece@2@0AEAW4UErrorCode@@@Z": {
@@ -6826,14 +6438,6 @@
         "rva": "0x9ae0",
         "parked": true
       },
-      "?store@?$_Atomic_storage@H$03@std@@QEAAXHW4memory_order@2@@Z": {
-        "rva": "0x81b0",
-        "parked": true
-      },
-      "?getCombiningClass@Normalizer2@icu_68@@UEBAEH@Z": {
-        "rva": "0xa060",
-        "parked": true
-      },
       "?quickCheck@Normalizer@icu_68@@SA?AW4UNormalizationCheckResult@@AEBVUnicodeString@2@W4UNormalizationMode@@HAEAW4UErrorCode@@@Z": {
         "rva": "0x405f0",
         "parked": true
@@ -6856,10 +6460,6 @@
       },
       "?compare_exchange_weak@?$atomic@PEAVmutex@std@@@std@@QECA_NAEAPEAVmutex@2@QEAV32@W4memory_order@2@@Z": {
         "rva": "0x7040",
-        "parked": true
-      },
-      "?indexOf@UnicodeSet@icu_68@@QEBAHH@Z": {
-        "rva": "0xb0f40",
         "parked": true
       },
       "?setToEnd@CharacterIterator@icu_68@@QEAAHXZ": {
@@ -6918,10 +6518,6 @@
         "rva": "0x3fef0",
         "parked": true
       },
-      "?setText@UCharCharacterIterator@icu_68@@QEAAXVConstChar16Ptr@2@H@Z": {
-        "rva": "0x6c510",
-        "parked": true
-      },
       "?getLocale@ResourceBundle@icu_68@@QEBAAEBVLocale@2@XZ": {
         "rva": "0x4f230",
         "parked": true
@@ -6932,10 +6528,6 @@
       },
       "?matches@UnicodeSet@icu_68@@UEAA?AW4UMatchDegree@2@AEBVReplaceable@2@AEAHHC@Z": {
         "rva": "0xb1140",
-        "parked": true
-      },
-      "??0Result@LocaleMatcher@icu_68@@QEAA@$$QEAV012@@Z": {
-        "rva": "0x1ca70",
         "parked": true
       },
       "ulocimp_minimizeSubtags_68": {
@@ -7054,10 +6646,6 @@
         "rva": "0xcd370",
         "parked": true
       },
-      "?destinationIndex@Iterator@Edits@icu_68@@QEBAHXZ": {
-        "rva": "0xaf00",
-        "parked": true
-      },
       "?equals@UVector@icu_68@@QEBACAEBV12@@Z": {
         "rva": "0xebea0",
         "parked": true
@@ -7170,16 +6758,8 @@
         "rva": "0xbe7f0",
         "parked": true
       },
-      "?hashCode@UnicodeSet@icu_68@@UEBAHXZ": {
-        "rva": "0xb0f10",
-        "parked": true
-      },
       "?getDisplayNames@ICUService@icu_68@@QEBAAEAVUVector@2@AEAV32@AEBVLocale@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x50bf0",
-        "parked": true
-      },
-      "u_setMutexFunctions_68": {
-        "rva": "0xa9700",
         "parked": true
       },
       "ubidi_getCustomizedClass_68": {
@@ -7342,10 +6922,6 @@
         "rva": "0xbdab0",
         "parked": true
       },
-      "uprv_strnicmp_68": {
-        "rva": "0x12100",
-        "parked": true
-      },
       "u_islower_68": {
         "rva": "0x686b0",
         "parked": true
@@ -7380,14 +6956,6 @@
       },
       "??1DictionaryMatcher@icu_68@@UEAA@XZ": {
         "rva": "0x14fa0",
-        "parked": true
-      },
-      "??8UVector64@icu_68@@QEAACAEBV01@@Z": {
-        "rva": "0xed3c0",
-        "parked": true
-      },
-      "?setIndex@ParsePosition@icu_68@@QEAAXH@Z": {
-        "rva": "0x16ee0",
         "parked": true
       },
       "??0CharString@icu_68@@QEAA@PEBDHAEAW4UErrorCode@@@Z": {
@@ -7478,10 +7046,6 @@
         "rva": "0x1060",
         "parked": true
       },
-      "??0?$_Atomic_storage@H$03@std@@QEAA@H@Z": {
-        "rva": "0x61a0",
-        "parked": true
-      },
       "?fetch_or@?$_Atomic_integral@H$03@std@@QEAAHHW4memory_order@2@@Z": {
         "rva": "0x71f0",
         "parked": true
@@ -7518,10 +7082,6 @@
         "rva": "0xd61b0",
         "parked": true
       },
-      "?isSuccess@ErrorCode@icu_68@@QEBACXZ": {
-        "rva": "0x16ec0",
-        "parked": true
-      },
       "??0ConstChar16Ptr@icu_68@@QEAA@$$T@Z": {
         "rva": "0x1aa0",
         "parked": true
@@ -7542,10 +7102,6 @@
         "rva": "0xb48a0",
         "parked": true
       },
-      "uprv_stricmp_68": {
-        "rva": "0x12010",
-        "parked": true
-      },
       "u_strcmp_68": {
         "rva": "0xd76b0",
         "parked": true
@@ -7554,16 +7110,8 @@
         "rva": "0x69920",
         "parked": true
       },
-      "??4ResourceArray@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x6720",
-        "parked": true
-      },
       "u_isdigit_68": {
         "rva": "0x68450",
-        "parked": true
-      },
-      "ucnv_setFallback_68": {
-        "rva": "0x6f920",
         "parked": true
       },
       "?preceding@RuleBasedBreakIterator@icu_68@@UEAAHH@Z": {
@@ -7572,10 +7120,6 @@
       },
       "?currentDescriptor@ICUServiceKey@icu_68@@UEBAAEAVUnicodeString@2@AEAV32@@Z": {
         "rva": "0x50850",
-        "parked": true
-      },
-      "??BChar16Ptr@icu_68@@QEBAPEA_SXZ": {
-        "rva": "0x1de0",
         "parked": true
       },
       "?readValue@UCharsTrie@icu_68@@CAHPEB_SH@Z": {
@@ -7630,20 +7174,12 @@
         "rva": "0xe1b70",
         "parked": true
       },
-      "?stringsSize@UnicodeSet@icu_68@@AEBAHXZ": {
-        "rva": "0xb2ab0",
-        "parked": true
-      },
       "?buildBytes@BytesTrieBuilder@icu_68@@AEAAXW4UStringTrieBuildOption@@AEAW4UErrorCode@@@Z": {
         "rva": "0xc250",
         "parked": true
       },
       "?getCanadaFrench@Locale@icu_68@@SAAEBV12@XZ": {
         "rva": "0x28740",
-        "parked": true
-      },
-      "ucache_compareKeys_68": {
-        "rva": "0xa510",
         "parked": true
       },
       "?isNormalized@FilteredNormalizer2@icu_68@@UEBACAEBVUnicodeString@2@AEAW4UErrorCode@@@Z": {
@@ -7672,10 +7208,6 @@
       },
       "ucpmap_getRange_68": {
         "rva": "0x901b0",
-        "parked": true
-      },
-      "?reset@BytesTrie@icu_68@@QEAAAEAV12@XZ": {
-        "rva": "0x7ea0",
         "parked": true
       },
       "ulocimp_canonicalize_68": {
@@ -7734,10 +7266,6 @@
         "rva": "0x1a420",
         "parked": true
       },
-      "?countFactories@ICUService@icu_68@@IEBAHXZ": {
-        "rva": "0x50610",
-        "parked": true
-      },
       "?next@BytesTrie@icu_68@@QEAA?AW4UStringTrieResult@@PEBDH@Z": {
         "rva": "0xba40",
         "parked": true
@@ -7748,10 +7276,6 @@
       },
       "u_isgraph_68": {
         "rva": "0x685f0",
-        "parked": true
-      },
-      "?isEmpty@UVector@icu_68@@QEBACXZ": {
-        "rva": "0x2f20",
         "parked": true
       },
       "??1CacheKeyBase@icu_68@@UEAA@XZ": {
@@ -7774,10 +7298,6 @@
         "rva": "0x40aa0",
         "parked": true
       },
-      "??9UVector64@icu_68@@QEAACAEBV01@@Z": {
-        "rva": "0xed400",
-        "parked": true
-      },
       "?removeAll@UnicodeSet@icu_68@@UEAAAEAV12@AEBV12@@Z": {
         "rva": "0xb17c0",
         "parked": true
@@ -7798,10 +7318,6 @@
         "rva": "0x43a40",
         "parked": true
       },
-      "?first32@UCharCharacterIterator@icu_68@@UEAAHXZ": {
-        "rva": "0x6bcc0",
-        "parked": true
-      },
       "?addComposites@Normalizer2Impl@icu_68@@AEBAXPEBGAEAVUnicodeSet@2@@Z": {
         "rva": "0x38640",
         "parked": true
@@ -7818,10 +7334,6 @@
         "rva": "0x2abd0",
         "parked": true
       },
-      "uenum_count_68": {
-        "rva": "0x97aa0",
-        "parked": true
-      },
       "?truncateAndStop@Iterator@BytesTrie@icu_68@@AEAACXZ": {
         "rva": "0xd4f0",
         "parked": true
@@ -7834,14 +7346,6 @@
         "rva": "0xe3300",
         "parked": true
       },
-      "u_strncpy_68": {
-        "rva": "0xd7830",
-        "parked": true
-      },
-      "?isBogus@UnicodeSet@icu_68@@QEBACXZ": {
-        "rva": "0x3b90",
-        "parked": true
-      },
       "?toMatcher@UnicodeFunctor@icu_68@@UEBAPEAVUnicodeMatcher@2@XZ": {
         "rva": "0x9d40",
         "parked": true
@@ -7852,10 +7356,6 @@
       },
       "uprv_getMaxCharNameLength_68": {
         "rva": "0xacf80",
-        "parked": true
-      },
-      "?transform@BytesDictionaryMatcher@icu_68@@AEBAHH@Z": {
-        "rva": "0x153e0",
         "parked": true
       },
       "?addLikelySubtags@Locale@icu_68@@QEAAXAEAW4UErrorCode@@@Z": {
@@ -7884,10 +7384,6 @@
       },
       "?applyPropertyPattern@UnicodeSet@icu_68@@AEAAAEAV12@AEBVUnicodeString@2@AEAVParsePosition@2@AEAW4UErrorCode@@@Z": {
         "rva": "0xb52b0",
-        "parked": true
-      },
-      "?matchNodesCanHaveValues@BytesTrieBuilder@icu_68@@EEBACXZ": {
-        "rva": "0xa060",
         "parked": true
       },
       "?nextElement@Hashtable@icu_68@@QEBAPEBUUHashElement@@AEAH@Z": {
@@ -8002,10 +7498,6 @@
         "rva": "0xca1c0",
         "parked": true
       },
-      "?getRangeEnd@UnicodeSet@icu_68@@UEBAHH@Z": {
-        "rva": "0xb0e10",
-        "parked": true
-      },
       "?indexOf@UnicodeString@icu_68@@QEBAHAEBV12@H@Z": {
         "rva": "0x3450",
         "parked": true
@@ -8016,10 +7508,6 @@
       },
       "??0UnicodeFilter@icu_68@@QEAA@AEBV01@@Z": {
         "rva": "0x1b10",
-        "parked": true
-      },
-      "?previous@UCharCharacterIterator@icu_68@@UEAA_SXZ": {
-        "rva": "0x6c3f0",
         "parked": true
       },
       "??0UStack@icu_68@@QEAA@HAEAW4UErrorCode@@@Z": {
@@ -8036,10 +7524,6 @@
       },
       "?Append@CharStringByteSink@icu_68@@UEAAXPEBDH@Z": {
         "rva": "0xa730",
-        "parked": true
-      },
-      "?norm16HasDecompBoundaryBefore@Normalizer2Impl@icu_68@@QEBACG@Z": {
-        "rva": "0x3eec0",
         "parked": true
       },
       "?set@UnicodeSet@icu_68@@QEAAAEAV12@HH@Z": {
@@ -8064,10 +7548,6 @@
       },
       "?doCompare@UnicodeString@icu_68@@AEBACHHPEB_SHH@Z": {
         "rva": "0xb9d90",
-        "parked": true
-      },
-      "?nextCapacity@UnicodeSet@icu_68@@CAHH@Z": {
-        "rva": "0xb1430",
         "parked": true
       },
       "?getState64@BytesTrie@icu_68@@QEBA_KXZ": {
@@ -8098,20 +7578,12 @@
         "rva": "0x25f80",
         "parked": true
       },
-      "u_strncmp_68": {
-        "rva": "0xd77e0",
-        "parked": true
-      },
       "?format@SimpleFormatter@icu_68@@QEBAAEAVUnicodeString@2@AEBV32@AEAV32@AEAW4UErrorCode@@@Z": {
         "rva": "0x54080",
         "parked": true
       },
       "?getStaticClassID@UStack@icu_68@@SAPEAXXZ": {
         "rva": "0xd1690",
-        "parked": true
-      },
-      "upvec_getArray_68": {
-        "rva": "0x41cd0",
         "parked": true
       },
       "uprv_log_68": {
@@ -8146,10 +7618,6 @@
         "rva": "0x34c00",
         "parked": true
       },
-      "?data@CharString@icu_68@@QEAAPEADXZ": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "??4?$_Atomic_storage@H$03@std@@QEAAAEAU01@$$QEAU01@@Z": {
         "rva": "0x6610",
         "parked": true
@@ -8168,10 +7636,6 @@
       },
       "res_getArrayItem_68": {
         "rva": "0xcb7e0",
-        "parked": true
-      },
-      "?getDesiredLocale@Result@LocaleMatcher@icu_68@@QEBAPEBVLocale@3@XZ": {
-        "rva": "0x1de0",
         "parked": true
       },
       "?getDynamicClassID@SimpleLocaleKeyFactory@icu_68@@UEBAPEAXXZ": {
@@ -8194,10 +7658,6 @@
         "rva": "0x3c10",
         "parked": true
       },
-      "??4?$_Atomic_pointer@PEAVmutex@std@@@std@@QEAAAEAU01@AEBU01@@Z": {
-        "rva": "0x1c00",
-        "parked": true
-      },
       "ucnv_openStandardNames_68": {
         "rva": "0x79ff0",
         "parked": true
@@ -8214,16 +7674,8 @@
         "rva": "0x1000",
         "parked": true
       },
-      "?load@?$atomic@PEAVmutex@std@@@std@@QEDAPEAVmutex@2@W4memory_order@2@@Z": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "?getNFKCImpl@Normalizer2Factory@icu_68@@SAPEBVNormalizer2Impl@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x19ee0",
-        "parked": true
-      },
-      "uhash_compareLong_68": {
-        "rva": "0x98460",
         "parked": true
       },
       "?Overflowed@CheckedArrayByteSink@icu_68@@QEBACXZ": {
@@ -8322,18 +7774,6 @@
         "rva": "0x9c30",
         "parked": true
       },
-      "??B?$atomic@H@std@@QEBAHXZ": {
-        "rva": "0x68d0",
-        "parked": true
-      },
-      "??4?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEAAAEAU01@$$QEAU01@@Z": {
-        "rva": "0x1c00",
-        "parked": true
-      },
-      "??BConstChar16Ptr@icu_68@@QEBAPEB_SXZ": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "utrie_open_68": {
         "rva": "0xe1bf0",
         "parked": true
@@ -8348,10 +7788,6 @@
       },
       "?getKeywordValue@Locale@icu_68@@QEBAHPEBDPEADHAEAW4UErrorCode@@@Z": {
         "rva": "0x288b0",
-        "parked": true
-      },
-      "?get@ConstChar16Ptr@icu_68@@QEBAPEB_SXZ": {
-        "rva": "0x1de0",
         "parked": true
       },
       "??0ResourceTracer@icu_68@@QEAA@PEBX@Z": {
@@ -8378,20 +7814,12 @@
         "rva": "0xa90f0",
         "parked": true
       },
-      "?localeAt@LocalePriorityList@icu_68@@QEBAPEBVLocale@2@H@Z": {
-        "rva": "0x1f910",
-        "parked": true
-      },
       "?removei@Hashtable@icu_68@@QEAAHAEBVUnicodeString@2@@Z": {
         "rva": "0xa460",
         "parked": true
       },
       "??0LocaleKey@icu_68@@IEAA@AEBVUnicodeString@1@0PEBV21@H@Z": {
         "rva": "0x51e00",
-        "parked": true
-      },
-      "??9ParsePosition@icu_68@@QEBACAEBV01@@Z": {
-        "rva": "0x409c0",
         "parked": true
       },
       "?makeBranchSubNode@StringTrieBuilder@icu_68@@IEAAPEAVNode@12@HHHHAEAW4UErrorCode@@@Z": {
@@ -8412,10 +7840,6 @@
       },
       "?toLower@UnicodeString@icu_68@@QEAAAEAV12@XZ": {
         "rva": "0xbd0b0",
-        "parked": true
-      },
-      "?getKey@ICUService@icu_68@@QEBAPEAVUObject@2@AEAVICUServiceKey@2@AEAW4UErrorCode@@@Z": {
-        "rva": "0x50fd0",
         "parked": true
       },
       "?setPattern@UnicodeSet@icu_68@@AEAAXPEB_SH@Z": {
@@ -8446,20 +7870,12 @@
         "rva": "0xddc40",
         "parked": true
       },
-      "?char32At@Replaceable@icu_68@@QEBAHH@Z": {
-        "rva": "0x27e0",
-        "parked": true
-      },
       "??0Iterator@UCharsTrie@icu_68@@QEAA@AEBV12@HAEAW4UErrorCode@@@Z": {
         "rva": "0x6b0a0",
         "parked": true
       },
       "ures_getUTF8StringByKey_68": {
         "rva": "0xc9370",
-        "parked": true
-      },
-      "??A?$MaybeStackArray@D$0CI@@icu_68@@QEAAAEAD_J@Z": {
-        "rva": "0x68a0",
         "parked": true
       },
       "?handlesKey@LocaleKeyFactory@icu_68@@MEBACAEBVICUServiceKey@2@AEAW4UErrorCode@@@Z": {
@@ -8498,20 +7914,8 @@
         "rva": "0xb2ae0",
         "parked": true
       },
-      "ucache_hashKeys_68": {
-        "rva": "0x55be0",
-        "parked": true
-      },
       "?compareCodePointOrder@UnicodeString@icu_68@@QEBACHHAEBV12@HH@Z": {
         "rva": "0x2b10",
-        "parked": true
-      },
-      "?clearBuffer@Normalizer@icu_68@@AEAAXXZ": {
-        "rva": "0x3fc30",
-        "parked": true
-      },
-      "?fallback@ICUServiceKey@icu_68@@UEAACXZ": {
-        "rva": "0xa060",
         "parked": true
       },
       "?firstForCodePoint@UCharsTrie@icu_68@@QEAA?AW4UStringTrieResult@@H@Z": {
@@ -8542,10 +7946,6 @@
         "rva": "0x5ad30",
         "parked": true
       },
-      "?hasNumberedArguments@MessagePattern@icu_68@@QEBACXZ": {
-        "rva": "0x32df0",
-        "parked": true
-      },
       "?contains@UVector@icu_68@@QEBACH@Z": {
         "rva": "0x7080",
         "parked": true
@@ -8554,20 +7954,12 @@
         "rva": "0x48e0",
         "parked": true
       },
-      "uhash_setKeyHasher_68": {
-        "rva": "0x98ba0",
-        "parked": true
-      },
       "ubidi_reorderLogical_68": {
         "rva": "0x5db40",
         "parked": true
       },
       "??0ConstChar16Ptr@icu_68@@QEAA@PEB_S@Z": {
         "rva": "0x1aa0",
-        "parked": true
-      },
-      "?setElementAt@UVector64@icu_68@@QEAAX_JH@Z": {
-        "rva": "0xed910",
         "parked": true
       },
       "u_memrchr_68": {
@@ -8592,10 +7984,6 @@
       },
       "??0Hashtable@icu_68@@QEAA@CAEAW4UErrorCode@@@Z": {
         "rva": "0x83f0",
-        "parked": true
-      },
-      "?peeki@UVector32@icu_68@@QEBAHXZ": {
-        "rva": "0x77a0",
         "parked": true
       },
       "?toTitle@UnicodeString@icu_68@@QEAAAEAV12@PEAVBreakIterator@2@AEBVLocale@2@I@Z": {
@@ -8678,10 +8066,6 @@
         "rva": "0xe170",
         "parked": true
       },
-      "?store@?$atomic@PEAVmutex@std@@@std@@QECAXQEAVmutex@2@@Z": {
-        "rva": "0x81d0",
-        "parked": true
-      },
       "?fromUTF32@UnicodeString@icu_68@@SA?AV12@PEBHH@Z": {
         "rva": "0xbaef0",
         "parked": true
@@ -8696,10 +8080,6 @@
       },
       "?getRoot@Locale@icu_68@@SAAEBV12@XZ": {
         "rva": "0x28a90",
-        "parked": true
-      },
-      "ures_getLocaleByType_68": {
-        "rva": "0xc7cc0",
         "parked": true
       },
       "utrace_exit_68": {
@@ -8736,10 +8116,6 @@
       },
       "?getDisplayName@ICUService@icu_68@@QEBAAEAVUnicodeString@2@AEBV32@AEAV32@AEBVLocale@2@@Z": {
         "rva": "0x509d0",
-        "parked": true
-      },
-      "?setZeroLength@UnicodeString@icu_68@@AEAAXXZ": {
-        "rva": "0x4f20",
         "parked": true
       },
       "ucase_tolower_68": {
@@ -8798,10 +8174,6 @@
         "rva": "0xf750",
         "parked": true
       },
-      "??AUnicodeString@icu_68@@QEBA_SH@Z": {
-        "rva": "0x1da0",
-        "parked": true
-      },
       "?indexOf@UnicodeString@icu_68@@QEBAHAEBV12@@Z": {
         "rva": "0x33b0",
         "parked": true
@@ -8816,10 +8188,6 @@
       },
       "ures_getUTF8String_68": {
         "rva": "0xc9480",
-        "parked": true
-      },
-      "?store@?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEAAXQEAVmutex@2@W4memory_order@2@@Z": {
-        "rva": "0x81e0",
         "parked": true
       },
       "??0LocaleMatcher@icu_68@@AEAA@AEBVBuilder@01@AEAW4UErrorCode@@@Z": {
@@ -8854,20 +8222,8 @@
         "rva": "0x940c0",
         "parked": true
       },
-      "?load@?$atomic@H@std@@QEDAHW4memory_order@2@@Z": {
-        "rva": "0x68d0",
-        "parked": true
-      },
-      "ubrk_first_68": {
-        "rva": "0x27e0",
-        "parked": true
-      },
       "?appendZeroCC@ReorderingBuffer@icu_68@@QEAACHAEAW4UErrorCode@@@Z": {
         "rva": "0x38e60",
-        "parked": true
-      },
-      "?reset@UCharsTrie@icu_68@@QEAAAEAV12@XZ": {
-        "rva": "0x7ea0",
         "parked": true
       },
       "?getFrench@Locale@icu_68@@SAAEBV12@XZ": {
@@ -8914,10 +8270,6 @@
         "rva": "0x7040",
         "parked": true
       },
-      "?remove@UnicodeString@icu_68@@QEAAAEAV12@XZ": {
-        "rva": "0x4820",
-        "parked": true
-      },
       "??0Iterator@UCharsTrie@icu_68@@QEAA@AEBV012@@Z": {
         "rva": "0x63b0",
         "parked": true
@@ -8946,24 +8298,12 @@
         "rva": "0xcc5a0",
         "parked": true
       },
-      "??0LocaleBased@icu_68@@QEAA@PEBD0@Z": {
-        "rva": "0x87d0",
-        "parked": true
-      },
-      "?getCC@Normalizer2Impl@icu_68@@QEBAEG@Z": {
-        "rva": "0xe000",
-        "parked": true
-      },
       "??0UnicodeString@icu_68@@QEAA@$$QEAV01@@Z": {
         "rva": "0xb8910",
         "parked": true
       },
       "?unusedCount@UnifiedCache@icu_68@@QEBAHXZ": {
         "rva": "0xadec0",
-        "parked": true
-      },
-      "?skipValue@UCharsTrie@icu_68@@CAPEB_SPEB_SH@Z": {
-        "rva": "0x8170",
         "parked": true
       },
       "?getDisplayName@BreakIterator@icu_68@@SAAEAVUnicodeString@2@AEBVLocale@2@AEAV32@@Z": {
@@ -9090,10 +8430,6 @@
         "rva": "0xd1590",
         "parked": true
       },
-      "?isString@UnicodeSetIterator@icu_68@@QEBACXZ": {
-        "rva": "0xf130",
-        "parked": true
-      },
       "?truncate@UnicodeString@icu_68@@QEAACH@Z": {
         "rva": "0x6030",
         "parked": true
@@ -9186,16 +8522,8 @@
         "rva": "0x7220",
         "parked": true
       },
-      "u_isISOControl_68": {
-        "rva": "0x67b30",
-        "parked": true
-      },
       "?getISOCountries@Locale@icu_68@@SAPEBQEBDXZ": {
         "rva": "0x28850",
-        "parked": true
-      },
-      "??8Locale@icu_68@@QEBACAEBV01@@Z": {
-        "rva": "0x26ef0",
         "parked": true
       },
       "ucnv_openPackage_68": {
@@ -9208,10 +8536,6 @@
       },
       "u_strToJavaModifiedUTF8_68": {
         "rva": "0xd9b70",
-        "parked": true
-      },
-      "?init@Normalizer2Impl@icu_68@@QEAAXPEBHPEBUUCPTrie@@PEBGPEBE@Z": {
-        "rva": "0x3e270",
         "parked": true
       },
       "?trimWhiteSpace@PatternProps@icu_68@@SAPEB_SPEB_SAEAH@Z": {
@@ -9236,10 +8560,6 @@
       },
       "?createSentenceInstance@BreakIterator@icu_68@@SAPEAV12@AEBVLocale@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x9c00",
-        "parked": true
-      },
-      "?elementAti@UVector@icu_68@@QEBAHH@Z": {
-        "rva": "0xebde0",
         "parked": true
       },
       "??0StringCharacterIterator@icu_68@@QEAA@AEBV01@@Z": {
@@ -9298,10 +8618,6 @@
         "rva": "0x45e60",
         "parked": true
       },
-      "?resetToState@BytesTrie@icu_68@@QEAAAEAV12@AEBVState@12@@Z": {
-        "rva": "0x7f40",
-        "parked": true
-      },
       "uenum_openUCharStringsEnumeration_68": {
         "rva": "0xd65d0",
         "parked": true
@@ -9330,10 +8646,6 @@
         "rva": "0xd5c0",
         "parked": true
       },
-      "?readValue@BytesTrie@icu_68@@CAHPEBEH@Z": {
-        "rva": "0xbca0",
-        "parked": true
-      },
       "utrie2_openFromSerialized_68": {
         "rva": "0xe39e0",
         "parked": true
@@ -9348,10 +8660,6 @@
       },
       "?getNextBranchBytes@BytesTrie@icu_68@@CAXPEBEHAEAVByteSink@2@@Z": {
         "rva": "0xb760",
-        "parked": true
-      },
-      "?store@?$atomic@H@std@@QECAXHW4memory_order@2@@Z": {
-        "rva": "0x81b0",
         "parked": true
       },
       "u_strcasecmp_68": {
@@ -9458,10 +8766,6 @@
         "rva": "0x28980",
         "parked": true
       },
-      "??4?$_Atomic_pointer@PEAVmutex@std@@@std@@QEAAAEAU01@$$QEAU01@@Z": {
-        "rva": "0x1c00",
-        "parked": true
-      },
       "ucurr_forLocale_68": {
         "rva": "0x92dc0",
         "parked": true
@@ -9508,10 +8812,6 @@
       },
       "?cloneArrayIfNeeded@UnicodeString@icu_68@@AEAACHHCPEAPEAHC@Z": {
         "rva": "0xb9540",
-        "parked": true
-      },
-      "?_registerPrimary@UnifiedCache@icu_68@@AEBAXPEBVCacheKeyBase@2@PEBVSharedObject@2@@Z": {
-        "rva": "0xad9e0",
         "parked": true
       },
       "?getAvailableLocaleNames@LocaleUtility@icu_68@@SAPEBVHashtable@2@AEBVUnicodeString@2@@Z": {
@@ -9570,10 +8870,6 @@
         "rva": "0x60950",
         "parked": true
       },
-      "?getCCFromNoNo@Normalizer2Impl@icu_68@@AEBAEG@Z": {
-        "rva": "0xe040",
-        "parked": true
-      },
       "?setTo@UnicodeString@icu_68@@QEAAAEAV12@_S@Z": {
         "rva": "0x4ec0",
         "parked": true
@@ -9598,20 +8894,12 @@
         "rva": "0x31940",
         "parked": true
       },
-      "?isJamoVT@Normalizer2Impl@icu_68@@CACG@Z": {
-        "rva": "0xf0d0",
-        "parked": true
-      },
       "unorm2_openFiltered_68": {
         "rva": "0x19750",
         "parked": true
       },
       "ulist_createEmptyList_68": {
         "rva": "0x9ca10",
-        "parked": true
-      },
-      "?resetToState@UCharsTrie@icu_68@@QEAAAEAV12@AEBVState@12@@Z": {
-        "rva": "0x7f40",
         "parked": true
       },
       "ucase_totitle_68": {
@@ -9624,10 +8912,6 @@
       },
       "?getMinLinearMatch@BytesTrieBuilder@icu_68@@EEBAHXZ": {
         "rva": "0xc810",
-        "parked": true
-      },
-      "?isMaybeOrNonZeroCC@Normalizer2Impl@icu_68@@AEBACG@Z": {
-        "rva": "0xf100",
         "parked": true
       },
       "?releasePattern@UnicodeSet@icu_68@@AEAAXXZ": {
@@ -9714,24 +8998,12 @@
         "rva": "0xcce70",
         "parked": true
       },
-      "?load@?$atomic@PEAVmutex@std@@@std@@QEDAPEAVmutex@2@XZ": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "??3UMemory@icu_68@@SAXPEAX@Z": {
         "rva": "0xbfa80",
         "parked": true
       },
-      "?remove_prefix@StringPiece@icu_68@@QEAAXH@Z": {
-        "rva": "0x4860",
-        "parked": true
-      },
       "?endsWith@UnicodeString@icu_68@@QEBACVConstChar16Ptr@2@H@Z": {
         "rva": "0x3150",
-        "parked": true
-      },
-      "?getRangeCount@UnicodeSet@icu_68@@UEBAHXZ": {
-        "rva": "0xb0e00",
         "parked": true
       },
       "u_setDataDirectory_68": {
@@ -9762,20 +9034,12 @@
         "rva": "0x483c0",
         "parked": true
       },
-      "??4ErrorCode@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x16dd0",
-        "parked": true
-      },
       "?ensureCapacity@UVector@icu_68@@QEAACHAEAW4UErrorCode@@@Z": {
         "rva": "0xebe00",
         "parked": true
       },
       "?isHangulLV@Hangul@icu_68@@SACH@Z": {
         "rva": "0xf000",
-        "parked": true
-      },
-      "ucasemap_setOptions_68": {
-        "rva": "0x65e10",
         "parked": true
       },
       "??0ICUServiceKey@icu_68@@QEAA@AEBVUnicodeString@1@@Z": {
@@ -9822,10 +9086,6 @@
         "rva": "0x7210",
         "parked": true
       },
-      "?setLastUnit@Edits@icu_68@@AEAAXH@Z": {
-        "rva": "0xb080",
-        "parked": true
-      },
       "udata_swapDataHeader_68": {
         "rva": "0x97740",
         "parked": true
@@ -9834,24 +9094,12 @@
         "rva": "0x288c0",
         "parked": true
       },
-      "?remove@ReorderingBuffer@icu_68@@QEAAXXZ": {
-        "rva": "0x3f450",
-        "parked": true
-      },
       "?parseSelectStyle@MessagePattern@icu_68@@QEAAAEAV12@AEBVUnicodeString@2@PEAUUParseError@@AEAW4UErrorCode@@@Z": {
         "rva": "0x35ee0",
         "parked": true
       },
       "?setSize@UVector32@icu_68@@QEAAXH@Z": {
         "rva": "0xed110",
-        "parked": true
-      },
-      "u_terminateChars_68": {
-        "rva": "0xd7bd0",
-        "parked": true
-      },
-      "?indexOf@UVector32@icu_68@@QEBAHHH@Z": {
-        "rva": "0xecdf0",
         "parked": true
       },
       "utext_moveIndex32_68": {
@@ -9918,10 +9166,6 @@
         "rva": "0x4d00",
         "parked": true
       },
-      "?getCharAt@UnicodeString@icu_68@@MEBA_SH@Z": {
-        "rva": "0x1da0",
-        "parked": true
-      },
       "?parseUnicodeIdentifier@ICU_Utility@icu_68@@SA?AVUnicodeString@2@AEBV32@AEAH@Z": {
         "rva": "0xdfd90",
         "parked": true
@@ -9956,10 +9200,6 @@
       },
       "u_isprint_68": {
         "rva": "0x68910",
-        "parked": true
-      },
-      "?isEmpty@UVector64@icu_68@@QEBACXZ": {
-        "rva": "0x2f20",
         "parked": true
       },
       "u_strFromPunycode_68": {
@@ -10018,10 +9258,6 @@
         "rva": "0x29c0",
         "parked": true
       },
-      "??4UCharsDictionaryMatcher@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x6790",
-        "parked": true
-      },
       "?umtx_initImplPostInit@icu_68@@YAXAEAUUInitOnce@1@@Z": {
         "rva": "0xa9570",
         "parked": true
@@ -10048,10 +9284,6 @@
       },
       "?tempSubStringBetween@UnicodeString@icu_68@@QEBA?AV12@HH@Z": {
         "rva": "0x6010",
-        "parked": true
-      },
-      "?startIndex@Normalizer@icu_68@@QEBAHXZ": {
-        "rva": "0x40910",
         "parked": true
       },
       "??4BreakIterator@icu_68@@IEAAAEAV01@AEBV01@@Z": {
@@ -10122,10 +9354,6 @@
         "rva": "0x8a20",
         "parked": true
       },
-      "?empty@UVector32@icu_68@@QEBACXZ": {
-        "rva": "0x2f20",
-        "parked": true
-      },
       "?getCategoryName@PluralMapBase@icu_68@@SAPEBDW4Category@12@@Z": {
         "rva": "0x40fa0",
         "parked": true
@@ -10140,14 +9368,6 @@
       },
       "??4?$_Atomic_integral@H$03@std@@QEAAAEAU01@AEBU01@@Z": {
         "rva": "0x6610",
-        "parked": true
-      },
-      "?clearPatternAndSetApostropheMode@MessagePattern@icu_68@@QEAAXW4UMessagePatternApostropheMode@@@Z": {
-        "rva": "0x32a60",
-        "parked": true
-      },
-      "?jdkAposMode@MessageImpl@icu_68@@SACAEBVMessagePattern@2@@Z": {
-        "rva": "0x336f0",
         "parked": true
       },
       "?parseSuffix@ICUServiceKey@icu_68@@SAAEAVUnicodeString@2@AEAV32@@Z": {
@@ -10166,20 +9386,12 @@
         "rva": "0x3d890",
         "parked": true
       },
-      "?noNext@Iterator@Edits@icu_68@@AEAACXZ": {
-        "rva": "0x167a0",
-        "parked": true
-      },
       "??0Locale@icu_68@@QEAA@$$QEAV01@@Z": {
         "rva": "0x26880",
         "parked": true
       },
       "?elementAti@UVector32@icu_68@@QEBAHH@Z": {
         "rva": "0x7150",
-        "parked": true
-      },
-      "?store@?$_Atomic_storage@H$03@std@@QEAAXH@Z": {
-        "rva": "0x81a0",
         "parked": true
       },
       "uidna_labelToUnicodeUTF8_68": {
@@ -10194,16 +9406,8 @@
         "rva": "0x70a0",
         "parked": true
       },
-      "utext_getNativeIndex_68": {
-        "rva": "0xdd210",
-        "parked": true
-      },
       "?applyPattern@UnicodeSet@icu_68@@QEAAAEAV12@AEBVUnicodeString@2@AEAVParsePosition@2@IPEBVSymbolTable@2@AEAW4UErrorCode@@@Z": {
         "rva": "0xb2c50",
-        "parked": true
-      },
-      "?setReorderingLimit@ReorderingBuffer@icu_68@@QEAAXPEA_S@Z": {
-        "rva": "0xf830",
         "parked": true
       },
       "uloc_getDisplayCountry_68": {
@@ -10212,10 +9416,6 @@
       },
       "?replace@UnicodeString@icu_68@@QEAAAEAV12@HHVConstChar16Ptr@2@H@Z": {
         "rva": "0x48f0",
-        "parked": true
-      },
-      "ucnv_usesFallback_68": {
-        "rva": "0x70250",
         "parked": true
       },
       "u_strFromUTF32WithSub_68": {
@@ -10242,10 +9442,6 @@
         "rva": "0xc040",
         "parked": true
       },
-      "ucache_deleteKey_68": {
-        "rva": "0x8270",
-        "parked": true
-      },
       "?getDisplayScript@Locale@icu_68@@QEBAAEAVUnicodeString@2@AEBV12@AEAV32@@Z": {
         "rva": "0x20c40",
         "parked": true
@@ -10258,10 +9454,6 @@
         "rva": "0xbcf90",
         "parked": true
       },
-      "?getLength@LocalePriorityList@icu_68@@QEBAHXZ": {
-        "rva": "0x1d880",
-        "parked": true
-      },
       "u_init_68": {
         "rva": "0x9a3e0",
         "parked": true
@@ -10272,10 +9464,6 @@
       },
       "?compose@Normalizer@icu_68@@SAXAEBVUnicodeString@2@CHAEAV32@AEAW4UErrorCode@@@Z": {
         "rva": "0x3fca0",
-        "parked": true
-      },
-      "??RCStr@icu_68@@QEBAPEBDXZ": {
-        "rva": "0x1de0",
         "parked": true
       },
       "?releaseArray@?$MaybeStackArray@D$0CI@@icu_68@@AEAAXXZ": {
@@ -10370,10 +9558,6 @@
         "rva": "0x48a0",
         "parked": true
       },
-      "?isAlgorithmicNoNo@Normalizer2Impl@icu_68@@QEBACG@Z": {
-        "rva": "0xee30",
-        "parked": true
-      },
       "usprep_prepare_68": {
         "rva": "0xd0da0",
         "parked": true
@@ -10418,10 +9602,6 @@
         "rva": "0xbcfc0",
         "parked": true
       },
-      "ucnv_setFromUCallBack_68": {
-        "rva": "0x6f930",
-        "parked": true
-      },
       "uloc_toUnicodeLocaleType_68": {
         "rva": "0x9f550",
         "parked": true
@@ -10434,16 +9614,8 @@
         "rva": "0x89e0",
         "parked": true
       },
-      "unorm2_composePair_68": {
-        "rva": "0x27f0",
-        "parked": true
-      },
       "u_strFindFirst_68": {
         "rva": "0xd6f90",
-        "parked": true
-      },
-      "?prefix@ICUServiceKey@icu_68@@UEBAAEAVUnicodeString@2@AEAV32@@Z": {
-        "rva": "0x1070",
         "parked": true
       },
       "uset_containsAllCodePoints_68": {
@@ -10486,10 +9658,6 @@
         "rva": "0xba0e0",
         "parked": true
       },
-      "?norm16HasDecompBoundaryAfter@Normalizer2Impl@icu_68@@QEBACG@Z": {
-        "rva": "0x3ee40",
-        "parked": true
-      },
       "uiter_setString_68": {
         "rva": "0x9c490",
         "parked": true
@@ -10516,10 +9684,6 @@
       },
       "?setUnicodeKeywordValue@Locale@icu_68@@QEAAXVStringPiece@2@0AEAW4UErrorCode@@@Z": {
         "rva": "0x2ac40",
-        "parked": true
-      },
-      "u_setAtomicIncDecFunctions_68": {
-        "rva": "0xa96f0",
         "parked": true
       },
       "uset_applyPattern_68": {
@@ -10558,10 +9722,6 @@
         "rva": "0xbfa70",
         "parked": true
       },
-      "?_inProgress@UnifiedCache@icu_68@@AEBACPEBUUHashElement@@@Z": {
-        "rva": "0xad4b0",
-        "parked": true
-      },
       "?isEmpty@UnicodeString@icu_68@@QEBACXZ": {
         "rva": "0x3be0",
         "parked": true
@@ -10572,10 +9732,6 @@
       },
       "?setKeyComparator@Hashtable@icu_68@@QEAAP6ACTUElement@@0@ZP6AC00@Z@Z": {
         "rva": "0xa480",
-        "parked": true
-      },
-      "?setIterator@ReorderingBuffer@icu_68@@AEAAXXZ": {
-        "rva": "0xf820",
         "parked": true
       },
       "?_appendToPat@UnicodeSet@icu_68@@CAXAEAVUnicodeString@2@AEBV32@C@Z": {
@@ -10614,10 +9770,6 @@
         "rva": "0x53300",
         "parked": true
       },
-      "?store@?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEAAXQEAVmutex@2@@Z": {
-        "rva": "0x81d0",
-        "parked": true
-      },
       "uset_size_68": {
         "rva": "0xcd600",
         "parked": true
@@ -10626,20 +9778,12 @@
         "rva": "0x53760",
         "parked": true
       },
-      "??B?$atomic@PEAVmutex@std@@@std@@QEDAPEAVmutex@1@XZ": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "?removeRef@SharedObject@icu_68@@QEBAXXZ": {
         "rva": "0x53a70",
         "parked": true
       },
       "?getStaticClassID@LocaleKeyFactory@icu_68@@SAPEAXXZ": {
         "rva": "0x52610",
-        "parked": true
-      },
-      "?skipValue@BytesTrie@icu_68@@CAPEBEPEBE@Z": {
-        "rva": "0x80c0",
         "parked": true
       },
       "?compare_exchange_weak@?$atomic@H@std@@QECA_NAEAHH@Z": {
@@ -10678,10 +9822,6 @@
         "rva": "0x31b0",
         "parked": true
       },
-      "?isEmpty@ReorderingBuffer@icu_68@@QEBACXZ": {
-        "rva": "0xef80",
-        "parked": true
-      },
       "u_strchr_68": {
         "rva": "0xd7610",
         "parked": true
@@ -10704,10 +9844,6 @@
       },
       "u_strncasecmp_68": {
         "rva": "0xd4c40",
-        "parked": true
-      },
-      "?length@ReorderingBuffer@icu_68@@QEBAHXZ": {
-        "rva": "0xf180",
         "parked": true
       },
       "?hasBoundaryBefore@FilteredNormalizer2@icu_68@@UEBACH@Z": {
@@ -10758,10 +9894,6 @@
         "rva": "0xcb910",
         "parked": true
       },
-      "uhash_setKeyDeleter_68": {
-        "rva": "0x98b90",
-        "parked": true
-      },
       "?nextImpl@UCharsTrie@icu_68@@AEAA?AW4UStringTrieResult@@PEB_SH@Z": {
         "rva": "0x69cb0",
         "parked": true
@@ -10798,10 +9930,6 @@
         "rva": "0x3fa50",
         "parked": true
       },
-      "ubrk_close_68": {
-        "rva": "0x8270",
-        "parked": true
-      },
       "??0UObject@icu_68@@QEAA@XZ": {
         "rva": "0x1010",
         "parked": true
@@ -10814,16 +9942,8 @@
         "rva": "0xa90b0",
         "parked": true
       },
-      "?isCompNo@Normalizer2Impl@icu_68@@QEBACG@Z": {
-        "rva": "0xeeb0",
-        "parked": true
-      },
       "?appendString@Appendable@icu_68@@UEAACPEB_SH@Z": {
         "rva": "0x1340",
-        "parked": true
-      },
-      "?kind@LocaleKey@icu_68@@UEBAHXZ": {
-        "rva": "0x523b0",
         "parked": true
       },
       "?toString@Iterator@Edits@icu_68@@QEBAAEAVUnicodeString@3@AEAV43@@Z": {
@@ -10866,10 +9986,6 @@
         "rva": "0x4c70",
         "parked": true
       },
-      "uhash_setKeyComparator_68": {
-        "rva": "0x98b80",
-        "parked": true
-      },
       "u_isblank_68": {
         "rva": "0x681a0",
         "parked": true
@@ -10890,10 +10006,6 @@
         "rva": "0xcd390",
         "parked": true
       },
-      "ucasemap_getOptions_68": {
-        "rva": "0x7560",
-        "parked": true
-      },
       "?doCaseCompare@UnicodeString@icu_68@@AEBACHHPEB_SHHI@Z": {
         "rva": "0xbce90",
         "parked": true
@@ -10902,20 +10014,12 @@
         "rva": "0x1b70",
         "parked": true
       },
-      "?hasStrings@UnicodeSet@icu_68@@AEBACXZ": {
-        "rva": "0xb0ef0",
-        "parked": true
-      },
       "ubidi_getVisualIndex_68": {
         "rva": "0x5d380",
         "parked": true
       },
       "ubrk_previous_68": {
         "rva": "0x5fbb0",
-        "parked": true
-      },
-      "utext_freeze_68": {
-        "rva": "0xdd200",
         "parked": true
       },
       "??0ResourceTracer@icu_68@@QEAA@AEBV01@H@Z": {
@@ -10950,16 +10054,8 @@
         "rva": "0xb33b0",
         "parked": true
       },
-      "u_strncat_68": {
-        "rva": "0xd7760",
-        "parked": true
-      },
       "?makeResolvedLocale@Result@LocaleMatcher@icu_68@@QEBA?AVLocale@3@AEAW4UErrorCode@@@Z": {
         "rva": "0x1dc50",
-        "parked": true
-      },
-      "?charAt@Replaceable@icu_68@@QEBA_SH@Z": {
-        "rva": "0x27f0",
         "parked": true
       },
       "?_put@UnifiedCache@icu_68@@AEBAXPEBUUHashElement@@PEBVSharedObject@2@W4UErrorCode@@@Z": {
@@ -11026,10 +10122,6 @@
         "rva": "0xbb340",
         "parked": true
       },
-      "?popi@UVector64@icu_68@@QEAA_JXZ": {
-        "rva": "0xed850",
-        "parked": true
-      },
       "?getChina@Locale@icu_68@@SAAEBV12@XZ": {
         "rva": "0x28750",
         "parked": true
@@ -11058,10 +10150,6 @@
         "rva": "0x175b0",
         "parked": true
       },
-      "ucnv_setToUCallBack_68": {
-        "rva": "0x6fb30",
-        "parked": true
-      },
       "?createKey@ICULocaleService@icu_68@@MEBAPEAVICUServiceKey@2@PEBVUnicodeString@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x52a60",
         "parked": true
@@ -11074,16 +10162,8 @@
         "rva": "0x6e370",
         "parked": true
       },
-      "udata_getRawMemory_68": {
-        "rva": "0x96f10",
-        "parked": true
-      },
       "?setToEmpty@UnicodeString@icu_68@@AEAAXXZ": {
         "rva": "0x4f10",
-        "parked": true
-      },
-      "?releaseBuffer@UnicodeString@icu_68@@QEAAXH@Z": {
-        "rva": "0xbb9a0",
         "parked": true
       },
       "?exchange@?$atomic@H@std@@QECAHH@Z": {
@@ -11150,10 +10230,6 @@
         "rva": "0x7040",
         "parked": true
       },
-      "uprv_uint16Comparator_68": {
-        "rva": "0x578e0",
-        "parked": true
-      },
       "?assign@UVector32@icu_68@@QEAAXAEBV12@AEAW4UErrorCode@@@Z": {
         "rva": "0xecb80",
         "parked": true
@@ -11166,24 +10242,8 @@
         "rva": "0xccf30",
         "parked": true
       },
-      "??2UMemory@icu_68@@SAPEAX_KPEAX@Z": {
-        "rva": "0x1070",
-        "parked": true
-      },
       "??4DictionaryData@icu_68@@QEAAAEAV01@$$QEAV01@@Z": {
         "rva": "0x1090",
-        "parked": true
-      },
-      "?clear@UCharsTrieBuilder@icu_68@@QEAAAEAV12@XZ": {
-        "rva": "0x18070",
-        "parked": true
-      },
-      "?combine@Normalizer2Impl@icu_68@@CAHPEBGH@Z": {
-        "rva": "0x39030",
-        "parked": true
-      },
-      "?load@?$_Atomic_storage@H$03@std@@QEBAHW4memory_order@2@@Z": {
-        "rva": "0x68d0",
         "parked": true
       },
       "??4PluralMapBase@icu_68@@QEAAAEAV01@AEBV01@@Z": {
@@ -11224,10 +10284,6 @@
       },
       "?getUnicodeKeywordValue@Locale@icu_68@@QEBAXVStringPiece@2@AEAVByteSink@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x28ad0",
-        "parked": true
-      },
-      "?addRef@UnicodeString@icu_68@@AEAAXXZ": {
-        "rva": "0xb9230",
         "parked": true
       },
       "?sort@LocalePriorityList@icu_68@@AEAAXAEAW4UErrorCode@@@Z": {
@@ -11346,16 +10402,8 @@
         "rva": "0x53ff0",
         "parked": true
       },
-      "unorm2_getCombiningClass_68": {
-        "rva": "0x27e0",
-        "parked": true
-      },
       "??0SimpleFormatter@icu_68@@QEAA@AEBV01@@Z": {
         "rva": "0x23170",
-        "parked": true
-      },
-      "unorm2_close_68": {
-        "rva": "0x8270",
         "parked": true
       },
       "??4EventListener@icu_68@@QEAAAEAV01@AEBV01@@Z": {
@@ -11402,24 +10450,12 @@
         "rva": "0x1b50",
         "parked": true
       },
-      "uprv_deleteUObject_68": {
-        "rva": "0x8270",
-        "parked": true
-      },
       "uprv_isInvariantString_68": {
         "rva": "0x9ad40",
         "parked": true
       },
-      "?getValue@Iterator@BytesTrie@icu_68@@QEBAHXZ": {
-        "rva": "0x7560",
-        "parked": true
-      },
       "?getDecomposition@FilteredNormalizer2@icu_68@@UEBACHAEAVUnicodeString@2@@Z": {
         "rva": "0x18860",
-        "parked": true
-      },
-      "?move@UCharCharacterIterator@icu_68@@UEAAHHW4EOrigin@CharacterIterator@2@@Z": {
-        "rva": "0x6c190",
         "parked": true
       },
       "ubidi_getParaLevel_68": {
@@ -11450,16 +10486,8 @@
         "rva": "0x32e0",
         "parked": true
       },
-      "?getErrors@IDNAInfo@icu_68@@QEBAIXZ": {
-        "rva": "0x68d0",
-        "parked": true
-      },
       "?complementAll@UnicodeSet@icu_68@@QEAAAEAV12@AEBVUnicodeString@2@@Z": {
         "rva": "0xafde0",
-        "parked": true
-      },
-      "utext_isWritable_68": {
-        "rva": "0xdd300",
         "parked": true
       },
       "?getNextBytes@BytesTrie@icu_68@@QEBAHAEAVByteSink@2@@Z": {
@@ -11470,20 +10498,12 @@
         "rva": "0xbbaf0",
         "parked": true
       },
-      "??4LocaleBased@icu_68@@QEAAAEAV01@$$QEAV01@@Z": {
-        "rva": "0x8ad0",
-        "parked": true
-      },
       "?removeBetween@UnicodeString@icu_68@@QEAAAEAV12@HH@Z": {
         "rva": "0x4840",
         "parked": true
       },
       "??0SymbolTable@icu_68@@QEAA@AEBV01@@Z": {
         "rva": "0x45830",
-        "parked": true
-      },
-      "??4Iterator@BytesTrie@icu_68@@QEAAAEAV012@AEBV012@@Z": {
-        "rva": "0x6660",
         "parked": true
       },
       "u_strToUTF32WithSub_68": {
@@ -11504,10 +10524,6 @@
       },
       "??4ForwardCharacterIterator@icu_68@@IEAAAEAV01@AEBV01@@Z": {
         "rva": "0x1090",
-        "parked": true
-      },
-      "?clear@CharString@icu_68@@QEAAAEAV12@XZ": {
-        "rva": "0x7000",
         "parked": true
       },
       "utrie2_serialize_68": {
@@ -11598,10 +10614,6 @@
         "rva": "0x9c10",
         "parked": true
       },
-      "?GetAppendBuffer@CheckedArrayByteSink@icu_68@@UEAAPEADHHPEADHPEAH@Z": {
-        "rva": "0xb210",
-        "parked": true
-      },
       "?getNFKCCasefoldInstance@Normalizer2@icu_68@@SAPEBV12@AEAW4UErrorCode@@@Z": {
         "rva": "0x19ec0",
         "parked": true
@@ -11646,10 +10658,6 @@
         "rva": "0xae2d0",
         "parked": true
       },
-      "?hasNext@Iterator@UCharsTrie@icu_68@@QEBACXZ": {
-        "rva": "0x6b500",
-        "parked": true
-      },
       "?doLastIndexOf@UnicodeString@icu_68@@AEBAH_SHH@Z": {
         "rva": "0xba1f0",
         "parked": true
@@ -11664,10 +10672,6 @@
       },
       "u_strFromUTF8Lenient_68": {
         "rva": "0xd8ec0",
-        "parked": true
-      },
-      "u_terminateWChars_68": {
-        "rva": "0xd7c60",
         "parked": true
       },
       "uset_addRange_68": {
@@ -11692,10 +10696,6 @@
       },
       "utrie_set32_68": {
         "rva": "0xe2850",
-        "parked": true
-      },
-      "?inMessageFormatPattern@MessagePattern@icu_68@@AEAACH@Z": {
-        "rva": "0x32e70",
         "parked": true
       },
       "??0Replaceable@icu_68@@IEAA@XZ": {
@@ -11726,10 +10726,6 @@
         "rva": "0xadd80",
         "parked": true
       },
-      "?reset@IDNAInfo@icu_68@@AEAAXXZ": {
-        "rva": "0xeaa00",
-        "parked": true
-      },
       "?next@UCharsTrie@icu_68@@QEAA?AW4UStringTrieResult@@H@Z": {
         "rva": "0x699f0",
         "parked": true
@@ -11750,16 +10746,8 @@
         "rva": "0x23750",
         "parked": true
       },
-      "?stop@BytesTrie@icu_68@@AEAAXXZ": {
-        "rva": "0x8190",
-        "parked": true
-      },
       "?lastIndexOf@UnicodeString@icu_68@@QEBAHAEBV12@HHHH@Z": {
         "rva": "0x3e40",
-        "parked": true
-      },
-      "?set@ErrorCode@icu_68@@QEAAXW4UErrorCode@@@Z": {
-        "rva": "0x16ee0",
         "parked": true
       },
       "ucnv_countAvailable_68": {
@@ -11780,10 +10768,6 @@
       },
       "?hasBoundaryAfter@FilteredNormalizer2@icu_68@@UEBACH@Z": {
         "rva": "0x18920",
-        "parked": true
-      },
-      "ulist_count_keyword_values_68": {
-        "rva": "0x9c9f0",
         "parked": true
       },
       "??0SimpleFormatter@icu_68@@QEAA@AEBVUnicodeString@1@HHAEAW4UErrorCode@@@Z": {
@@ -11890,10 +10874,6 @@
         "rva": "0x86a0",
         "parked": true
       },
-      "uset_getSerializedRangeCount_68": {
-        "rva": "0xcd0b0",
-        "parked": true
-      },
       "?createLineInstance@BreakIterator@icu_68@@SAPEAV12@AEBVLocale@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x9bf0",
         "parked": true
@@ -11982,20 +10962,12 @@
         "rva": "0x208a0",
         "parked": true
       },
-      "??4Char16Ptr@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x1c00",
-        "parked": true
-      },
       "?composePair@FilteredNormalizer2@icu_68@@UEBAHHH@Z": {
         "rva": "0x187b0",
         "parked": true
       },
       "??0RuleBasedBreakIterator@icu_68@@QEAA@PEBEIAEAW4UErrorCode@@@Z": {
         "rva": "0x456c0",
-        "parked": true
-      },
-      "?hasNext@UCharCharacterIterator@icu_68@@UEAACXZ": {
-        "rva": "0x6be40",
         "parked": true
       },
       "??0RuleBasedBreakIterator@icu_68@@QEAA@AEBV01@@Z": {
@@ -12006,16 +10978,8 @@
         "rva": "0x50fc0",
         "parked": true
       },
-      "?getBuffer@UVector32@icu_68@@QEBAPEAHXZ": {
-        "rva": "0x7370",
-        "parked": true
-      },
       "?getName@ResourceBundle@icu_68@@QEBAPEBDXZ": {
         "rva": "0x4f2d0",
-        "parked": true
-      },
-      "?lastElementi@UVector64@icu_68@@QEBA_JXZ": {
-        "rva": "0xed800",
         "parked": true
       },
       "ubrk_getLocaleByType_68": {
@@ -12070,24 +11034,12 @@
         "rva": "0x323d0",
         "parked": true
       },
-      "?hasNamedArguments@MessagePattern@icu_68@@QEBACXZ": {
-        "rva": "0x32de0",
-        "parked": true
-      },
       "?doCompareCodePointOrder@UnicodeString@icu_68@@AEBACHHPEB_SHH@Z": {
         "rva": "0xb9eb0",
         "parked": true
       },
       "?trace@ResourceTracer@icu_68@@QEBAXPEBD@Z": {
         "rva": "0x1080",
-        "parked": true
-      },
-      "??ACharString@icu_68@@QEBADH@Z": {
-        "rva": "0x68b0",
-        "parked": true
-      },
-      "?pinIndices@UnicodeString@icu_68@@AEBAXAEAH0@Z": {
-        "rva": "0x4790",
         "parked": true
       },
       "?next@Normalizer@icu_68@@QEAAHXZ": {
@@ -12178,10 +11130,6 @@
         "rva": "0x7490",
         "parked": true
       },
-      "?getElementUnit@BytesTrieBuilder@icu_68@@EEBA_SHH@Z": {
-        "rva": "0xc710",
-        "parked": true
-      },
       "?getErrorIndex@ParsePosition@icu_68@@QEBAHXZ": {
         "rva": "0x7480",
         "parked": true
@@ -12246,14 +11194,6 @@
         "rva": "0x50210",
         "parked": true
       },
-      "??8ParsePosition@icu_68@@QEBACAEBV01@@Z": {
-        "rva": "0x409a0",
-        "parked": true
-      },
-      "?orphanLocaleAt@LocalePriorityList@icu_68@@QEAAPEAVLocale@2@H@Z": {
-        "rva": "0x1f930",
-        "parked": true
-      },
       "?getSupportedLocale@Result@LocaleMatcher@icu_68@@QEBAPEBVLocale@3@XZ": {
         "rva": "0x1b190",
         "parked": true
@@ -12282,10 +11222,6 @@
         "rva": "0x6f0a0",
         "parked": true
       },
-      "?setComparer@UVector@icu_68@@QEAAP6ACTUElement@@0@ZP6AC00@Z@Z": {
-        "rva": "0x98b90",
-        "parked": true
-      },
       "??0Normalizer2@icu_68@@QEAA@AEBV01@@Z": {
         "rva": "0xd600",
         "parked": true
@@ -12300,14 +11236,6 @@
       },
       "uprv_isInvariantUString_68": {
         "rva": "0x9ada0",
-        "parked": true
-      },
-      "?norm16HasCompBoundaryBefore@Normalizer2Impl@icu_68@@AEBACG@Z": {
-        "rva": "0xf3d0",
-        "parked": true
-      },
-      "??0LocaleMatcher@icu_68@@QEAA@$$QEAV01@@Z": {
-        "rva": "0x1c9d0",
         "parked": true
       },
       "u_strlen_68": {
@@ -12328,10 +11256,6 @@
       },
       "?containsNone@UVector@icu_68@@QEBACAEBV12@@Z": {
         "rva": "0xebd00",
-        "parked": true
-      },
-      "uprv_uint32Comparator_68": {
-        "rva": "0x578f0",
         "parked": true
       },
       "unorm2_isNormalized_68": {
@@ -12364,10 +11288,6 @@
       },
       "?createInstance@LocaleDisplayNames@icu_68@@SAPEAV12@AEBVLocale@2@W4UDialectHandling@@@Z": {
         "rva": "0x23640",
-        "parked": true
-      },
-      "uprv_ebcdictolower_68": {
-        "rva": "0x11f70",
         "parked": true
       },
       "??1UnicodeSetIterator@icu_68@@UEAA@XZ": {
@@ -12416,14 +11336,6 @@
       },
       "?clone@StringCharacterIterator@icu_68@@UEBAPEAV12@XZ": {
         "rva": "0x50150",
-        "parked": true
-      },
-      "?postParse@MessagePattern@icu_68@@AEAAXXZ": {
-        "rva": "0x361b0",
-        "parked": true
-      },
-      "?load@?$atomic@H@std@@QEDAHXZ": {
-        "rva": "0x68d0",
         "parked": true
       },
       "ucnv_swap_68": {
@@ -12514,20 +11426,12 @@
         "rva": "0x524b0",
         "parked": true
       },
-      "?isBufferClone@BreakIterator@icu_68@@QEAACXZ": {
-        "rva": "0xa060",
-        "parked": true
-      },
       "uhash_put_68": {
         "rva": "0x98a10",
         "parked": true
       },
       "?next@RuleBasedBreakIterator@icu_68@@UEAAHXZ": {
         "rva": "0x46830",
-        "parked": true
-      },
-      "uldn_getContext_68": {
-        "rva": "0x25f40",
         "parked": true
       },
       "?spanBack@UnicodeSet@icu_68@@QEBAHAEBVUnicodeString@2@HW4USetSpanCondition@@@Z": {
@@ -12614,10 +11518,6 @@
         "rva": "0x1cee0",
         "parked": true
       },
-      "?popFrame@UVector64@icu_68@@QEAAPEA_JH@Z": {
-        "rva": "0xed820",
-        "parked": true
-      },
       "u_digit_68": {
         "rva": "0x673c0",
         "parked": true
@@ -12632,10 +11532,6 @@
       },
       "?ensureCanonIterData@Normalizer2Impl@icu_68@@QEBACAEAW4UErrorCode@@@Z": {
         "rva": "0x3cd70",
-        "parked": true
-      },
-      "?current@BytesTrie@icu_68@@QEBA?AW4UStringTrieResult@@XZ": {
-        "rva": "0xb480",
         "parked": true
       },
       "?isNormalized@Normalizer@icu_68@@SACAEBVUnicodeString@2@W4UNormalizationMode@@HAEAW4UErrorCode@@@Z": {
@@ -12654,16 +11550,8 @@
         "rva": "0x68f0",
         "parked": true
       },
-      "?clear@MessagePattern@icu_68@@QEAAXXZ": {
-        "rva": "0x32a20",
-        "parked": true
-      },
       "?add@LocalePriorityList@icu_68@@AEAA_NAEBVLocale@2@HAEAW4UErrorCode@@@Z": {
         "rva": "0x1f6c0",
-        "parked": true
-      },
-      "uiter_setState_68": {
-        "rva": "0x9c460",
         "parked": true
       },
       "?ensureEndsWithFileSeparator@CharString@icu_68@@QEAAAEAV12@AEAW4UErrorCode@@@Z": {
@@ -12686,10 +11574,6 @@
         "rva": "0x30be0",
         "parked": true
       },
-      "?copyErrorTo@Builder@LocaleMatcher@icu_68@@QEBACAEAW4UErrorCode@@@Z": {
-        "rva": "0x1cf30",
-        "parked": true
-      },
       "?next@UStringEnumeration@icu_68@@UEAAPEBDPEAHAEAW4UErrorCode@@@Z": {
         "rva": "0xd6270",
         "parked": true
@@ -12708,10 +11592,6 @@
       },
       "?flush@UnifiedCache@icu_68@@QEBAXXZ": {
         "rva": "0xadba0",
-        "parked": true
-      },
-      "uhash_setValueComparator_68": {
-        "rva": "0x98d50",
         "parked": true
       },
       "uhash_hashCaselessUnicodeString_68": {
@@ -12740,10 +11620,6 @@
       },
       "ucptrie_toBinary_68": {
         "rva": "0x90850",
-        "parked": true
-      },
-      "?store@?$atomic@PEAVmutex@std@@@std@@QECAXQEAVmutex@2@W4memory_order@2@@Z": {
-        "rva": "0x81e0",
         "parked": true
       },
       "ubidi_getVisualMap_68": {
@@ -12830,14 +11706,6 @@
         "rva": "0x6c320",
         "parked": true
       },
-      "?toStringPiece@CharString@icu_68@@QEBA?AVStringPiece@2@XZ": {
-        "rva": "0x8200",
-        "parked": true
-      },
-      "?isMaybe@Normalizer2Impl@icu_68@@AEBACG@Z": {
-        "rva": "0xf0e0",
-        "parked": true
-      },
       "??4Replaceable@icu_68@@QEAAAEAV01@AEBV01@@Z": {
         "rva": "0x1090",
         "parked": true
@@ -12850,10 +11718,6 @@
         "rva": "0x194a0",
         "parked": true
       },
-      "?norm16HasCompBoundaryAfter@Normalizer2Impl@icu_68@@AEBACGC@Z": {
-        "rva": "0xf380",
-        "parked": true
-      },
       "ulocimp_getName_68": {
         "rva": "0x9fbd0",
         "parked": true
@@ -12864,10 +11728,6 @@
       },
       "?fetch_or@?$_Atomic_integral_facade@H@std@@QECAHH@Z": {
         "rva": "0x71f0",
-        "parked": true
-      },
-      "?copyErrorTo@Edits@icu_68@@QEBACAEAW4UErrorCode@@@Z": {
-        "rva": "0x15cc0",
         "parked": true
       },
       "??_6?$_Atomic_integral_facade@H@std@@QECAHH@Z": {
@@ -12930,10 +11790,6 @@
         "rva": "0x6a670",
         "parked": true
       },
-      "??4CacheKeyBase@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x537b0",
-        "parked": true
-      },
       "??0?$MaybeStackArray@D$0CI@@icu_68@@QEAA@HW4UErrorCode@@@Z": {
         "rva": "0x6100",
         "parked": true
@@ -12990,10 +11846,6 @@
         "rva": "0x19ec0",
         "parked": true
       },
-      "?setFavorSubtag@Builder@LocaleMatcher@icu_68@@QEAAAEAV123@W4ULocMatchFavorSubtag@@@Z": {
-        "rva": "0x1df90",
-        "parked": true
-      },
       "ucnv_safeClone_68": {
         "rva": "0x6f5f0",
         "parked": true
@@ -13028,10 +11880,6 @@
       },
       "ucnv_load_68": {
         "rva": "0x74f00",
-        "parked": true
-      },
-      "?reset@ErrorCode@icu_68@@QEAA?AW4UErrorCode@@XZ": {
-        "rva": "0x16ed0",
         "parked": true
       },
       "?getImpl@Normalizer2Factory@icu_68@@SAPEBVNormalizer2Impl@2@PEBVNormalizer2@2@@Z": {
@@ -13078,10 +11926,6 @@
         "rva": "0x505b0",
         "parked": true
       },
-      "??4ResourceArray@icu_68@@QEAAAEAV01@$$QEAV01@@Z": {
-        "rva": "0x6700",
-        "parked": true
-      },
       "uset_complementAll_68": {
         "rva": "0xcceb0",
         "parked": true
@@ -13118,10 +11962,6 @@
         "rva": "0x6fe0",
         "parked": true
       },
-      "?getLimit@ReorderingBuffer@icu_68@@QEAAPEA_SXZ": {
-        "rva": "0xeae0",
-        "parked": true
-      },
       "??0UnicodeString@icu_68@@QEAA@PEBDHW4EInvariant@01@@Z": {
         "rva": "0xb8e00",
         "parked": true
@@ -13154,20 +11994,12 @@
         "rva": "0x77c0",
         "parked": true
       },
-      "??0LocaleBased@icu_68@@QEAA@PEAD0@Z": {
-        "rva": "0x87d0",
-        "parked": true
-      },
       "?hashCode@RuleBasedBreakIterator@icu_68@@UEBAHXZ": {
         "rva": "0x464d0",
         "parked": true
       },
       "uscript_closeRun_68": {
         "rva": "0xbfa80",
-        "parked": true
-      },
-      "??4CharacterIterator@icu_68@@IEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x10de0",
         "parked": true
       },
       "??1LocaleBuilder@icu_68@@UEAA@XZ": {
@@ -13184,14 +12016,6 @@
       },
       "??0UnicodeSetIterator@icu_68@@QEAA@AEBVUnicodeSet@1@@Z": {
         "rva": "0xcda00",
-        "parked": true
-      },
-      "ucnv_getMinCharSize_68": {
-        "rva": "0x6ec30",
-        "parked": true
-      },
-      "?getLastCC@ReorderingBuffer@icu_68@@QEBAEXZ": {
-        "rva": "0xead0",
         "parked": true
       },
       "?getStaticClassID@UVector@icu_68@@SAPEAXXZ": {
@@ -13234,10 +12058,6 @@
         "rva": "0x1b50",
         "parked": true
       },
-      "u_terminateUChars_68": {
-        "rva": "0xd7c60",
-        "parked": true
-      },
       "?parse@MessagePattern@icu_68@@QEAAAEAV12@AEBVUnicodeString@2@PEAUUParseError@@AEAW4UErrorCode@@@Z": {
         "rva": "0x33700",
         "parked": true
@@ -13248,10 +12068,6 @@
       },
       "?getAliasUnicodeString@ResourceValue@icu_68@@QEBA?AVUnicodeString@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x7320",
-        "parked": true
-      },
-      "?isUnprintable@ICU_Utility@icu_68@@SACH@Z": {
-        "rva": "0xdf6a0",
         "parked": true
       },
       "?extract@UnicodeString@icu_68@@QEBAXHHVChar16Ptr@2@H@Z": {
@@ -13322,20 +12138,12 @@
         "rva": "0x287f0",
         "parked": true
       },
-      "?skipDelta@BytesTrie@icu_68@@CAPEBEPEBE@Z": {
-        "rva": "0x8040",
-        "parked": true
-      },
       "?getCodepoint@UnicodeSetIterator@icu_68@@QEBAHXZ": {
         "rva": "0x40b0",
         "parked": true
       },
       "?isJamoL@Normalizer2Impl@icu_68@@CACG@Z": {
         "rva": "0xf0a0",
-        "parked": true
-      },
-      "?getRawDecomposition@Normalizer2@icu_68@@UEBACHAEAVUnicodeString@2@@Z": {
-        "rva": "0xa060",
         "parked": true
       },
       "?resetToState64@BytesTrie@icu_68@@QEAAAEAV12@_K@Z": {
@@ -13382,10 +12190,6 @@
         "rva": "0x3daa0",
         "parked": true
       },
-      "?removeSuffix@ReorderingBuffer@icu_68@@QEAAXH@Z": {
-        "rva": "0x3f480",
-        "parked": true
-      },
       "??0CharacterIterator@icu_68@@IEAA@HHHH@Z": {
         "rva": "0x10d30",
         "parked": true
@@ -13400,10 +12204,6 @@
       },
       "?hasCompBoundaryAfter@Normalizer2Impl@icu_68@@AEBACPEBE0C@Z": {
         "rva": "0x3dd40",
-        "parked": true
-      },
-      "?length@CharString@icu_68@@QEBAHXZ": {
-        "rva": "0x77d0",
         "parked": true
       },
       "?parseSimpleStyle@MessagePattern@icu_68@@AEAAHHPEAUUParseError@@AEAW4UErrorCode@@@Z": {
@@ -13424,10 +12224,6 @@
       },
       "uprv_ebcdicToLowercaseAscii_68": {
         "rva": "0x9ad30",
-        "parked": true
-      },
-      "?stop@UCharsTrie@icu_68@@AEAAXXZ": {
-        "rva": "0x8190",
         "parked": true
       },
       "uhash_iremove_68": {
@@ -13502,14 +12298,6 @@
         "rva": "0x1090",
         "parked": true
       },
-      "??0StringPiece@icu_68@@QEAA@AEBV01@H@Z": {
-        "rva": "0x55420",
-        "parked": true
-      },
-      "?getCCFromNormalYesOrMaybe@Normalizer2Impl@icu_68@@SAEG@Z": {
-        "rva": "0xe060",
-        "parked": true
-      },
       "ucasemap_close_68": {
         "rva": "0x65070",
         "parked": true
@@ -13534,10 +12322,6 @@
         "rva": "0xb020",
         "parked": true
       },
-      "?data@StringPiece@icu_68@@QEBAPEBDXZ": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "unorm2_isInert_68": {
         "rva": "0x37fc0",
         "parked": true
@@ -13552,10 +12336,6 @@
       },
       "??4Builder@LocaleMatcher@icu_68@@QEAAAEAV012@$$QEAV012@@Z": {
         "rva": "0x1cc50",
-        "parked": true
-      },
-      "?removeRef@UnicodeString@icu_68@@AEAAHXZ": {
-        "rva": "0xbba50",
         "parked": true
       },
       "uhash_igeti_68": {
@@ -13626,14 +12406,6 @@
         "rva": "0xd25a0",
         "parked": true
       },
-      "?isDecompNoAlgorithmic@Normalizer2Impl@icu_68@@AEBACG@Z": {
-        "rva": "0xef20",
-        "parked": true
-      },
-      "ucasemap_getBreakIterator_68": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "?clone@RuleBasedBreakIterator@icu_68@@UEBAPEAV12@XZ": {
         "rva": "0x45dd0",
         "parked": true
@@ -13678,20 +12450,12 @@
         "rva": "0x14f40",
         "parked": true
       },
-      "?addHardRef@UnifiedCache@icu_68@@AEBAHPEBVSharedObject@2@@Z": {
-        "rva": "0xadb30",
-        "parked": true
-      },
       "?removeAllStrings@UnicodeSet@icu_68@@UEAAAEAV12@XZ": {
         "rva": "0xb1830",
         "parked": true
       },
       "?getVisibleIDs@ICUService@icu_68@@QEBAAEAVUVector@2@AEAV32@AEAW4UErrorCode@@@Z": {
         "rva": "0x516a0",
-        "parked": true
-      },
-      "?isCompYesAndZeroCC@Normalizer2Impl@icu_68@@AEBACG@Z": {
-        "rva": "0xeed0",
         "parked": true
       },
       "uscript_getSampleString_68": {
@@ -13722,10 +12486,6 @@
         "rva": "0x1aa0",
         "parked": true
       },
-      "uprv_max_68": {
-        "rva": "0xa57f0",
-        "parked": true
-      },
       "??4ResourceTracer@icu_68@@QEAAAEAV01@$$QEAV01@@Z": {
         "rva": "0x1090",
         "parked": true
@@ -13736,10 +12496,6 @@
       },
       "uloc_canonicalize_68": {
         "rva": "0x9d9c0",
-        "parked": true
-      },
-      "??0StringPiece@icu_68@@QEAA@AEBV01@HH@Z": {
-        "rva": "0x55450",
         "parked": true
       },
       "?clone@Replaceable@icu_68@@UEBAPEAV12@XZ": {
@@ -13802,10 +12558,6 @@
         "rva": "0x3bcb0",
         "parked": true
       },
-      "?current@UCharCharacterIterator@icu_68@@UEBA_SXZ": {
-        "rva": "0x6bca0",
-        "parked": true
-      },
       "?getKey@ResourceBundle@icu_68@@QEBAPEBDXZ": {
         "rva": "0x4f1e0",
         "parked": true
@@ -13820,14 +12572,6 @@
       },
       "uprv_free_68": {
         "rva": "0x11b60",
-        "parked": true
-      },
-      "?clear@BytesTrieBuilder@icu_68@@QEAAAEAV12@XZ": {
-        "rva": "0xc490",
-        "parked": true
-      },
-      "?elementAt@UVector@icu_68@@QEBAPEAXH@Z": {
-        "rva": "0xebdc0",
         "parked": true
       },
       "?getState64@UCharsTrie@icu_68@@QEBA_KXZ": {
@@ -13882,14 +12626,6 @@
         "rva": "0x1c60",
         "parked": true
       },
-      "?skipValue@UCharsTrie@icu_68@@CAPEB_SPEB_S@Z": {
-        "rva": "0x8140",
-        "parked": true
-      },
-      "?getTrailCCFromCompYesAndZeroCC@Normalizer2Impl@icu_68@@AEBAEG@Z": {
-        "rva": "0xed00",
-        "parked": true
-      },
       "?addLimitPart@MessagePattern@icu_68@@AEAAXHW4UMessagePatternPartType@@HHHAEAW4UErrorCode@@@Z": {
         "rva": "0x325f0",
         "parked": true
@@ -13906,10 +12642,6 @@
         "rva": "0xafbe0",
         "parked": true
       },
-      "?isFailure@ErrorCode@icu_68@@QEBACXZ": {
-        "rva": "0x16eb0",
-        "parked": true
-      },
       "uprv_dl_close_68": {
         "rva": "0x435d0",
         "parked": true
@@ -13920,10 +12652,6 @@
       },
       "??0ICUNotifier@icu_68@@QEAA@AEBV01@@Z": {
         "rva": "0x8680",
-        "parked": true
-      },
-      "??4LocaleBuilder@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x1a4e0",
         "parked": true
       },
       "??0UnicodeString@icu_68@@QEAA@AEBV01@H@Z": {
@@ -13962,20 +12690,8 @@
         "rva": "0xcb8a0",
         "parked": true
       },
-      "?getElementUnit@UCharsTrieBuilder@icu_68@@EEBA_SHH@Z": {
-        "rva": "0x6a770",
-        "parked": true
-      },
-      "?setDeleter@UVector@icu_68@@QEAAP6AXPEAX@ZP6AX0@Z@Z": {
-        "rva": "0x98d50",
-        "parked": true
-      },
       "ures_getValueWithFallback_68": {
         "rva": "0xc95a0",
-        "parked": true
-      },
-      "?setIndex32@UCharCharacterIterator@icu_68@@UEAAHH@Z": {
-        "rva": "0x6c410",
         "parked": true
       },
       "umutablecptrie_set_68": {
@@ -14000,10 +12716,6 @@
       },
       "??0Normalizer@icu_68@@QEAA@VConstChar16Ptr@1@HW4UNormalizationMode@@@Z": {
         "rva": "0x3f9a0",
-        "parked": true
-      },
-      "?updatePreviousIndexes@Iterator@Edits@icu_68@@AEAAXXZ": {
-        "rva": "0x16d60",
         "parked": true
       },
       "?hasCompBoundaryBefore@Normalizer2Impl@icu_68@@AEBACPEBE0@Z": {
@@ -14032,10 +12744,6 @@
       },
       "uloc_getKeywordValue_68": {
         "rva": "0x9e030",
-        "parked": true
-      },
-      "udata_readInt16_68": {
-        "rva": "0x97720",
         "parked": true
       },
       "unorm_quickCheckWithOptions_68": {
@@ -14078,10 +12786,6 @@
         "rva": "0x3a80",
         "parked": true
       },
-      "uhash_compareChars_68": {
-        "rva": "0x98380",
-        "parked": true
-      },
       "?utf8ToUpper@CaseMap@icu_68@@SAHPEBDI0HPEADHPEAVEdits@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x64bc0",
         "parked": true
@@ -14098,20 +12802,12 @@
         "rva": "0x19210",
         "parked": true
       },
-      "?getArrayLimit@?$MaybeStackArray@D$0CI@@icu_68@@QEBAPEADXZ": {
-        "rva": "0x7360",
-        "parked": true
-      },
       "ucnv_openU_68": {
         "rva": "0x6f280",
         "parked": true
       },
       "??9UnicodeSet@icu_68@@QEBACAEBV01@@Z": {
         "rva": "0x1d10",
-        "parked": true
-      },
-      "??0?$atomic@H@std@@QEAA@H@Z": {
-        "rva": "0x61a0",
         "parked": true
       },
       "uloc_getLineOrientation_68": {
@@ -14124,14 +12820,6 @@
       },
       "??0UCharsTrieBuilder@icu_68@@QEAA@AEAW4UErrorCode@@@Z": {
         "rva": "0x69d40",
-        "parked": true
-      },
-      "??4ResourceTable@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x6770",
-        "parked": true
-      },
-      "?inTopLevelChoiceMessage@MessagePattern@icu_68@@AEAACHW4UMessagePatternArgType@@@Z": {
-        "rva": "0x32e90",
         "parked": true
       },
       "??1RuleBasedBreakIterator@icu_68@@UEAA@XZ": {
@@ -14182,16 +12870,8 @@
         "rva": "0x6620",
         "parked": true
       },
-      "uprv_min_68": {
-        "rva": "0xa5800",
-        "parked": true
-      },
       "?exchange@?$atomic@PEAVmutex@std@@@std@@QECAPEAVmutex@2@QEAV32@@Z": {
         "rva": "0x71a0",
-        "parked": true
-      },
-      "ures_getKey_68": {
-        "rva": "0xc73e0",
         "parked": true
       },
       "uset_complement_68": {
@@ -14212,10 +12892,6 @@
       },
       "??0LocalePriorityList@icu_68@@QEAA@VStringPiece@1@AEAW4UErrorCode@@@Z": {
         "rva": "0x1f030",
-        "parked": true
-      },
-      "?setDemotionPerDesiredLocale@Builder@LocaleMatcher@icu_68@@QEAAAEAV123@W4ULocMatchDemotion@@@Z": {
-        "rva": "0x1df80",
         "parked": true
       },
       "unorm2_hasBoundaryBefore_68": {
@@ -14274,10 +12950,6 @@
         "rva": "0x8360",
         "parked": true
       },
-      "?getElementStringLength@UCharsTrieBuilder@icu_68@@EEBAHH@Z": {
-        "rva": "0x6a720",
-        "parked": true
-      },
       "?writeValueAndType@BytesTrieBuilder@icu_68@@EEAAHCHH@Z": {
         "rva": "0xcce0",
         "parked": true
@@ -14330,10 +13002,6 @@
         "rva": "0x30e0",
         "parked": true
       },
-      "?getRangeStart@UnicodeSet@icu_68@@UEBAHH@Z": {
-        "rva": "0xb0e30",
-        "parked": true
-      },
       "??4MessageImpl@icu_68@@QEAAAEAV01@AEBV01@@Z": {
         "rva": "0x1090",
         "parked": true
@@ -14342,20 +13010,8 @@
         "rva": "0x189c0",
         "parked": true
       },
-      "?notifyListener@ICUService@icu_68@@MEBAXAEAVEventListener@2@@Z": {
-        "rva": "0x518d0",
-        "parked": true
-      },
       "uloc_getDefault_68": {
         "rva": "0x9de30",
-        "parked": true
-      },
-      "?valueResult@BytesTrie@icu_68@@CA?AW4UStringTrieResult@@H@Z": {
-        "rva": "0x8250",
-        "parked": true
-      },
-      "ucnv_getStarters_68": {
-        "rva": "0x6f070",
         "parked": true
       },
       "u_memrchr32_68": {
@@ -14414,10 +13070,6 @@
         "rva": "0x46730",
         "parked": true
       },
-      "??0ReorderingBuffer@icu_68@@QEAA@AEBVNormalizer2Impl@1@AEAVUnicodeString@1@@Z": {
-        "rva": "0xd630",
-        "parked": true
-      },
       "ublock_getCode_68": {
         "rva": "0x68e30",
         "parked": true
@@ -14428,10 +13080,6 @@
       },
       "??0Char16Ptr@icu_68@@QEAA@PEA_W@Z": {
         "rva": "0x1aa0",
-        "parked": true
-      },
-      "?getType@UCharsDictionaryMatcher@icu_68@@UEBAHXZ": {
-        "rva": "0x14fe0",
         "parked": true
       },
       "?updateVisibleIDs@SimpleLocaleKeyFactory@icu_68@@UEBAXAEAVHashtable@2@AEAW4UErrorCode@@@Z": {
@@ -14450,20 +13098,12 @@
         "rva": "0x10fb0",
         "parked": true
       },
-      "??4ConstChar16Ptr@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x1c00",
-        "parked": true
-      },
       "?getDynamicClassID@ICUResourceBundleFactory@icu_68@@UEBAPEAXXZ": {
         "rva": "0x533c0",
         "parked": true
       },
       "ucnv_getCCSID_68": {
         "rva": "0x6eac0",
-        "parked": true
-      },
-      "ucptrie_getValueWidth_68": {
-        "rva": "0x902d0",
         "parked": true
       },
       "uiter_setUTF16BE_68": {
@@ -14530,16 +13170,8 @@
         "rva": "0xd600",
         "parked": true
       },
-      "?lastElementi@UVector32@icu_68@@QEBAHXZ": {
-        "rva": "0x77a0",
-        "parked": true
-      },
       "?getStaticClassID@CanonicalIterator@icu_68@@SAPEAXXZ": {
         "rva": "0xe1d0",
-        "parked": true
-      },
-      "uprv_isASCIILetter_68": {
-        "rva": "0x11f90",
         "parked": true
       },
       "?fetch_sub@?$_Atomic_integral_facade@H@std@@QECAHH@Z": {
@@ -14560,10 +13192,6 @@
       },
       "uidna_labelToASCII_68": {
         "rva": "0xeaa10",
-        "parked": true
-      },
-      "?isBogus@UnicodeString@icu_68@@QEBACXZ": {
-        "rva": "0x3ba0",
         "parked": true
       },
       "uprv_strdup_68": {
@@ -14614,20 +13242,8 @@
         "rva": "0xdeae0",
         "parked": true
       },
-      "?empty@UStack@icu_68@@QEBACXZ": {
-        "rva": "0x2f20",
-        "parked": true
-      },
       "u_charType_68": {
         "rva": "0x672f0",
-        "parked": true
-      },
-      "?isBogus@StringPair@icu_68@@QEBACXZ": {
-        "rva": "0x51820",
-        "parked": true
-      },
-      "?getCCFromYesOrMaybe@Normalizer2Impl@icu_68@@SAEG@Z": {
-        "rva": "0xe070",
         "parked": true
       },
       "ubidi_getReorderingMode_68": {
@@ -14640,10 +13256,6 @@
       },
       "UCNV_FROM_U_CALLBACK_SUBSTITUTE_68": {
         "rva": "0x774f0",
-        "parked": true
-      },
-      "ubrk_next_68": {
-        "rva": "0x5f6f0",
         "parked": true
       },
       "??0Locale@icu_68@@QEAA@AEBV01@@Z": {
@@ -14660,10 +13272,6 @@
       },
       "?retain@UnicodeSet@icu_68@@UEAAAEAV12@HH@Z": {
         "rva": "0xb1b10",
-        "parked": true
-      },
-      "?get@Char16Ptr@icu_68@@QEBAPEA_SXZ": {
-        "rva": "0x1de0",
         "parked": true
       },
       "uloc_setKeywordValue_68": {
@@ -14690,16 +13298,8 @@
         "rva": "0x527d0",
         "parked": true
       },
-      "??4DateInterval@icu_68@@QEAAAEAV01@AEBV01@@Z": {
-        "rva": "0x15660",
-        "parked": true
-      },
       "?toLower@CaseMap@icu_68@@SAHPEBDIPEB_SHPEA_SHPEAVEdits@2@AEAW4UErrorCode@@@Z": {
         "rva": "0xd59a0",
-        "parked": true
-      },
-      "??1Result@LocaleMatcher@icu_68@@QEAA@XZ": {
-        "rva": "0x1cc30",
         "parked": true
       },
       "?set@StringPiece@icu_68@@QEAAXPEBDH@Z": {
@@ -14712,14 +13312,6 @@
       },
       "??0UnicodeString@icu_68@@QEAA@$$T@Z": {
         "rva": "0x1b50",
-        "parked": true
-      },
-      "?isMostDecompYesAndZeroCC@Normalizer2Impl@icu_68@@AEBACG@Z": {
-        "rva": "0xf110",
-        "parked": true
-      },
-      "?removeHardRef@UnifiedCache@icu_68@@AEBAHPEBVSharedObject@2@@Z": {
-        "rva": "0xadde0",
         "parked": true
       },
       "?createCompactBuilder@StringTrieBuilder@icu_68@@IEAAXHAEAW4UErrorCode@@@Z": {
@@ -14786,10 +13378,6 @@
         "rva": "0xec7e0",
         "parked": true
       },
-      "?load@?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEBAPEAVmutex@2@XZ": {
-        "rva": "0x1de0",
-        "parked": true
-      },
       "uset_applyIntPropertyValue_68": {
         "rva": "0xcd650",
         "parked": true
@@ -14822,10 +13410,6 @@
         "rva": "0xad60",
         "parked": true
       },
-      "??0IDNAInfo@icu_68@@QEAA@XZ": {
-        "rva": "0xe78a0",
-        "parked": true
-      },
       "ulist_removeString_68": {
         "rva": "0x9cb50",
         "parked": true
@@ -14838,10 +13422,6 @@
         "rva": "0x28aa0",
         "parked": true
       },
-      "?getMapping@Normalizer2Impl@icu_68@@AEBAPEBGG@Z": {
-        "rva": "0xeaf0",
-        "parked": true
-      },
       "ures_getStringByKey_68": {
         "rva": "0xc8de0",
         "parked": true
@@ -14850,20 +13430,12 @@
         "rva": "0x1090",
         "parked": true
       },
-      "?isEmpty@UVector32@icu_68@@QEBACXZ": {
-        "rva": "0x2f20",
-        "parked": true
-      },
       "u_foldCase_68": {
         "rva": "0x603d0",
         "parked": true
       },
       "?findPreviousCompBoundary@Normalizer2Impl@icu_68@@AEBAPEB_SPEB_S0C@Z": {
         "rva": "0x3d460",
-        "parked": true
-      },
-      "?getElementValue@UCharsTrieBuilder@icu_68@@EEBAHH@Z": {
-        "rva": "0x6a7c0",
         "parked": true
       },
       "?getCanada@Locale@icu_68@@SAAEBV12@XZ": {
@@ -14878,24 +13450,12 @@
         "rva": "0x43bc0",
         "parked": true
       },
-      "ubrk_last_68": {
-        "rva": "0x5f6e0",
-        "parked": true
-      },
       "?findUniqueValue@UCharsTrie@icu_68@@CACPEB_SCAEAH@Z": {
         "rva": "0x694c0",
         "parked": true
       },
-      "??4?$_Atomic_storage@PEAVmutex@std@@$07@std@@QEAAAEAU01@AEBU01@@Z": {
-        "rva": "0x1c00",
-        "parked": true
-      },
       "?getOption@Normalizer@icu_68@@QEBACH@Z": {
         "rva": "0x3ff20",
-        "parked": true
-      },
-      "?popi@UVector32@icu_68@@QEAAHXZ": {
-        "rva": "0x7d40",
         "parked": true
       },
       "?validateFallbackLocale@ICULocaleService@icu_68@@IEBAAEBVUnicodeString@2@XZ": {
@@ -14916,10 +13476,6 @@
       },
       "?create@LocaleKeyFactory@icu_68@@UEBAPEAVUObject@2@AEBVICUServiceKey@2@PEBVICUService@2@AEAW4UErrorCode@@@Z": {
         "rva": "0x524e0",
-        "parked": true
-      },
-      "?hasMetaData@UnicodeString@icu_68@@UEBACXZ": {
-        "rva": "0xa060",
         "parked": true
       },
       "?setOption@Normalizer@icu_68@@QEAAXHC@Z": {
@@ -14954,10 +13510,6 @@
         "rva": "0xb270",
         "parked": true
       },
-      "ucptrie_getType_68": {
-        "rva": "0x902c0",
-        "parked": true
-      },
       "?unregister@ICUService@icu_68@@UEAACPEBXAEAW4UErrorCode@@@Z": {
         "rva": "0x51c70",
         "parked": true
@@ -14980,10 +13532,6 @@
       },
       "u_errorName_68": {
         "rva": "0xeb660",
-        "parked": true
-      },
-      "?remove_suffix@StringPiece@icu_68@@QEAAXH@Z": {
-        "rva": "0x4880",
         "parked": true
       },
       "?hasHardReferences@SharedObject@icu_68@@QEBACXZ": {
@@ -15024,10 +13572,6 @@
       },
       "u_strCaseCompare_68": {
         "rva": "0xd4320",
-        "parked": true
-      },
-      "?Reset@CheckedArrayByteSink@icu_68@@UEAAAEAV12@XZ": {
-        "rva": "0xb260",
         "parked": true
       },
       "?append@ReorderingBuffer@icu_68@@QEAACHEAEAW4UErrorCode@@@Z": {
@@ -15138,10 +13682,6 @@
         "rva": "0x433c0",
         "parked": true
       },
-      "uenum_unext_68": {
-        "rva": "0x97c60",
-        "parked": true
-      },
       "ucurr_getNumericCode_68": {
         "rva": "0x938c0",
         "parked": true
@@ -15154,16 +13694,8 @@
         "rva": "0x40c0",
         "parked": true
       },
-      "uenum_reset_68": {
-        "rva": "0x97ba0",
-        "parked": true
-      },
       "?ensureCharsCapacity@StringEnumeration@icu_68@@IEAAXHAEAW4UErrorCode@@@Z": {
         "rva": "0xd6090",
-        "parked": true
-      },
-      "?current@UCharsTrie@icu_68@@QEBA?AW4UStringTrieResult@@XZ": {
-        "rva": "0x69490",
         "parked": true
       },
       "?getScript@Locale@icu_68@@QEBAPEBDXZ": {
@@ -15246,10 +13778,6 @@
         "rva": "0x2e1f0",
         "parked": true
       },
-      "?hasShortLength@UnicodeString@icu_68@@AEBACXZ": {
-        "rva": "0x3390",
-        "parked": true
-      },
       "?moveArray@Edits@icu_68@@AEAAAEAV12@AEAV12@@Z": {
         "rva": "0x16400",
         "parked": true
@@ -15298,10 +13826,6 @@
         "rva": "0xadc00",
         "parked": true
       },
-      "?isDefault@ICUService@icu_68@@UEBACXZ": {
-        "rva": "0x51840",
-        "parked": true
-      },
       "ubidi_close_68": {
         "rva": "0x5a710",
         "parked": true
@@ -15338,10 +13862,6 @@
         "rva": "0xe8220",
         "parked": true
       },
-      "?updateNextIndexes@Iterator@Edits@icu_68@@AEAAXXZ": {
-        "rva": "0x16d40",
-        "parked": true
-      },
       "uprv_parseCurrency_68": {
         "rva": "0x941e0",
         "parked": true
@@ -15360,10 +13880,6 @@
       },
       "uprv_eastrncpy_68": {
         "rva": "0x9ab90",
-        "parked": true
-      },
-      "?valueResult@UCharsTrie@icu_68@@CA?AW4UStringTrieResult@@H@Z": {
-        "rva": "0x8260",
         "parked": true
       },
       "ubrk_current_68": {
