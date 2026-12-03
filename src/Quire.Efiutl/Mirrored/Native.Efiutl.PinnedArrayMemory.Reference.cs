@@ -2,6 +2,9 @@ namespace Quire.Native.Efiutl;
 
 internal partial class PinnedArrayMemory
 {
+    [global::Quire.Mirror.MirrorStub]
+    public void alloc_handles(int min_handles) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public partial struct handle
     {
         [global::Quire.Mirror.MirrorStub]

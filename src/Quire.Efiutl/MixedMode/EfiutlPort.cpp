@@ -847,5 +847,37 @@ namespace Quire::Native::Efiutl
         {
             throw Quire::Mirror::MirrorStub::NotImplemented();
         }
+
+        void alloc_handles(int min_handles)
+        {
+            int count = min_handles + 8;
+            array<handle>^ allocated = gcnew array<handle>(count);
+            int previousLength = m_handles != nullptr ? m_handles->Length : 0;
+            int index = 0;
+            if (0 < previousLength)
+            {
+                do
+                {
+                    allocated[index] = m_handles[index];
+                    index++;
+                }
+                while (index < previousLength);
+            }
+
+            m_handles = allocated;
+            int offset = previousLength;
+            if (previousLength < count)
+            {
+                do
+                {
+                    System::Runtime::InteropServices::GCHandle pinned =
+                        System::Runtime::InteropServices::GCHandle::Alloc(nullptr,
+                            System::Runtime::InteropServices::GCHandleType::Pinned);
+                    m_handles[offset].m_handle = pinned;
+                    offset++;
+                }
+                while (offset < count);
+            }
+        }
     };
 }
