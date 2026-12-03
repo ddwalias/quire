@@ -142,6 +142,21 @@
 - Added exact `btkGetSysLimit` with a 14-element zero table mapped at RVA `0x5F528` (56 bytes) in `internal-targets.json`. The `index >= 0 && index <= 13` condition emits the original `ja` branch and signed index extension.
 - Strict two-project native gate passed with 1,164 checked. Base counts were `rtlcoremt` 562/1,031 and `utfstrmt` 11/117; candidate counts are 563/1,031 and 11/117. This resolves the prior data-target park.
 
+## UTF length trials (2026-12-03)
+
+- Tried ordinary pointer-scan forms for `btk_u16sclen` and `btk_u8sclen`; they emitted 33 vs 112 bytes and 20 vs 257 bytes. Removed both candidates; their originals perform substantially more work than a zero-terminated code-unit scan, so both remain parked pending original behavior recovery.
+- Tried `btkUnicodeDisable` as a store of `1` to the mapped state byte; it emitted 8 vs 35 bytes and was removed. The original performs additional state updates or dispatch not represented by the one-byte store, so it remains parked pending source behavior recovery.
+- Tried default initialization for `btkLLSCVar` and an empty `btkNonCopyable`; these emitted 17 vs 130 bytes and 4 vs 104 bytes. The `btkRefCountable` constructor candidate could not link because its vtable requires the still-unimplemented `Retain`; removed all three constructor exports and parked them pending their full object and virtual behavior.
+- Recovered `btkThrMutex::Lock`/`Unlock` behavior from the original instructions: state bit 0 dispatches through vtable slot 1/2, otherwise bit 2 selects the inline handle or the holder's handle before calling the Windows critical-section API. The idiomatic interface dispatch builds to 33 vs 39 bytes; the source permutation search made two attempts and no match, so both methods remain parked pending the original register scheduling.
+- Recovered the `btkCbStack` destructor state reset; the exact source body reaches the correct cleanup call but its original target is the private memory slot `mem_slot_05D030`/`mem_target_001BF0`. The slot is not externally linkable from this file, and exposing it would require changing the memory-owned `rtlcoremt_thunks.asm`; this destructor remains parked until that slot can be referenced without editing the owned assembly.
+- Tried empty virtual destructors for `btkMPSCQueueBase` and `btkMPSCQueueImpl`. The base destructor's vptr sequence compiles, but the derived destructor is 26 vs 5 bytes and adding the destructor slot shifts both vtables' expected target indices; removed the candidates and parked both until the original vtable ordering is reproduced.
+
+## Stpcpy batch (2026-12-03)
+
+- Owner: Lane N1 worker; branch `feature/codex-native-n1`.
+- Added exact `btk_stpcpy`. Its source uses a source/destination offset loop so Release preserves the original overlapping-copy address schedule and returns the terminator pointer.
+- Strict two-project native gate passed with 1,165 checked. Base counts were `rtlcoremt` 563/1,031 and `utfstrmt` 11/117; candidate counts are 564/1,031 and 11/117.
+
 ## Requests for the maintainer
 
 1. `native_gate.py` has no export-set parity check. This is intentional for in-progress projects, but it needs the check before the project claims completion.

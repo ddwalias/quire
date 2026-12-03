@@ -173,6 +173,7 @@ EXPORTS
     btk_fullpath @616
     btk_funlockfile @617
     btk_fwide @618
+    btk_stpcpy @745
     btk_ioctlsocket_ionread @630
     btk_setsockopt_nonblock @724
     btk_setsockopt_inherit @723

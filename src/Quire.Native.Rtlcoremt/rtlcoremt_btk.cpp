@@ -11,6 +11,22 @@
 
 extern "C" {
 
+char* btk_stpcpy(char* destination, char const* source)
+{
+    char value = *source;
+    *destination = value;
+    if (value != 0) {
+        __int64 const sourceOffset = reinterpret_cast<__int64>(source) - reinterpret_cast<__int64>(destination);
+        do {
+            // The original loop advances from the source/destination offset to preserve overlap behavior.
+            value = *reinterpret_cast<char const*>(reinterpret_cast<__int64>(destination) + sourceOffset + 1);
+            ++destination;
+            *destination = value;
+        } while (value != 0);
+    }
+    return destination;
+}
+
 int btkGetEndianess(void)
 {
     return 0;

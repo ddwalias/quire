@@ -245,3 +245,5 @@ void btkCbStack::Clear()
 {
     count = 0;
 }
+
+
