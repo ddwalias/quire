@@ -108,6 +108,7 @@ double get_preselection_transparency(void) { return coreutils_data_243690; }
 void set_top_level_storage_error(void) { coreutils_data_450b80 = 1; }
 int get_default_blended_bg_colors(int* first, int* second) { *first = coreutils_data_243684; *second = coreutils_data_243698; return 0; }
 int get_true_color_index_value(int value) { return (value >> 24) & 31; }
+void so_reinit(int* value) { *value = -1; }
 int is_same_texture(const void* first, const void* second) { return first == second; }
 
 }

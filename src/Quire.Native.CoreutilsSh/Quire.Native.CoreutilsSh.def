@@ -377,3 +377,4 @@ EXPORTS
     get_true_color_index_value @1221
     is_same_texture @1413
     set_top_level_storage_error @2293
+    so_reinit @2389

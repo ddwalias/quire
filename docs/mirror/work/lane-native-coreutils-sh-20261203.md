@@ -9,6 +9,7 @@
 - Batch 5: implemented 13 color, string and pointer-slot address getters with 13 internal data targets.
 - Batch 6: implemented six more exact getters, a constant setter, and value helpers with five backing data targets.
 - Batch 7: implemented `set_msg_next_msg_ui_flush_func_ptr` and `set_msg_putwstr_func_ptr` with their two eight-byte pointer slots. Both original bodies return zero after storing the pointer.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 619 checked, no failures.
+- Batch 8: implemented `so_reinit`, which writes `-1` to its integer pointer.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 620 checked, no failures.
 - Parked: `get_enable_occlusion_culling`; Mathcad compares the global against a zeroed EAX then sets AL, while the pinned MSVC emits an immediate compare or load/test sequence for the equivalent C++ forms tried.
-- Remaining: 2,631 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Remaining: 2,630 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
