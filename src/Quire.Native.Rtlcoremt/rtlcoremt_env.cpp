@@ -73,4 +73,17 @@ wchar_t* btk_wcsnchr(wchar_t const* text, wchar_t character, unsigned __int64 co
     return nullptr;
 }
 
+wchar_t* btk_wcsnrchr(wchar_t const* text, wchar_t character, unsigned __int64 count)
+{
+    wchar_t const* result = nullptr;
+    while (count != 0 && *text != 0) {
+        if (*text == character) {
+            result = text;
+        }
+        ++text;
+        --count;
+    }
+    return const_cast<wchar_t*>(result);
+}
+
 }

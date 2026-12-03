@@ -172,6 +172,13 @@ template class BaseInfoT<struct btkSysAllocatorBase>;
 
 extern "C" {
 
+unsigned char unicode_disabled_flag[8] = { 1, 0, 0, 0, 0, 0, 1, 0 };
+
+int btkUnicodeIsEnabled(void)
+{
+    return unicode_disabled_flag[0] == 0;
+}
+
 unsigned __int64 total_mem_size;
 unsigned __int64 available_mem_size;
 unsigned __int64 default_thread_stack_size;

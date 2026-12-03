@@ -145,6 +145,7 @@ EXPORTS
     btkThrPushCleanupCb @550
     btkThrPushSetupCb @551
     btkUnicodeEnable @563
+    btkUnicodeIsEnabled @564
     btkYield @565
     btk_feof @585
     btk_ferror @586
@@ -322,6 +323,7 @@ EXPORTS
     btk_wcscasecmp @793
     btk_wcscoll @794
     btk_wcsncasecmp @797
+    btk_wcsnrchr @800
     btk_wcsrtombs @801
     btk_wcstombs @803
     btk_wctob @804
