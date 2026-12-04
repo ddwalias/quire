@@ -29,4 +29,24 @@ internal partial class a5
 
     [MirrorVerified("Release IL")]
     public void a(a3 a3) => f_ = a3;
+
+    [MirrorVerified("Release IL")]
+    public r e() => c_ ?? r.a_;
+
+    [MirrorVerified("Release IL")]
+    public a4 d() => d_ ?? a4.b_;
+
+    [MirrorVerified("Release IL")]
+    public a6 c() => e_ ?? a6.a__;
+
+    [MirrorVerified("Release IL")]
+    public a3 b() => f_ ?? a3.a_;
+
+    [MirrorVerified("Release IL")]
+    public at a() => g ?? at.c__;
+
+    static a5()
+    {
+        a_ = new a5();
+    }
 }
