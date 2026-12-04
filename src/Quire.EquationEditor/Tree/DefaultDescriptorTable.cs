@@ -344,13 +344,34 @@ public partial class DefaultDescriptorTable
     };
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Roslyn emits .locals init for the local here; Mathcad's method has none")]
-    private void b() => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    private void b()
+    {
+        IDLabelMapDictionary = new Dictionary<string, IdLabels>
+        {
+            { "ORIGIN", IdLabels.System },
+            { "TOL", IdLabels.System },
+            { "CTOL", IdLabels.System },
+            { "PRNCOLWIDTH", IdLabels.System },
+            { "PRNPRECISION", IdLabels.System },
+            { "CWD", IdLabels.System },
+            { "Seed", IdLabels.System },
+            { "in0", IdLabels.System },
+            { "in1", IdLabels.System },
+            { "in2", IdLabels.System },
+            { "in3", IdLabels.System },
+            { "in4", IdLabels.System },
+            { "in5", IdLabels.System },
+            { "in6", IdLabels.System },
+            { "in7", IdLabels.System },
+            { "in8", IdLabels.System },
+            { "in9", IdLabels.System },
+        };
+    }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's closure is class c with a field a holding this; Roslyn emits a compiler display class")]
-    private Delegate0 a(params string[] A_0) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private Delegate0 a(params string[] names) => new c_ { a_ = this, b = new List<string>(names) }.a;
 
     private void a()
     {

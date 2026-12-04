@@ -179,3 +179,11 @@ Still open (unblocked, large): `bp`, `bg`, `bl`, `a0`, `bo`, `bj`, `bh`, `m`, `j
 `PersistentDataObjects.MathTransformer` getters (try/catch with exception-type switch), `NavigatorSegment.a`,
 `XmlNodeToMathNodeTransform.g`, the `bq()` navigator overrides (`a8`, `a9`, `ba`–`be`, `bi`, `bk`, `bn`, `br`), and
 the iterator and closure groups listed above.
+
+## Batch 4 (DefaultDescriptorTable)
+
+Owner: haiku-b (`feature/haiku-eqed-20261203`). Members: `DefaultDescriptorTable.b()` (collection initializer of the
+17 `IdLabels.System` entries, `[SkipLocalsInit]`) and `DefaultDescriptorTable.a(params string[])` (object-initializer
+closure `c_`). Release IL: PASS, 3404 checked; project stubs 428 -> 426.
+
+Remaining in this file: `e()` (in progress), `f()` (20 KB IL), `c_.a()` (keeps its MirrorBlocked park).
