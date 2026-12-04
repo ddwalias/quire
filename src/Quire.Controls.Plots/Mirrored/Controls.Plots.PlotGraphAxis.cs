@@ -306,7 +306,7 @@ public abstract partial class PlotGraphAxis
     [global::Quire.Mirror.MirrorBlocked("auto-property layout placeholder")]
     private double LegendPrevWidth { get; set; }
 
-    double global::Quire.Controls.Plots.Presenter.IPlotAxisView.LegendActualWidth
+    double IPlotAxisView.LegendActualWidth
     {
         get
         {
@@ -316,7 +316,27 @@ public abstract partial class PlotGraphAxis
             }
             return LegendPrevWidth;
         }
-        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        set
+        {
+            if (!CanSetLegendWidth(value))
+            {
+                return;
+            }
+            double? pendingWidth = _pendingWidth;
+            _pendingWidth = value;
+            if (pendingWidth.HasValue)
+            {
+                return;
+            }
+            IFrameworkElementFacade service = AppServiceRegistry.GetService<IFrameworkElementFacade>();
+            service.ExecuteOnLoad(EquationList, () =>
+            {
+                if (_pendingWidth.HasValue)
+                {
+                    service.ExecuteOnLayoutUpdated(EquationList, SetLegendWidthWhenLayoutReady);
+                }
+            });
+        }
     }
 
     internal void SetLegendWidthWhenLayoutReady()

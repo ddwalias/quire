@@ -11,9 +11,6 @@ namespace Quire.Controls.Plots;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.PlotGraphAngularAxis, Ptc.Controls.Plots")]
 internal sealed partial class PlotGraphAngularAxis : global::Quire.Controls.Plots.PlotGraphAxis
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override global::System.Collections.Generic.IEnumerable<global::Quire.Controls.EquationControl> CollectElementsForTraversal() => base.CollectElementsForTraversal();
-
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.PlotGraphAngularAxis+Point2ScreenHelperImpl, Ptc.Controls.Plots")]
     public partial class Point2ScreenHelperImpl : global::Quire.Controls.Plots.PlotGraphAxis.Point2ScreenHelper
     {

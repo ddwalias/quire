@@ -11,6 +11,10 @@
 - EquationList: `ArrangeEquationsHorizontally` exact.
 - PlotAxis3D: nothing landed.
 
+## Batch 2
+
+- PlotLegend `IPlotLegend.LegendWidth` setter; PlotGraphAxis `IPlotAxisView.LegendActualWidth` setter (explicit interface header must be unqualified, or Roslyn's closure name carries `global::`); PlotGraphAngularAxis `CollectElementsForTraversal` iterator (stub removed from the .g.cs). All three Release IL exact.
+
 ## Parks (re-verified this batch)
 
 - PlotAxis3D `GetRelativeDistanceInWorld`: Mathcad keeps five unused local slots that Roslyn never emits; body otherwise identical.

@@ -81,7 +81,26 @@ public partial class PlotLegend
         {
             return ActualWidth;
         }
-        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        set
+        {
+            if (value == 0.0)
+            {
+                return;
+            }
+            double? pendingLegendWidth = _pendingLegendWidth;
+            _pendingLegendWidth = value;
+            if (pendingLegendWidth.HasValue)
+            {
+                return;
+            }
+            WpfUtils.ExecuteOnLoad(this, () =>
+            {
+                if (_pendingLegendWidth.HasValue)
+                {
+                    WpfUtils.ExecuteOnLayoutUpdated(this, SetLegendWidthWhenLayoutReady);
+                }
+            });
+        }
     }
 
     internal void SetLegendWidthWhenLayoutReady()

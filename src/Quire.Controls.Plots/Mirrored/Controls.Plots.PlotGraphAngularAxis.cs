@@ -54,6 +54,11 @@ internal sealed partial class PlotGraphAngularAxis
 
     public override Point2ScreenHelper Helper => new Point2ScreenHelperImpl(this);
 
+    public override IEnumerable<EquationControl> CollectElementsForTraversal()
+    {
+        yield return SecondTickExpressionEqn;
+    }
+
     static PlotGraphAngularAxis()
     {
         StartProperty.OverrideMetadata(typeof(PlotGraphAngularAxis), new FrameworkPropertyMetadata(0.0));
