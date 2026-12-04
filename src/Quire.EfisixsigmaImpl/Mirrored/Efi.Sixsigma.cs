@@ -11,9 +11,36 @@ namespace Quire.Efi;
 
 public partial struct Sixsigma
 {
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the unsigned nfacts on the evaluation stack across the IsDimOf check and the q computation, with no local slot; C# always stores it in a local. Tried: per-branch out locals (slot reuse 0 vs 2), one shared out local (both calls slot 0), and method-level out locals (q at slot 1 matches, nfacts local still differs; 4 hunks).")]
-    private static MatVal fractfact_(object arg1, object arg2, bool keepOldOrder) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static MatVal fractfact_(object arg1, object arg2, bool keepOldOrder)
+    {
+        MatVal dmat;
+        if (arg1 is StrVal)
+        {
+            if (arg2 != null)
+            {
+                AppException.Raise("argument not allowed", 2u);
+            }
+            string text = (arg1 as StrVal).m_string;
+            if (text.Equals(""))
+            {
+                AppException.Raise("invalid argument", 1u);
+            }
+            new FractFact(text, keepOldOrder).getDesignMatrix(out dmat);
+            return dmat;
+        }
+        uint nfacts = Utl.as_pint(arg1, 1u, "must be positive integer or string");
+        if (!DimVal.IsDimOf(arg1, Dim.identity))
+        {
+            AppException.Raise("must be dimless", 1u);
+        }
+        int q = (int)Utl.as_pint(arg2, 2u);
+        if (!DimVal.IsDimOf(arg2, Dim.identity))
+        {
+            AppException.Raise("must be dimless", 2u);
+        }
+        new FractFact((int)nfacts, q, keepOldOrder).getDesignMatrix(out var dmat2);
+        return dmat2;
+    }
 
     public static MatVal verifyGeneralDMatrixFormat(object arg1)
     {

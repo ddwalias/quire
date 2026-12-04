@@ -105,9 +105,68 @@ public partial class DoeAnlyz
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad's flag is slot 6 with an unmapped temp at slot 8 before strVal (slot 9); Roslyn gives strVal slot 8 and the second pattern slot 10 for both the is-pattern and as-cast shapes (137 instructions, 3 hunks).")]
-    public ArrayList FindDuplicates(MatVal A) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public ArrayList FindDuplicates(MatVal A)
+    {
+        ArrayList arrayList = new ArrayList();
+        bool[] array = new bool[A.Rows];
+        for (int i = 0; i < A.Rows; i++)
+        {
+            array[i] = false;
+        }
+        for (int j = 0; j < A.Rows; j++)
+        {
+            if (array[j])
+            {
+                continue;
+            }
+            List<int> list = new List<int>();
+            for (int k = j + 1; k < A.Rows; k++)
+            {
+                if (array[k])
+                {
+                    continue;
+                }
+                bool flag = true;
+                for (int l = 0; l < A.Cols; l++)
+                {
+                    StrVal strVal = A.get_2(j, l) as StrVal;
+                    StrVal strVal2;
+                    if (strVal != null)
+                    {
+                        strVal2 = A.get_2(k, l) as StrVal;
+                        if (strVal2 == null || !string.Equals(strVal.m_string, strVal2.m_string))
+                        {
+                            flag = false;
+                            break;
+                        }
+                        continue;
+                    }
+                    double num = A.get_real(j, l);
+                    double num2 = A.get_real(k, l);
+                    if (num != num2)
+                    {
+                        flag = false;
+                        break;
+                    }
+                }
+                if (flag)
+                {
+                    if (!array[j])
+                    {
+                        list.Add(j);
+                    }
+                    list.Add(k);
+                    array[j] = true;
+                    array[k] = true;
+                }
+            }
+            if (list.Count > 0)
+            {
+                arrayList.Add(list);
+            }
+        }
+        return arrayList;
+    }
 
     protected virtual void setupMainFactors(bool doYstats)
     {
