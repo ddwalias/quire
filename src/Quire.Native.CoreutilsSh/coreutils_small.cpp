@@ -102,6 +102,11 @@ int denom_decimal_places(int value) {
 int is_true_color(int value) {
     return value > 0 && (value & 0x20000000) != 0;
 }
+int dbmsop_info_is_valid(const char* info) {
+    int result = 0;
+    if (info) result = *reinterpret_cast<const int*>(info + 0x220) == 0x2437;
+    return result;
+}
 int get_update_assembly_graphics(void) {
     return coreutils_data_43d450 != 0 ? coreutils_data_27b9c4 : 0;
 }

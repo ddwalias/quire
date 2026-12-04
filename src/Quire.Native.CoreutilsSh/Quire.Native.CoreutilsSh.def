@@ -331,6 +331,7 @@ EXPORTS
     ProMdlReplace_dont_regen_set @238
     ProMdlReplace_set @240
     dll_export_function @816
+    dbmsop_info_is_valid @619
     get_abort_config_read @927
     get_invis_mdls_list_size @1093
     get_newer_creo_wrapper_msg_id @1128

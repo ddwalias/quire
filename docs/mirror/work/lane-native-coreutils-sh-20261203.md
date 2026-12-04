@@ -27,5 +27,7 @@
 - Batch 23: implemented `proRefColorSetSurfpropptr` as the matching pointer store at offset `0xA0` with zero return.
 - Batch 24: implemented `proRefColorarrayindexGetRefColor` with a sign-extended index multiplied by the original `0xC8` record size.
 - Batch 25: implemented `put_intmtx_val` using the matrix index already matched by `get_intmtx_val`.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 677 checked, no failures.
-- Remaining: 2,585 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Batch 26: implemented `dbmsop_info_is_valid` with the null guard and `0x2437` tag comparison at offset `0x220`.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 678 checked, no failures.
+- Recorded parks: `is_ugc_inames_disk_format` and `vers_ge_lt` have compact original branch/conditional-move bodies; multiple direct and nested idiomatic C++ forms compiled to different Release bytes.
+- Remaining: 2,584 exports; continue with additional exact leaf helpers and data-backed accessors, then record items that need target/layout/dependency work.
