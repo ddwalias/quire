@@ -461,9 +461,133 @@ public partial class XL
         stream.Close();
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad's row scan has its blank-row exit in a different branch layout. Shapes tried: bool inRange (32 hunks); direct break on rowNode and nodeRow (10 hunks, 283 vs 288); direct break with the padding arm first (10 hunks). The first loop's brfalse to the outer exit and the branch sense at the head still differ.")]
-    public static XmlNode[,] GetWorksheetNodes(bool doPadding, XmlDocument sheetDoc, DocumentContext context, Descriptor desc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static XmlNode[,] GetWorksheetNodes(bool doPadding, XmlDocument sheetDoc, DocumentContext context, Descriptor desc)
+    {
+        if (!desc.HasDimension)
+        {
+            SetDescriptorFromWorksheet(desc, sheetDoc, context);
+        }
+        int top = desc.Top;
+        int bottom = desc.Bottom;
+        int left = desc.Left;
+        int right = desc.Right;
+        int rowCount = bottom - top + 1;
+        int colCount = right - left + 1;
+        XmlNode[,] cells = new XmlNode[rowCount, colCount];
+        XmlNode sheetData = sheetDoc.SelectSingleNode("//w:sheetData", context.nsManager);
+        XmlNode rowNode = null;
+        int sheetRow = top;
+        int rowNodeNumber = -1;
+        int cellRow = -1;
+        if (sheetData != null)
+        {
+            rowNode = sheetData.FirstChild;
+        }
+        if (rowNode != null)
+        {
+            rowNodeNumber = rowNumber(rowNode);
+        }
+        while (rowNode != null && rowNodeNumber < top)
+        {
+            rowNode = rowNode.NextSibling;
+            if (rowNode != null)
+            {
+                rowNodeNumber = rowNumber(rowNode);
+            }
+        }
+        while (doPadding ? sheetRow <= bottom : rowNode != null && rowNodeNumber <= bottom)
+        {
+            if (doPadding && (rowNode == null || sheetRow < rowNodeNumber))
+            {
+                XmlNode paddedRow = MakeRowNode(sheetRow, sheetDoc);
+                if (rowNode != null)
+                {
+                    sheetData.InsertBefore(paddedRow, rowNode);
+                }
+                else
+                {
+                    sheetData.AppendChild(paddedRow);
+                }
+                rowNode = paddedRow;
+                rowNodeNumber = sheetRow;
+            }
+            else if (sheetRow < rowNodeNumber)
+            {
+                switch (desc.BlankRows)
+                {
+                case 1:
+                    // no-op case: the IL uses a three-entry switch over BlankRows, so case 1 is kept
+                    break;
+                case 2:
+                    cellRow += rowNodeNumber - sheetRow;
+                    break;
+                case 3:
+                    // leaves the row loop for the shared exit, as the IL does
+                    goto blankRowsEnd;
+                }
+            }
+            cellRow++;
+            int sheetCol = left;
+            int cellNumber = -1;
+            XmlNode cellNode = rowNode.FirstChild;
+            if (cellNode != null)
+            {
+                cellNumber = columnNumber(cellNode);
+            }
+            while (cellNode != null && cellNumber < left)
+            {
+                cellNode = cellNode.NextSibling;
+                if (cellNode != null)
+                {
+                    cellNumber = columnNumber(cellNode);
+                }
+            }
+            while (doPadding ? sheetCol <= right : cellNode != null && cellNumber <= right)
+            {
+                if (doPadding && (cellNode == null || sheetCol < cellNumber))
+                {
+                    XmlNode paddedCell = MakeCellNode(sheetRow, sheetCol, sheetDoc);
+                    if (cellNode != null)
+                    {
+                        rowNode.InsertBefore(paddedCell, cellNode);
+                    }
+                    else
+                    {
+                        rowNode.AppendChild(paddedCell);
+                    }
+                    cellNode = paddedCell;
+                    cellNumber = sheetCol;
+                }
+                cells[cellRow, cellNumber - left] = cellNode;
+                sheetCol++;
+                cellNode = cellNode.NextSibling;
+                if (cellNode != null)
+                {
+                    cellNumber = columnNumber(cellNode);
+                }
+            }
+            sheetRow++;
+            rowNode = rowNode.NextSibling;
+            if (rowNode != null)
+            {
+                rowNodeNumber = rowNumber(rowNode);
+            }
+        }
+    blankRowsEnd:
+        if (cellRow + 1 < rowCount)
+        {
+            XmlNode[,] trimmed = new XmlNode[cellRow + 1, colCount];
+            for (int i = 0; i <= cellRow; i++)
+            {
+                for (int j = 0; j < colCount; j++)
+                {
+                    trimmed[i, j] = cells[i, j];
+                }
+            }
+            cells = trimmed;
+        }
+        return cells;
+    }
 
 
     [global::Quire.Mirror.MirrorStub]
