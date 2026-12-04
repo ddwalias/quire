@@ -21,4 +21,20 @@ internal partial class k
 
     [MirrorVerified("Release IL")]
     private void a(IEquationModel iEquationModel) => b_ = iEquationModel;
+
+    [MirrorVerified("Release IL")]
+    public static k b(IEquationModel model)
+    {
+        k result = new k();
+        result.a(model);
+        result.a(model.EquationSExpression);
+        return result;
+    }
+
+    [MirrorVerified("Release IL")]
+    public IEquationModel a()
+    {
+        b().SetEquationSExpression(c(), isUserOperation: false);
+        return b();
+    }
 }
