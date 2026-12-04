@@ -13,14 +13,16 @@
 
 ## Batch 2
 
-- PlotLegend `IPlotLegend.LegendWidth` setter; PlotGraphAxis `IPlotAxisView.LegendActualWidth` setter (explicit interface header must be unqualified, or Roslyn's closure name carries `global::`); PlotGraphAngularAxis `CollectElementsForTraversal` iterator (stub removed from the .g.cs). All three Release IL exact.
+- PlotGraphAxis `IPlotAxisView.LegendActualWidth` setter (explicit interface header must be unqualified, or Roslyn's closure name carries `global::`) and PlotGraphAngularAxis `CollectElementsForTraversal` iterator (stub removed from the .g.cs). Both Release IL exact; gate verdict `exact`.
+- PlotLegend `IPlotLegend.LegendWidth` setter: parked again (see below). Body is exact locally, but the closure is an instance lambda on PlotLegend named from the Quire interface namespace, so Mathcad's `<Ptc.Controls.Plots.Presenter.IPlotLegend.set_LegendWidth>b__30_0` has no matching name.
 
 ## Parks (re-verified this batch)
 
 - PlotAxis3D `GetRelativeDistanceInWorld`: Mathcad keeps five unused local slots that Roslyn never emits; body otherwise identical.
 - PlotAxis3D `CreateTickmarkModelVisual3D`: Mathcad keeps the new ModelVisual3D on the stack (dup) across construction; Roslyn emits a named local.
+- PlotLegend `IPlotLegend.LegendWidth` setter: the lambda `WpfUtils.ExecuteOnLoad(this, () => ...)` is a `PlotLegend` instance method (no display class), and its name contains the interface namespace. Mathcad names it `<Ptc.Controls.Plots.Presenter.IPlotLegend.set_LegendWidth>b__30_0`; the gate's lookup by the Quire name finds no counterpart. The name cannot match under namespace mapping. Shape and body are otherwise exact.
 - EquationList `GetEquationListItem` and `HandleInsertItemToLegendCommand`: IL identical except the closure display-class ordinal (one short); cause not identified.
 
 ## Remaining mismatches
 
-- Still open: PlotControl (most members), PlotModel (createPlot, GraphRegionXmlNode setter, cctor, ctor), PlotPresenter.HandleEquationAdded, PlotGraphAngularAxis.CollectElementsForTraversal, PlotGraphAxis / PlotLegend explicit setters, PlotViewModelBase setter and ctor, PlotModel3D members, PlotTrace and PlotViewModel static initializers, ContourPlotModel.GetHiddenAndVisibleCalculatables, EvaluativeEquationControl (existing parks to re-verify).
+- Still open: PlotControl (most members), PlotModel (createPlot, GraphRegionXmlNode setter, cctor, ctor), PlotPresenter.HandleEquationAdded, PlotViewModelBase setter and ctor, PlotModel3D members, PlotTrace and PlotViewModel static initializers, ContourPlotModel.GetHiddenAndVisibleCalculatables, EvaluativeEquationControl (existing parks to re-verify).
