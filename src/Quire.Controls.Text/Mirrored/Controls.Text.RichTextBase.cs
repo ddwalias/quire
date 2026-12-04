@@ -625,8 +625,55 @@ public partial class RichTextBase
         return false;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the IsSelected else branch joins at instruction 37 with br.s 19 (Mathcad) vs br.s 20 (Quire); the one-byte difference comes from the ternary that assigns textRange; one attempt")]
-    private void HandleApplyTextStyle(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleApplyTextStyle(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        TextStyleData styleData = e.Parameter as TextStyleData;
+        if (DebugTools.AssertNotNull(styleData, null).Failed || !ApplyTextStyleCanExecute(styleData))
+        {
+            return;
+        }
+
+        double? fontSize = new TextStyle(styleData).FontSize;
+        global::System.Windows.Documents.TextRange textRange = null;
+        if (IsSelected)
+        {
+            textRange = TextRange;
+        }
+        else
+        {
+            // Mathcad lays out the selection arm first and branches to the word-range arm when IsEmpty is true.
+            if (!Selection.IsEmpty)
+            {
+                textRange = new global::System.Windows.Documents.TextRange(Selection.Start, Selection.End);
+            }
+            else
+            {
+                textRange = GetWordRangeAtCaretPosition(out var _, TextFromRunsStops.StopOnWhitespace, allowCursorAtWordBoundary: true);
+            }
+        }
+
+        SynchFontSizeOnScriptRunsWrapperCmd synchFontSizeOnScriptRunsWrapperCmd = null;
+        if (fontSize.HasValue)
+        {
+            synchFontSizeOnScriptRunsWrapperCmd = SynchFontSizeOnScriptRunsWrapperCmd.CreateSynchFontSizeOnScriptRunsWrapperCmd(textRange, fontSize.Value, () =>
+            {
+                DoApplyTextStyle_internal(styleData);
+            }, "Apply text style to text");
+        }
+        else
+        {
+            DebugTools.FailAssertion(null, Array.Empty<object>());
+        }
+
+        if (synchFontSizeOnScriptRunsWrapperCmd != null)
+        {
+            CommandBuffer.Execute(synchFontSizeOnScriptRunsWrapperCmd);
+        }
+        else
+        {
+            DoApplyTextStyle_internal(styleData);
+        }
+    }
 
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: first differences are a castclass DependencyObject at instruction 5 (Mathcad boxes the FontStretch value there) and a 2-byte-longer if (!_isEndOfLine) branch at instruction 160 (brtrue 109 vs 111); one attempt, the first closure ordinals already match")]
     private void DoApplyTextStyle_internal(global::Quire.TextStyleData styleData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
