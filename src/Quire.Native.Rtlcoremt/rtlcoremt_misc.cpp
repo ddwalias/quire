@@ -3,6 +3,8 @@
 
 #include <intrin.h>
 
+extern "C" long mem_helper_24700(long volatile* value);
+
 class btkNonCopyable {
 private:
     bool operator==(btkNonCopyable const& other);
@@ -12,6 +14,11 @@ struct btkLibCtx {
 public:
     static btkLibCtx* GetCurrent();
     bool operator==(btkLibCtx const& other) const;
+    void Retain();
+
+private:
+    unsigned char reserved[0x20];
+    long refCount;
 };
 
 template <typename T>
@@ -101,6 +108,11 @@ bool btkNonCopyable::operator==(btkNonCopyable const& other)
 btkLibCtx* btkLibCtx::GetCurrent()
 {
     return current_lib_ctx;
+}
+
+void btkLibCtx::Retain()
+{
+    mem_helper_24700(&refCount);
 }
 
 bool btkLibCtx::operator==(btkLibCtx const& other) const

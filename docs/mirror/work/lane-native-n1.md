@@ -10,7 +10,7 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 567 | 464 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 572 | 459 |
 | `Quire.Native.Utfstrmt` | 117 | 16 | 101 |
 
 ## MASM (approved by coordinator)
@@ -176,7 +176,7 @@
 - Revisited `btk_stpncpy` with `memset` padding and an early return from the terminator branch; both forms remained 64 vs 60 bytes. The original keeps a count check and places the zero-fill call before the shared return, while Release hoists the memset block after the normal return; removed the candidate.
 - Revisited `btk_u32scpy` with the exact `u32spcpy` offset-loop shape and original-destination return. It reached 36 vs 35 bytes, but a 5-minute permutation run (478 attempts; 264 did not build) found no exact sequence. Removed the candidate; this copy loop remains parked at the one-byte codegen mismatch.
 - Tried `btk_u32scat` with a destination-end scan and offset-based append; it compiled to 67 vs 66 bytes, and 5 minutes of `native_permute.py` (391 attempts; 212 did not build) found no match. Removed it; strcat remains parked at a one-byte codegen mismatch.
-- `btkLibCtx::Retain` and `btkRefCountable::Retain` tail-jump to the same original helper at RVA `0x24700`, which belongs to the memory subsystem owner. I left that queue/refcount family untouched because it shares the owned helper.
+- `btkRefCountable::Retain` tail-jumps to the memory helper at RVA `0x24700`; its virtual vtable target remains unverified, so it is parked with the destructor. `btkLibCtx::Retain` now matches that helper exactly.
 - Tried `btk_u32tou8` with an inline UTF-8 encoder and BTS intrinsics to match the original's prefix-bit construction. Its wrapper matches the original 83-byte body, but the helper remains 182 vs 160 bytes after 291 permutation attempts; the call targets internal RVA `0x9E40`, which is not verified by the target manifest, so the strict gate rejects it. Removed both symbols; the export is parked until the helper is reproduced and its internal target can be verified.
 - Retried `btk_u32mset` with a four-unit SSE fill and scalar tail. `native_permute.py` made 392 attempts (89 did not build) with no improvement; the closest body remained 64 vs 80 bytes. Removed the candidate and retained the park pending recovery of the original vector and tail scheduling.
 - `btk_u32sndup` remains parked after its 534-attempt search: the 110-byte candidate starts with a push instead of the original stack-store prologue and also lowers the zero-fill count differently.
@@ -191,6 +191,16 @@
 ## Requests for the maintainer
 
 1. `native_gate.py` has no export-set parity check. This is intentional for in-progress projects, but it needs the check before the project claims completion.
+
+## Current continuation (2026-12-05)
+
+- Owner: Lane N1 worker; branch `feature/codex-native-n1`.
+- Base: current main `c6530efcb`; exact starting counts were `rtlcoremt` 571/1,031 and `utfstrmt` 16/117.
+- Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt` checked 1,162 and failed only on `??_7btkRefCountable@@6B@` with one unverified call/address target. The new `btkRefCountable` destructor and `Retain` exports matched, but their vtable target needs an internal-target manifest entry; the failing batch was not landed.
+- Added exact `btkLibCtx::Retain`, which advances `rtlcoremt` to 572/1,031. `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt` passed with 1,160 checked.
+- Parked `btkRefCountable::~btkRefCountable` and `btkRefCountable::Retain`: their exports match, but the generated vtable has one unverified internal target and needs maintainer-owned manifest metadata.
+- Parked `btk_u32mcmp` (46 vs 44 bytes after 50 permutation attempts; best rewrite changed the double-mismatch path), `btk_u32schr` (37 vs 35 bytes after 104 attempts), and `btk_u32scspn` (65 vs 161 bytes; the original has specialized one- and two-member reject scans).
+- Remaining mismatches: the existing parked members above, plus the refcount vtable target pending internal-target metadata.
 
 - Tried `btk_u16clen` with bounded UTF-16 surrogate-pair validation; it compiled to 133 vs 127 bytes. The 100-attempt permutation run found no closer form, so it remains parked pending a matching validation/error path.
 - Tried `btk_u16sclen` with the corresponding unbounded surrogate-pair scan; its candidate was 119 vs 112 bytes and 100 permutation attempts did not improve it. Removed both candidates; counts remain `rtlcoremt` 568/1,031 and `utfstrmt` 15/117.
