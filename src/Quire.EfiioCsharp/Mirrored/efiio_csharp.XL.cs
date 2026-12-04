@@ -462,12 +462,12 @@ public partial class XL
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad's row and cell scan sets the blank-row exit and its loop branches in a layout the idiomatic and goto forms both miss; first differing call is the BlankRows read at call 16. Re-tested the idiomatic body this round: 32 hunks, so the exit-branch layout still differs.")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's row scan has its blank-row exit in a different branch layout. Shapes tried: bool inRange (32 hunks); direct break on rowNode and nodeRow (10 hunks, 283 vs 288); direct break with the padding arm first (10 hunks). The first loop's brfalse to the outer exit and the branch sense at the head still differ.")]
     public static XmlNode[,] GetWorksheetNodes(bool doPadding, XmlDocument sheetDoc, DocumentContext context, Descriptor desc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps a loop int at local slot 7 ahead of the method-scope string, and Roslyn allocates the string first, so slots 7 and 8 swap from the first store. Re-tested the idiomatic body this round: 55 hunks, with the ILSpy-style num/num2 names still differing in slot order.")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the row loop index in local slot 9, ahead of the method-scope string and attribute local. Shapes tried: idiomatic (55 hunks); trailing locals in a nested block (51 hunks); hoisted index (56 hunks). Slot order still differs.")]
     public static void SetWorksheetContents(MatVal V, XmlDocument sheetDoc, DocumentContext context, Descriptor targetDesc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 
