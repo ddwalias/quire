@@ -200,9 +200,25 @@ public partial class SpecTableColumn
     [global::Quire.Mirror.MirrorBlocked("unfinished")]
     IEnumerator IEnumerable.GetEnumerator() => throw MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: closure over this")]
-    public bool IsExpressionValueModified { get => throw MirrorStub.NotImplemented(); }
+    [MirrorVerified("Release IL")]
+    public bool IsExpressionValueModified
+    {
+        [System.Runtime.CompilerServices.SkipLocalsInit]
+        get
+        {
+            if (b() || Header.IsExpressionValueModified || ScalingFactor.IsExpressionValueModified)
+            {
+                return true;
+            }
+
+            if (c__.Find(c_.d ?? (c_.d = c_.a_.a)) != null)
+            {
+                return true;
+            }
+
+            return false;
+        }
+    }
 
     [MirrorVerified("Release IL")]
     public void ClearIsExpressionValueModified()
