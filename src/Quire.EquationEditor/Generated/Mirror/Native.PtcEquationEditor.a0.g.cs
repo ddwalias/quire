@@ -11,21 +11,4 @@ namespace Quire.Native.PtcEquationEditor;
 [global::Quire.Mirror.MirrorOf("a0, Ptc.EquationEditor")]
 internal partial class a0
 {
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("a")]
-    private global::Quire.Native.PtcEquationEditor.ar a_;
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("b")]
-    protected readonly global::Quire.Native.PtcEquationEditor.ay b_;
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("c")]
-    protected readonly global::Quire.Native.PtcEquationEditor.a5 c_;
-    [global::Quire.Mirror.MirrorStub]
-    public a0(global::Quire.Native.PtcEquationEditor.a5 A_0) { }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Native.PtcEquationEditor.ar b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Native.PtcEquationEditor.ar a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    protected global::Quire.EquationEditor.Tree.MathNode a(global::System.Collections.Generic.LinkedList<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle> A_0, global::Quire.Native.PtcEquationEditor.aq A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

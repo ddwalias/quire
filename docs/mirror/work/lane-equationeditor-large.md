@@ -12,4 +12,5 @@
 - Batch 4: implemented `l.b(NavigatorState)` and `l.m()`; the original branch order required the early-return forms. Release IL PASS, 3,372 checked, 0 failures; `.mirror-cache/release-il-a077cf978755/release-il.json`.
 - Batch 5: implemented `l.o()` using the normal-mode navigator transition. Release IL PASS, 3,373 checked, 0 failures; `.mirror-cache/release-il-d22e857c6234/release-il.json`.
 - Batch 6: implemented `l.n()` after re-verifying its old base-call park; Release IL PASS, 3,401 checked, 0 failures; `.mirror-cache/release-il-be09370c3e16/release-il.json`.
+- Batch 7: implemented the unfinished `a0` constructor, result accessors `a()`/`b()`, and linked-handle lookup. Release IL PASS, 3,407 checked, 0 failures; `.mirror-cache/release-il-9467a419ec65/release-il.json`.
 - Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.
