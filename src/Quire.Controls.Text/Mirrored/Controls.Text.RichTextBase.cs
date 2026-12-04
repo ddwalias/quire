@@ -675,6 +675,8 @@ public partial class RichTextBase
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Roslyn caches the static local-function method group in <>O (ldsfld <0>__IsSubscriptElement, conditional branch); Mathcad converts it without a cache field. One attempt.")]
     private void HandleToggleSuperscriptCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the CurrentInsertionScriptState copy in its own local (stloc.s 4; ldloca.s 4; dup) and materializes the Item1 != scriptState test as ceq; ldc.i4.0; ceq; the Roslyn form is 8 bytes shorter in the isEmpty arm; a bool local for the test and the direct ternary both give 137 entries against 143")]
     private void HandleToggleSubSuperScriptCommand(global::System.Func<global::Quire.Controls.Text.ScriptState, global::Quire.Controls.Text.ScriptState> computeToggleToState) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual void ExecuteToggleScriptUndoCommand(DocumentTextRange toggleRange, ScriptState toggleToState)
@@ -754,7 +756,66 @@ public partial class RichTextBase
     }
 
     // Compile-order device: moved behind ClearSelectedRegionFormatProperties so its closures keep Release ordinals 113-114.
-    private void HandleSetCurrentProofingLanguage(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleSetCurrentProofingLanguage(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        if (e.Parameter is global::System.Globalization.CultureInfo culture)
+        {
+            global::System.Windows.Markup.XmlLanguage currentProofingLanguage = CurrentProofingLanguage;
+            global::System.Windows.Markup.XmlLanguage newProofingLang = XmlLanguageHelper.ConvertCultureInfoToXmlLanguage(culture);
+            bool isSelected = WhiteboardDependencyProperties.GetIsSelected(this);
+            bool isEmpty = IsEmpty;
+            bool flag = false;
+            global::System.Windows.Documents.TextRange textRange;
+            using (new CommandScope("SetCurrentProofingLanguage"))
+            {
+                if (isSelected)
+                {
+                    global::System.Windows.Markup.XmlLanguage oldDocumentLang = Document.Language;
+                    CommandBuffer.Execute(new UndoableCommand("SetDocumentLanguage", () =>
+                    {
+                        Document.Language = newProofingLang;
+                        return true;
+                    }, () =>
+                    {
+                        Document.Language = oldDocumentLang;
+                    }));
+                    textRange = TextRange;
+                }
+                else
+                {
+                    textRange = Selection;
+                }
+                if (textRange.IsEmpty && !isEmpty)
+                {
+                    textRange = GetWordRangeAtCaretPosition(out var _, DictionaryHelper.DictionaryWordStopFlags, allowCursorAtWordBoundary: true);
+                    if (textRange.IsEmpty)
+                    {
+                        flag = true;
+                    }
+                    else
+                    {
+                        Selection.Select(textRange.Start, textRange.End);
+                    }
+                }
+                else if (!isSelected & isEmpty)
+                {
+                    if (Document.Blocks.Count == 0)
+                    {
+                        Document.Blocks.Add(new global::System.Windows.Documents.Paragraph());
+                    }
+                    textRange = TextRange;
+                }
+                textRange.ApplyPropertyValue(global::System.Windows.FrameworkContentElement.LanguageProperty, newProofingLang);
+                textRange = isSelected ? (global::System.Windows.Documents.TextRange)TextRange : (global::System.Windows.Documents.TextRange)Selection;
+            }
+            UpdateCurrentProofingLanguage(textRange);
+            DebugTools.DevAssert((flag ? currentProofingLanguage : newProofingLang).Equals(CurrentProofingLanguage), $"{currentProofingLanguage} => {newProofingLang},{flag}: {CurrentProofingLanguage}");
+        }
+        else
+        {
+            DebugTools.FailAssertion(e.Parameter?.GetType().Name);
+        }
+    }
 
     internal TextRangeExtended GetWordRangeAtCaretPosition(out string wordText, TextFromRunsStops stopFlags, bool allowCursorAtWordBoundary)
     {

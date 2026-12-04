@@ -30,3 +30,12 @@ Implemented in hand-written partials, then reverted: nothing from this batch lan
 ## Next step
 
 Work from the open list above in a fresh worktree, starting with `EngineeringDocument.SaveFileAndUpdateCWDState` and the Text placeholders. Use `ildiff.py` after a single-project `dotnet build -c Release` (about 3 minutes) rather than a full `release_il.py` run (about 9 minutes) for iteration.
+
+## Update 2026-12-04 (continued task)
+
+- Landed on main: `7d4fe132f` CollapsibleAreaControl.HideFromCalculationContext setter (bool `changed` form verified in a scratch probe); OnToggleProtectState parked (closure `ldc.i4.0; cgt.un`).
+- Landed on main: `dc7b95ecd` Text `SyncTextChangedCommand` nested class (fields, ctor, Undo, Redo: exact, 806 checked for Text); EngineeringDocument.SaveFileAndUpdateCWDState parked (Mathcad keeps the SaveFile result in a local across the wasRenamed store; Roslyn keeps it on the stack with dup).
+- Branch `mirror/controls-small-haiku-20261203` (this batch): Text `HandleSetCurrentProofingLanguage` exact; `HandleToggleSubSuperScriptCommand` parked (the isEmpty arm is 8 bytes shorter in Roslyn: Mathcad keeps the insertion-state copy in its own local and materializes the Item1 != scriptState test as ceq/ldc.i4.0/ceq).
+- PrintViewport setter (CollapsibleAreaControl): unmarked placeholder; Mathcad lowers `a != b ? false : X` without the && folding Roslyn applies, so no source form tried matched (the `||`, `&&` and ternary forms were probed). Setter-level parks cannot carry the MirrorBlocked attribute, so it stays open.
+- Still open: Text `RichTextWithEmbeddedItem` placeholders (ReproduceRemovedHyperlinkColors, OpenHyperlinkUrl, GetPotentialLinkEndPosition, GetWhiteboardItemsInRange); SolveBlock TheSolverMoved and CreateCalculatableWrapper (closure ordinal and local slot order); ExcelComponent SetTrace and ClearTracesAndLimits (generated stubs; local slot order and CreateEmptyChartMinMax call target); recorded parks in EquationControl (37), Text (13), ExcelComponent (4), Quire.Controls (DimensionSelectorButton, EngNoteContextData), none re-verified this session.
+- Probe method: a scratch `dotnet build` project under the scratchpad (not the repo) compiles variants of a method in seconds; `ilspycmd -il` then shows the IL. This resolved the HideFromCalculationContext shape that the gate-based loop had missed.
