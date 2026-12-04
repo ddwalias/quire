@@ -44,6 +44,8 @@
 ## Parks (re-verified this batch)
 
 - PlotViewModelBase `HideFromCalculationContext` setter: Mathcad materializes the inequality as `ceq, ldc.i4.0, ceq` before `brfalse`; every C# form (`!=`, `== false`, early return) emits `beq`/`bne.un`. Body otherwise matches.
+- PlotViewModelBase `ModelPropertyChanged`: Release IL emits the `ComputeAreAxisExpresionsVisible` block before the `UpdateShowControlLevelErrorFrameForNestedError` block; if/else-if, negated-nested and early-return forms all emit the blocks in the reverse order. Parked.
+- ContourPlotControl `Width`/`Height` forwarders: no Mathcad member table in the cache to check against; left as they are and not verified.
 - PlotAxis3D `GetRelativeDistanceInWorld`: Mathcad keeps five unused local slots that Roslyn never emits; body otherwise identical.
 - PlotAxis3D `CreateTickmarkModelVisual3D`: Mathcad keeps the new ModelVisual3D on the stack (dup) across construction; Roslyn emits a named local.
 - PlotLegend `IPlotLegend.LegendWidth` setter: the lambda `WpfUtils.ExecuteOnLoad(this, () => ...)` is a `PlotLegend` instance method (no display class), and its name contains the interface namespace. Mathcad names it `<Ptc.Controls.Plots.Presenter.IPlotLegend.set_LegendWidth>b__30_0`; the gate's lookup by the Quire name finds no counterpart. The name cannot match under namespace mapping. Shape and body are otherwise exact.
@@ -52,4 +54,4 @@
 
 ## Remaining mismatches
 
-- Still open: PlotControl (set_DeserializeLabeledIdFormat, set_HideFromCalculationContext, get_TraceModels, GraphMinWidth, event handlers, cctor-related), PlotModel (createPlot, cctor, ctor), PlotPresenter.HandleEquationAdded, PlotViewModelBase setter (parked above) and ctor, PlotModel3D members (ctor, Dispose), PlotTrace and PlotViewModel static initializers, EvaluativeEquationControl (existing parks to re-verify).
+- Still open: PlotControl (set_DeserializeLabeledIdFormat, set_HideFromCalculationContext, get_TraceModels, GraphMinWidth, event handlers, cctor-related), PlotModel (createPlot, cctor, ctor), PlotPresenter.HandleEquationAdded, PlotViewModelBase ctor, PlotModel3D members (ctor, Dispose), PlotTrace and PlotViewModel static initializers, EvaluativeEquationControl (existing parks to re-verify).

@@ -65,7 +65,9 @@ public partial class PlotViewModelBase<TModel>
         _childHider = new CalculatableChildHider(CollectHiddenAndVisibleCalculatables(), FireCalculatableAdded, FireCalculatableRemoved, null, false);
     }
 
-    protected override void ModelPropertyChanged(string propertyName) => base.ModelPropertyChanged(propertyName);
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL emits the ComputeAreAxisExpresionsVisible block before the UpdateShowControlLevelErrorFrameForNestedError block; the branch test order that yields that layout is not reproduced by any idiomatic form tried (if/else-if, negated nested, early return).")]
+    protected override void ModelPropertyChanged(string propertyName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public bool ShowControlLevelErrorFrameForNestedError
     {
