@@ -348,4 +348,8 @@ public partial class ChartContainerModel
             throw;
         }
     }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad calls get_ChartObject before CreateEmptyChartMinMax and keeps no chart-object local, with ChartMinMax as the last slot; a local for the chart object or a ChartMinMax declared in the try block moves the slot or the call order, and no other spelling tried emits both")]
+    public void ClearTracesAndLimits() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

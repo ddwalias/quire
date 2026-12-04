@@ -11,6 +11,4 @@ namespace Quire.Controls.ExcelComponent.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.ExcelComponent.Model.ChartContainerModel, Ptc.Controls.ExcelComponent")]
 public partial class ChartContainerModel : global::Quire.Controls.ExcelComponent.Model.OleDataExchangeContainerModel<global::Quire.PersistentData.chartContainerType>, global::Quire.Controls.ExcelComponent.Model.IPublicChartContainerModel, global::Quire.Controls.Core.Ole.IPublicOleContainerModel<global::Quire.PersistentData.chartContainerType>, global::Quire.Calculation.ICalculationComponent, global::Quire.Calculation.IDataExchangeIValueModel, global::Quire.Calculation.Core.IDataExchangeModel, global::Quire.Calculation.Core.Trace2DResults.ITrace2DResultOwner
 {
-    [global::Quire.Mirror.MirrorStub]
-    public void ClearTracesAndLimits() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
