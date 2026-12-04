@@ -210,4 +210,21 @@ unsigned __int64 btkGetMinThreadStackSize(void)
     return min_thread_stack_size;
 }
 
+
+unsigned short* btk_wcpcpy(unsigned short* destination, unsigned short const* source)
+{
+    unsigned short current = *source;
+    *destination = current;
+    if (current != 0) {
+        __int64 const sourceOffset = reinterpret_cast<__int64>(source) - reinterpret_cast<__int64>(destination);
+        do {
+            ++destination;
+            // Volatile preserves the original overlapping source/destination base-index load encoding.
+            current = *reinterpret_cast<volatile unsigned short const*>(reinterpret_cast<__int64>(destination) + sourceOffset);
+            *destination = current;
+        } while (current != 0);
+    }
+    return destination;
+}
+
 }

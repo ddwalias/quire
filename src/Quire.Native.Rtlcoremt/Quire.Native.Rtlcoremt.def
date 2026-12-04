@@ -1,4 +1,5 @@
 EXPORTS
+    btk_wcpcpy @790
     ??0LLSCVarT@btkMPMCQueue@@QEAA@XZ @1
     ??0NodeT@btkMPMCQueue@@QEAA@PEBX0@Z @3
     ??0NodeT@btkMPMCQueue@@QEAA@PEBX0PEAU01@_J@Z @4
