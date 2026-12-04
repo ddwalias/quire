@@ -112,6 +112,12 @@ int dbmsop_info_is_valid(const char* info) {
     if (info) result = *reinterpret_cast<const int*>(info + 0x220) == 0x2437;
     return result;
 }
+int ugc_has_ancestor(const void* object) {
+    const wchar_t* ancestor = *reinterpret_cast<const wchar_t* const*>(static_cast<const char*>(object) + 0x2030);
+    int result = 0;
+    if (ancestor) result = *ancestor != L'\0';
+    return result;
+}
 int get_update_assembly_graphics(void) {
     return coreutils_data_43d450 != 0 ? coreutils_data_27b9c4 : 0;
 }
