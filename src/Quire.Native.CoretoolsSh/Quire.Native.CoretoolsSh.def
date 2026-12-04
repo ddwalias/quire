@@ -36,6 +36,7 @@ EXPORTS
     gethostsex @905
     pole_obj_pre_read @1856
     pro_putenv @1990
+    ?_GetByIndex@btkHArrayImpl@@QEBAPEAXI@Z @124
     pfaloc_txnhint_set_accdownload @1796
     pfaloc_txnhint_set_batchopend @1797
     pfaloc_txnhint_set_batchopstart @1798

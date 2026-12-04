@@ -71,6 +71,17 @@ extern "C" size_t uncompress_buffer_size(void* value) {
     return getmem_area_size(value);
 }
 
+extern "C" void* har_access(void* array, unsigned int index, void*, void*);
+
+class btkHArrayImpl {
+public:
+    void* _GetByIndex(unsigned int index) const;
+};
+
+void* btkHArrayImpl::_GetByIndex(unsigned int index) const {
+    return har_access(reinterpret_cast<char*>(const_cast<btkHArrayImpl*>(this)) + 16, index, nullptr, nullptr);
+}
+
 extern "C" int prowt_check_browser_is_available() {
     return 1;
 }
