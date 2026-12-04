@@ -1,3 +1,5 @@
+#include <cstring>
+
 extern "C" int AnsysCudaGetVersion() {
     return 0x2B48;
 }
@@ -86,9 +88,11 @@ extern "C" int xtop_conf_is_starting_as_observer() {
     return 0;
 }
 
-class ProLogEventType {
+struct ProLogEventType {
 public:
     __declspec(noinline) void* Area();
+    ProLogEventType& operator=(ProLogEventType&& other);
+    ProLogEventType& operator=(const ProLogEventType& other);
 
 private:
     void* area;
@@ -108,6 +112,31 @@ int ProLogEventType::GetNewId() {
     return id;
 }
 
+ProLogEventType& ProLogEventType::operator=(ProLogEventType&& other) {
+    area = other.area;
+    nextId = other.nextId;
+    return *this;
+}
+
+ProLogEventType& ProLogEventType::operator=(const ProLogEventType& other) {
+    std::memcpy(this, &other, sizeof(*this));
+    return *this;
+}
+
+class Subject {
+public:
+    Subject& operator=(const Subject& other);
+
+private:
+    void* vptr;
+    void* value;
+};
+
+Subject& Subject::operator=(const Subject& other) {
+    value = other.value;
+    return *this;
+}
+
 class ProLogEvent {
 public:
     void* Area();
@@ -119,6 +148,12 @@ private:
 void* ProLogEvent::Area() {
     return type->Area();
 }
+
+enum CsvDelimiter {
+    CsvDelimiterOne = 1,
+    CsvDelimiterTwo = 2,
+    CsvDelimiterThree = 3
+};
 
 class CsvReader {
 private:
@@ -132,6 +167,7 @@ private:
 public:
     unsigned int GetNumColumns() const;
     unsigned int GetNumRows() const;
+    void SetDelimiter(CsvDelimiter delimiter);
 
 private:
     static bool IsComma(wchar_t value);
@@ -148,6 +184,24 @@ unsigned int CsvReader::GetNumColumns() const {
 
 unsigned int CsvReader::GetNumRows() const {
     return numRows / numColumns;
+}
+
+void CsvReader::SetDelimiter(CsvDelimiter delimiter) {
+    if (delimiter == CsvDelimiterOne) {
+        attributes |= 4;
+        attributes &= ~8u;
+        return;
+    }
+
+    if (delimiter == CsvDelimiterTwo) {
+        attributes |= 8;
+        attributes &= ~4u;
+        return;
+    }
+
+    if (delimiter == CsvDelimiterThree) {
+        attributes |= 12;
+    }
 }
 
 bool CsvReader::IsComma(wchar_t value) {
