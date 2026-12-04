@@ -492,6 +492,129 @@ public partial class ContourMain
         retVal = true;
     }
 
+    private bool try_calc_mt_vertices(double xmin, double xmax, double ymin, double ymax, Dim fdim, double pws, int max_tries, ref int ntries, ref double minZ, ref double maxZ, ref shpPoint3D[] vertices)
+    {
+        if (m_rows < CalculationAssistantAdHoc.Threads)
+        {
+            return false;
+        }
+        int threads = CalculationAssistantAdHoc.Threads;
+        CalculationAssistantAdHoc assistant = CalculationAssistantAdHoc.Instance();
+        if (assistant == null)
+        {
+            return false;
+        }
+        bool allDone = false;
+        do
+        {
+            List<Interval> intervals = Interval.splitRange(0, m_rows, threads);
+            allDone = false;
+            vertices = new shpPoint3D[m_rows * m_cols];
+            ThreadAbortException abortException = null;
+            Exception exception = null;
+            double[] zMinParts = new double[threads];
+            double[] zMaxParts = new double[threads];
+            bool[] retVals = new bool[threads];
+            Exception[] outExceptions = new Exception[threads];
+            int firstErrorIdx = -1;
+            try
+            {
+                List<TaskDefinition> tasks = new List<TaskDefinition>(intervals.Count);
+                for (int i = 0; i < intervals.Count; i++)
+                {
+                    tasks.Add(new TaskDefinition
+                    {
+                        taskAction = (object source, object destination, CancellationToken token) =>
+                        {
+                            object[] inputs = source as object[];
+                            object[] outputs = destination as object[];
+                            int rows = m_rows;
+                            int cols = m_cols;
+                            int startRow = (int)inputs[0];
+                            int endRow = (int)inputs[1];
+                            double xmin2 = (double)inputs[2];
+                            double xmax2 = (double)inputs[3];
+                            double ymin2 = (double)inputs[4];
+                            double ymax2 = (double)inputs[5];
+                            Dim fdim2 = inputs[6] as Dim;
+                            double pws2 = (double)inputs[7];
+                            Function f = m_F;
+                            shpPoint3D[] vertices2 = outputs[1] as shpPoint3D[];
+                            int index = (int)outputs[0];
+                            Exception outExc = null;
+                            double minZ2 = 0.0;
+                            double maxZ2 = 0.0;
+                            bool retVal = false;
+                            calculateVertices(rows, cols, startRow, endRow, token, xmin2, xmax2, ymin2, ymax2, fdim2, pws2, f, ref minZ2, ref maxZ2, ref vertices2, ref retVal, out outExc);
+                            zMinParts[index] = minZ2;
+                            zMaxParts[index] = maxZ2;
+                            retVals[index] = retVal;
+                            outExceptions[index] = outExc;
+                            if (!retVal && outExc != null)
+                            {
+                                Interlocked.CompareExchange(ref firstErrorIdx, index, -1);
+                                throw new NeedToTryAgainException();
+                            }
+                        },
+                        inData = new object[8]
+                        {
+                            intervals[i].index_start,
+                            intervals[i].index_end,
+                            xmin,
+                            xmax,
+                            ymin,
+                            ymax,
+                            fdim,
+                            pws
+                        },
+                        outData = new object[2] { i, vertices }
+                    });
+                }
+                assistant.StartTasks(tasks);
+            }
+            catch (ThreadAbortException ex)
+            {
+                assistant.Abort();
+                abortException = ex;
+            }
+            finally
+            {
+                if (abortException != null)
+                {
+                    assistant.Release();
+                    throw abortException;
+                }
+                if (assistant.HasException(out exception))
+                {
+                    if (exception.GetType() == typeof(NeedToTryAgainException))
+                    {
+                        if (++ntries > max_tries)
+                        {
+                            assistant.Release();
+                            throw outExceptions[firstErrorIdx];
+                        }
+                        m_rows++;
+                        m_cols++;
+                    }
+                    else
+                    {
+                        assistant.Release();
+                        throw exception;
+                    }
+                }
+                else
+                {
+                    minZ = zMinParts.Min();
+                    maxZ = zMaxParts.Max();
+                    allDone = retVals.All((bool b) => b);
+                    assistant.Release();
+                }
+            }
+        }
+        while (!allDone);
+        return true;
+    }
+
     public MatVal getContours(object levels_)
     {
         double[] array = null;

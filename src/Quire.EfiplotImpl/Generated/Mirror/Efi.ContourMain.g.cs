@@ -11,8 +11,6 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.ContourMain, efiplot_")]
 public partial class ContourMain
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool try_calc_mt_vertices(double xmin, double xmax, double ymin, double ymax, global::Quire.Mcd.Dim fdim, double pws, int max_tries, ref int ntries, ref double minZ, ref double maxZ, ref global::Quire.Efi.shpPoint3D[] vertices) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Efi.ContourMain+NeedToTryAgainException, efiplot_")]
     private partial class NeedToTryAgainException : global::System.Exception

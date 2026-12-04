@@ -72,3 +72,12 @@
 - Exact: `Plot3D.explicitSurfaceRangized_loop_function` (nested `for` loops with cancellation in the loop conditions); `Plot3D.explicitSurface` (grid counts declared before the doubles, NaN default branch first); `Plot3D.try_calc_mt_explicitSurface_range`.
 - `try_calc_mt_explicitSurface_range` was exact only after the Plot3D hand-written members were reordered to Mathcad's member order (lambda `b__28_0`); the earlier order gave `b__37_0`.
 - Release IL: PASS for EfiplotImpl: 317 checked. Report: `.mirror-cache/release-il-4aaf52d60f07/release-il.json`.
+
+## Batch 8 — EfiplotImpl (ContourMain.try_calc_mt_vertices, Plot2D.try_calc_mt_range; re-verified parks)
+
+- Exact: `ContourMain.try_calc_mt_vertices`. The retry check is written positively (`exception.GetType() == typeof(NeedToTryAgainException)` first, Release and rethrow in `else`), because Mathcad branches on equality, not on its negation.
+- Exact: `Plot2D.try_calc_mt_range`, hand-written between `eval` and `BuildArguments` (Mathcad order). `Plot2D.parametric_plot` moved above `format_xy_plot` to Mathcad's member order. Its worker lambda's loops put the enumerator, cancellation and range checks in the `for` condition; a version with `break`s in the body passed the outer-method check but failed the full lambda comparison.
+- Parked, stub kept: `Plot2D.try_calc_mt_values`. Lambda is `b__21_0` (or `b__22_0` after the `parametric_plot` move) against Mathcad's `b__18_0`. Generated declarations before the hand-written members (`eval_range_plot` stub and the nested `RangeEnumerator`/`arg_desc`/`args`) shift the ordinal, and the hand-written file cannot remove them. Shapes tried: body before `eval_parametric_plot` with and without `parametric_plot` moved.
+- Parked, stub kept: `Plot2D.eval_range_plot`. The body was written and tried with two loop shapes (`is RngVal` pattern and `as` plus null test); both give the same local layout, where body-level locals (`count`, `xValues`, `yValues`) take slots 5 to 7 before the scan loop index. Mathcad keeps the loop index at slot 5.
+- Still open as generated stubs: `Plot2D.try_calc_mt_values` (parked above), `QuickTrace.PointEnumerator`, `VectorTrace.PointEnumerator`, `QuickTrace.AddPoint` (see batch 5).
+- Release IL: PASS for EfiplotImpl: 326 checked, 0 failures. The one missing counterpart is the `<try_calc_mt_values>b__18_0` closure of the parked stub; it has no Quire body because the method stays a stub. Report: `.mirror-cache/release-il-7d7891b190c1/release-il.json`.

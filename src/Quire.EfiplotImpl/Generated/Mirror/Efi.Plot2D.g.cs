@@ -14,8 +14,6 @@ public partial class Plot2D
     [global::Quire.Mirror.MirrorStub]
     private bool try_calc_mt_values(global::Quire.Mpl.Run.Function xfn, global::Quire.Mpl.Run.Function yfn, int index_start, int size, global::Quire.Mcd.DimVal points, ref global::Quire.Mcd.MatVal xres, ref global::Quire.Mcd.MatVal yres) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    private bool try_calc_mt_range(global::Quire.Mpl.Run.Function xf, global::Quire.Mpl.Run.Function yf, object[] args, global::Quire.Efi.Plot2D.arg_desc[] rngs, int nrngs, bool bmanyrng, out global::Quire.Mcd.DimVal xs, out int xrngs, out global::Quire.Mcd.DimVal ys, out int yrngs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public void eval_range_plot(global::Quire.Mpl.Run.Function xf, global::Quire.Mpl.Run.Function yf, object[] args, out global::Quire.Mcd.DimVal xs, out int xrngs, out global::Quire.Mcd.DimVal ys, out int yrngs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Efi.Plot2D+RangeEnumerator, efiplot_")]

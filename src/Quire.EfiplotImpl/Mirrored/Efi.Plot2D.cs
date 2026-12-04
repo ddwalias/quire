@@ -247,6 +247,42 @@ public partial class Plot2D
         return parametric_plot(xf, yf, plot_range(lo, hi, n));
     }
 
+    public object parametric_plot(DimVal xf, DimVal yf, DimVal points)
+    {
+        Function fn = xf.asFunction(1u);
+        Function fn2 = yf.asFunction(2u);
+        int isize = points.Isize;
+        MatVal xValues = new MatVal(isize);
+        MatVal yValues = new MatVal(isize);
+        double xmin = double.PositiveInfinity;
+        double xmax = double.NegativeInfinity;
+        double ymin = double.PositiveInfinity;
+        double ymax = double.NegativeInfinity;
+        for (int i = 0; i < isize; i++)
+        {
+            DimVal p = points.iterator_get(i);
+            eval(fn, p, i, xValues, ref xmin, ref xmax);
+            eval(fn2, p, i, yValues, ref ymin, ref ymax);
+        }
+        MatVal result = new MatVal(7)
+        {
+            m_dim = Dim.identity
+        };
+        Dim dim = xValues.m_dim;
+        Dim yDim = yValues.m_dim;
+        xValues.m_dim = yDim;
+        xValues.setcolumn(1, yValues);
+        xValues.m_dim = Dim.identity;
+        result.set_ptrs_1(0, xValues);
+        result.set_1(1, (xmin == double.PositiveInfinity) ? no_min_max : xmin);
+        result.set_1(2, (xmax == double.NegativeInfinity) ? no_min_max : xmax);
+        result.set_1(3, 1.0, dim);
+        result.set_1(4, (ymin == double.PositiveInfinity) ? no_min_max : ymin);
+        result.set_1(5, (ymax == double.NegativeInfinity) ? no_min_max : ymax);
+        result.set_1(6, 1.0, yDim);
+        return result;
+    }
+
     public object format_xy_plot(DimVal kind, DimVal xs, DimVal ys)
     {
         MatVal x = xs.asMatrix(1u);
@@ -394,6 +430,146 @@ public partial class Plot2D
             massageData(x_tag, ref xres, ref yres, function);
         }
         return MatVal.Triple(new StrVal("parametric"), xres, yres);
+    }
+
+    private bool try_calc_mt_range(Function xf, Function yf, object[] args, arg_desc[] rngs, int nrngs, bool bmanyrng, out DimVal xs, out int xrngs, out DimVal ys, out int yrngs)
+    {
+        xs = null;
+        ys = null;
+        xrngs = 0;
+        yrngs = 0;
+        int count = rngs[0].rsize;
+        if (bmanyrng)
+        {
+            for (int i = 1; i < nrngs; i++)
+            {
+                count *= rngs[i].rsize;
+            }
+        }
+        if (count > CalculationAssistantAdHoc.Threads)
+        {
+            int threads = CalculationAssistantAdHoc.Threads;
+            object[] xValues = new object[count];
+            object[] yValues = new object[count];
+            List<Interval> intervals = Interval.splitRange(0, count, threads);
+            CalculationAssistantAdHoc assistant = CalculationAssistantAdHoc.Instance();
+            if (assistant != null)
+            {
+                ThreadAbortException abortException = null;
+                Exception exception = null;
+                try
+                {
+                    List<TaskDefinition> tasks = new List<TaskDefinition>(intervals.Count);
+                    for (int j = 0; j < intervals.Count; j++)
+                    {
+                        tasks.Add(new TaskDefinition
+                        {
+                            taskAction = (object source, object destination, CancellationToken token) =>
+                            {
+                                object[] inputs = source as object[];
+                                object[] outputs = destination as object[];
+                                Function xfn = inputs[0] as Function;
+                                Function yfn = inputs[1] as Function;
+                                int start = (int)inputs[2];
+                                int end = (int)inputs[3];
+                                object[] argValues = inputs[4] as object[];
+                                object[] scratch = new object[argValues.Length];
+                                for (int k = 0; k < argValues.Length; k++)
+                                {
+                                    scratch[k] = argValues[k];
+                                }
+                                object[] xOut = outputs[0] as object[];
+                                object[] yOut = outputs[1] as object[];
+                                if (bmanyrng)
+                                {
+                                    IEnumerator<object[]> enumerator = ArgumentEnumerator(scratch);
+                                    for (int l = 0; l <= end && enumerator.MoveNext() && !token.IsCancellationRequested; l++)
+                                    {
+                                        if (l >= start)
+                                        {
+                                            xOut[l] = eval(xfn, enumerator.Current);
+                                            yOut[l] = eval(yfn, enumerator.Current);
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    arg_desc[] rangeArgs = inputs[5] as arg_desc[];
+                                    for (int m = start; m <= end && !token.IsCancellationRequested; m++)
+                                    {
+                                        for (int n = 0; n < nrngs; n++)
+                                        {
+                                            rangeArgs[n].FetchInto(scratch, m);
+                                        }
+                                        xOut[m] = eval(xfn, scratch);
+                                        yOut[m] = eval(yfn, scratch);
+                                    }
+                                }
+                            },
+                            inData = new object[6]
+                            {
+                                xf,
+                                yf,
+                                intervals[j].index_start,
+                                intervals[j].index_end,
+                                args,
+                                rngs
+                            },
+                            outData = new object[2] { xValues, yValues }
+                        });
+                    }
+                    assistant.StartTasks(tasks);
+                }
+                catch (ThreadAbortException ex)
+                {
+                    assistant.Abort();
+                    abortException = ex;
+                }
+                finally
+                {
+                    if (abortException != null)
+                    {
+                        assistant.Release();
+                        throw abortException;
+                    }
+                    if (assistant.HasException(out exception))
+                    {
+                        assistant.Release();
+                        throw exception;
+                    }
+                    assistant.Release();
+                    MatVal xMat = MatVal.reserve(count);
+                    MatVal yMat = MatVal.reserve(count);
+                    for (int p = 0; p < count; p++)
+                    {
+                        xMat.PushRaw1(xValues[p]);
+                        yMat.PushRaw1(yValues[p]);
+                    }
+                    if (bmanyrng)
+                    {
+                        object[] firstValues = new object[nrngs];
+                        for (int q = 0; q < nrngs; q++)
+                        {
+                            firstValues[q] = rngs[q].m_rng.range_get(0);
+                        }
+                        DimVal o = eval(xf, firstValues) as DimVal;
+                        xs = xMat.SetDim(DimVal.DimOf(o));
+                        o = eval(yf, firstValues) as DimVal;
+                        ys = yMat.SetDim(DimVal.DimOf(o));
+                    }
+                    else
+                    {
+                        xs = xMat;
+                        ys = yMat;
+                    }
+                    xrngs = nrngs;
+                    yrngs = nrngs;
+                }
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
     private object[] BuildArguments(IEnumerator<double>[] arguments)
@@ -575,42 +751,6 @@ public partial class Plot2D
             obj = NumVal.mcNaN;
         }
         return obj;
-    }
-
-    public object parametric_plot(DimVal xf, DimVal yf, DimVal points)
-    {
-        Function fn = xf.asFunction(1u);
-        Function fn2 = yf.asFunction(2u);
-        int isize = points.Isize;
-        MatVal xValues = new MatVal(isize);
-        MatVal yValues = new MatVal(isize);
-        double xmin = double.PositiveInfinity;
-        double xmax = double.NegativeInfinity;
-        double ymin = double.PositiveInfinity;
-        double ymax = double.NegativeInfinity;
-        for (int i = 0; i < isize; i++)
-        {
-            DimVal p = points.iterator_get(i);
-            eval(fn, p, i, xValues, ref xmin, ref xmax);
-            eval(fn2, p, i, yValues, ref ymin, ref ymax);
-        }
-        MatVal result = new MatVal(7)
-        {
-            m_dim = Dim.identity
-        };
-        Dim dim = xValues.m_dim;
-        Dim yDim = yValues.m_dim;
-        xValues.m_dim = yDim;
-        xValues.setcolumn(1, yValues);
-        xValues.m_dim = Dim.identity;
-        result.set_ptrs_1(0, xValues);
-        result.set_1(1, (xmin == double.PositiveInfinity) ? no_min_max : xmin);
-        result.set_1(2, (xmax == double.NegativeInfinity) ? no_min_max : xmax);
-        result.set_1(3, 1.0, dim);
-        result.set_1(4, (ymin == double.PositiveInfinity) ? no_min_max : ymin);
-        result.set_1(5, (ymax == double.NegativeInfinity) ? no_min_max : ymax);
-        result.set_1(6, 1.0, yDim);
-        return result;
     }
 
     public void massageData(uint error_handle, ref MatVal ys, ref MatVal xs, object Fd)
