@@ -117,7 +117,55 @@ public partial class PlotModel3D
         SetRangeOnTraces(GetAxesRange());
     }
 
-    private void AttachOrDetachLimitEditorEventHandlers(global::Quire.Controls.Plots.Presenter.IAxisModel axisModel, string propertyName, bool attach) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void AttachOrDetachLimitEditorEventHandlers(IAxisModel axisModel, string propertyName, bool attach)
+    {
+        IAxisLimitEditor startLimit = null;
+        IAxisLimitEditor secondTickLimit = null;
+        IAxisLimitEditor endLimit = null;
+        if (propertyName.IsNullOrEmpty())
+        {
+            startLimit = axisModel.StartExpression;
+            secondTickLimit = axisModel.SecondTickExpression;
+            endLimit = axisModel.EndExpression;
+        }
+        else
+        {
+            switch (propertyName)
+            {
+                case "StartExpression":
+                    startLimit = axisModel.StartExpression;
+                    break;
+                case "SecondTickExpression":
+                    secondTickLimit = axisModel.SecondTickExpression;
+                    break;
+                case "EndExpression":
+                    endLimit = axisModel.EndExpression;
+                    break;
+                default:
+                    DebugTools.DevAssert(false);
+                    break;
+            }
+        }
+        Action<IAxisLimitEditor, Action> attachOrDetach = (IAxisLimitEditor limit, Action valueChangedHandler) =>
+        {
+            if (limit != null)
+            {
+                if (attach)
+                {
+                    limit.ValueChanged += valueChangedHandler;
+                    limit.HasErrorsChanged += AxisExpressionHasErrorsChanged;
+                }
+                else
+                {
+                    limit.ValueChanged -= valueChangedHandler;
+                    limit.HasErrorsChanged -= AxisExpressionHasErrorsChanged;
+                }
+            }
+        };
+        attachOrDetach(startLimit, UpdateLimitsAndBounds);
+        attachOrDetach(secondTickLimit, UpdateCommonTraceBounds);
+        attachOrDetach(endLimit, UpdateLimitsAndBounds);
+    }
 
     private void AxisPropertyChanged(object sender, PropertyChangedEventArgs eArgs)
     {

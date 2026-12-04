@@ -206,6 +206,8 @@ internal partial class PlotModel
             plotElement.AppendChild(graphSizeElement);
             return plotElement;
         }
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("Release IL keeps value and the traces and graph-size nodes in named locals and the loop index in local 5; Roslyn folds the copy of value and the named node locals (dup), so no idiomatic body reproduces the locals layout.")]
         set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
