@@ -26,6 +26,18 @@
       },
       "baselibmt_mbschr": {
         "rva": "0xd4350"
+      },
+      "baselibmt_strrchr": {
+        "rva": "0x9950"
+      },
+      "baselibmt_strchr": {
+        "rva": "0x486e0"
+      },
+      "baselibmt_wcschr": {
+        "rva": "0x5890"
+      },
+      "baselibmt_wcsrchr": {
+        "rva": "0x40c30"
       }
     }
   },

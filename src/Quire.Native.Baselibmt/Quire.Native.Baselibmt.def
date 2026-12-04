@@ -1063,3 +1063,8 @@ EXPORTS
     ?File_GetSize@@YA_J_K@Z=baselibmt_file_get_size @3675
     ??3thrStartupInfo@@SAXPEAX@Z=baselibmt_thr_startup_delete @1801
     ?_mbschr@@YAPEAEQEAEI@Z=baselibmt_mbschr @6336
+    ?Strrchr@@YAPEADPEBDH@Z=baselibmt_strrchr @5812
+    ?strchr@@YAPEADQEADH@Z=baselibmt_strchr @6780
+    ?strrchr@@YAPEADQEADH@Z=baselibmt_strrchr @6783
+    ?wcschr@@YAPEA_WPEA_W_W@Z=baselibmt_wcschr @6959
+    ?wcsrchr@@YAPEA_WPEA_W_W@Z=baselibmt_wcsrchr @6960
