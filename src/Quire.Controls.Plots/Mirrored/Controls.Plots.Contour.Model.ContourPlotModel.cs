@@ -336,7 +336,22 @@ public sealed partial class ContourPlotModel
         }
     }
 
-    public override global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> GetHiddenAndVisibleCalculatables() => base.GetHiddenAndVisibleCalculatables();
+    public override IEnumerable<ICalculatable> GetHiddenAndVisibleCalculatables()
+    {
+        foreach (ICalculatable calculatable in XAxisModel.AxisCalculatables)
+        {
+            yield return calculatable;
+        }
+        foreach (ICalculatable calculatable in YAxisModel.AxisCalculatables)
+        {
+            yield return calculatable;
+        }
+        foreach (ICalculatable calculatable in ZAxisModel.AxisCalculatables)
+        {
+            yield return calculatable;
+        }
+        yield return ContourGraphCalculatable;
+    }
 
     public void InitializeZEquation(IPlotEquation zEquation)
     {
