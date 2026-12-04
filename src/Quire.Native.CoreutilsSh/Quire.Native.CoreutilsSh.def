@@ -300,6 +300,7 @@ EXPORTS
     set_struct_repretr_enable @2286
     set_suppress_lw_appearance_message @2287
     set_tiff_compression @2292
+    set_trail_single_step_conf @2296
     set_translate_dialog @2297
     set_translate_help @2298
     set_translate_menu @2299

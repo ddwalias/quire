@@ -300,6 +300,10 @@ int get_tiff_compression(void) { return coreutils_data_43d42c; }
 int get_top_level_storage_error(void) { return coreutils_data_450b80; }
 int get_trail_single_step(void) { return coreutils_data_2f6154; }
 int get_trail_single_step_conf(void) { return coreutils_data_2f6150; }
+int set_trail_single_step_conf(int value) {
+    coreutils_data_2f6150 = value != 0;
+    return value;
+}
 int get_transparent_selection_enabled(void) { return coreutils_data_2f5710; }
 int get_try_out_search_flag(void) { return coreutils_data_2f3bb4; }
 int get_ugc_thread_mode(void) { return coreutils_data_2f4c38; }
