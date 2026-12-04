@@ -215,3 +215,10 @@ parked: state-machine classes cannot carry MirrorOf (see the batch 1-3 notes). T
 batches, not re-run here.
 
 Open: `DefaultDescriptorTable.f()` (90 registrations, 20 KB IL), then the non-navigator Native types.
+
+## Batch 7 (Native.PtcEquationEditor.ah.FormatUnitMonomial)
+
+`ah.FormatUnitMonomial` is implemented as `[MirrorVerified("Release IL")]`. The earlier park ("clt before branching")
+is fixed by a single-use `bool isNegative` local, which Roslyn compiles to `clt; brfalse`. The final
+`numerator = numerator ?? c_.b("1")` must be the plain `??` assignment, since `??=` compiles without the `dup`
+that Mathcad uses. Release IL: PASS, 3422 checked.

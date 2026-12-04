@@ -441,9 +441,39 @@ internal partial class ah
         return c_.a("PERCENT", c_.b(text + suffix));
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad materializes PowerNumerator < 0 with clt before branching, which this compiler never emits")]
-    public MathNode FormatUnitMonomial(IEnumerable<Unit> units) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public MathNode FormatUnitMonomial(IEnumerable<Unit> units)
+    {
+        MathNode numerator = null;
+        MathNode denominator = null;
+        foreach (Unit unit in units)
+        {
+            MathNode identifier = c_.a("IDENTIFIER", Array.Empty<MathNode>());
+            IdentifierNodeInfo info = (IdentifierNodeInfo)identifier.NodeInfo;
+            info.Value = unit.Symbol;
+            info.IdLabel = IdLabels.Unit;
+            int power = Math.Abs(unit.PowerNumerator);
+            if (power != 1 || unit.PowerDenominator != 1)
+            {
+                identifier = a(identifier, power, unit.PowerDenominator);
+            }
+            bool isNegative = unit.PowerNumerator < 0;
+            if (isNegative)
+            {
+                denominator = a(denominator, identifier);
+            }
+            else
+            {
+                numerator = a(numerator, identifier);
+            }
+        }
+        numerator = numerator ?? c_.b("1");
+        if (denominator == null)
+        {
+            return numerator;
+        }
+        return c_.a("DIVISION", new MathNode[] { numerator, denominator });
+    }
 
     private MathNode a(MathNode node, int numerator, int denominator)
     {
