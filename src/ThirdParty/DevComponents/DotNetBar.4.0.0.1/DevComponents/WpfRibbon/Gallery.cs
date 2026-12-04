@@ -312,7 +312,7 @@ public partial class Gallery
 
     [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad's pattern-local slots (category and renderSize) differ from Roslyn's declaration order; bottom-tested loop matches, pattern and as forms tried")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's first loop calls ArrayList.Add before GenerateNext (calls differ at #10), and the second loop's pattern cast is castclass ContentPresenter where Roslyn emits isinst UIElement")]
     private void GeneratePopupGalleryItems(Panel p) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual Label CreateCategoryLabel(string cat)

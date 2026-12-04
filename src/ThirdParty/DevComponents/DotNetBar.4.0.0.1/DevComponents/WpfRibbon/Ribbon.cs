@@ -1118,7 +1118,7 @@ public partial class Ribbon
 
     [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad has one instruction fewer on the early-return paths (bgt.s at #19); no source form reproduced it, while-loop and early-return nestings tried")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad has one instruction fewer on the early-return paths (bgt.s at #19, Mathcad 25 vs Roslyn 26); the while and early-return forms tried do not change it")]
     private int GetRibbonTabIndex(int start, int direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static void WindowBorderThicknessChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
