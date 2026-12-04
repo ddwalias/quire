@@ -31,6 +31,22 @@ int get_surf_color_ind(const void* colors, int index) {
     if (colors) return reinterpret_cast<const int*>(static_cast<const char*>(colors) + 0x10)[index];
     return -1;
 }
+int get_intmtx_val(const int* matrix, int row, int column) {
+    return matrix[2 + row * matrix[0] + column];
+}
+double so_candidate_len_sqr(const double* candidate) {
+    return candidate[12] * candidate[12];
+}
+void zero_translation(double* value) {
+    value[9] = 0.0;
+    value[10] = 0.0;
+    value[11] = 0.0;
+}
+void zero_translation_matrix4(double* value) {
+    value[12] = 0.0;
+    value[13] = 0.0;
+    value[14] = 0.0;
+}
 void* AVLGetNodeData(const void* node) {
     if (node) return *(void* const*)((const char*)node + 0x18);
     return nullptr;

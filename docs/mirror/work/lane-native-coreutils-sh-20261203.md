@@ -15,6 +15,7 @@
 - Batch 11: mirrored `??4ddtReadWriteIntf@cu@@QEAAAEAV01@AEBV01@@Z` as the class's trivial copy assignment that returns `*this`; the original body is `mov rax,rcx; ret`.
 - Batch 12: implemented `AVLGetNodeData` and `AVLGetSize` as null-checked reads of fields at offsets `0x18` and `0x28`.
 - Batch 13: implemented `get_surf_color_ind` as a null-checked indexed read from the object at offset `0x10`.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 646 checked, no failures.
+- Batch 14: implemented `get_intmtx_val`, `so_candidate_len_sqr`, `zero_translation`, and `zero_translation_matrix4` as compact matrix, field, and zeroing operations.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 650 checked, no failures.
 - Parked: `get_enable_occlusion_culling`; Mathcad compares the global against a zeroed EAX then sets AL, while the pinned MSVC emits an immediate compare or load/test sequence for the equivalent C++ forms tried.
-- Remaining: 2,614 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Remaining: 2,610 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
