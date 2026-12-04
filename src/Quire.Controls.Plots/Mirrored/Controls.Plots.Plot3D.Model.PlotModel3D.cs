@@ -21,6 +21,27 @@ namespace Quire.Controls.Plots.Plot3D.Model;
 
 public partial class PlotModel3D
 {
+    public event global::System.Action<global::Quire.Controls.Plots.Plot3D.Model.IPlotTraceModel3D, int> TraceInserted;
+
+    public event global::System.Action<global::Quire.Controls.Plots.Plot3D.Model.IPlotTraceModel3D> TraceRemoved;
+
+    public event global::System.Action<int, int, global::Quire.Controls.Plots.Plot3D.Model.IPlotEquationModel3D> EquationAdded;
+
+    public event global::System.Action<int, int, global::Quire.Direction> EquationRemoved;
+
+    internal IEnumerable<IPlotEquationModel3D> Equations => _equationListModel3D;
+
+    internal IEnumerable<IPlotTraceModel3D> Traces => _traces;
+
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Plot3D.Model.PlotModel3D+PropertyNames, Ptc.Controls.Plots")]
+    internal sealed partial class PropertyNames : global::Quire.Controls.Plots.Model.PlotModelBase.PropertyNames
+    {
+        internal const string PlotCameraType = "PlotCameraType";
+        internal const string CameraTransform = "CameraTransform";
+        internal const string SynchronizationStatus = "SynchronizationStatus";
+        private PropertyNames() { }
+    }
+
     private const string EquationIndexValueShouldBeValid = "Equation index Value should be valid";
 
     private const string EquationListShouldBeNonEmpty = "Equation list should be non empty";
@@ -37,29 +58,6 @@ public partial class PlotModel3D
 
     private global::Quire.Controls.Plots.Presenter.IAxisModel _zAxis;
 
-    public event global::System.Action<global::Quire.Controls.Plots.Plot3D.Model.IPlotTraceModel3D, int> TraceInserted;
-
-    public event global::System.Action<global::Quire.Controls.Plots.Plot3D.Model.IPlotTraceModel3D> TraceRemoved;
-
-    public event global::System.Action<int, int, global::Quire.Controls.Plots.Plot3D.Model.IPlotEquationModel3D> EquationAdded;
-
-    public event global::System.Action<int, int, global::Quire.Direction> EquationRemoved;
-
-    internal IEnumerable<IPlotEquationModel3D> Equations => _equationListModel3D;
-
-    internal IEnumerable<IPlotTraceModel3D> Traces => _traces;
-
-    public override global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> GetHiddenAndVisibleCalculatables() => base.GetHiddenAndVisibleCalculatables();
-
-    private static bool AssertThatAxisAndAxisCalculatableIsNotNull(IAxisModel axisModel)
-    {
-        if (DebugTools.AssertNotNull(axisModel, null).Passed)
-        {
-            return DebugTools.AssertNotNull(axisModel.AxisCalculatables, null).Passed;
-        }
-        return false;
-    }
-
     private double _xStart;
 
     private double _xEnd;
@@ -72,7 +70,47 @@ public partial class PlotModel3D
 
     private double _zEnd;
 
-    private global::Quire.Calculation.Core.SynchronizationStatus _synchronizationStatus;
+    public override IEnumerable<ICalculatable> GetHiddenAndVisibleCalculatables()
+    {
+        if (AssertThatAxisAndAxisCalculatableIsNotNull(_xAxis))
+        {
+            foreach (ICalculatable calculatable in _xAxis.AxisCalculatables)
+            {
+                yield return calculatable;
+            }
+        }
+        if (AssertThatAxisAndAxisCalculatableIsNotNull(_yAxis))
+        {
+            foreach (ICalculatable calculatable in _yAxis.AxisCalculatables)
+            {
+                yield return calculatable;
+            }
+        }
+        if (AssertThatAxisAndAxisCalculatableIsNotNull(_zAxis))
+        {
+            foreach (ICalculatable calculatable in _zAxis.AxisCalculatables)
+            {
+                yield return calculatable;
+            }
+        }
+        if (!DebugTools.AssertNotNull(_traces, null).Passed)
+        {
+            yield break;
+        }
+        foreach (IPlotTraceModel3D trace in _traces)
+        {
+            yield return trace;
+        }
+    }
+
+    private static bool AssertThatAxisAndAxisCalculatableIsNotNull(IAxisModel axisModel)
+    {
+        if (DebugTools.AssertNotNull(axisModel, null).Passed)
+        {
+            return DebugTools.AssertNotNull(axisModel.AxisCalculatables, null).Passed;
+        }
+        return false;
+    }
 
     public SynchronizationStatus SynchronizationStatus
     {
@@ -116,6 +154,8 @@ public partial class PlotModel3D
     {
         SetRangeOnTraces(GetAxesRange());
     }
+
+    private global::Quire.Calculation.Core.SynchronizationStatus _synchronizationStatus;
 
     private void AttachOrDetachLimitEditorEventHandlers(IAxisModel axisModel, string propertyName, bool attach)
     {
@@ -299,10 +339,6 @@ public partial class PlotModel3D
         }
     }
 
-    private global::System.Windows.Media.Media3D.Transform3D _cameraTransform;
-
-    private global::Quire.Controls.Core.CameraType3D _plotCameraType;
-
     public CameraType3D PlotCameraType
     {
         get
@@ -333,6 +369,10 @@ public partial class PlotModel3D
         DebugTools.DevAssert(_traces.Remove(trace), null);
         FireTraceRemoved(trace);
     }
+
+    private global::System.Windows.Media.Media3D.Transform3D _cameraTransform;
+
+    private global::Quire.Controls.Core.CameraType3D _plotCameraType;
 
     private void ComputeTotalTracesSynchronizationStatus()
     {
@@ -743,4 +783,5 @@ public partial class PlotModel3D
     }
 
     public PlotModel3D() { }
+
 }

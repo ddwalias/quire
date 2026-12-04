@@ -11,17 +11,4 @@ namespace Quire.Controls.Plots.Plot3D.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Plot3D.Model.PlotModel3D, Ptc.Controls.Plots")]
 public partial class PlotModel3D : global::Quire.Controls.Plots.Model.PlotModelBase, global::System.IDisposable
 {
-
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Plot3D.Model.PlotModel3D+PropertyNames, Ptc.Controls.Plots")]
-    internal sealed partial class PropertyNames : global::Quire.Controls.Plots.Model.PlotModelBase.PropertyNames
-    {
-        [global::Quire.Mirror.MirrorStub]
-        internal const string PlotCameraType = "PlotCameraType";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string CameraTransform = "CameraTransform";
-        [global::Quire.Mirror.MirrorStub]
-        internal const string SynchronizationStatus = "SynchronizationStatus";
-        [global::Quire.Mirror.MirrorStub]
-        private PropertyNames() { }
-    }
 }
