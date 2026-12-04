@@ -77,6 +77,15 @@ int proRefColorSetRGB(double* color, double red, double green, double blue) {
     color[2] = blue;
     return 0;
 }
+void* geom_sret_get_info_handle(const void* value) {
+    return *reinterpret_cast<void* const*>(*reinterpret_cast<void* const*>(static_cast<const char*>(value) + 8));
+}
+void* enttools_sret_get_info_handle(const void* value) {
+    return *reinterpret_cast<void* const*>(static_cast<const char*>(*reinterpret_cast<void* const*>(static_cast<const char*>(value) + 8)) + 8);
+}
+void* pgltools_sret_get_info_handle(const void* value) {
+    return *reinterpret_cast<void* const*>(static_cast<const char*>(*reinterpret_cast<void* const*>(static_cast<const char*>(value) + 8)) + 0x10);
+}
 void* AVLGetNodeData(const void* node) {
     if (node) return *(void* const*)((const char*)node + 0x18);
     return nullptr;

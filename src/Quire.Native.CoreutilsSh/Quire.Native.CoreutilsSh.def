@@ -339,6 +339,9 @@ EXPORTS
     proRefColorGetSurfpropptr @1737
     proRefColorGetTransmission @1739
     proRefColorSetRGB @1749
+    geom_sret_get_info_handle @914
+    enttools_sret_get_info_handle @841
+    pgltools_sret_get_info_handle @1685
     get_intmtx_val @1085
     so_candidate_len_sqr @2383
     zero_translation @2827
