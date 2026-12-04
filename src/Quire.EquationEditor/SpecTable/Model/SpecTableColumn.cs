@@ -2,7 +2,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Xml;
+using Quire.Core;
 using Quire.Mirror;
 using Quire.Native.PtcEquationEditor;
 
@@ -141,9 +143,8 @@ public partial class SpecTableColumn
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: closure over this")]
-    public bool IsEmpty { get => throw MirrorStub.NotImplemented(); }
+    [MirrorVerified("Release IL")]
+    public bool IsEmpty => this.All(c_.c ?? (c_.c = c_.a_.b));
 
     [MirrorVerified("Release IL")]
     public void AddCell() => InsertDataCell(c__.Count);
@@ -203,9 +204,17 @@ public partial class SpecTableColumn
     [global::Quire.Mirror.MirrorBlocked("unfinished: closure over this")]
     public bool IsExpressionValueModified { get => throw MirrorStub.NotImplemented(); }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished")]
-    public void ClearIsExpressionValueModified() => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public void ClearIsExpressionValueModified()
+    {
+        a(false);
+        Header.IsExpressionValueModified = false;
+        ScalingFactor.IsExpressionValueModified = false;
+        foreach (IEquationModel datum in Data)
+        {
+            datum.IsExpressionValueModified = false;
+        }
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [MirrorVerified("Release IL")]
@@ -280,20 +289,55 @@ public partial class SpecTableColumn
     [global::Quire.Mirror.MirrorBlocked("unfinished")]
     private IEquationModel a(int index) => throw MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished")]
-    public void Dispose() => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public void Dispose()
+    {
+        a__.ExpressionValueChanged -= a;
+        b__.ExpressionValueChanged -= a;
+        c();
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished")]
-    public bool InCustomInitialization { get => throw MirrorStub.NotImplemented(); set => throw MirrorStub.NotImplemented(); }
+    [MirrorVerified("Release IL")]
+    public bool InCustomInitialization
+    {
+        get
+        {
+            DebugTools.DevAssert(Data == null || Data.All(a), null);
+            return h;
+        }
+        set
+        {
+            // Release IL reads the captured value through the closure at every use, so the closure is the only source here.
+            d_ closure = new d_();
+            closure.a_ = value;
+            if (h == closure.a_)
+            {
+                return;
+            }
+
+            h = closure.a_;
+            if (Header != null)
+            {
+                Header.InCustomInitialization = closure.a_;
+            }
+
+            if (ScalingFactor != null)
+            {
+                ScalingFactor.InCustomInitialization = closure.a_;
+            }
+
+            if (Data != null)
+            {
+                Data.Each(closure.a);
+            }
+        }
+    }
 
     [MirrorVerified("Release IL")]
     private void a(int index, IEquationModel equationModel) => a(equationModel, index);
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished")]
-    private bool a(IEquationModel cell) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private bool a(IEquationModel cell) => cell.InCustomInitialization == h;
 
     private partial class a_ : global::Quire.Undo.IUndoableCommand
     {
@@ -378,9 +422,8 @@ public partial class SpecTableColumn
         [MirrorVerified("Release IL")]
         internal IEquationModel a(k first) => first.a();
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        internal bool b(IEquationModel cell) => throw MirrorStub.NotImplemented();
+        [MirrorVerified("Release IL")]
+        internal bool b(IEquationModel cell) => cell.EquationRoot.IsPlaceholder;
 
         [MirrorVerified("Release IL")]
         internal bool a(IEquationModel equationModel) => equationModel.IsExpressionValueModified;
@@ -391,9 +434,15 @@ public partial class SpecTableColumn
         [MirrorVerified("Release IL")]
         public d_() { }
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        internal void a(IEquationModel cell) => throw MirrorStub.NotImplemented();
+        [MirrorName("a")]
+        [MirrorVerified("Release IL")]
+        public bool a_;
+
+        [MirrorVerified("Release IL")]
+        internal void a(IEquationModel cell)
+        {
+            cell.InCustomInitialization = a_;
+        }
     }
 
     private sealed partial class e_
