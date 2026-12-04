@@ -2,6 +2,8 @@ extern "C" {
 extern volatile int coreutils_data_43d524;
 extern volatile int coreutils_data_444eac;
 extern volatile int coreutils_data_444fb4;
+extern int coreutils_data_27b9c4;
+extern int coreutils_data_43d450;
 volatile int coreutils_data_43a908 = 0;
 volatile int coreutils_data_43a6ec = 0;
 volatile int coreutils_data_2f342c = -1;
@@ -87,6 +89,9 @@ int denom_decimal_places(int value) {
 }
 int is_true_color(int value) {
     return value > 0 && (value & 0x20000000) != 0;
+}
+int get_update_assembly_graphics(void) {
+    return coreutils_data_43d450 != 0 ? coreutils_data_27b9c4 : 0;
 }
 void* geom_sret_get_info_handle(const void* value) {
     return *reinterpret_cast<void* const*>(*reinterpret_cast<void* const*>(static_cast<const char*>(value) + 8));
