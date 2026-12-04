@@ -9,6 +9,7 @@
 - **Universal matrix-bit wrappers:** `matuniv_bit_and`, `_or`, and `_xor` (105 bytes each) were reconstructed over the exact u8/u16/u32 typed leaves. The candidates were 71 bytes each; a three-minute joint permutation search (66 attempts, including 23 build timeouts) stayed at 0.5818 similarity. All candidates were discarded.
 - **Universal numeric-equality dispatcher:** `matuniv_number_equal` (260 bytes) was reconstructed over the seven exact typed leaves in two shared-result source forms. The candidates were 360 and 268 bytes; both were discarded after exact byte comparison. The original uses an image-base-relative jump table (D29), which this lane's linked comparison does not verify.
 - **Column allocator retry:** `allocRealColArr` and `allocImagColArr` (89/98 bytes) were reconstructed from the visible column-pointer loops and retried jointly with 72 bounded permutations. The initial candidates were 89/93 bytes, baseline similarity 0.9194; the real form differed at its allocator target and the imaginary form stayed five bytes short. No permutation improved either, so both candidates were discarded.
+- **Small consumer image filter attempt:** `imgdbl_local_mean` (1,338 bytes) and its `imguniv_local_mean` wrapper (120 bytes) were reconstructed with boundary handling and searched jointly for 20 bounded permutations. The candidates stayed at 859 and 108 bytes (0.5512 similarity); both were discarded because the typed body did not reproduce the original validation and boundary paths.
 
 ## Continuation update (2026-12-03)
 
