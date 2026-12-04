@@ -229,7 +229,6 @@ public partial class Effects
         return matVal;
     }
 
-    [global::Quire.Mirror.MirrorStub]
     private MatVal general_interaction_effect(string factor)
     {
         if (factor.Length == 1)
