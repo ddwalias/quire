@@ -77,6 +77,17 @@ int proRefColorSetRGB(double* color, double red, double green, double blue) {
     color[2] = blue;
     return 0;
 }
+int denom_decimal_places(int value) {
+    int result = 0;
+    while (value > 1) {
+        value >>= 1;
+        ++result;
+    }
+    return result;
+}
+int is_true_color(int value) {
+    return value > 0 && (value & 0x20000000) != 0;
+}
 void* geom_sret_get_info_handle(const void* value) {
     return *reinterpret_cast<void* const*>(*reinterpret_cast<void* const*>(static_cast<const char*>(value) + 8));
 }
