@@ -1,8 +1,13 @@
 #include <cstring>
 #include <cwchar>
+#include <new>
 
 extern "C" int AnsysCudaGetVersion() {
     return 0x2B48;
+}
+
+extern "C" void CudaDynamicCheckerReleaseProps(void* value) {
+    ::operator delete[](*static_cast<void**>(value));
 }
 
 extern "C" int DesConfConfigTest() {

@@ -14,6 +14,7 @@ EXPORTS
     ?IsTab@CsvReader@@CA_N_W@Z @91
     ?Area@ProLogEvent@@QEAAPEAXXZ @55
     AnsysCudaGetVersion @173
+    CudaDynamicCheckerReleaseProps @179
     DesConfConfigTest @181
     ProIsBigEndian @308
     ?Area@ProLogEventType@@QEAAPEAXXZ @56
