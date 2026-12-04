@@ -1,7 +1,7 @@
 # Lane N1 checkpoint: rtlcoremt and utfstrmt (D38)
 
 - Owner: Lane N1 worker (Orca task `task_ce513471bc73`; earlier batches under `task_f7e7fec2d4e2` and `task_af72c80ff96e`).
-- Branch: `feature/haiku-native-n1`.
+- Branch: `feature/codex-native-n1`.
 - Projects: `src/Quire.Native.Rtlcoremt` and `src/Quire.Native.Utfstrmt` (native `.vcxproj` with `.def`, outside the IL gate, D10).
 - Build: pinned MSVC 19.51.36246 (D19/D20), Release|x64, `/EHa` (D28). The `.def` lists exact exports with the original ordinals.
 - Data globals and thunk slots that the candidates reference are recorded in `docs/mirror/native/internal-targets.json` under `rtlcoremt.dll`.
@@ -11,7 +11,7 @@
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
 | `Quire.Native.Rtlcoremt` | 1,031 | 568 | 463 |
-| `Quire.Native.Utfstrmt` | 117 | 15 | 102 |
+| `Quire.Native.Utfstrmt` | 117 | 16 | 101 |
 
 ## MASM (approved by coordinator)
 
@@ -21,7 +21,7 @@
 
 `rtlcoremt`: constants and platform queries; barriers (`btkMb*`); all mirrored atomic operations, including the six exact `And`/`Or`/`Xor` return-value forms; memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy/move assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor and copy/move assignment, `btkMPMCQueue::NodeT` copy/move assignment, `btkMPSCQueueBase` copy-assignment and `SetNonEmpty` dispatch, `btkMPSCQueueImpl` copy/move assignment, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; `btkTlsKey::GetKey`; `btkUnicodeIsEnabled`; `btk_wcsnrchr`; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
 
-`utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four), `btk_u32spcpy` (volatile source load preserves the required SIB encoding), and `btk_u32sclen` (single-scalar validation and length result).
+`utfstrmt`: `btkUtfTypeFromBOM`, `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four), `btk_u32spcpy` (volatile source load preserves the required SIB encoding), and `btk_u32sclen` (single-scalar validation and length result).
 
 ## Parked (not in the `.def`, reason recorded)
 
@@ -203,3 +203,4 @@
 - Tried `btk_u16tou8` with direct UTF-8 scalar encoding and surrogate rejection; it was 164 vs 151 bytes, and 176 permutation attempts found no closer form. Removed the candidate; the original's byte-construction sequence and error layout remain parked.
 - Tried `btk_u8mbclen` with leading-byte classification and continuation checks; the direct form was 84 vs 100 bytes, and 120 permutation attempts found no improvement. Removed the candidate; the original's explicit continuation and branch layout remain parked.
 - Tried `btk_u8sclen` with strict UTF-8 scalar validation, continuation checks, and overlong/surrogate/range guards. It measured 205 vs 257 bytes; 120 permutation attempts did not improve it. Removed the candidate; the original validation branch and byte-register schedule remain parked.
+- Added exact `btkUtfTypeFromBOM`: it recognizes UTF-32BE, UTF-8, UTF-16BE, UTF-16LE, and UTF-32LE BOMs in the original check order, reports the corresponding type, and returns the consumed byte count. Strict two-project native gate passed with 1,171 checked; exact counts advance from `rtlcoremt` 568/1,031 and `utfstrmt` 15/117 to `rtlcoremt` 568/1,031 and `utfstrmt` 16/117.

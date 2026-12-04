@@ -1,4 +1,5 @@
 EXPORTS
+    btkUtfTypeFromBOM @32
     btkUtfTypeUsedAsWide @34
     btk_u32mchr @62
     btk_u32slen @77
