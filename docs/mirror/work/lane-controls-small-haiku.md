@@ -60,3 +60,19 @@ Lessons from this lane, for the next worker:
 - A ternary `c ? X : Y` emits the true arm first, so an arm order that Mathcad emits with the false arm first needs `if`/`else` (or a positive test).
 - Roslyn elides a cast that is already an implicit conversion; `(T)(object)x` keeps a `castclass`.
 - Interpolated strings lower to `DefaultInterpolatedStringHandler` in this compiler; Mathcad calls `string.Format(string, object)`, so write `string.Format` explicitly.
+
+## Checkpoint 2026-12-04 (park re-verification: Text and ExcelComponent)
+
+Owner: `task_5d8aee170591`, branch `mirror/controls-small-haiku-20261203`.
+
+- Landed this pass (Text Release IL PASS through the lane gate): `RichTextBase` `WasScriptElementDeletedOnChangeEvent`, `SetStyleFromTextStyles`, `HandleApplyTextStyle`, `DoApplyTextStyle_internal`.
+- Re-verified parks with a new shape this pass, each kept with its reason:
+  - Text `ClearFormatPropertiesInRange`: a declared-then-assigned tuple still emits `ldloca` + `call .ctor`; Mathcad emits `newobj`.
+  - Text `IsInvalidOperation`: a type-pattern form matches everywhere except that Mathcad materializes the `All(...)` result with a dead `ldc.i4.0` behind `br.s`; Roslyn never emits dead constants.
+  - Text `get_VerticalAlignmentOffset`: a single-expression form keeps the receiver on the stack but drops the `top`/`num` locals.
+  - Text `LogDocumentContents`: Mathcad keeps unused locals; Roslyn Release drops them.
+  - Text `OpenHyperlinkUrl`: Mathcad keeps `if (false)`; Roslyn folds it away.
+  - Text `UpdateCurrentRuns`: Mathcad calls the non-virtual `TextFormat` getter with `call`; Roslyn emits `callvirt` on a reference receiver.
+  - ExcelComponent `ClearTracesAndLimits`: Mathcad passes a `ref` temporary after reading `ChartObject`; C# requires a variable for `ref` (CS1510), so that order cannot be spelled.
+  - Earlier attempts recorded and unchanged: Text `HandleToggleSubSuperScriptCommand`, `GetTextBoundary` (one-byte back-edge), the getter lambda cache `<>9__2_0`, and the ExcelComponent `IChartAppOLE` vtable gaps.
+- Remaining mismatches: 28 existing Text bodies that never matched; EquationControl 37 parks (accepted for a dedicated lane); Quire.Controls parks not in this pass.
