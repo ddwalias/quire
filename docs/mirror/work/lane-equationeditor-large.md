@@ -5,5 +5,6 @@
 - Members: assigned `Quire.Native.PtcEquationEditor` types `m`, `l`, `a2`, `ap`, `g`, `a4`, `n`, `j`, `bp`, `bg`, `bl`, `a0`, `bo`, `bj`, `bh`, `bq`, `ak`, and `aw`.
 - Baseline Release IL report: PASS, 3,359 checked, 0 failures; `.mirror-cache/release-il-2fbc587c2b8e/release-il.json`.
 - Earlier `aw` cluster checkpoint reports `aw.b(MathNode, params MathNode[])` already implemented; the supplied large-lane checkpoint did not exist on `main`.
-- Batch 1: implemented `aw.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)` from Mathcad IL's left/right/default selection. Release IL PASS, 3,360 checked, 0 failures; `.mirror-cache/release-il-579db90f340b/release-il.json`.
-- Remaining mismatches: assigned members other than the Batch 1 method have not yet been audited; review them against the original before recording any park.
+- Batch 1: implemented `aw.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)` from Mathcad IL's left/right/default selection. Release IL PASS, 3,360 checked, 0 failures; `.mirror-cache/release-il-579db90f340b/release-il.json`. Landed by `lane_merge.py` as `8404e196e` after two refreshed-base rounds.
+- Batch 2: implemented `ap.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)` with the reference's edge exception, navigation loop, and right-suffix handling. Release IL PASS, 3,369 checked, 0 failures; `.mirror-cache/release-il-b70de51454a4/release-il.json`.
+- Remaining mismatches: assigned members other than the Batch 1 and Batch 2 methods have not yet been audited; review them against the original before recording any park.

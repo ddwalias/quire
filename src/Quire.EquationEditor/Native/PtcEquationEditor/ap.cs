@@ -299,7 +299,36 @@ internal partial class ap
     private void a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1, global::Quire.Native.PtcEquationEditor.ay A_2, ref global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_3, ref bool A_4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Native.PtcEquationEditor.ay A_1, global::Quire.Direction A_2, global::Quire.Direction A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool b(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private static global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle> a(global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle> A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static LinkedListNode<MathNodeAnalysisHandle> a(LinkedListNode<MathNodeAnalysisHandle> node, Direction direction)
+    {
+        LinkedListNode<MathNodeAnalysisHandle> current = aw.a(node, direction);
+        if (current == null)
+        {
+            throw new InvalidOperationException("Logic Error: Walked off edge of container while putting nodes in typeover");
+        }
+
+        while (true)
+        {
+            LinkedListNode<MathNodeAnalysisHandle> next = aw.a(current, direction);
+            if (next == null || (!next.Value.Node.RestrictFromNavigation && @as.a(DirectionOps.Opposite(direction), next)))
+            {
+                break;
+            }
+
+            current = next;
+        }
+
+        if (direction == Direction.Right)
+        {
+            LinkedListNode<MathNodeAnalysisHandle> next = aw.a(current, direction);
+            if (next != null && next.Value.Node.Fixity == Fixity.Suffix)
+            {
+                current = next;
+            }
+        }
+
+        return current;
+    }
     private bool b(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public bool a(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
