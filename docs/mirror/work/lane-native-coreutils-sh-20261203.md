@@ -26,5 +26,6 @@
 - Batch 22: implemented `set_trail_single_step_conf` with the original boolean store and input return.
 - Batch 23: implemented `proRefColorSetSurfpropptr` as the matching pointer store at offset `0xA0` with zero return.
 - Batch 24: implemented `proRefColorarrayindexGetRefColor` with a sign-extended index multiplied by the original `0xC8` record size.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 676 checked, no failures.
-- Remaining: 2,586 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Batch 25: implemented `put_intmtx_val` using the matrix index already matched by `get_intmtx_val`.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 677 checked, no failures.
+- Remaining: 2,585 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
