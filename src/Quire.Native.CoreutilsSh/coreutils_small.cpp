@@ -124,6 +124,16 @@ int uobj_reset(void* object) {
     *static_cast<int*>(object) = 0;
     return 0;
 }
+const void* menu_item_shorthelp(const void* item) {
+    if (*reinterpret_cast<const unsigned short*>(static_cast<const char*>(item) + 0x304) == 1)
+        return *reinterpret_cast<void* const*>(static_cast<const char*>(item) + 0x10);
+    return static_cast<const char*>(item) + 0xa0;
+}
+const void* menu_item_string_ws(const void* item) {
+    if (*reinterpret_cast<const unsigned short*>(static_cast<const char*>(item) + 0x304) == 1)
+        return *reinterpret_cast<void* const*>(item);
+    return item;
+}
 int get_update_assembly_graphics(void) {
     return coreutils_data_43d450 != 0 ? coreutils_data_27b9c4 : 0;
 }

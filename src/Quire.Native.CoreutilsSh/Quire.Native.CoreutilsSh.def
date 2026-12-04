@@ -361,6 +361,8 @@ EXPORTS
     so_roll_to @2391
     ugc_has_ancestor @2642
     uobj_reset @2746
+    menu_item_shorthelp @1520
+    menu_item_string_ws @1521
     zero_translation @2827
     zero_translation_matrix4 @2828
     hashmap_size @1281
