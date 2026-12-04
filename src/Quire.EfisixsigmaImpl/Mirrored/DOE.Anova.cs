@@ -418,6 +418,26 @@ public partial class Anova
         return num;
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the -2 loop index in slot 0, FactorAnova in slot 1 and row in slot 2; Roslyn gives the method-scope row slot 0 whether declared late or hoisted.")]
+    private void anovaTable(int key) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("The inner for loop with the && condition lays out the first br.s at offset 23 in Mathcad and offset 9 in Roslyn; the for form is the only shape that compiled.")]
+    private int[] l2rmap(int[] f, int[] l) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad tests runRows with brfalse and skips the raise with beq; Roslyn's null and length forms emit bne.un and two fewer instructions (217 vs 219) in the same region.")]
+    private double effect_ssb_subtotal(int[] f) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Array copy and index loop are in place, but Roslyn's loop body is one byte shorter, so the bottom-tested br targets are off by one (br 67 vs 68).")]
+    private int anova_interactions(string[] effects) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's enumerator while loop is bottom-tested with br targets one byte off (br 82 vs 83) from Roslyn's while layout.")]
+    private int anova_interactions(int order) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private double[] anova_effect_(int[] f)
     {
         int[] array = new int[f.Length];
