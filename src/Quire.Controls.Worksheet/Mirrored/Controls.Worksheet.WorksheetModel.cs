@@ -554,9 +554,56 @@ partial class WorksheetModel
         global::Quire.DebugTools.DevAssert(index <= 0, "The item is already in the list, cannot be added twice");
         WhiteboardItems.Insert(~index, whiteboardItem);
     }
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("The decompiled loop form still differs at entry 16 (WhiteboardItems Count versus indexer call) and branch target at entry 60; no source form matched in this retry.")]
-    public void SetItemWorksheetLocation(object item, global::System.Windows.Point newLocation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SetItemWorksheetLocation(object item, Point newLocation)
+    {
+        if (item is IWorksheetPageBreak pagebreak)
+        {
+            ItemManager.SetItemWorksheetLocation(pagebreak, newLocation);
+            return;
+        }
+        if (!(item is IWhiteboardItem whiteboardItem))
+        {
+            throw new InvalidOperationException("Bad programmer! Item should be an IWhiteboardItem.");
+        }
+        DebugTools.DevAssert(WhiteboardItems.Contains(whiteboardItem), "The item is not in the WhiteboardItems list");
+        Point itemWorksheetLocation = GetItemWorksheetLocation(whiteboardItem);
+        if (itemWorksheetLocation == newLocation)
+        {
+            return;
+        }
+        int num = WhiteboardItems.IndexOf(whiteboardItem);
+        int num3;
+        if (num == 0 || _itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[num - 1]), newLocation) <= 0)
+        {
+            int num2;
+            for (num2 = num + 1; num2 < WhiteboardItems.Count; num2++)
+            {
+                if (_itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[num2]), newLocation) > 0)
+                {
+                    break;
+                }
+            }
+            num3 = num2 - 1;
+        }
+        else
+        {
+            int num4;
+            for (num4 = num - 2; num4 > -1; num4--)
+            {
+                if (_itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[num4]), newLocation) <= 0)
+                {
+                    break;
+                }
+            }
+            num3 = num4 + 1;
+        }
+        ItemManager.SetItemWorksheetLocation(whiteboardItem, newLocation);
+        ItemMoved(whiteboardItem, itemWorksheetLocation);
+        if (num != num3)
+        {
+            WhiteboardItems.Move(num, num3);
+        }
+    }
     public global::System.Windows.Point GetItemWorksheetLocation(object item)
     {
         if (item is global::Quire.Controls.Core.IWhiteboardItem whiteboardItem)
