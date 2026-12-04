@@ -11,6 +11,4 @@ namespace Quire.DevComponents.WpfRibbon;
 [global::Quire.Mirror.MirrorOf("DevComponents.WpfRibbon.ParentPopupControlImpl, DevComponents.WpfRibbon")]
 internal partial class ParentPopupControlImpl
 {
-    [global::Quire.Mirror.MirrorStub]
-    public static void OnLostMouseCapture(object sender, global::System.Windows.Input.MouseEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

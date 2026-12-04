@@ -434,4 +434,9 @@ internal partial class ParentPopupControlImpl
             }
         }
     }
+
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad branches the first Mouse.Captured == popupParentControl return to a shared exit at offset 243 (beq 243 at #5) and tests IInputElement with isinst where Roslyn tests FrameworkElement at #19; the method is four instructions longer (252 vs 248)")]
+    public static void OnLostMouseCapture(object sender, MouseEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

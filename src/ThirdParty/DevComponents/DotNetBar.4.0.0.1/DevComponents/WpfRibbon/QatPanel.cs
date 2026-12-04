@@ -195,9 +195,54 @@ public partial class QatPanel
     protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [MirrorVerified("Release IL")]
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad's generator loop calls List.Add before GenerateNext and keeps the overflow panel in a separate local; alternate while forms did not match")]
-    private void GenerateChildren() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void GenerateChildren()
+    {
+        if (m_ChildrenGenerated)
+        {
+            return;
+        }
+        Qat qat = Qat;
+        if (IsItemsHost && qat != null)
+        {
+            if (m_ItemGenerator == null)
+            {
+                m_ItemGenerator = ((IItemContainerGenerator)qat.ItemContainerGenerator).GetItemContainerGeneratorForPanel(this);
+                m_ItemGenerator.ItemsChanged += OnItemsChanged;
+            }
+            IItemContainerGenerator itemGenerator = m_ItemGenerator;
+            itemGenerator.RemoveAll();
+            if (m_Children == null)
+            {
+                m_Children = CreateUIElementCollection(null);
+            }
+            else
+            {
+                m_Children.Clear();
+            }
+            GeneratedChildren.Clear();
+            QatOverflowPanel overflowPanel = OverflowPanel;
+            if (overflowPanel != null)
+            {
+                overflowPanel.Children.Clear();
+            }
+            using (itemGenerator.StartAt(new GeneratorPosition(-1, 0), GeneratorDirection.Forward))
+            {
+                UIElement uIElement;
+                while ((uIElement = itemGenerator.GenerateNext() as UIElement) != null)
+                {
+                    m_GeneratedChildren.Add(uIElement);
+                    m_Children.Add(uIElement);
+                    Qat.SetIsOverflowItem(uIElement, false);
+                    itemGenerator.PrepareItemContainer(uIElement);
+                }
+            }
+            m_ChildrenGenerated = true;
+        }
+        else
+        {
+            m_Children = InternalChildren;
+        }
+    }
 
     [MirrorVerified("Release IL")]
     private void OnItemsChanged(object sender, ItemsChangedEventArgs e)
