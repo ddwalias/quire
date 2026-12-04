@@ -14,6 +14,9 @@
       },
       "baselibmt_ao_swap_waiter": {
         "rva": "0x20700"
+      },
+      "baselibmt_thr_mutex_dtor": {
+        "rva": "0xef2c0"
       }
     }
   },

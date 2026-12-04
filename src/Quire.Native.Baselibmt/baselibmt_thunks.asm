@@ -1,5 +1,6 @@
 EXTERN __imp_btkAoCasPtr:QWORD
 EXTERN __imp_btkAoSwapPtr:QWORD
+EXTERN __imp_DeleteCriticalSection:QWORD
 
 .code
 
@@ -20,5 +21,11 @@ baselibmt_ao_swap_waiter PROC
     DB 48h
     jmp QWORD PTR [__imp_btkAoSwapPtr]
 baselibmt_ao_swap_waiter ENDP
+
+PUBLIC baselibmt_thr_mutex_dtor
+baselibmt_thr_mutex_dtor PROC
+    DB 48h
+    jmp QWORD PTR [__imp_DeleteCriticalSection]
+baselibmt_thr_mutex_dtor ENDP
 
 END

@@ -291,6 +291,10 @@ Batch 156 landed as `64c2d44de`: MASM import thunks for the two `btkAoCasPtr` sp
 
 Batch 157 landed as `2f322c1a7`: 100 aliases for exports sharing an original code RVA with an already implemented body (including six allocator delete wrappers aliased to `btkSysFree`). The candidate DLL exported every alias; 94 aliases matched raw bytes and the six allocator aliases resolve to `btkSysFree` through sibling ordinal 531 (`btkSysFree @531` in Rtlcoremt). Two STL copy aliases were excluded because their helper targets differ. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (878 object functions checked).
 
+Batch 158 landed as `237e2ee8f`: 80 more aliases for exports sharing original bodies with implemented exports. All 80 exports appeared in the candidate DLL; 77 matched raw bytes, and the three CRT jump aliases resolve to the same `memcmp`, `memcpy`, and `memmove` imports as the original. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (878 object functions checked).
+
+Batch 159 prepared: `thrMutexNative` destructor import thunk (1 export), reproducing the seven-byte `DeleteCriticalSection` jump with a MASM thunk. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (879 object functions checked). Pending lane merge.
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
@@ -311,7 +315,6 @@ Batch 157 landed as `2f322c1a7`: 100 aliases for exports sharing an original cod
 - `btkFSEntry::IsAbsolute` and `btkFSPath::IsAbsolute` remain parked: both direct flag tests emit 12-byte candidates against 11-byte originals.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
 - `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
-- `thrMutexNative`'s destructor remains parked: it compiles to 16 bytes against Mathcad's seven-byte `DeleteCriticalSection` import jump.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
 - `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.
 - `std::_Uninitialized_copy_unchecked` for path pointers remains parked: its candidate calls `memcpy`, while Mathcad calls the `memmove` import thunk.
@@ -326,4 +329,4 @@ Batch 157 landed as `2f322c1a7`: 100 aliases for exports sharing an original cod
 - `btkStrBuf::EndModify` remains parked: the empty virtual method body was not emitted from the minimal class declaration, even with a global vtable anchor.
 - `thrGuard::SetIdleInterval`, `btkSocketStreamBuf::set_itimeout`, and `btkIPipeSBuf::set_timeout` remain parked: the by-value `btkTimeval` parameter emits a 20-byte candidate because its copy constructor materializes a local copy, against eight-byte originals.
 - `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
-- `BtkSubXConv::MapRC` and the other exports have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
+- The remaining export families have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
