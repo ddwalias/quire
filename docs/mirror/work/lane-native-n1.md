@@ -10,7 +10,7 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 572 | 459 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 573 | 458 |
 | `Quire.Native.Utfstrmt` | 117 | 16 | 101 |
 
 ## MASM (approved by coordinator)
@@ -198,6 +198,7 @@
 - Base: current main `c6530efcb`; exact starting counts were `rtlcoremt` 571/1,031 and `utfstrmt` 16/117.
 - Release report: `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt` checked 1,162 and failed only on `??_7btkRefCountable@@6B@` with one unverified call/address target. The new `btkRefCountable` destructor and `Retain` exports matched, but their vtable target needs an internal-target manifest entry; the failing batch was not landed.
 - Added exact `btkLibCtx::Retain`, which advances `rtlcoremt` to 572/1,031. `python tools/validation/native_gate.py --base main --project Quire.Native.Rtlcoremt` passed with 1,160 checked.
+- Added exact `btkLibCtx` copy constructor; its 36-byte body zeros six cache words. The Release native gate passed with 1,161 checked, advancing `rtlcoremt` to 573/1,031.
 - Parked `btkRefCountable::~btkRefCountable` and `btkRefCountable::Retain`: their exports match, but the generated vtable has one unverified internal target and needs maintainer-owned manifest metadata.
 - Parked `btk_u32mcmp` (46 vs 44 bytes after 50 permutation attempts; best rewrite changed the double-mismatch path), `btk_u32schr` (37 vs 35 bytes after 104 attempts), and `btk_u32scspn` (65 vs 161 bytes; the original has specialized one- and two-member reject scans).
 - Remaining mismatches: the existing parked members above, plus the refcount vtable target pending internal-target metadata.

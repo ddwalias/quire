@@ -5,6 +5,7 @@ EXPORTS
     ??0NodeT@btkMPMCQueue@@QEAA@PEBX0PEAU01@_J@Z @4
     ??0btkCbStack@@QEAA@XZ @5
     ??0btkLQNode@@QEAA@PEBX0@Z @11
+    ??0btkLibCtx@@QEAA@AEBU0@@Z @12
     ??2?$BaseInfoT@UbtkSysAllocatorBase@@@@SAPEAX_KPEAX@Z @63
     ??2btkCondVariable@@SAPEAX_KPEAX@Z @69
     ??2btkReRWLock@@SAPEAX_KPEAX@Z @72

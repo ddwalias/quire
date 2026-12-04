@@ -12,6 +12,7 @@ private:
 
 struct btkLibCtx {
 public:
+    btkLibCtx(btkLibCtx const& other);
     static btkLibCtx* GetCurrent();
     bool operator==(btkLibCtx const& other) const;
     void Retain();
@@ -19,6 +20,14 @@ public:
 private:
     unsigned char reserved[0x20];
     long refCount;
+    unsigned char reserved0[0x48 - 0x24];
+    unsigned __int64 cache0;
+    unsigned __int64 cache1;
+    unsigned __int64 cache2;
+    unsigned __int64 cache3;
+    unsigned char reserved1[0x168 - 0x68];
+    unsigned __int64 tail0;
+    unsigned __int64 tail1;
 };
 
 template <typename T>
@@ -108,6 +117,17 @@ bool btkNonCopyable::operator==(btkNonCopyable const& other)
 btkLibCtx* btkLibCtx::GetCurrent()
 {
     return current_lib_ctx;
+}
+
+btkLibCtx::btkLibCtx(btkLibCtx const& other)
+{
+    (void)other;
+    cache0 = 0;
+    cache1 = 0;
+    cache2 = 0;
+    cache3 = 0;
+    tail0 = 0;
+    tail1 = 0;
 }
 
 void btkLibCtx::Retain()
