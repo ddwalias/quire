@@ -222,3 +222,19 @@ Open: `DefaultDescriptorTable.f()` (90 registrations, 20 KB IL), then the non-na
 is fixed by a single-use `bool isNegative` local, which Roslyn compiles to `clt; brfalse`. The final
 `numerator = numerator ?? c_.b("1")` must be the plain `??` assignment, since `??=` compiles without the `dup`
 that Mathcad uses. Release IL: PASS, 3422 checked.
+
+## Batch 8 (survey of remaining non-navigator stubs; no code change)
+
+Re-read the remaining small stubs. Their MirrorBlocked reasons still hold: `MathNodeToSExpressionTransform` (d, c, a;
+string.Format with InlineArray and `<PrivateImplementationDetails>` accessors), `MathNodeToStringTransformer.a`
+(early-exit layout), `MathNodeToXmlTransform.TransformInlineDivision` (null-coalescing throw leaves no pop),
+`ComboBoxControlNodeInfo.a`/`InputControlNodeInfo.a` (callvirt on a field receiver), `ParsedSExpressionToComboBoxInputControlData`
+(two overloads; one with a nested `b` class name collision), `NavigatorSegment.a` (navigator, out of scope), and
+`MathNode`/`EquationModel`/`at` closure and iterator parks. These are unchanged.
+
+Open for a later batch:
+- `MathNodeToRlTransformer` string.Format members (`b`, `e`, `g`, `h`, `n`, `o`, `r`, `v`, `w`, `EscapeIdentifier`, plus
+  closures `p`, `a`). Mathcad calls `string.Format(string, ReadOnlySpan<object>)` over `InlineArray4<object>` with
+  `bs::a`/`bs::b` accessors. The project targets net10.0-windows with LangVersion latest. The first test must match
+  the overload exactly: Mathcad's `b` is `instance string b(MathNode, string)`, while the Quire stub is `b(MathNode)`.
+- `DefaultDescriptorTable.f()` (90 registrations, 20 KB IL).
