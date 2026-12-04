@@ -78,6 +78,37 @@ public partial class DoeAnlyz
 
     protected double[] m_blockmean;
 
+    protected void BlocksInfo()
+    {
+        int[] blockIds = new int[m_nruns];
+        for (int i = 0; i < m_nruns; i++)
+        {
+            blockIds[i] = (int)m_A.get_real_mixed(i + 1, 1);
+        }
+        Array.Sort(blockIds);
+        m_nblocks = blockIds[blockIds.Length - 1];
+        m_blocksz = m_nruns / m_nblocks;
+        m_blockmean = new double[m_nblocks];
+        if (m_nblocks == 1)
+        {
+            m_blockmean[0] = m_gavg;
+            return;
+        }
+        for (int j = 0; j < m_nblocks; j++)
+        {
+            m_blockmean[j] = 0.0;
+            for (int k = 0; k < m_blocksz; k++)
+            {
+                m_blockmean[j] += m_runInfo[k + j * m_blocksz].m_avg;
+            }
+            m_blockmean[j] /= m_blocksz;
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the right cell value and reloads it with stloc and ldloc before the compare; Roslyn emits dup for an assignment used as a value, and a separate statement changes the call order.")]
+    public ArrayList FindDuplicates(MatVal A) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     protected virtual void setupMainFactors(bool doYstats)
     {
         m_factorInfo = Array.CreateInstance(typeof(FactorInfo), m_nfacts);

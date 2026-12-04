@@ -229,6 +229,10 @@ public partial class Effects
         return matVal;
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad calls getAllPermutations with callvirt on the new Permutations receiver; Roslyn emits call for a new-expression receiver and a named local adds a slot Mathcad does not have.")]
+    private MatVal general_interaction_effect(string factor) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private MatVal general_main_effect(string factor)
     {
         int index = m_utils.charMap[factor];
