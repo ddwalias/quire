@@ -126,4 +126,39 @@ public partial class ContourUtil
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the scaled area in a local (stloc.s 4, ldloc, ret) before returning; a single-use local is optimized away in Release, so the return differs at #93. Verified against Mathcad IL.")]
     public double polyArea(List<shpPoint3D> strip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private double interpGridData(double x, double y, glMesh grid)
+    {
+        double cellWidth = grid.Rect().Dx / (double)(grid.m_cols - 1);
+        double cellHeight = grid.Rect().Dy / (double)(grid.m_rows - 1);
+        int col = (int)((x - grid.Rect().xmin) / cellWidth);
+        int row = (int)((y - grid.Rect().ymin) / cellHeight);
+        if (row == grid.m_rows - 1)
+        {
+            row--;
+        }
+        if (col == grid.m_cols - 1)
+        {
+            col++;
+        }
+        double[] corners = new double[4];
+        corners[0] = grid.Vertex(row, col).Z();
+        corners[1] = grid.Vertex(row, col + 1).Z();
+        corners[2] = grid.Vertex(row + 1, col + 1).Z();
+        corners[3] = grid.Vertex(row + 1, col).Z();
+        double originX = grid.Vertex(row, col).X();
+        double originY = grid.Vertex(row, col).Y();
+        double s = -1.0 + 2.0 * (x - originX) / cellWidth;
+        double t = -1.0 + 2.0 * (y - originY) / cellHeight;
+        double sum = 0.0;
+        for (row = 0; row < 4; row++)
+        {
+            sum += corners[row] * shape_Qd(s, t, row);
+        }
+        return sum;
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the && pairs inside the else-if chain as bool values (clt, ldc.i4.0, brfalse) before branching; the direct-branch C# form has no such values (IL length 545 vs 603). Verified against Mathcad IL.")]
+    public void MakeBLoop(LRect3 rect, List<shpPoint3D> strip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
