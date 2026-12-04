@@ -6,6 +6,7 @@ using System.Linq;
 using System.Xml;
 using Quire.Core;
 using Quire.Mirror;
+using Quire.Undo;
 using Quire.Native.PtcEquationEditor;
 
 namespace Quire.EquationEditor.SpecTable.Model;
@@ -149,9 +150,14 @@ public partial class SpecTableColumn
     [MirrorVerified("Release IL")]
     public void AddCell() => InsertDataCell(c__.Count);
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished")]
-    private void c() => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void c()
+    {
+        for (int i = DataCellCount - 1; i >= 0; i--)
+        {
+            a(i);
+        }
+    }
 
     [MirrorVerified("Release IL")]
     public IEquationModel GetCell(int index)
@@ -174,13 +180,27 @@ public partial class SpecTableColumn
     [MirrorVerified("Release IL")]
     public IEquationModel GetDataCell(int index) => c__[index];
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished")]
-    public void InsertDataCell(int indexToInsert) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public void InsertDataCell(int indexToInsert)
+    {
+        if (indexToInsert < 0 || indexToInsert > c__.Count)
+        {
+            throw new ArgumentOutOfRangeException("indexToInsert");
+        }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished")]
-    public void RemoveDataCell(int index) => throw MirrorStub.NotImplemented();
+        CommandBuffer.Execute(new a_(this, indexToInsert));
+    }
+
+    [MirrorVerified("Release IL")]
+    public void RemoveDataCell(int index)
+    {
+        if (index < 0 || index >= DataCellCount)
+        {
+            throw new ArgumentOutOfRangeException("index");
+        }
+
+        CommandBuffer.Execute(new b_(this, index));
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [MirrorVerified("Release IL")]
@@ -301,9 +321,15 @@ public partial class SpecTableColumn
         c(cell);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished")]
-    private IEquationModel a(int index) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private IEquationModel a(int index)
+    {
+        IEquationModel equationModel = c__[index];
+        a(true);
+        equationModel.ExpressionValueChanged -= a;
+        c__.RemoveAt(index);
+        return equationModel;
+    }
 
     [MirrorVerified("Release IL")]
     public void Dispose()
