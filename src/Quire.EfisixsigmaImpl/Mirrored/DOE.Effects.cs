@@ -230,8 +230,85 @@ public partial class Effects
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad calls getAllPermutations with callvirt on the new Permutations receiver; Roslyn emits call for a new-expression receiver and a named local adds a slot Mathcad does not have.")]
-    private MatVal general_interaction_effect(string factor) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private MatVal general_interaction_effect(string factor)
+    {
+        if (factor.Length == 1)
+        {
+            return general_main_effect(factor);
+        }
+        m_utils.getGenIndices(factor, out var findx);
+        int[] levelCounts = new int[findx.Length];
+        for (int i = 0; i < findx.Length; i++)
+        {
+            levelCounts[i] = ((FactorInfo)m_factorInfo.GetValue(findx[i])).m_nlevels;
+        }
+        Permutations permutations = new Permutations(findx.Length, levelCounts, keepOldOrder: true);
+        double[,] allPermutations = permutations.getAllPermutations();
+        int skippedRows = 0;
+        MatVal matVal = new MatVal(allPermutations.GetLength(0) + 1, findx.Length + 1);
+        matVal.m_dim = Dim.identity;
+        for (int j = 0; j < findx.Length; j++)
+        {
+            matVal.set_2(0, j, new StrVal("Level of " + FactorLabel(findx[j])));
+        }
+        matVal.set_2(0, findx.Length, new StrVal("Effect of " + FactorLabel(findx)));
+        int[] permLevels = new int[findx.Length];
+        for (int k = 0; k < allPermutations.GetLength(0); k++)
+        {
+            double effect = 0.0;
+            double levelSum = 0.0;
+            int matchCount = 0;
+            for (int l = 0; l < m_nruns; l++)
+            {
+                bool flag = true;
+                for (int m = 0; m < findx.Length; m++)
+                {
+                    FactorInfo factorInfo = (FactorInfo)m_factorInfo.GetValue(findx[m]);
+                    double runLevelValue = factorInfo.m_levels[factorInfo.m_runlev[l]];
+                    permLevels[m] = (int)((allPermutations[k, m] == -1.0) ? 0.0 : allPermutations[k, m]);
+                    if (factorInfo.m_levels[permLevels[m]] != runLevelValue)
+                    {
+                        flag = false;
+                        break;
+                    }
+                }
+                if (flag)
+                {
+                    matchCount++;
+                    levelSum += m_runInfo[l].m_avg;
+                }
+            }
+            if (matchCount == 0)
+            {
+                skippedRows++;
+                continue;
+            }
+            levelSum /= (double)matchCount;
+            {
+                double levelOffset = 0.0;
+                for (int n = 0; n < findx.Length; n++)
+                {
+                    FactorInfo rowFactor = (FactorInfo)m_factorInfo.GetValue(findx[n]);
+                    levelOffset += rowFactor.m_avgRlev[permLevels[n]] - m_gavg;
+                }
+                effect = levelSum - m_gavg - levelOffset;
+            }
+            matVal.set_2(k + 1 - skippedRows, findx.Length, effect, m_Ydim);
+            for (int col = 0; col < findx.Length; col++)
+            {
+                FactorInfo colFactor = (FactorInfo)m_factorInfo.GetValue(findx[col]);
+                if (colFactor.m_strlvls)
+                {
+                    matVal.set_2(k + 1 - skippedRows, col, new StrVal(colFactor.m_idx2str[permLevels[col]]));
+                    continue;
+                }
+                double levelValue = colFactor.m_levels[permLevels[col]];
+                matVal.set_2(k + 1 - skippedRows, col, levelValue, colFactor.m_unit);
+            }
+        }
+        matVal.Data.m_rows = matVal.Rows - skippedRows;
+        return matVal;
+    }
 
     private MatVal general_main_effect(string factor)
     {

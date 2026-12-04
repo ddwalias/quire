@@ -106,7 +106,7 @@ public partial class DoeAnlyz
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the right cell value and reloads it with stloc and ldloc before the compare; Roslyn emits dup for an assignment used as a value, and a separate statement changes the call order.")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's flag is slot 6 with an unmapped temp at slot 8 before strVal (slot 9); Roslyn gives strVal slot 8 and the second pattern slot 10 for both the is-pattern and as-cast shapes (137 instructions, 3 hunks).")]
     public ArrayList FindDuplicates(MatVal A) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual void setupMainFactors(bool doYstats)
