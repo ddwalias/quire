@@ -230,4 +230,122 @@ public partial class ChartContainerModel
             DebugTools.FailAssertion(ex);
         }
     }
+
+    private void SetTrace(uint traceId, global::Mathcad.IMatrixValue value, global::Quire.Calculation.IValueToIResultNodeTransform resultsTransform)
+    {
+        DebugTools.LogData(string.Format("ChartContainerModel.SetTrace: {0}: Start", traceId));
+        if (!CurrentTraceIds.Contains(traceId))
+        {
+            return;
+        }
+
+        // Release IL casts through object: the Mathcad matrix type does not implement IAutomationValue, so the cast stays a castclass.
+        IResultNode resultNode = resultsTransform.Transform((IAutomationValue)(object)value);
+        string errorMessageCode;
+        ITrace2DResultNode trace2DResultNode = _converter.ConvertToVectorsForm(resultNode as IMatrixResultNode, out errorMessageCode);
+        if (errorMessageCode.IsNotEmpty())
+        {
+            throw new Exception(OleDataExchangeContainerModel<chartContainerType>.ConvertToEngineError(ChartComponentErrors.AddChartPrefix(errorMessageCode), 0));
+        }
+
+        string message = OleDataExchangeContainerModel<chartContainerType>.ConvertToEngineError("chart_only_nans_and_complex", 0);
+        if (trace2DResultNode.DataPoints.RangePoints.CommonValuesType != ResultValueType.Numeric || trace2DResultNode.DataPoints.ResultPoints.CommonValuesType != ResultValueType.Numeric)
+        {
+            throw new Exception(message);
+        }
+
+        lock (_dataLimitsLock)
+        {
+            _dataLimitsDict = _dataLimitsDict ?? new Dictionary<uint, double[,]>();
+            _dataLimitsDict[traceId] = new double[4, 2]
+            {
+                { trace2DResultNode.RangeAxisInfo.Min, trace2DResultNode.RangeAxisInfo.Max },
+                { trace2DResultNode.ResultAxisInfo.Min, trace2DResultNode.ResultAxisInfo.Max },
+                { trace2DResultNode.ResultAxisInfo.Min, trace2DResultNode.ResultAxisInfo.Max },
+                { double.NaN, double.NaN },
+            };
+        }
+
+        IList<IList<double>> rangeData = global::Quire.Calculation.Core.Trace2DResults.TraceResultAnalyzer.ToDoubleDataList(trace2DResultNode.DataPoints.RangePoints);
+        IList<IList<double>> resultData = global::Quire.Calculation.Core.Trace2DResults.TraceResultAnalyzer.ToDoubleDataList(trace2DResultNode.DataPoints.ResultPoints);
+        DebugTools.DevAssert(rangeData[0].Count == resultData[0].Count, null);
+        int pointsPerRow = rangeData[0].Count;
+        int rowCount = Math.Max(rangeData.Count, resultData.Count);
+        int valueCount = pointsPerRow * rowCount;
+        double[] xValues = new double[valueCount];
+        double[] yValues = new double[valueCount];
+        var sources = new[]
+        {
+            new { data = rangeData, arr = xValues },
+            new { data = resultData, arr = yValues },
+        };
+        foreach (var source in sources)
+        {
+            IList<IList<double>> data = source.data;
+            double[] arr = source.arr;
+            int row = 0;
+            int offset = 0;
+            while (row < rowCount)
+            {
+                int index = (row < data.Count) ? row : (data.Count - 1);
+                data[index].CopyTo(arr, offset);
+                row++;
+                offset += pointsPerRow;
+            }
+        }
+
+        bool hasNumericPoint = false;
+        for (int i = 0; i < valueCount && !hasNumericPoint; i++)
+        {
+            if (!double.IsNaN(xValues[i]) && !double.IsNaN(yValues[i]))
+            {
+                hasNumericPoint = true;
+            }
+        }
+
+        if (!hasNumericPoint)
+        {
+            throw new Exception(message);
+        }
+
+        AddImageFreezeSource(ImageFreezeSources.AsynchronousCalculation);
+        try
+        {
+            ChartMinMax minMax = CreateEmptyChartMinMax();
+            minMax.m_X = new MinMax
+            {
+                m_Min = trace2DResultNode.RangeAxisInfo.Min,
+                m_Max = trace2DResultNode.RangeAxisInfo.Max,
+            };
+            minMax.m_Y = new MinMax
+            {
+                m_Min = trace2DResultNode.ResultAxisInfo.Min,
+                m_Max = trace2DResultNode.ResultAxisInfo.Max,
+            };
+            TraceData traceData = new TraceData
+            {
+                m_type = ChartAppType.xy_chart,
+                m_minMax = minMax,
+                m_arrXLength = xValues.Length,
+                m_arrYLength = yValues.Length,
+                m_arrZLength = 0,
+                m_sectionLength = pointsPerRow,
+                m_X = xValues,
+                m_Y = yValues,
+                m_Z = null,
+                m_uniqueId = ChartTraceCalculatable.TraceIdForChartApp(traceId),
+            };
+            ChartObject.setTraceData(ref traceData);
+        }
+        catch (Exception ex)
+        {
+            RemoveImageFreezeSource(ImageFreezeSources.AsynchronousCalculation);
+            if (ex is COMException)
+            {
+                throw new Exception(ComExceptionEngineErrorCode, ex);
+            }
+
+            throw;
+        }
+    }
 }
