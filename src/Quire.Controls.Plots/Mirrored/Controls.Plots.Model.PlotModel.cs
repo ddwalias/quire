@@ -291,6 +291,12 @@ internal partial class PlotModel
         return TraceType.Effects;
     }
 
+    static PlotModel()
+    {
+        _defaultViewPortDpi = new global::System.Windows.Size(96.0, 96.0);
+    }
+
+
     public ITraceModel FirstTraceInAppearanceOrder()
     {
         ITraceModel result = null;

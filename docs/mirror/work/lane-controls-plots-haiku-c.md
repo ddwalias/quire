@@ -41,6 +41,10 @@
 
 - PlotViewModel static constructor: Release IL exact. It was missing, so `ActivateCommand` and `ShowAxisExpressionsCommand` were null at runtime; now `ActivateCommand` uses an inline `InputGestureCollection` initializer (dup form) and `ShowAxisExpressionsCommand` comes from `RegionCommands`.
 
+## Batch 11
+
+- PlotModel static constructor (`_defaultViewPortDpi` = 96 x 96): exact. Placed after `GetDefaultTraceType` because the constructor counts toward the closure ordinal; `get_SortedTraces` and `GetDefaultTraceType` closures stay exact.
+
 ## Batch 4
 
 - PlotModel3D `AttachOrDetachLimitEditorEventHandlers`: method body and the `<AttachOrDetachLimitEditorEventHandlers>b__0` display-class lambda Release IL exact (namespace rename only; display class ordinal 40 matches).
