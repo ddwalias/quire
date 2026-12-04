@@ -737,16 +737,16 @@ public partial class Plot3D
             {
                 AppException.Raise("plot3D unsupported parametric data", 1u);
             }
-            object obj2 = null;
+            object sampled = null;
             try
             {
-                obj2 = (m_expr as Function).Apply(m_param);
+                sampled = (m_expr as Function).Apply(m_param);
             }
             catch (Exception)
             {
                 AppException.Raise("plot3D encountered error while evaluating function", 1u);
             }
-            if (obj2 is NumVal)
+            if (sampled is NumVal)
             {
                 if (m_rngIdx.Count == 2)
                 {
@@ -756,9 +756,9 @@ public partial class Plot3D
                 m_plotType = -1;
                 m_fullyConstrained = 1;
             }
-            else if (obj2 is MatVal)
+            else if (sampled is MatVal)
             {
-                MatVal matVal = obj2 as MatVal;
+                MatVal matVal = sampled as MatVal;
                 if (matVal.Cols != 1 && matVal.Rows != 3)
                 {
                     AppException.Raise("plot3D unsupported parametric data", 1u);
@@ -777,7 +777,7 @@ public partial class Plot3D
                     m_plotType = 1;
                 }
             }
-            else if (obj2 is Function)
+            else if (sampled is Function)
             {
                 if (m_rngIdx.Count == 2)
                 {
@@ -787,22 +787,22 @@ public partial class Plot3D
                 {
                     AppException.Raise("plot3D unsupported parametric data", 1u);
                 }
-                object obj3 = null;
+                object probeResult = null;
                 try
                 {
-                    obj3 = (obj2 as Function).Apply1(new NumVal(Math.PI / 7.0));
+                    probeResult = (sampled as Function).Apply1(new NumVal(Math.PI / 7.0));
                 }
                 catch (Exception)
                 {
                     AppException.Raise("plot3D encountered error while evaluating function", 1u);
                 }
-                if (obj3 is NumVal)
+                if (probeResult is NumVal)
                 {
                     m_plotType = -2;
                 }
-                else if (obj3 is MatVal)
+                else if (probeResult is MatVal)
                 {
-                    if (!(obj3 is MatVal { Cols: 1, Rows: 3 }))
+                    if (!(probeResult is MatVal { Cols: 1, Rows: 3 }))
                     {
                         AppException.Raise("plot3D function must return scalar or 3 element vector", 1u);
                     }

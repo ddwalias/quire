@@ -279,14 +279,14 @@ public partial class CalculationAssistantAdHoc
                 if (registryKey != null)
                 {
                     object value = registryKey.GetValue(MaxInstancesKey);
-                    object value2 = registryKey.GetValue(MaxThreadsKey);
-                    object value3 = registryKey.GetValue(DisableKey);
+                    object maxThreadsValue = registryKey.GetValue(MaxThreadsKey);
+                    object disableValue = registryKey.GetValue(DisableKey);
                     bool disabled = false;
-                    if (value3 != null)
+                    if (disableValue != null)
                     {
                         try
                         {
-                            disabled = Convert.ToInt32(value3) == 1;
+                            disabled = Convert.ToInt32(disableValue) == 1;
                         }
                         catch (Exception)
                         {
@@ -314,11 +314,11 @@ public partial class CalculationAssistantAdHoc
                                 ms_maxInstances = 1;
                             }
                         }
-                        if (value2 != null)
+                        if (maxThreadsValue != null)
                         {
                             try
                             {
-                                ms_threads = Convert.ToInt32(value2);
+                                ms_threads = Convert.ToInt32(maxThreadsValue);
                             }
                             catch (Exception)
                             {
