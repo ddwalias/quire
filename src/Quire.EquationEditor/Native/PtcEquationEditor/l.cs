@@ -70,9 +70,18 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
     public override bool n() => base.n();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool o() => base.o();
+    public override bool o()
+    {
+        NavigatorState state = al().a(f().Current);
+        if (state.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+
+        base.b(state);
+        b(state);
+        return true;
+    }
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
     public override bool p(global::Quire.Direction A_0) => base.p(A_0);

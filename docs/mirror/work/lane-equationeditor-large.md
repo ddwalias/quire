@@ -10,4 +10,5 @@
 - Batch 3: implemented `m.j(Direction)` using the reference's readonly guard and navigator-state update. Release IL PASS, 3,370 checked, 0 failures; `.mirror-cache/release-il-f3e9f0696fd0/release-il.json`.
 - Re-verified the `aw.b(MathNode, MathNode[])` params overload in Mathcad `aw.il`; the hand-written overload is present.
 - Batch 4: implemented `l.b(NavigatorState)` and `l.m()`; the original branch order required the early-return forms. Release IL PASS, 3,372 checked, 0 failures; `.mirror-cache/release-il-a077cf978755/release-il.json`.
-- Remaining mismatches: assigned members other than the Batch 1 and Batch 2 methods have not yet been audited; review them against the original before recording any park.
+- Batch 5: implemented `l.o()` using the normal-mode navigator transition. Release IL PASS, 3,373 checked, 0 failures; `.mirror-cache/release-il-d22e857c6234/release-il.json`.
+- Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.
