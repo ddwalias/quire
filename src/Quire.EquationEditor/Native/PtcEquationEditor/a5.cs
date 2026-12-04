@@ -45,6 +45,9 @@ internal partial class a5
     [MirrorVerified("Release IL")]
     public at a() => g ?? at.c__;
 
+    [MirrorVerified("Release IL")]
+    public aw f() => b_ ?? aw.a__;
+
     static a5()
     {
         a_ = new a5();
