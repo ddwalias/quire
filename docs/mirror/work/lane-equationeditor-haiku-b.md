@@ -2,6 +2,42 @@
 
 - Owner: EquationEditor worker (Claude, Haiku 5.5), Orca task task_dd6970ae8bf3.
 - Branch: `feature/haiku-eqed-20261203` (worktree `haiku-eqed-20261203`, created from `main`).
+- Scope: `Quire.EquationEditor` managed stubs (gate list "generated stub, not implemented": 444 methods at baseline).
+- Baseline gate on `main`: `release_il.py --base main --project Quire.EquationEditor` PASS, 3380 checked.
+
+## Current run
+
+Landed (Release IL exact, gate PASS, 3390 checked):
+- `SpecTableCalculatableWrapper.HideFromCalculationContext` getter and setter. The stored bool
+  (`bool changed = h != closure.b__`) gives Mathcad's `ceq; ldc.i4.0; ceq; brfalse`. The closure object
+  is created before the comparison, as Mathcad does. Its methods `b_.b()` and `b_.a()` stay blocked: they call the owner's
+  `a(string)` through a field receiver, which C# compiles to `callvirt`, while Mathcad uses `call`.
+- `MathNodeSettings.AutoLabelIds` getter and setter. Mathcad's `Properties.Settings.Default` getter is the obfuscated
+  `Settings.b()`, and `Settings.a()`/`a(bool)` are the property accessors. The hand-written partial of `Settings` now
+  holds those members (`b()`, `a()`, `a(bool)`), with the field renamed `a_` (`MirrorName("a")`). `Default` and
+  `AutoLabelIds` still exist and forward to them. The `MathNodeSettings` stub was deleted from the `.g.cs`.
+
+## Re-verified parks (this run)
+
+- `EquationPresenter.a(ScopeStateChangeEventArgs)` and `b()`: they call `c::c(...)` on the global interface `c`. CS0542
+  forbids a member named `c` in interface `c`, and MirrorName is field-only, so the method cannot be declared. Real blocker.
+- `IdentifierNodeInfo+a` and `MathNodeDescriptorTable+a` (and `LimitSideNodeInfo+a`, `TransformMathNodeToComboBoxValues+a`):
+  the closure methods are named `a` inside class `a`. The generated closure class name is `a` (MirrorGen), so CS0542 applies.
+  Real blocker unless MirrorGen names the class `a_`.
+- `LinearSegment` constructors: Roslyn always emits the base `Object::.ctor` call before field stores; Mathcad stores first.
+- `DefaultDescriptorTable.f()`: 20 KB of IL and the `.cs` decompile is empty (ILSpy failed); not attempted yet.
+
+## Call/callvirt finding (verified with a scratch Release build)
+
+- Roslyn emits `callvirt` for an instance call on any reference receiver that is not `this`, including a private
+  non-virtual method on a field or a `new` object.
+- A lambda that captures `this` emits `call` through the captured `<>4__this` field, but only inside a compiler
+  display class. A hand-written closure class that calls the owner's non-virtual method through a field gets `callvirt`.
+
+## Earlier notes (prior lane, from before this run; re-verify each claim)
+
+- Owner: EquationEditor worker (Claude, Haiku 5.5), Orca task task_dd6970ae8bf3.
+- Branch: `feature/haiku-eqed-20261203` (worktree `haiku-eqed-20261203`, created from `main`).
 - Assembly: `Quire.EquationEditor` (managed members, `src/Quire.EquationEditor`). Release IL only.
 - Baseline (before this lane): `release_il.py --base main --project Quire.EquationEditor`
   PASS, 3218 checked, 0 failures; 587 generated stubs, 644 product-only, 53 unpaired, 23 unchanged-never-matched.

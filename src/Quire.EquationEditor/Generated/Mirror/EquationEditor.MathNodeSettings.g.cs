@@ -11,6 +11,4 @@ namespace Quire.EquationEditor;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.MathNodeSettings, Ptc.EquationEditor")]
 public partial class MathNodeSettings
 {
-    [global::Quire.Mirror.MirrorStub]
-    public bool AutoLabelIds { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }

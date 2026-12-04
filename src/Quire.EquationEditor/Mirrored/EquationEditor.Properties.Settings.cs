@@ -6,20 +6,34 @@ namespace Quire.EquationEditor.Properties;
 
 internal sealed partial class Settings : global::Quire.ApplicationSettingsSafe
 {
-    private static Settings a = (Settings)global::System.Configuration.SettingsBase.Synchronized(new Settings());
+    [MirrorName("a")]
+    private static Settings a_ = (Settings)global::System.Configuration.SettingsBase.Synchronized(new Settings());
 
     public Settings()
     {
     }
 
-    public static Settings Default => a;
+    public static Settings Default => a_;
+
+    public static Settings b() => a_;
+
+    public bool a()
+    {
+        bool? autoLabelIds = (bool?)this["AutoLabelIds"];
+        return autoLabelIds.GetValueOrDefault();
+    }
+
+    public void a(bool value)
+    {
+        this["AutoLabelIds"] = value;
+    }
 
     [UserScopedSetting]
     [DebuggerNonUserCode]
     [DefaultSettingValue("True")]
     public bool AutoLabelIds
     {
-        get => (bool?)this["AutoLabelIds"] == true;
-        set => this["AutoLabelIds"] = value;
+        get => a();
+        set => a(value);
     }
 }

@@ -65,9 +65,24 @@ public partial class SpecTableCalculatableWrapper
 
     public string Rl => Column.Rl;
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad compares the two bools with ceq, ldc.i4.0, ceq and brfalse, which Roslyn does not emit for h != value")]
-    public bool HideFromCalculationContext { get => throw MirrorStub.NotImplemented(); set => throw MirrorStub.NotImplemented(); }
+    [MirrorVerified("Release IL")]
+    public bool HideFromCalculationContext
+    {
+        get => h;
+        set
+        {
+            b_ closure = new b_();
+            closure.a_ = this;
+            closure.b__ = value;
+            bool changed = h != closure.b__;
+            if (changed)
+            {
+                DelegateFunction0<bool> doMethod = closure.b;
+                Delegate0 undoMethod = closure.a;
+                CommandBuffer.Execute(new UndoableCommand("Change HideFromCalculationContext", doMethod, undoMethod));
+            }
+        }
+    }
 
     public int ErrorCount => (Error != null) ? 1 : 0;
 
