@@ -362,6 +362,7 @@ EXPORTS
     msg_set_timestamp_state @1592
     proRefColorGetId @1732
     proRefColorSetId @1745
+    proRefColorSetSurfpropptr @1750
     proRefColorSetTransmission @1753
     pro_color_from_true_color @1761
     pro_dir_ui_set_icon_func @1766

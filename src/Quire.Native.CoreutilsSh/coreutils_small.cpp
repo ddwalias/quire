@@ -150,6 +150,7 @@ void zap_set_digisign(int value) { coreutils_data_43d524 = value; }
 int set_stamp_maj_val(int* output, int value) { *output = value; return value; }
 int proRefColorSetId(void* color, int value) { *(int*)((char*)color + 0x40) = value; return 0; }
 int proRefColorGetId(const void* color, int* output) { *output = *(const int*)((const char*)color + 0x40); return 0; }
+int proRefColorSetSurfpropptr(void* color, void* value) { *(void**)((char*)color + 0xa0) = value; return 0; }
 int proRefColorSetTransmission(void* color, double value) { *(double*)((char*)color + 0x38) = value; return 0; }
 void* get_polynomial_coeffs(void* polynomial, void** output) { *output = (char*)polynomial + 8; return *output; }
 size_t hashmap_size(const void* map) { return map ? ((const size_t*)map)[2] : 0; }
