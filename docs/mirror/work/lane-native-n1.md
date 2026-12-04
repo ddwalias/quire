@@ -11,7 +11,7 @@
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
 | `Quire.Native.Rtlcoremt` | 1,031 | 568 | 463 |
-| `Quire.Native.Utfstrmt` | 117 | 14 | 103 |
+| `Quire.Native.Utfstrmt` | 117 | 15 | 102 |
 
 ## MASM (approved by coordinator)
 
@@ -21,7 +21,7 @@
 
 `rtlcoremt`: constants and platform queries; barriers (`btkMb*`); all mirrored atomic operations, including the six exact `And`/`Or`/`Xor` return-value forms; memory-manager settings and hooks; thread flag accessors (`btkThrEnv`, `btkThrCtx`); sync wrappers (`DoesOwn*`, placement `operator new`/`delete`, private `operator==`); queue hooks; queue nodes and list heads (`btkLQNode` ctor and copy/move assignment, `btkSPSCQueue::ListT` `PushBackNode`, `AppendNode`, `ExtractNode`, `IsEmpty`, `Scan`, and copy-assignment, `btkMPMCQueue::LLSCVarT` ctor and copy/move assignment, `btkMPMCQueue::NodeT` copy/move assignment, `btkMPSCQueueBase` copy-assignment and `SetNonEmpty` dispatch, `btkMPSCQueueImpl` copy/move assignment, `btkLLSCVar` copy-assignment, `btkCbStack` ctor and `Clear`); `btkRefCountable` copy-assignment; `btkTlsKey::GetKey`; `btkUnicodeIsEnabled`; `btk_wcsnrchr`; debug stubs; 56 constant-slot thunks (MASM); 309 memory jump thunks (memory lane); `btkStrAlloc` and the checked `B3B0`/`24700`/`42B90` bodies; `btkCondVariable`/`btkThrMutex`/`btkSRWLock` `GetCV`/`GetMutex`/`GetRWLock` (state word and handle at +8); `btkIsSegDataAllowed`, `btkSetSegDataAccessCb`, `btkGetProcessorStatus` with their flag globals.
 
-`utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four), and `btk_u32spcpy` (volatile source load preserves the required SIB encoding).
+`utfstrmt`: `btkUtfTypeUsedAsWide`, `btk_u32slen`, `btk_u32snlen`, `btk_u32mchr`, `btk_u32srchr`, `btk_u32sBeginsWith`, `btk_u16sBeginsWith`, `btk_u8sBeginsWith`, `btk_u32mcpy`, `btk_u32mmove` (both use `memcpy`/`memmove` with the count scaled by four), `btk_u32spcpy` (volatile source load preserves the required SIB encoding), and `btk_u32sclen` (single-scalar validation and length result).
 
 ## Parked (not in the `.def`, reason recorded)
 
@@ -31,7 +31,7 @@
 - `rtlcoremt` `btkCondVariable`/`btkSRWLock`/`btkThrMutex`/`btkTlsKey` `IsInitialized` (5): the original is 9 bytes; the candidate is 7 bytes, and a bitfield variant also failed.
 - `rtlcoremt` memory API getters (`btkStdMemAPI`, `btkSysMemAPI`): they return addresses of allocator tables, which need data entries; those entries and functions remain under the memory lane's ownership.
 - `rtlcoremt` `btkRefCountable::Retain` and `btkLibCtx::Retain`: `add` plus `jmp` into internal code. Likely parked.
-- `utfstrmt`: `btk_u32scpy` (47 bytes against 35), `btk_u32scmp`, `btk_u32mcmp`, `btk_u32schr` (index-based loops; not reproduced after two shapes each). `btk_u32sclen` and `btk_u32mset` remain parked after simple forms failed. The `btkStrUtf*` conversion family needs `btkStrReAlloc`/`btkStrFree`/`btkStrCopy`, which are parked above.
+- `utfstrmt`: `btk_u32scpy` (47 bytes against 35), `btk_u32scmp`, `btk_u32mcmp`, `btk_u32schr` (index-based loops; not reproduced after two shapes each). `btk_u32mset` remains parked after simple forms failed. The `btkStrUtf*` conversion family needs `btkStrReAlloc`/`btkStrFree`/`btkStrCopy`, which are parked above.
 
 ## Not done
 
@@ -181,12 +181,12 @@
 - Retried `btk_u32mset` with a four-unit SSE fill and scalar tail. `native_permute.py` made 392 attempts (89 did not build) with no improvement; the closest body remained 64 vs 80 bytes. Removed the candidate and retained the park pending recovery of the original vector and tail scheduling.
 - `btk_u32sndup` remains parked after its 534-attempt search: the 110-byte candidate starts with a push instead of the original stack-store prologue and also lowers the zero-fill count differently.
 - Counts on current main before these removed candidates: `rtlcoremt` 568/1,031 exact and `utfstrmt` 14/117 exact.
-- Retried `btk_u32sclen` as a null-checked scalar-validating length scan, then let `native_permute.py` make 423 attempts (207 did not build). No exact source was found; the best candidate remained 94 vs 73 bytes. Removed it; the expected error and scalar-count behavior needs a closer match to the original control flow.
+- Initially tried `btk_u32sclen` as a scalar-validating string scan (94 vs 73 bytes after 423 attempts). Later disassembly showed this export validates one scalar: null input returns 0, surrogates and values at or above `0x110000` set `EILSEQ` and return -1, and other values return whether the scalar is nonzero. That direct idiomatic form is exact.
 - Retried `btk_u32sEndsWith` using exact `btk_u32slen` calls, length bounds, and a direct suffix comparison. The 407-attempt permutation search (228 did not build) reached a 102-byte best body against 136 bytes but no match; its best rewrite moved the suffix-length call before the null check and reset the comparison pointer each iteration, so I discarded it. The function remains parked pending recovery of the original dispatch and comparison shape.
 - Tried `btk_u32sspn` with a nested prefix scan, then empty-set and singleton fast paths, a null guard and pointer-offset/count returns. Searches reached 50, 106, 117, and 113 bytes against the 123-byte original; the closest rewrite hoisted the set pointer out of the outer loop without resetting it, changing the function's behavior. Removed the candidates; the function remains parked pending the original scan's branch and pointer schedule.
 - Tried `btk_u32sstr` with the usual first-unit precheck and nested substring scan. `native_permute.py` made 366 attempts (264 did not build) without finding a match; the closest body remained 75 vs 137 bytes. Removed it; the original does additional work beyond the standard substring scan and remains parked pending its search structure.
-- Tried `btk_u32tou16` as a null-checked UTF-32 scalar to UTF-16 conversion with surrogate-pair output. `native_permute.py` made 282 attempts (all built), but the closest body remained 128 vs the 83-byte original; removed the candidate and parked it pending recovery of its internal conversion call structure.
-- Retried `btk_u32sclen` by calling the exact `btk_u32clen` validator, then with pointer-difference and inline scalar-check forms. The best call-based body was 80 vs 73 bytes (and 81 vs 73 without a null guard); no search matched. Removed the candidate and retained the park pending the original count/error path.
+- Tried `btk_u32tou16` as a null-checked UTF-32 scalar to UTF-16 conversion with surrogate-pair output. `native_permute.py` made 282 attempts (all built), but the closest body remained 128 vs the 83-byte original. Disassembly clarified the original takes a third error-state argument and calls an internal conversion helper for values at or above `0xd800`; the C candidate is removed, and this remains parked pending the helper's exact body and verified target.
+- Retried `btk_u32sclen` with `btk_u32clen`, pointer-difference and inline scalar-check forms; no string-scan form matched. With the scalar behavior clarified from its original branches, the direct idiomatic validator compiled byte-exact. The strict two-project gate passed with 1,170 checked; exact counts advance from `rtlcoremt` 568/1,031 and `utfstrmt` 14/117 to `rtlcoremt` 568/1,031 and `utfstrmt` 15/117.
 
 ## Requests for the maintainer
 
