@@ -59,6 +59,7 @@ private:
     virtual void DoSetEmpty();
     virtual void OnEmpty();
     virtual void SetAlmostEmpty();
+    virtual int SetNonEmpty(Node* node, bool& flag);
 
     int almostEmptyCount;
     unsigned char waitingCount;
@@ -152,6 +153,15 @@ void btkMPSCQueueImpl::OnEmpty()
 void btkMPSCQueueImpl::SetAlmostEmpty()
 {
     _InterlockedIncrement(reinterpret_cast<long volatile*>(&almostEmptyCount));
+}
+
+int btkMPSCQueueImpl::SetNonEmpty(Node* node, bool& flag)
+{
+    if (_InterlockedExchangeAdd(reinterpret_cast<long volatile*>(&almostEmptyCount), -1) != 1) {
+        return -1;
+    }
+    flag = true;
+    return reinterpret_cast<BtkMpscSetNonEmptyDispatch*>(this)->SetNonEmpty(node, flag);
 }
 
 template <typename T>
