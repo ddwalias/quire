@@ -27,6 +27,10 @@ int pro_color_from_true_color(void) { return 2; }
 int get_invis_mdls_list_size(void) { return 21; }
 int get_newer_creo_wrapper_msg_id(void) { return 0x00e4504f; }
 int get_save_ver(void) { return 2794; }
+int get_surf_color_ind(const void* colors, int index) {
+    if (colors) return reinterpret_cast<const int*>(static_cast<const char*>(colors) + 0x10)[index];
+    return -1;
+}
 void* AVLGetNodeData(const void* node) {
     if (node) return *(void* const*)((const char*)node + 0x18);
     return nullptr;

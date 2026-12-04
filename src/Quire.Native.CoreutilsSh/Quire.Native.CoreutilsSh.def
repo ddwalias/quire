@@ -331,6 +331,7 @@ EXPORTS
     get_polynomial_coeffs @1146
     get_polynomial_degree @1147
     get_save_ver @1182
+    get_surf_color_ind @1203
     hashmap_size @1281
     hashset_size @1286
     msg_set_timestamp_state @1592

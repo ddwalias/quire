@@ -14,6 +14,7 @@
 - Batch 10: added seven exact floating point helpers (`color_resolution`, `color_resolution_square`, `deg_to_rad`, `grad_to_rad`, `pro_get_nan`, `rad_to_deg`, and `rad_to_grad`) with seven byte-matched 8-byte constants in `coreutils_float.cpp`.
 - Batch 11: mirrored `??4ddtReadWriteIntf@cu@@QEAAAEAV01@AEBV01@@Z` as the class's trivial copy assignment that returns `*this`; the original body is `mov rax,rcx; ret`.
 - Batch 12: implemented `AVLGetNodeData` and `AVLGetSize` as null-checked reads of fields at offsets `0x18` and `0x28`.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 645 checked, no failures.
+- Batch 13: implemented `get_surf_color_ind` as a null-checked indexed read from the object at offset `0x10`.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 646 checked, no failures.
 - Parked: `get_enable_occlusion_culling`; Mathcad compares the global against a zeroed EAX then sets AL, while the pinned MSVC emits an immediate compare or load/test sequence for the equivalent C++ forms tried.
-- Remaining: 2,615 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Remaining: 2,614 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
