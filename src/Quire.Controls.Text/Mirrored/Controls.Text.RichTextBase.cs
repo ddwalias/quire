@@ -1496,21 +1496,21 @@ public partial class RichTextBase
         int num = 0;
         foreach (global::System.Windows.Controls.TextChange change in args.Changes)
         {
-            int num2 = change.Offset + num;
-            int num3 = num2 + change.RemovedLength;
+            int changeStart = change.Offset + num;
+            int changeEnd = changeStart + change.RemovedLength;
             num += change.RemovedLength - change.AddedLength;
-            for (int num4 = 0; num4 < array.Length && !flag; num4++)
+            for (int index = 0; index < array.Length && !flag; index++)
             {
-                (int, int) tuple = _cacheSelectedScriptElementsOffsets[num4];
-                if (num2 <= tuple.Item1 && tuple.Item1 <= num3)
+                (int, int) tuple = _cacheSelectedScriptElementsOffsets[index];
+                if (changeStart <= tuple.Item1 && tuple.Item1 <= changeEnd)
                 {
-                    array[num4].Item1 = true;
+                    array[index].Item1 = true;
                 }
 
-                if (num2 <= tuple.Item2 && tuple.Item2 <= num3)
+                if (changeStart <= tuple.Item2 && tuple.Item2 <= changeEnd)
                 {
-                    array[num4].Item2 = true;
-                    flag |= array[num4].Item1 && array[num4].Item2;
+                    array[index].Item2 = true;
+                    flag |= array[index].Item1 && array[index].Item2;
                 }
             }
 
