@@ -1,5 +1,6 @@
 #nullable disable
 using System;
+using System.Collections.Generic;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Parsing;
 using Quire.Mirror;
@@ -75,5 +76,116 @@ internal partial class a4
         }
 
         return node;
+    }
+
+    public MathNode a(LinkedList<MathNodeAnalysisHandle> handles)
+    {
+        handles.AddFirst(new MathNodeAnalysisHandle(a(), Fixity.None, Associativity.None));
+        handles.AddLast(new MathNodeAnalysisHandle(a(), Fixity.None, Associativity.None));
+        LinkedListNode<MathNodeAnalysisHandle> current = handles.First.Next;
+        while (current != null && current.Value.Node.Descriptor != a_)
+        {
+            MathNodeAnalysisHandle currentHandle = current.Value;
+            MathNodeAnalysisHandle previousHandle = current.Previous.Value;
+            MathNodeAnalysisHandle nextHandle = current.Next.Value;
+            if (currentHandle.EffectiveFixity == Fixity.None)
+            {
+                double previousPrecedence = previousHandle.Node.Precedence;
+                double nextPrecedence = nextHandle.Node.Precedence;
+                if (nextHandle.EffectiveFixity == Fixity.Prefix)
+                {
+                    nextPrecedence = 2147483647.0;
+                }
+
+                if (previousPrecedence < nextPrecedence)
+                {
+                    c(ref current);
+                    continue;
+                }
+
+                if (previousPrecedence > nextPrecedence)
+                {
+                    switch (previousHandle.EffectiveFixity)
+                    {
+                        case Fixity.None:
+                            a(ref current);
+                            continue;
+                        case Fixity.Prefix:
+                            d(ref current);
+                            continue;
+                        case Fixity.Infix:
+                            b(ref current);
+                            continue;
+                    }
+                }
+                else
+                {
+                    switch (previousHandle.EffectiveFixity)
+                    {
+                        case Fixity.None:
+                            c(ref current);
+                            continue;
+                        case Fixity.Prefix:
+                            d(ref current);
+                            continue;
+                        case Fixity.Infix:
+                            switch (previousHandle.EffectiveAssociativity)
+                            {
+                                case Associativity.None:
+                                    e(ref current);
+                                    continue;
+                                case Associativity.Left:
+                                    if (nextHandle.EffectiveFixity == Fixity.Infix && nextHandle.EffectiveAssociativity == Associativity.Left)
+                                    {
+                                        b(ref current);
+                                    }
+                                    else
+                                    {
+                                        e(ref current);
+                                    }
+
+                                    continue;
+                                case Associativity.Right:
+                                    if ((nextHandle.EffectiveFixity == Fixity.Infix && nextHandle.EffectiveAssociativity == Associativity.Right) || nextHandle.EffectiveFixity == Fixity.Suffix)
+                                    {
+                                        c(ref current);
+                                    }
+                                    else
+                                    {
+                                        e(ref current);
+                                    }
+
+                                    continue;
+                            }
+
+                            break;
+                    }
+                }
+            }
+
+            if (currentHandle.EffectiveFixity == Fixity.Suffix)
+            {
+                h(ref current);
+            }
+            else if (nextHandle.EffectiveFixity == Fixity.None || nextHandle.EffectiveFixity == Fixity.Prefix)
+            {
+                c(ref current);
+            }
+            else if (current.Value.Node.Descriptor == a_)
+            {
+                f(ref current);
+            }
+            else
+            {
+                g(ref current);
+            }
+        }
+
+        if (current == null)
+        {
+            return null;
+        }
+
+        return handles.First.Next.Value.Node;
     }
 }
