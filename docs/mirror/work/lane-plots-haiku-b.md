@@ -32,3 +32,9 @@
 - Re-verified parks: `Util.IsPureReal` (modopt IsConst on `mcabs`), and the four PlotControl members above.
 - Not attempted yet: the remaining Quire.Controls.Plots stubs (VisualDataCollection, EquationList, TraceModel, PlotModel/PlotTrace/PlotViewModel static initializers, PlotAxis3D helpers, PlotPresenter.HandleEquationAdded, PlotControl members other than the four above, and the `FixOutliers` overload in EfiplotImpl.Util).
 - Lane is incomplete; the remaining work continues in a follow-up batch.
+
+## Batch 2 — EfiplotImpl (Plot, Plot2D.eval, ContourUtil)
+
+- Exact: `Plot.validate_plot_limit`, `Plot2D.eval`, `ContourUtil.BGpoint`, `ContourUtil.get_nearest_in_vertex_value`.
+- Shapes kept for Release IL: `validate_plot_limit` tests `IsNaN` as an if/else with the return in the else; `eval` stores into a local in the try block; `BGpoint` tests the sides with an if chain and declares `contour` after the four doubles; `get_nearest_in_vertex_value` declares the `out` locals before the probe.
+- Release IL: PASS for EfiplotImpl (`--project Quire.EfiplotImpl`): 287 checked. Report: `.mirror-cache/release-il-cef4e2ad914e/release-il.json`.

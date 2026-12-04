@@ -161,4 +161,197 @@ public partial class ContourUtil
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the && pairs inside the else-if chain as bool values (clt, ldc.i4.0, brfalse) before branching; the direct-branch C# form has no such values (IL length 545 vs 603). Verified against Mathcad IL.")]
     public void MakeBLoop(LRect3 rect, List<shpPoint3D> strip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    public NumVal BGpoint(List<List<shpPoint3D>> allcontours, List<int> bCntrIdx, LRect3 rect)
+    {
+        if (bCntrIdx.Count == 0)
+        {
+            return new NumVal(rect.xmin, 1.0);
+        }
+        double tolerance = 0.0001;
+        List<double[]> list = new List<double[]>();
+        int side = 1;
+        double edge = rect.ymin;
+        while (true)
+        {
+            // Mathcad tests the sides with an if chain, not a switch table; the Release IL keeps that shape.
+            if (side == 2)
+            {
+                edge = rect.ymax;
+            }
+            else if (side == 3)
+            {
+                edge = rect.xmin;
+            }
+            else if (side == 4)
+            {
+                edge = rect.xmax;
+            }
+            list.Clear();
+            foreach (int item in bCntrIdx)
+            {
+                double start;
+                double end;
+                double startEdge;
+                double endEdge;
+                List<shpPoint3D> contour = allcontours[item];
+                if (side < 3)
+                {
+                    start = contour[0].X();
+                    end = contour[contour.Count - 1].X();
+                    startEdge = contour[0].Y();
+                    endEdge = contour[contour.Count - 1].Y();
+                }
+                else
+                {
+                    start = contour[0].Y();
+                    end = contour[contour.Count - 1].Y();
+                    startEdge = contour[0].X();
+                    endEdge = contour[contour.Count - 1].X();
+                }
+                if (Math.Abs(startEdge - edge) < tolerance || Math.Abs(endEdge - edge) < tolerance)
+                {
+                    if (start < end)
+                    {
+                        list.Add(new double[2] { start, -1.0 });
+                        list.Add(new double[2] { end, 1.0 });
+                    }
+                    else
+                    {
+                        list.Add(new double[2] { end, -1.0 });
+                        list.Add(new double[2] { start, 1.0 });
+                    }
+                }
+            }
+            if (list.Count == 0 && ++side <= 4)
+            {
+                continue;
+            }
+            if (list.Count == 0)
+            {
+                return new NumVal(rect.xmin, 1.0);
+            }
+            list.Sort(new BCntrComparer());
+            double position = 0.0;
+            bool found = false;
+            for (int i = 0; i < list.Count - 1; i++)
+            {
+                double[] current = list[i];
+                double[] third = list[2];
+                if (current[1] > 0.0 && third[1] < 0.0)
+                {
+                    found = true;
+                    position = (current[0] + third[0]) / 2.0;
+                    break;
+                }
+            }
+            if (!found)
+            {
+                found = true;
+                double[] first = list[0];
+                double[] last = list[list.Count - 1];
+                if (side < 3 && first[0] > rect.xmin)
+                {
+                    position = (first[0] + rect.xmin) / 2.0;
+                }
+                else if (side > 2 && first[0] > rect.ymin)
+                {
+                    position = (first[0] + rect.ymin) / 2.0;
+                }
+                else if (side < 3 && last[0] < rect.xmax)
+                {
+                    position = (last[0] + rect.xmax) / 2.0;
+                }
+                else if (side > 2 && first[0] < rect.ymax)
+                {
+                    position = (last[0] + rect.ymax) / 2.0;
+                }
+                else
+                {
+                    found = false;
+                }
+            }
+            if (found)
+            {
+                return new NumVal(position, side);
+            }
+            if (++side > 4)
+            {
+                break;
+            }
+        }
+        return new NumVal(double.NaN);
+    }
+
+    private double get_nearest_in_vertex_value(shpPoint3D p0, shpPoint3D p1, shpPoint3D p2, shpPoint3D p3, shpPoint3D p4, shpPoint3D pi, glMesh grid)
+    {
+        double cellWidth = grid.Rect().Dx / (double)(grid.m_cols - 1);
+        double cellHeight = grid.Rect().Dy / (double)(grid.m_rows - 1);
+        int col = (int)((pi.X() - grid.Rect().xmin) / cellWidth);
+        int row = (int)((pi.Y() - grid.Rect().ymin) / cellHeight);
+        if (row == grid.m_rows - 1)
+        {
+            row--;
+        }
+        if (col == grid.m_cols - 1)
+        {
+            col++;
+        }
+        double h;
+        double h2;
+        double xs;
+        double ys;
+        shpPoint3D probe = new shpPoint3D(grid.Vertex(row, col).X() + cellWidth / 2.0, grid.Vertex(row, col).Y() + cellHeight / 2.0, 0.0);
+        if (segXseg(probe, pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p3, p4, out h, out h2, out xs, out ys) == 0)
+        {
+            return (grid.Vertex(row, col).Z() + grid.Vertex(row, col + 1).Z() + grid.Vertex(row + 1, col + 1).Z() + grid.Vertex(row + 1, col).Z()) / 4.0;
+        }
+        double nearest = double.NaN;
+        double nearestDistance = grid.Rect().Dx + grid.Rect().Dy;
+        if (segXseg(grid.Vertex(row, col), pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row, col), pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row, col), pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row, col), pi, p3, p4, out h, out h2, out xs, out ys) == 0)
+        {
+            nearest = grid.Vertex(row, col).Z();
+            nearestDistance = h;
+        }
+        if (segXseg(grid.Vertex(row, col + 1), pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row, col + 1), pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row, col + 1), pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row, col + 1), pi, p3, p4, out h, out h2, out xs, out ys) == 0 && h < nearestDistance)
+        {
+            nearestDistance = h;
+            nearest = grid.Vertex(row, col + 1).Z();
+        }
+        if (segXseg(grid.Vertex(row + 1, col + 1), pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row + 1, col + 1), pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row + 1, col + 1), pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row + 1, col + 1), pi, p3, p4, out h, out h2, out xs, out ys) == 0 && h < nearestDistance)
+        {
+            nearestDistance = h;
+            nearest = grid.Vertex(row + 1, col + 1).Z();
+        }
+        if (segXseg(grid.Vertex(row + 1, col), pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row + 1, col), pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row + 1, col), pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(grid.Vertex(row + 1, col), pi, p3, p4, out h, out h2, out xs, out ys) == 0 && h < nearestDistance)
+        {
+            nearestDistance = h;
+            nearest = grid.Vertex(row + 1, col).Z();
+        }
+        if (double.IsNaN(nearest))
+        {
+            probe = new shpPoint3D(grid.Vertex(row, col).X() + cellWidth / 100.0, grid.Vertex(row, col).Y() + cellHeight / 100.0, 0.0);
+            if (segXseg(probe, pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p3, p4, out h, out h2, out xs, out ys) == 0)
+            {
+                return grid.Vertex(row, col).Z();
+            }
+            probe = new shpPoint3D(grid.Vertex(row, col + 1).X() - cellWidth / 100.0, grid.Vertex(row, col + 1).Y() + cellHeight / 100.0, 0.0);
+            if (segXseg(probe, pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p3, p4, out h, out h2, out xs, out ys) == 0)
+            {
+                return grid.Vertex(row, col + 1).Z();
+            }
+            probe = new shpPoint3D(grid.Vertex(row + 1, col + 1).X() - cellWidth / 100.0, grid.Vertex(row + 1, col + 1).Y() - cellHeight / 100.0, 0.0);
+            if (segXseg(probe, pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p3, p4, out h, out h2, out xs, out ys) == 0)
+            {
+                return grid.Vertex(row + 1, col + 1).Z();
+            }
+            probe = new shpPoint3D(grid.Vertex(row + 1, col).X() + cellWidth / 100.0, grid.Vertex(row + 1, col).Y() - cellHeight / 100.0, 0.0);
+            if (segXseg(probe, pi, p0, p1, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p1, p2, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p2, p3, out h, out h2, out xs, out ys) == 0 && segXseg(probe, pi, p3, p4, out h, out h2, out xs, out ys) == 0)
+            {
+                return grid.Vertex(row + 1, col).Z();
+            }
+            return double.NaN;
+        }
+        return nearest;
+    }
 }

@@ -561,4 +561,19 @@ public partial class Plot2D
         args2.Restore();
         return matVal;
     }
+
+    private static object eval(Function xf, object[] argsX)
+    {
+        // The Release IL stores the result in this local and returns it after the try block.
+        object obj = null;
+        try
+        {
+            obj = xf.Apply(argsX);
+        }
+        catch (Exception)
+        {
+            obj = NumVal.mcNaN;
+        }
+        return obj;
+    }
 }

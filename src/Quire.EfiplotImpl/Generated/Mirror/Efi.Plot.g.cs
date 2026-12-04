@@ -13,6 +13,4 @@ public static partial class Plot
 {
     [global::Quire.Mirror.MirrorStub]
     public static object eval_xy_plot(int x_tag_signed, object x, object y, object[] free, object[] points) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static object validate_plot_limit(global::Quire.Mcd.DimVal x) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

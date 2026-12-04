@@ -138,4 +138,29 @@ public static partial class Plot
         return plot3D.eval_3d_plot();
     }
 
+    public static object validate_plot_limit(DimVal x)
+    {
+        if (x.IsReal != 0)
+        {
+            // The IsNaN test reads as a branch to the return; the Release IL keeps that shape.
+            if (double.IsNaN(x.asReal()))
+            {
+                AppException.Raise("must be real");
+            }
+            else
+            {
+                return x;
+            }
+        }
+        else
+        {
+            NumVal physicalUnit = x.PhysicalUnit;
+            if (x.IsFunction != null && physicalUnit != null && physicalUnit.IsReal != 0)
+            {
+                return x;
+            }
+            AppException.Raise("must be real");
+        }
+        return x;
+    }
 }
