@@ -12,8 +12,8 @@ internal partial class ac
     [MirrorName("a")]
     private readonly IList<t> a_;
 
-    [MirrorVerified("Release IL")]
-    private int b;
+    [MirrorName("b")]
+    private int b_;
 
     public ac(int rows, int columns)
     {
@@ -33,10 +33,10 @@ internal partial class ac
         Columns = Columns
     };
 
-    public int Columns => b;
+    public int Columns => b_;
 
     [MirrorVerified("Release IL")]
-    private void a(int index) => b = index;
+    private void a(int index) => b_ = index;
 
     public int Rows => Count / Columns;
 
@@ -46,9 +46,11 @@ internal partial class ac
     [MirrorVerified("Release IL")]
     public void a(int row, int column, t value) => a_[row * Columns + column] = value;
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's IMatrixResultNode get calls its method b(int, int), which shares the name of the field b; C# cannot declare both")]
-    IResultNode IMatrixResultNode.this[int row, int column] { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    [MirrorVerified("Release IL")]
+    private IResultNode b(int row, int column) => a(row, column);
+
+    [MirrorVerified("Release IL")]
+    IResultNode IMatrixResultNode.this[int row, int column] { get => a(row, column); }
 
     public void SetElementAt(int row, int column, IResultNode element)
     {
