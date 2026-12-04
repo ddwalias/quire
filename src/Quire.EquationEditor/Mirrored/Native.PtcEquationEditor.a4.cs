@@ -1,6 +1,7 @@
 #nullable disable
 using System;
 using Quire.EquationEditor.Tree;
+using Quire.EquationEditor.Tree.Parsing;
 using Quire.Mirror;
 
 namespace Quire.Native.PtcEquationEditor;
@@ -57,5 +58,22 @@ internal partial class a4
         MathNode result = a(d_.b(node, nodes), options, analysis);
         MathNode.Utilities.ReplaceNode(placeholder, result);
         return result;
+    }
+
+    public MathNode a(LinkedList<MathNodeAnalysisHandle> handles, aq options, ay analysis)
+    {
+        analysis.a(c_.a(handles, options));
+        MathNode node = a(handles);
+        if (node == null)
+        {
+            return null;
+        }
+
+        if (!node.IsRooted)
+        {
+            new RootMathNode(node.EquationRootNode);
+        }
+
+        return node;
     }
 }
