@@ -200,3 +200,18 @@ where Mathcad stores it in the `b::c` holder. `b_.c ??= new(r.c);` (target-typed
 Open: `f()` is 20 KB of IL with 90 descriptor registrations (one named local per descriptor, Panacea/Rule/Nullable
 arguments). The gate reports one mismatch per method, so it needs many iterations. Not attempted in this batch.
 Remaining stubs: `f()`, `c_.a()` (MirrorBlocked), and the other lanes listed above.
+
+## Batch 6 (StringToComboBoxMathTransformer regex builders)
+
+`bm`, `a` and `bn` are implemented as `[MirrorVerified("Release IL")]`. The earlier park ("callvirt on a new
+expression") was wrong: a named local `Regex regex` gives `callvirt Regex::Match`, as in batch 1. The pattern
+holes use `$"..."` (DefaultInterpolatedStringHandler), and each `out` tuple is set first to the literal
+`(false, ...)`. `a` needs the virtual getter `bl()`, so `SignExpr` became `protected virtual string bl()`
+(overridden in `StringToComboBoxMathTransformerForConvertor`), because a Quire property getter is `get_SignExpr`
+and cannot pair with Mathcad's `bl`. Release IL: PASS, 3415 checked.
+
+Iterator groups (`MathNode+g_/h_/i_`, `TypeoverState+d_`, `MathNodeToRlTransformer+l_`, `SpecTableColumn+e_`) stay
+parked: state-machine classes cannot carry MirrorOf (see the batch 1-3 notes). That evidence is from the earlier
+batches, not re-run here.
+
+Open: `DefaultDescriptorTable.f()` (90 registrations, 20 KB IL), then the non-navigator Native types.

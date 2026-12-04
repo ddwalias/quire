@@ -31,19 +31,58 @@ public partial class StringToComboBoxMathTransformer
 
     protected static readonly string k;
 
-    protected virtual string SignExpr => a_;
+    protected virtual string bl() => a_;
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls Regex.Match on the new Regex with callvirt, which Roslyn emits as call for a new expression")]
-    internal virtual bool bm(string A_0, out (bool isNegative, string number) A_1) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    internal virtual bool bm(string text, out (bool isNegative, string number) result)
+    {
+        result = (false, null);
+        if (text.IsNullOrEmpty())
+        {
+            return false;
+        }
+        Regex regex = new Regex($"^{f}(?<{g}>{a_})?(?<{h}>(?:{d}){e}?){f}$");
+        Match match = regex.Match(text);
+        if (match.Success)
+        {
+            result = (match.Groups[g].Success, match.Groups[h].Value);
+        }
+        return match.Success;
+    }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls Regex.Match on the new Regex with callvirt, which Roslyn emits as call for a new expression")]
-    internal virtual bool a(string A_0, out (bool isNegative, string numerator, string denominator) A_1) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    internal virtual bool a(string text, out (bool isNegative, string numerator, string denominator) result)
+    {
+        result = (false, null, null);
+        if (text.IsNullOrEmpty())
+        {
+            return false;
+        }
+        Regex regex = new Regex($"^{f}(?<{g}>{bl()})?{f}(?<{"numerator"}>\\d+){f}/{f}(?<{"denominator"}>\\d+){f}$");
+        Match match = regex.Match(text);
+        if (match.Success)
+        {
+            result = (match.Groups[g].Value == a_, match.Groups["numerator"].Value, match.Groups["denominator"].Value);
+        }
+        return match.Success;
+    }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls Regex.Match on the new Regex with callvirt, which Roslyn emits as call for a new expression")]
-    internal virtual bool bn(string A_0, out (bool isNegative, string real, bool isSubtraction, string imaginary) A_1) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    internal virtual bool bn(string text, out (bool isNegative, string real, bool isSubtraction, string imaginary) result)
+    {
+        result = (false, null, false, null);
+        if (text.IsNullOrEmpty())
+        {
+            return false;
+        }
+        Regex regex = new Regex($"^{f}(?<{g}>{a_})?(?<{i}>{d}){f}(?<{k}>{b}){f}(?<{j}>(?:{d}){e}){f}$");
+        Match match = regex.Match(text);
+        if (match.Success)
+        {
+            result = (match.Groups[g].Success, match.Groups[i].Value, match.Groups[k].Value == a_, match.Groups[j].Value);
+        }
+        return match.Success;
+    }
 
     public MathNode TransformStringToNumericMathTree(string value, bool parseNaNs)
     {

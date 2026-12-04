@@ -24,5 +24,5 @@ public partial class StringToComboBoxMathTransformerForConvertor
     }
 
     [global::Quire.Mirror.MirrorVerified("Release IL")]
-    protected override string SignExpr => b;
+    protected override string bl() => b;
 }
