@@ -120,7 +120,6 @@ public partial class PlotTools
         dmin = 0.005 * (maximum - num);
     }
 
-
     private int[] HeapSort(MatVal A)
     {
         int rows = A.Rows;
@@ -173,4 +172,116 @@ public partial class PlotTools
         }
         return order;
     }
+
+    private int adaptiveSmoothing(Function F, ref MatVal ys, ref MatVal xs, double dmin, double dmax, int istart)
+    {
+        double angleTolerance = Math.PI / 180.0;
+        // Mathcad copies the delta parameters into locals before the body; the Release IL keeps the copies.
+        double maxDelta = dmax;
+        double minDelta = dmin;
+        MatVal xsOut = MatVal.reserve(xs.Rows);
+        MatVal ysOut = MatVal.reserve(ys.Rows);
+        int lastIndex = xs.Rows - 1;
+        int outCount = 0;
+        double segmentAngle = 0.0;
+        double endX = 0.0;
+        double endY = 0.0;
+        if (istart % 2 > 0 && lastIndex > 2)
+        {
+            xsOut.mcd_set_1(outCount, new NumVal(xs.get_real_mixed(0)));
+            ysOut.mcd_set_1(outCount++, new NumVal(ys.get_real_mixed(0)));
+            istart = 1;
+        }
+        else
+        {
+            istart = 0;
+        }
+        bool oddSegments = lastIndex % 2 > 0;
+        bool evenSegments = lastIndex % 2 == 0;
+        int pairCount = lastIndex / 2;
+        if (evenSegments && istart == 1)
+        {
+            pairCount--;
+        }
+        // Mathcad allocates these tail locals before the loop; the Release IL keeps that slot order.
+        double lastX;
+        double lastY;
+        double tailLength;
+        for (int i = 0; i < pairCount; i++)
+        {
+            double x0 = xs.get_real_mixed(2 * i + istart);
+            double x1 = xs.get_real_mixed(2 * i + 1 + istart);
+            endX = xs.get_real_mixed(2 * i + 2 + istart);
+            double y0 = ys.get_real_mixed(2 * i + istart);
+            double y1 = ys.get_real_mixed(2 * i + 1 + istart);
+            endY = ys.get_real_mixed(2 * i + 2 + istart);
+            double firstAngle = Math.Atan2(y1 - y0, x1 - x0);
+            segmentAngle = Math.Atan2(endY - y1, endX - x1);
+            double turn = Math.Abs(firstAngle - segmentAngle);
+            double firstLength = Math.Sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+            double secondLength = Math.Sqrt((endX - x1) * (endX - x1) + (endY - y1) * (endY - y1));
+            xsOut.mcd_set_1(outCount, new NumVal(x0));
+            ysOut.mcd_set_1(outCount++, new NumVal(y0));
+            if ((turn > angleTolerance || firstLength > maxDelta) && firstLength > minDelta)
+            {
+                xsOut.mcd_set_1(outCount, new NumVal((x0 + x1) / 2.0));
+                ysOut.mcd_set_1(outCount++, new NumVal(NumVal.mcNaN));
+            }
+            xsOut.mcd_set_1(outCount, new NumVal(x1));
+            ysOut.mcd_set_1(outCount++, new NumVal(y1));
+            if ((turn > angleTolerance || secondLength > maxDelta) && secondLength > minDelta)
+            {
+                xsOut.mcd_set_1(outCount, new NumVal((x1 + endX) / 2.0));
+                ysOut.mcd_set_1(outCount++, new NumVal(NumVal.mcNaN));
+            }
+        }
+        lastX = xs.get_real_mixed(lastIndex);
+        lastY = ys.get_real_mixed(lastIndex);
+        if ((!oddSegments || istart != 1) && (!evenSegments || istart != 0))
+        {
+            xsOut.mcd_set_1(outCount, new NumVal(endX));
+            ysOut.mcd_set_1(outCount++, new NumVal(endY));
+            tailLength = Math.Sqrt((lastX - endX) * (lastX - endX) + (lastY - endY) * (lastY - endY));
+            if ((Math.Abs(Math.Atan2(lastY - endY, lastX - endX) - segmentAngle) > angleTolerance || tailLength > maxDelta) && tailLength > minDelta)
+            {
+                xsOut.mcd_set_1(outCount, new NumVal((endX + lastX) / 2.0));
+                ysOut.mcd_set_1(outCount++, new NumVal(NumVal.mcNaN));
+            }
+        }
+        xsOut.mcd_set_1(outCount, new NumVal(lastX));
+        ysOut.mcd_set_1(outCount++, new NumVal(lastY));
+        for (int j = 0; j < xsOut.Rows; j++)
+        {
+            if (double.IsNaN(ysOut.get_real_mixed(j)))
+            {
+                ysOut.set_1(j, ev(F, xsOut.get_1(j) as NumVal));
+            }
+        }
+        xs = xsOut;
+        ys = ysOut;
+        return outCount;
+    }
+
+    private void adaptiveSmoothing(Function F, ref MatVal ys, ref MatVal xs)
+    {
+        double dmin = 0.0;
+        double dmax = 0.0;
+        int rows = ys.Rows;
+        if (rows < 3)
+        {
+            return;
+        }
+        int written = 0;
+        int istart = 0;
+        do
+        {
+            dmin_dmax(ys, out dmin, out dmax);
+            written = adaptiveSmoothing(F, ref ys, ref xs, dmin, dmax, istart);
+        }
+        while (istart++ < 3 && written < 2 * rows);
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad leaves the third ys value on the evaluation stack across the first Math.Atan2 call; C# cannot emit a value held on the stack across a statement.")]
+    private MatVal EliminateCollinearPoints(ref MatVal xs, ref MatVal ys, double Max_Angle) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

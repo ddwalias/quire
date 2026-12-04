@@ -38,3 +38,10 @@
 - Exact: `Plot.validate_plot_limit`, `Plot2D.eval`, `ContourUtil.BGpoint`, `ContourUtil.get_nearest_in_vertex_value`.
 - Shapes kept for Release IL: `validate_plot_limit` tests `IsNaN` as an if/else with the return in the else; `eval` stores into a local in the try block; `BGpoint` tests the sides with an if chain and declares `contour` after the four doubles; `get_nearest_in_vertex_value` declares the `out` locals before the probe.
 - Release IL: PASS for EfiplotImpl (`--project Quire.EfiplotImpl`): 287 checked. Report: `.mirror-cache/release-il-cef4e2ad914e/release-il.json`.
+
+## Batch 3 — EfiplotImpl (PlotTools smoothing)
+
+- Exact: `PlotTools.adaptiveSmoothing` (both overloads).
+- Shapes kept for Release IL: the delta parameters are copied into locals; `lastX`/`lastY`/`tailLength` are declared before the loop; the wrapper returns early when there are fewer than 3 rows.
+- Parked: `PlotTools.EliminateCollinearPoints` (3-argument). Mathcad leaves the third `ys` value on the evaluation stack across the first `Math.Atan2` call; C# cannot emit that. The 4-argument public overload is exact.
+- Release IL: PASS for EfiplotImpl: 289 checked. Report: `.mirror-cache/release-il-82641a2a7b24/release-il.json`.
