@@ -289,7 +289,7 @@ Batch 154, landed as `77bbb12a3`: the `AllocChars<char>` and wide `Strcspn` forw
 Batch 155, landed as `8615814eb`: `btkSysAllocatorBase::ReAlloc` and native mutex `Lock`/`Unlock` (3 exports). The native gate checked 875 functions with no failures or unverified targets.
 Batch 156 landed as `64c2d44de`: MASM import thunks for the two `btkAoCasPtr` specializations and `btkAoSwapPtr` (3 exports). The native gate checked 878 functions with no failures or unverified targets.
 
-Batch 157 prepared: 100 aliases for exports sharing an original code RVA with an already implemented body (including six allocator delete wrappers aliased to `btkSysFree`). The candidate DLL exported every alias; 94 aliases matched raw bytes and the six allocator aliases resolve to `btkSysFree` through sibling ordinal 531 (`btkSysFree @531` in Rtlcoremt). Two STL copy aliases were excluded because their helper targets differ. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (878 object functions checked). Pending lane merge.
+Batch 157 landed as `2f322c1a7`: 100 aliases for exports sharing an original code RVA with an already implemented body (including six allocator delete wrappers aliased to `btkSysFree`). The candidate DLL exported every alias; 94 aliases matched raw bytes and the six allocator aliases resolve to `btkSysFree` through sibling ordinal 531 (`btkSysFree @531` in Rtlcoremt). Two STL copy aliases were excluded because their helper targets differ. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (878 object functions checked).
 
 ## Parked and remaining
 
