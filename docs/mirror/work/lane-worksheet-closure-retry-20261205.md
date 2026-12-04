@@ -16,12 +16,12 @@
 - `XmlSpreadsheetPasteHandler.ProcessXmlSpreadsheet`. Shapes: (A) `string dataType` local, (B) inline `ss:Type` compare with `InnerText` read per branch, (C) `innerText` read before the type compare. First difference: Mathcad keeps the `ss:Type` value on the evaluation stack across the `InnerText` read; C reads `InnerText` first (same 257 lines, reordered), A adds a string local, B repeats the call.
 - `WorksheetViewModel.HandleHeaderFooterNavigation`. Shapes: prior goto-shaped tail (per stub note), (A) dead footer tail dropped, (C) ternary location form. First difference: Mathcad keeps an unreachable footer tail after `return` with live branch targets (about 46 IL lines); Roslyn drops it (169 vs 215 lines).
 
-## Open (not parked; the three-shape rule is not met)
+## Parked, final pass (measured with a temporary ExcelComponent project reference, not committed)
 
-- `SmartDescendantsSatisfyingCondition` (`WorksheetItemManager`): one shape tried; does not compile. The Mathcad iterator tests `isinst Ptc.Controls.ExcelComponent.View.IOleBaseComponentControl`, and `Quire.Controls.Worksheet` has no project reference to `Quire.Controls.ExcelComponent`. Any shape that uses the type needs that project-graph change (maintainer's call).
-- `CreateZombies` (`ZombieCreator`): zero shapes. The Mathcad decompile is unusable as source: lines ~60-85 read `count`, `num` and `keys` before any assignment, so a candidate needs IL-level reconstruction.
+- `SmartDescendantsSatisfyingCondition` (`WorksheetItemManager`, iterator `<SmartDescendantsSatisfyingCondition>d__52.MoveNext`). Shapes: (A) `is not` pattern with `(obj as DependencyObject)?`, (B) `as` form, (C) verbatim Mathcad decompile with `object obj2 = obj`. Measured 114 / 114 / 121 lines against Mathcad's 118. First difference: Mathcad keeps the `obj2` copy in its own local (`stloc.s 5`/`ldloc.s 5`) and orders the pattern locals `IOleBaseComponentControl`, `DependencyObject`, `object`; A and B elide the copy, C keeps it in a different slot. Landing also needs the maintainer's `Quire.Controls.Worksheet` to `Quire.Controls.ExcelComponent` project reference and a `using Quire.Controls.ExcelComponent.View;`. Without the reference the file does not compile.
+- `CreateZombies` (`ZombieCreator`). Shapes: (0) the committed body, (1) assignment inside the `DevAssert` expression, (2) ternary `firstItemAboveWorksheet`, (3) if/else item selection. Measured 311 / 311 / 307 / 308 lines against Mathcad's 307. First difference, shared by all four: Mathcad reuses one `Rect` temporary (local 5) for every `ItemBounds` struct read, while Roslyn allocates a fresh temporary per read, so the locals signature and slot numbers differ (for example Quire has an extra `bool` local). Shape 2 is the only one at Mathcad's line count and still differs in those slots.
 
 ## State
 
-- Worktree after the gate: GetTabNavigatableItems exact; the six other members reverted to their stubs (no edits left in the tree).
-- Remaining stubs in the seven-member set: six (four parked, two open).
+- Worktree: clean at `854d36c68` plus the checkpoint commit; all temporary measurement edits (candidates, ExcelComponent reference) were reverted.
+- Seven-member set: GetTabNavigatableItems exact; PageBreakCommand, IsItemInView, ProcessXmlSpreadsheet, HandleHeaderFooterNavigation, SmartDescendantsSatisfyingCondition and CreateZombies are parked with three or more shapes each and a first-difference reason.
