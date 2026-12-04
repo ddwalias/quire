@@ -40,6 +40,11 @@ Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.Create
 
 ## Parked (re-verified in scratch builds, not in the repo)
 
+- `ComboBoxInputControlDataToSExpressionTransform.Transform(IInputControlDataCalculatedValue)`: the body matches the
+  Mathcad decompile, but Mathcad's Release IL has an extra local of the parameter's type at slot 30 (a Roslyn temp for an
+  `is` pattern input) that shifts every later local slot by one. Nineteen gate rounds (Mathcad order, Size local,
+  valueList local, empty button branch) did not reproduce it. Left as a generated stub.
+
 - `MathNodeSettings.AutoLabelIds` (get/set): Mathcad's `Properties.Settings.Default` getter is the obfuscated method `b()`
   (its property is still named `Default`). C# names the getter `get_Default`, and the gate compares call names, so the
   forwarding getter and setter cannot match without changing the public `Settings.Default` shape.
