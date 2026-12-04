@@ -58,7 +58,7 @@ public partial class RibbonContentPanel
 
     [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad calls InternalChildren and keeps the collection on the evaluation stack across the three null-initialized locals before GetEnumerator; C# initializes the locals before the foreach operand, so the sequence differs")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad loads InternalChildren before the three null stores and keeps it on the stack (249 vs 248 entries from #0), which a foreach cannot express; the WindowBorderThickness read order also differs at #24")]
     protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [MirrorVerified("Release IL")]

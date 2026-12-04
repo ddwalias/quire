@@ -333,7 +333,7 @@ public partial class RibbonWindow
 
     [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad uses callvirt on WindowInteropHelper.get_Handle where Roslyn emits call; no helper local form reproduces it")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad uses callvirt on WindowInteropHelper.get_Handle where Roslyn emits call (first difference at #9)")]
     private void UpdateWindowStyle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void UpdateRegion(bool redraw)
@@ -372,12 +372,12 @@ public partial class RibbonWindow
 
     [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad starts with a discarded ldc 533 and pop pair that the switch-based source does not produce; constants differ at the first switch")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad loads ldarg.2 first and uses constant 132 where Roslyn loads ldsfld Zero and 131 (first difference at #0)")]
     private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad loads the ref handled argument (ldarg.s 4) at #8 where Roslyn loads this for the glass test; named-statement rect form did not match")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad loads the ref handled argument (ldarg.s 4) at #8 where Roslyn loads this for the glass test")]
     private nint WmNcCalcSize(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual Rect GetGlassClientRectangle(Rect r)
