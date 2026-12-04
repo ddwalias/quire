@@ -1943,7 +1943,7 @@ public IWorksheetPageBreak CreatePageBreakControl()
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad allocates the closure display class for the captured foreach-body local at the top of the loop body, before the collapsed-area test; Roslyn allocates it inside the inner block after that test; the second loop also has one extra ldloc (223 vs 222 entries).")]
+    [global::Quire.Mirror.MirrorBlocked("Body matches Mathcad except the tail: Mathcad's spacing block falls through to one ret and branches brfalse.s to that ret, then has a second ret at the end. Shapes tried: no trailing return (216 vs 217 instructions); trailing return inside the spacing block (217 instructions, but brfalse.s skips 32 bytes against Mathcad's 31, so the gate fails at #184). The gate also needs the second ret.")]
     private void DirectionalMoveHandler(Direction direction, Vector offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public bool HandleTextInput(string text)
