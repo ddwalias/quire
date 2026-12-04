@@ -339,7 +339,39 @@ internal partial class SolveBlockModel
         }
     }
 
-    private void TheSolverMoved() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void TheSolverMoved()
+    {
+        global::Quire.Calculation.Core.ICalculatable matchingLastChild = FindModelChildWhichMatchesSolverChild(Solver.LastChild);
+        global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> enumerable;
+        if (matchingLastChild == null || IsChildAboveSolver(matchingLastChild))
+        {
+            enumerable = CalculatableChildren;
+            if (matchingLastChild != null)
+            {
+                enumerable = enumerable.SkipWhile(calc => calc != matchingLastChild).Skip(1);
+            }
+
+            foreach (global::Quire.Calculation.Core.ICalculatable item in enumerable)
+            {
+                if (item == Solver)
+                {
+                    break;
+                }
+
+                if (IsSolverAggregateChildType(item))
+                {
+                    MirrorChildInSolverAggregate(GetWrappedCalculatable(item));
+                }
+            }
+        }
+        else
+        {
+            Solver.Children
+                .SkipWhile(solverChild => IsChildAboveSolver(FindModelChildWhichMatchesSolverChild(solverChild)))
+                .ToList()
+                .Each(child => Solver.RemoveChild(child));
+        }
+    }
 
     private global::Quire.Calculation.Core.ICalculatable FindSolverChildAfterModelChild(global::Quire.Calculation.Core.ICalculatable modelChild)
     {
@@ -366,8 +398,84 @@ internal partial class SolveBlockModel
         return null;
     }
 
-    private global::Quire.Controls.ISolveBlockCalculatable CreateCalculatableWrapper(global::Quire.Calculation.Core.ICalculatable calc, bool forceNotHideable) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::Quire.Controls.ISolveBlockCalculatable CreateCalculatableWrapper(global::Quire.Calculation.Core.ICalculatable calc, bool forceNotHideable)
+    {
+        if (_solveBlockCalculatableMap.ContainsKey(calc))
+        {
+            throw new global::System.ArgumentException("Logic Error: Attempting to add a calculatable wrapper which already exists.", "calc");
+        }
+
+        global::Quire.Controls.ISolveBlockCalculatable solveBlockCalculatable;
+        bool isHidden = calc is global::Quire.Calculation.Core.ICalculationHideableChild hideableChild && hideableChild.HideFromCalculationContext;
+        if (calc is global::Quire.Controls.EquationControl equationControl)
+        {
+            equationControl.IsWithinSolveBlock = true;
+        }
+
+        if (isHidden || global::Quire.Controls.SolveBlockCalculatable.GetEquationTypeOfCalc(calc) != global::Quire.Controls.SolveBlockEquationTypes.Solver || Solver != null)
+        {
+            global::Quire.Calculation.Core.ICalculatableAggregate calculatableAggregate = calc as global::Quire.Calculation.Core.ICalculatableAggregate;
+            if (!forceNotHideable && calc is global::Quire.Calculation.Core.ICalculationHideableChild)
+            {
+                if (calculatableAggregate != null)
+                {
+                    solveBlockCalculatable = new global::Quire.Controls.HideableSolveBlockCalculatableAggregate(calculatableAggregate);
+                }
+                else
+                {
+                    solveBlockCalculatable = new global::Quire.Controls.HideableSolveBlockCalculatable(calc);
+                }
+            }
+            else if (calculatableAggregate != null)
+            {
+                solveBlockCalculatable = new global::Quire.Controls.SolveBlockCalculatableAggregate(calculatableAggregate);
+            }
+            else
+            {
+                solveBlockCalculatable = new global::Quire.Controls.SolveBlockCalculatable(calc);
+            }
+
+            _solveBlockCalculatableMap[calc] = solveBlockCalculatable;
+        }
+        else
+        {
+            if (!forceNotHideable && calc is global::Quire.Calculation.Core.ICalculationHideableChild)
+            {
+                solveBlockCalculatable = new global::Quire.Controls.HideableSolverAggregate(calc);
+            }
+            else
+            {
+                solveBlockCalculatable = new global::Quire.Controls.SolverAggregate(calc);
+            }
+
+            _solveBlockCalculatableMap[calc] = solveBlockCalculatable;
+            solveBlockCalculatable.RequestEvaluation += HandleSolverRequestEvaluation;
+            Solver = (global::Quire.Controls.ISolverAggregate)solveBlockCalculatable;
+            CalculatableChildrenAboveSolver.Each(child =>
+            {
+                global::Quire.Calculation.Core.ICalculatable calculatable = child;
+                global::Quire.Controls.ISolveBlockCalculatable solveBlockCalculatable2 = child as global::Quire.Controls.ISolveBlockCalculatable;
+                global::Quire.Controls.SolveBlockEquationTypes eqType;
+                if (solveBlockCalculatable2 == null)
+                {
+                    eqType = global::Quire.Controls.SolveBlockCalculatable.GetEquationTypeOfCalc(calculatable);
+                }
+                else
+                {
+                    eqType = solveBlockCalculatable2.EquationType;
+                    calculatable = solveBlockCalculatable2.WrappedCalculatable;
+                }
+
+                if (IsSolverAggregateChildType(eqType))
+                {
+                    Solver.AddChild(calculatable);
+                }
+            });
+        }
+
+        solveBlockCalculatable.PropertyChanged += HandleChildWrapperPropertyChanged;
+        return solveBlockCalculatable;
+    }
 
     private void RemoveCalculatableWrapper(global::Quire.Calculation.Core.ICalculatable calculatable)
     {
