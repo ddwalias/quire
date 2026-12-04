@@ -116,17 +116,17 @@ public partial class MathNodeToRlTransformer
         Default = new MathNodeToRlTransformer();
     }
 
-    protected string LabelForNoLabel
-    {
-        get
-        {
-            if (ac.Count > 0)
-            {
-                return ac.Peek();
-            }
+    protected string LabelForNoLabel => a();
 
-            return string.Empty;
+    // Mathcad's LabelForNoLabel getter is the method a.
+    protected string a()
+    {
+        if (ac.Count > 0)
+        {
+            return ac.Peek();
         }
+
+        return string.Empty;
     }
 
     private static string d(string text)
@@ -367,9 +367,8 @@ public partial class MathNodeToRlTransformer
         return result;
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's LabelForNoLabel getter is named a, which a C# property accessor cannot express")]
-    public string GetLabelRLSuffix(MathNode node) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public string GetLabelRLSuffix(MathNode node) => GetLabelRLSuffix(node, a());
 
     private string c(MathNode node, string body)
     {

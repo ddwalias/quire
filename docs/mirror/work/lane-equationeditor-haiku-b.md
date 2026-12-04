@@ -17,7 +17,24 @@ Landed (Release IL exact, gate PASS, 3390 checked):
   holds those members (`b()`, `a()`, `a(bool)`), with the field renamed `a_` (`MirrorName("a")`). `Default` and
   `AutoLabelIds` still exist and forward to them. The `MathNodeSettings` stub was deleted from the `.g.cs`.
 
+## Batch 2 (gate PASS on rebased main, 3401 checked)
+
+- `a4` (linear-tree helpers): `e(ref node)` (`node = null`), `c(ref node)` (`node = node.Next`), and
+  `a(ref node)` (`DebugTools.FailAssertion(...)`, then `node = null`). Stubs removed from `Generated/`.
+- `MathNodeToRlTransformer`: `LabelForNoLabel` now forwards to the protected method `a()` (Mathcad's getter name),
+  which has the original `Count > 0 ? Peek() : Empty` shape; instance `GetLabelRLSuffix(MathNode)` calls
+  `GetLabelRLSuffix(node, a())`.
+- `VisualOperatorDescriptorTable`: constructor, `InitializeComponent` (the `/Quire.EquationEditor;component/...xaml` URI
+  is normalized by MethodAudit, so it matches) and `Connect` (sets the `_contentLoaded` flag, as the original does).
+  Caveat: Quire ships no `visualoperatordescriptortable.xaml`, so constructing the type fails at runtime; the stub failed
+  the same way, and nothing in Quire constructs `EquationEditor.VisualOperatorDescriptorTable`.
+
 ## Re-verified parks (this run)
+
+- `XmlNodeToMathNodeTransform.g(string)`: the park said Roslyn emits `call` on a `new Regex(...)` receiver. Wrong.
+  A named local (`var regex = new Regex(...); return regex.Match(text).Success;`) is emitted as `newobj; callvirt Match`
+  with the temp removed, which is Mathcad's shape. Scratch-verified; to be implemented.
+
 
 - `EquationPresenter.a(ScopeStateChangeEventArgs)` and `b()`: they call `c::c(...)` on the global interface `c`. CS0542
   forbids a member named `c` in interface `c`, and MirrorName is field-only, so the method cannot be declared. Real blocker.
@@ -29,6 +46,8 @@ Landed (Release IL exact, gate PASS, 3390 checked):
 
 ## Call/callvirt finding (verified with a scratch Release build)
 
+- A method called on a `new` expression directly (`new Owner().a()`, `new Regex(..).Match(..)`) is emitted as `call`.
+  Assigning the new object to a local used once (`var o = new Owner(); o.a()`) is emitted as `callvirt`, and the local is removed.
 - Roslyn emits `callvirt` for an instance call on any reference receiver that is not `this`, including a private
   non-virtual method on a field or a `new` object.
 - A lambda that captures `this` emits `call` through the captured `<>4__this` field, but only inside a compiler

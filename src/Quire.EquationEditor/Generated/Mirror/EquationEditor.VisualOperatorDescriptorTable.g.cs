@@ -11,13 +11,4 @@ namespace Quire.EquationEditor;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.VisualOperatorDescriptorTable, Ptc.EquationEditor")]
 public partial class VisualOperatorDescriptorTable : global::System.Windows.ResourceDictionary, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("a")]
-    private bool a_;
-    [global::Quire.Mirror.MirrorStub]
-    public VisualOperatorDescriptorTable() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int A_0, object A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
