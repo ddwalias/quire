@@ -407,8 +407,9 @@ public partial class AdvWindow
         UpdateRegion(redraw, width, height);
     }
 
+    [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad body is 4 instructions longer in the rounded-region block; cause not found")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's rounded-region block is four instructions longer (first branch difference at #68, beq 283 vs 279); the corner-radius comparison forms tried do not reproduce the extra loads")]
     private void UpdateRegion(bool redraw, int width, int height) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private nint WindowMessageHandler(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)

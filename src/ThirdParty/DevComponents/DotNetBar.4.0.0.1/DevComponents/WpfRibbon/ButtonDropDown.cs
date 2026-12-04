@@ -1424,7 +1424,9 @@ public partial class ButtonDropDown
         timer.Start();
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad omits the DependencyObject cast the current compiler emits for the access-key target")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad tests the source with isinst UIElement before any DependencyObject conversion; the castclass DependencyObject at #5 differs and the as-cast and loop forms tried keep it")]
     private static void OnAccessKeyPressed(object sender, AccessKeyPressedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override void OnAccessKey(AccessKeyEventArgs e)
@@ -1564,7 +1566,9 @@ public partial class ButtonDropDown
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad builds the Rect with a different constructor sequence than Roslyn emits")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad has one more instruction in the Rect and ternary block (br 79 vs 78 at #7); the expression-statement Rect form and the ternary forms tried do not produce it")]
     protected virtual eButtonRenderingState GetBorderRenderState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void UpdateBorderRenderState()
@@ -1702,10 +1706,14 @@ public partial class ButtonDropDown
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad calls InlineUIContainer.Child through callvirt and a different local order than Roslyn emits")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad calls InlineUIContainer.set_Child through callvirt on a new object where Roslyn emits call (first difference at #15); no source form reproduces it")]
     private void UpdateInlineExpandParent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad's local slots and null initialization of the TextBlock/PropertyInfo locals are not reproducible from C# source")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad has one more instruction before the PropertyInfo test (brtrue 71 vs 70 at #13); the pattern-local and single-exit forms tried do not add it")]
     private void SetInlineExpandVisibility(Visibility v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void UpdateExpandVisibility()
@@ -1781,7 +1789,9 @@ public partial class ButtonDropDown
         UpdateBorderRenderState();
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad's pattern-test and branch layout of the key-tip parent chain is not reproducible from C# source")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad calls ShowKeyTipsForContext on the Ribbon receiver through callvirt after reading RibbonTab.ParentRibbon (call differs at #15); the null-conditional and guard forms tried differ")]
     private void UpdateKeyTipsState() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual UIElement GetElementForAdorning()
@@ -1895,7 +1905,9 @@ public partial class ButtonDropDown
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad's pattern-test and branch layout is not reproducible from C# source")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad loads e.OriginalSource (ldarg.1) before it casts sender (castclass at #0 vs ldarg.1 at #1); the sender-first form tried still differs at #1, and the source-first form differs at #0")]
     private static void OnParentControlIsSelectedChanged(object sender, RoutedPropertyChangedEventArgs<bool> e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static void OnIsSelectedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -1933,7 +1945,9 @@ public partial class ButtonDropDown
         Loaded += OpenOnLoad;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad's closure display ordinal (b__236_0) cannot be reproduced without the unfinished members' ordering")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Its lambda is named <OpenOnLoad>b__330_0 where Mathcad has b__236_0, so the closure ordinal depends on lambdas in other ButtonDropDown members that are not yet in Mathcad order")]
     private void OpenOnLoad(object sender, RoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void OnIsCheckedChanged(DependencyPropertyChangedEventArgs e)
@@ -2063,7 +2077,9 @@ public partial class ButtonDropDown
         return null;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad's switch lowering (compare chain with long branches) is not reproducible from C# source")]
+    [MirrorVerified("Release IL")]
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("The original converts a bool-valued modifier test to FocusNavigationDirection through an int-width form that the C# source does not express directly; the bit-mask and enum-cast forms tried do not compile to the same shape")]
     protected override void OnKeyDown(KeyEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual void ClearChildMouseHighlight(IEnumerable col)

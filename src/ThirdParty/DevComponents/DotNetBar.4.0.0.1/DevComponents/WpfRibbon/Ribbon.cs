@@ -1487,8 +1487,9 @@ public partial class Ribbon
         return stringBuilder.ToString();
     }
 
+    [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad has one fewer local slot before the out-var parentTab; cause not found")]
+    [global::Quire.Mirror.MirrorBlocked("Only difference is the out var parentTab slot: Mathcad has one fewer local before it (ldloca 9 vs 10 at #74); the rest of the method matches")]
     private void SetQatLayoutDescription(string layoutDesc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private FrameworkElement FindControlByName(string name)
