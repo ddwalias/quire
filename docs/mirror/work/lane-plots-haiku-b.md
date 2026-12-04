@@ -51,3 +51,11 @@
 - Exact: `PlotTools.fill_center_pts`; `PlotTools.adaptiveParametricSmoothing` (3 overloads); `Plot.eval_xy_plot`; `Plot2D.parametric_plot`.
 - Shapes kept for Release IL: delta parameters copied to locals (as in `adaptiveSmoothing`); tail locals declared before the loop; `eval_xy_plot` copies the `uint` tag into a local first; `parametric_plot` splits `Dim d = (a.m_dim = b.m_dim)` into a read and a store.
 - Release IL: PASS for EfiplotImpl: 295 checked. Report: `.mirror-cache/release-il-0ecd54c8fc5b/release-il.json`.
+
+## Batch 5 — EfiplotImpl (Plot2D.massageData, RangeTrace enumerators)
+
+- Exact: `Plot2D.massageData`; `RangeTrace.PointEnumerator`; `RangeTrace.ArgumentEnumerator` (moved after `MultiRangeEnumerator` so its member ordinal matches Mathcad).
+- `massageData` shapes kept for Release IL: `flags` and `inserted` are declared before the loops; the output `MatVal`s are inside `if (inserted > 0)`; the two early returns are separate `if`s.
+- Parked (`MirrorStub` + `MirrorBlocked`): `RangeTrace.MultiRangeEnumerator` and `Plot2D.MultiRangeEnumerator`. Mathcad resumes inside its bottom-tested loop and jumps back to the outer loop head. The C# forms I tried emit a different state dispatch (`switch` targets and branch count). Plot2D's state-machine ordinal is also `d__34` against Mathcad's `d__24`, because unfinished generated stubs declared before it count toward the ordinal.
+- Left as generated stubs (no body verified): `QuickTrace.PointEnumerator` (MoveNext hoisted-local/constant order differs) and `VectorTrace.PointEnumerator` (MoveNext field access order differs at #25). `QuickTrace.AddPoint`: Mathcad keeps the `bool result` on the evaluation stack through every branch and returns it with `ret`; C# cannot emit that.
+- Release IL: PASS for EfiplotImpl: 303 checked. Report: `.mirror-cache/release-il-c64549472fc0/release-il.json`.

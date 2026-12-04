@@ -66,6 +66,10 @@ internal partial class RangeTrace
         return array;
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: the state machine resumes inside its bottom-tested loop and jumps back to the outer loop head; C# iterator lowering emits a different state dispatch, and its ordinal depends on unfinished members.")]
+    private IEnumerator<object[]> MultiRangeEnumerator(IEnumerator<double>[] arguments) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private IEnumerator<object[]> ArgumentEnumerator(object[] ranges)
     {
         System.Diagnostics.Trace.Assert(ranges != null, "ranges != null");
@@ -79,5 +83,16 @@ internal partial class RangeTrace
         }
         Size = num;
         return MultiRangeEnumerator(array);
+    }
+
+    private IEnumerator<Pair<object>> PointEnumerator(object[] ranges)
+    {
+        IEnumerator<object[]> arguments = ArgumentEnumerator(ranges);
+        while (arguments.MoveNext())
+        {
+            object xValue = Util.Evaluate(lambdaX, arguments.Current);
+            object yValue = Util.Evaluate(lambdaY, arguments.Current);
+            yield return new Pair<object>(xValue, yValue);
+        }
     }
 }

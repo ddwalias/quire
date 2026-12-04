@@ -612,4 +612,157 @@ public partial class Plot2D
         result.set_1(6, 1.0, yDim);
         return result;
     }
+
+    public void massageData(uint error_handle, ref MatVal ys, ref MatVal xs, object Fd)
+    {
+        Function f = Fd as Function;
+        double firstX = xs.get_real_mixed_handle(0, error_handle);
+        double lastX = xs.get_real_mixed_handle(xs.Rows - 1, error_handle);
+        double step = Math.PI / 7.0;
+        int nanCount = 0;
+        int probeCount = 5;
+        // Mathcad allocates these method-level locals before the loop counters; the Release IL keeps that slot order.
+        int[] flags;
+        int inserted;
+        for (int i = 1; i <= probeCount; i++)
+        {
+            NumVal leftProbe = ev(f, new NumVal(firstX - (double)i * step)) as NumVal;
+            if (leftProbe == NumVal.mcNaN)
+            {
+                nanCount++;
+            }
+            NumVal rightProbe = ev(f, new NumVal(lastX + (double)i * step)) as NumVal;
+            if (rightProbe == NumVal.mcNaN)
+            {
+                nanCount++;
+            }
+        }
+        if (nanCount == 2 * probeCount)
+        {
+            return;
+        }
+        if (!(ys.get_1(0) is NumVal))
+        {
+            return;
+        }
+        flags = new int[ys.Rows];
+        for (int j = 0; j < ys.Rows; j++)
+        {
+            flags[j] = 0;
+        }
+        inserted = 0;
+        for (int k = 2; k < ys.Rows - 3; k++)
+        {
+            double yA = ys.get_real_mixed(k - 1);
+            double yB = ys.get_real_mixed(k);
+            double yC = ys.get_real_mixed(k + 1);
+            double stepBC = yC - yB;
+            double stepAB = yB - yA;
+            if (!(yC * yB < 0.0) || !(stepBC * stepAB < 0.0))
+            {
+                continue;
+            }
+            double yD = ys.get_real_mixed(k - 2);
+            double stepDA = yA - yD;
+            if (!(stepDA * stepAB > 0.0))
+            {
+                continue;
+            }
+            double yE = ys.get_real_mixed(k + 2);
+            double stepCE = yE - yC;
+            double stepEF = ys.get_real_mixed(k + 3) - yE;
+            if (!(stepCE * stepEF > 0.0) || !(stepCE * stepDA > 0.0))
+            {
+                continue;
+            }
+            double xB = xs.get_real_mixed(k);
+            double xC = xs.get_real_mixed(k + 1);
+            step = (xC - xB) / 10000.0;
+            double previous = yC;
+            bool monotone = true;
+            nanCount = 0;
+            for (int l = 1; l <= probeCount; l++)
+            {
+                double probeX = xC - (double)l * step;
+                NumVal probe = ev(f, new NumVal(probeX)) as NumVal;
+                if (probe == NumVal.mcNaN)
+                {
+                    nanCount++;
+                    continue;
+                }
+                double probeY = probe.asReal();
+                if (stepCE < 0.0)
+                {
+                    if (probeY < previous)
+                    {
+                        monotone = false;
+                        break;
+                    }
+                }
+                else if (probeY > previous)
+                {
+                    monotone = false;
+                    break;
+                }
+                previous = probeY;
+            }
+            if (!monotone || nanCount == probeCount)
+            {
+                continue;
+            }
+            previous = yB;
+            nanCount = 0;
+            for (int m = 1; m < 5; m++)
+            {
+                double probeX2 = xB + (double)m * step;
+                NumVal probe2 = ev(f, new NumVal(probeX2)) as NumVal;
+                if (probe2 == NumVal.mcNaN)
+                {
+                    nanCount++;
+                    continue;
+                }
+                double probeY2 = probe2.asReal();
+                if (stepAB < 0.0)
+                {
+                    if (probeY2 > previous)
+                    {
+                        monotone = false;
+                        break;
+                    }
+                }
+                else if (probeY2 < previous)
+                {
+                    monotone = false;
+                    break;
+                }
+                previous = probeY2;
+            }
+            if (monotone && nanCount != probeCount)
+            {
+                inserted++;
+                flags[k++] = 1;
+            }
+        }
+        if (inserted > 0)
+        {
+            MatVal ysOut = MatVal.reserve(ys.Rows + inserted);
+            MatVal xsOut = MatVal.reserve(ys.Rows + inserted);
+            for (int n = 0; n < ys.Rows; n++)
+            {
+                ysOut.PushRaw(ys.get_1(n));
+                xsOut.PushRaw(xs.get_1(n));
+                if (flags[n] == 1)
+                {
+                    ysOut.PushRaw1(NumVal.mcNaN);
+                    xsOut.PushRaw1(NumVal.mcNaN);
+                }
+            }
+            xs = xsOut;
+            ys = ysOut;
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: the state machine resumes inside its bottom-tested loop and jumps back to the outer loop head; C# iterator lowering emits a different state dispatch, and its ordinal depends on unfinished members.")]
+    private IEnumerator<object[]> MultiRangeEnumerator(IEnumerator<double>[] arguments) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

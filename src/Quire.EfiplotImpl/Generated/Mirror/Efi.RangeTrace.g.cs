@@ -11,10 +11,6 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.RangeTrace, efiplot_")]
 internal partial class RangeTrace : global::Quire.Efi.Trace
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerator<object[]> MultiRangeEnumerator(global::System.Collections.Generic.IEnumerator<double>[] arguments) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerator<global::Quire.Efi.Pair<object>> PointEnumerator(object[] ranges) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Efi.RangeTrace+RangeEnumerator, efiplot_")]
     private partial class RangeEnumerator : global::System.Collections.Generic.IEnumerator<double>, global::System.Collections.IEnumerator, global::System.IDisposable
