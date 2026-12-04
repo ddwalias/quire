@@ -612,9 +612,18 @@ partial class WorksheetModel
         }
         return ItemManager.GetItemWorksheetLocation(item as global::Quire.Controls.Core.IWorksheetPageBreak);
     }
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("The switch expression and positive nested-if forms both differ at entry 9 (ldc.i4.1 versus Mathcad brfalse.s); no matching branch layout found.")]
-    public global::Quire.Controls.Core.IWhiteboardItem FirstItemInDirection(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, global::Quire.Direction direction, global::System.Windows.Point startPoint) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public IWhiteboardItem FirstItemInDirection(IEnumerable<IWhiteboardItem> items, Direction direction, Point startPoint)
+    {
+        switch (direction)
+        {
+            case Direction.Right:
+                return items.FirstOrDefault(item => _itemPositionComparer.Compare(startPoint, GetItemWorksheetLocation(item)) < 0);
+            case Direction.Left:
+                return items.LastOrDefault(item => _itemPositionComparer.Compare(startPoint, GetItemWorksheetLocation(item)) >= 0);
+            default:
+                throw new NotImplementedException("Currently only finding items to the left & right.");
+        }
+    }
     public void Dispose()
     {
         DisposeCalculationContext();
