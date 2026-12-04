@@ -193,12 +193,12 @@ public partial class QatPanel
     protected override Size ArrangeOverride(Size finalSize)
     {
         int num = m_Children.Count - 1;
-        double num2 = 0.0;
+        double left = 0.0;
         for (int i = 0; i <= num; i++)
         {
             UIElement uIElement = m_Children[i];
-            uIElement.Arrange(new Rect(num2, 0.0, uIElement.DesiredSize.Width, Math.Max(uIElement.DesiredSize.Height, finalSize.Height)));
-            num2 += Math.Round(uIElement.DesiredSize.Width);
+            uIElement.Arrange(new Rect(left, 0.0, uIElement.DesiredSize.Width, Math.Max(uIElement.DesiredSize.Height, finalSize.Height)));
+            left += Math.Round(uIElement.DesiredSize.Width);
         }
         return finalSize;
     }
