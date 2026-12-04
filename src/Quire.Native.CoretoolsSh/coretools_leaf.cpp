@@ -18,6 +18,15 @@ extern "C" int is_bit_flag_on(int flags, int mask) {
     return (flags & mask) > 0;
 }
 
+class type_info_obj {
+public:
+    int operator!=(const type_info_obj& other) const;
+};
+
+int type_info_obj::operator!=(const type_info_obj& other) const {
+    return &other != this;
+}
+
 extern "C" void CudaDynamicCheckerReleaseProps(void* value) {
     ::operator delete[](*static_cast<void**>(value));
 }

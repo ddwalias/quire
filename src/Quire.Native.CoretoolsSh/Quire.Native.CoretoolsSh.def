@@ -4,6 +4,7 @@ EXPORTS
     ??4ProLogEventType@@QEAAAEAU0@$$QEAU0@@Z @35
     ??4ProLogEventType@@QEAAAEAU0@AEBU0@@Z @34
     ??4Subject@@QEAAAEAV0@AEBV0@@Z @38
+    ??9type_info_obj@@QEBAHAEBV0@@Z @46
     ?POleBitmapGetHBitmap@@YAPEAUHBITMAP__@@PEAUPOleBitmapHND_st@@@Z @98
     ?GetNewId@ProLogEventType@@AEAAHXZ @69
     ?GetNumRows@CsvReader@@QEBAIXZ @71
