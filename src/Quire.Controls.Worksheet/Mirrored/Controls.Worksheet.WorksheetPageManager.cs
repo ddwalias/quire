@@ -681,7 +681,6 @@ internal partial class WorksheetPageManager
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad's compiler emits the foreach break as a conditional branch into the try's leave; this Roslyn threads it to a leave and inverts the branch")]
     private double GetSplitVerticalAdjustment(IEnumerable<IWhiteboardItem> itemParts, Rect itemBounds, Size itemRenderSize, double itemVerticalOffsetLim)
     {
         double adjustment = 0.0;
@@ -694,11 +693,14 @@ internal partial class WorksheetPageManager
                 double top = ItemManager.GetItemLocation(itemPart).Y;
                 double pageBottom = PageLayout.PageBodyHeight - top - heightDelta;
                 double clipBottom = itemClipGeometry.Bounds.Bottom - heightDelta;
-                if (!(clipBottom <= itemVerticalOffsetLim))
+                if (clipBottom <= itemVerticalOffsetLim)
+                {
+                    adjustment += pageBottom - clipBottom;
+                }
+                else
                 {
                     break;
                 }
-                adjustment += pageBottom - clipBottom;
             }
         }
         return adjustment;
