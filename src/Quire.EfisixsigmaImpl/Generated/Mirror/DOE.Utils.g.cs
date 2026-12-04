@@ -11,8 +11,6 @@ namespace Quire.DOE;
 [global::Quire.Mirror.MirrorOf("DOE.Utils, efisixsigma_")]
 public partial class Utils
 {
-    [global::Quire.Mirror.MirrorStub]
-    public Utils() { }
 
     [global::Quire.Mirror.MirrorOf("DOE.Utils+Gens_level2, efisixsigma_")]
     public partial class Gens_level2
