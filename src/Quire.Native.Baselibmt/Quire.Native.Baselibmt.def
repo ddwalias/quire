@@ -1061,3 +1061,5 @@ EXPORTS
     wmemmove=??$btkMemMove@_W@@YAPEA_WPEA_WPEB_W_K@Z @7642
     ??1thrMutexNative@@QEAA@XZ=baselibmt_thr_mutex_dtor @1772
     ?File_GetSize@@YA_J_K@Z=baselibmt_file_get_size @3675
+    ??3thrStartupInfo@@SAXPEAX@Z=baselibmt_thr_startup_delete @1801
+    ?_mbschr@@YAPEAEQEAEI@Z=baselibmt_mbschr @6336

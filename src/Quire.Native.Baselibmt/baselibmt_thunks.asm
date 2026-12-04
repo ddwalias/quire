@@ -2,6 +2,8 @@ EXTERN __imp_btkAoCasPtr:QWORD
 EXTERN __imp_btkAoSwapPtr:QWORD
 EXTERN __imp_DeleteCriticalSection:QWORD
 EXTERN __imp__filelengthi64:QWORD
+EXTERN __imp_free:QWORD
+EXTERN __imp__mbschr:QWORD
 
 .code
 
@@ -34,5 +36,17 @@ baselibmt_file_get_size PROC
     DB 48h
     jmp QWORD PTR [__imp__filelengthi64]
 baselibmt_file_get_size ENDP
+
+PUBLIC baselibmt_thr_startup_delete
+baselibmt_thr_startup_delete PROC
+    DB 48h
+    jmp QWORD PTR [__imp_free]
+baselibmt_thr_startup_delete ENDP
+
+PUBLIC baselibmt_mbschr
+baselibmt_mbschr PROC
+    DB 48h
+    jmp QWORD PTR [__imp__mbschr]
+baselibmt_mbschr ENDP
 
 END
