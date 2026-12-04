@@ -47,6 +47,36 @@ void zero_translation_matrix4(double* value) {
     value[13] = 0.0;
     value[14] = 0.0;
 }
+int proRefColorGetDescription(const void* color, void** value) {
+    *value = *reinterpret_cast<void* const*>(static_cast<const char*>(color) + 0xb0);
+    return 0;
+}
+int proRefColorGetKeywords(const void* color, void** value) {
+    *value = *reinterpret_cast<void* const*>(static_cast<const char*>(color) + 0xb8);
+    return 0;
+}
+int proRefColorGetLabel(const void* color, void** value) {
+    *value = *reinterpret_cast<void* const*>(static_cast<const char*>(color) + 0xa8);
+    return 0;
+}
+int proRefColorGetName(const void* color, void** value) {
+    *value = *reinterpret_cast<void* const*>(static_cast<const char*>(color) + 0x90);
+    return 0;
+}
+int proRefColorGetSurfpropptr(const void* color, void** value) {
+    *value = *reinterpret_cast<void* const*>(static_cast<const char*>(color) + 0xa0);
+    return 0;
+}
+int proRefColorGetTransmission(const void* color, void** value) {
+    *value = *reinterpret_cast<void* const*>(static_cast<const char*>(color) + 0x38);
+    return 0;
+}
+int proRefColorSetRGB(double* color, double red, double green, double blue) {
+    color[0] = red;
+    color[1] = green;
+    color[2] = blue;
+    return 0;
+}
 void* AVLGetNodeData(const void* node) {
     if (node) return *(void* const*)((const char*)node + 0x18);
     return nullptr;

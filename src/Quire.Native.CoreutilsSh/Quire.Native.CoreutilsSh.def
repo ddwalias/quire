@@ -332,6 +332,13 @@ EXPORTS
     get_polynomial_degree @1147
     get_save_ver @1182
     get_surf_color_ind @1203
+    proRefColorGetDescription @1731
+    proRefColorGetKeywords @1733
+    proRefColorGetLabel @1734
+    proRefColorGetName @1735
+    proRefColorGetSurfpropptr @1737
+    proRefColorGetTransmission @1739
+    proRefColorSetRGB @1749
     get_intmtx_val @1085
     so_candidate_len_sqr @2383
     zero_translation @2827
