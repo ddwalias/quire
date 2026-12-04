@@ -464,7 +464,7 @@ public partial class WorksheetItemManager
         AttachedProperties.ClearShouldAssertOnLocation(FrameworkElementFacade.GetFrameworkElement(item));
     }
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Iterator and state-machine names align, but Release MoveNext field and type-operation order differs after positive container-first and fallback-local shapes; latest differences at entries 2, 15, and 19.")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad copies the dequeued object into a separate local before the container type test, which shifts MoveNext field and type-operation order; positive container-first, fallback-local and direct-object shapes all differ.")]
     public IEnumerable<IWhiteboardItem> SmartDescendantsSatisfyingCondition(IWhiteboardItem startItem, Predicate<IWhiteboardItem> condition) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public void HookupAreaBorderChanged(IWhiteboardItem item)
     {
