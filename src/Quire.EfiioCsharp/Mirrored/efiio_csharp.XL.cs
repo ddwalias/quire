@@ -573,7 +573,8 @@ public partial class XL
                 rowNodeNumber = rowNumber(rowNode);
             }
         }
-    blankRowsEnd:
+        // shared exit of the row loop for the blank-row goto; the IL branches here directly
+blankRowsEnd:
         if (cellRow + 1 < rowCount)
         {
             XmlNode[,] trimmed = new XmlNode[cellRow + 1, colCount];
