@@ -2883,9 +2883,33 @@ public partial class PlotControl
     public override bool HideFromCalculationContext
     {
         get => CalcIsDisabled;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("The original early equality check and the nested-bool plus stored-bool shapes still compile to a direct branch (35 and 36 entries; Mathcad materializes ceq, ldc.i4.0, ceq before brfalse, 38 entries). Body and closure work was restored to a stub.")]
-        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        set
+        {
+            CompoundCommand cmd;
+            bool changed = CalcIsDisabled != value;
+            if (changed)
+            {
+                cmd = new CompoundCommand();
+                DelegateFunction0<bool> doMethod = () =>
+                {
+                    CalcIsDisabled = value;
+                    using (new CommandScope(cmd))
+                    {
+                        foreach (ICalculationHideableChild internalCalculatable in InternalCalculatables)
+                        {
+                            internalCalculatable.HideFromCalculationContext = value;
+                        }
+                    }
+                    return true;
+                };
+                Delegate0 undoMethod = () =>
+                {
+                    cmd.Undo();
+                    CalcIsDisabled = !value;
+                };
+                CommandBuffer.Execute(new UndoableCommand("Change HideFromCalculationContext", doMethod, undoMethod));
+            }
+        }
     }
 
     private static global::Quire.PersistentDataObjects.plotEquation[] GetPlotEquationDataObjects(global::Quire.Controls.Plots.Presenter.IPlotAxisView axisView) {

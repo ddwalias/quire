@@ -137,15 +137,39 @@ public partial class PlotViewModelBase<TModel>
         return Model.GetHiddenAndVisibleCalculatables();
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the inequality as ceq, ldc.i4.0, ceq before brfalse; every C# form (!=, == false, early return) emits beq or bne.un. The body (CompoundCommand, CommandScope, UndoableCommand) is otherwise identical")]
     public bool HideFromCalculationContext
     {
         get
         {
             return CalcIsDisabled;
         }
-        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        set
+        {
+            CompoundCommand cmd;
+            bool changed = CalcIsDisabled != value;
+            if (changed)
+            {
+                cmd = new CompoundCommand();
+                DelegateFunction0<bool> doMethod = () =>
+                {
+                    CalcIsDisabled = value;
+                    using (new CommandScope(cmd))
+                    {
+                        foreach (ICalculationHideableChild item in CollectHiddenAndVisibleCalculatables())
+                        {
+                            item.HideFromCalculationContext = value;
+                        }
+                    }
+                    return true;
+                };
+                Delegate0 undoMethod = () =>
+                {
+                    cmd.Undo();
+                    CalcIsDisabled = !value;
+                };
+                CommandBuffer.Execute(new UndoableCommand("Change HideFromCalculationContext", doMethod, undoMethod));
+            }
+        }
     }
 
     public bool PendingActivation

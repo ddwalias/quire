@@ -82,3 +82,9 @@
 
 - Exact: `PlotViewModelBase<TModel>` static initializer (`ShowAxisExpressionsCommand = RegionCommands.ShowAxisExpressionsCommand`; the `.cctor` pairs and matches); `PlotTrace` static constructor (`_typeOfThis`, 22 dependency-property registrations and `_printerDpi`, `IsInPrintingProperty` in Mathcad order; Quire's enum names: `CalculatingStatus.Idle` is Mathcad's `NotComputing`). The existing `IsInPrintingPropertyChanged` is used. Release IL identical after namespace normalisation.
 - Note: `tools/worker-kit/ildiff.py` cannot locate a generic type's header (`Type`1<(...) TModel>`) and falls back to another type's member; use the type's own dump for generic types.
+
+## Batch 7 (task_17e47f30dbb3)
+
+- Exact: `PlotViewModelBase<TModel>.HideFromCalculationContext` setter and its two display-class closures, and `PlotControl.HideFromCalculationContext` setter and its closures (earlier park "ceq, ldc.i4.0, ceq before brfalse" re-verified and resolved). The change test is a stored bool, `bool changed = CalcIsDisabled != value;`, followed by `if (changed)`: Roslyn drops the stored bool and emits `ceq; ldc.i4.0; ceq; brfalse`, and the early return becomes the epilogue jump Mathcad uses. `CompoundCommand cmd;` stays at method scope (declared before the test, assigned inside the block) so the display class is `DisplayClass36_0` (PlotViewModelBase) and the ordinal matches.
+- Scratch experiments (not committed): `bool same = a != b; if (same) return;` and `bool keep = !same; if (keep)` both give the Mathcad `ceq; ldc.i4.0; ceq; brfalse` shape; `if (a == b) return;` and `== false` / `!= true` / `same != false` give `bne.un` or a plain `ceq; brfalse`.
+- Tool note: `tools/worker-kit/ildiff.py` and `ildiff2` cannot pick out a generic type's members, and the name-only matcher can pair same-named methods of different types; `ilcmp.py` (scratch) compares every same-named method, so the gate remains the authority.
