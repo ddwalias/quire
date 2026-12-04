@@ -15,6 +15,16 @@ EXPORTS
     ?Area@ProLogEvent@@QEAAPEAXXZ @55
     AnsysCudaGetVersion @173
     CudaDynamicCheckerReleaseProps @179
+    dummy_action @661
+    pro_set_input_devices_allowed @1996
+    register_memmory_trailfile_funcs @2108
+    set_debug_memory_leak_tracer @2317
+    vconf_register_groove_locations @2539
+    xtop_conf_init @2706
+    xtop_conf_init_late_after_wf @2707
+    xtop_conf_init_late_before_wf @2708
+    xtop_conf_start_conference @2714
+    xtop_conf_stop_conference @2715
     DesConfConfigTest @181
     ProIsBigEndian @308
     ?Area@ProLogEventType@@QEAAPEAXXZ @56
@@ -33,11 +43,16 @@ EXPORTS
     ct_is_oom_enabled @539
     ct_oom_should_release_memory @546
     getegid @903
+    getpid @906
     geteuid @904
     gethostsex @905
     pole_obj_pre_read @1856
     pro_putenv @1990
     ?_GetByIndex@btkHArrayImpl@@QEBAPEAXI@Z @124
+    ?rtl_trunc@pfaFileBuf@@EEAA_N_J@Z @167
+    is_bit_flag_on @1102
+    is_righttoleft_language @1130
+    same_pointers @2288
     pfaloc_txnhint_set_accdownload @1796
     pfaloc_txnhint_set_batchopend @1797
     pfaloc_txnhint_set_batchopstart @1798
@@ -53,6 +68,9 @@ EXPORTS
     pfaloc_txnhint_set_second @1809
     pfaloc_txnhint_set_update_pdm_state @1811
     pro_get_time_zone @1933
+    pro_is_nan @1951
+    pro_iswprint @1958
+    pros_gmtime @2042
     pro_getuid @1943
     prowt_check_browser_is_available @2044
     ptc_va_list_free @2075
@@ -63,6 +81,7 @@ EXPORTS
     vc_is_conferencing_enabled @2538
     watol @2544
     watoi @2543
+    watof @2542
     wschr @2564
     wsrchr @2571
     uncompress_buffer_size @2497

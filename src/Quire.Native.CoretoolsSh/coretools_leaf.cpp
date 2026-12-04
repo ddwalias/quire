@@ -6,6 +6,18 @@ extern "C" int AnsysCudaGetVersion() {
     return 0x2B48;
 }
 
+extern "C" int is_righttoleft_language(int language) {
+    return language == 12;
+}
+
+extern "C" int same_pointers(const void* left, const void* right) {
+    return left == right;
+}
+
+extern "C" int is_bit_flag_on(int flags, int mask) {
+    return (flags & mask) > 0;
+}
+
 extern "C" void CudaDynamicCheckerReleaseProps(void* value) {
     ::operator delete[](*static_cast<void**>(value));
 }
