@@ -3,6 +3,6 @@
 - Owner: EquationEditor worker, Orca task `task_b75d5ae7e208`.
 - Branch: `feature/codex-eqed-aw-cluster`.
 - Members: `Quire.Native.PtcEquationEditor.aw`, `ak`, and `bq` only.
-- Release IL report: `--base HEAD --project Quire.EquationEditor --type Quire.Native.PtcEquationEditor.ak` failed at 3298 checked; latest report is `.mirror-cache/release-il-af49db493413/release-il.json`. The full project audit before this lane passed 3239 checked with 0 failures.
-- Implemented `aw` and `bq` bodies in hand-written partials and removed their generated stubs. The current-main `LinearSegment.b()` implementation is used by `ak.r()`; this worktree predates that main change, so revalidate after lane merge/rebase.
-- Remaining mismatches to reverify: `aw.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)`; `ak.l()`, `ak.j()`, `ak.a(NavigatorState)`, `ak.a(MathNode, Direction)`, and `ak.d(Direction, IList<MathNode>)`. The latest report confirms the `ak` mismatches other than `r()`; `r()` is pending validation against current main's `LinearSegment.b()`.
+- Release IL report: PASS, 25,277 checked, 0 failures; latest report is `C:/Projects/Quire/.mirror-cache/gate-il-32782c4b55a8/gate.json`.
+- Implemented `aw`, `ak.r()`, and `bq` bodies in hand-written partials and removed the `aw` and `bq` generated stubs. `ak.r()` calls the mapped `LinearSegment.b()` through the `LinearSegment` type so its call target matches Mathcad.
+- Remaining mismatches, all re-verified parks: `aw.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)`; `ak.l()`, `ak.j()`, `ak.a(NavigatorState)`, `ak.a(MathNode, Direction)`, and `ak.d(Direction, IList<MathNode>)`.
