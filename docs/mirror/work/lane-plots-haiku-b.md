@@ -91,3 +91,25 @@
   - `PlotTools.EliminateCollinearPoints` (3-arg): Mathcad loads the third `ys` value before the first `Math.Atan2`. No statement-level C# form keeps that value on the stack across the call.
 - Not re-verified in this batch: `ContourUtil.MakeBLoop` (bool materialization in a 16-branch chain), `pltContour.traceInterior`, `pltGridCell.getCell` (four shapes recorded earlier), `Engine.CreateStatsVector`, `Util.IsPureReal`, `RangeTrace`/`Plot2D` `MultiRangeEnumerator`, `QuickTrace`/`VectorTrace` `PointEnumerator`, `QuickTrace.AddPoint`, `Plot2D.try_calc_mt_values`, `Plot2D.eval_range_plot`.
 - Release IL: PASS for EfiplotImpl: 327 checked. Report: `.mirror-cache/release-il-a5c0158ceb84/release-il.json`.
+
+## Batch 10 — EfiplotImpl park re-verification (no new exact members)
+
+Each park below was re-run with a different code shape against Release IL. All stay parked; the stubs or parks are unchanged except for the reason text.
+
+- `Plot2D.MultiRangeEnumerator`: outer method exact in the odometer shape with the yield inside the success branch. The state machine matches call for call, but it is `d__27` against Mathcad `d__24` (the generated nested types count toward the ordinal). Park reason updated.
+- `RangeTrace.MultiRangeEnumerator`: outer method exact in the same shape. The state machine matches call for call only with the yield inside the success branch; then the `index` local is hoisted to a field (`<index>5__2`), because Roslyn hoists locals whose scope contains a yield. Two other shapes (a bottom-tested inner loop, and goto-scoped index) either hoist the local or change the call order. Park reason updated.
+- `Plot2D.try_calc_mt_values`: the closure ordinal is 3 above Mathcad's (`b__21_0`/`b__22_0` against `b__18_0`). Stays a generated stub.
+- `Plot2D.eval_range_plot`: stays a generated stub (see batch 8).
+- `VectorTrace.PointEnumerator`: body reaches the same structure as Mathcad after the field names match (`mx`, `my`, `nCurrentPointsPerCol`), the outer loop is a bottom-tested `while` with `num` as a temp, and the `Size` loads and dead loads match. One difference remains: the yield-break guard `if ((numVal == null && mx == null) || (numVal2 == null && my == null)) yield break;` branches with the opposite polarity on `my`, and Mathcad shares the yield-break epilogue. Stays a generated stub.
+- `QuickTrace.PointEnumerator`: outer method exact; the state machine differs in two places. Mathcad names the hoisted `NumVal` field `<num>5__4`, and the repo lint forbids a local called `num`. Mathcad also stores `xLowLog = 0.0` to a local that Roslyn's Release IL omits. Stays a generated stub.
+- `QuickTrace.AddPoint`: Mathcad keeps `bool result` on the evaluation stack, reads `Points` before any store, and returns it directly; the first difference is at #6. Stays a generated forwarder.
+- `Engine.CreateStatsVector`: Mathcad loads the matrix and index before the labels value and stores/reloads the labels inside the argument list. C# evaluates the labels first. Stays parked.
+- `pltContour.traceInterior`: exit test materializes the last range comparison as a bool (`cgt`, `br.s`, `ldc.i4.1`, `brfalse.s`); the remaining body matches. Stays parked.
+- `ContourUtil.MakeBLoop`: Mathcad materializes each `Math.Abs(...) < tolerance` operand of the `!(...) ||` chain as a bool value (`clt`, `br.s`, `ldc.i4.0`, `brfalse.s`). Stays parked.
+- `ContourUtil.polyArea`: Mathcad keeps the scaled area in a local (`stloc.s 4`) before `ret`; Roslyn's Release IL drops a named single-use local. Stays parked.
+- `AxisStats.Merge`: Mathcad keeps the receiver on the evaluation stack across statements (`dup` after each store). Stays parked.
+- `PlotTools.EliminateCollinearPoints` (3-arg): Mathcad keeps the third `ys` value on the stack across the first `Math.Atan2`. Stays parked.
+- `Util.IsPureReal`: Mathcad passes a `modopt(IsConst)` ref argument to `mcabs`; C# cannot emit that modifier. Stays parked.
+- `pltGridCell.getCell`: four earlier shapes (batch 9 and earlier) recorded; not revisited here.
+
+Engine.FixOutliers from batch 9 is the only new exact member on this branch.

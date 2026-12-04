@@ -903,6 +903,6 @@ public partial class Plot2D
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: the state machine resumes inside its bottom-tested loop and jumps back to the outer loop head; C# iterator lowering emits a different state dispatch, and its ordinal depends on unfinished members.")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: MoveNext matches Mathcad call for call with a while(true) inner loop and the yield inside the success branch, but the state machine is d__27 against Mathcad d__24: the three generated nested types declared before the hand-written members shift the iterator ordinal by 3.")]
     private IEnumerator<object[]> MultiRangeEnumerator(IEnumerator<double>[] arguments) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
