@@ -11,10 +11,4 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.Plot3D, efiplot_")]
 public partial class Plot3D
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Mcd.MatVal explicitSurface() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private bool try_calc_mt_explicitSurface_range(ref global::Quire.Mcd.MatVal X, ref global::Quire.Mcd.MatVal Y, ref global::Quire.Mcd.MatVal Z) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void explicitSurfaceRangized_loop_function(ref global::Quire.Mcd.MatVal X, ref global::Quire.Mcd.MatVal Y, ref global::Quire.Mcd.MatVal Z, ref object[] param, int mv_start, int mv_end, int mu_start, int mu_end, int cnt, ref global::Quire.Mcd.Dim fd, global::System.Threading.CancellationToken token) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

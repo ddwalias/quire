@@ -66,3 +66,9 @@
 - Shapes kept for Release IL: `AddBGpoint` calls `BGpoint` through a local receiver (`callvirt`), tests the edge with an if chain, and declares the branch locals in a nested block; `setup` nests its checks instead of returning early and reads the registry literals through `const` fields (they count toward Mathcad's member ordinal, as does the thread-name constant); `calculateOverhead` wraps its body in `if (assistant != null)` and its lambda loop is a bottom-tested `while`; `verifyExpression` puts the rest of the method in an `else` after the early-return block; `testSimpleFunction` fills its argument array by element assignment.
 - Parked (`MirrorStub` + `MirrorBlocked`): `pltContour.traceInterior`. Mathcad materializes the last range comparison of the exit test as a bool (`cgt`, `br.s`, `brfalse.s`); C# condition lowering emits a direct branch.
 - Release IL: PASS for EfiplotImpl: 313 checked. Report: `.mirror-cache/release-il-1216c11cf033/release-il.json`.
+
+## Batch 7 — EfiplotImpl (Plot3D explicit surface)
+
+- Exact: `Plot3D.explicitSurfaceRangized_loop_function` (nested `for` loops with cancellation in the loop conditions); `Plot3D.explicitSurface` (grid counts declared before the doubles, NaN default branch first); `Plot3D.try_calc_mt_explicitSurface_range`.
+- `try_calc_mt_explicitSurface_range` was exact only after the Plot3D hand-written members were reordered to Mathcad's member order (lambda `b__28_0`); the earlier order gave `b__37_0`.
+- Release IL: PASS for EfiplotImpl: 317 checked. Report: `.mirror-cache/release-il-4aaf52d60f07/release-il.json`.
