@@ -5,6 +5,9 @@ extern volatile int coreutils_data_444fb4;
 extern int coreutils_data_27b9c4;
 extern int coreutils_data_43d450;
 extern int coreutils_data_43d4b0;
+extern const wchar_t coreutils_data_248978[12];
+void* coreutils_data_276d30 = const_cast<wchar_t*>(coreutils_data_248978);
+extern const wchar_t coreutils_data_248978[12] = L"mapkeys.pro";
 volatile int coreutils_data_43a908 = 0;
 volatile int coreutils_data_43a6ec = 0;
 volatile int coreutils_data_2f342c = -1;
@@ -96,6 +99,9 @@ int get_update_assembly_graphics(void) {
 }
 int get_enable_occlusion_culling(void) {
     return coreutils_data_43d4b0 != 0;
+}
+void mapkey_config_file_get(void** value) {
+    if (value) *value = coreutils_data_276d30;
 }
 void* geom_sret_get_info_handle(const void* value) {
     return *reinterpret_cast<void* const*>(*reinterpret_cast<void* const*>(static_cast<const char*>(value) + 8));

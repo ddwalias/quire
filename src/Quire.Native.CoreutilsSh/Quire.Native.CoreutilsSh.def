@@ -346,6 +346,7 @@ EXPORTS
     is_true_color @1419
     get_update_assembly_graphics @1230
     get_enable_occlusion_culling @1025
+    mapkey_config_file_get @1493
     get_intmtx_val @1085
     so_candidate_len_sqr @2383
     zero_translation @2827

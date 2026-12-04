@@ -3752,6 +3752,14 @@
       "coreutils_data_243698": {
         "rva": "0x243698",
         "size": 4
+      },
+      "coreutils_data_248978": {
+        "rva": "0x248978",
+        "size": 24
+      },
+      "coreutils_data_276d30": {
+        "rva": "0x276d30",
+        "size": 8
       }
     }
   },

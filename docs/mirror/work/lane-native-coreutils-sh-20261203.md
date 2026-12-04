@@ -21,5 +21,6 @@
 - Batch 17: implemented `denom_decimal_places` with a shift-count loop and `is_true_color` with a positivity check and bit-29 test.
 - Batch 18: implemented `get_update_assembly_graphics` as a conditional read of two mapped globals; consistent non-volatile declarations reproduce the original memory compare and conditional move while existing setters remain exact.
 - Batch 19: implemented `get_enable_occlusion_culling` with a consistent non-volatile backing global to reproduce the original zero-register memory compare and `setne`.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 664 checked, no failures.
-- Remaining: 2,596 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Batch 20: implemented `mapkey_config_file_get` with the original pointer slot and `mapkeys.pro` UTF-16 string target recorded as sized internal data.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 667 checked, no failures.
+- Remaining: 2,595 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
