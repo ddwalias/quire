@@ -37,6 +37,10 @@
 
 - PlotControl `DeserializeLabeledIdFormat` accessors: get and set Release IL exact (the setter forwards to both equation collections, as in batch 3's `DeserializeMathFormat`).
 
+## Batch 10
+
+- PlotViewModel static constructor: Release IL exact. It was missing, so `ActivateCommand` and `ShowAxisExpressionsCommand` were null at runtime; now `ActivateCommand` uses an inline `InputGestureCollection` initializer (dup form) and `ShowAxisExpressionsCommand` comes from `RegionCommands`.
+
 ## Batch 4
 
 - PlotModel3D `AttachOrDetachLimitEditorEventHandlers`: method body and the `<AttachOrDetachLimitEditorEventHandlers>b__0` display-class lambda Release IL exact (namespace rename only; display class ordinal 40 matches).

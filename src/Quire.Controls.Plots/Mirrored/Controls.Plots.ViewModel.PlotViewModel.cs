@@ -16,6 +16,15 @@ internal partial class PlotViewModel
 {
     public static readonly global::System.Windows.Input.RoutedCommand ActivateCommand;
 
+    static PlotViewModel()
+    {
+        ActivateCommand = new global::System.Windows.Input.RoutedCommand("Activate", typeof(BaseMarkerViewModel), new global::System.Windows.Input.InputGestureCollection
+        {
+            new global::System.Windows.Input.MouseGesture(global::System.Windows.Input.MouseAction.LeftClick)
+        });
+        ShowAxisExpressionsCommand = RegionCommands.ShowAxisExpressionsCommand;
+    }
+
     public PlotViewModel(IPlotModel model, IValueToScreen horizontalValueToScreen, IValueToScreen verticalValueToScreen)
     {
         _model = model;
