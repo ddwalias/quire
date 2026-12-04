@@ -669,11 +669,31 @@ public partial class RichTextBase
 
     protected (ScriptState, double)? CurrentInsertionScriptState { get; set; }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Roslyn caches the static local-function method group in <>O (ldsfld <0>__IsSubscriptElement, conditional branch); Mathcad converts it without a cache field. One attempt.")]
-    private void HandleToggleSubscriptCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleToggleSubscriptCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        HandleToggleSubSuperScriptCommand(new global::System.Func<global::Quire.Controls.Text.ScriptState, global::Quire.Controls.Text.ScriptState>(IsSubscriptElement));
+        static global::Quire.Controls.Text.ScriptState IsSubscriptElement(global::Quire.Controls.Text.ScriptState state)
+        {
+            if (state != global::Quire.Controls.Text.ScriptState.Subscript)
+            {
+                return global::Quire.Controls.Text.ScriptState.Subscript;
+            }
+            return global::Quire.Controls.Text.ScriptState.None;
+        }
+    }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Roslyn caches the static local-function method group in <>O (ldsfld <0>__IsSubscriptElement, conditional branch); Mathcad converts it without a cache field. One attempt.")]
-    private void HandleToggleSuperscriptCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleToggleSuperscriptCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
+    {
+        HandleToggleSubSuperScriptCommand(new global::System.Func<global::Quire.Controls.Text.ScriptState, global::Quire.Controls.Text.ScriptState>(IsSuperscriptElement));
+        static global::Quire.Controls.Text.ScriptState IsSuperscriptElement(global::Quire.Controls.Text.ScriptState state)
+        {
+            if (state != global::Quire.Controls.Text.ScriptState.Superscript)
+            {
+                return global::Quire.Controls.Text.ScriptState.Superscript;
+            }
+            return global::Quire.Controls.Text.ScriptState.None;
+        }
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the CurrentInsertionScriptState copy in its own local (stloc.s 4; ldloca.s 4; dup) and materializes the Item1 != scriptState test as ceq; ldc.i4.0; ceq; the Roslyn form is 8 bytes shorter in the isEmpty arm; a bool local for the test and the direct ternary both give 137 entries against 143")]
