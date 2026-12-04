@@ -29,11 +29,18 @@ Landed (Release IL exact, gate PASS, 3390 checked):
   Caveat: Quire ships no `visualoperatordescriptortable.xaml`, so constructing the type fails at runtime; the stub failed
   the same way, and nothing in Quire constructs `EquationEditor.VisualOperatorDescriptorTable`.
 
+## Batch 3 (gate PASS, 3401 checked; both members stub -> exact)
+
+- `XmlNodeToMathNodeTransform.g(string)`: `var regex = new Regex(...); return regex.Match(text).Success;`
+  (the local is removed by Roslyn, giving `newobj; callvirt Match`).
+- `EquationModel.EvaluationRoot` getter: `bool isDefinition = A || B;` (materialized bool, as Mathcad does), with
+  `[SkipLocalsInit]` on the getter, because Mathcad's method has no `.locals init`.
+
 ## Re-verified parks (this run)
 
 - `XmlNodeToMathNodeTransform.g(string)`: the park said Roslyn emits `call` on a `new Regex(...)` receiver. Wrong.
   A named local (`var regex = new Regex(...); return regex.Match(text).Success;`) is emitted as `newobj; callvirt Match`
-  with the temp removed, which is Mathcad's shape. Scratch-verified; to be implemented.
+  with the temp removed, which is Mathcad's shape. Verified by the gate in batch 3.
 
 
 - `EquationPresenter.a(ScopeStateChangeEventArgs)` and `b()`: they call `c::c(...)` on the global interface `c`. CS0542

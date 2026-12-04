@@ -483,9 +483,12 @@ public partial class XmlNodeToMathNodeTransform
         return MathNode.Utilities.a(parts[0], int.Parse(parts[1]), n_);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls Match with callvirt on the new Regex, which this C# compiler emits as call")]
-    private static bool g(string text) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static bool g(string text)
+    {
+        var regex = new Regex("^[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)$");
+        return regex.Match(text).Success;
+    }
 
     [SkipLocalsInit]
     private static void a(ref string text, out int numberBase)

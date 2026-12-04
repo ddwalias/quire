@@ -62,9 +62,23 @@ public partial class EquationModel
 
     public string CurrentSExpression => o.f().Current.SExpression;
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad materializes (A||B)&&C as a bool before branching")]
-    public MathNode EvaluationRoot => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public MathNode EvaluationRoot
+    {
+        [System.Runtime.CompilerServices.SkipLocalsInit]
+        get
+        {
+            if (EquationRoot.IsEvaluation)
+            {
+                return EquationRoot;
+            }
+            bool isDefinition = EquationRoot.DescriptorName == "DEFINITION" || EquationRoot.DescriptorName == "GLOBAL_DEFINITION";
+            if (isDefinition && EquationRoot[1].IsEvaluation)
+            {
+                return EquationRoot[1];
+            }
+            return null;
+        }
+    }
 
     public bool IsScriptableControl
     {
