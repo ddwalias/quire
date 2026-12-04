@@ -567,8 +567,28 @@ public partial class RichTextBase
 
     private static bool _contextMenuOpening;
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the Each lambda body differs: Mathcad has no castclass for the run argument and its then-branch is one byte shorter (br.s 38 vs 39); the outer method is exact; two lambda attempts")]
-    protected void SetStyleFromTextStyles(ICollection<TextStyleData> textStyles) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected void SetStyleFromTextStyles(ICollection<TextStyleData> textStyles)
+    {
+        IEnumerable<Run> items = TextRange.EnumerateRunsInRange();
+        int runIndex = 0;
+        items.Each((Run run) =>
+        {
+            string text = TextElementAttachedProperties.GetStyleKey(run);
+            if (text == null)
+            {
+                text = (string)run.Tag;
+            }
+
+            foreach (TextStyleData textStyle in textStyles)
+            {
+                if ((text == null && "Normal".Equals(textStyle.StyleKey)) || (text != null && text.Equals(textStyle.StyleKey)))
+                {
+                    TextElementAttachedProperties.SetTextStyleAndBind(run, textStyle, isApply: false, isSelected: false, (runIndex == 0) ? this : null);
+                    runIndex++;
+                }
+            }
+        });
+    }
 
     private bool ClearTextFormatCanExecute(object parameter)
     {
