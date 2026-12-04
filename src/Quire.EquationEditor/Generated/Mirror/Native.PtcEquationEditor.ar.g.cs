@@ -12,9 +12,6 @@ namespace Quire.Native.PtcEquationEditor;
 internal partial class ar
 {
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("a")]
-    public static readonly global::Quire.Native.PtcEquationEditor.ar a_;
-    [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("b")]
     private readonly global::System.Nullable<global::Quire.EquationEditor.Tree.Navigation.NavigatorState> b_;
     [global::Quire.Mirror.MirrorStub]
@@ -23,16 +20,4 @@ internal partial class ar
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("d")]
     public readonly global::Quire.Native.PtcEquationEditor.al d_;
-    [global::Quire.Mirror.MirrorStub]
-    public ar(global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_0) : this() { }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.Navigation.NavigatorState e() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool d() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool c() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
