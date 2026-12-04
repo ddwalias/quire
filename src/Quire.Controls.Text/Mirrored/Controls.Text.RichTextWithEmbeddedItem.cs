@@ -351,7 +351,38 @@ public partial class RichTextWithEmbeddedItem
         }
     }
 
-    private void ReproduceRemovedHyperlinkColors(global::System.Collections.Generic.List<global::System.Windows.Documents.Inline> inlines, global::System.Windows.Documents.Hyperlink link) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void ReproduceRemovedHyperlinkColors(List<Inline> inlines, Hyperlink link)
+    {
+        IDictionary<int, global::System.Windows.Media.Brush> dictionary = null;
+        int hashCode = link.GetHashCode();
+        if (_hyperlinkDictionary.ContainsKey(hashCode))
+        {
+            dictionary = _hyperlinkDictionary[hashCode];
+            _hyperlinkDictionary?.Remove(hashCode);
+        }
+        // Release IL branches the null test in this order; the || spelling compiles to the opposite branch sense.
+        bool hasEntries = dictionary != null ? dictionary.Count != 0 : true;
+        global::System.Windows.Media.Brush foreground = hasEntries
+            ? dictionary?.First().Value
+            : new global::System.Windows.Media.SolidColorBrush(global::System.Windows.Media.Colors.Black);
+        foreach (Inline inline in inlines)
+        {
+            if (dictionary != null)
+            {
+                int inlineHashCode = inline.GetHashCode();
+                if (dictionary.ContainsKey(inlineHashCode))
+                {
+                    inline.Foreground = dictionary[inlineHashCode];
+                    dictionary.Remove(inlineHashCode);
+                    foreground = inline.Foreground;
+                }
+                else
+                {
+                    inline.Foreground = foreground;
+                }
+            }
+        }
+    }
 
     internal DocumentTextRange GetWordRange()
     {
@@ -562,6 +593,8 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         MessageBoxManager.ShowWarning(Application.Current.MainWindow, (TryFindResource(messageKey) as string) ?? string.Empty, WpfUtils.ApplicationFullName);
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the if (false) validation block (ldc.i4.0; brfalse.s around ValidateURL); Roslyn Release drops a constant-false branch, and no non-constant form emits the same ldc.i4.0 test")]
     private void OpenHyperlinkUrl(global::System.Uri path) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static NavigateUrlErrorWarningKeys? ValidateURL(System.Uri absolutePath)
@@ -812,7 +845,51 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         }
     }
 
-    private global::System.Windows.Documents.TextPointer GetPotentialLinkEndPosition(global::System.Collections.Generic.ICollection<global::System.Windows.Controls.TextChange> changes, global::System.Windows.Input.Key key, int insertionPoint) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Windows.Documents.TextPointer GetPotentialLinkEndPosition(global::System.Collections.Generic.ICollection<global::System.Windows.Controls.TextChange> changes, global::System.Windows.Input.Key key, int insertionPoint)
+    {
+        // Enter is the first lambda in the method: the compiler's closure ordinals follow source order.
+        global::System.Func<DocumentTextRange, bool> isLinkChange;
+        switch (key)
+        {
+            case Key.Enter:
+                isLinkChange = changeRange => changeRange.Start.GetPointerContext(LogicalDirection.Forward) != TextPointerContext.Text
+                    && changeRange.End.GetPointerContext(LogicalDirection.Backward) != TextPointerContext.Text
+                    && changeRange.Text.Contains(global::System.Environment.NewLine);
+                break;
+            case Key.Tab:
+            case Key.Space:
+                isLinkChange = changeRange => changeRange.Start.GetPointerContext(LogicalDirection.Forward) == TextPointerContext.Text
+                    && changeRange.End.GetPointerContext(LogicalDirection.Backward) == TextPointerContext.Text
+                    && changeRange.Text == (key == Key.Space ? " " : "\t");
+                break;
+            default:
+                isLinkChange = null;
+                break;
+        }
+
+        TextPointer result = null;
+        TextChange textChange = isLinkChange == null
+            ? null
+            : changes.LastOrDefault(change => GetInsertionPointAtPointer(Document.ContentStart.GetPositionAtOffset(change.Offset)) == insertionPoint);
+        if (textChange != null && textChange.AddedLength > 0)
+        {
+            TextPointer textPointer = Document.ContentStart.GetPositionAtOffset(textChange.Offset)?.GetInsertionPosition(LogicalDirection.Forward);
+            TextPointer textPointer2 = Document.ContentStart.GetPositionAtOffset(textChange.Offset + textChange.AddedLength)?.GetInsertionPosition(LogicalDirection.Backward);
+            if (DebugTools.DevAssert(textPointer != null && textPointer2 != null, null).Passed && textPointer.CompareTo(textPointer2) != 0)
+            {
+                if (DebugTools.DevAssert(textPointer.GetNextInsertionPosition(LogicalDirection.Forward)?.CompareTo(textPointer2) == 0, null).Passed)
+                {
+                    DocumentTextRange textRange = new DocumentTextRange(textPointer, textPointer2);
+                    if (DebugTools.DevAssert(textRange.Start.CompareTo(textPointer) == 0 && textRange.End.CompareTo(textPointer2) == 0, null).Passed && isLinkChange(textRange))
+                    {
+                        result = textPointer;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
 
     public void UNITTEST_ExecuteAddItemToListCommand(IWhiteboardItemInText item)
     {
@@ -2564,7 +2641,18 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
 
     private IEnumerable<IWhiteboardItem> SelectedWhiteboardItems => GetWhiteboardItemsInRange(Selection);
 
-    private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> GetWhiteboardItemsInRange(global::System.Windows.Documents.TextRange range) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private IEnumerable<IWhiteboardItem> GetWhiteboardItemsInRange(DocumentTextRange range)
+    {
+        return from hosted in (from IWhiteboardItemInText item in WhiteboardItems
+                select new
+                {
+                    item = item,
+                    container = GetContainer(item)
+                } into hosted
+                where hosted.container != null
+                select hosted).SkipWhile(hosted => hosted.container.ElementEnd.CompareTo(range.Start) <= 0).TakeWhile(hosted => hosted.container.ElementStart.CompareTo(range.End) < 0)
+            select hosted.item;
+    }
 
     protected override void HandleSelectionChanged(object sender, global::System.EventArgs args) => base.HandleSelectionChanged(sender, args);
 
