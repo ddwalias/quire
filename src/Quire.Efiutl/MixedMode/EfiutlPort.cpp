@@ -949,12 +949,10 @@ namespace Quire::Native::Efiutl
         };
 
         array<handle>^ m_handles;
-        int m_index;
+        int m_index = -1;
 
-        [Quire::Mirror::MirrorStubAttribute]
         PinnedArrayMemory()
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
         }
 
         void alloc_handles(int min_handles)
