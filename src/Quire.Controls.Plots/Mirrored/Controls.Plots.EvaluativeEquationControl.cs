@@ -265,23 +265,23 @@ public partial class EvaluativeEquationControl : UserControl, IEquationProxy, IE
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn elides a user local whose reads all sit in one basic block and emits dup where Mathcad keeps isinst, stloc; the local survives only when it is read across a branch")]
     private static void IsUserSetValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn elides a user local whose reads all sit in one basic block and emits dup where Mathcad keeps isinst, stloc; the local survives only when it is read across a branch")]
     private static void RealResultValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn elides a user local whose reads all sit in one basic block and emits dup where Mathcad keeps isinst, stloc; the local survives only when it is read across a branch")]
     private static void IsActiveChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn elides a user local whose reads all sit in one basic block and emits dup where Mathcad keeps isinst, stloc; the local survives only when it is read across a branch")]
     private static void ErrorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn emits dup before stloc here (Mathcad isinst, stloc); cause not identified")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the as-local store: Roslyn elides a user local whose reads all sit in one basic block and emits dup where Mathcad keeps isinst, stloc; the local survives only when it is read across a branch")]
     private static void FontSizeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static void DisplayNumberFormatChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
