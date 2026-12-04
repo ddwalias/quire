@@ -7,7 +7,7 @@ namespace Quire.ChartAppLib;
 [global::System.Runtime.InteropServices.Guid("74A3AE50-4504-4A14-9BC6-443B83A83C30")]
 public partial interface IChartAppOLE
 {
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("vtable gap: Roslyn emits it when it embeds an interop interface")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("vtable gap: Mathcad emits the gap as a specialname rtspecialname runtime managed method; C# cannot set those flags on an interface method, and Roslyn emits cil managed")]
     extern void _VtblGap1_1();
 
     void setTraceData(ref TraceData data);
@@ -16,7 +16,7 @@ public partial interface IChartAppOLE
 
     void setChartMinMax(ref ChartMinMax data);
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("vtable gap: Roslyn emits it when it embeds an interop interface")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("vtable gap: Mathcad emits the gap as a specialname rtspecialname runtime managed method; C# cannot set those flags on an interface method, and Roslyn emits cil managed")]
     extern void _VtblGap2_1();
 
     void setRect(double _width, double _height);
@@ -27,7 +27,7 @@ public partial interface IChartAppOLE
 
     int isImageReady();
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("vtable gap: Roslyn emits it when it embeds an interop interface")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("vtable gap: Mathcad emits the gap as a specialname rtspecialname runtime managed method; C# cannot set those flags on an interface method, and Roslyn emits cil managed")]
     extern void _VtblGap3_1();
 
     void setHelpPath(string data);

@@ -174,7 +174,6 @@ internal partial class ChartTraceCalculatable
 
     public string Rl
     {
-        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("InlineArray temp slots: Mathcad puts the xmin buffer in local 2 and xmax in local 1")]
         get
         {
             if (DebugTools.DevAssert(XCalculatable != null && YCalculatable != null, null).Failed)

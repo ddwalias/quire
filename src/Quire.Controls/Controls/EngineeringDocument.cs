@@ -1256,7 +1256,7 @@ public partial class EngineeringDocument
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the SaveFile result in a local across the wasRenamed store (stloc.2, then ldloc.2); Roslyn Release keeps it on the stack (dup) for every spelling tried: plain, null-initialized, and declare-then-assign")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the SaveFile result in local 2 and reloads it (stloc.2; ldloc.2) and returns through one shared ldloc/ret that the branches br to; Roslyn Release keeps it on the stack (dup) and emits a ret at each exit, with extensionOut declared first or last")]
     public Exception SaveFileAndUpdateCWDState(string fileName, IDocumentSaveOptions options, out bool wasRenamed) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public Exception SaveFile(string fileName, IDocumentSaveOptions options, out string extensionOut)
