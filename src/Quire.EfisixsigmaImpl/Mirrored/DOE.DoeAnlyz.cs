@@ -141,9 +141,9 @@ public partial class DoeAnlyz
                         }
                         continue;
                     }
-                    double num = A.get_real(j, l);
-                    double num2 = A.get_real(k, l);
-                    if (num != num2)
+                    double leftValue = A.get_real(j, l);
+                    double rightValue = A.get_real(k, l);
+                    if (leftValue != rightValue)
                     {
                         flag = false;
                         break;
