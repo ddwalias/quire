@@ -462,16 +462,36 @@ public partial class XL
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad's row and cell scan sets the blank-row exit and its loop branches in a layout the idiomatic and goto forms both miss; the first differing call is the BlankRows read at call 16 against Mathcad's FirstChild.")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad's row and cell scan sets the blank-row exit and its loop branches in a layout the idiomatic and goto forms both miss; first differing call is the BlankRows read at call 16. Re-tested the idiomatic body this round: 32 hunks, so the exit-branch layout still differs.")]
     public static XmlNode[,] GetWorksheetNodes(bool doPadding, XmlDocument sheetDoc, DocumentContext context, Descriptor desc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps a loop int at local slot 7 ahead of the method-scope string, and Roslyn allocates the string first, so slots 7 and 8 swap from the first store.")]
-    public static void SetWorksheetContents(MatVal V, XmlDocument sheetDoc, DocumentContext context, Descriptor targetDesc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("The return inside try/finally: Roslyn spills V to a temporary local before leave, while Mathcad leaves the value on the evaluation stack.")]
-    public static object writeExcelInIsolatedContext(string file, string descriptor, MatVal V, string cwd, bool create_directories, bool overwrite_files) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps a loop int at local slot 7 ahead of the method-scope string, and Roslyn allocates the string first, so slots 7 and 8 swap from the first store. Re-tested the idiomatic body this round: 55 hunks, with the ILSpy-style num/num2 names still differing in slot order.")]
+    public static void SetWorksheetContents(MatVal V, XmlDocument sheetDoc, DocumentContext context, Descriptor targetDesc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+
+    public static object writeExcelInIsolatedContext(string file, string descriptor, MatVal V, string cwd, bool create_directories, bool overwrite_files)
+    {
+        string location = Assembly.GetExecutingAssembly().Location;
+        IsolatedLoadContext isolatedLoadContext = new IsolatedLoadContext();
+        try
+        {
+            System.Type? type = isolatedLoadContext.LoadFromAssemblyPath(location).GetType("efiio_csharp.XL");
+            object obj = Activator.CreateInstance(type);
+            type.GetMethod("writeExcelInnerFromInstance").Invoke(obj, new object[6] { file, descriptor, V, cwd, create_directories, overwrite_files });
+        }
+        catch (Exception innerException)
+        {
+            throw new InvalidOperationException("Excel write failed in isolated context.", innerException);
+        }
+        finally
+        {
+            isolatedLoadContext.Unload();
+        }
+        return V;
+    }
+
 
     public static void updateStringTable(DocumentContext context)
     {
