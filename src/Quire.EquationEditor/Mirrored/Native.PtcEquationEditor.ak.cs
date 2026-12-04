@@ -172,9 +172,7 @@ internal partial class ak
         return null;
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls LinearSegment.b(), a method sharing its name with the const field b; C# cannot declare both.")]
-    public bool r() => throw MirrorStub.NotImplemented();
+    public bool r() => g_ != null && g_.b();
 
     private IList<MathNode> p()
     {
@@ -308,7 +306,7 @@ internal partial class ak
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad materializes the segment-changed test as ceq/ceq/br before brtrue; Roslyn branches directly.")]
+    [MirrorBlocked("The idiomatic method body differs from Mathcad's Release IL branch layout after node selection (122 versus 135 instructions).")]
     public void j() => throw MirrorStub.NotImplemented();
 
     public void e(NavigatorState state)
@@ -361,7 +359,7 @@ internal partial class ak
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad keeps the float NodeInfoValueLength on the evaluation stack across the caret nullable temporaries; Roslyn evaluates the caret first.")]
+    [MirrorBlocked("The idiomatic method body differs from Mathcad's Release IL at local slot 0: Roslyn stores the caret NodeInfoValueLength in slot 3.")]
     public void a(NavigatorState startState) => throw MirrorStub.NotImplemented();
 
     public void a(IMemento memento)
@@ -909,7 +907,7 @@ internal partial class ak
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad materializes (nodes[0] is RootMathNode || nodes[0].IsScopingBoundary) as a bool before brfalse; Roslyn branches directly.")]
+    [MirrorBlocked("The root-or-boundary branch still has a different Release IL target after storing the condition in a bool local (52 versus 50 instructions).")]
     private al d(Direction direction, IList<MathNode> nodes) => throw MirrorStub.NotImplemented();
 
     private al c(Direction direction, IList<MathNode> nodes)
