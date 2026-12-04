@@ -12,6 +12,7 @@
 - **Small consumer image filter attempt:** `imgdbl_local_mean` (1,338 bytes) and its `imguniv_local_mean` wrapper (120 bytes) were reconstructed with boundary handling and searched jointly for 20 bounded permutations. The candidates stayed at 859 and 108 bytes (0.5512 similarity); both were discarded because the typed body did not reproduce the original validation and boundary paths.
 - **Universal scalar assignment dispatcher:** `matuniv_assign_scalar` (604 bytes) was reconstructed over the existing typed scalar-fill exports in direct-return and shared-result switch forms. The candidates were 488 and 592 bytes; a 61-attempt search of the shared-result form stayed at 0.3926 similarity. Both candidates were discarded; the original uses an image-base-relative jump table (D29).
 - **Universal raw-write dispatcher:** `matuniv_write_raw` (344 bytes) was reconstructed over the seven exact typed writers, including the shared u8 writer for signed-byte input. The candidate was 308 bytes and stayed at 0.6354 similarity after 21 bounded permutations; it was discarded. The original dispatches through an image-base-relative jump table (D29).
+- **Universal dimension-sum dispatchers:** `matuniv_sum_cols` and `matuniv_sum_rows` (548 bytes each) were reconstructed as type switches over the exact typed leaves. Both candidates were 252 bytes; one three-minute joint permutation run (51 attempts) reached 260 bytes and 0.1677 similarity, without a match. Both were discarded pending reconstruction of the original jump-table paths.
 
 ## Continuation update (2026-12-03)
 
