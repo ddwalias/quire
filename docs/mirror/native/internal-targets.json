@@ -232,6 +232,14 @@
         "rva": "0xac920",
         "size": 8
       },
+      "__real@479e17b84357691b": {
+        "rva": "0xac928",
+        "size": 8
+      },
+      "__real@c79e17b84357691b": {
+        "rva": "0xac9b0",
+        "size": 8
+      },
       "__xmm@ffffffffffffffffffffffffffffffff": {
         "rva": "0xaca80",
         "size": 16
