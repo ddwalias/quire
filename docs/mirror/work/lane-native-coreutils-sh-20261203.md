@@ -30,6 +30,7 @@
 - Batch 26: implemented `dbmsop_info_is_valid` with the null guard and `0x2437` tag comparison at offset `0x220`.
 - Batch 27: implemented `so_roll_to`, preserving the prior value and applying the original lower and upper bounds before its store.
 - Batch 28: implemented `ugc_has_ancestor` with the field pointer at offset `0x2030` and a zero-initialized nonempty-string result.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 680 checked, no failures.
+- Batch 29: implemented `uobj_reset`, including the null return value and the adjacent 64 and 32 bit clears.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 681 checked, no failures.
 - Recorded parks: `is_ugc_inames_disk_format` and `vers_ge_lt` have compact original branch/conditional-move bodies; multiple direct and nested idiomatic C++ forms compiled to different Release bytes. `dbmsop_action_type`'s null-default path compiles in the opposite branch order and is one byte longer than the original.
-- Remaining: 2,582 exports; continue with additional exact leaf helpers and data-backed accessors, then record items that need target/layout/dependency work.
+- Remaining: 2,581 exports; continue with additional exact leaf helpers and data-backed accessors, then record items that need target/layout/dependency work.

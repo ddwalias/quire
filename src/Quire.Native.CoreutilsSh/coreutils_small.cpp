@@ -118,6 +118,12 @@ int ugc_has_ancestor(const void* object) {
     if (ancestor) result = *ancestor != L'\0';
     return result;
 }
+int uobj_reset(void* object) {
+    if (!object) return 99;
+    *reinterpret_cast<long long*>(static_cast<char*>(object) + 4) = 0;
+    *static_cast<int*>(object) = 0;
+    return 0;
+}
 int get_update_assembly_graphics(void) {
     return coreutils_data_43d450 != 0 ? coreutils_data_27b9c4 : 0;
 }

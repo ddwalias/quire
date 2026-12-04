@@ -360,6 +360,7 @@ EXPORTS
     so_candidate_len_sqr @2383
     so_roll_to @2391
     ugc_has_ancestor @2642
+    uobj_reset @2746
     zero_translation @2827
     zero_translation_matrix4 @2828
     hashmap_size @1281
