@@ -87,11 +87,21 @@ private:
 class btkRefCountable {
 public:
     virtual void Retain() const;
+    virtual void Release() const;
     btkRefCountable& operator=(btkRefCountable const& other);
 
 private:
     int refCount;
 };
+
+struct BtkRefCountableFreeDispatch {
+    virtual void Reserved0();
+    virtual void Reserved1();
+    virtual void Reserved2();
+    virtual void Free();
+};
+
+extern "C" long mem_helper_246E0(long volatile* value);
 
 class btkCbStack {
 public:
@@ -154,6 +164,13 @@ btkRefCountable& btkRefCountable::operator=(btkRefCountable const& other)
 {
     refCount = other.refCount;
     return *this;
+}
+
+void btkRefCountable::Release() const
+{
+    if (mem_helper_246E0(reinterpret_cast<long volatile*>(const_cast<int*>(&refCount))) == 0) {
+        reinterpret_cast<BtkRefCountableFreeDispatch*>(const_cast<btkRefCountable*>(this))->Free();
+    }
 }
 
 void btkSPSCQueue::ListT::PushBackNode(btkLQNode* node)
