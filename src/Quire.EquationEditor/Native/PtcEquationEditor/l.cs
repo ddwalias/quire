@@ -26,7 +26,15 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     [MirrorVerified("Release IL")]
     public override NavigatorState f() => ag();
 
-    private void b(global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private new void b(NavigatorState state)
+    {
+        if (ag().Equals(state))
+        {
+            return;
+        }
+
+        base.a_.NavigatorState = state;
+    }
     [MirrorVerified("Release IL")]
     protected override MathNode g() => ag().Current;
 
@@ -44,9 +52,21 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     }
     public override bool j(global::Quire.Direction A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public override void k(global::Quire.Direction A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override void m() => base.m();
+    public override void m()
+    {
+        MathNode current = ag().Current;
+        if (!ag().CaretPosition.HasValue)
+        {
+            return;
+        }
+
+        if (current.DescriptorName != "IDENTIFIER")
+        {
+            return;
+        }
+
+        b(ag().ToggleCaretInsertionType());
+    }
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
     public override bool n() => base.n();
