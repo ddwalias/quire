@@ -1942,9 +1942,86 @@ public IWorksheetPageBreak CreatePageBreakControl()
         DirectionalMoveHandler(direction, offset);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad allocates the closure display class for the captured foreach-body local at the top of the loop body, before the collapsed-area test; Roslyn allocates it inside the inner block after that test; the second loop also has one extra ldloc (223 vs 222 entries).")]
-    private void DirectionalMoveHandler(Direction direction, Vector offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DirectionalMoveHandler(Direction direction, Vector offset)
+    {
+        if (IsFooterActive || IsHeaderActive)
+        {
+            ActiveSection.HandleDirectionalMove(direction);
+            return;
+        }
+        if (SelectedItems.Count() == 0)
+        {
+            WorksheetContent.HandleDirectionalMove(direction);
+            return;
+        }
+        IOrderedEnumerable<IWhiteboardItem> pageWideItems = SelectedItems.Where((IWhiteboardItem item) => item is IPageWideSizable && !(item is IIncludeWorksheetControl)).OrderBy((IWhiteboardItem item) =>
+        {
+            Point worksheetSectionItemLocation = GetWorksheetSectionItemLocation(item);
+            return worksheetSectionItemLocation.Y;
+        });
+        IEnumerable<IWhiteboardItem> unselectedItems = WorksheetItems.Except(SelectedItems);
+        if (pageWideItems.Any() && direction == Direction.Up)
+        {
+            foreach (IWhiteboardItem pageWideItem in pageWideItems)
+            {
+                double movedItemNewTop;
+                if (!(pageWideItem is ICollapsibleAreaControl { IsCollapsed: not false }))
+                {
+                    movedItemNewTop = GetItemRect(pageWideItem).Top + offset.Y;
+                    if (unselectedItems.TakeWhile((IWhiteboardItem item) =>
+                    {
+                        Point worksheetSectionItemLocation = GetWorksheetSectionItemLocation(item);
+                        return worksheetSectionItemLocation.Y.IsLessThanOrEqual(movedItemNewTop);
+                    }).Any((IWhiteboardItem item) =>
+                    {
+                        Rect itemRect3 = GetItemRect(item);
+                        return itemRect3.Bottom.IsGreaterThanOrEqual(movedItemNewTop);
+                    }))
+                    {
+                        return;
+                    }
+                }
+            }
+        }
+        MoveItemsCommand moveItemsCommand = new MoveItemsCommand(this, offset, SelectedItems.ToList(), bringItemsIntoView: true);
+        moveItemsCommand.Execute();
+        if (!pageWideItems.Any() || direction != Direction.Down)
+        {
+            return;
+        }
+        bool needsSpace = false;
+        Point insertionPoint = default;
+        foreach (IWhiteboardItem pageWideItem in pageWideItems)
+        {
+            Rect itemRect2 = GetItemRect(pageWideItem);
+            double movedItemNewBottom = itemRect2.Bottom;
+            if (unselectedItems.Where((IWhiteboardItem item) =>
+            {
+                Point worksheetSectionItemLocation = GetWorksheetSectionItemLocation(item);
+                return worksheetSectionItemLocation.Y.IsGreaterThanOrEqual(movedItemNewBottom - offset.Y);
+            }).FirstOrDefault((IWhiteboardItem item) =>
+            {
+                Rect itemRect3 = GetItemRect(item);
+                return itemRect3.Top.IsLessThanOrEqual(movedItemNewBottom);
+            }) != null)
+            {
+                needsSpace = true;
+                insertionPoint = new Point(0.0, movedItemNewBottom - offset.Y);
+                break;
+            }
+        }
+        if (needsSpace)
+        {
+            CommandBuffer.ExecuteAndAttach(new InsertSpaceCommandWithSideEffects(this, (int)(offset.Y / _worksheetGrid.GridCellSize.Height).Ceiling(), pushInsertionPoint: false, new InsertSpaceCommand.CreationInfo
+            {
+                ReferencePoint = insertionPoint,
+                IgnoreIfEncounteredPageBreakBeforeItem = false,
+                ItemsIgnored = SelectedItems
+            }));
+            // Release IL needs its own ret after this block; without the explicit return Roslyn merges it into the method end.
+            return;
+        }
+    }
 
 public bool HandleTextInput(string text)
     {
