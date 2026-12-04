@@ -28,4 +28,34 @@ internal partial class a4
     public a4() : this(at.c__, aw.a__) { }
 
     public static MathNode a() => new MathNode(a_, Array.Empty<MathNode>());
+
+    public MathNode a(MathNode node, ay analysis, params MathNode[] nodes)
+    {
+        if (node.IsRoot)
+        {
+            node = node[0];
+        }
+
+        MathNode placeholder = a();
+        MathNode.Utilities.ReplaceNode(node, placeholder);
+        new RootMathNode(node);
+        MathNode result = a(d_.b(node, nodes), null, analysis);
+        MathNode.Utilities.ReplaceNode(placeholder, result);
+        return result;
+    }
+
+    public MathNode a(MathNode node, aq options, ay analysis, params MathNode[] nodes)
+    {
+        if (node.IsRoot)
+        {
+            node = node[0];
+        }
+
+        MathNode placeholder = a();
+        MathNode.Utilities.ReplaceNode(node, placeholder);
+        new RootMathNode(node);
+        MathNode result = a(d_.b(node, nodes), options, analysis);
+        MathNode.Utilities.ReplaceNode(placeholder, result);
+        return result;
+    }
 }

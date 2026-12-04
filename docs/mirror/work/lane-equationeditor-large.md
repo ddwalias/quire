@@ -14,4 +14,5 @@
 - Batch 6: implemented `l.n()` after re-verifying its old base-call park; Release IL PASS, 3,401 checked, 0 failures; `.mirror-cache/release-il-be09370c3e16/release-il.json`.
 - Batch 7: implemented the unfinished `a0` constructor, result accessors `a()`/`b()`, and linked-handle lookup. Release IL PASS, 3,407 checked, 0 failures; `.mirror-cache/release-il-9467a419ec65/release-il.json`.
 - Batch 8: implemented `a4`'s static descriptor and singleton initialization, both constructors, and placeholder-node factory. Release IL PASS, 3,413 checked, 0 failures; `.mirror-cache/release-il-439dffa93222/release-il.json`.
+- Batch 9: implemented both `a4` tree-replacement overloads. Release IL PASS, 3,416 checked, 0 failures; `.mirror-cache/release-il-31d6d794e3d3/release-il.json`.
 - Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.
