@@ -47,7 +47,7 @@
 
 ## Batch 12
 
-- PlotModel parameterless constructor: exact as a `this(PlotType.XY, default DPI, three new PlotTitleModel)` chain. The five-argument constructor it chains to is still an empty placeholder and remains open.
+- PlotModel parameterless constructor: exact as a `this(PlotType.XY, default DPI, three new PlotTitleModel)` chain. The five-argument constructor it chains to is still an empty placeholder: Mathcad initializes _traces, _showAxisExpressions and _graphSize before its base call, which C# cannot emit, so the switch body was reverted and the placeholder kept (not parked, since a stub over a placeholder fails the gate).
 
 ## Batch 4
 
