@@ -44,7 +44,7 @@
 ## Parks (re-verified this batch)
 
 - PlotViewModelBase `HideFromCalculationContext` setter: Mathcad materializes the inequality as `ceq, ldc.i4.0, ceq` before `brfalse`; every C# form (`!=`, `== false`, early return) emits `beq`/`bne.un`. Body otherwise matches.
-- PlotViewModelBase `ModelPropertyChanged`: Release IL emits the `ComputeAreAxisExpresionsVisible` block before the `UpdateShowControlLevelErrorFrameForNestedError` block; if/else-if, negated-nested and early-return forms all emit the blocks in the reverse order. Parked.
+- PlotViewModelBase `ModelPropertyChanged`: Release IL emits the `ComputeAreAxisExpresionsVisible` block before the `UpdateShowControlLevelErrorFrameForNestedError` block; if/else-if, negated-nested and early-return forms all emit the blocks in the reverse order. Not parked: the gate counts a stub over the original base-call placeholder as a body difference, so the placeholder stays as it was.
 - ContourPlotControl `Width`/`Height` forwarders: no Mathcad member table in the cache to check against; left as they are and not verified.
 - PlotAxis3D `GetRelativeDistanceInWorld`: Mathcad keeps five unused local slots that Roslyn never emits; body otherwise identical.
 - PlotAxis3D `CreateTickmarkModelVisual3D`: Mathcad keeps the new ModelVisual3D on the stack (dup) across construction; Roslyn emits a named local.
