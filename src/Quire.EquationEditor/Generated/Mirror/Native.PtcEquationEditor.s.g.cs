@@ -19,16 +19,4 @@ internal partial struct s
     private readonly global::Quire.EquationEditor.Tree.MathNode b_;
     [global::Quire.Mirror.MirrorStub]
     private readonly global::System.Collections.Generic.List<int> c;
-    [global::Quire.Mirror.MirrorStub]
-    public s(global::Quire.EquationEditor.Tree.MathNode A_0) { }
-    [global::Quire.Mirror.MirrorStub]
-    public s(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.EquationEditor.Tree.MathNode A_1) { }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.MathNode b(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.MathNode a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void a(params int[] A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void a(global::System.Collections.Generic.List<int> A_0, global::System.Collections.Generic.List<int> A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
