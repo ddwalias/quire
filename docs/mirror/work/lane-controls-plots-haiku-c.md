@@ -45,6 +45,10 @@
 
 - PlotModel static constructor (`_defaultViewPortDpi` = 96 x 96): exact. Placed after `GetDefaultTraceType` because the constructor counts toward the closure ordinal; `get_SortedTraces` and `GetDefaultTraceType` closures stay exact.
 
+## Batch 12
+
+- PlotModel parameterless constructor: exact as a `this(PlotType.XY, default DPI, three new PlotTitleModel)` chain. The five-argument constructor it chains to is still an empty placeholder and remains open.
+
 ## Batch 4
 
 - PlotModel3D `AttachOrDetachLimitEditorEventHandlers`: method body and the `<AttachOrDetachLimitEditorEventHandlers>b__0` display-class lambda Release IL exact (namespace rename only; display class ordinal 40 matches).

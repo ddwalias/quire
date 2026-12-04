@@ -20,7 +20,10 @@ internal partial class PlotModel
 
     private static readonly global::System.Windows.Size _defaultViewPortDpi;
 
-    public PlotModel() { }
+    public PlotModel()
+        : this(PlotType.XY, _defaultViewPortDpi, new PlotTitleModel(), new PlotTitleModel(), new PlotTitleModel())
+    {
+    }
 
     public PlotModel(global::Quire.Controls.Plots.Presenter.PlotType type, global::System.Windows.Size viewPortDpi, global::Quire.Controls.Plots.IPlotTitleModel titleModel, global::Quire.Controls.Plots.IPlotTitleModel xAxisTitleModel, global::Quire.Controls.Plots.IPlotTitleModel yAxisTitleModel) { }
 
