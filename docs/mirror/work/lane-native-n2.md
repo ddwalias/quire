@@ -287,7 +287,9 @@ Batch 152, landed as `8b65c56f2`: six allocator `operator new` forwarders, `btkD
 Batch 153, landed as `7f689f38f`: 30 narrow file, directory, and registry API forwarding exports (30 exports). The native gate checked 866 functions with no failures or unverified targets.
 Batch 154, landed as `77bbb12a3`: the `AllocChars<char>` and wide `Strcspn` forwarders plus four byte-order conversion exports (6 exports). The native gate checked 872 functions with no failures or unverified targets.
 Batch 155, landed as `8615814eb`: `btkSysAllocatorBase::ReAlloc` and native mutex `Lock`/`Unlock` (3 exports). The native gate checked 875 functions with no failures or unverified targets.
-Batch 156 prepared: MASM import thunks for the two `btkAoCasPtr` specializations and `btkAoSwapPtr` (3 exports). The native gate checked 878 functions with no failures or unverified targets; pending lane merge.
+Batch 156 landed as `64c2d44de`: MASM import thunks for the two `btkAoCasPtr` specializations and `btkAoSwapPtr` (3 exports). The native gate checked 878 functions with no failures or unverified targets.
+
+Batch 157 prepared: 100 aliases for exports sharing an original code RVA with an already implemented body (including six allocator delete wrappers aliased to `btkSysFree`). The candidate DLL exported every alias; 94 aliases matched raw bytes and the six allocator aliases resolve to `btkSysFree` through sibling ordinal 531 (`btkSysFree @531` in Rtlcoremt). Two STL copy aliases were excluded because their helper targets differ. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (878 object functions checked). Pending lane merge.
 
 ## Parked and remaining
 
@@ -308,7 +310,7 @@ Batch 156 prepared: MASM import thunks for the two `btkAoCasPtr` specializations
 - The narrow and wide URI nibble encode/decode helpers remain parked: encode candidates select the alternate base immediate at the wrong offset, and decode candidates differ in their final branch instruction.
 - `btkFSEntry::IsAbsolute` and `btkFSPath::IsAbsolute` remain parked: both direct flag tests emit 12-byte candidates against 11-byte originals.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
-- Six btk lock/event allocator `operator delete` wrappers remain parked: their bodies compile to 16 bytes against seven-byte import jumps. `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
+- `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
 - `thrMutexNative`'s destructor remains parked: it compiles to 16 bytes against Mathcad's seven-byte `DeleteCriticalSection` import jump.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
 - `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.
