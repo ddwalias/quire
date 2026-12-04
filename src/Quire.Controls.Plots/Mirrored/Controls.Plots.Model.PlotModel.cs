@@ -25,9 +25,30 @@ internal partial class PlotModel
     {
     }
 
-    public PlotModel(global::Quire.Controls.Plots.Presenter.PlotType type, global::System.Windows.Size viewPortDpi, global::Quire.Controls.Plots.IPlotTitleModel titleModel, global::Quire.Controls.Plots.IPlotTitleModel xAxisTitleModel, global::Quire.Controls.Plots.IPlotTitleModel yAxisTitleModel) { }
+    public PlotModel(global::Quire.Controls.Plots.Presenter.PlotType type, global::System.Windows.Size viewPortDpi, global::Quire.Controls.Plots.IPlotTitleModel titleModel, global::Quire.Controls.Plots.IPlotTitleModel xAxisTitleModel, global::Quire.Controls.Plots.IPlotTitleModel yAxisTitleModel)
+    {
+        _viewPortDpi = viewPortDpi;
+        Type = type;
+        switch (Type)
+        {
+            case PlotType.XY:
+                _rangeAxis = new AxisModel(AxesType.X, Type, xAxisTitleModel);
+                _primaryResultAxis = new AxisModel(AxesType.Y, Type, yAxisTitleModel);
+                _plotTitleModel = titleModel;
+                _plotLegendModel = new PlotLegendModel(Type);
+                HasOriginPositioning = true;
+                break;
+            case PlotType.Polar:
+                _rangeAxis = new AxisModel(AxesType.Angular, Type);
+                _primaryResultAxis = new AxisModel(AxesType.Radial, Type);
+                _plotLegendModel = new PlotLegendModel(Type);
+                _plotTitleModel = titleModel;
+                HasOriginPositioning = false;
+                break;
+        }
+    }
 
-    private readonly global::System.Collections.Generic.List<global::Quire.Controls.Plots.Presenter.ITraceModel> _traces;
+    private readonly global::System.Collections.Generic.List<global::Quire.Controls.Plots.Presenter.ITraceModel> _traces = new global::System.Collections.Generic.List<global::Quire.Controls.Plots.Presenter.ITraceModel>();
 
     private readonly global::Quire.Controls.Plots.Presenter.IAxisModel _rangeAxis;
 
@@ -39,7 +60,7 @@ internal partial class PlotModel
 
     private readonly global::System.Windows.Size _viewPortDpi;
 
-    private bool _showAxisExpressions;
+    private bool _showAxisExpressions = true;
 
     public bool ShowAxisExpressions
     {
@@ -214,7 +235,7 @@ internal partial class PlotModel
         set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
-    private global::System.Windows.Size _graphSize;
+    private global::System.Windows.Size _graphSize = global::System.Windows.Size.Empty;
 
     public Size GraphSize
     {

@@ -47,7 +47,11 @@
 
 ## Batch 12
 
-- PlotModel parameterless constructor: exact as a `this(PlotType.XY, default DPI, three new PlotTitleModel)` chain. The five-argument constructor it chains to is still an empty placeholder: Mathcad initializes _traces, _showAxisExpressions and _graphSize before its base call, which C# cannot emit, so the switch body was reverted and the placeholder kept (not parked, since a stub over a placeholder fails the gate).
+- PlotModel parameterless constructor: exact as a `this(PlotType.XY, default DPI, three new PlotTitleModel)` chain. The five-argument constructor it chains to is now exact (batch 13).
+
+## Batch 13
+
+- PlotModel five-argument constructor: exact. Mathcad's stores of `_traces`, `_showAxisExpressions` and `_graphSize` happen before the base call; they are now field initializers in that declaration order. Roslyn emits field initializers before the base constructor call (checked on a sample type), so the earlier note that C# cannot produce this order was wrong.
 
 ## Batch 4
 
