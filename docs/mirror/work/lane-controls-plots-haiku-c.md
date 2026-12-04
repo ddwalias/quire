@@ -29,6 +29,10 @@
 
 - PlotModel3D `GetHiddenAndVisibleCalculatables` iterator: outer method and `MoveNext` Release IL exact (namespace rename only). Members were reordered with `layout.py` so the state machine ordinal `d__31` matches; the nested `PropertyNames` stub block moved into the hand-written partial.
 
+## Batch 7
+
+- PlotControlBase `ShouldSerializeProperty`: Release IL exact (the three excluded dependency properties, then `base.ShouldSerializeProperty`; the cast form does not compile against a protected member).
+
 ## Batch 4
 
 - PlotModel3D `AttachOrDetachLimitEditorEventHandlers`: method body and the `<AttachOrDetachLimitEditorEventHandlers>b__0` display-class lambda Release IL exact (namespace rename only; display class ordinal 40 matches).

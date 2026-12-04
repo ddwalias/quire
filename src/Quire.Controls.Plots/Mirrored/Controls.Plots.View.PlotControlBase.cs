@@ -1175,7 +1175,14 @@ public abstract partial class PlotControlBase
         }
     }
 
-    protected override bool ShouldSerializeProperty(global::System.Windows.DependencyProperty dp) => base.ShouldSerializeProperty(dp);
+    protected override bool ShouldSerializeProperty(DependencyProperty dp)
+    {
+        if (dp == Control.TemplateProperty || dp == ContentControl.ContentProperty || dp == FrameworkElement.StyleProperty)
+        {
+            return false;
+        }
+        return base.ShouldSerializeProperty(dp);
+    }
 
     public new bool ShouldSerializeResources()
     {
