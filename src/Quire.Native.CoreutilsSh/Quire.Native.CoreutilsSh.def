@@ -344,6 +344,7 @@ EXPORTS
     proRefColorGetName @1735
     proRefColorGetSurfpropptr @1737
     proRefColorGetTransmission @1739
+    proRefColorarrayindexGetRefColor @1760
     proRefColorSetRGB @1749
     geom_sret_get_info_handle @914
     enttools_sret_get_info_handle @841

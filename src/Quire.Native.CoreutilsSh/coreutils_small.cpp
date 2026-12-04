@@ -84,6 +84,10 @@ int proRefColorSetRGB(double* color, double red, double green, double blue) {
     color[2] = blue;
     return 0;
 }
+int proRefColorarrayindexGetRefColor(const void* colors, int index, void** output) {
+    *output = (void*)((const char*)colors + static_cast<long long>(index) * 0xc8);
+    return 0;
+}
 int denom_decimal_places(int value) {
     int result = 0;
     while (value > 1) {

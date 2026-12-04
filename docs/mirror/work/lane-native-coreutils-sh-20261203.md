@@ -25,5 +25,6 @@
 - Batch 21: implemented `get_enable_rt_15204125_show_instances_collab`, `get_enable_rt_15380319_parallel_save_collab`, `is_dbg_inames_name_list_has_start_num`, `set_type_metric`, `set_ugc_use_creo_storage`, and `ugc_inst_type` with exact original Release bytes.
 - Batch 22: implemented `set_trail_single_step_conf` with the original boolean store and input return.
 - Batch 23: implemented `proRefColorSetSurfpropptr` as the matching pointer store at offset `0xA0` with zero return.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 675 checked, no failures.
-- Remaining: 2,587 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Batch 24: implemented `proRefColorarrayindexGetRefColor` with a sign-extended index multiplied by the original `0xC8` record size.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 676 checked, no failures.
+- Remaining: 2,586 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
