@@ -16,15 +16,6 @@ internal partial class PlotViewModel
 {
     public static readonly global::System.Windows.Input.RoutedCommand ActivateCommand;
 
-    static PlotViewModel()
-    {
-        ActivateCommand = new global::System.Windows.Input.RoutedCommand("Activate", typeof(BaseMarkerViewModel), new global::System.Windows.Input.InputGestureCollection
-        {
-            new global::System.Windows.Input.MouseGesture(global::System.Windows.Input.MouseAction.LeftClick)
-        });
-        ShowAxisExpressionsCommand = RegionCommands.ShowAxisExpressionsCommand;
-    }
-
     public PlotViewModel(IPlotModel model, IValueToScreen horizontalValueToScreen, IValueToScreen verticalValueToScreen)
     {
         _model = model;
@@ -220,6 +211,16 @@ internal partial class PlotViewModel
     {
         return GetAggregatedProperty<IPlotTrace, T, T?>(SelectedTraces, propertySelector, value => value);
     }
+
+    static PlotViewModel()
+    {
+        ActivateCommand = new global::System.Windows.Input.RoutedCommand("Activate", typeof(BaseMarkerViewModel), new global::System.Windows.Input.InputGestureCollection
+        {
+            new global::System.Windows.Input.MouseGesture(global::System.Windows.Input.MouseAction.LeftClick)
+        });
+        ShowAxisExpressionsCommand = RegionCommands.ShowAxisExpressionsCommand;
+    }
+
 
     private static TResult GetAggregatedProperty<TSource, T, TResult>(IEnumerable<TSource> source, Func<TSource, T> propertySelector, Func<T, TResult> resultCorverter)
     {
