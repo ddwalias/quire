@@ -81,3 +81,28 @@ Shape experiments use a scratch console project outside the repo (`scratchpad/ex
 compared against the Mathcad IL with a normalizer (opcodes, call names, branch targets; local slots kept).
 That turned up that Roslyn in Release drops a named local that is assigned once and read later, and that
 hoisting case-section locals keeps slot numbers identical to the original.
+
+## Checkpoint update (later batches)
+
+Landed on main: `Native.PtcEquationEditor` `al` (9 members, incl. Equals, GetHashCode and both constructors),
+`k` (`b(IEquationModel)`, `a()`), `ac` (indexer via field `b_`, private `b(int,int)`), `am` (constructor, `a()`, `b()`),
+`af` (private attribute get/set helpers), `a3` (static instance, `a(MathNode)` and `a(MathNode, IEnumerable<int>)`),
+`av` (constructor, static `a(IList<MathNode>)`, static combine `a(av, av)` with a named bool local), and `a5`
+(five accessors and the static instance). Last project-wide gate: PASS, no failures.
+
+Gate note: `release_il.py --type` compares every stub inside the selected type and reports them as failures.
+For a type that still has stubs, run the project-wide gate (`--project Quire.EquationEditor` without `--type`), as lane_merge does.
+
+Parked in this update (each re-checked in the Mathcad IL):
+- `DotfuscatorAttribute`: the constructor starts with `ldarg.0; dup` before the base call (Dotfuscator-rewritten IL),
+  and the getters' `.maxstack` differs from Quire's (1 vs 8). Reverted to stubs.
+- `InfixMonomialToSExpressionTransform.b(string)`: MirrorBlocked (obfuscated array data).
+- `MathNodeDescriptorTable.GetFunctionOperatorDescriptor`: closure class `a` with method `a` (CS0542 group).
+- `at.c/d/e` handlers: already MirrorBlocked with the Mathcad branch-shape reasons.
+- `a5.b(r)` factory: MirrorBlocked-equivalent, left as stub; `a5.f()` depends on the excluded `aw` cluster.
+- `an` depends on `aw` methods (excluded cluster), left open.
+
+Still open (unblocked, large): `bp`, `bg`, `bl`, `a0`, `bo`, `bj`, `bh`, `m`, `j`, `n`, `a2`, `g`, `ap`,
+`PersistentDataObjects.MathTransformer` getters (try/catch with exception-type switch), `NavigatorSegment.a`,
+`XmlNodeToMathNodeTransform.g`, the `bq()` navigator overrides (`a8`, `a9`, `ba`–`be`, `bi`, `bk`, `bn`, `br`), and
+the iterator and closure groups listed above.
