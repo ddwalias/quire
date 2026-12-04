@@ -93,13 +93,12 @@ public partial class PlotModel3D
                 yield return calculatable;
             }
         }
-        if (!DebugTools.AssertNotNull(_traces, null).Passed)
+        if (DebugTools.AssertNotNull(_traces, null).Passed)
         {
-            yield break;
-        }
-        foreach (IPlotTraceModel3D trace in _traces)
-        {
-            yield return trace;
+            foreach (IPlotTraceModel3D trace in _traces)
+            {
+                yield return trace;
+            }
         }
     }
 
