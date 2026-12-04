@@ -504,7 +504,7 @@ internal partial class WorksheetVisualHelper
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal anchor; Modern Roslyn emits newobj Rect(Size) instead of in-place call Rect(Size) in ternary")]
+    [global::Quire.Mirror.MirrorBlocked("Branch layout and the in-place Rect now match; the remaining 12 hunks are local slot order. Mathcad gives the foreach-body locals unique slots 8-14 in source order while Roslyn reuses disjoint-scope slots, and hoisting them moves the foreach temporaries. Shapes tried: ternary with pattern cast; as-cast argument; flipped if/else assignment.")]
     public bool IsItemInView(IWhiteboardItem item, IWorksheetControl parentWorksheet) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public Point TranslateWorksheetItemsCanvasPointToWorksheet(Point point, IWorksheetViewModel worksheetViewModel, Direction? direction = null)
