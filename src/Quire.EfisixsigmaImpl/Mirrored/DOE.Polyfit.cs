@@ -153,6 +153,15 @@ public partial class Polyfit
         }
     }
 
+    public Polyfit(MatVal A, MatVal Y)
+    {
+        CheckDmatType(A, Y);
+        _threadLocalWork = new ThreadLocal<double[]>(() => new double[m_nfacts]);
+        m_tol = 1E-07;
+        m_IsScaleOn = false;
+        m_ConstTerm = true;
+    }
+
     private void unscale_polymat()
     {
         if (m_IsScaleOn)
@@ -269,6 +278,42 @@ public partial class Polyfit
         Array.Clear(m_polymat.m_rarr, 0, m_polymat.m_rarr.Length);
         CreateCumulativeMonomials(0, m_nfacts, degree);
         dofitting(ftyp);
+    }
+
+    public MatVal Multidfit(MatVal P, Function F)
+    {
+        MatVal matVal = m_A.Row(0);
+        NumVal numVal = null;
+        try
+        {
+            numVal = F.Call(matVal.Transpose(), P) as NumVal;
+        }
+        catch (AppException ex)
+        {
+            if (ex.Message.Equals("index out of bounds"))
+            {
+                AppException.Raise("wrong size vector", 3u);
+            }
+            else
+            {
+                throw;
+            }
+        }
+        if (numVal == null || numVal.Data.ip != 0.0)
+        {
+            AppException.Raise("function eval not pure real", 4u);
+        }
+        if (!Dim.Eq_b(m_Ydim, numVal.m_dim))
+        {
+            AppException.Raise("unit mismatch with function return", 2u);
+        }
+        MatVal matVal2 = Fitting.multidfit(m_tol, MatVal.StripDimension(m_A), MatVal.StripDimension(m_RHS), MatVal.StripDimension(P), F);
+        for (int i = 0; i < P.Rows; i++)
+        {
+            NumVal numVal2 = P.get_1(i) as NumVal;
+            matVal2.set_1(i, matVal2.m_rarr[i + matVal2.m_offset], numVal2.m_dim);
+        }
+        return matVal2;
     }
 
     private void CheckDmatType(MatVal A, MatVal Y)

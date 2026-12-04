@@ -12,10 +12,6 @@ namespace Quire.DOE;
 public partial class Polyfit : global::Quire.DOE.DoeAnlyz
 {
     [global::Quire.Mirror.MirrorStub]
-    public Polyfit(global::Quire.Mcd.MatVal A, global::Quire.Mcd.MatVal Y) { }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Mcd.MatVal Multidfit(global::Quire.Mcd.MatVal P, global::Quire.Mpl.Run.Function F) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public global::Quire.Mcd.MatVal getFitStatistics(double cip, bool coeffOnly) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("DOE.Polyfit+m_fittype, efisixsigma_")]
