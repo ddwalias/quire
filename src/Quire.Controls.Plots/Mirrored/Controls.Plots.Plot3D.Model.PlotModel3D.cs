@@ -534,7 +534,16 @@ public partial class PlotModel3D
         }
     }
 
-    public void Dispose() { }
+    public void Dispose()
+    {
+        for (int i = _traces.Count - 1; i >= 0; i--)
+        {
+            RemoveTrace(_traces[i]);
+        }
+        XAxis = null;
+        YAxis = null;
+        ZAxis = null;
+    }
 
     public override bool SetDataObject(IDeS11NProvider de11NProvider, plotType dataObject, IResultManager resultManager)
     {
