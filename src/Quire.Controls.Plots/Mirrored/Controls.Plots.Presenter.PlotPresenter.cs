@@ -298,8 +298,8 @@ internal partial class PlotPresenter
         }
         IEquationItem equationItem = axis1.Equations.ElementAt(index);
         IEquationItem equationItem2 = axis2.Equations.ElementAt(num);
-        int num2 = _model.Traces.Count((ITraceModel traceModel) => traceModel.GetAxis(AxesTypeToIndex.Index(axis1.Type)) == axis1);
-        bool isLastEquation = axis1.Equations.Count() - 1 == num2;
+        int tracesOnAxis = _model.Traces.Count((ITraceModel traceModel) => traceModel.GetAxis(AxesTypeToIndex.Index(axis1.Type)) == axis1);
+        bool isLastEquation = axis1.Equations.Count() - 1 == tracesOnAxis;
         if (isLastEquation)
         {
             if (trace == null)
