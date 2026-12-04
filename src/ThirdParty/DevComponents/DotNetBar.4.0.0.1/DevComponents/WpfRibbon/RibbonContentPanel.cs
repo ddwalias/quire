@@ -58,10 +58,19 @@ public partial class RibbonContentPanel
 
     [MirrorVerified("Release IL")]
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the Rect/GridLength temporaries in different local slots and pushes the 6.0 constant earlier; source form not found")]
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad calls InternalChildren and keeps the collection on the evaluation stack across the three null-initialized locals before GetEnumerator; C# initializes the locals before the foreach operand, so the sequence differs (same limitation as MeasureOverride)")]
-    protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented(); => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("Mathcad calls InternalChildren and keeps the collection on the evaluation stack across the three null-initialized locals before GetEnumerator; C# initializes the locals before the foreach operand, so the sequence differs")]
+    protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    [MirrorVerified("Release IL")]
+    [AttachedPropertyBrowsableForChildren]
+    public static eRibbonContentPart GetContentPart(UIElement element)
+    {
+        if (element == null)
+        {
+            throw new ArgumentNullException("elem");
+        }
+        return (eRibbonContentPart)element.GetValue(ContentPartProperty);
+    }
 
     [MirrorVerified("Release IL")]
     public static void SetContentPart(UIElement element, eRibbonContentPart part)
