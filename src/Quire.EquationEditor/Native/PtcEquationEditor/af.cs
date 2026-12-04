@@ -1,6 +1,6 @@
 #nullable disable
+using System.Globalization;
 using System.Xml;
-using Quire.Mirror;
 using Quire.Mirror;
 
 namespace Quire.Native.PtcEquationEditor;
@@ -24,4 +24,10 @@ internal partial class af
     {
         a_ = xmlElement;
     }
+
+    [MirrorVerified("Release IL")]
+    private int a(string attributeName) => int.Parse(a_.GetAttribute(attributeName), CultureInfo.InvariantCulture);
+
+    [MirrorVerified("Release IL")]
+    private void a(string attributeName, int value) => a_.SetAttribute(attributeName, value.ToString());
 }

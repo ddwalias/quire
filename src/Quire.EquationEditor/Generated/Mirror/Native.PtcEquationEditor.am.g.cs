@@ -19,10 +19,4 @@ internal partial class am
     private readonly global::Quire.Native.PtcEquationEditor.s b_;
     [global::Quire.Mirror.MirrorStub]
     private readonly global::Quire.Direction c;
-    [global::Quire.Mirror.MirrorStub]
-    public am(global::Quire.Native.PtcEquationEditor.al A_0) { }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Native.PtcEquationEditor.al b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Native.PtcEquationEditor.al a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
