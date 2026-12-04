@@ -278,9 +278,69 @@ internal partial class PlotPresenter
         CommandBuffer.Execute(new RemoveItemCommand(this, _model.PrimaryResultAxis, _model.rangeAxis, _model.PlotLegendModel, deletedItemIndex, equation, previousItemIndex, direction));
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad compares the trace count with ceq/brfalse where every idiomatic equality (== or !(!=)) emits bne.un; closure display class otherwise matches")]
-    private ITraceModel HandleEquationAdded(IAxisModel axis1, IAxisModel axis2, IPlotLegendModel plotLegendModel, ITraceModel trace, int index) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private ITraceModel HandleEquationAdded(IAxisModel axis1, IAxisModel axis2, IPlotLegendModel plotLegendModel, ITraceModel trace, int index)
+    {
+        if (axis2.Equations.Count() == 0)
+        {
+            return null;
+        }
+        int index2;
+        int num;
+        if (index >= axis2.Equations.Count())
+        {
+            num = axis2.Equations.Count() - 1;
+            index2 = index - num;
+        }
+        else
+        {
+            num = index;
+            index2 = 0;
+        }
+        IEquationItem equationItem = axis1.Equations.ElementAt(index);
+        IEquationItem equationItem2 = axis2.Equations.ElementAt(num);
+        int num2 = _model.Traces.Count((ITraceModel traceModel) => traceModel.GetAxis(AxesTypeToIndex.Index(axis1.Type)) == axis1);
+        bool isLastEquation = axis1.Equations.Count() - 1 == num2;
+        if (isLastEquation)
+        {
+            if (trace == null)
+            {
+                trace = AxesTypeToIndex.Index(axis1.Type) == AxesIndex.Range ? AddTrace(axis1, equationItem, axis2, equationItem2) : AddTrace(axis2, equationItem2, axis1, equationItem);
+            }
+            else
+            {
+                _model.AddTrace(trace);
+            }
+            IPlotTrace plotTrace = _view.AddTrace();
+            plotTrace.SetEquation(axis1.Type, equationItem.Equation);
+            plotTrace.SetEquation(axis2.Type, equationItem2.Equation);
+            if (AxesTypeToIndex.Index(axis1.Type) == AxesIndex.Range)
+            {
+                plotTrace.SetAxis(GetViewAxis(axis1), GetViewAxis(axis2));
+            }
+            else
+            {
+                plotTrace.SetAxis(GetViewAxis(axis2), GetViewAxis(axis1));
+            }
+            _tracesMap[trace] = plotTrace;
+            new TracePresenter(plotTrace, trace);
+            _view.FireCalculatableAdded(trace);
+            trace.AnalyzedDataChanged += SetCommonRange;
+            trace.ValidateTraceVsPlotType += () =>
+            {
+                CheckTraceVsPlotType(trace);
+            };
+            equationItem.AddTrace(trace);
+            equationItem2.AddTrace(trace, index2);
+            GetViewAxis(axis1).AddTraceToEquation(GetViewTrace(trace), equationItem.Equation);
+            GetViewAxis(axis2).AddTraceToEquation(GetViewTrace(trace), equationItem2.Equation, index2);
+            IPlotLegendItem legendItem = _view.PlotLegend.AddNewItemToPlotLegend(index, GetViewTrace(trace));
+            plotLegendModel.AddLegendItem(legendItem, index);
+            RearrangeTraces(axis2);
+            return trace;
+        }
+        RearrangeTraces(axis1);
+        return null;
+    }
 
     private ITraceModel AddTrace(IAxisModel axis1, IEquationItem equation1, IAxisModel axis2, IEquationItem equation2)
     {
