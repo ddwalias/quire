@@ -49,7 +49,7 @@ partial class CalculationController
         return calculationController;
     }
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad returns early through a separate ret (brtrue.s over ret); Roslyn merges the early return into the single exit (brfalse to ret)")]
+    [global::Quire.Mirror.MirrorBlocked("Body matches with the if-wrapped single exit, but the Each lambda is <Dispose>b__12_0 in Mathcad and b__21_0 in Quire: the number is Dispose's member ordinal, so Dispose must sit at member 12 of the class. Shapes tried: early return (50 instructions, 6 hunks); helper method (adds a call); inline if-wrapper (49 instructions, 5 hunks, all ordinal).")]
     public static void Dispose() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
     public static void UNITTEST_InitBuilder(global::Quire.Calculation.EngineBuilder engineBuilder)
