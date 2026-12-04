@@ -241,7 +241,7 @@ public partial class PlotViewModelBase<TModel>
         }
     }
 
-    public static readonly global::System.Windows.Input.RoutedCommand ShowAxisExpressionsCommand;
+    public static readonly global::System.Windows.Input.RoutedCommand ShowAxisExpressionsCommand = global::Quire.Controls.Core.RegionCommands.ShowAxisExpressionsCommand;
 
     internal event global::System.Action ModelChanged;
 

@@ -1112,6 +1112,37 @@ public partial class PlotTrace
 
     private readonly TemporaryStorageHelper _temporaryStorageHelper = new TemporaryStorageHelper();
         public static readonly global::System.Windows.DependencyProperty IsInPrintingProperty;
+
+        static PlotTrace()
+        {
+            _typeOfThis = typeof(PlotTrace);
+            RenderColorProperty = DependencyProperty.Register("RenderColor", typeof(Color), _typeOfThis, new FrameworkPropertyMetadata(default(Color), FrameworkPropertyMetadataOptions.AffectsRender));
+            SymbolProperty = DependencyProperty.Register("Symbol", typeof(TraceSymbol), _typeOfThis, new FrameworkPropertyMetadata(global::Quire.Controls.Plots.Presenter.TraceSymbol.none, FrameworkPropertyMetadataOptions.AffectsRender, TraceSymbolChangedCallback, CoerceSymbol));
+            SymbolWeightProperty = DependencyProperty.Register("SymbolWeight", typeof(double), _typeOfThis, new FrameworkPropertyMetadata(1.5, FrameworkPropertyMetadataOptions.AffectsRender, TraceChangedCallback));
+            SymbolFrequencyProperty = DependencyProperty.Register("SymbolFrequency", typeof(double), _typeOfThis, new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender, TraceChangedCallback));
+            LineStyleProperty = DependencyProperty.Register("LineStyle", typeof(LineStyle), _typeOfThis, new FrameworkPropertyMetadata(LineStyle.Solid, FrameworkPropertyMetadataOptions.AffectsRender, TraceLineStyleChangedCallback, CoerceLineStyle));
+            LineWeightProperty = DependencyProperty.Register("LineWeight", typeof(double), _typeOfThis, new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender, TypeChangedCallback));
+            TypeProperty = DependencyProperty.Register("Type", typeof(TraceType), _typeOfThis, new FrameworkPropertyMetadata(TraceType.Lines, FrameworkPropertyMetadataOptions.AffectsRender, TypeChangedCallback));
+            LabelProperty = DependencyProperty.Register("Label", typeof(string), _typeOfThis, new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, TraceChangedCallback));
+            PlottingPointsProperty = DependencyProperty.Register("PlottingPoints", typeof(IEnumerable<Point>), _typeOfThis, new FrameworkPropertyMetadata(new PointCollection(), FrameworkPropertyMetadataOptions.AffectsRender));
+            SynchronizationStatusProperty = DependencyProperty.Register("SynchronizationStatus", typeof(SynchronizationStatus), _typeOfThis, new PropertyMetadata(SynchronizationStatus.Synchronized));
+            CalculatingStatusProperty = DependencyProperty.Register("CalculatingStatus", typeof(CalculatingStatus), _typeOfThis, new PropertyMetadata(CalculatingStatus.Idle, CalculatingStatusChanged));
+            HasPointsProperty = DependencyProperty.Register("HasPoints", typeof(bool), _typeOfThis);
+            IsSelectedProperty = DependencyProperty.Register("IsSelected", typeof(bool), _typeOfThis);
+            IsCommittedProperty = DependencyProperty.Register("IsCommitted", typeof(bool), _typeOfThis, new PropertyMetadata(false));
+            HasEquationErrorProperty = DependencyProperty.Register("HasEquationError", typeof(bool), _typeOfThis, new PropertyMetadata(false));
+            NumberOfPointsProperty = DependencyProperty.Register("NumberOfPoints", typeof(int), _typeOfThis, new FrameworkPropertyMetadata(500, NumberOfPointsChangedCallback, NumberOfPointsCoerceValue));
+            IsNumOfPointsMutableProperty = DependencyProperty.Register("IsNumOfPointsMutable", typeof(bool), _typeOfThis, new FrameworkPropertyMetadata(false, IsNumOfPointsMutableChangedCallback));
+            _xMinGapPropertyKey = DependencyProperty.RegisterReadOnly("XMinGap", typeof(double), _typeOfThis, new FrameworkPropertyMetadata(0.0));
+            _yMinGapPropertyKey = DependencyProperty.RegisterReadOnly("YMinGap", typeof(double), _typeOfThis, new FrameworkPropertyMetadata(0.0));
+            ResultValidProperty = DependencyProperty.Register("ResultValid", typeof(bool), typeof(PlotTrace));
+            ImageRendererProperty = DependencyProperty.Register("ImageRenderer", typeof(BitmapSource), _typeOfThis, new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnImageRendererChanged));
+            UseTraceInvalidStyleProperty = DependencyProperty.Register("UseTraceInvalidStyle", typeof(bool), _typeOfThis, new FrameworkPropertyMetadata(false, HandleUseTraceInvalidStylechanged));
+            XMinGapProperty = _xMinGapPropertyKey.DependencyProperty;
+            YMinGapProperty = _yMinGapPropertyKey.DependencyProperty;
+            _printerDpi = new Size(ControlSettings.Instance.DensityPointsPrintDPI, ControlSettings.Instance.DensityPointsPrintDPI);
+            IsInPrintingProperty = DocumentAttachedProperties.IsInPrintingProperty.AddOwner(_typeOfThis, new FrameworkPropertyMetadata(IsInPrintingPropertyChanged));
+        }
         private bool _contentLoaded;
 
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.PlotTrace+CopiedImageRenderer, Ptc.Controls.Plots")]
