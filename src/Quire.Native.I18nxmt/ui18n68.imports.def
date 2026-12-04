@@ -1,0 +1,6 @@
+LIBRARY Quire.Native.Ui18n68.dll
+EXPORTS
+    ucol_open_68
+    ucol_close_68
+    ucol_strcoll_68
+    ucol_setAttribute_68

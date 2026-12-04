@@ -28827,6 +28827,8 @@ namespace icu_68::units  (5 exports)
 (global scope)  (1 exports)
     class icu_68::UnicodeString & __ptr64 __cdecl uspoof_getSkeletonUnicodeString_68(struct USpoofChecker const * __ptr64,unsigned int,class icu_68::UnicodeString const & __ptr64,class icu_68::UnicodeString & __ptr64,enum UErrorCode * __ptr64)
 
+== chartappole_sh/i18nxmt.dll: 0 classes, 0 member exports, 0 namespace-scope, 0 global C++, 4 undecorated (C) exports
+
 == chartappole_sh/libpngmt.dll: 0 classes, 0 member exports, 0 namespace-scope, 0 global C++, 251 undecorated (C) exports
 
 == chartappole_sh/libtiffmt.dll: 0 classes, 0 member exports, 0 namespace-scope, 0 global C++, 201 undecorated (C) exports

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T12:15:59+00:00",
-  "revision": "82e85ef19071810b738f1e702c68027d44743ee0",
+  "generated_at": "2026-12-04T22:37:34+00:00",
+  "revision": "8d8f822cca94311f0fe6249e40b9e7a42a1e11cf",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -155,8 +155,8 @@
         "abstract": 38
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 7,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.McdTranslator"
@@ -260,7 +260,7 @@
       ],
       "tiers": {},
       "scope": "deferred / out of scope",
-      "stub_bodies": 92,
+      "stub_bodies": 30,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -1933,7 +1933,7 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 121,
+      "stub_bodies": 123,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -3585,7 +3585,7 @@
         "abstract": 0
       },
       "scope": "active / mixed",
-      "stub_bodies": 15,
+      "stub_bodies": 1,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -3993,7 +3993,7 @@
         "abstract": 1
       },
       "scope": "active / mixed",
-      "stub_bodies": 48,
+      "stub_bodies": 14,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -4364,7 +4364,7 @@
         "abstract": 1
       },
       "scope": "active / mixed",
-      "stub_bodies": 12,
+      "stub_bodies": 1,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -6086,7 +6086,7 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 218,
+      "stub_bodies": 232,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -10805,7 +10805,7 @@
         "abstract": 21
       },
       "scope": "active / mixed",
-      "stub_bodies": 3,
+      "stub_bodies": 2,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11083,7 +11083,7 @@
         "abstract": 151
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 2,
+      "stub_bodies": 1,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11244,7 +11244,7 @@
         "abstract": 596
       },
       "scope": "active / mixed",
-      "stub_bodies": 43,
+      "stub_bodies": 27,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11321,8 +11321,8 @@
         "abstract": 23
       },
       "scope": "active / mixed",
-      "stub_bodies": 2,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Controls.Worksheet"
@@ -11393,7 +11393,7 @@
         "abstract": 4
       },
       "scope": "active / mixed",
-      "stub_bodies": 20,
+      "stub_bodies": 10,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11586,7 +11586,7 @@
         "abstract": 574
       },
       "scope": "active / mixed",
-      "stub_bodies": 124,
+      "stub_bodies": 115,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11831,7 +11831,7 @@
         "abstract": 856
       },
       "scope": "active / mixed",
-      "stub_bodies": 518,
+      "stub_bodies": 370,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -12503,7 +12503,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.CoreutilsSh",
@@ -12549,7 +12549,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.ExitloggerAppSh"
@@ -12606,7 +12606,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.ExitloggerAppSh"
@@ -12834,9 +12834,40 @@
       "dependents": [
         "Quire.Native.CoretoolsSh",
         "Quire.Native.CoreutilsSh",
+        "Quire.Native.I18nxmt",
         "Quire.Native.Licommonmt",
         "Quire.Native.Limanifestmt"
       ],
+      "satellites": []
+    },
+    {
+      "name": "Quire.Native.I18nxmt",
+      "original": {
+        "name": "i18nxmt",
+        "file": "chartappole_sh/i18nxmt.dll",
+        "mvid": null,
+        "references": [],
+        "native_imports": [
+          "i18nmt",
+          "ui18n68",
+          "vcruntime140"
+        ]
+      },
+      "language": "Native",
+      "host": null,
+      "split": false,
+      "interim": null,
+      "project_references": [],
+      "dependencies": [
+        "Quire.Native.I18nmt",
+        "Quire.Native.Ui18n68"
+      ],
+      "tiers": {},
+      "scope": "outside the IL gate (D10)",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
+      "audit": null,
+      "dependents": [],
       "satellites": []
     },
     {
@@ -12898,7 +12929,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [],
       "satellites": []
@@ -12923,7 +12954,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [],
       "satellites": []
@@ -12951,7 +12982,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [],
       "satellites": []
@@ -12976,7 +13007,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [],
       "satellites": []
@@ -13575,7 +13606,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.Creo3dfit",
@@ -13637,7 +13668,9 @@
       "stub_bodies": 0,
       "status": "not started",
       "audit": null,
-      "dependents": [],
+      "dependents": [
+        "Quire.Native.I18nxmt"
+      ],
       "satellites": []
     },
     {
@@ -13739,7 +13772,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.Limanifestmt"
@@ -13766,7 +13799,7 @@
       "tiers": {},
       "scope": "outside the IL gate (D10)",
       "stub_bodies": 0,
-      "status": "not started",
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire.Native.Libpngmt"
@@ -13839,42 +13872,7 @@
       "satellites": []
     },
     {
-      "file": "chartappole_sh/i18nxmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D38",
-      "used_by": [],
-      "satellites": []
-    },
-    {
       "file": "chartappole_sh/ic_sh.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D38",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "chartappole_sh/libgifmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D38",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "chartappole_sh/libjpegmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D38",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "chartappole_sh/libpngmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D38",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "chartappole_sh/libtiffmt.dll",
       "kind": "native",
       "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
@@ -14140,13 +14138,6 @@
       "satellites": []
     },
     {
-      "file": "chartappole_sh/ui18n68.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D38",
-      "used_by": [],
-      "satellites": []
-    },
-    {
       "file": "chartappole_sh/unifilesmt.dll",
       "kind": "native",
       "treatment": "pending: PTC Creo platform, mirrored under D38",
@@ -14155,13 +14146,6 @@
     },
     {
       "file": "chartappole_sh/utfstrmt.dll",
-      "kind": "native",
-      "treatment": "pending: PTC Creo platform, mirrored under D38",
-      "used_by": [],
-      "satellites": []
-    },
-    {
-      "file": "chartappole_sh/zlib-ngmt.dll",
       "kind": "native",
       "treatment": "pending: PTC Creo platform, mirrored under D38",
       "used_by": [],
@@ -14551,6 +14535,7 @@
         "Quire.Native.Engutils",
         "Quire.Native.ExitloggerAppSh",
         "Quire.Native.I18nmt",
+        "Quire.Native.I18nxmt",
         "Quire.Native.Liappcoremt",
         "Quire.Native.Libgifmt",
         "Quire.Native.Libjpegmt",
@@ -14794,6 +14779,7 @@
       "Quire.EquationEditor",
       "Quire.Native.Asyncoremt",
       "Quire.Native.CoretoolsSh",
+      "Quire.Native.I18nxmt",
       "Quire.Native.Msmpl"
     ],
     [

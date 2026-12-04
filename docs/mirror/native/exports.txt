@@ -68141,6 +68141,12 @@
   @6264  ztrans_setTime_68
   @6265  ztrans_setTo_68
 
+== chartappole_sh/i18nxmt.dll: 4 exports
+  @1     btkUCol_CreateNew
+  @2     btkUCol_Dispose
+  @3     btkUCol_SetAttribute
+  @4     btkUCol_WStrColl
+
 == chartappole_sh/libpngmt.dll: 251 exports
   @1     png_access_version_number
   @2     png_benign_error

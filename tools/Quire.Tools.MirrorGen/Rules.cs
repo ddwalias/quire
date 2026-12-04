@@ -193,7 +193,7 @@ public sealed class Rules
     /// <summary>The DLL of a native target relative to the install directory: most sit in its root, the chart libraries
     /// that have no root copy sit in chartappole_sh (D40).</summary>
     public static string NativeFile(string asm) => asm.ToLowerInvariant() is "libgifmt" or "libjpegmt" or "libpngmt" or "libtiffmt"
-        or "ui18n68" or "zlib-ngmt" ? "chartappole_sh/" + asm + ".dll" : asm + ".dll";
+        or "i18nxmt" or "ui18n68" or "zlib-ngmt" ? "chartappole_sh/" + asm + ".dll" : asm + ".dll";
 
     /// <summary>e.g. efiio_ → EfiioImpl, mcfront12 → Mcfront12, engutils-mgd → EngutilsMgd.</summary>
     public static string NativeAssemblyName(string asm)
@@ -230,7 +230,7 @@ public sealed class Rules
             "MplSexpr", "MplUnitSystemSI"]),
         (Language.Native, ["asyncoremt", "baselibmt", "coretools_sh", "coreutils_sh", "creo3dfit", "dlmmgrmt", "efistatsci_", "efisymbolics-umgd", "engutils", "exitlogger_app_sh", "i18nmt", "liappcoremt", "licommonmt", "limanifestmt",
             "lutilsmt", "mcaduser", "mctranslator", "mshex", "msmpl", "mspcons", "msprolog", "rtlcoremt", "srvcmgrmt",
-            "telecon_utils", "utfstrmt", "utl",
+            "telecon_utils", "utfstrmt", "utl", "i18nxmt",
             // D40: third-party libraries PTC builds from source; Quire builds the same upstream version
             "cryptomt", "libgifmt", "libjpegmt", "libpngmt", "libtiffmt", "ucore68", "udata68", "ui18n68", "xercescmt",
             "zlib-ngmt"]));

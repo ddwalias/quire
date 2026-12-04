@@ -5,8 +5,8 @@ components outside .NET metadata.
 
 | Output | Contents |
 |---|---|
-| exports.txt | 42000 exports listed across 36 DLLs |
-| classes.txt | 1867 exported classes (82 of them C++ standard library instantiations) with 24695 member exports; 1231 namespace-scope and 907 global C++ exports; 15167 undecorated (C) exports |
+| exports.txt | 42004 exports listed across 37 DLLs |
+| classes.txt | 1867 exported classes (82 of them C++ standard library instantiations) with 24695 member exports; 1231 namespace-scope and 907 global C++ exports; 15171 undecorated (C) exports |
 | scripts.txt: lisp | 3 files; 8 def-node-property, 2 define-mapper, 74 defmacro, 390 defun, 3 export, 2 in-package, 3 use-package |
 | scripts.txt: prolog | 11 files; 712 predicates (name/arity per file), 2012 clauses, 8 directives, 0 unrecognised top-level data |
 | scripts.txt: axiom | 86 NRLIB packages (64 MC, 22 other), 2497 operation names, 0 without a readable index; 3 other entries |
@@ -47,6 +47,7 @@ components outside .NET metadata.
 | ucore68.dll | 3106 | 3106 | 2210 |  |
 | udata68.dll | 1 | 1 | 0 |  |
 | chartappole_sh/ui18n68.dll | 6265 | 6265 | 5612 |  |
+| chartappole_sh/i18nxmt.dll | 4 | 4 | 0 |  |
 | chartappole_sh/libpngmt.dll | 251 | 251 | 0 |  |
 | chartappole_sh/libtiffmt.dll | 201 | 201 | 0 |  |
 | chartappole_sh/libgifmt.dll | 49 | 49 | 0 |  |

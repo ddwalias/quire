@@ -20,7 +20,7 @@ public static class NativeInventory
         "rtlcoremt.dll", "utfstrmt.dll", "baselibmt.dll", "asyncoremt.dll", "dlmmgrmt.dll", "srvcmgrmt.dll", "i18nmt.dll",
         "limanifestmt.dll", "licommonmt.dll", "lutilsmt.dll", "telecon_utils.dll", "liappcoremt.dll", "coretools_sh.dll",
         "coreutils_sh.dll", "exitlogger_app_sh.dll",
-        "cryptomt.dll", "xercescmt.dll", "ucore68.dll", "udata68.dll", "chartappole_sh/ui18n68.dll", "chartappole_sh/libpngmt.dll",
+        "cryptomt.dll", "xercescmt.dll", "ucore68.dll", "udata68.dll", "chartappole_sh/ui18n68.dll", "chartappole_sh/i18nxmt.dll", "chartappole_sh/libpngmt.dll",
         "chartappole_sh/libtiffmt.dll", "chartappole_sh/libgifmt.dll", "chartappole_sh/libjpegmt.dll", "chartappole_sh/zlib-ngmt.dll",
     ];
     const uint UndnameComplete = 0x0000, UndnameNameOnly = 0x1000;

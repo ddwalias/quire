@@ -1,0 +1,3 @@
+LIBRARY Quire.Native.I18nmt.dll
+EXPORTS
+    uTranslateError

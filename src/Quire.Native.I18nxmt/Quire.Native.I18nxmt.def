@@ -1,0 +1,5 @@
+EXPORTS
+    btkUCol_CreateNew @1
+    btkUCol_Dispose @2
+    btkUCol_SetAttribute @3
+    btkUCol_WStrColl @4

@@ -1,7 +1,7 @@
 # Assembly dependency map
 
 Generated from installed Mathcad assembly metadata, PE imports and evaluated Release project references.
-Snapshot: 2026-12-02T12:15:59+00:00; revision `82e85ef19071`.
+Snapshot: 2026-12-04T22:37:34+00:00; revision `8d8f822cca94`.
 
 This is a planning aid for step 1 of the [five-step workflow](PLAN.md). It adds no validation step.
 
@@ -53,7 +53,7 @@ The rows are dependency order, not a claim that any assembly is already complete
 | 1 | `Quire.Automation`, `Quire.AutomationPrivate`, `Quire.Core`, `Quire.DevComponents.WpfDock`, `Quire.EngNotebook.Automation`, `Quire.EngNotebookPlus.Automation`, `Quire.Engine.Misc`, `Quire.Interop.Mathcad`, `Quire.Interop.MathcadOld`, `Quire.Interop.VSInterfacesLib`, `Quire.Mpl.Emit`, `Quire.Native.Cryptomt` (native), `Quire.Native.Libgifmt` (native), `Quire.Native.Libjpegmt` (native), `Quire.Native.Libtiffmt` (native), `Quire.Native.Mshex` (native), `Quire.Native.Mspcons` (native), `Quire.Native.Rtlcoremt` (native), `Quire.Native.Udata68` (native), `Quire.Native.Utl` (native), `Quire.Native.Xercescmt` (native), `Quire.Native.ZlibNgmt` (native), `Quire.Utils` |
 | 2 | `Quire.Calculation.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.Engine.Utl`, `Quire.Media3D`, `Quire.Mpl`, `Quire.Native.EfisymbolicsUmgd` (native), `Quire.Native.Engutils` (native), `Quire.Native.Libpngmt` (native), `Quire.Native.Mcaduser` (native), `Quire.Native.Msprolog` (native), `Quire.Native.Ucore68` (native), `Quire.Native.Utfstrmt` (native) |
 | 3 | `Quire.Controls.Core`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Baselibmt` (native), `Quire.Native.Creo3dfit` (native), `Quire.Native.I18nmt` (native), `Quire.Native.Ui18n68` (native) |
-| 4 | `Quire.EquationEditor`, `Quire.Native.Asyncoremt` (native), `Quire.Native.CoretoolsSh` (native), `Quire.Native.Msmpl` (native) |
+| 4 | `Quire.EquationEditor`, `Quire.Native.Asyncoremt` (native), `Quire.Native.CoretoolsSh` (native), `Quire.Native.I18nxmt` (native), `Quire.Native.Msmpl` (native) |
 | 5 | `Quire.Controls.EquationControl`, `Quire.EfiAffine`, `Quire.EfiBessel`, `Quire.EfiData`, `Quire.EfiDebug`, `Quire.EfiFinance`, `Quire.EfiFourier`, `Quire.EfiIO`, `Quire.EfiImage`, `Quire.EfiSignal`, `Quire.EfiSixsigma`, `Quire.EfiSpecial`, `Quire.EfiStatistics`, `Quire.EfiWavelets`, `Quire.McdEfi`, `Quire.MplConstants`, `Quire.MplModule`, `Quire.MplPrelude`, `Quire.MplPrimitives`, `Quire.MplSexpr`, `Quire.Native.Dlmmgrmt` (native), `Quire.Ptc.OleInterop` |
 | 6 | `Quire.Controls.Include`, `Quire.Controls.Text`, `Quire.Efiutl`, `Quire.Hashtable`, `Quire.McdRun`, `Quire.McdStaticUnitSystem`, `Quire.MplMacro`, `Quire.MplUnitSystemSI`, `Quire.Native.CoreutilsSh` (native), `Quire.Native.Srvcmgrmt` (native) |
 | 7 | `Quire.Controls.Plots`, `Quire.Controls.Whiteboard`, `Quire.EfibesselImpl`, `Quire.EficoreImpl`, `Quire.EfidebugImpl`, `Quire.EfigraphicsImpl`, `Quire.EfispecialImpl`, `Quire.EfisymbolicsImpl`, `Quire.McdStaticUnitSystemCGS`, `Quire.McdStaticUnitSystemNone`, `Quire.McdStaticUnitSystemSI`, `Quire.Native.EfistatsciImpl` (native), `Quire.Native.Limanifestmt` (native), `Quire.Native.Mctranslator` (native) |
@@ -97,7 +97,8 @@ Splitting one out means creating its target and moving its members in the same c
 | `Quire.Native.EfisymbolicsUmgd` | `efisymbolics-umgd.dll` | `Quire.Native.Utl` | None |
 | `Quire.Native.Engutils` | `engutils.dll` | `Quire.Native.Mshex` | `Quire.EngutilsMgd`, `Quire.Mccore12`, `Quire.Native.Mctranslator` |
 | `Quire.Native.ExitloggerAppSh` | `exitlogger_app_sh.dll` | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Cryptomt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.TeleconUtils` | None |
-| `Quire.Native.I18nmt` | `i18nmt.dll` | `Quire.Native.Rtlcoremt`, `Quire.Native.Ucore68`, `Quire.Native.Utfstrmt` | `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Licommonmt`, `Quire.Native.Limanifestmt` |
+| `Quire.Native.I18nmt` | `i18nmt.dll` | `Quire.Native.Rtlcoremt`, `Quire.Native.Ucore68`, `Quire.Native.Utfstrmt` | `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.I18nxmt`, `Quire.Native.Licommonmt`, `Quire.Native.Limanifestmt` |
+| `Quire.Native.I18nxmt` | `chartappole_sh/i18nxmt.dll` | `Quire.Native.I18nmt`, `Quire.Native.Ui18n68` | None |
 | `Quire.Native.Liappcoremt` | `liappcoremt.dll` | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | None |
 | `Quire.Native.Libgifmt` | `chartappole_sh/libgifmt.dll` | None | None |
 | `Quire.Native.Libjpegmt` | `chartappole_sh/libjpegmt.dll` | None | None |
@@ -117,7 +118,7 @@ Splitting one out means creating its target and moving its members in the same c
 | `Quire.Native.TeleconUtils` | `telecon_utils.dll` | `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt` | `Quire.Native.ExitloggerAppSh` |
 | `Quire.Native.Ucore68` | `ucore68.dll` | `Quire.Native.Udata68` | `Quire.Native.Creo3dfit`, `Quire.Native.I18nmt`, `Quire.Native.Ui18n68` |
 | `Quire.Native.Udata68` | `udata68.dll` | None | `Quire.Native.Ucore68` |
-| `Quire.Native.Ui18n68` | `chartappole_sh/ui18n68.dll` | `Quire.Native.Ucore68` | None |
+| `Quire.Native.Ui18n68` | `chartappole_sh/ui18n68.dll` | `Quire.Native.Ucore68` | `Quire.Native.I18nxmt` |
 | `Quire.Native.Utfstrmt` | `utfstrmt.dll` | `Quire.Native.Rtlcoremt` | `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.I18nmt`, `Quire.Native.Limanifestmt` |
 | `Quire.Native.Utl` | `utl.dll` | None | `Quire.EfimatrixImpl`, `Quire.EfisymbolicsImpl`, `Quire.Efiutl`, `Quire.Engine`, `Quire.Engine.Utl`, `Quire.EngutilsMgd`, `Quire.Mccore12`, `Quire.Mcdepman`, `Quire.Mceng`, `Quire.Mcfront12`, `Quire.Mslisp`, `Quire.Native.EfisymbolicsUmgd`, `Quire.Native.Mcaduser`, `Quire.Native.Mctranslator`, `Quire.Native.Msmpl`, `Quire.Native.Msprolog` |
 | `Quire.Native.Xercescmt` | `xercescmt.dll` | None | `Quire.Native.Limanifestmt` |
@@ -261,30 +262,31 @@ flowchart TD
     a128["Quire.Native.Engutils (Native)"]
     a129["Quire.Native.ExitloggerAppSh (Native)"]
     a130["Quire.Native.I18nmt (Native)"]
-    a131["Quire.Native.Liappcoremt (Native)"]
-    a132["Quire.Native.Libgifmt (Native)"]
-    a133["Quire.Native.Libjpegmt (Native)"]
-    a134["Quire.Native.Libpngmt (Native)"]
-    a135["Quire.Native.Libtiffmt (Native)"]
-    a136["Quire.Native.Licommonmt (Native)"]
-    a137["Quire.Native.Limanifestmt (Native)"]
-    a138["Quire.Native.Lutilsmt (Native)"]
-    a139["Quire.Native.Mcaduser (Native)"]
-    a140["Quire.Native.Mctranslator (Native)"]
-    a141["Quire.Native.Mshex (Native)"]
-    a142["Quire.Native.Msmpl (Native)"]
-    a143["Quire.Native.Mspcons (Native)"]
-    a144["Quire.Native.Msprolog (Native)"]
-    a145["Quire.Native.Rtlcoremt (Native)"]
-    a146["Quire.Native.Srvcmgrmt (Native)"]
-    a147["Quire.Native.TeleconUtils (Native)"]
-    a148["Quire.Native.Ucore68 (Native)"]
-    a149["Quire.Native.Udata68 (Native)"]
-    a150["Quire.Native.Ui18n68 (Native)"]
-    a151["Quire.Native.Utfstrmt (Native)"]
-    a152["Quire.Native.Utl (Native)"]
-    a153["Quire.Native.Xercescmt (Native)"]
-    a154["Quire.Native.ZlibNgmt (Native)"]
+    a131["Quire.Native.I18nxmt (Native)"]
+    a132["Quire.Native.Liappcoremt (Native)"]
+    a133["Quire.Native.Libgifmt (Native)"]
+    a134["Quire.Native.Libjpegmt (Native)"]
+    a135["Quire.Native.Libpngmt (Native)"]
+    a136["Quire.Native.Libtiffmt (Native)"]
+    a137["Quire.Native.Licommonmt (Native)"]
+    a138["Quire.Native.Limanifestmt (Native)"]
+    a139["Quire.Native.Lutilsmt (Native)"]
+    a140["Quire.Native.Mcaduser (Native)"]
+    a141["Quire.Native.Mctranslator (Native)"]
+    a142["Quire.Native.Mshex (Native)"]
+    a143["Quire.Native.Msmpl (Native)"]
+    a144["Quire.Native.Mspcons (Native)"]
+    a145["Quire.Native.Msprolog (Native)"]
+    a146["Quire.Native.Rtlcoremt (Native)"]
+    a147["Quire.Native.Srvcmgrmt (Native)"]
+    a148["Quire.Native.TeleconUtils (Native)"]
+    a149["Quire.Native.Ucore68 (Native)"]
+    a150["Quire.Native.Udata68 (Native)"]
+    a151["Quire.Native.Ui18n68 (Native)"]
+    a152["Quire.Native.Utfstrmt (Native)"]
+    a153["Quire.Native.Utl (Native)"]
+    a154["Quire.Native.Xercescmt (Native)"]
+    a155["Quire.Native.ZlibNgmt (Native)"]
     a1 --> a0
     a60 --> a1
     a47 --> a1
@@ -293,8 +295,8 @@ flowchart TD
     a1 --> a2
     a62 --> a2
     a110 --> a4
-    a142 -.-> a5
-    a142 -.-> a6
+    a143 -.-> a5
+    a143 -.-> a6
     a53 -.-> a7
     a9 --> a8
     a32 -.-> a9
@@ -302,30 +304,30 @@ flowchart TD
     a57 --> a10
     a68 --> a10
     a53 -.-> a11
-    a142 -.-> a12
+    a143 -.-> a12
     a9 -.-> a13
     a21 -.-> a13
     a44 -.-> a13
     a83 -.-> a13
-    a142 -.-> a14
+    a143 -.-> a14
     a53 -.-> a15
     a17 --> a16
     a68 --> a16
     a32 --> a17
-    a142 -.-> a18
+    a143 -.-> a18
     a21 -.-> a19
     a21 --> a20
     a27 -.-> a21
-    a142 -.-> a22
+    a143 -.-> a22
     a32 -.-> a23
     a25 --> a24
     a68 --> a24
     a53 -.-> a25
     a123 -.-> a25
-    a142 -.-> a26
+    a143 -.-> a26
     a23 --> a27
     a126 -.-> a27
-    a142 -.-> a28
+    a143 -.-> a28
     a30 -.-> a29
     a32 -.-> a29
     a126 -.-> a29
@@ -337,18 +339,18 @@ flowchart TD
     a31 --> a34
     a9 --> a34
     a25 --> a34
-    a142 -.-> a35
+    a143 -.-> a35
     a23 -.-> a36
     a126 -.-> a36
-    a142 -.-> a37
+    a143 -.-> a37
     a13 --> a38
     a40 --> a39
     a68 --> a39
     a9 -.-> a40
     a21 -.-> a40
-    a142 -.-> a41
+    a143 -.-> a41
     a53 -.-> a42
-    a142 -.-> a43
+    a143 -.-> a43
     a23 -.-> a44
     a126 -.-> a44
     a47 --> a45
@@ -367,7 +369,7 @@ flowchart TD
     a49 --> a52
     a32 --> a52
     a84 --> a53
-    a142 -.-> a54
+    a143 -.-> a54
     a23 -.-> a55
     a1 --> a56
     a128 -.-> a56
@@ -379,8 +381,8 @@ flowchart TD
     a111 --> a63
     a112 --> a63
     a67 --> a64
-    a139 -.-> a64
     a140 -.-> a64
+    a141 -.-> a64
     a14 --> a65
     a16 --> a65
     a24 --> a65
@@ -393,7 +395,7 @@ flowchart TD
     a38 --> a65
     a42 --> a65
     a55 --> a65
-    a142 -.-> a66
+    a143 -.-> a66
     a58 --> a67
     a88 --> a68
     a88 --> a69
@@ -419,19 +421,19 @@ flowchart TD
     a83 --> a82
     a64 --> a82
     a95 --> a82
-    a142 -.-> a84
-    a142 -.-> a86
+    a143 -.-> a84
+    a143 -.-> a86
     a88 --> a87
-    a142 -.-> a88
-    a142 -.-> a89
+    a143 -.-> a88
+    a143 -.-> a89
     a85 --> a90
-    a142 -.-> a91
+    a143 -.-> a91
     a86 --> a92
     a88 --> a92
     a90 --> a93
-    a141 -.-> a93
+    a142 -.-> a93
     a90 --> a94
-    a141 -.-> a94
+    a142 -.-> a94
     a96 --> a95
     a56 --> a96
     a98 --> a97
@@ -461,44 +463,46 @@ flowchart TD
     a110 --> a115
     a110 --> a116
     a121 -.-> a116
-    a152 -.-> a118
+    a153 -.-> a118
     a120 -.-> a119
-    a151 -.-> a120
+    a152 -.-> a120
     a120 -.-> a121
     a130 -.-> a121
     a121 -.-> a122
     a125 -.-> a122
-    a148 -.-> a123
+    a149 -.-> a123
     a119 -.-> a125
     a53 -.-> a126
-    a152 -.-> a127
-    a141 -.-> a128
+    a153 -.-> a127
+    a142 -.-> a128
     a122 -.-> a129
     a124 -.-> a129
-    a147 -.-> a129
-    a148 -.-> a130
-    a151 -.-> a130
-    a136 -.-> a131
-    a154 -.-> a134
-    a137 -.-> a136
-    a130 -.-> a137
-    a146 -.-> a137
-    a153 -.-> a137
-    a136 -.-> a138
-    a152 -.-> a139
-    a53 -.-> a140
-    a128 -.-> a140
-    a144 -.-> a140
-    a93 -.-> a142
-    a94 -.-> a142
-    a152 -.-> a142
-    a143 -.-> a144
-    a152 -.-> a144
-    a125 -.-> a146
-    a138 -.-> a147
-    a149 -.-> a148
-    a148 -.-> a150
-    a145 -.-> a151
+    a148 -.-> a129
+    a149 -.-> a130
+    a152 -.-> a130
+    a130 -.-> a131
+    a151 -.-> a131
+    a137 -.-> a132
+    a155 -.-> a135
+    a138 -.-> a137
+    a130 -.-> a138
+    a147 -.-> a138
+    a154 -.-> a138
+    a137 -.-> a139
+    a153 -.-> a140
+    a53 -.-> a141
+    a128 -.-> a141
+    a145 -.-> a141
+    a93 -.-> a143
+    a94 -.-> a143
+    a153 -.-> a143
+    a144 -.-> a145
+    a153 -.-> a145
+    a125 -.-> a147
+    a139 -.-> a148
+    a150 -.-> a149
+    a149 -.-> a151
+    a146 -.-> a152
 ```
 
 ## Status
@@ -510,9 +514,9 @@ IL counts are the last recorded Release audit of that original’s rows.
 |---|---|---|---|---|---:|---|---|---|
 | `Quire.Automation.Native` | `automation.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Interop.Mathcad`, `Quire.Mpl` | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Automationmgd` | `automationmgd.dll` | CSharp | split | `Quire.AutomationPrivate`, `Quire.EfiSymbolicsEmitter`, `Quire.Interop.Mathcad`, `Quire.Mpl`, `Quire.Utils` | 0 | active / mixed | unconfirmed | Not recorded |
-| `Quire.Componentsmgd` | `componentsmgd.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Interop.Mathcad`, `Quire.Interop.VSInterfacesLib`, `Quire.Mpl` | 7 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.Componentsmgd` | `componentsmgd.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Interop.Mathcad`, `Quire.Interop.VSInterfacesLib`, `Quire.Mpl` | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.DevComponents.WpfDock` | `DevComponents.WpfDock.dll` | CSharp | split | None | 2 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.DevComponents.WpfRibbon` | `DevComponents.WpfRibbon.dll` | CSharp | split | `Quire.Core` | 92 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.DevComponents.WpfRibbon` | `DevComponents.WpfRibbon.dll` | CSharp | split | `Quire.Core` | 30 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiAffine` | `efiaffine.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiBessel` | `efibessel.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfibesselImpl` | `efibessel_.dll` | CppCli | `Quire.Efi` | `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
@@ -525,7 +529,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.EfiDebug` | `efidebug.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 5 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfidebugImpl` | `efidebug_.dll` | CppCli | `Quire.Efi` | `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiDiffEQ` | `efidiffeq.dll` | Mpl | split | `Quire.EfidiffeqImpl`, `Quire.EfimatrixImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 3 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.EfidiffeqImpl` | `efidiffeq_.dll` | CppCli | split | `Quire.EficoreImpl`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 121 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.EfidiffeqImpl` | `efidiffeq_.dll` | CppCli | split | `Quire.EficoreImpl`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 123 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiFinance` | `efifinance.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfifinanceImpl` | `efifinance_.dll` | CppCli | `Quire.Efi` | `Quire.EfifittingImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiFitting` | `efifitting.dll` | Mpl | split | `Quire.EfifittingImpl`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 2 | deferred / out of scope | incomplete | Not recorded |
@@ -538,15 +542,15 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.EfiimageImpl` | `efiimage_.dll` | CppCli | split | `Quire.EfifourierImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 144 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiIO` | `efiio.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiioImpl` | `efiio_.dll` | CppCli | `Quire.Efi` | `Quire.EfiioCsharp`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
-| `Quire.EfiioCsharp` | `efiio-csharp.dll` | CSharp | split | `Quire.EficoreImpl`, `Quire.Mpl` | 15 | active / mixed | incomplete | Not recorded |
+| `Quire.EfiioCsharp` | `efiio-csharp.dll` | CSharp | split | `Quire.EficoreImpl`, `Quire.Mpl` | 1 | active / mixed | incomplete | Not recorded |
 | `Quire.EfiMatrix` | `efimatrix.dll` | Mpl | split | `Quire.EfiCore`, `Quire.EficoreImpl`, `Quire.EfimatrixImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 11 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfimatrixImpl` | `efimatrix_.dll` | CppCli | `Quire.Efi` | `Quire.EficoreImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.Utl` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiPlot` | `efiplot.dll` | Mpl | split | `Quire.EfiMatrix`, `Quire.EfiplotImpl`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 6 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.EfiplotImpl` | `efiplot_.dll` | CSharp | split | `Quire.EfiMatrix`, `Quire.EficalculusImpl`, `Quire.EficoreImpl`, `Quire.EfigraphicsImpl`, `Quire.Efiutl`, `Quire.Mpl` | 48 | active / mixed | incomplete | Not recorded |
+| `Quire.EfiplotImpl` | `efiplot_.dll` | CSharp | split | `Quire.EfiMatrix`, `Quire.EficalculusImpl`, `Quire.EficoreImpl`, `Quire.EfigraphicsImpl`, `Quire.Efiutl`, `Quire.Mpl` | 14 | active / mixed | incomplete | Not recorded |
 | `Quire.EfiSignal` | `efisignal.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfisignalImpl` | `efisignal_.dll` | CppCli | `Quire.Efi` | `Quire.EficoreImpl`, `Quire.EfifourierImpl`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiSixsigma` | `efisixsigma.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.EfisixsigmaImpl` | `efisixsigma_.dll` | CSharp | split | `Quire.EfidataImpl`, `Quire.EfifittingImpl`, `Quire.EfimatrixImpl`, `Quire.EfistatisticsImpl`, `Quire.Efiutl`, `Quire.Mpl` | 12 | active / mixed | incomplete | Not recorded |
+| `Quire.EfisixsigmaImpl` | `efisixsigma_.dll` | CSharp | split | `Quire.EfidataImpl`, `Quire.EfifittingImpl`, `Quire.EfimatrixImpl`, `Quire.EfistatisticsImpl`, `Quire.Efiutl`, `Quire.Mpl` | 1 | active / mixed | incomplete | Not recorded |
 | `Quire.EfiSolver` | `efisolver.dll` | Mpl | split | `Quire.EficoreImpl`, `Quire.EfisolverImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 24 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfisolverImpl` | `efisolver_.dll` | CppCli | `Quire.Efi` | `Quire.EficalculusImpl`, `Quire.EficoreImpl`, `Quire.EfifittingImpl`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiSpecial` | `efispecial.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
@@ -561,7 +565,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.EfiSymbolicsMacros` | `efisymbolicsmacros.dll` | Mpl | split | `Quire.EfisymbolicsImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplMacro`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 8 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiSymbolicsMap` | `efisymbolicsmap.dll` | Mpl | split | `Quire.EfiSymbolicsLabels`, `Quire.EfisymbolicsImpl`, `Quire.Engine.Utl`, `Quire.Hashtable`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 16 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiSymbolicsParser` | `efisymbolicsparser.dll` | Mpl | split | `Quire.EfiSymbolicsLabels`, `Quire.EfiSymbolicsLexer`, `Quire.EfiSymbolicsMacros`, `Quire.EfimatrixImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 110 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.Efiutl` | `efiutl.dll` | CppCli | split | `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.Utl` | 218 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.Efiutl` | `efiutl.dll` | CppCli | split | `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.Utl` | 232 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiWavelets` | `efiwavelets.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiwaveletsImpl` | `efiwavelets_.dll` | CppCli | `Quire.Efi` | `Quire.EfifourierImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EngutilsMgd` | `engutils-mgd.dll` | CppCli | split | `Quire.Automationmgd`, `Quire.Mpl`, `Quire.Native.Engutils`, `Quire.Native.Msmpl`, `Quire.Native.Utl` | 0 | deferred / out of scope | unconfirmed | Not recorded |
@@ -608,20 +612,20 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Calculation` | `Ptc.Calculation.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Calculation.Core`, `Quire.Core`, `Quire.Engine`, `Quire.Interop.Mathcad`, `Quire.Mpl` | 14 | active / mixed | incomplete | Not recorded |
 | `Quire.Calculation.Core` | `Ptc.Calculation.Core.dll` | CSharp | split | `Quire.Core` | 0 | active / mixed | unconfirmed | Not recorded |
 | `Quire.Controls` | `Ptc.Controls.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.Worksheet`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor` | 4 | active / mixed | incomplete | Not recorded |
-| `Quire.Controls.CollapsibleArea` | `Ptc.Controls.CollapsibleArea.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.Whiteboard`, `Quire.Core` | 3 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.CollapsibleArea` | `Ptc.Controls.CollapsibleArea.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.Whiteboard`, `Quire.Core` | 2 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.Core` | `Ptc.Controls.Core.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Core` | 3 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.EquationControl` | `Ptc.Controls.EquationControl.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor` | 29 | active / mixed | incomplete | Not recorded |
-| `Quire.Controls.ExcelComponent` | `Ptc.Controls.ExcelComponent.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.Interop.Mathcad`, `Quire.Ptc.OleInterop` | 2 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.Controls.ExcelComponent` | `Ptc.Controls.ExcelComponent.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.Interop.Mathcad`, `Quire.Ptc.OleInterop` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.Controls.Include` | `Ptc.Controls.Include.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Core` | 0 | active / mixed | unconfirmed | Not recorded |
-| `Quire.Controls.Plots` | `Ptc.Controls.Plots.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Text`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor`, `Quire.Media3D` | 43 | active / mixed | incomplete | Not recorded |
-| `Quire.Controls.SolveBlock` | `Ptc.Controls.SolveBlock.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.EquationEditor` | 2 | active / mixed | incomplete | Not recorded |
-| `Quire.Controls.Text` | `Ptc.Controls.Text.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Core` | 20 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.Plots` | `Ptc.Controls.Plots.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Text`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor`, `Quire.Media3D` | 27 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.SolveBlock` | `Ptc.Controls.SolveBlock.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.EquationEditor` | 0 | active / mixed | unconfirmed | Not recorded |
+| `Quire.Controls.Text` | `Ptc.Controls.Text.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Core` | 10 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.Whiteboard` | `Ptc.Controls.Whiteboard.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Include`, `Quire.Controls.Text`, `Quire.Core` | 0 | deferred / out of scope | unconfirmed | Not recorded |
-| `Quire.Controls.Worksheet` | `Ptc.Controls.Worksheet.dll` | CSharp | split | `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.CollapsibleArea`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.SolveBlock`, `Quire.Controls.Text`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.Engine`, `Quire.EquationEditor` | 124 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.Worksheet` | `Ptc.Controls.Worksheet.dll` | CSharp | split | `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.CollapsibleArea`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.SolveBlock`, `Quire.Controls.Text`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.Engine`, `Quire.EquationEditor` | 115 | active / mixed | incomplete | Not recorded |
 | `Quire.Core` | `Ptc.Core.dll` | CSharp | split | None | 0 | active / mixed | unconfirmed | Not recorded |
 | `Quire.EngNotebook.Automation` | `Ptc.EngNotebook.Automation.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EngNotebookPlus.Automation` | `Ptc.EngNotebookPlus.Automation.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
-| `Quire.EquationEditor` | `Ptc.EquationEditor.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Core`, `Quire.Mpl` | 518 | active / mixed | incomplete | Not recorded |
+| `Quire.EquationEditor` | `Ptc.EquationEditor.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Core`, `Quire.Mpl` | 370 | active / mixed | incomplete | Not recorded |
 | `Quire.Automation` | `Ptc.MathcadPrime.Automation.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Media3D` | `Ptc.Media3D.dll` | CSharp | split | `Quire.Core` | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Ptc.OleInterop` | `Ptc.OleInterop.dll` | CppCli | split | `Quire.Core`, `Quire.Native.CoretoolsSh` | 10 | deferred / out of scope | incomplete | Not recorded |
@@ -629,21 +633,22 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Engine.Utl` | `utl-mgd.dll` | CppCli | split | `Quire.Native.Utl` | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Native.Asyncoremt` | `asyncoremt.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Baselibmt` | `baselibmt.dll` | Native | native project | `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
-| `Quire.Native.CoretoolsSh` | `coretools_sh.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.CoreutilsSh` | `coreutils_sh.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.CoretoolsSh` | `coretools_sh.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
+| `Quire.Native.CoreutilsSh` | `coreutils_sh.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Creo3dfit` | `creo3dfit.dll` | Native | native project | `Quire.Native.Ucore68` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
-| `Quire.Native.Cryptomt` | `cryptomt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Cryptomt` | `cryptomt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Dlmmgrmt` | `dlmmgrmt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.EfistatsciImpl` | `efistatsci_.dll` | Native | native project | `Quire.Efiutl` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.EfisymbolicsUmgd` | `efisymbolics-umgd.dll` | Native | native project | `Quire.Native.Utl` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Engutils` | `engutils.dll` | Native | native project | `Quire.Native.Mshex` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.ExitloggerAppSh` | `exitlogger_app_sh.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Cryptomt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.TeleconUtils` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.I18nmt` | `i18nmt.dll` | Native | native project | `Quire.Native.Rtlcoremt`, `Quire.Native.Ucore68`, `Quire.Native.Utfstrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.I18nxmt` | `chartappole_sh/i18nxmt.dll` | Native | native project | `Quire.Native.I18nmt`, `Quire.Native.Ui18n68` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Liappcoremt` | `liappcoremt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Libgifmt` | `chartappole_sh/libgifmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Libjpegmt` | `chartappole_sh/libjpegmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Libpngmt` | `chartappole_sh/libpngmt.dll` | Native | native project | `Quire.Native.ZlibNgmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Libtiffmt` | `chartappole_sh/libtiffmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Libgifmt` | `chartappole_sh/libgifmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
+| `Quire.Native.Libjpegmt` | `chartappole_sh/libjpegmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
+| `Quire.Native.Libpngmt` | `chartappole_sh/libpngmt.dll` | Native | native project | `Quire.Native.ZlibNgmt` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
+| `Quire.Native.Libtiffmt` | `chartappole_sh/libtiffmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Licommonmt` | `licommonmt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Limanifestmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Limanifestmt` | `limanifestmt.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.I18nmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt`, `Quire.Native.Utfstrmt`, `Quire.Native.Xercescmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Lutilsmt` | `lutilsmt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Licommonmt`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt` | 0 | outside the IL gate (D10) | not started | Not recorded |
@@ -656,13 +661,13 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Native.Rtlcoremt` | `rtlcoremt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Srvcmgrmt` | `srvcmgrmt.dll` | Native | native project | `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.TeleconUtils` | `telecon_utils.dll` | Native | native project | `Quire.Native.Baselibmt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.Ucore68` | `ucore68.dll` | Native | native project | `Quire.Native.Udata68` | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Ucore68` | `ucore68.dll` | Native | native project | `Quire.Native.Udata68` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Udata68` | `udata68.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Ui18n68` | `chartappole_sh/ui18n68.dll` | Native | native project | `Quire.Native.Ucore68` | 0 | outside the IL gate (D10) | not started | Not recorded |
 | `Quire.Native.Utfstrmt` | `utfstrmt.dll` | Native | native project | `Quire.Native.Rtlcoremt` | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 | `Quire.Native.Utl` | `utl.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
-| `Quire.Native.Xercescmt` | `xercescmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
-| `Quire.Native.ZlibNgmt` | `chartappole_sh/zlib-ngmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | not started | Not recorded |
+| `Quire.Native.Xercescmt` | `xercescmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
+| `Quire.Native.ZlibNgmt` | `chartappole_sh/zlib-ngmt.dll` | Native | native project | None | 0 | outside the IL gate (D10) | unconfirmed | Not recorded |
 
 ## Not mirrored
 
@@ -680,12 +685,7 @@ Every other DLL and EXE in the install, with the reason it has no Quire project 
 | `chartappole_sh/coreutils_sh.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/dlmmgrmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/i18nmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
-| `chartappole_sh/i18nxmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/ic_sh.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
-| `chartappole_sh/libgifmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
-| `chartappole_sh/libjpegmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
-| `chartappole_sh/libpngmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
-| `chartappole_sh/libtiffmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/libui_sh.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_cn_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/resources/apps/chartapp/chartl10n/text/compiled_resource/chartl10n_chinese_tw_resources.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
@@ -723,10 +723,8 @@ Every other DLL and EXE in the install, with the reason it has no Quire project 
 | `chartappole_sh/rtlcoremt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/ucore68.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/udata68.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
-| `chartappole_sh/ui18n68.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/unifilesmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `chartappole_sh/utfstrmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
-| `chartappole_sh/zlib-ngmt.dll` | native | pending: PTC Creo platform, mirrored under D38 | None |
 | `ClearScript.Core.dll` | managed | dependency: Microsoft.ClearScript | `Quire.Controls.EquationControl` |
 | `ClearScript.Windows.Core.dll` | managed | dependency: Microsoft.ClearScript | `Quire.Controls.EquationControl` |
 | `ClearScript.Windows.dll` | managed | dependency: Microsoft.ClearScript | `Quire.Controls.EquationControl` |
@@ -758,7 +756,7 @@ Every other DLL and EXE in the install, with the reason it has no Quire project 
 | `System.ServiceModel.Security.dll` | managed | dependency: System.ServiceModel (dotnet/wcf) | None |
 | `System.Windows.Interactivity.dll` | managed | substitute: Microsoft.Xaml.Behaviors.Wpf | `Quire` |
 | `vcomp140.dll` | native | not needed: MSVC runtime redistributable | `Quire.Native.Creo3dfit` |
-| `vcruntime140.dll` | native | not needed: MSVC runtime redistributable | `Quire.EfibesselImpl`, `Quire.EficalculusImpl`, `Quire.EficoreImpl`, `Quire.EfidataImpl`, `Quire.EfidebugImpl`, `Quire.EfidiffeqImpl`, `Quire.EfifinanceImpl`, `Quire.EfifittingImpl`, `Quire.EfifourierImpl`, `Quire.EfigraphicsImpl`, `Quire.EfiimageImpl`, `Quire.EfiioImpl`, `Quire.EfimatrixImpl`, `Quire.EfisignalImpl`, `Quire.EfisolverImpl`, `Quire.EfispecialImpl`, `Quire.EfistatisticsImpl`, `Quire.EfisymbolicsImpl`, `Quire.Efiutl`, `Quire.EfiwaveletsImpl`, `Quire.Engine`, `Quire.Engine.Utl`, `Quire.EngutilsMgd`, `Quire.Mccore12`, `Quire.Mcdepman`, `Quire.Mceng`, `Quire.Mcfront12`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Mslisp`, `Quire.MspconsMgd`, `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Cryptomt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.EfistatsciImpl`, `Quire.Native.EfisymbolicsUmgd`, `Quire.Native.Engutils`, `Quire.Native.ExitloggerAppSh`, `Quire.Native.I18nmt`, `Quire.Native.Liappcoremt`, `Quire.Native.Libgifmt`, `Quire.Native.Libjpegmt`, `Quire.Native.Libpngmt`, `Quire.Native.Libtiffmt`, `Quire.Native.Licommonmt`, `Quire.Native.Limanifestmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Mcaduser`, `Quire.Native.Mctranslator`, `Quire.Native.Mshex`, `Quire.Native.Msmpl`, `Quire.Native.Mspcons`, `Quire.Native.Msprolog`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt`, `Quire.Native.TeleconUtils`, `Quire.Native.Ucore68`, `Quire.Native.Udata68`, `Quire.Native.Ui18n68`, `Quire.Native.Utfstrmt`, `Quire.Native.Utl`, `Quire.Native.Xercescmt`, `Quire.Native.ZlibNgmt`, `Quire.Ptc.OleInterop` |
+| `vcruntime140.dll` | native | not needed: MSVC runtime redistributable | `Quire.EfibesselImpl`, `Quire.EficalculusImpl`, `Quire.EficoreImpl`, `Quire.EfidataImpl`, `Quire.EfidebugImpl`, `Quire.EfidiffeqImpl`, `Quire.EfifinanceImpl`, `Quire.EfifittingImpl`, `Quire.EfifourierImpl`, `Quire.EfigraphicsImpl`, `Quire.EfiimageImpl`, `Quire.EfiioImpl`, `Quire.EfimatrixImpl`, `Quire.EfisignalImpl`, `Quire.EfisolverImpl`, `Quire.EfispecialImpl`, `Quire.EfistatisticsImpl`, `Quire.EfisymbolicsImpl`, `Quire.Efiutl`, `Quire.EfiwaveletsImpl`, `Quire.Engine`, `Quire.Engine.Utl`, `Quire.EngutilsMgd`, `Quire.Mccore12`, `Quire.Mcdepman`, `Quire.Mceng`, `Quire.Mcfront12`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Mslisp`, `Quire.MspconsMgd`, `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Cryptomt`, `Quire.Native.Dlmmgrmt`, `Quire.Native.EfistatsciImpl`, `Quire.Native.EfisymbolicsUmgd`, `Quire.Native.Engutils`, `Quire.Native.ExitloggerAppSh`, `Quire.Native.I18nmt`, `Quire.Native.I18nxmt`, `Quire.Native.Liappcoremt`, `Quire.Native.Libgifmt`, `Quire.Native.Libjpegmt`, `Quire.Native.Libpngmt`, `Quire.Native.Libtiffmt`, `Quire.Native.Licommonmt`, `Quire.Native.Limanifestmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Mcaduser`, `Quire.Native.Mctranslator`, `Quire.Native.Mshex`, `Quire.Native.Msmpl`, `Quire.Native.Mspcons`, `Quire.Native.Msprolog`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt`, `Quire.Native.TeleconUtils`, `Quire.Native.Ucore68`, `Quire.Native.Udata68`, `Quire.Native.Ui18n68`, `Quire.Native.Utfstrmt`, `Quire.Native.Utl`, `Quire.Native.Xercescmt`, `Quire.Native.ZlibNgmt`, `Quire.Ptc.OleInterop` |
 | `vcruntime140_1.dll` | native | not needed: MSVC runtime redistributable | `Quire.EfidataImpl`, `Quire.EfidiffeqImpl`, `Quire.EfifittingImpl`, `Quire.EfifourierImpl`, `Quire.EfiimageImpl`, `Quire.EfiioImpl`, `Quire.EfimatrixImpl`, `Quire.EfisignalImpl`, `Quire.EfispecialImpl`, `Quire.EfistatisticsImpl`, `Quire.EfisymbolicsImpl`, `Quire.Efiutl`, `Quire.EfiwaveletsImpl`, `Quire.Mccore12`, `Quire.Mcfront12`, `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Dlmmgrmt`, `Quire.Native.EfistatsciImpl`, `Quire.Native.EfisymbolicsUmgd`, `Quire.Native.Engutils`, `Quire.Native.ExitloggerAppSh`, `Quire.Native.I18nmt`, `Quire.Native.Liappcoremt`, `Quire.Native.Licommonmt`, `Quire.Native.Limanifestmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Mcaduser`, `Quire.Native.Mctranslator`, `Quire.Native.Mshex`, `Quire.Native.Msmpl`, `Quire.Native.Mspcons`, `Quire.Native.Msprolog`, `Quire.Native.Rtlcoremt`, `Quire.Native.Srvcmgrmt`, `Quire.Native.TeleconUtils`, `Quire.Native.Ucore68`, `Quire.Native.Ui18n68`, `Quire.Native.Utl`, `Quire.Native.Xercescmt` |
 
 ## Satellite resource assemblies

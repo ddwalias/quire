@@ -1,0 +1,4 @@
+LIBRARY Quire.Native.Baselibmt.dll
+EXPORTS
+    btkLangToPosixLocale
+    btkLangGetPosixLocale

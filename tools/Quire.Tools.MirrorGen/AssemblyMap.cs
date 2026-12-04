@@ -74,10 +74,13 @@ public static class AssemblyMap
         // Every other binary in the install, so the map accounts for all of them: satellite resource assemblies belong
         // to the assembly they localise; the rest carry the reason they have no Quire project.
         var listed = rules.Scope.Values.Select(s => s.Assembly).Concat(native.Values).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var listedFiles = rules.Scope.Values.Select(s => s.Assembly + ".dll").Concat(native.Values.Select(Rules.NativeFile))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var file in Directory.EnumerateFiles(install, "*", SearchOption.AllDirectories)
             .Where(f => f.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
             .Select(f => Path.GetRelativePath(install, f).Replace('\\', '/')).Order(StringComparer.OrdinalIgnoreCase))
         {
+            if (listedFiles.Contains(file)) continue;
             string stem = Path.GetFileNameWithoutExtension(file);
             if (!file.Contains('/') && file.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) && listed.Contains(stem)) continue;
             if (stem.EndsWith(".resources", StringComparison.OrdinalIgnoreCase) && file.Count(c => c == '/') == 1)
