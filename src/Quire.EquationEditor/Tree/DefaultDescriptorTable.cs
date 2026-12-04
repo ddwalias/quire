@@ -112,9 +112,38 @@ public partial class DefaultDescriptorTable
     [MirrorBlocked("Mathcad caches the table delegates in the b holder fields and builds the strings with string.Format; Roslyn emits <>O caches and interpolated strings")]
     private void f() => throw MirrorStub.NotImplemented();
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad reads the delegates from the b holder fields; Roslyn emits <>O lambda caches instead")]
-    private void e() => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void e()
+    {
+        MathNodeDescriptorPiggyback mathNodeDescriptor = new MathNodeDescriptorPiggyback("ScriptableControl", "MATRIX");
+        mathNodeDescriptor.ChildCount = 1;
+        mathNodeDescriptor.IsNary = true;
+        mathNodeDescriptor.NavigablePartCount = 2;
+        mathNodeDescriptor.Fixity = Fixity.Outfix;
+        mathNodeDescriptor.SetNavigablePartPositions(0, 1);
+        mathNodeDescriptor.SetInherentChildren(1);
+        mathNodeDescriptor.SetContainerSlots(new int[1]);
+        mathNodeDescriptor.AllowVerticalNavigation = false;
+        mathNodeDescriptor.SetNavigatablePartRows(0, 2);
+        mathNodeDescriptor.SetChildrenRows(0, 1);
+        mathNodeDescriptor.IsSkipGenerateVisual = true;
+        mathNodeDescriptor.SetPrimalChildTypeoverExtendDirections(Direction.Left, Direction.Right);
+        mathNodeDescriptor.Precedence = 200;
+        mathNodeDescriptor.FirstElementDescriptorName = "ScriptableControl";
+        mathNodeDescriptor.LastElementDescriptorName = "ScriptableControl";
+        mathNodeDescriptor.SetPrimalChildTypeoverExtendDirections(Direction.Left, Direction.Right);
+        mathNodeDescriptor.OperatorSExpName = "@ScriptableControl";
+        mathNodeDescriptor.RestrictParent(new Rule("DEFINITION", 1));
+        mathNodeDescriptor.RestrictParent(new Rule("ROOT", new int[1]));
+        mathNodeDescriptor.AllowCaretOnLeft = false;
+        mathNodeDescriptor.AllowCaretOnRight = false;
+        mathNodeDescriptor.AllChildSlotsAreContainerSlots = true;
+        mathNodeDescriptor.OperatorVisualRepresentation = "[]";
+        mathNodeDescriptor.az = b_.c ??= new(r.c);
+        mathNodeDescriptor.InfoType = typeof(InputScriptableWithInputNodeInfo);
+        mathNodeDescriptor.XMLFormat = "scriptableControl";
+        Add(mathNodeDescriptor);
+    }
 
     private void d()
     {

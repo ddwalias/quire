@@ -187,3 +187,16 @@ Owner: haiku-b (`feature/haiku-eqed-20261203`). Members: `DefaultDescriptorTable
 closure `c_`). Release IL: PASS, 3404 checked; project stubs 428 -> 426.
 
 Remaining in this file: `e()` (in progress), `f()` (20 KB IL), `c_.a()` (keeps its MirrorBlocked park).
+
+## Batch 5 (DefaultDescriptorTable.e)
+
+`DefaultDescriptorTable.e()` is implemented as `[MirrorVerified("Release IL")]`: a `MathNodeDescriptorPiggyback`
+("ScriptableControl", "MATRIX") with the setters in Mathcad order, the two `SetPrimalChildTypeoverExtendDirections`
+calls, and the static `az` delegate cache. Release IL: PASS, 3406 checked.
+
+Shape note: `mathNodeDescriptor.az = b_.c ??= r.c;` fails the gate. Roslyn caches the static method group in `<>O`,
+where Mathcad stores it in the `b::c` holder. `b_.c ??= new(r.c);` (target-typed `new`) matches exactly.
+
+Open: `f()` is 20 KB of IL with 90 descriptor registrations (one named local per descriptor, Panacea/Rule/Nullable
+arguments). The gate reports one mismatch per method, so it needs many iterations. Not attempted in this batch.
+Remaining stubs: `f()`, `c_.a()` (MirrorBlocked), and the other lanes listed above.
