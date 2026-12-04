@@ -10,8 +10,8 @@
 
 | Project | Original exports | Exact and exported | Not yet implemented |
 |---|---:|---:|---:|
-| `Quire.Native.Rtlcoremt` | 1,031 | 552 | 479 |
-| `Quire.Native.Utfstrmt` | 117 | 11 | 106 |
+| `Quire.Native.Rtlcoremt` | 1,031 | 568 | 463 |
+| `Quire.Native.Utfstrmt` | 117 | 14 | 103 |
 
 ## MASM (approved by coordinator)
 
@@ -177,6 +177,10 @@
 - Revisited `btk_u32scpy` with the exact `u32spcpy` offset-loop shape and original-destination return. It reached 36 vs 35 bytes, but a 5-minute permutation run (478 attempts; 264 did not build) found no exact sequence. Removed the candidate; this copy loop remains parked at the one-byte codegen mismatch.
 - Tried `btk_u32scat` with a destination-end scan and offset-based append; it compiled to 67 vs 66 bytes, and 5 minutes of `native_permute.py` (391 attempts; 212 did not build) found no match. Removed it; strcat remains parked at a one-byte codegen mismatch.
 - `btkLibCtx::Retain` and `btkRefCountable::Retain` tail-jump to the same original helper at RVA `0x24700`, which belongs to the memory subsystem owner. I left that queue/refcount family untouched because it shares the owned helper.
+- Tried `btk_u32tou8` with an inline UTF-8 encoder and BTS intrinsics to match the original's prefix-bit construction. Its wrapper matches the original 83-byte body, but the helper remains 182 vs 160 bytes after 291 permutation attempts; the call targets internal RVA `0x9E40`, which is not verified by the target manifest, so the strict gate rejects it. Removed both symbols; the export is parked until the helper is reproduced and its internal target can be verified.
+- Retried `btk_u32mset` with a four-unit SSE fill and scalar tail. `native_permute.py` made 392 attempts (89 did not build) with no improvement; the closest body remained 64 vs 80 bytes. Removed the candidate and retained the park pending recovery of the original vector and tail scheduling.
+- `btk_u32sndup` remains parked after its 534-attempt search: the 110-byte candidate starts with a push instead of the original stack-store prologue and also lowers the zero-fill count differently.
+- Counts on current main before these removed candidates: `rtlcoremt` 568/1,031 exact and `utfstrmt` 14/117 exact.
 
 ## Requests for the maintainer
 
