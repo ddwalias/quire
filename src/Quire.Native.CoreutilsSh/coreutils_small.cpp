@@ -28,6 +28,15 @@ int get_invis_mdls_list_size(void) { return 21; }
 int get_newer_creo_wrapper_msg_id(void) { return 0x00e4504f; }
 int get_save_ver(void) { return 2794; }
 
+namespace cu {
+class ddtReadWriteIntf {
+public:
+    ddtReadWriteIntf& operator=(const ddtReadWriteIntf&);
+};
+
+ddtReadWriteIntf& ddtReadWriteIntf::operator=(const ddtReadWriteIntf&) { return *this; }
+}
+
 void ProMdlReplace_dont_regen_set(int value) { coreutils_data_43a908 = value; }
 void ProMdlReplace_set(int value) { coreutils_data_43a6ec = value; }
 void msg_set_timestamp_state(int value) { coreutils_data_2f342c = value; }

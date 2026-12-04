@@ -1,4 +1,5 @@
 EXPORTS
+    ??4ddtReadWriteIntf@cu@@QEAAAEAV01@AEBV01@@Z @45
     MTtasks_config_enabled @201
     aq_action_pending @337
     can_override_original_dir @405
