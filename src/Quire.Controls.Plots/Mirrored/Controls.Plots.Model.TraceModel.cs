@@ -68,7 +68,34 @@ internal partial class TraceModel
         }
     }
 
-    internal TraceModel(global::Quire.Controls.Plots.Presenter.PlotType plotType, global::Quire.Controls.Plots.Presenter.IEquationItem rangeEquationItem, global::Quire.Controls.Plots.Presenter.IEquationItem resultEquationItem, global::Quire.Controls.Plots.Presenter.IAxisModel rangeAxisModel, global::Quire.Controls.Plots.Presenter.IAxisModel resultAxisModel, global::System.Windows.Size viewPortDpi) { }
+    internal TraceModel(global::Quire.Controls.Plots.Presenter.PlotType plotType, global::Quire.Controls.Plots.Presenter.IEquationItem rangeEquationItem, global::Quire.Controls.Plots.Presenter.IEquationItem resultEquationItem, global::Quire.Controls.Plots.Presenter.IAxisModel rangeAxisModel, global::Quire.Controls.Plots.Presenter.IAxisModel resultAxisModel, global::System.Windows.Size viewPortDpi)
+    {
+        PlotType = plotType;
+        _converter = new Trace2DResultConverter(new PlotConverterHelper(this));
+        ImageRendererModel = new TraceImageRendererModel(viewPortDpi);
+        NumberOfPoints = 500;
+        SetEquationWithoutCommit(AxesIndex.Range, rangeEquationItem);
+        SetEquationWithoutCommit(AxesIndex.Result, resultEquationItem);
+        if (rangeAxisModel != null)
+        {
+            _axes[0] = rangeAxisModel;
+            rangeAxisModel.ScalingChanged += AxesScalingChanged;
+            rangeAxisModel.RangeChanged += AxisModelRangeChanged;
+        }
+        if (resultAxisModel != null)
+        {
+            _axes[1] = resultAxisModel;
+            resultAxisModel.ScalingChanged += AxesScalingChanged;
+            resultAxisModel.RangeChanged += AxisModelRangeChanged;
+        }
+        _analyzedData.SetDefaults();
+        TopLeft = new Point(double.NaN, double.NaN);
+        BottomRight = new Point(double.NaN, double.NaN);
+        _plottingPointsFilter = new PlottingPointsFilter(null, Containes, TraceTypeIsLinearAndAxesScalingIsLinear())
+        {
+            FilteredPlottingPointsChanged = OnPlottingPointsChanged
+        };
+    }
 
     private void AxisModelRangeChanged()
     {
@@ -249,15 +276,15 @@ internal partial class TraceModel
 
     private static readonly double[] _effectsTickPattern = new double[3] { 0.25, 0.25, 0.5 };
 
-    private readonly global::Quire.Controls.Plots.Presenter.IAxisModel[] _axes;
+    private readonly global::Quire.Controls.Plots.Presenter.IAxisModel[] _axes = new global::Quire.Controls.Plots.Presenter.IAxisModel[2];
 
-    private readonly global::Quire.Controls.Plots.Presenter.IEquationItem[] _equations;
+    private readonly global::Quire.Controls.Plots.Presenter.IEquationItem[] _equations = new global::Quire.Controls.Plots.Presenter.IEquationItem[2];
 
     private global::Quire.Calculation.Core.Trace2DResults.TraceType _type;
 
     private bool _isCommitted;
 
-    private global::System.Nullable<bool> _isTypeDefault;
+    private global::System.Nullable<bool> _isTypeDefault = true;
 
     private bool _resultValid;
 

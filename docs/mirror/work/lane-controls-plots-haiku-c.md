@@ -71,3 +71,9 @@
 ## Remaining mismatches
 
 - Still open: PlotControl (set_DeserializeLabeledIdFormat, set_HideFromCalculationContext, get_TraceModels, GraphMinWidth, event handlers, cctor-related), PlotModel (createPlot, cctor, ctor), PlotPresenter.HandleEquationAdded, PlotViewModelBase ctor, PlotModel3D members (ctor, Dispose), PlotTrace and PlotViewModel static initializers, EvaluativeEquationControl (existing parks to re-verify).
+
+## Batch 5 (task_17e47f30dbb3, branch feature/haiku-controls-plots-20261204)
+
+- Exact: `TraceModel` constructor (`_axes`, `_equations` and `_isTypeDefault = true` as field initializers, body in Mathcad order); `PlotModel3D` constructor (eleven field initializers in declaration order); `PlotGraphLinearAxis` constructor (`_savedLength = NaN`, base arguments from `AxisModelDefinitionCollection`, then `HandleOrientationChanged` and `AxisTitle`); `PlotViewModelBase<TModel>` constructor (two field initializers); `PlotViewModelBase<TModel>.ModelPropertyChanged` (a string `switch`, which Roslyn lays out as Mathcad's sequential `brtrue` tests).
+- Finding: this SDK's Roslyn emits instance field initializers before the base constructor call, so Mathcad's initializer-before-base order is reproduced by initializers, not a compiler limit. The earlier "field initializer before base call" notes apply only to fields whose initializer is not a plain initializer.
+- Re-verified park, cause now identified: `EvaluativeEquationControl` change handlers (`IsUserSetValueChanged`, `RealResultValueChanged`, `IsActiveChanged`, `ErrorChanged`, `FontSizeChanged`). Release drops a user local whose reads all sit in one basic block (`isinst; dup`), while Mathcad keeps `stloc.0`/`ldloc.0`. A local survives only across a branch (as in `DisplayNumberFormatChanged`), and these bodies have none. Scratch test of six source shapes reproduced this; stays parked.

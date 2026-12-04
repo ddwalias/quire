@@ -48,9 +48,9 @@ public partial class PlotModel3D
 
     private const string DirectionShouldBeValid = "Direction should be valid";
 
-    private readonly global::System.Collections.Generic.IList<global::Quire.Controls.Plots.Plot3D.Model.IPlotTraceModel3D> _traces;
+    private readonly global::System.Collections.Generic.IList<global::Quire.Controls.Plots.Plot3D.Model.IPlotTraceModel3D> _traces = new global::System.Collections.Generic.List<global::Quire.Controls.Plots.Plot3D.Model.IPlotTraceModel3D>();
 
-    private readonly global::Quire.Controls.Plots.Plot3D.Model.IEquationListModel3D _equationListModel3D;
+    private readonly global::Quire.Controls.Plots.Plot3D.Model.IEquationListModel3D _equationListModel3D = new global::Quire.Controls.Plots.Plot3D.Model.EquationListModel3D();
 
     private global::Quire.Controls.Plots.Presenter.IAxisModel _xAxis;
 
@@ -58,17 +58,17 @@ public partial class PlotModel3D
 
     private global::Quire.Controls.Plots.Presenter.IAxisModel _zAxis;
 
-    private double _xStart;
+    private double _xStart = double.NaN;
 
-    private double _xEnd;
+    private double _xEnd = double.NaN;
 
-    private double _yStart;
+    private double _yStart = double.NaN;
 
-    private double _yEnd;
+    private double _yEnd = double.NaN;
 
-    private double _zStart;
+    private double _zStart = double.NaN;
 
-    private double _zEnd;
+    private double _zEnd = double.NaN;
 
     public override IEnumerable<ICalculatable> GetHiddenAndVisibleCalculatables()
     {
@@ -154,7 +154,7 @@ public partial class PlotModel3D
         SetRangeOnTraces(GetAxesRange());
     }
 
-    private global::Quire.Calculation.Core.SynchronizationStatus _synchronizationStatus;
+    private global::Quire.Calculation.Core.SynchronizationStatus _synchronizationStatus = global::Quire.Calculation.Core.SynchronizationStatus.Synchronized;
 
     private void AttachOrDetachLimitEditorEventHandlers(IAxisModel axisModel, string propertyName, bool attach)
     {
@@ -369,7 +369,7 @@ public partial class PlotModel3D
         FireTraceRemoved(trace);
     }
 
-    private global::System.Windows.Media.Media3D.Transform3D _cameraTransform;
+    private global::System.Windows.Media.Media3D.Transform3D _cameraTransform = global::System.Windows.Media.Media3D.Transform3D.Identity;
 
     private global::Quire.Controls.Core.CameraType3D _plotCameraType;
 

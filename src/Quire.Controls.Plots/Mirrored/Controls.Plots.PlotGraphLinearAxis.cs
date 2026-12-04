@@ -32,9 +32,14 @@ internal partial class PlotGraphLinearAxis
         }
     }
 
-    private double _savedLength;
+    private double _savedLength = double.NaN;
 
-    public PlotGraphLinearAxis(global::Quire.Controls.Plots.EquationList equationList, global::Quire.Controls.Plots.PlotTitle axisTitle = default) : base(default(global::Quire.Controls.Plots.EquationList), default(int), default(double)) { }
+    public PlotGraphLinearAxis(EquationList equationList, PlotTitle axisTitle = null)
+        : base(equationList, AxisModelDefinitionCollection.Instance[AxesType.X, PlotType.XY].TickMarksDefault, AxisModelDefinitionCollection.Instance[AxesType.X, PlotType.XY].DefaultTickMagnitudeThreashold)
+    {
+        HandleOrientationChanged();
+        AxisTitle = axisTitle;
+    }
 
     static PlotGraphLinearAxis()
     {

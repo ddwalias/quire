@@ -18,7 +18,7 @@ public partial class PlotViewModelBase<TModel>
 
     private bool _showControlLevelErrorFrameForNestedError;
 
-    private bool _areAxisExpressionsVisible;
+    private bool _areAxisExpressionsVisible = true;
 
     private bool _calcIsDisabled;
 
@@ -65,7 +65,18 @@ public partial class PlotViewModelBase<TModel>
         _childHider = new CalculatableChildHider(CollectHiddenAndVisibleCalculatables(), FireCalculatableAdded, FireCalculatableRemoved, null, false);
     }
 
-    protected override void ModelPropertyChanged(string propertyName) => base.ModelPropertyChanged(propertyName);
+    protected override void ModelPropertyChanged(string propertyName)
+    {
+        switch (propertyName)
+        {
+            case "ShowAxisExpressions":
+                ComputeAreAxisExpresionsVisible();
+                break;
+            case "HasError":
+                UpdateShowControlLevelErrorFrameForNestedError();
+                break;
+        }
+    }
 
     public bool ShowControlLevelErrorFrameForNestedError
     {
@@ -294,7 +305,7 @@ public partial class PlotViewModelBase<TModel>
 
     public global::Quire.Calculation.Core.EngineError PlotCalculatableError { get; private set; }
 
-    private double _currentMinimalGraphWidth;
+    private double _currentMinimalGraphWidth = Quire.Controls.Core.PlotCommonConstants.PlotsGraphMinWidth;
 
     public double CurrentMinimalGraphWidth
     {
