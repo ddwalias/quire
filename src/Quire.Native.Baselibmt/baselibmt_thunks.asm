@@ -8,6 +8,9 @@ EXTERN strchr:PROC
 EXTERN strrchr:PROC
 EXTERN wcschr:PROC
 EXTERN wcsrchr:PROC
+EXTERN memchr:PROC
+EXTERN strstr:PROC
+EXTERN wcsstr:PROC
 
 .code
 
@@ -72,5 +75,20 @@ PUBLIC baselibmt_wcsrchr
 baselibmt_wcsrchr PROC
     jmp wcsrchr
 baselibmt_wcsrchr ENDP
+
+PUBLIC baselibmt_memchr
+baselibmt_memchr PROC
+    jmp memchr
+baselibmt_memchr ENDP
+
+PUBLIC baselibmt_strstr
+baselibmt_strstr PROC
+    jmp strstr
+baselibmt_strstr ENDP
+
+PUBLIC baselibmt_wcsstr
+baselibmt_wcsstr PROC
+    jmp wcsstr
+baselibmt_wcsstr ENDP
 
 END

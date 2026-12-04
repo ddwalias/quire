@@ -1,6 +1,6 @@
 # Lane N2 checkpoint: baselibmt (D36)
 
-- Owner: Lane N2 worker (Orca task `task_47e580506353`).
+- Owner: Lane N2 worker (Orca task `task_a220788ec1cd`).
 - Branch: `feature/codex-native-n2`.
 - Project: `src/Quire.Native.Baselibmt`, mapped to `baselibmt.dll` (7,642 exports); Release|x64, MSVC v145, `/EHa`.
 - Dependencies: project references to `Quire.Native.Rtlcoremt` and `Quire.Native.Utfstrmt`.
@@ -300,6 +300,8 @@ Batch 160 landed as `db516d9a0`: `File_GetSize` CRT import thunk (1 export), tar
 Batch 161: `thrStartupInfo::operator delete` and `_mbschr` CRT import thunks (2 exports), targeting `free` and `_mbschr` as in their original seven-byte jumps. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (882 object functions checked).
 
 Batch 162: narrow `strchr`/`strrchr` and wide `wcschr`/`wcsrchr` CRT forwarding family, including both `strrchr` exports sharing one implementation (5 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (886 object functions checked); no remaining mismatches in this run.
+
+Batch 163: `memchr`, narrow `strstr`, and wide `wcsstr` CRT forwarding exports (3 exports), each matching the original five-byte relative jump to its CRT import thunk. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (889 object functions checked).
 
 ## Parked and remaining
 

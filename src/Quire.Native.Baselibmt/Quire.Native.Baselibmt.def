@@ -1068,3 +1068,6 @@ EXPORTS
     ?strrchr@@YAPEADQEADH@Z=baselibmt_strrchr @6783
     ?wcschr@@YAPEA_WPEA_W_W@Z=baselibmt_wcschr @6959
     ?wcsrchr@@YAPEA_WPEA_W_W@Z=baselibmt_wcsrchr @6960
+    ?memchr@@YAPEAXPEAXH_K@Z=baselibmt_memchr @6595
+    ?strstr@@YAPEADQEADQEBD@Z=baselibmt_strstr @6784
+    ?Strstr@@YAPEA_WPEB_W0@Z=baselibmt_wcsstr @5815

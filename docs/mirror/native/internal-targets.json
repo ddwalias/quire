@@ -38,6 +38,15 @@
       },
       "baselibmt_wcsrchr": {
         "rva": "0x40c30"
+      },
+      "baselibmt_memchr": {
+        "rva": "0xbb790"
+      },
+      "baselibmt_strstr": {
+        "rva": "0x9d590"
+      },
+      "baselibmt_wcsstr": {
+        "rva": "0xe6880"
       }
     }
   },
