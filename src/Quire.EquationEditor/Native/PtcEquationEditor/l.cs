@@ -67,9 +67,18 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
 
         b(ag().ToggleCaretInsertionType());
     }
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool n() => base.n();
+    public override bool n()
+    {
+        bq navigator = new bq(ag());
+        navigator.c(Direction.Right);
+        if (navigator.e() != null && navigator.e().Family == OperatorFamily.Paren && navigator.c() == Direction.Right)
+        {
+            b(navigator.b(Direction.Right));
+            return false;
+        }
+
+        return a("GROUPING", Fixity.Suffix);
+    }
     public override bool o()
     {
         NavigatorState state = al().a(f().Current);
