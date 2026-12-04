@@ -11,12 +11,4 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.PlotTools, efiplot_")]
 public partial class PlotTools
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Mcd.MatVal adaptiveParametricSmoothing(global::Quire.Mcd.MatVal ys, global::Quire.Mcd.MatVal xs, double dmin, double dmax) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.Mcd.MatVal adaptiveParametricSmoothing(global::Quire.Mcd.MatVal ys, global::Quire.Mcd.MatVal xs, double dmin, double dmax, int istart) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void fill_center_pts(global::Quire.Mpl.Run.Function Fy, global::Quire.Mpl.Run.Function Fx, global::Quire.Mcd.MatVal xci, ref global::Quire.Mcd.MatVal prm, ref global::Quire.Mcd.MatVal ys, ref global::Quire.Mcd.MatVal xs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void adaptiveParametricSmoothing(global::Quire.Mpl.Run.Function Fy, global::Quire.Mpl.Run.Function Fx, global::Quire.Mcd.RngVal rng, ref global::Quire.Mcd.MatVal ys, ref global::Quire.Mcd.MatVal xs) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

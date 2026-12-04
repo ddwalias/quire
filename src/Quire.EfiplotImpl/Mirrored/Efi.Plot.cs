@@ -163,4 +163,51 @@ public static partial class Plot
         }
         return x;
     }
+
+    public static object eval_xy_plot(int x_tag_signed, object x, object y, object[] free, object[] points)
+    {
+        uint xTag = (uint)x_tag_signed;
+        DimVal xs = x as DimVal;
+        DimVal ys = y as DimVal;
+        int xrngs = 0;
+        int yrngs = 0;
+        Plot2D plot2D = new Plot2D();
+        if (free.Length != 0)
+        {
+            Function xf = (x as DimVal).asFunction(1u);
+            Function yf = (y as DimVal).asFunction(2u);
+            plot2D.eval_range_plot(xf, yf, free, out xs, out xrngs, out ys, out yrngs);
+        }
+        if (xs.IsFunction != null && ys.IsFunction != null)
+        {
+            return plot2D.eval_parametric_plot(xTag, xs, ys, plot2D.plot_range(points));
+        }
+        if (!(xs is MatVal))
+        {
+            xs = MatVal.Singleton(xs);
+        }
+        if (!(ys is MatVal))
+        {
+            ys = MatVal.Singleton(ys);
+        }
+        MatVal ys2 = ys.asMatrix();
+        MatVal xs2 = xs.asMatrix();
+        if (free.Length == 1 && free[0] is RngVal)
+        {
+            if (plot2D.isIdentityFunction(x as Function))
+            {
+                plot2D.massageData(xTag, ref ys2, ref xs2, y);
+            }
+            else if (plot2D.isIdentityFunction(y as Function))
+            {
+                plot2D.massageData(xTag, ref xs2, ref ys2, x);
+            }
+            else
+            {
+                plot2D.massageData(xTag, ref ys2, ref xs2, y);
+                plot2D.massageData(xTag, ref xs2, ref ys2, x);
+            }
+        }
+        return MatVal.Triple(new StrVal((xrngs + yrngs > 0) ? "range" : "vector"), xs2, ys2);
+    }
 }

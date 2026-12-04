@@ -45,3 +45,9 @@
 - Shapes kept for Release IL: the delta parameters are copied into locals; `lastX`/`lastY`/`tailLength` are declared before the loop; the wrapper returns early when there are fewer than 3 rows.
 - Parked: `PlotTools.EliminateCollinearPoints` (3-argument). Mathcad leaves the third `ys` value on the evaluation stack across the first `Math.Atan2` call; C# cannot emit that. The 4-argument public overload is exact.
 - Release IL: PASS for EfiplotImpl: 289 checked. Report: `.mirror-cache/release-il-82641a2a7b24/release-il.json`.
+
+## Batch 4 — EfiplotImpl (PlotTools parametric smoothing, Plot.eval_xy_plot, Plot2D.parametric_plot)
+
+- Exact: `PlotTools.fill_center_pts`; `PlotTools.adaptiveParametricSmoothing` (3 overloads); `Plot.eval_xy_plot`; `Plot2D.parametric_plot`.
+- Shapes kept for Release IL: delta parameters copied to locals (as in `adaptiveSmoothing`); tail locals declared before the loop; `eval_xy_plot` copies the `uint` tag into a local first; `parametric_plot` splits `Dim d = (a.m_dim = b.m_dim)` into a read and a store.
+- Release IL: PASS for EfiplotImpl: 295 checked. Report: `.mirror-cache/release-il-0ecd54c8fc5b/release-il.json`.

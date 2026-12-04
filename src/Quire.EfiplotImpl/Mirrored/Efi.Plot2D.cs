@@ -576,4 +576,40 @@ public partial class Plot2D
         }
         return obj;
     }
+
+    public object parametric_plot(DimVal xf, DimVal yf, DimVal points)
+    {
+        Function fn = xf.asFunction(1u);
+        Function fn2 = yf.asFunction(2u);
+        int isize = points.Isize;
+        MatVal xValues = new MatVal(isize);
+        MatVal yValues = new MatVal(isize);
+        double xmin = double.PositiveInfinity;
+        double xmax = double.NegativeInfinity;
+        double ymin = double.PositiveInfinity;
+        double ymax = double.NegativeInfinity;
+        for (int i = 0; i < isize; i++)
+        {
+            DimVal p = points.iterator_get(i);
+            eval(fn, p, i, xValues, ref xmin, ref xmax);
+            eval(fn2, p, i, yValues, ref ymin, ref ymax);
+        }
+        MatVal result = new MatVal(7)
+        {
+            m_dim = Dim.identity
+        };
+        Dim dim = xValues.m_dim;
+        Dim yDim = yValues.m_dim;
+        xValues.m_dim = yDim;
+        xValues.setcolumn(1, yValues);
+        xValues.m_dim = Dim.identity;
+        result.set_ptrs_1(0, xValues);
+        result.set_1(1, (xmin == double.PositiveInfinity) ? no_min_max : xmin);
+        result.set_1(2, (xmax == double.NegativeInfinity) ? no_min_max : xmax);
+        result.set_1(3, 1.0, dim);
+        result.set_1(4, (ymin == double.PositiveInfinity) ? no_min_max : ymin);
+        result.set_1(5, (ymax == double.NegativeInfinity) ? no_min_max : ymax);
+        result.set_1(6, 1.0, yDim);
+        return result;
+    }
 }
