@@ -33,6 +33,7 @@
 - Batch 29: implemented `uobj_reset`, including the null return value and the adjacent 64 and 32 bit clears.
 - Batch 30: implemented `menu_item_shorthelp` and `menu_item_string_ws` as conditional pointer selection from the original menu item fields.
 - Batch 31: implemented `compare_int64` from the original signed difference and three-way result.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 684 checked, no failures.
-- Recorded parks: `is_ugc_inames_disk_format` and `vers_ge_lt` have compact original branch/conditional-move bodies; multiple direct and nested idiomatic C++ forms compiled to different Release bytes. `dbmsop_action_type`'s null-default path compiles in the opposite branch order and is one byte longer than the original.
-- Remaining: 2,578 exports; continue with additional exact leaf helpers and data-backed accessors, then record items that need target/layout/dependency work.
+- Batch 32: implemented `sign` as the original positive-versus-nonpositive result for a double input.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 685 checked, no failures.
+- Recorded parks: `is_ugc_inames_disk_format` and `vers_ge_lt` have compact original branch/conditional-move bodies; multiple direct and nested idiomatic C++ forms compiled to different Release bytes. `dbmsop_action_type`'s null-default path compiles in the opposite branch order and is one byte longer than the original. `is_fake_color`'s two direct comparison forms both compile to a conditional-set body instead of the original branch-over-zero-return body. `protkGetFunctionTimeLogEnabled` needs a one-byte global target and compiled to a 15-byte getter rather than the original 12-byte form; introducing its symbol in the existing object also changed adjacent data extents.
+- Remaining: 2,577 exports; continue with additional exact leaf helpers and data-backed accessors, then record items that need target/layout/dependency work.

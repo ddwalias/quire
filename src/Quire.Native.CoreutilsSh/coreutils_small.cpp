@@ -123,6 +123,7 @@ int compare_int64(long long left, long long right) {
     if (difference < 0) return -1;
     return difference > 0;
 }
+int sign(double value) { return value > 0.0 ? 1 : -1; }
 int uobj_reset(void* object) {
     if (!object) return 99;
     *reinterpret_cast<long long*>(static_cast<char*>(object) + 4) = 0;

@@ -364,6 +364,7 @@ EXPORTS
     menu_item_shorthelp @1520
     menu_item_string_ws @1521
     compare_int64 @467
+    sign @2366
     zero_translation @2827
     zero_translation_matrix4 @2828
     hashmap_size @1281
