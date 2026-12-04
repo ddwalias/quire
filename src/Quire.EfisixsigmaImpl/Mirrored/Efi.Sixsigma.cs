@@ -12,7 +12,7 @@ namespace Quire.Efi;
 public partial struct Sixsigma
 {
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the unsigned nfacts value on the evaluation stack across the IsDimOf check and the q computation, and keeps one MatVal local for both out-variable calls; C# cannot express the stack-held value, so Roslyn stores it in a local and the local slots differ.")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the unsigned nfacts on the evaluation stack across the IsDimOf check and the q computation, with no local slot; C# always stores it in a local. Tried: per-branch out locals (slot reuse 0 vs 2), one shared out local (both calls slot 0), and method-level out locals (q at slot 1 matches, nfacts local still differs; 4 hunks).")]
     private static MatVal fractfact_(object arg1, object arg2, bool keepOldOrder) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public static MatVal verifyGeneralDMatrixFormat(object arg1)
