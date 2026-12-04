@@ -44,6 +44,11 @@ int get_intmtx_val(const int* matrix, int row, int column) {
 void put_intmtx_val(int* matrix, int row, int column, int value) {
     matrix[2 + row * matrix[0] + column] = value;
 }
+int so_roll_to(int* state, int value) {
+    int previous = state[0];
+    if (value >= -1 && value < state[2]) state[0] = value;
+    return previous;
+}
 double so_candidate_len_sqr(const double* candidate) {
     return candidate[12] * candidate[12];
 }

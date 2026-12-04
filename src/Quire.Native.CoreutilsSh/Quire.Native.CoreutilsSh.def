@@ -358,6 +358,7 @@ EXPORTS
     mapkey_config_file_get @1493
     get_intmtx_val @1085
     so_candidate_len_sqr @2383
+    so_roll_to @2391
     zero_translation @2827
     zero_translation_matrix4 @2828
     hashmap_size @1281
