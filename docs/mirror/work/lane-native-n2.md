@@ -293,7 +293,9 @@ Batch 157 landed as `2f322c1a7`: 100 aliases for exports sharing an original cod
 
 Batch 158 landed as `237e2ee8f`: 80 more aliases for exports sharing original bodies with implemented exports. All 80 exports appeared in the candidate DLL; 77 matched raw bytes, and the three CRT jump aliases resolve to the same `memcmp`, `memcpy`, and `memmove` imports as the original. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (878 object functions checked).
 
-Batch 159 prepared: `thrMutexNative` destructor import thunk (1 export), reproducing the seven-byte `DeleteCriticalSection` jump with a MASM thunk. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (879 object functions checked). Pending lane merge.
+Batch 159 landed as `7be4a4530`: `thrMutexNative` destructor import thunk (1 export), reproducing the seven-byte `DeleteCriticalSection` jump with a MASM thunk. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (879 object functions checked).
+
+Batch 160 prepared: `File_GetSize` CRT import thunk (1 export), targeting `_filelengthi64` as in the original seven-byte jump. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (880 object functions checked). Pending lane merge.
 
 ## Parked and remaining
 

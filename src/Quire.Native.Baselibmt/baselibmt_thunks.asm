@@ -1,6 +1,7 @@
 EXTERN __imp_btkAoCasPtr:QWORD
 EXTERN __imp_btkAoSwapPtr:QWORD
 EXTERN __imp_DeleteCriticalSection:QWORD
+EXTERN __imp__filelengthi64:QWORD
 
 .code
 
@@ -27,5 +28,11 @@ baselibmt_thr_mutex_dtor PROC
     DB 48h
     jmp QWORD PTR [__imp_DeleteCriticalSection]
 baselibmt_thr_mutex_dtor ENDP
+
+PUBLIC baselibmt_file_get_size
+baselibmt_file_get_size PROC
+    DB 48h
+    jmp QWORD PTR [__imp__filelengthi64]
+baselibmt_file_get_size ENDP
 
 END

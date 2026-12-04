@@ -17,6 +17,9 @@
       },
       "baselibmt_thr_mutex_dtor": {
         "rva": "0xef2c0"
+      },
+      "baselibmt_file_get_size": {
+        "rva": "0x3560"
       }
     }
   },
