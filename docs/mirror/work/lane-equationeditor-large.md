@@ -7,4 +7,6 @@
 - Earlier `aw` cluster checkpoint reports `aw.b(MathNode, params MathNode[])` already implemented; the supplied large-lane checkpoint did not exist on `main`.
 - Batch 1: implemented `aw.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)` from Mathcad IL's left/right/default selection. Release IL PASS, 3,360 checked, 0 failures; `.mirror-cache/release-il-579db90f340b/release-il.json`. Landed by `lane_merge.py` as `8404e196e` after two refreshed-base rounds.
 - Batch 2: implemented `ap.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)` with the reference's edge exception, navigation loop, and right-suffix handling. Release IL PASS, 3,369 checked, 0 failures; `.mirror-cache/release-il-b70de51454a4/release-il.json`.
+- Batch 3: implemented `m.j(Direction)` using the reference's readonly guard and navigator-state update. Release IL PASS, 3,370 checked, 0 failures; `.mirror-cache/release-il-f3e9f0696fd0/release-il.json`.
+- Re-verified the `aw.b(MathNode, MathNode[])` params overload in Mathcad `aw.il`; the hand-written overload is present.
 - Remaining mismatches: assigned members other than the Batch 1 and Batch 2 methods have not yet been audited; review them against the original before recording any park.

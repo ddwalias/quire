@@ -52,6 +52,26 @@ internal partial class m
         base.i();
     }
 
+    public override bool j(Direction direction)
+    {
+        if (base.a_.IsReadonly)
+        {
+            return false;
+        }
+
+        NavigatorState state = al().b(new LinearSegment(aa().t(), aa().s()));
+        if (state.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+
+        b(state);
+        c(state);
+        a1();
+        av().t();
+        return true;
+    }
+
     public override bool a5() => true;
 
     public override bool a7()
