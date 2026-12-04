@@ -4950,9 +4950,11 @@ private global::Quire.Controls.Core.IWhiteboardItem FindNextItemForTabNavigation
         }
     }
 
-[global::Quire.Mirror.MirrorStub]
-[global::Quire.Mirror.MirrorBlocked("The two predicate closure ordinals remain reversed; reversing source order changes which branch's predicate executes first, so the method delegate targets still differ.")]
-private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> GetTabNavigatableItems(bool includingActiveItem = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+private global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> GetTabNavigatableItems(bool includingActiveItem = false)
+{
+    // The active-item predicate is written first: Mathcad's closure ordinals follow this source order.
+    return includingActiveItem ? WorksheetItems.Where(item => ItemManager.IsTabNavigatable(item) || item == ActiveItem) : WorksheetItems.Where(item => ItemManager.IsTabNavigatable(item));
+}
 
 private void ActivateSection(global::Quire.Controls.Worksheet.IWorksheetSection section, global::Quire.Controls.Worksheet.IWorksheetPage page, global::System.Nullable<global::System.Windows.Point> position)
     {
