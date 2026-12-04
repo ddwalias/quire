@@ -36,6 +36,17 @@ Landed (Release IL exact, gate PASS, 3390 checked):
 - `EquationModel.EvaluationRoot` getter: `bool isDefinition = A || B;` (materialized bool, as Mathcad does), with
   `[SkipLocalsInit]` on the getter, because Mathcad's method has no `.locals init`.
 
+## Status and remaining work (end of this run)
+
+- Landed on main: batches 1-3 (9 Settings/MathNodeSettings/wrapper/a4/label/regex/EvaluationRoot members plus the
+  VisualOperatorDescriptorTable members). Last gate on this branch: PASS, 3401 checked, 0 failures.
+- Still open: about 430 generated-stub methods of Quire.EquationEditor (gate list at baseline: 444). Not yet attempted:
+  `DefaultDescriptorTable.f()` (20 KB IL), `StringToComboBoxMathTransformer` regex builders `bm`/`a`/`bn` (interpolated
+  pattern, `ValueTuple` out), `NavigatorSegment.a`, `EquationModel.OnCanTraverseForward` (uses a `dup` receiver shape),
+  the `TypeoverState` and `SpecTableColumn` iterators, and most `Native.PtcEquationEditor` obfuscated types.
+- Parks that the materialized-bool and named-local tricks may reproduce (not yet tried): the "materializes ... as a bool
+  before branching" group (`EquationModel.OnCanTraverseForward`, `FormatUnitMonomial`, `NavigatorSegment` ceq join, `ak.l`).
+
 ## Re-verified parks (this run)
 
 - `XmlNodeToMathNodeTransform.g(string)`: the park said Roslyn emits `call` on a `new Regex(...)` receiver. Wrong.
