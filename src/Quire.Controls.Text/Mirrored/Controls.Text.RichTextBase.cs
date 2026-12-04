@@ -1315,8 +1315,49 @@ public partial class RichTextBase
 
     private static global::Quire.Undo.CommandScope _isInCopyUndesiredCommandScope;
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad compiles the nested for/if(flag)break loop with a long br to the condition and the if(flag) test first; Roslyn emits br.s and reorders the loop header")]
-    private bool WasScriptElementDeletedOnChangeEvent(global::System.Windows.Controls.TextChangedEventArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool WasScriptElementDeletedOnChangeEvent(global::System.Windows.Controls.TextChangedEventArgs args)
+    {
+        if (_cacheSelectedScriptElementsOffsets.IsNullOrEmpty() || args.UndoAction != global::System.Windows.Controls.UndoAction.Create)
+        {
+            return false;
+        }
+
+        if (args.Changes.All(change => change.RemovedLength <= 0))
+        {
+            return false;
+        }
+
+        (bool, bool)[] array = new (bool, bool)[_cacheSelectedScriptElementsOffsets.Count];
+        bool flag = false;
+        int num = 0;
+        foreach (global::System.Windows.Controls.TextChange change in args.Changes)
+        {
+            int num2 = change.Offset + num;
+            int num3 = num2 + change.RemovedLength;
+            num += change.RemovedLength - change.AddedLength;
+            for (int num4 = 0; num4 < array.Length && !flag; num4++)
+            {
+                (int, int) tuple = _cacheSelectedScriptElementsOffsets[num4];
+                if (num2 <= tuple.Item1 && tuple.Item1 <= num3)
+                {
+                    array[num4].Item1 = true;
+                }
+
+                if (num2 <= tuple.Item2 && tuple.Item2 <= num3)
+                {
+                    array[num4].Item2 = true;
+                    flag |= array[num4].Item1 && array[num4].Item2;
+                }
+            }
+
+            if (flag)
+            {
+                break;
+            }
+        }
+
+        return flag;
+    }
 
     private readonly global::System.Collections.Generic.Queue<double> _splitData;
 
