@@ -47,4 +47,6 @@ int btkUtfTypeFromBOM(int* type, unsigned char const* text, size_t count)
     return 0;
 }
 
+
+
 }
