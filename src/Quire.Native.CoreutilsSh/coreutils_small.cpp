@@ -118,6 +118,11 @@ int ugc_has_ancestor(const void* object) {
     if (ancestor) result = *ancestor != L'\0';
     return result;
 }
+int compare_int64(long long left, long long right) {
+    const long long difference = left - right;
+    if (difference < 0) return -1;
+    return difference > 0;
+}
 int uobj_reset(void* object) {
     if (!object) return 99;
     *reinterpret_cast<long long*>(static_cast<char*>(object) + 4) = 0;

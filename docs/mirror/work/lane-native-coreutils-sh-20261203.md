@@ -32,6 +32,7 @@
 - Batch 28: implemented `ugc_has_ancestor` with the field pointer at offset `0x2030` and a zero-initialized nonempty-string result.
 - Batch 29: implemented `uobj_reset`, including the null return value and the adjacent 64 and 32 bit clears.
 - Batch 30: implemented `menu_item_shorthelp` and `menu_item_string_ws` as conditional pointer selection from the original menu item fields.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 683 checked, no failures.
+- Batch 31: implemented `compare_int64` from the original signed difference and three-way result.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 684 checked, no failures.
 - Recorded parks: `is_ugc_inames_disk_format` and `vers_ge_lt` have compact original branch/conditional-move bodies; multiple direct and nested idiomatic C++ forms compiled to different Release bytes. `dbmsop_action_type`'s null-default path compiles in the opposite branch order and is one byte longer than the original.
-- Remaining: 2,580 exports; continue with additional exact leaf helpers and data-backed accessors, then record items that need target/layout/dependency work.
+- Remaining: 2,578 exports; continue with additional exact leaf helpers and data-backed accessors, then record items that need target/layout/dependency work.
