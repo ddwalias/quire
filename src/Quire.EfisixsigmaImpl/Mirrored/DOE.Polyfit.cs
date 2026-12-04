@@ -153,6 +153,365 @@ public partial class Polyfit
         }
     }
 
+    public MatVal getFitStatistics(double cip, bool coeffOnly)
+    {
+        if (coeffOnly)
+        {
+            if (m_nruns <= m_nterms)
+            {
+                return getFitc(cip, unscale: true);
+            }
+        }
+        else if (m_nruns <= m_nterms)
+        {
+            AppException.Raise("too few points to compute valid stats");
+        }
+        double[] residuals = new double[m_nruns];
+        double[] predicted = new double[m_nruns];
+        getResiduals(predicted, residuals);
+        unscale_polymat();
+        MatVal lhsTranspose = Matrix.transpose(m_LHS_ns) as MatVal;
+        MatVal inverseGram = null;
+        try
+        {
+            inverseGram = Matrix.inv(Matrix.mult(lhsTranspose, m_LHS_ns) as MatVal) as MatVal;
+        }
+        catch (AppException)
+        {
+            if (coeffOnly)
+            {
+                return getFitc(cip, unscale: false);
+            }
+            AppException.Raise("found singularity computing stats. try polyfitc to get coefficients");
+        }
+        MatVal coefficients = MatVal.mcd_column(m_polymat, 0) as MatVal;
+        MatVal coefficientRow = MatVal.StripDimension(coefficients.Transpose());
+        MatVal responseRow = m_RHS.Transpose();
+        MatVal onesMatrix = new MatVal(m_nruns, m_nruns);
+        onesMatrix.m_dim = Dim.identity;
+        for (int i = 0; i < m_nruns * m_nruns; i++)
+        {
+            onesMatrix.m_rarr[i] = 1.0;
+        }
+        double uncorrectedModelSS = (Matrix.mult(Matrix.mult(coefficientRow, lhsTranspose), m_RHS) as NumVal).asReal();
+        double meanSS = (Matrix.mult(Matrix.mult(responseRow, onesMatrix), m_RHS) as NumVal).asReal() / (double)m_nruns;
+        double uncorrectedTotalSS = (Matrix.mult(responseRow, m_RHS) as NumVal).asReal();
+        double regressionSS = uncorrectedModelSS - meanSS;
+        double errorSS = uncorrectedTotalSS - uncorrectedModelSS;
+        double correctedTotalSS = uncorrectedTotalSS - meanSS;
+        int regressionDf = m_nterms - (m_ConstTerm ? 1 : 0);
+        int errorDf = m_nruns - regressionDf - 1;
+        int totalDf = m_nruns - 1;
+        double regressionMS = regressionSS / (double)regressionDf;
+        double errorMS = errorSS / (double)errorDf;
+        double mseCopy = errorMS;
+        double rSquared = regressionSS / correctedTotalSS;
+        double adjustedRSquared = 1.0 - errorMS * (double)totalDf / correctedTotalSS;
+        if (rSquared > 1.0)
+        {
+            rSquared = 0.0;
+        }
+        if (adjustedRSquared > rSquared)
+        {
+            adjustedRSquared = 0.0;
+        }
+        if (adjustedRSquared < 0.0)
+        {
+            adjustedRSquared = 0.0;
+        }
+        MatVal coefficientTable = new MatVal(m_nterms + 1, 8);
+        coefficientTable.m_dim = Dim.identity;
+        coefficientTable.set_2(0, 0, new StrVal("Term"));
+        coefficientTable.set_2(0, 1, new StrVal("Coefficient"));
+        coefficientTable.set_2(0, 2, new StrVal("Std Error"));
+        coefficientTable.set_2(0, 3, new StrVal(cip * 100.0 + "% CI Low"));
+        coefficientTable.set_2(0, 4, new StrVal(cip * 100.0 + "% CI High"));
+        coefficientTable.set_2(0, 5, new StrVal("VIF"));
+        coefficientTable.set_2(0, 6, new StrVal("T"));
+        coefficientTable.set_2(0, 7, new StrVal("P"));
+        for (int j = 0; j < m_nterms; j++)
+        {
+            coefficientTable.set_2(j + 1, 0, new StrVal(m_TermLabel[j]));
+        }
+        for (int k = 0; k < m_nterms; k++)
+        {
+            coefficientTable.set_2(k + 1, 1, m_polymat.get_2(k, 0));
+        }
+        double alpha = 1.0 - cip;
+        double tCritical = (Statistics.Qt(new NumVal(1.0 - alpha / 2.0), new NumVal(m_nruns - m_nterms)) as NumVal).asReal();
+        for (int l = 0; l < m_nterms; l++)
+        {
+            double stdError = Math.Pow(inverseGram.get_real_mixed(l, l) * mseCopy, 0.5);
+            double tStatistic = double.MaxValue;
+            double pValue = 0.0;
+            if (stdError > 0.0)
+            {
+                tStatistic = coefficients.get_real_mixed(l) / stdError;
+                pValue = 1.0 - (Statistics.Pt(new NumVal(Math.Abs(tStatistic)), new NumVal(errorDf)) as NumVal).asReal();
+            }
+            double coefficient = coefficients.get_real_mixed(l);
+            double lowerBound = coefficient - tCritical * stdError;
+            double upperBound = coefficient + tCritical * stdError;
+            NumVal coefficientNum = m_polymat.get_2(l, 0) as NumVal;
+            coefficientTable.set_2(l + 1, 2, stdError, Dim.Div(m_Ydim, coefficientNum.m_dim));
+            coefficientTable.set_2(l + 1, 3, lowerBound, coefficientNum.m_dim);
+            coefficientTable.set_2(l + 1, 4, upperBound, coefficientNum.m_dim);
+            coefficientTable.set_2(l + 1, 6, tStatistic);
+            coefficientTable.set_2(l + 1, 7, pValue);
+        }
+        MatVal subMatrix = null;
+        for (int m = 0; m < m_nterms; m++)
+        {
+            if (m_ConstTerm && m == 0)
+            {
+                coefficientTable.set_2(m + 1, 5, double.NaN);
+                continue;
+            }
+            if (m == 0)
+            {
+                subMatrix = m_LHS_ns.SubMatrix(0u, (uint)m_nruns, 1u, (uint)m_nterms);
+            }
+            else if (m == m_nterms - 1)
+            {
+                subMatrix = m_LHS_ns.SubMatrix(0u, (uint)m_nruns, 0u, (uint)(m_nterms - 1));
+            }
+            else
+            {
+                MatVal leftBlock = m_LHS_ns.SubMatrix(0u, (uint)m_nruns, 0u, (uint)m);
+                MatVal rightBlock = m_LHS_ns.SubMatrix(0u, (uint)m_nruns, (uint)(m + 1), (uint)m_nterms);
+                subMatrix = Matrix.augment(new object[2] { leftBlock, rightBlock }) as MatVal;
+            }
+            MatVal column = m_LHS_ns.Column(m);
+            MatVal lsolveRow = (IntelMKL.lsolve(subMatrix, column) as MatVal).Transpose();
+            MatVal columnRow = column.Transpose();
+            MatVal subTranspose = Matrix.transpose(subMatrix) as MatVal;
+            double dotSolution = (Matrix.mult(Matrix.mult(lsolveRow, subTranspose), column) as NumVal).asReal();
+            double dotOnes = (Matrix.mult(Matrix.mult(columnRow, onesMatrix), column) as NumVal).asReal() / (double)m_nruns;
+            double dotColumn = (Matrix.mult(columnRow, column) as NumVal).asReal();
+            double numerator = dotSolution - dotOnes;
+            double denominator = dotColumn - dotOnes;
+            double ratio = 1.0;
+            if (denominator != 0.0)
+            {
+                ratio = numerator / denominator;
+            }
+            double vif;
+            if (ratio >= 1.0)
+            {
+                vif = double.MaxValue;
+            }
+            else
+            {
+                vif = 1.0 / (1.0 - ratio);
+            }
+            coefficientTable.set_2(m + 1, 5, vif);
+        }
+        if (coeffOnly)
+        {
+            return coefficientTable;
+        }
+        Dim d = Dim.Mult(m_Ydim, m_Ydim);
+        int termCount = m_nterms - (m_ConstTerm ? 1 : 0);
+        MatVal anovaTable = new MatVal(6 + termCount, 6);
+        anovaTable.m_dim = Dim.identity;
+        anovaTable.set_2(0, 0, new StrVal("Source"));
+        anovaTable.set_2(1, 0, new StrVal("Regression"));
+        if (m_ConstTerm)
+        {
+            for (int n = 1; n < m_nterms; n++)
+            {
+                anovaTable.set_2(n + 1, 0, m_TermLabel[n]);
+            }
+        }
+        else
+        {
+            for (int termIndex = 0; termIndex < m_nterms; termIndex++)
+            {
+                anovaTable.set_2(termIndex + 2, 0, m_TermLabel[termIndex]);
+            }
+        }
+        anovaTable.set_2(2 + termCount, 0, new StrVal("Residual"));
+        anovaTable.set_2(3 + termCount, 0, new StrVal("Lack of Fit"));
+        anovaTable.set_2(4 + termCount, 0, new StrVal("Pure Error"));
+        anovaTable.set_2(5 + termCount, 0, new StrVal("Total"));
+        anovaTable.set_2(0, 1, new StrVal("SSE"));
+        anovaTable.set_2(0, 2, new StrVal("DF"));
+        anovaTable.set_2(0, 3, new StrVal("MSE"));
+        anovaTable.set_2(0, 4, new StrVal("F"));
+        anovaTable.set_2(0, 5, new StrVal("P"));
+        anovaTable.set_2(1, 1, regressionSS, d);
+        anovaTable.set_2(1, 2, regressionDf);
+        anovaTable.set_2(1, 3, regressionMS, d);
+        double fStatistic = double.MaxValue;
+        double fPValue = 0.0;
+        if (errorMS > 0.0)
+        {
+            fStatistic = regressionMS / errorMS;
+            fPValue = 1.0 - (Statistics.PF(new NumVal(fStatistic), new NumVal(regressionDf), new NumVal(errorDf)) as NumVal).asReal();
+        }
+        anovaTable.set_2(1, 4, fStatistic);
+        anovaTable.set_2(1, 5, fPValue);
+        for (int termIndex2 = 0; termIndex2 < m_nterms; termIndex2++)
+        {
+            if (!m_ConstTerm || termIndex2 != 0)
+            {
+                if (termIndex2 == 0)
+                {
+                    subMatrix = m_LHS_ns.SubMatrix(0u, (uint)m_nruns, 1u, (uint)m_nterms);
+                }
+                else if (termIndex2 == m_nterms - 1)
+                {
+                    subMatrix = m_LHS_ns.SubMatrix(0u, (uint)m_nruns, 0u, (uint)(m_nterms - 1));
+                }
+                else
+                {
+                    MatVal leftBlock = m_LHS_ns.SubMatrix(0u, (uint)m_nruns, 0u, (uint)termIndex2);
+                    MatVal rightBlock = m_LHS_ns.SubMatrix(0u, (uint)m_nruns, (uint)(termIndex2 + 1), (uint)m_nterms);
+                    subMatrix = Matrix.augment(new object[2] { leftBlock, rightBlock }) as MatVal;
+                }
+                MatVal fullSolveRow = (IntelMKL.lsolve(subMatrix, m_RHS) as MatVal).Transpose();
+                MatVal fullTranspose = subMatrix.Transpose();
+                double fullDot = (Matrix.mult(Matrix.mult(fullSolveRow, fullTranspose), m_RHS) as NumVal).asReal();
+                double partialSS = uncorrectedModelSS - fullDot;
+                double fLackOfFit = double.MaxValue;
+                double fLackPValue = 0.0;
+                if (errorMS > 0.0)
+                {
+                    fLackOfFit = partialSS / errorMS;
+                    fLackPValue = 1.0 - (Statistics.PF(new NumVal(fLackOfFit), new NumVal(1), new NumVal(errorDf)) as NumVal).asReal();
+                }
+                int termRow = (m_ConstTerm ? (termIndex2 - 1) : termIndex2);
+                anovaTable.set_2(termRow + 2, 1, partialSS, d);
+                anovaTable.set_2(termRow + 2, 2, 1.0);
+                anovaTable.set_2(termRow + 2, 3, partialSS, d);
+                anovaTable.set_2(termRow + 2, 4, fLackOfFit);
+                anovaTable.set_2(termRow + 2, 5, fLackPValue);
+            }
+        }
+        anovaTable.set_2(2 + termCount, 1, errorSS, d);
+        anovaTable.set_2(2 + termCount, 2, errorDf);
+        anovaTable.set_2(2 + termCount, 3, errorMS, d);
+        anovaTable.set_2(2 + termCount, 4, double.NaN);
+        anovaTable.set_2(2 + termCount, 5, double.NaN);
+        int dof_pe = 0;
+        double pureErrorMS = 0.0;
+        double pureErrorSS = get_SS_PE(out dof_pe);
+        if (dof_pe > 0)
+        {
+            pureErrorMS = pureErrorSS / (double)dof_pe;
+        }
+        double lackOfFitSS = 0.0;
+        double lackOfFitMS = 0.0;
+        int lackOfFitDf = errorDf - dof_pe;
+        if (lackOfFitDf > 0)
+        {
+            lackOfFitSS = errorSS - pureErrorSS;
+            lackOfFitMS = lackOfFitSS / (double)lackOfFitDf;
+        }
+        else
+        {
+            lackOfFitDf = 0;
+        }
+        anovaTable.set_2(3 + termCount, 1, lackOfFitSS, d);
+        anovaTable.set_2(3 + termCount, 2, lackOfFitDf);
+        anovaTable.set_2(3 + termCount, 3, lackOfFitMS, d);
+        anovaTable.set_2(3 + termCount, 4, double.NaN);
+        anovaTable.set_2(3 + termCount, 5, double.NaN);
+        anovaTable.set_2(4 + termCount, 1, pureErrorSS, d);
+        anovaTable.set_2(4 + termCount, 2, dof_pe);
+        anovaTable.set_2(4 + termCount, 3, pureErrorMS, d);
+        anovaTable.set_2(4 + termCount, 4, double.NaN);
+        anovaTable.set_2(4 + termCount, 5, double.NaN);
+        anovaTable.set_2(5 + termCount, 1, correctedTotalSS, d);
+        anovaTable.set_2(5 + termCount, 2, totalDf);
+        anovaTable.set_2(5 + termCount, 3, double.NaN);
+        anovaTable.set_2(5 + termCount, 4, double.NaN);
+        anovaTable.set_2(5 + termCount, 5, double.NaN);
+        MatVal residualTable = new MatVal(m_nruns + 1, 9);
+        residualTable.m_dim = Dim.identity;
+        residualTable.set_2(0, 0, new StrVal("Run"));
+        residualTable.set_2(0, 1, new StrVal("Observed"));
+        residualTable.set_2(0, 2, new StrVal("Predicted"));
+        residualTable.set_2(0, 3, new StrVal("Residual"));
+        residualTable.set_2(0, 4, new StrVal("Leverage"));
+        residualTable.set_2(0, 5, new StrVal("Studentized R."));
+        residualTable.set_2(0, 6, new StrVal("R-Student"));
+        residualTable.set_2(0, 7, new StrVal("Cook's Dis."));
+        residualTable.set_2(0, 8, new StrVal("DFFITS"));
+        MatVal hat = Matrix.mult(m_LHS_ns, inverseGram) as MatVal;
+        hat = Matrix.mult(hat, lhsTranspose) as MatVal;
+        double stdDeviation = Math.Pow(errorMS, 0.5);
+        double durbinNumerator = 0.0;
+        double durbinDenominator = 0.0;
+        double pressSum = 0.0;
+        for (int runIndex = 0; runIndex < m_nruns; runIndex++)
+        {
+            double leverage = hat.get_real_mixed(runIndex, runIndex);
+            double residualSquared = residuals[runIndex] * residuals[runIndex];
+            double predictedResidual = residuals[runIndex] / (1.0 - leverage);
+            pressSum += predictedResidual * predictedResidual;
+            double studentizedR = 0.0;
+            double rStudent = 0.0;
+            double cooksDistance = 0.0;
+            double dffits = 0.0;
+            if (errorMS > 0.0)
+            {
+                _ = residuals[runIndex] / stdDeviation;
+                studentizedR = residuals[runIndex] / Math.Pow((1.0 - leverage) * mseCopy, 0.5);
+                if (m_nruns - m_nterms - 1 > 0)
+                {
+                    double studentizedDenom = ((double)(m_nruns - m_nterms) * errorMS - residualSquared / (1.0 - leverage)) / (double)(m_nruns - m_nterms - 1);
+                    rStudent = residuals[runIndex] / Math.Pow((1.0 - leverage) * studentizedDenom, 0.5);
+                }
+                cooksDistance = residualSquared * leverage / (mseCopy * (double)m_nterms * (1.0 - leverage) * (1.0 - leverage));
+                dffits = residuals[runIndex] * Math.Pow((double)(m_nruns - m_nterms - 1) / (errorSS * (1.0 - leverage) - residualSquared), 0.5) * Math.Pow(leverage / (1.0 - leverage), 0.5);
+            }
+            durbinDenominator += residualSquared;
+            if (runIndex > 0)
+            {
+                durbinNumerator += (residuals[runIndex] - residuals[runIndex - 1]) * (residuals[runIndex] - residuals[runIndex - 1]);
+            }
+            residualTable.set_2(runIndex + 1, 0, runIndex);
+            residualTable.set_2(runIndex + 1, 1, m_RHS.get_real_mixed(runIndex), m_Ydim);
+            residualTable.set_2(runIndex + 1, 2, predicted[runIndex], m_Ydim);
+            residualTable.set_2(runIndex + 1, 3, residuals[runIndex], m_Ydim);
+            residualTable.set_2(runIndex + 1, 4, leverage);
+            residualTable.set_2(runIndex + 1, 5, studentizedR);
+            residualTable.set_2(runIndex + 1, 6, rStudent);
+            residualTable.set_2(runIndex + 1, 7, cooksDistance);
+            residualTable.set_2(runIndex + 1, 8, dffits);
+        }
+        double durbinWatson = durbinNumerator / durbinDenominator;
+        double predictedRSquared = 1.0 - pressSum / correctedTotalSS;
+        if (predictedRSquared < 0.0)
+        {
+            predictedRSquared = 0.0;
+        }
+        MatVal summaryTable = new MatVal(10, 2);
+        summaryTable.m_dim = Dim.identity;
+        summaryTable.set_2(0, 0, new StrVal("Regression Analysis"));
+        summaryTable.set_2(1, 0, new StrVal("Standard Deviation"));
+        summaryTable.set_2(2, 0, new StrVal("R2"));
+        summaryTable.set_2(3, 0, new StrVal("Adjusted R2"));
+        summaryTable.set_2(4, 0, new StrVal("Predicted R2"));
+        summaryTable.set_2(5, 0, new StrVal("PRESS"));
+        summaryTable.set_2(6, 0, new StrVal("Durbin-Watson"));
+        summaryTable.set_2(7, 0, new StrVal("Coefficients"));
+        summaryTable.set_2(8, 0, new StrVal("ANOVA"));
+        summaryTable.set_2(9, 0, new StrVal("Diagnostics"));
+        summaryTable.set_2(0, 1, new StrVal("Value"));
+        summaryTable.set_2(1, 1, stdDeviation, m_Ydim);
+        summaryTable.set_2(2, 1, rSquared);
+        summaryTable.set_2(3, 1, adjustedRSquared);
+        summaryTable.set_2(4, 1, predictedRSquared);
+        summaryTable.set_2(5, 1, pressSum, d);
+        summaryTable.set_2(6, 1, durbinWatson);
+        summaryTable.set_2(7, 1, coefficientTable);
+        summaryTable.set_2(8, 1, anovaTable);
+        summaryTable.set_2(9, 1, residualTable);
+        return summaryTable;
+    }
+
     public Polyfit(MatVal A, MatVal Y)
     {
         CheckDmatType(A, Y);

@@ -11,8 +11,6 @@ namespace Quire.DOE;
 [global::Quire.Mirror.MirrorOf("DOE.Polyfit, efisixsigma_")]
 public partial class Polyfit : global::Quire.DOE.DoeAnlyz
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Mcd.MatVal getFitStatistics(double cip, bool coeffOnly) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("DOE.Polyfit+m_fittype, efisixsigma_")]
     public enum m_fittype
