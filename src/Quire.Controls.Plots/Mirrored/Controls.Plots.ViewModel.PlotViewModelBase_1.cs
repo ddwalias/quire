@@ -126,6 +126,8 @@ public partial class PlotViewModelBase<TModel>
         return Model.GetHiddenAndVisibleCalculatables();
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the inequality as ceq, ldc.i4.0, ceq before brfalse; every C# form (!=, == false, early return) emits beq or bne.un. The body (CompoundCommand, CommandScope, UndoableCommand) is otherwise identical")]
     public bool HideFromCalculationContext
     {
         get

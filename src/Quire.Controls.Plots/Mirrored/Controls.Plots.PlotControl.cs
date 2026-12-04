@@ -364,7 +364,20 @@ public partial class PlotControl
             Axes = new PlotGraphAxis[2] { _rangeAxis, _primaryResultAxis };
         }
 
-    public override global::Quire.Controls.Core.IMathFormat DeserializeMathFormat { get => base.DeserializeMathFormat; set => base.DeserializeMathFormat = value; }
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public override IMathFormat DeserializeMathFormat
+    {
+        get
+        {
+            return base.DeserializeMathFormat;
+        }
+        set
+        {
+            base.DeserializeMathFormat = value;
+            _rangeEquations.DeserializeMathFormat = value;
+            _resultEquations.DeserializeMathFormat = value;
+        }
+    }
 
     public override global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IdLabels, global::Quire.Controls.Core.ExtendedFont> DeserializeLabeledIdFormat { get => base.DeserializeLabeledIdFormat; set => base.DeserializeLabeledIdFormat = value; }
 
@@ -2453,9 +2466,24 @@ public partial class PlotControl
 		};
 	}
 
-    protected override global::Quire.Controls.Core.IWhiteboardItem LastChildItem { get => base.LastChildItem; }
+    protected override IWhiteboardItem LastChildItem
+    {
+        get
+        {
+            IWhiteboardItem lastChildItem;
+            if (_rangeEquations[_rangeEquations.EquationCount - 1] is PlotEquationWOUnit)
+            {
+                lastChildItem = _rangeEquations[_rangeEquations.EquationCount - 1].Expression;
+            }
+            else
+            {
+                lastChildItem = _rangeEquations[_rangeEquations.EquationCount - 1].ScalingItem;
+            }
+            return lastChildItem;
+        }
+    }
 
-    protected override global::Quire.Controls.Core.IWhiteboardItem FirstChildItem { get => base.FirstChildItem; }
+    protected override IWhiteboardItem FirstChildItem => _resultEquations[0].ExpressionItem;
 
     public override void DelegateFocus()
     {
@@ -2577,7 +2605,7 @@ public partial class PlotControl
         }
     }
 
-    public override global::System.Collections.Generic.IEnumerable<global::Quire.Calculation.Core.ICalculatable> CalculatableChildren { get => base.CalculatableChildren; }
+    public override IEnumerable<ICalculatable> CalculatableChildren => _childHider.CalculatableChildren;
 
     public IPlotAxisView RangeAxis => _rangeAxis;
 
@@ -3357,7 +3385,20 @@ public partial class PlotControl
         _model.DeserializeEpilog(SerializationHelperUtils.IsConvertedFromMathcad14((global::System.Windows.DependencyObject)this));
     }
 
-    public override bool InCustomInitialization { get => base.InCustomInitialization; set => base.InCustomInitialization = value; }
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public override bool InCustomInitialization
+    {
+        get
+        {
+            return base.InCustomInitialization;
+        }
+        set
+        {
+            base.InCustomInitialization = value;
+            _rangeEquations.InCustomInitialization = value;
+            _resultEquations.InCustomInitialization = value;
+        }
+    }
 
     protected override void PropagateTextStyleChangedHandler()
     {
