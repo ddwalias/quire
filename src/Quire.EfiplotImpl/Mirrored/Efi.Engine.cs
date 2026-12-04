@@ -307,9 +307,39 @@ internal partial class Engine
         stats.upperLimit = upper;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL first differs at the cached array local: Mathcad reuses slot 4 (the first foreach temporary) for the second loop array; the bare block (and method-level or foreach-over-local forms) takes slot 7 instead. Verified against Mathcad IL.")]
-    private void FixOutliers() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void FixOutliers()
+    {
+        int pointCount = 0;
+        foreach (Trace trace in traces)
+        {
+            pointCount += trace.Points.Count;
+        }
+        double[] yValues = new double[pointCount];
+        double[] xValues = new double[pointCount];
+        int validCount = 0;
+        foreach (Trace trace in traces)
+        {
+            foreach (Pair<double> point in trace.Points)
+            {
+                if (point.y != Util.NEG_MARKER && point.y != Util.MARKER && point.x != Util.NEG_MARKER && point.x != Util.MARKER)
+                {
+                    xValues[validCount] = point.x;
+                    yValues[validCount] = point.y;
+                    validCount++;
+                }
+            }
+        }
+        Util.FixOutliers(yValues, validCount, ref yStats.dataQPmin, ref yStats.dataQPmax, out yStats.median);
+        if (Y.isAutoscale())
+        {
+            yStats.QPmin = yStats.dataQPmin;
+            yStats.QPmax = yStats.dataQPmax;
+        }
+        if (X.isAutoscale())
+        {
+            Util.FixOutliers(xValues, validCount, ref xStats.QPmin, ref xStats.QPmax);
+        }
+    }
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: the labels path adds a stloc/ldloc temp around new MatVal(labels) (Quire 183 entries vs Mathcad 181); the string[] local alone does not remove it. Verified against Mathcad IL.")]

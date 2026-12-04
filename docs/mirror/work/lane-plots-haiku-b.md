@@ -81,3 +81,13 @@
 - Parked, stub kept: `Plot2D.eval_range_plot`. The body was written and tried with two loop shapes (`is RngVal` pattern and `as` plus null test); both give the same local layout, where body-level locals (`count`, `xValues`, `yValues`) take slots 5 to 7 before the scan loop index. Mathcad keeps the loop index at slot 5.
 - Still open as generated stubs: `Plot2D.try_calc_mt_values` (parked above), `QuickTrace.PointEnumerator`, `VectorTrace.PointEnumerator`, `QuickTrace.AddPoint` (see batch 5).
 - Release IL: PASS for EfiplotImpl: 326 checked, 0 failures. The one missing counterpart is the `<try_calc_mt_values>b__18_0` closure of the parked stub; it has no Quire body because the method stays a stub. Report: `.mirror-cache/release-il-7d7891b190c1/release-il.json`.
+
+## Batch 9 — EfiplotImpl (Engine.FixOutliers; park re-verification)
+
+- Exact: `Engine.FixOutliers`. Two `foreach` loops over `traces`, with the point arrays filled by a valid-point count. The first shape (a `Trace[]` local cached before the first loop) mismatched on slot layout; the Release IL matches the two-`foreach` form.
+- Re-verified parks (shape tried, still parked):
+  - `AxisStats.Merge`: Mathcad keeps the receiver on the evaluation stack across statements (`dup` after each field store, one copy left for the return). C# statement form does not produce this.
+  - `ContourUtil.polyArea`: the scaled area is stored to a local and reloaded before `ret` in Mathcad. With a named `area` local, Roslyn's Release IL drops it (`ret` directly).
+  - `PlotTools.EliminateCollinearPoints` (3-arg): Mathcad loads the third `ys` value before the first `Math.Atan2`. No statement-level C# form keeps that value on the stack across the call.
+- Not re-verified in this batch: `ContourUtil.MakeBLoop` (bool materialization in a 16-branch chain), `pltContour.traceInterior`, `pltGridCell.getCell` (four shapes recorded earlier), `Engine.CreateStatsVector`, `Util.IsPureReal`, `RangeTrace`/`Plot2D` `MultiRangeEnumerator`, `QuickTrace`/`VectorTrace` `PointEnumerator`, `QuickTrace.AddPoint`, `Plot2D.try_calc_mt_values`, `Plot2D.eval_range_plot`.
+- Release IL: PASS for EfiplotImpl: 327 checked. Report: `.mirror-cache/release-il-a5c0158ceb84/release-il.json`.
