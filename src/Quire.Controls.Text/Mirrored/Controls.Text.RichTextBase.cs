@@ -675,8 +675,105 @@ public partial class RichTextBase
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: first differences are a castclass DependencyObject at instruction 5 (Mathcad boxes the FontStretch value there) and a 2-byte-longer if (!_isEndOfLine) branch at instruction 160 (brtrue 109 vs 111); one attempt, the first closure ordinals already match")]
-    private void DoApplyTextStyle_internal(global::Quire.TextStyleData styleData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void DoApplyTextStyle_internal(global::Quire.TextStyleData styleData)
+    {
+        _redoTextFormatStyleKey = styleData.StyleKey;
+        IEnumerable<Run> enumerable = TextRange.EnumerateRunsInRange();
+        _undoRunsTextStyleKey = new List<string>(enumerable.Count());
+        enumerable.Each((Run run) =>
+        {
+            _undoRunsTextStyleKey.Add((string)run.Tag);
+        });
+        if (IsSelected)
+        {
+            new TextStyle(styleData);
+            _cachedDocumentHighlightColor = Document.Background;
+            using (DeclareChangeBlock())
+            {
+                TextChanged -= HandleTextChanged;
+                TextRange.ApplyPropertyValue(TextElement.FontStretchProperty, FontStretches.SemiExpanded);
+                enumerable = TextRange.EnumerateRunsInRange();
+                int runIndex = 0;
+                enumerable.Each((Run run) =>
+                {
+                    TextElementAttachedProperties.SetTextStyleAndBind(run, styleData, isApply: true, isSelected: true, (runIndex == 0) ? this : null);
+                    runIndex++;
+                });
+                TextRange.ApplyPropertyValue(TextElement.FontStretchProperty, FontStretches.Normal);
+                TextChanged += HandleTextChanged;
+                if (_currentTextFormat != null)
+                {
+                    _currentTextFormat.StyleKey = styleData.StyleKey;
+                }
+            }
+            _cachedDocumentHighlightColor = null;
+            return;
+        }
+        bool flag = false;
+        _isEndOfLine = false;
+        global::System.Windows.Documents.TextRange textRange;
+        if (Selection.IsEmpty)
+        {
+            textRange = GetWordRangeAtCaretPosition(out var _, TextFromRunsStops.StopOnWhitespace, allowCursorAtWordBoundary: true);
+            if (textRange.Start == textRange.End && CaretPosition.IsAtLineStartPosition)
+            {
+                flag = true;
+            }
+
+            if (CaretPosition.GetPointerContext(LogicalDirection.Forward) == TextPointerContext.ElementEnd && textRange.Text == string.Empty)
+            {
+                _isEndOfLine = true;
+            }
+        }
+        else
+        {
+            textRange = new TextRangeExtended(Selection.Start, Selection.End);
+        }
+
+        using (DeclareChangeBlock())
+        {
+            if (!flag)
+            {
+                if (!_isEndOfLine)
+                {
+                    TextChanged -= HandleTextChanged;
+                    CreateSplitFontSizeDataBeforeApplyPropOnRange(textRange);
+                    textRange.ApplyPropertyValue(TextElement.FontStretchProperty, FontStretches.SemiExpanded);
+                    enumerable = textRange.EnumerateRunsInRange();
+                    int runIndex = 0;
+                    enumerable.Each((Run run) =>
+                    {
+                        TextElementAttachedProperties.SetTextStyleAndBind(run, styleData, isApply: true, isSelected: false, (runIndex == 0) ? this : null);
+                        runIndex++;
+                    });
+                    textRange.ApplyPropertyValue(TextElement.FontStretchProperty, FontStretches.Normal);
+                    TextChanged += HandleTextChanged;
+                    return;
+                }
+            }
+            else if (textRange.Start.Paragraph != null)
+            {
+                TextChanged -= HandleTextChanged;
+                CreateSplitFontSizeDataBeforeApplyPropOnRange(textRange);
+                textRange.ApplyPropertyValue(TextElement.FontStretchProperty, FontStretches.SemiExpanded);
+                enumerable = textRange.EnumerateRunsInRange();
+                if (enumerable.IsNotEmpty())
+                {
+                    _currentTextFormat.SetDefaults();
+                    Run element = enumerable.First();
+                    TextElementAttachedProperties.SetTextStyleOnElement(element, new TextStyle(styleData.StyleKey, _currentTextFormat, reset: true), isApply: true, isSelected: false);
+                    TextElementAttachedProperties.SetTextStyleAndBind(element, styleData, isApply: true, isSelected: false, this);
+                }
+                textRange.ApplyPropertyValue(TextElement.FontStretchProperty, FontStretches.Normal);
+                TextChanged += HandleTextChanged;
+            }
+            else
+            {
+                TextElementAttachedProperties.SetTextStyleAndBind(Document, styleData, isApply: true, isSelected: false, this);
+            }
+            _currentTextFormat.UpdateTextStyleData(styleData);
+        }
+    }
 
     private void HandleClearTextFormat(object sender, ExecutedRoutedEventArgs e)
     {
