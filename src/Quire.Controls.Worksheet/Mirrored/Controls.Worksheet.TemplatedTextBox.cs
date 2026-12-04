@@ -208,37 +208,9 @@ public partial class TemplatedTextBox
         return textType2;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the as-cast fieldType in a local across its null check; this Roslyn stackifies the single later use into a dup")]
-    public virtual IList<IRegionPersistentData> SetRegionPersistentData(IDeS11NProvider d11NProvider, object data)
-    {
-        fieldType fieldType2 = data as fieldType;
-        if (fieldType2 == null)
-        {
-            throw new ArgumentException("should be of fieldType");
-        }
-        textType textType2 = fieldType2.text as textType;
-        if (textType2 != null)
-        {
-            try
-            {
-                textType2.DeS11NProvider = d11NProvider;
-                TextFormat textFormat = new TextFormat(textType2.Document);
-                TextFormat textFormat2 = new TextFormat(new System.Windows.Documents.TextRange(textType2.Document.ContentStart, textType2.Document.ContentEnd));
-                textFormat.TextDecorations = textFormat2.TextDecorations;
-                if (textFormat.Background == null)
-                {
-                    textFormat.Background = Brushes.Transparent;
-                }
-                textFormat.ApplyAllTextFormatValuesToControl(this);
-                CurrentTextFormat = textFormat;
-            }
-            catch (Exception innerException)
-            {
-                throw new FormatException("not a valid format while Loading xaml in text region", innerException);
-            }
-        }
-        return null;
-    }
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Three shapes tried: is-pattern stackifies the single use into dup; as-cast with the throw first also dup; positive-branch body stores the local like Mathcad but Roslyn moves the throw out of line so brfalse sense is inverted.")]
+    public virtual IList<IRegionPersistentData> SetRegionPersistentData(IDeS11NProvider d11NProvider, object data) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public virtual object GetRegionPersistentData(IS11NProvider s11NProvider)
     {
