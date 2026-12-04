@@ -324,6 +324,8 @@ internal partial class PlotAxis3D
     }
 
     // Parked: Mathcad emits three unreferenced locals ([0] Vector3D, [1..2] Point4D) and allocates the length temporary before user locals; Roslyn cannot emit those unused locals or that slot order.
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: the original keeps five unreferenced local slots (Vector3D, two Point4D, Vector3D, Vector3D) that Roslyn never emits for unused temporaries, plus a point3D2-style temp order; the Quire body is otherwise identical (maxstack and locals differ)")]
     private double GetRelativeDistanceInWorld(Point3D origin, double screenDist, Matrix3D transformRelativeToAxis) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void ForceGenerate()
@@ -407,6 +409,8 @@ internal partial class PlotAxis3D
     }
 
     // Parked: Mathcad stores the inner MaterialGroup and GeometryModel3D in locals before duping ModelVisual3D for Content; modern Roslyn emits dup immediately after newobj with no locals.
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the new ModelVisual3D on the evaluation stack (dup) across the MaterialGroup and GeometryModel3D construction with two locals; Roslyn emits a named local for it (locals and stack shape differ)")]
     private ModelVisual3D CreateTickmarkModelVisual3D(MeshGeometry3D mesh) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void AddTickmarksToMeshAndPositionLabels(Point3DCollection meshVertices, Int32Collection meshIndices)

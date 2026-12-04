@@ -459,7 +459,29 @@ public partial class EquationList
     {
         SetMinMaxWidth(MaxListWidth, 0.0);
     }
-    public void ArrangeEquationsHorizontally() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void ArrangeEquationsHorizontally()
+    {
+        if (MaxListWidth == 0.0)
+        {
+            SetMinMaxWidth();
+        }
+        double listWidth = 0.0;
+        if (Visibility == Visibility.Collapsed)
+        {
+            foreach (EquationListItem item in EquationListGrid.Children.OfType<EquationListItem>())
+            {
+                FrameworkElement frameworkElement = (FrameworkElement)item.Equation;
+                ForceMeasure(frameworkElement);
+                listWidth += frameworkElement.DesiredSize.Width;
+            }
+            listWidth += (double)(EquationCount * ItemMargin);
+        }
+        else
+        {
+            listWidth = EquationListGrid.Children.OfType<EquationListItem>().Sum((EquationListItem item) => item.Equation.ActualWidth) + (double)(EquationCount * ItemMargin);
+        }
+        Width = listWidth;
+    }
     private void SetMinMaxWidth(double previousWidth, double newWidth) {
 		if (EquationListGrid.Children.OfType<EquationListItem>().IsNullOrEmpty())
 		{
@@ -544,8 +566,11 @@ public partial class EquationList
 
     public IPlotEquation this[int itemIndex] => ((EquationListItem)EquationListGrid.Children[itemIndex]).Equation;
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL is identical to the original except the closure display class ordinal (DisplayClass95 vs 96): the member count between ArrangeEquationsHorizontally and this method is one short, and moving the EquationListItemsEnumerable property changes it by two; cause not identified")]
+    private EquationListItem GetEquationListItem(IPlotEquation plotEquation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     private IEnumerable<EquationListItem> EquationListItemsEnumerable => EquationListGrid.Children.Cast<EquationListItem>();
-    private global::Quire.Controls.Plots.EquationListItem GetEquationListItem(global::Quire.Controls.Plots.Presenter.IPlotEquation plotEquation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void AddTraceToEquation(IPlotTrace trace, IPlotEquation plotEquation)
     {
@@ -605,7 +630,9 @@ public partial class EquationList
             return result;
         }
     }
-    private void HandleInsertItemToLegendCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL is identical to the original except the closure display class ordinal (DisplayClass107 vs 108), the same member-count shortfall as GetEquationListItem; cause not identified")]
+    private void HandleInsertItemToLegendCommand(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [DebuggerNonUserCode]
     [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]

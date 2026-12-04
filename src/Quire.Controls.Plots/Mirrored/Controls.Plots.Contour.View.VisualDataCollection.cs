@@ -5,7 +5,9 @@ using Quire.Controls.Core;
 using Quire.Controls.Plots.Contour.Model;
 using Quire.Controls.Plots.Presenter;
 using Quire.Controls.Plots.Traces;
+using Quire.Controls.Plots.PlotCommands;
 using Quire.Controls.Plots.ViewModel;
+using Quire.Undo;
 using Quire.Wpf;
 using Quire;
 using System.Collections.Generic;
@@ -23,12 +25,23 @@ namespace Quire.Controls.Plots.Contour.View;
 
 public partial class VisualDataCollection
 {
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Contour.View.VisualDataCollection+PropertyNames, Ptc.Controls.Plots")]
+    public static partial class PropertyNames
+    {
+        [global::Quire.Mirror.MirrorStub]
+        public const string IsResizing = "IsResizing";
+        [global::Quire.Mirror.MirrorStub]
+        public const string PlotRenderTransform = "PlotRenderTransform";
+    }
+
     public static readonly global::System.Windows.Input.RoutedCommand SetColorSchemeCommand;
+
     private global::Quire.Controls.Plots.Contour.View.ViewModelHelper _viewModelHelper;
+
     private global::Quire.Controls.Plots.Contour.Model.IContourPlotModel _model;
-    private static readonly global::System.Type TypeOfThis;
-    private static readonly global::System.Windows.Rect DefaultLogicalRect;
-    private global::System.Windows.Media.Transform _plotRenderTransform = Transform.Identity;
+
+    internal global::System.Windows.Input.CommandBindingCollection CommandBindings => _viewModelHelper.CommandBindings;
+
     public VisualDataCollection(IContourPlotModel model)
         {
             _model = model;
@@ -97,6 +110,47 @@ public partial class VisualDataCollection
         }
     }
 
+    public bool IsResizing
+    {
+        get
+        {
+            return _isResizing;
+        }
+        set
+        {
+            if (value != _isResizing)
+            {
+                _isResizing = value;
+                if (_isResizing)
+                {
+                    _sizeBeforeResizing = new Size(Width, Height);
+                }
+                else
+                {
+                    PlotRenderTransform = Transform.Identity;
+                    UpdateVisualPoints();
+                }
+                OnPropertyChanged("IsResizing");
+            }
+        }
+    }
+
+    public Transform PlotRenderTransform
+    {
+        get
+        {
+            return _plotRenderTransform;
+        }
+        set
+        {
+            if (value != _plotRenderTransform)
+            {
+                _plotRenderTransform = value;
+                OnPropertyChanged("PlotRenderTransform");
+            }
+        }
+    }
+
     private void OnSizeChanged()
     {
         if (_isResizing)
@@ -108,15 +162,36 @@ public partial class VisualDataCollection
             WpfUtils.DoWork(UpdateVisualPoints);
         }
     }
+
+    private static readonly global::System.Type TypeOfThis;
+
+    private static readonly global::System.Windows.Rect DefaultLogicalRect;
+
+    private global::System.Windows.Media.Transform _plotRenderTransform = Transform.Identity;
+
     private global::System.Windows.Size _sizeBeforeResizing;
+
     private bool _isResizing;
+
+    private void UpdateVisualPoints()
+    {
+        _visualData.Each((VisualData visualDataItem) =>
+        {
+            visualDataItem.CreateGeometry();
+        });
+        PositionLabels();
+    }
+
     private static readonly global::Quire.Controls.Plots.Contour.Model.ContourLogicalDataCollection DefaultContourLogicalDataCollection;
-    private global::Quire.Controls.Plots.Contour.Model.ContourLogicalDataCollection _contourLogicalData = DefaultContourLogicalDataCollection;
-    public static readonly global::System.Windows.DependencyProperty HeightProperty;
-    public static readonly global::System.Windows.DependencyProperty WidthProperty;
-    private void UpdateVisualPoints() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public static readonly global::System.Windows.DependencyProperty LabelVisibilityProperty;
-    private void LogicalDataChanged(global::Quire.Controls.Plots.Contour.Model.ContourLogicalDataCollection newValue, global::Quire.Controls.Plots.Contour.Model.ContourLogicalDataCollection oldValue) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
+    private void LogicalDataChanged(global::Quire.Controls.Plots.Contour.Model.ContourLogicalDataCollection newValue, global::Quire.Controls.Plots.Contour.Model.ContourLogicalDataCollection oldValue)
+    {
+        WpfUtils.DoWork(() =>
+        {
+            InitializeContourVisualData(newValue);
+        });
+        FireCollectionReset();
+    }
 
     private void InitializeContourVisualData(ContourLogicalDataCollection value)
     {
@@ -137,14 +212,63 @@ public partial class VisualDataCollection
         }
     }
 
+    public ContourLogicalDataCollection ContourLogicalData
+    {
+        get
+        {
+            return _contourLogicalData;
+        }
+        set
+        {
+            LogicalDataChanged(value, _contourLogicalData);
+            _contourLogicalData = value;
+        }
+    }
+
+    static VisualDataCollection()
+    {
+        SetColorSchemeCommand = new RoutedCommand("SetColorScheme", typeof(VisualDataCollection));
+        TypeOfThis = typeof(VisualDataCollection);
+        DefaultLogicalRect = new Rect(-1.0, -1.0, 2.0, 2.0);
+        DefaultContourLogicalDataCollection = new ContourLogicalDataCollection { Contours = new ContourLogicalData[0], BoundingRectangleXy = DefaultLogicalRect };
+        HeightProperty = FrameworkElement.HeightProperty.AddOwner(TypeOfThis, new PropertyMetadata(double.NaN, HeightChanged));
+        WidthProperty = FrameworkElement.WidthProperty.AddOwner(TypeOfThis, new PropertyMetadata(double.NaN, WidthChanged));
+        LabelVisibilityProperty = VisualData.LabelVisibilityProperty.AddOwner(TypeOfThis, new PropertyMetadata(Visibility.Collapsed, OnLabelVisibilityChanged));
+        LabelFormatterProperty = VisualData.LabelFormatterProperty.AddOwner(TypeOfThis);
+    }
+
     private static void HeightChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         ((VisualDataCollection)(object)d).OnSizeChanged();
     }
 
+    public double Height
+    {
+        get
+        {
+            return (double)((DependencyObject)this).GetValue(HeightProperty);
+        }
+        set
+        {
+            ((DependencyObject)this).SetValue(HeightProperty, (object)value);
+        }
+    }
+
     private static void WidthChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         ((VisualDataCollection)(object)d).OnSizeChanged();
+    }
+
+    public double Width
+    {
+        get
+        {
+            return (double)((DependencyObject)this).GetValue(WidthProperty);
+        }
+        set
+        {
+            ((DependencyObject)this).SetValue(WidthProperty, (object)value);
+        }
     }
 
     private static void OnLabelVisibilityChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -154,10 +278,30 @@ public partial class VisualDataCollection
         obj.PositionLabels();
     }
 
-    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+    public Visibility LabelVisibility
     {
-        return GetEnumerator();
+        get
+        {
+            return (Visibility)((DependencyObject)this).GetValue(LabelVisibilityProperty);
+        }
+        set
+        {
+            ((DependencyObject)this).SetValue(LabelVisibilityProperty, (object)value);
+        }
     }
+
+    public TickmarkFormatter LabelFormatter
+    {
+        get
+        {
+            return (TickmarkFormatter)((DependencyObject)this).GetValue(LabelFormatterProperty);
+        }
+        set
+        {
+            ((DependencyObject)this).SetValue(LabelFormatterProperty, (object)value);
+        }
+    }
+
     internal void PositionLabels()
     {
         Cursor overrideCursor = Mouse.OverrideCursor;
@@ -209,121 +353,80 @@ public partial class VisualDataCollection
             Mouse.OverrideCursor = overrideCursor;
         }
     }
+
+    public bool Reversed
+    {
+        get
+        {
+            return _reversed;
+        }
+        set
+        {
+            if (value != _reversed)
+            {
+                _reversed = value;
+                FireCollectionReset();
+            }
+        }
+    }
+
+    private global::Quire.Controls.Plots.Contour.Model.ContourLogicalDataCollection _contourLogicalData = DefaultContourLogicalDataCollection;
+
+    public static readonly global::System.Windows.DependencyProperty HeightProperty;
+
+    public static readonly global::System.Windows.DependencyProperty WidthProperty;
+
+    public static readonly global::System.Windows.DependencyProperty LabelVisibilityProperty;
+
     public static readonly global::System.Windows.DependencyProperty LabelFormatterProperty;
+
     private bool _reversed;
+
     private global::Quire.Controls.Plots.Contour.View.VisualData[] _visualData = new VisualData[0];
-    private bool _initialized;
-    private global::System.Windows.Media.DashStyle _dashStyle;
-    private global::System.Windows.Media.Brush _stroke;
 
-    public bool IsResizing
+    public IEnumerator<VisualData> GetEnumerator()
     {
-        get
+        if (Reversed)
         {
-            return _isResizing;
-        }
-        set
-        {
-            if (value != _isResizing)
+            for (int i = _visualData.Length; i > 0; i--)
             {
-                _isResizing = value;
-                if (_isResizing)
-                {
-                    _sizeBeforeResizing = new Size(Width, Height);
-                }
-                else
-                {
-                    PlotRenderTransform = Transform.Identity;
-                    UpdateVisualPoints();
-                }
-                OnPropertyChanged("IsResizing");
+                yield return _visualData[i - 1];
+            }
+        }
+        else
+        {
+            for (int i = 0; i < _visualData.Length; i++)
+            {
+                yield return _visualData[i];
             }
         }
     }
 
-    public Transform PlotRenderTransform
+    private VisualData CreateContourVisualData(ContourLogicalData contourLogicalData)
     {
-        get
-        {
-            return _plotRenderTransform;
-        }
-        set
-        {
-            if (value != _plotRenderTransform)
-            {
-                _plotRenderTransform = value;
-                OnPropertyChanged("PlotRenderTransform");
-            }
-        }
+        VisualData visualData = CreateVisualDataRaw(contourLogicalData);
+        Binding labelFormatterBinding = new Binding { Source = this, Path = new PropertyPath(LabelFormatterProperty) };
+        BindingOperations.SetBinding(visualData, VisualData.LabelFormatterProperty, labelFormatterBinding);
+        Binding strokeBinding = new Binding { Source = this, Path = new PropertyPath("Stroke") };
+        BindingOperations.SetBinding(visualData, VisualData.StrokeProperty, strokeBinding);
+        BindingOperations.SetBinding(visualData, VisualData.DashStyleProperty, new Binding { Source = this, Path = new PropertyPath("DashStyle") });
+        BindingOperations.SetBinding(visualData, VisualData.StrokeThicknessProperty, new Binding { Source = this, Path = new PropertyPath("LineWeight") });
+        BindingOperations.SetBinding(visualData, VisualData.LabelVisibilityProperty, new Binding { Source = this, Mode = BindingMode.OneWay, Path = new PropertyPath(LabelVisibilityProperty) });
+        visualData.LabelValue = contourLogicalData.ZLevel;
+        return visualData;
     }
-
-    public ContourLogicalDataCollection ContourLogicalData
-    {
-        get
-        {
-            return _contourLogicalData;
-        }
-        set
-        {
-            LogicalDataChanged(value, _contourLogicalData);
-            _contourLogicalData = value;
-        }
-    }
-
-    public double Height
-    {
-        get
-        {
-            return (double)((DependencyObject)this).GetValue(HeightProperty);
-        }
-        set
-        {
-            ((DependencyObject)this).SetValue(HeightProperty, (object)value);
-        }
-    }
-
-    public double Width
-    {
-        get
-        {
-            return (double)((DependencyObject)this).GetValue(WidthProperty);
-        }
-        set
-        {
-            ((DependencyObject)this).SetValue(WidthProperty, (object)value);
-        }
-    }
-
-    public Visibility LabelVisibility
-    {
-        get
-        {
-            return (Visibility)((DependencyObject)this).GetValue(LabelVisibilityProperty);
-        }
-        set
-        {
-            ((DependencyObject)this).SetValue(LabelVisibilityProperty, (object)value);
-        }
-    }
-
-    public TickmarkFormatter LabelFormatter
-    {
-        get
-        {
-            return (TickmarkFormatter)((DependencyObject)this).GetValue(LabelFormatterProperty);
-        }
-        set
-        {
-            ((DependencyObject)this).SetValue(LabelFormatterProperty, (object)value);
-        }
-    }
-    public global::System.Collections.Generic.IEnumerator<global::Quire.Controls.Plots.Contour.View.VisualData> GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private global::Quire.Controls.Plots.Contour.View.VisualData CreateContourVisualData(global::Quire.Controls.Plots.Contour.Model.ContourLogicalData contourLogicalData) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private VisualData CreateVisualDataRaw(ContourLogicalData contourLogicalData)
     {
         return new VisualData(contourLogicalData.Points, HorizontalValueToScreen, VerticalValueToScreen);
     }
+
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
+    }
+
+    public event global::System.Collections.Specialized.NotifyCollectionChangedEventHandler CollectionChanged;
 
     private void FireCollectionReset()
     {
@@ -358,25 +461,63 @@ public partial class VisualDataCollection
         throw new NotSupportedException();
     }
 
-    public bool Reversed
-    {
-        get
-        {
-            return _reversed;
-        }
-        set
-        {
-            if (value != _reversed)
-            {
-                _reversed = value;
-                FireCollectionReset();
-            }
-        }
-    }
-
     public int Count => _visualData.Count();
 
     public bool IsReadOnly => true;
+
+    private IValueToScreen VerticalValueToScreen { get; set; }
+
+    private IValueToScreen HorizontalValueToScreen { get; set; }
+
+    private bool _initialized;
+
+    public void Initialize(IValueToScreen horizontalTransformer, IValueToScreen verticalTransformer)
+    {
+        if (_initialized)
+        {
+            DebugTools.DevAssert(false, null);
+            return;
+        }
+        VerticalValueToScreen = verticalTransformer;
+        HorizontalValueToScreen = horizontalTransformer;
+        VerticalValueToScreen.ValueToScreenChanged += (object obj) =>
+        {
+            OnSizeChanged();
+        };
+        HorizontalValueToScreen.ValueToScreenChanged += (object obj) =>
+        {
+            OnSizeChanged();
+        };
+        _initialized = true;
+    }
+
+    public void UpdateBrushes(Brush[] brushes)
+    {
+        if (brushes != null && brushes.Length != 0)
+        {
+            ContourLogicalDataCollection contourLogicalData = ContourLogicalData;
+            for (int num = 0; num < _visualData.Length; num++)
+            {
+                int extendedIntervalIndex = contourLogicalData.GetExtendedIntervalIndex(num);
+                if (-1 < extendedIntervalIndex && extendedIntervalIndex < brushes.Length)
+                {
+                    _visualData[num].Fill = brushes[extendedIntervalIndex];
+                }
+                else
+                {
+                    _visualData[num].Fill = null;
+                }
+            }
+        }
+        else
+        {
+            VisualData[] visualData = _visualData;
+            for (int visualDataIndex = 0; visualDataIndex < visualData.Length; visualDataIndex++)
+            {
+                visualData[visualDataIndex].Fill = null;
+            }
+        }
+    }
 
     public DashStyle DashStyle
     {
@@ -445,35 +586,6 @@ public partial class VisualDataCollection
             _model.ContoursColor = value;
         }
     }
-    public void Initialize(global::Quire.Controls.Plots.Presenter.IValueToScreen horizontalTransformer, global::Quire.Controls.Plots.Presenter.IValueToScreen verticalTransformer) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
-    public void UpdateBrushes(Brush[] brushes)
-    {
-        if (brushes != null && brushes.Length != 0)
-        {
-            ContourLogicalDataCollection contourLogicalData = ContourLogicalData;
-            for (int num = 0; num < _visualData.Length; num++)
-            {
-                int extendedIntervalIndex = contourLogicalData.GetExtendedIntervalIndex(num);
-                if (-1 < extendedIntervalIndex && extendedIntervalIndex < brushes.Length)
-                {
-                    _visualData[num].Fill = brushes[extendedIntervalIndex];
-                }
-                else
-                {
-                    _visualData[num].Fill = null;
-                }
-            }
-        }
-        else
-        {
-            VisualData[] visualData = _visualData;
-            for (int visualDataIndex = 0; visualDataIndex < visualData.Length; visualDataIndex++)
-            {
-                visualData[visualDataIndex].Fill = null;
-            }
-        }
-    }
 
     public bool ShowLabels
     {
@@ -498,13 +610,67 @@ public partial class VisualDataCollection
             _model.LineWeight = value;
         }
     }
-    internal global::System.Windows.Input.CommandBindingCollection CommandBindings => _viewModelHelper.CommandBindings;
-    public event global::System.Collections.Specialized.NotifyCollectionChangedEventHandler CollectionChanged;
+
+    private global::System.Windows.Media.DashStyle _dashStyle;
+
+    private global::System.Windows.Media.Brush _stroke;
+
+    private void SetContoursLineStyle(object parameter)
+    {
+        if (parameter is not global::Quire.Controls.Plots.Presenter.LineStyle)
+        {
+            return;
+        }
+        global::Quire.Controls.Plots.Presenter.LineStyle lineStyle = (global::Quire.Controls.Plots.Presenter.LineStyle)parameter;
+        if (lineStyle != LineStyle.None || ColorScheme != ColorScheme.None)
+        {
+            DelegateFunction1<global::Quire.Controls.Plots.Presenter.LineStyle, VisualDataCollection> getPropValue = (VisualDataCollection visualDataCollection) => visualDataCollection.LineStyle;
+            Delegate2<VisualDataCollection, global::Quire.Controls.Plots.Presenter.LineStyle> setPropValue = (VisualDataCollection visualDataCollection, global::Quire.Controls.Plots.Presenter.LineStyle newLineStyle) =>
+            {
+                visualDataCollection.LineStyle = newLineStyle;
+            };
+            string name = "Change Line Style";
+            CommandBuffer.Execute(new SetRegionPropertyCommand<VisualDataCollection, global::Quire.Controls.Plots.Presenter.LineStyle>(this, lineStyle, name, getPropValue, setPropValue));
+        }
+    }
+
+    private void SetColorScheme(ColorScheme newColorScheme)
+    {
+        if (newColorScheme != ColorScheme.None || LineStyle != LineStyle.None)
+        {
+            DelegateFunction1<ColorScheme, VisualDataCollection> getPropValue = (VisualDataCollection visualDataCollection) => visualDataCollection.ColorScheme;
+            Delegate2<VisualDataCollection, ColorScheme> setPropValue = (VisualDataCollection visualDataCollection, ColorScheme colorScheme) =>
+            {
+                visualDataCollection.ColorScheme = colorScheme;
+            };
+            string name = "Change Color Scheme";
+            CommandBuffer.Execute(new SetRegionPropertyCommand<VisualDataCollection, ColorScheme>(this, newColorScheme, name, getPropValue, setPropValue));
+        }
+    }
+
+    private void SetLineWeight(double newLineWeight)
+    {
+        DelegateFunction1<double, VisualDataCollection> getPropValue = (VisualDataCollection visualDataCollection) => visualDataCollection.LineWeight;
+        Delegate2<VisualDataCollection, double> setPropValue = (VisualDataCollection visualDataCollection, double lineWeight) =>
+        {
+            visualDataCollection.LineWeight = lineWeight;
+        };
+        string name = "Change Line Weight";
+        CommandBuffer.Execute(new SetRegionPropertyCommand<VisualDataCollection, double>(this, newLineWeight, name, getPropValue, setPropValue));
+    }
+
+    private void SetContoursLineColor(Color newLinesColor)
+    {
+        DelegateFunction1<Color, VisualDataCollection> getPropValue = (VisualDataCollection visualDataCollection) => visualDataCollection.ContoursColor;
+        Delegate2<VisualDataCollection, Color> setPropValue = (VisualDataCollection visualDataCollection, Color color) =>
+        {
+            visualDataCollection.ContoursColor = color;
+        };
+        string name = "Change Contours Line Color";
+        CommandBuffer.Execute(new SetRegionPropertyCommand<VisualDataCollection, Color>(this, newLinesColor, name, getPropValue, setPropValue));
+    }
+
     public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-    private void SetContoursLineStyle(object parameter) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void SetColorScheme(global::Quire.Controls.Plots.Contour.ColorScheme newColorScheme) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void SetLineWeight(double newLineWeight) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void SetContoursLineColor(global::System.Windows.Media.Color newLinesColor) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void OnPropertyChanged(string propertyName)
     {
@@ -514,16 +680,4 @@ public partial class VisualDataCollection
         }
     }
 
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Contour.View.VisualDataCollection+PropertyNames, Ptc.Controls.Plots")]
-    public static partial class PropertyNames
-    {
-        [global::Quire.Mirror.MirrorStub]
-        public const string IsResizing = "IsResizing";
-        [global::Quire.Mirror.MirrorStub]
-        public const string PlotRenderTransform = "PlotRenderTransform";
-    }
-
-    private IValueToScreen VerticalValueToScreen { get; set; }
-
-    private IValueToScreen HorizontalValueToScreen { get; set; }
 }

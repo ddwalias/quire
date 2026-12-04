@@ -11,43 +11,4 @@ namespace Quire.Controls.Plots.Model;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Model.TraceModel, Ptc.Controls.Plots")]
 internal partial class TraceModel : global::Quire.Controls.Plots.Model.PlotCalculatable, global::Quire.Controls.Plots.Presenter.ITraceModel, global::Quire.Controls.Plots.Model.IPlotCalculatable, global::Quire.Calculation.Core.ICalculatableInfo, global::System.ComponentModel.INotifyPropertyChanged, global::Quire.Calculation.Core.ICalculationHideableChild, global::Quire.Calculation.Core.ICalculatableResultOwner, global::Quire.Calculation.Core.ICalculatable, global::Quire.Calculation.Core.ICalculationErrorOwner, global::Quire.Controls.Plots.Model.IHasNumberOfPoints, global::Quire.Calculation.Core.IResultOwnerWithSerializableEngineResult, global::Quire.Calculation.Core.Trace2DResults.ITrace2DResultOwner
 {
-
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Model.TraceModel+TraceAnalyzedData, Ptc.Controls.Plots")]
-    private partial struct TraceAnalyzedData
-    {
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Windows.Media.PointCollection PointsCollection;
-        [global::Quire.Mirror.MirrorStub]
-        public string[] XLabels;
-        [global::Quire.Mirror.MirrorStub]
-        public string[] YLabels;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.Controls.Plots.Model.TraceModel.TraceAnalyzedData.RectBoundPoints RectPoints;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Collections.Generic.IList<global::Quire.Calculation.Core.Unit> RangeUnits;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Collections.Generic.IList<global::Quire.Calculation.Core.Unit> ResultUnits;
-
-        [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Model.TraceModel+TraceAnalyzedData+RectBoundPoints, Ptc.Controls.Plots")]
-        internal partial struct RectBoundPoints
-        {
-            [global::Quire.Mirror.MirrorStub]
-            public double Top;
-            [global::Quire.Mirror.MirrorStub]
-            public double Left;
-            [global::Quire.Mirror.MirrorStub]
-            public double Bottom;
-            [global::Quire.Mirror.MirrorStub]
-            public double Right;
-        }
-    }
-
-    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Model.TraceModel+PlottingPointsForDisplay, Ptc.Controls.Plots")]
-    private partial class PlottingPointsForDisplay
-    {
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Windows.Media.PointCollection _filteredPoints;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::System.Windows.Media.PointCollection _viewPoints;
-    }
 }

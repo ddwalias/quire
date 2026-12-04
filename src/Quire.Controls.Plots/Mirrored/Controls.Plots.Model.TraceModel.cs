@@ -21,30 +21,6 @@ namespace Quire.Controls.Plots.Model;
 
 internal partial class TraceModel
 {
-    private readonly global::Quire.Controls.Plots.Model.PlottingPointsFilter _plottingPointsFilter;
-
-    private global::Quire.Controls.Plots.Model.TraceModel.PlottingPointsForDisplay _plottingPointsForDisplay;
-
-    private global::Quire.Controls.Plots.Model.TraceModel.TraceAnalyzedData _analyzedData;
-
-    private readonly global::Quire.Calculation.Core.Trace2DResults.Trace2DResultConverter _converter;
-
-    private const double EffectsMargin = 0.25d;
-
-    private static readonly double[] _effectsTickPattern;
-
-    private readonly global::Quire.Controls.Plots.Presenter.IAxisModel[] _axes;
-
-    private readonly global::Quire.Controls.Plots.Presenter.IEquationItem[] _equations;
-
-    private global::Quire.Calculation.Core.Trace2DResults.TraceType _type;
-
-    private bool _isCommitted;
-
-    private global::System.Nullable<bool> _isTypeDefault;
-
-    private bool _resultValid;
-
     public bool IsUsingDensityVisualization
     {
         get
@@ -174,6 +150,116 @@ internal partial class TraceModel
             return true;
         }
     }
+
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Model.TraceModel+PlottingPointsForDisplay, Ptc.Controls.Plots")]
+    private partial class PlottingPointsForDisplay
+    {
+        private readonly global::System.Windows.Media.PointCollection _filteredPoints;
+        private readonly global::System.Windows.Media.PointCollection _viewPoints;
+
+        public PointCollection ViewPoints => _viewPoints;
+        internal PlottingPointsForDisplay(PointCollection filteredPoints, PointCollection viewPoints)
+        {
+            if (DebugTools.DevAssert((_filteredPoints == null && _viewPoints == null) || (_filteredPoints != null && _viewPoints != null && _filteredPoints.Count == _viewPoints.Count), null).Passed)
+            {
+                _filteredPoints = filteredPoints;
+                _viewPoints = viewPoints;
+            }
+        }
+        internal double GetClosestPlottingCoordinateOnRangeAxis(double value, double threshold)
+        {
+            double result = double.NaN;
+            if (_filteredPoints != null)
+            {
+                double closestDistance = double.MaxValue;
+                foreach (Point filteredPoint in _filteredPoints)
+                {
+                    double distance = Math.Abs(filteredPoint.X - value);
+
+                    if (distance < threshold && distance < closestDistance)
+                    {
+                        closestDistance = distance;
+                        result = filteredPoint.X;
+                    }
+                }
+            }
+            return result;
+        }
+        internal List<Point> GetGraphPointsForPlottingCoordinateOnRangeAxis(double value)
+        {
+            List<Point> list = new List<Point>();
+            if (!double.IsNaN(value) && _filteredPoints != null && _viewPoints != null)
+            {
+                for (int i = 0; i < _filteredPoints.Count; i++)
+                {
+                    Point point = _filteredPoints[i];
+                    if (point.X == value)
+                    {
+                        point = _viewPoints[i];
+                        if (point.Y.IsValid())
+                        {
+                            list.Add(_viewPoints[i]);
+                        }
+                    }
+                }
+            }
+            return list;
+        }
+    }
+
+    [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Model.TraceModel+TraceAnalyzedData, Ptc.Controls.Plots")]
+    private partial struct TraceAnalyzedData
+    {
+        public global::System.Windows.Media.PointCollection PointsCollection;
+        public string[] XLabels;
+        public string[] YLabels;
+        public global::Quire.Controls.Plots.Model.TraceModel.TraceAnalyzedData.RectBoundPoints RectPoints;
+        public global::System.Collections.Generic.IList<global::Quire.Calculation.Core.Unit> RangeUnits;
+        public global::System.Collections.Generic.IList<global::Quire.Calculation.Core.Unit> ResultUnits;
+        [global::Quire.Mirror.MirrorOf("Ptc.Controls.Plots.Model.TraceModel+TraceAnalyzedData+RectBoundPoints, Ptc.Controls.Plots")]
+        internal partial struct RectBoundPoints
+        {
+            public double Top;
+            public double Left;
+            public double Bottom;
+            public double Right;
+        }
+
+        public bool HasMoreThanOneColumn { get; set; }
+        public void SetDefaults()
+        {
+            PointsCollection = null;
+            XLabels = null;
+            YLabels = null;
+            RectPoints.Top = (RectPoints.Left = (RectPoints.Right = (RectPoints.Bottom = double.NaN)));
+            RangeUnits = null;
+            ResultUnits = null;
+        }
+    }
+
+    private readonly global::Quire.Controls.Plots.Model.PlottingPointsFilter _plottingPointsFilter;
+
+    private global::Quire.Controls.Plots.Model.TraceModel.PlottingPointsForDisplay _plottingPointsForDisplay;
+
+    private global::Quire.Controls.Plots.Model.TraceModel.TraceAnalyzedData _analyzedData;
+
+    private readonly global::Quire.Calculation.Core.Trace2DResults.Trace2DResultConverter _converter;
+
+    private const double EffectsMargin = 0.25d;
+
+    private static readonly double[] _effectsTickPattern = new double[3] { 0.25, 0.25, 0.5 };
+
+    private readonly global::Quire.Controls.Plots.Presenter.IAxisModel[] _axes;
+
+    private readonly global::Quire.Controls.Plots.Presenter.IEquationItem[] _equations;
+
+    private global::Quire.Calculation.Core.Trace2DResults.TraceType _type;
+
+    private bool _isCommitted;
+
+    private global::System.Nullable<bool> _isTypeDefault;
+
+    private bool _resultValid;
 
     public double? MinPositiveX => MinPlottingPointCoordinate(point => point.X > 0 ? point.X : null);
 
@@ -378,7 +464,6 @@ internal partial class TraceModel
             {
                 points = CalculateLogTransformPoints(points);
             }
-
             if (PlotType == PlotType.Polar)
             {
                 points = CalculateRadialTransformByOffset(points);
@@ -458,8 +543,6 @@ internal partial class TraceModel
 
     public Point BottomRight { get; private set; }
 
-    private global::System.Windows.Media.Color _color;
-
     public Color Color
     {
         get
@@ -480,6 +563,12 @@ internal partial class TraceModel
     public double SymbolFrequency { get; set; }
 
     private global::Quire.Controls.Plots.Presenter.LineStyle _lineStyle;
+
+    private static readonly global::Quire.Interval _angularRange = new Interval
+    {
+        Lower = 0.0,
+        Upper = Math.PI * 2.0
+    };
 
     public LineStyle LineStyle
     {
@@ -764,7 +853,16 @@ internal partial class TraceModel
         base.SetError(error);
     }
 
-    public override void SetResult(global::Quire.Calculation.Core.IResultNode result) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private global::System.Windows.Media.Color _color;
+
+    public override void SetResult(IResultNode result)
+    {
+        _engineResultForSerialization = null;
+        WpfUtils.DoWork(() =>
+        {
+            DoSetResult(result);
+        });
+    }
 
     private void DoSetResult(IResultNode result)
     {
@@ -849,7 +947,62 @@ internal partial class TraceModel
         FireEquationError(null);
     }
 
-    private bool AnalyzeResultData(global::Quire.Calculation.Core.IVectorListResultNode xResult, global::Quire.Calculation.Core.IVectorListResultNode yResult) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool AnalyzeResultData(IVectorListResultNode xResult, IVectorListResultNode yResult)
+    {
+        if (DebugTools.DevAssert((xResult.VectorsType == VectorsType.Columns && Type == TraceType.Boxes && yResult.VectorsType == VectorsType.Rows) || (Type != TraceType.Boxes && yResult.VectorsType == VectorsType.Columns), null).Failed)
+        {
+            return false;
+        }
+        XIsDiscrete = xResult.CommonValuesType == ResultValueType.String;
+        YIsDiscrete = yResult.CommonValuesType == ResultValueType.String;
+        _analyzedData.HasMoreThanOneColumn = xResult.Count > 1 || yResult.Count > 1;
+        SetDefaultType();
+        _analyzedData.PointsCollection = new PointCollection();
+        try
+        {
+            if (!CreateAllPointsByTraceType(xResult, yResult))
+            {
+                return false;
+            }
+            if (YIsDiscrete)
+            {
+                _analyzedData.YLabels = TraceResultAnalyzer.GetLabels(yResult.Vectors.OfType<IStringListResultNode>().ToList());
+            }
+            if (XIsDiscrete)
+            {
+                IList<IStringListResultNode> list = xResult.Vectors.OfType<IStringListResultNode>().ToList();
+                if (Type == TraceType.Effects)
+                {
+                    string[] tickLabels = new string[3] { "(-)", "placeholder", "(+)" };
+                    string[] labels = new string[tickLabels.Length * list.Sum((IStringListResultNode vec) => vec.MeaningfulValuesCount)];
+                    int labelIndex = 0;
+                    foreach (IStringListResultNode item in list)
+                    {
+                        foreach (string value in item.List)
+                        {
+                            if (item.IsMeaningfulValue(value))
+                            {
+                                tickLabels[1] = value;
+                                tickLabels.CopyTo(labels, labelIndex);
+                                labelIndex += tickLabels.Length;
+                            }
+                        }
+                    }
+                    _analyzedData.XLabels = labels;
+                }
+                else
+                {
+                    _analyzedData.XLabels = TraceResultAnalyzer.GetLabels(list);
+                }
+            }
+        }
+        catch (ArgumentException)
+        {
+            DebugTools.DevAssert(false, null);
+            return false;
+        }
+        return true;
+    }
 
     private bool CreateAllPointsByTraceType(IVectorListResultNode xResult, IVectorListResultNode yResult)
     {
@@ -979,8 +1132,6 @@ internal partial class TraceModel
     {
         return GetAxis(AxesIndex.Range).Type;
     }
-
-    private static readonly global::Quire.Interval _angularRange;
 
     private int NumberOfPointsInResult { get; set; }
 
@@ -1112,8 +1263,6 @@ internal partial class TraceModel
         return new EngineResult(resultNode, null, SynchronizationStatus.Synchronized);
     }
 
-    private global::System.Nullable<global::Quire.Calculation.Core.EngineResult> _engineResultForSerialization;
-
     public EngineResult EngineResultForSerialization
     {
         get
@@ -1148,72 +1297,6 @@ internal partial class TraceModel
         }
     }
 
-    private partial struct TraceAnalyzedData
-    {
-        public bool HasMoreThanOneColumn { get; set; }
+    private global::System.Nullable<global::Quire.Calculation.Core.EngineResult> _engineResultForSerialization;
 
-        public void SetDefaults()
-        {
-            PointsCollection = null;
-            XLabels = null;
-            YLabels = null;
-            RectPoints.Top = (RectPoints.Left = (RectPoints.Right = (RectPoints.Bottom = double.NaN)));
-            RangeUnits = null;
-            ResultUnits = null;
-        }
-    }
-
-    private partial class PlottingPointsForDisplay
-    {
-        public PointCollection ViewPoints => _viewPoints;
-
-        internal PlottingPointsForDisplay(PointCollection filteredPoints, PointCollection viewPoints)
-        {
-            if (DebugTools.DevAssert((_filteredPoints == null && _viewPoints == null) || (_filteredPoints != null && _viewPoints != null && _filteredPoints.Count == _viewPoints.Count), null).Passed)
-            {
-                _filteredPoints = filteredPoints;
-                _viewPoints = viewPoints;
-            }
-        }
-
-        internal double GetClosestPlottingCoordinateOnRangeAxis(double value, double threshold)
-        {
-            double result = double.NaN;
-            if (_filteredPoints != null)
-            {
-                double closestDistance = double.MaxValue;
-                foreach (Point filteredPoint in _filteredPoints)
-                {
-                    double distance = Math.Abs(filteredPoint.X - value);
-                    if (distance < threshold && distance < closestDistance)
-                    {
-                        closestDistance = distance;
-                        result = filteredPoint.X;
-                    }
-                }
-            }
-            return result;
-        }
-
-        internal List<Point> GetGraphPointsForPlottingCoordinateOnRangeAxis(double value)
-        {
-            List<Point> list = new List<Point>();
-            if (!double.IsNaN(value) && _filteredPoints != null && _viewPoints != null)
-            {
-                for (int i = 0; i < _filteredPoints.Count; i++)
-                {
-                    Point point = _filteredPoints[i];
-                    if (point.X == value)
-                    {
-                        point = _viewPoints[i];
-                        if (point.Y.IsValid())
-                        {
-                            list.Add(_viewPoints[i]);
-                        }
-                    }
-                }
-            }
-            return list;
-        }
-    }
 }
