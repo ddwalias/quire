@@ -665,4 +665,91 @@ public partial class ContourMain
         matVal.set_1(counter++, matVal4);
         return matVal;
     }
+
+    private void AddBGpoint(List<List<shpPoint3D>> allcontours, List<int> bCntrIdx, LRect3 rect)
+    {
+        // The receiver is a local, so the Release IL calls through callvirt.
+        ContourUtil contourUtil = new ContourUtil();
+        NumVal boundary = contourUtil.BGpoint(allcontours, bCntrIdx, rect);
+        if (double.IsNaN(boundary.Data.rp))
+        {
+            return;
+        }
+        int edge = (int)(boundary.Data.ip + 1E-07);
+        double x = boundary.Data.rp;
+        double y = x;
+        // Mathcad tests the edge with an if chain, not a switch table; the Release IL keeps that shape.
+        if (edge == 1)
+        {
+            y = rect.xmin;
+        }
+        else if (edge == 2)
+        {
+            y = rect.ymax;
+        }
+        else if (edge == 3)
+        {
+            x = rect.xmax;
+        }
+        else if (edge == 4)
+        {
+            x = rect.xmin;
+        }
+        double z = 0.0;
+        List<shpPoint3D> list;
+        // Mathcad keeps the branch locals in a nested scope after list; the Release IL keeps that slot order.
+        {
+            int row;
+            int col;
+            double low;
+            double high;
+            double vertex;
+            if (m_F != null)
+            {
+                z = Utl.as_real(m_F.Call(new NumVal(x), new NumVal(y)));
+            }
+            else if (edge == 1)
+            {
+                row = 0;
+                col = (int)((x - rect.xmin) / rect.Dx * (double)m_cols);
+                low = m_mdata.get_real(m_rows - 1, col);
+                high = m_mdata.get_real(m_rows - 1, col + 1);
+                double vertexX = m_mesh.Vertex(row, col).X();
+                z = low + (x - vertexX) * (high - low);
+            }
+            else if (edge == 2)
+            {
+                row = m_rows - 1;
+                col = (int)((x - rect.xmin) / rect.Dx * (double)m_cols);
+                low = m_mdata.get_real(0, col);
+                high = m_mdata.get_real(0, col + 1);
+                double vertexX = m_mesh.Vertex(row, col).X();
+                z = low + (x - vertexX) * (high - low);
+            }
+            else if (edge == 3)
+            {
+                row = (int)((y - rect.ymin) / rect.Dy * (double)m_rows);
+                col = 0;
+                low = m_mdata.get_real(m_rows - 1 - row, col);
+                high = m_mdata.get_real(m_rows - row, col);
+                double vertexY = m_mesh.Vertex(row, col).Y();
+                z = low + (y - vertexY) * (high - low);
+            }
+            else if (edge == 4)
+            {
+                row = (int)((y - rect.ymin) / rect.Dy * (double)m_rows);
+                col = m_cols - 1;
+                low = m_mdata.get_real(m_rows - 1 - row, col);
+                high = m_mdata.get_real(m_rows - row, col);
+                double vertexY = m_mesh.Vertex(row, col).Y();
+                z = low + (y - vertexY) * (high - low);
+            }
+        }
+        list = new List<shpPoint3D>(4);
+        list.Add(new shpPoint3D(rect.xmin, rect.ymin, rect.Dx * rect.Dy));
+        list.Add(new shpPoint3D(rect.xmax, rect.ymin, z));
+        list.Add(new shpPoint3D(rect.xmax, rect.ymax, z));
+        list.Add(new shpPoint3D(rect.xmin, rect.ymax, z));
+        allcontours.Insert(0, list);
+    }
 }

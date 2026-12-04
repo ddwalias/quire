@@ -268,4 +268,8 @@ internal partial class pltContour
         }
 
     }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the last range comparison of the exit test as a bool value (cgt, br.s, brfalse.s); C# condition lowering emits a direct branch.")]
+    private int traceInterior(int col_, int row_, int levelNum, pltGridCell cell, BoolMap gridMap, bool isSecond) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

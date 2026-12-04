@@ -18,6 +18,4 @@ public partial class ContourMain
     private partial class NeedToTryAgainException : global::System.Exception
     {
     }
-    [global::Quire.Mirror.MirrorStub]
-    private void AddBGpoint(global::System.Collections.Generic.List<global::System.Collections.Generic.List<global::Quire.Efi.shpPoint3D>> allcontours, global::System.Collections.Generic.List<int> bCntrIdx, global::Quire.Efi.LRect3 rect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

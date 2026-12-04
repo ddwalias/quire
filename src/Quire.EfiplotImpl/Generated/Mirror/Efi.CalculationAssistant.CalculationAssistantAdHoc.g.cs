@@ -11,12 +11,6 @@ namespace Quire.Efi.CalculationAssistant;
 [global::Quire.Mirror.MirrorOf("Efi.CalculationAssistant.CalculationAssistantAdHoc, efiplot_")]
 public partial class CalculationAssistantAdHoc
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static void setup() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void calculateOverhead() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void startThreads(global::System.Collections.Generic.List<global::Quire.Efi.CalculationAssistant.CalculationAssistantAdHoc.InnerTask> innerTaskList) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Efi.CalculationAssistant.CalculationAssistantAdHoc+InnerTask, efiplot_")]
     protected partial class InnerTask

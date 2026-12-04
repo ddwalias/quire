@@ -11,6 +11,4 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.pltContour, efiplot_")]
 internal partial class pltContour
 {
-    [global::Quire.Mirror.MirrorStub]
-    private int traceInterior(int col_, int row_, int levelNum, global::Quire.Efi.pltGridCell cell, global::Quire.Efi.BoolMap gridMap, bool isSecond) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

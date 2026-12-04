@@ -59,3 +59,10 @@
 - Parked (`MirrorStub` + `MirrorBlocked`): `RangeTrace.MultiRangeEnumerator` and `Plot2D.MultiRangeEnumerator`. Mathcad resumes inside its bottom-tested loop and jumps back to the outer loop head. The C# forms I tried emit a different state dispatch (`switch` targets and branch count). Plot2D's state-machine ordinal is also `d__34` against Mathcad's `d__24`, because unfinished generated stubs declared before it count toward the ordinal.
 - Left as generated stubs (no body verified): `QuickTrace.PointEnumerator` (MoveNext hoisted-local/constant order differs) and `VectorTrace.PointEnumerator` (MoveNext field access order differs at #25). `QuickTrace.AddPoint`: Mathcad keeps the `bool result` on the evaluation stack through every branch and returns it with `ret`; C# cannot emit that.
 - Release IL: PASS for EfiplotImpl: 303 checked. Report: `.mirror-cache/release-il-c64549472fc0/release-il.json`.
+
+## Batch 6 — EfiplotImpl (ContourMain, CalculationAssistantAdHoc, Plot3D)
+
+- Exact: `ContourMain.AddBGpoint`; `CalculationAssistantAdHoc.setup`, `calculateOverhead` (and its lambda), `startThreads` (and its lambda); `Plot3D.testSimpleFunction`, `Plot3D.verifyExpression`.
+- Shapes kept for Release IL: `AddBGpoint` calls `BGpoint` through a local receiver (`callvirt`), tests the edge with an if chain, and declares the branch locals in a nested block; `setup` nests its checks instead of returning early and reads the registry literals through `const` fields (they count toward Mathcad's member ordinal, as does the thread-name constant); `calculateOverhead` wraps its body in `if (assistant != null)` and its lambda loop is a bottom-tested `while`; `verifyExpression` puts the rest of the method in an `else` after the early-return block; `testSimpleFunction` fills its argument array by element assignment.
+- Parked (`MirrorStub` + `MirrorBlocked`): `pltContour.traceInterior`. Mathcad materializes the last range comparison of the exit test as a bool (`cgt`, `br.s`, `brfalse.s`); C# condition lowering emits a direct branch.
+- Release IL: PASS for EfiplotImpl: 313 checked. Report: `.mirror-cache/release-il-1216c11cf033/release-il.json`.

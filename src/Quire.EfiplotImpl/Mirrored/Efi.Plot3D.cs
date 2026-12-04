@@ -594,4 +594,235 @@ public partial class Plot3D
         matVal.set_1(3, m_fullyConstrained, Dim.identity);
         return matVal;
     }
+
+    private void testSimpleFunction()
+    {
+        object[] args = new object[2];
+        args[0] = getSamplePoint(0);
+        object result = null;
+        if (m_F.Purity == 1)
+        {
+            try
+            {
+                result = m_F.Apply1(args[0]);
+            }
+            catch (Exception)
+            {
+                AppException.Raise("plot3D encountered error while evaluating function", 1u);
+            }
+            if (result is NumVal)
+            {
+                m_plotType = -1;
+            }
+            else if (result is MatVal)
+            {
+                if (!(result is MatVal { Cols: 1, Rows: 3 }))
+                {
+                    AppException.Raise("plot3D function must return scalar or 3 element vector", 1u);
+                }
+                m_plotType = 0;
+            }
+            else
+            {
+                AppException.Raise("plot3D unsupported data format", 1u);
+            }
+            m_u = RngVal.Range(m_limitMinDefault, m_limitMinDefault + m_rangeIncDefault, m_limitMaxDefault, Dim.identity);
+            m_param = new object[1];
+            m_rngIdx.Add(0);
+        }
+        else if (m_F.Purity == 2)
+        {
+            try
+            {
+                args[1] = getSamplePoint(1);
+                result = m_F.Apply(args);
+            }
+            catch (Exception)
+            {
+                AppException.Raise("plot3D encountered error while evaluating function", 1u);
+            }
+            if (result is MatVal)
+            {
+                MatVal matVal = result as MatVal;
+                if (matVal.Cols == 1 && matVal.Rows == 3)
+                {
+                    m_u = RngVal.Range(m_limitMinDefault, m_limitMinDefault + m_rangeIncDefault, m_limitMaxDefault, Dim.identity);
+                    m_v = RngVal.Range(m_limitMinDefault, m_limitMinDefault + m_rangeIncDefault, m_limitMaxDefault, Dim.identity);
+                    m_param = new object[2];
+                    m_rngIdx.Add(0);
+                    m_rngIdx.Add(1);
+                    m_plotType = 1;
+                }
+                else
+                {
+                    AppException.Raise("plot3D function must return scalar or 3 element vector", 1u);
+                }
+            }
+            else if (result is NumVal)
+            {
+                m_plotType = 2;
+            }
+            else
+            {
+                AppException.Raise("plot3D function must return scalar or 3 element vector", 1u);
+            }
+        }
+        else
+        {
+            AppException.Raise("plot3D unsupported data format", 1u);
+        }
+    }
+
+    private void verifyExpression()
+    {
+        if (m_param == null || m_param.Length == 0)
+        {
+            if (m_expr is Function)
+            {
+                m_F = m_expr as Function;
+                testSimpleFunction();
+            }
+            else if (m_expr is MatVal)
+            {
+                m_mdata = m_expr as MatVal;
+                testMatrixData();
+            }
+            else
+            {
+                AppException.Raise("plot3D unsupported data format", 1u);
+            }
+            return;
+        }
+        if (m_rngIdx.Count == 0)
+        {
+            object obj = null;
+            try
+            {
+                obj = (m_expr as Function).Apply(m_param);
+            }
+            catch (Exception ex)
+            {
+                if (ex is AppException ex2)
+                {
+                    throw new AppException("plot3D encountered error while evaluating function", ex2, uint.MaxValue, ex2.Handle);
+                }
+                AppException.Raise("plot3D encountered error while evaluating function", ex);
+            }
+            if (obj is Function)
+            {
+                m_F = obj as Function;
+                testSimpleFunction();
+            }
+            else if (obj is MatVal)
+            {
+                m_mdata = obj as MatVal;
+                testMatrixData();
+            }
+            else
+            {
+                AppException.Raise("plot3D unsupported data format", 1u);
+            }
+            return;
+        }
+        else
+        {
+            m_param[(int)m_rngIdx[0]] = m_u.range_get(0);
+            if (m_rngIdx.Count == 2)
+            {
+                m_param[(int)m_rngIdx[1]] = m_v.range_get(0);
+                m_fullyConstrained = 1;
+            }
+            m_F = m_expr as Function;
+            if (m_F == null)
+            {
+                AppException.Raise("plot3D unsupported parametric data", 1u);
+            }
+            object obj2 = null;
+            try
+            {
+                obj2 = (m_expr as Function).Apply(m_param);
+            }
+            catch (Exception)
+            {
+                AppException.Raise("plot3D encountered error while evaluating function", 1u);
+            }
+            if (obj2 is NumVal)
+            {
+                if (m_rngIdx.Count == 2)
+                {
+                    m_plotType = -2;
+                    return;
+                }
+                m_plotType = -1;
+                m_fullyConstrained = 1;
+            }
+            else if (obj2 is MatVal)
+            {
+                MatVal matVal = obj2 as MatVal;
+                if (matVal.Cols != 1 && matVal.Rows != 3)
+                {
+                    AppException.Raise("plot3D unsupported parametric data", 1u);
+                }
+                if (!matVal.IsUniformScalar)
+                {
+                    AppException.Raise("plot3D non uniform data", 1u);
+                }
+                if (m_rngIdx.Count == 1)
+                {
+                    m_plotType = 0;
+                    m_fullyConstrained = 1;
+                }
+                else
+                {
+                    m_plotType = 1;
+                }
+            }
+            else if (obj2 is Function)
+            {
+                if (m_rngIdx.Count == 2)
+                {
+                    AppException.Raise("plot3D unsupported parametric data", 1u);
+                }
+                if (m_F.Purity > 1)
+                {
+                    AppException.Raise("plot3D unsupported parametric data", 1u);
+                }
+                object obj3 = null;
+                try
+                {
+                    obj3 = (obj2 as Function).Apply1(new NumVal(Math.PI / 7.0));
+                }
+                catch (Exception)
+                {
+                    AppException.Raise("plot3D encountered error while evaluating function", 1u);
+                }
+                if (obj3 is NumVal)
+                {
+                    m_plotType = -2;
+                }
+                else if (obj3 is MatVal)
+                {
+                    if (!(obj3 is MatVal { Cols: 1, Rows: 3 }))
+                    {
+                        AppException.Raise("plot3D function must return scalar or 3 element vector", 1u);
+                    }
+                    m_plotType = 1;
+                }
+                else
+                {
+                    AppException.Raise("plot3D unsupported parametric data", 1u);
+                }
+                m_v = RngVal.Range(m_limitMinDefault, m_limitMinDefault + m_rangeIncDefault, m_limitMaxDefault, Dim.identity);
+                object[] array = new object[m_param.Length + 1];
+                m_param.CopyTo(array, 0);
+                m_param = array;
+                m_rngIdx.Add(m_param.Length - 1);
+            }
+            else
+            {
+                AppException.Raise("plot3D unsupported data format", 1u);
+            }
+
+        }
+    }
 }

@@ -6,6 +6,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
+using Microsoft.Win32;
 using Quire.Mcd;
 using Quire.Mpl.Run;
 
@@ -104,6 +105,15 @@ public partial class CalculationAssistantAdHoc
             exception = null;
         }
     }
+
+    // Mathcad declares these literals as fields; they keep the member ordinal of the lambdas below.
+    private const string PathToRegistrySettings = "SOFTWARE\\PTC\\Mathcad Prime\\PlotMultithreadingSettings";
+    private const string DisableKey = "Disable";
+    private const string MaxInstancesKey = "MaxInstances";
+    private const string MaxThreadsKey = "MaxThreads";
+    private const int defaultThreads = 4;
+    private const int defaultMaxInstances = 1;
+    private const string ms_threadName = "CalculationSubtaskThread";
 
     private static int ms_threads = 0;
 
@@ -249,6 +259,193 @@ public partial class CalculationAssistantAdHoc
                 m_hasException = true;
                 m_exception = param.exception;
             }
+        }
+    }
+
+    private static void setup()
+    {
+        lock (ms_lockSetup)
+        {
+            // Mathcad nests the settings read instead of returning early; the Release IL keeps that shape.
+            if (Interlocked.CompareExchange(ref ms_isSettingsCalled, 1, 0) == 0)
+            {
+                ms_maxInstances = 1;
+                ms_threads = 4;
+                RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(PathToRegistrySettings);
+                if (registryKey == null)
+                {
+                    registryKey = Registry.CurrentUser.OpenSubKey(PathToRegistrySettings);
+                }
+                if (registryKey != null)
+                {
+                    object value = registryKey.GetValue(MaxInstancesKey);
+                    object value2 = registryKey.GetValue(MaxThreadsKey);
+                    object value3 = registryKey.GetValue(DisableKey);
+                    bool disabled = false;
+                    if (value3 != null)
+                    {
+                        try
+                        {
+                            disabled = Convert.ToInt32(value3) == 1;
+                        }
+                        catch (Exception)
+                        {
+                            disabled = false;
+                        }
+                        if (disabled)
+                        {
+                            ms_maxInstances = 0;
+                        }
+                    }
+                    if (!disabled)
+                    {
+                        if (value != null)
+                        {
+                            try
+                            {
+                                ms_maxInstances = Convert.ToInt32(value);
+                            }
+                            catch (Exception)
+                            {
+                                ms_maxInstances = 1;
+                            }
+                            if (ms_maxInstances < 0)
+                            {
+                                ms_maxInstances = 1;
+                            }
+                        }
+                        if (value2 != null)
+                        {
+                            try
+                            {
+                                ms_threads = Convert.ToInt32(value2);
+                            }
+                            catch (Exception)
+                            {
+                                ms_threads = 4;
+                            }
+                            if (ms_threads < 2)
+                            {
+                                ms_threads = 4;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static void calculateOverhead()
+    {
+        int threads = Threads;
+        int sampleCount = 400;
+        object[] firstValues = new object[sampleCount];
+        object[] secondValues = new object[sampleCount];
+        List<Interval> intervals = Interval.splitRange(0, sampleCount, threads);
+        CalculationAssistantAdHoc assistant = Instance();
+        ms_overheadTime_mksec = 0L;
+        Stopwatch stopwatch = new Stopwatch();
+        stopwatch.Start();
+        if (assistant != null)
+        {
+            ThreadAbortException abortException = null;
+            Exception exception = null;
+            try
+            {
+                List<TaskDefinition> tasks = new List<TaskDefinition>(intervals.Count);
+                for (int i = 0; i < intervals.Count; i++)
+                {
+                    tasks.Add(new TaskDefinition
+                    {
+                        taskAction = (object source, object destination, CancellationToken token) =>
+                        {
+                            object[] range = source as object[];
+                            object[] outputs = destination as object[];
+                            int start = (int)range[0];
+                            int end = (int)range[1];
+                            object[] first = outputs[0] as object[];
+                            object[] second = outputs[1] as object[];
+                            // Mathcad tests the bound and the token at the foot of the loop; the Release IL keeps that shape.
+                            int index = start;
+                            while (index <= end && !token.IsCancellationRequested)
+                            {
+                                first[index] = 0;
+                                second[index] = 0;
+                                index++;
+                            }
+                        },
+                        inData = new object[2]
+                        {
+                            intervals[i].index_start,
+                            intervals[i].index_end
+                        },
+                        outData = new object[2] { firstValues, secondValues }
+                    });
+                }
+                assistant.StartTasks(tasks);
+            }
+            catch (ThreadAbortException ex)
+            {
+                assistant.Abort();
+                abortException = ex;
+            }
+            finally
+            {
+                if (abortException != null)
+                {
+                    assistant.Release();
+                }
+                if (assistant.HasException(out exception))
+                {
+                    assistant.Release();
+                }
+                else
+                {
+                    assistant.Release();
+                    stopwatch.Stop();
+                    ms_overheadTime_mksec = (long)((double)stopwatch.ElapsedTicks * (1000000.0 / (double)Stopwatch.Frequency));
+                }
+            }
+        }
+    }
+
+    private void startThreads(List<InnerTask> innerTaskList)
+    {
+        int count = innerTaskList.Count;
+        m_thrds = new List<Thread>();
+        for (int i = 0; i < count; i++)
+        {
+            Thread thread = new Thread((object threadParam) =>
+            {
+                InnerTask innerTask = threadParam as InnerTask;
+                TaskDefinition taskDef = innerTask.taskDef;
+                Exception exception = null;
+                try
+                {
+                    Dim.ThreadInit();
+                    taskDef.taskAction(taskDef.inData, taskDef.outData, innerTask.cancelTokenSrc.Token);
+                }
+                catch (AbortRequestedException ex)
+                {
+                    exception = ex;
+                }
+                catch (ThreadAbortException ex2)
+                {
+                    exception = ex2;
+                }
+                catch (Exception ex3)
+                {
+                    exception = ex3;
+                }
+                m_queue.putToQueue(new ReadinessInfo
+                {
+                    subtaskNumber = innerTask.taskId,
+                    exception = exception
+                });
+            }, Rts.m_worker_stack_size);
+            m_thrds.Add(thread);
+            thread.Name = ms_threadName;
+            thread.Start(innerTaskList[i]);
         }
     }
 }

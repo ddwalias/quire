@@ -12,10 +12,6 @@ namespace Quire.Efi;
 public partial class Plot3D
 {
     [global::Quire.Mirror.MirrorStub]
-    private void verifyExpression() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void testSimpleFunction() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private global::Quire.Mcd.MatVal explicitSurface() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private bool try_calc_mt_explicitSurface_range(ref global::Quire.Mcd.MatVal X, ref global::Quire.Mcd.MatVal Y, ref global::Quire.Mcd.MatVal Z) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
