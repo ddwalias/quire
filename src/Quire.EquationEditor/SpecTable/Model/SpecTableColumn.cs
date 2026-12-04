@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 using Quire.Core;
+using Quire.EquationEditor.Equation;
+using Quire.EquationEditor.Tree;
 using Quire.Mirror;
 using Quire.Undo;
 using Quire.Native.PtcEquationEditor;
@@ -392,21 +394,37 @@ public partial class SpecTableColumn
         [MirrorVerified("Release IL")]
         private IEquationModel c;
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        public string Name { get => throw MirrorStub.NotImplemented(); }
+        [MirrorVerified("Release IL")]
+        public string Name => "Insert Data Cell into Spec Table";
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        public a_(SpecTableColumn column, int index) { }
+        [MirrorVerified("Release IL")]
+        public a_(SpecTableColumn column, int index)
+        {
+            a = column;
+            b = index;
+        }
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        public bool Do() => throw MirrorStub.NotImplemented();
+        [MirrorVerified("Release IL")]
+        public bool Do()
+        {
+            if (c == null)
+            {
+                IEquationModel equationModel = new EquationModel
+                {
+                    AllowExpressionsOnly = true,
+                    IsMathFormatHandledLocally = false,
+                    InCustomInitialization = a.InCustomInitialization
+                };
+                equationModel.Root.Descriptor = DefaultDescriptorTable.Default["SPEC_TABLE_CELL"];
+                c = equationModel;
+            }
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        public void Undo() => throw MirrorStub.NotImplemented();
+            a.a(c, b);
+            return true;
+        }
+
+        [MirrorVerified("Release IL")]
+        public void Undo() => c = a.a(b);
 
         [MirrorVerified("Release IL")]
         public void Redo() => Do();
@@ -423,17 +441,23 @@ public partial class SpecTableColumn
         [MirrorVerified("Release IL")]
         private IEquationModel c;
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        public string Name { get => throw MirrorStub.NotImplemented(); }
+        // Release IL calls string.Format with a boxed index; an interpolated string compiles to a handler instead.
+        [MirrorVerified("Release IL")]
+        public string Name => string.Format("Remove spec table data cell at index {0}", b);
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        public b_(SpecTableColumn column, int index) { }
+        [MirrorVerified("Release IL")]
+        public b_(SpecTableColumn column, int index)
+        {
+            a = column;
+            b = index;
+        }
 
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("unfinished")]
-        public bool Do() => throw MirrorStub.NotImplemented();
+        [MirrorVerified("Release IL")]
+        public bool Do()
+        {
+            c = a.a(b);
+            return true;
+        }
 
         [MirrorVerified("Release IL")]
         public void Undo() => a.a(c, b);
