@@ -35,6 +35,7 @@ EXPORTS
     geteuid @904
     gethostsex @905
     pole_obj_pre_read @1856
+    pro_putenv @1990
     pfaloc_txnhint_set_accdownload @1796
     pfaloc_txnhint_set_batchopend @1797
     pfaloc_txnhint_set_batchopstart @1798
@@ -52,10 +53,17 @@ EXPORTS
     pro_get_time_zone @1933
     pro_getuid @1943
     prowt_check_browser_is_available @2044
+    ptc_va_list_free @2075
+    ptc_va_list_create @2074
     ret_false @2282
     ret_true @2283
     spg_sleep @2412
     vc_is_conferencing_enabled @2538
+    watol @2544
+    watoi @2543
+    wschr @2564
+    wsrchr @2571
+    uncompress_buffer_size @2497
     xdr_void @2680
     xtop_conf_is_PDM_allowed @2709
     xtop_conf_is_PDM_enabled @2710

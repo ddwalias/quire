@@ -1,4 +1,5 @@
 #include <cstring>
+#include <cwchar>
 
 extern "C" int AnsysCudaGetVersion() {
     return 0x2B48;
@@ -44,6 +45,32 @@ extern "C" int pro_getuid() {
     return -1;
 }
 
+extern "C" int btk_putenv(const char* value);
+extern "C" void xar_free(void* value);
+
+extern "C" int pro_putenv(const char* value) {
+    return btk_putenv(value);
+}
+
+extern "C" void ptc_va_list_free(void* value) {
+    xar_free(value);
+}
+
+extern "C" void* xar_alloc(void* area, int type, unsigned int size);
+
+extern "C" void* ptc_va_list_create() {
+    return xar_alloc(nullptr, 1, 0x100);
+}
+
+extern "C" size_t getmem_area_size(void* value);
+
+extern "C" size_t uncompress_buffer_size(void* value) {
+    if (!value) {
+        return 0;
+    }
+    return getmem_area_size(value);
+}
+
 extern "C" int prowt_check_browser_is_available() {
     return 1;
 }
@@ -62,6 +89,26 @@ extern "C" int spg_sleep() {
 
 extern "C" int vc_is_conferencing_enabled() {
     return 0;
+}
+
+extern "C" __declspec(noinline) long watol(const wchar_t* text) {
+    if (text == nullptr) {
+        return 0;
+    }
+
+    return std::wcstol(text, nullptr, 10);
+}
+
+extern "C" long watoi(const wchar_t* text) {
+    return watol(text);
+}
+
+extern "C" wchar_t* wschr(wchar_t* text, wchar_t value) {
+    return std::wcschr(text, value);
+}
+
+extern "C" wchar_t* wsrchr(wchar_t* text, wchar_t value) {
+    return std::wcsrchr(text, value);
 }
 
 extern "C" int xdr_void() {
