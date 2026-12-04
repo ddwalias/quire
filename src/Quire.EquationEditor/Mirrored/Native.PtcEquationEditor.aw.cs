@@ -24,11 +24,17 @@ internal partial class aw
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad's left/right/default selection has a 17-instruction branch layout; every idiomatic if and conditional form tested emits a different branch target or order.")]
     public static LinkedListNode<MathNodeAnalysisHandle> a(LinkedListNode<MathNodeAnalysisHandle> node, Direction direction)
     {
-        throw MirrorStub.NotImplemented();
+        switch (direction)
+        {
+            case Direction.Left:
+                return node.Previous;
+            case Direction.Right:
+                return node.Next;
+            default:
+                return node;
+        }
     }
 
     public LinkedList<MathNodeAnalysisHandle> a(LinkedList<MathNodeAnalysisHandle> handles, MathNode start, MathNode end)
