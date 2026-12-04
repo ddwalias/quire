@@ -46,4 +46,6 @@ Quire.Calculation: no open unblocked stubs; its 8 `MirrorBlocked` markers were n
 - The FractFact constructor's `foreach` over the copied array was rewritten as an index loop (same IL entry count, different local slot); the parked variant keeps that shape.
 - Anova parks were committed as `c63e48abc` on main; the Anova `.g.cs` stubs were removed in the same commit, with `[MirrorStub]` kept on the hand-written parks.
 - `MixedMode/*/x64` build intermediates from release gates are now ignored on main (`8be1ba14c`).
-- Worker_done has not been sent: the remaining items above are not yet re-verified parks.
+- Later landings on main: `Polyfit` constructor and `Multidfit` (`31ffc1379`), `DoeAnlyz.BlocksInfo` (`0849a17be`), `DOE.Utils()` (`8cf157e1b`), `Polyfit.getFitStatistics` (`88c7821a0`). Each passes Release IL for `Quire.EfisixsigmaImpl`.
+- New parks this round: `DoeAnlyz.FindDuplicates` (Mathcad stores and reloads the right cell value; Roslyn emits `dup`) and `Effects.general_interaction_effect` (`callvirt` on a `new Permutations` receiver).
+- Worker_done has not been sent. Not yet re-verified with `ildiff.py` and alternate shapes: Efisix `FractFact(string,bool)`, `Efi.Sixsigma.fractfact_`, `DOE.MonteCarlo.Sample_`, the five Anova parks, `DoeAnlyz.FindDuplicates`, `Effects.general_interaction_effect`; EfiioCsharp `GetWorksheetNodes`, `SetWorksheetContents`, `writeExcelInIsolatedContext`; the Worksheet `DirectionalMoveHandler(Direction, Vector)` park and its 23 `MirrorBlocked` markers; the 8 Calculation `MirrorBlocked` markers.
