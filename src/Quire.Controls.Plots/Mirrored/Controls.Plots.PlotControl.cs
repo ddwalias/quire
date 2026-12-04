@@ -379,7 +379,20 @@ public partial class PlotControl
         }
     }
 
-    public override global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IdLabels, global::Quire.Controls.Core.ExtendedFont> DeserializeLabeledIdFormat { get => base.DeserializeLabeledIdFormat; set => base.DeserializeLabeledIdFormat = value; }
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public override IDictionary<IdLabels, ExtendedFont> DeserializeLabeledIdFormat
+    {
+        get
+        {
+            return base.DeserializeLabeledIdFormat;
+        }
+        set
+        {
+            base.DeserializeLabeledIdFormat = value;
+            _rangeEquations.DeserializeLabeledIdFormat = value;
+            _resultEquations.DeserializeLabeledIdFormat = value;
+        }
+    }
 
     private void HandleMinHeightChanged()
     {

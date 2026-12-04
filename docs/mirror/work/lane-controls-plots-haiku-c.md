@@ -33,6 +33,10 @@
 
 - PlotControlBase `ShouldSerializeProperty`: Release IL exact (the three excluded dependency properties, then `base.ShouldSerializeProperty`; the cast form does not compile against a protected member).
 
+## Batch 8
+
+- PlotControl `DeserializeLabeledIdFormat` accessors: get and set Release IL exact (the setter forwards to both equation collections, as in batch 3's `DeserializeMathFormat`).
+
 ## Batch 4
 
 - PlotModel3D `AttachOrDetachLimitEditorEventHandlers`: method body and the `<AttachOrDetachLimitEditorEventHandlers>b__0` display-class lambda Release IL exact (namespace rename only; display class ordinal 40 matches).
