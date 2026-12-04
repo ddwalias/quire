@@ -571,37 +571,37 @@ partial class WorksheetModel
         {
             return;
         }
-        int num = WhiteboardItems.IndexOf(whiteboardItem);
-        int num3;
-        if (num == 0 || _itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[num - 1]), newLocation) <= 0)
+        int oldIndex = WhiteboardItems.IndexOf(whiteboardItem);
+        int insertIndex;
+        if (oldIndex == 0 || _itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[oldIndex - 1]), newLocation) <= 0)
         {
-            int num2;
-            for (num2 = num + 1; num2 < WhiteboardItems.Count; num2++)
+            int forwardIndex;
+            for (forwardIndex = oldIndex + 1; forwardIndex < WhiteboardItems.Count; forwardIndex++)
             {
-                if (_itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[num2]), newLocation) > 0)
+                if (_itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[forwardIndex]), newLocation) > 0)
                 {
                     break;
                 }
             }
-            num3 = num2 - 1;
+            insertIndex = forwardIndex - 1;
         }
         else
         {
-            int num4;
-            for (num4 = num - 2; num4 > -1; num4--)
+            int backwardIndex;
+            for (backwardIndex = oldIndex - 2; backwardIndex > -1; backwardIndex--)
             {
-                if (_itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[num4]), newLocation) <= 0)
+                if (_itemPositionComparer.Compare(GetItemWorksheetLocation(WhiteboardItems[backwardIndex]), newLocation) <= 0)
                 {
                     break;
                 }
             }
-            num3 = num4 + 1;
+            insertIndex = backwardIndex + 1;
         }
         ItemManager.SetItemWorksheetLocation(whiteboardItem, newLocation);
         ItemMoved(whiteboardItem, itemWorksheetLocation);
-        if (num != num3)
+        if (oldIndex != insertIndex)
         {
-            WhiteboardItems.Move(num, num3);
+            WhiteboardItems.Move(oldIndex, insertIndex);
         }
     }
     public global::System.Windows.Point GetItemWorksheetLocation(object item)
