@@ -194,3 +194,5 @@
 
 - Tried `btk_u16clen` with bounded UTF-16 surrogate-pair validation; it compiled to 133 vs 127 bytes. The 100-attempt permutation run found no closer form, so it remains parked pending a matching validation/error path.
 - Tried `btk_u16sclen` with the corresponding unbounded surrogate-pair scan; its candidate was 119 vs 112 bytes and 100 permutation attempts did not improve it. Removed both candidates; counts remain `rtlcoremt` 568/1,031 and `utfstrmt` 15/117.
+- Tried `btk_u16mchr` with a BMP scan and supplementary surrogate-pair scan; it remained 125 vs 121 bytes after 147 permutation attempts (12 did not build, best similarity 0.7436). Removed the candidate; it remains parked pending matching branch/register scheduling.
+- Tried `btk_u16sctou32` with direct BMP handling and validated surrogate-pair conversion; it compiled to 152 vs 145 bytes and 120 permutation attempts found no closer form. Removed the candidate; it remains parked pending matching the original branch and register schedule.
