@@ -1942,8 +1942,9 @@ public IWorksheetPageBreak CreatePageBreakControl()
         DirectionalMoveHandler(direction, offset);
     }
 
-[global::Quire.Mirror.MirrorStub]
-private void DirectionalMoveHandler(global::Quire.Direction direction, global::System.Windows.Vector offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad allocates the closure display class for the captured foreach-body local at the top of the loop body, before the collapsed-area test; Roslyn allocates it inside the inner block after that test; the second loop also has one extra ldloc (223 vs 222 entries).")]
+    private void DirectionalMoveHandler(Direction direction, Vector offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public bool HandleTextInput(string text)
     {
@@ -3556,8 +3557,7 @@ private void CheckFlagsAndSplitItemIfNeeded(IWhiteboardItem item, bool isOnVisib
         }
     }
 
-[global::Quire.Mirror.MirrorStub]
-private void HandleItemAddedWithoutNotification(global::Quire.Controls.Core.IWhiteboardItem item)
+    private void HandleItemAddedWithoutNotification(IWhiteboardItem item)
     {
         item.OnGotFocusEvent += HandleItemGotFocus;
         item.RequestRemove += RemoveItemAndSetInsertionPoint;
