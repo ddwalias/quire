@@ -181,6 +181,7 @@
 - Retried `btk_u32mset` with a four-unit SSE fill and scalar tail. `native_permute.py` made 392 attempts (89 did not build) with no improvement; the closest body remained 64 vs 80 bytes. Removed the candidate and retained the park pending recovery of the original vector and tail scheduling.
 - `btk_u32sndup` remains parked after its 534-attempt search: the 110-byte candidate starts with a push instead of the original stack-store prologue and also lowers the zero-fill count differently.
 - Counts on current main before these removed candidates: `rtlcoremt` 568/1,031 exact and `utfstrmt` 14/117 exact.
+- Retried `btk_u32sclen` as a null-checked scalar-validating length scan, then let `native_permute.py` make 423 attempts (207 did not build). No exact source was found; the best candidate remained 94 vs 73 bytes. Removed it; the expected error and scalar-count behavior needs a closer match to the original control flow.
 
 ## Requests for the maintainer
 
