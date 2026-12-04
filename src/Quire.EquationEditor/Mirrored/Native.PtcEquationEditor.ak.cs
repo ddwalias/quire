@@ -172,7 +172,7 @@ internal partial class ak
         return null;
     }
 
-    public bool r() => g_ != null && g_.b();
+    public bool r() => g_ != null && ((LinearSegment)g_).b();
 
     private IList<MathNode> p()
     {
