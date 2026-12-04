@@ -228,6 +228,14 @@ int set_enable_rt_14801124_less_upload_lwpdm(int value) { int previous = coreuti
 int set_enable_rt_14839821(int value) { int previous = coreutils_data_43d4c4; coreutils_data_43d4c4 = value; return previous; }
 int set_enable_rt_15204125_show_instances_collab(int value) { int previous = coreutils_data_2f504c; coreutils_data_2f504c = value; return previous; }
 int set_enable_rt_15380319_parallel_save_collab(int value) { int previous = coreutils_data_2f5048; coreutils_data_2f5048 = value; return previous; }
+int get_enable_rt_15204125_show_instances_collab(void) {
+    int value = coreutils_data_2f504c;
+    return value == -1 ? 0 : value;
+}
+int get_enable_rt_15380319_parallel_save_collab(void) {
+    int value = coreutils_data_2f5048;
+    return value == -1 ? 0 : value;
+}
 int set_enable_rt_15496489_mapkeys_update(int value) { int previous = coreutils_data_27ba30; coreutils_data_27ba30 = value; return previous; }
 int set_enable_rt_16142595_AutoSave_toggle(int value) { int previous = coreutils_data_450f94; coreutils_data_450f94 = value; return previous; }
 int set_enable_rt_16153231_ecad_name_cust(int value) { int previous = coreutils_data_279ff0; coreutils_data_279ff0 = value; return previous; }

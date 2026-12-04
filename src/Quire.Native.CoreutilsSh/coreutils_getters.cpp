@@ -6,7 +6,7 @@ volatile int coreutils_data_279f8c = 2;
 volatile int coreutils_data_279fe8 = 1;
 volatile int coreutils_data_279fec = 1;
 volatile int coreutils_data_279ff0 = 1;
-volatile int coreutils_data_27ad20 = -1;
+int coreutils_data_27ad20 = -1;
 volatile int coreutils_data_27b958 = 2;
 volatile int coreutils_data_27b95c = 1;
 volatile int coreutils_data_27b960 = 1;
@@ -200,6 +200,7 @@ int get_cur_color_scheme_type(void) { return coreutils_data_2f5718; }
 int get_current_dir_search(void) { return coreutils_data_2f3bc8; }
 int get_custom_clr_scheme(void) { return coreutils_data_2f5720; }
 int get_dbg_inames_name_list_start_num(void) { return coreutils_data_27ad20; }
+int is_dbg_inames_name_list_has_start_num(void) { return coreutils_data_27ad20 > 0; }
 int get_default_ang_dec_places(void) { return coreutils_data_27ba44; }
 int get_default_dec_places(void) { return coreutils_data_27ba48; }
 int get_default_model_appearance(void) { return coreutils_data_43d430; }
@@ -303,6 +304,11 @@ int get_transparent_selection_enabled(void) { return coreutils_data_2f5710; }
 int get_try_out_search_flag(void) { return coreutils_data_2f3bb4; }
 int get_ugc_thread_mode(void) { return coreutils_data_2f4c38; }
 int get_ugc_use_creo_storage(void) { return coreutils_data_2f4c14; }
+int set_ugc_use_creo_storage(int value) {
+    int previous = coreutils_data_2f4c14;
+    if (static_cast<unsigned int>(value) <= 4u) coreutils_data_2f4c14 = value;
+    return previous;
+}
 int get_uitrail_mouse_animation(void) { return coreutils_data_43d1f0; }
 int get_uitrail_refresh_rate(void) { return coreutils_data_43d204; }
 int get_uitrail_use_pgl_trail_actions(void) { return coreutils_data_43d1f8; }
@@ -351,5 +357,6 @@ int translate_dialog(void) { return coreutils_data_2f1854; }
 int translate_help(void) { return coreutils_data_2f184c; }
 int translate_menu(void) { return coreutils_data_2f1848; }
 int type_metric(void) { return coreutils_data_2f2bb8; }
+void set_type_metric(int value) { coreutils_data_2f2bb8 = value != 2 ? value : -1; }
 int zap_get_digisign(void) { return coreutils_data_43d524; }
 }

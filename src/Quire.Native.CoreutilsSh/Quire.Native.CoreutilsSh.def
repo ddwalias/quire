@@ -63,6 +63,8 @@ EXPORTS
     get_enable_persp_eye_zoom @1026
     get_enable_persp_in_dma @1027
     get_enable_rt_14839821 @1030
+    get_enable_rt_15204125_show_instances_collab @1031
+    get_enable_rt_15380319_parallel_save_collab @1032
     get_enable_rt_15496489_mapkeys_update @1033
     get_enable_rt_16153231_ecad_name_cust @1035
     get_enable_rt_8223477 @1037
@@ -158,6 +160,7 @@ EXPORTS
     get_window_show_fps @1260
     is_color_scheme_info_mismatch @1356
     is_configure_assy_avail @1359
+    is_dbg_inames_name_list_has_start_num @1367
     is_display_mfg_icon_for_mfg_assy @1372
     is_mapkey_processing_enabled @1387
     is_verbose_printouts @1436
@@ -177,6 +180,7 @@ EXPORTS
     translate_help @2533
     translate_menu @2534
     type_metric @2574
+    ugc_inst_type @2657
     zap_get_digisign @2806
     set_RT_6192216_enable @2102
     set_THA_DST_fix_enabled @2104
@@ -301,6 +305,7 @@ EXPORTS
     set_translate_menu @2299
     set_translate_msg @2300
     set_tray_assm_avail @2302
+    set_type_metric @2305
     set_uitrail_mouse_animation @2313
     set_update_assembly_graphics @2316
     set_update_colors_on_retrieval @2317
@@ -367,6 +372,7 @@ EXPORTS
     set_plp_hook @2248
     set_stamp_maj_val @2281
     set_ugc_crash_func @2307
+    set_ugc_use_creo_storage @2311
     set_windchill_ready @2345
     tc_set_single_step_notify @2479
     trl_set_input_version @2563
