@@ -30,6 +30,7 @@ EXPORTS
     ??4btkLQNode@@QEAAAEAU0@AEBU0@@Z @113
     ??4btkRefCountable@@QEAAAEAV0@AEBV0@@Z @121
     ?Release@btkRefCountable@@UEBAXXZ @278
+    ?Free@btkRefCountable@@EEAAXXZ @214
     ??8btkCondVariable@@AEAA_NAEBV0@@Z @130
     ??8btkLibCtx@@QEBA_NAEBU0@@Z @131
     ??8btkNonCopyable@@AEAA_NAEBV0@@Z @132

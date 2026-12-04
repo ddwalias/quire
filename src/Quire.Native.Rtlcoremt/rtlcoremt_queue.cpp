@@ -91,7 +91,14 @@ public:
     btkRefCountable& operator=(btkRefCountable const& other);
 
 private:
+    virtual void Free();
     int refCount;
+};
+
+struct BtkRefCountableDeleteDispatch {
+    virtual void Reserved0();
+    virtual void Reserved1();
+    virtual void Delete(unsigned int flags);
 };
 
 struct BtkRefCountableFreeDispatch {
@@ -170,6 +177,13 @@ void btkRefCountable::Release() const
 {
     if (mem_helper_246E0(reinterpret_cast<long volatile*>(const_cast<int*>(&refCount))) == 0) {
         reinterpret_cast<BtkRefCountableFreeDispatch*>(const_cast<btkRefCountable*>(this))->Free();
+    }
+}
+
+void btkRefCountable::Free()
+{
+    if (this != nullptr) {
+        reinterpret_cast<BtkRefCountableDeleteDispatch*>(this)->Delete(1);
     }
 }
 
