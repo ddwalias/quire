@@ -377,7 +377,7 @@ public partial class WorksheetControlContent
 
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Mathcad numbers the static GetCanSelect lambda b__77_0 ahead of the capturing Contains lambda b__77_1; Roslyn numbers in source order. Shapes tried: source order, field read, and method group (the Contains lambda stays b__77_0 in all three).")]
-    public void SelectItems(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemsToSelect) => throw global::Quire.Mirror.MirrorStub.NotImplemented(); => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void SelectItems(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> itemsToSelect) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private readonly global::Quire.Controls.Core.IRestrictedAreaAlignmentGrid _worksheetGrid;
 
