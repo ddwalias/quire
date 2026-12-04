@@ -24,11 +24,7 @@ Quire.Calculation: no open unblocked stubs; its 8 `MirrorBlocked` markers were n
 - `EfiioCsharp.XL.GetWorksheetNodes`: Mathcad's row and cell scan lays out the blank-row exit differently; the first differing call is the BlankRows read at call 16.
 - `EfiioCsharp.XL.SetWorksheetContents`: Mathcad keeps a loop int at local slot 7 ahead of the method-scope string; Roslyn allocates the string first.
 - `EfiioCsharp.XL.writeExcelInIsolatedContext`: return inside try/finally; Roslyn spills V to a temporary before `leave`.
-- `DOE.Anova.anovaTable(int)`: Mathcad's locals are the `-2` loop index (0), FactorAnova (1), row (2); Roslyn gives the method-scope row slot 0 whether declared late or hoisted.
-- `DOE.Anova.l2rmap`: inner `for` with the `&&` condition; first `br.s` offset 23 in Mathcad vs 9 in Roslyn.
-- `DOE.Anova.effect_ssb_subtotal`: runRows null/length check; Mathcad uses `brfalse` plus `beq`, Roslyn emits `bne.un` and two fewer instructions (217 vs 219).
-- `DOE.Anova.anova_interactions(string[])`: array copy and index loop in place; loop body one byte shorter, so `br` targets are off by one (67 vs 68).
-- `DOE.Anova.anova_interactions(int)`: bottom-tested enumerator loop; `br` targets one byte off (82 vs 83).
+- `DOE.Anova` (all EXACT locally, pending landing): `anovaTable` x3, `l2rmap` (`while` with `if ... break`), `effect_ssb_subtotal` (`total -= ...; return total;`, ternary `== -1 ? 0 : ...`), `anova_interactions(string[])`, `anova_interactions(int)` (named `Combinations` local; the `new`-receiver form compiled to `call`, not `callvirt`).
 - `WorksheetViewModel.DirectionalMoveHandler(Direction, Vector)`: Mathcad allocates the closure display class for the foreach-body local before the collapsed-area test; Roslyn allocates it after. Second loop has one extra `ldloc` (223 vs 222 entries).
 
 ## Remaining (not attempted in this dispatch)
@@ -48,4 +44,4 @@ Quire.Calculation: no open unblocked stubs; its 8 `MirrorBlocked` markers were n
 - `MixedMode/*/x64` build intermediates from release gates are now ignored on main (`8be1ba14c`).
 - Later landings on main: `Polyfit` constructor and `Multidfit` (`31ffc1379`), `DoeAnlyz.BlocksInfo` (`0849a17be`), `DOE.Utils()` (`8cf157e1b`), `Polyfit.getFitStatistics` (`88c7821a0`). Each passes Release IL for `Quire.EfisixsigmaImpl`.
 - New parks this round: `DoeAnlyz.FindDuplicates` (Mathcad stores and reloads the right cell value; Roslyn emits `dup`) and `Effects.general_interaction_effect` (`callvirt` on a `new Permutations` receiver).
-- Worker_done has not been sent. Not yet re-verified with `ildiff.py` and alternate shapes: Efisix `FractFact(string,bool)`, `Efi.Sixsigma.fractfact_`, `DOE.MonteCarlo.Sample_`, the five Anova parks, `DoeAnlyz.FindDuplicates`, `Effects.general_interaction_effect`; EfiioCsharp `GetWorksheetNodes`, `SetWorksheetContents`, `writeExcelInIsolatedContext`; the Worksheet `DirectionalMoveHandler(Direction, Vector)` park and its 23 `MirrorBlocked` markers; the 8 Calculation `MirrorBlocked` markers.
+- Worker_done has not been sent. Not yet re-verified with `ildiff.py` and alternate shapes: Efisix `FractFact(string,bool)`, `Efi.Sixsigma.fractfact_`, `DOE.MonteCarlo.Sample_`, `DoeAnlyz.FindDuplicates`, `Effects.general_interaction_effect`; EfiioCsharp `GetWorksheetNodes`, `SetWorksheetContents`, `writeExcelInIsolatedContext`; the Worksheet `DirectionalMoveHandler(Direction, Vector)` park and its 23 `MirrorBlocked` markers; the 8 Calculation `MirrorBlocked` markers.

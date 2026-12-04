@@ -418,25 +418,217 @@ public partial class Anova
         return num;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the -2 loop index in slot 0, FactorAnova in slot 1 and row in slot 2; Roslyn gives the method-scope row slot 0 whether declared late or hoisted.")]
-    private void anovaTable(int key) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void anovaTable(int key)
+    {
+        int i;
+        FactorAnova factorAnova;
+        int row;
+        if (key == -1)
+        {
+            m_T.set_2(0, 0, new StrVal("Source"));
+            m_T.set_2(0, 1, new StrVal("SSE"));
+            m_T.set_2(0, 2, new StrVal("DF"));
+            m_T.set_2(0, 3, new StrVal("MSE"));
+            m_T.set_2(0, 4, new StrVal("F"));
+            m_T.set_2(0, 5, new StrVal("P"));
+            return;
+        }
+        if (key == -2)
+        {
+            for (i = 1; i <= m_nfacts; i++)
+            {
+                factorAnova = (FactorAnova)m_factorInfo.GetValue(i - 1);
+                m_T.set_2(i, 0, new StrVal(factorAnova.m_name));
+                m_T.set_2(i, 1, factorAnova.m_ssb, m_Ydim2);
+                m_T.set_2(i, 2, factorAnova.m_df);
+                m_T.set_2(i, 3, factorAnova.m_msb, m_Ydim2);
+            }
+            return;
+        }
+        row = m_neffects + m_nfacts * key + 1;
+        doBLOCKS();
+        if (m_nblocks > 1)
+        {
+            m_T.set_2(row, 0, new StrVal("Blocks"));
+            m_T.set_2(row, 1, m_blocks_ssb, m_Ydim2);
+            m_T.set_2(row, 2, m_blocks_df);
+            m_T.set_2(row, 3, m_blocks_msb, m_Ydim2);
+            m_T.set_2(row, 4, double.NaN);
+            m_T.set_2(row, 5, double.NaN);
+            row++;
+        }
+        doERROR();
+        m_T.set_2(row, 0, new StrVal("Error"));
+        m_T.set_2(row, 1, m_sse, m_Ydim2);
+        m_T.set_2(row, 2, m_dfe);
+        m_T.set_2(row, 3, m_mse, m_Ydim2);
+        m_T.set_2(row, 4, double.NaN);
+        m_T.set_2(row, 5, double.NaN);
+        row++;
+        m_T.set_2(row, 0, new StrVal("Total"));
+        m_T.set_2(row, 1, m_sst, m_Ydim2);
+        m_T.set_2(row, 2, m_dft);
+        m_T.set_2(row, 3, double.NaN);
+        m_T.set_2(row, 4, double.NaN);
+        m_T.set_2(row, 5, double.NaN);
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("The inner for loop with the && condition lays out the first br.s at offset 23 in Mathcad and offset 9 in Roslyn; the for form is the only shape that compiled.")]
-    private int[] l2rmap(int[] f, int[] l) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private int[] l2rmap(int[] f, int[] l)
+    {
+        int[] runs = new int[m_nruns];
+        int count = 0;
+        int[] result;
+        int i;
+        int matched;
+        int j;
+        for (i = 0; i < m_nruns; i++)
+        {
+            matched = 0;
+            j = 0;
+            while (j < f.Length)
+            {
+                if (((FactorAnova)m_factorInfo.GetValue(f[j])).m_runlev[i] != l[j])
+                {
+                    break;
+                }
+                matched++;
+                j++;
+            }
+            if (matched == f.Length)
+            {
+                runs[count++] = i;
+            }
+        }
+        if (count == 0)
+        {
+            return null;
+        }
+        result = new int[count];
+        Array.Copy(runs, result, count);
+        return result;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad tests runRows with brfalse and skips the raise with beq; Roslyn's null and length forms emit bne.un and two fewer instructions (217 vs 219) in the same region.")]
-    private double effect_ssb_subtotal(int[] f) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private double effect_ssb_subtotal(int[] f)
+    {
+        int[] factorPresent = new int[m_nfacts];
+        int[] levelCounts = new int[f.Length];
+        for (int i = 0; i < m_nfacts; i++)
+        {
+            factorPresent[i] = 0;
+        }
+        for (int j = 0; j < f.Length; j++)
+        {
+            factorPresent[f[j]] = 1;
+            FactorAnova factorAnova = (FactorAnova)m_factorInfo.GetValue(f[j]);
+            levelCounts[j] = factorAnova.m_nlevels;
+        }
+        int num = 1;
+        for (int k = 0; k < m_nfacts; k++)
+        {
+            if (factorPresent[k] == 0)
+            {
+                FactorAnova factorAnova2 = (FactorAnova)m_factorInfo.GetValue(k);
+                num *= factorAnova2.m_nlevels;
+            }
+        }
+        Permutations permutations = new Permutations(f.Length, levelCounts, keepOldOrder: true);
+        double[,] allPermutations = permutations.getAllPermutations();
+        double total = 0.0;
+        for (int l = 0; l < allPermutations.GetLength(0); l++)
+        {
+            for (int m = 0; m < f.Length; m++)
+            {
+                levelCounts[m] = (int)allPermutations[l, m] == -1 ? 0 : (int)allPermutations[l, m];
+            }
+            int[] runRows = l2rmap(f, levelCounts);
+            if (!(runRows != null && runRows.Length == m_nruns / allPermutations.GetLength(0)))
+            {
+                AppException.Raise("Anova can not be computed. Unsupported design or insufficient resolution", 3u);
+            }
+            double sum = m_runInfo[runRows[0]].m_sum;
+            for (int n = 1; n < runRows.Length; n++)
+            {
+                sum += m_runInfo[runRows[n]].m_sum;
+            }
+            total += sum * sum;
+        }
+        total /= (double)(m_nYdups * num);
+        total -= m_gsum * m_gsum / (double)(m_nYdups * m_nruns);
+        return total;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Array copy and index loop are in place, but Roslyn's loop body is one byte shorter, so the bottom-tested br targets are off by one (br 67 vs 68).")]
-    private int anova_interactions(string[] effects) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private int anova_interactions(string[] effects)
+    {
+        if (effects.Length == 0)
+        {
+            return 0;
+        }
+        int row = 1;
+        string[] copy = effects;
+        for (int k = 0; k < copy.Length; k++)
+        {
+            string effect = copy[k];
+            m_utils.getGenIndices(effect, out var findx);
+            double[] array = null;
+            if (m_is_2level)
+            {
+                array = anovaEffect(findx);
+            }
+            else
+            {
+                array = anova_effect(findx);
+            }
+            m_T.set_2(row, 0, new StrVal(effect));
+            m_T.set_2(row, 1, array[0], m_Ydim2);
+            m_T.set_2(row, 2, array[1]);
+            m_T.set_2(row, 3, array[2], m_Ydim2);
+            row++;
+        }
+        return row;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad's enumerator while loop is bottom-tested with br targets one byte off (br 82 vs 83) from Roslyn's while layout.")]
-    private int anova_interactions(int order) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private int anova_interactions(int order)
+    {
+        if (order < 2)
+        {
+            return 0;
+        }
+        int[] findx = new int[m_nfacts];
+        for (int i = 0; i < m_nfacts; i++)
+        {
+            findx[i] = i;
+        }
+        string gen = "";
+        m_utils.getGenName(findx, out gen);
+        Combinations combinations = new Combinations(gen.GetEnumerator());
+        Array allCombinations = combinations.getAllCombinations();
+        int row = m_nfacts + 1;
+        for (int j = 1; j < order; j++)
+        {
+            IEnumerator enumerator = ((Array)allCombinations.GetValue(j)).GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                string[] gen2 = (string[])enumerator.Current;
+                string name = m_utils.getName(gen2);
+                m_utils.getGenIndices(name, out findx);
+                double[] array = null;
+                if (m_is_2level)
+                {
+                    array = anovaEffect(findx);
+                }
+                else
+                {
+                    array = anova_effect(findx);
+                }
+                m_T.set_2(row, 0, new StrVal(name));
+                m_T.set_2(row, 1, array[0], m_Ydim2);
+                m_T.set_2(row, 2, array[1]);
+                m_T.set_2(row, 3, array[2], m_Ydim2);
+                row++;
+            }
+        }
+        return row;
+    }
 
     private double[] anova_effect_(int[] f)
     {
