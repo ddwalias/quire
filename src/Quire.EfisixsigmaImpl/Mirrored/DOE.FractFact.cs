@@ -57,9 +57,77 @@ public partial class FractFact
 
     public int nruns => m_nruns;
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Entry counts and branches match, but Mathcad's loop index lands in local slot 3 and the element in slot 5 with an int at slot 1, while Roslyn's slot reuse for the earlier loop indices puts the index in slot 5; no source form tried gave the slot order.")]
-    public FractFact(string gens, bool keepOldOrder) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public FractFact(string gens, bool keepOldOrder)
+    {
+        string[] factors = gens.Split(new char[5] { ' ', ',', '\t', ':', ';' }, StringSplitOptions.RemoveEmptyEntries);
+        int baseFactors;
+        m_nfacts = factors.Length;
+        if (m_nfacts > 26)
+        {
+            AppException.Raise("maximum allowed number of factors is 26", 1u);
+        }
+        m_q = 0;
+        string[] items = factors;
+        int i;
+        for (i = 0; i < items.Length; i++)
+        {
+            if (items[i].Length > 1)
+            {
+                m_q++;
+            }
+        }
+        m_gens = new string[m_q];
+        m_gens_sgn = new int[m_q];
+        for (int j = 0; j < m_q; j++)
+        {
+            m_gens_sgn[j] = 1;
+        }
+        baseFactors = m_nfacts - m_q;
+        m_q = 0;
+        items = factors;
+        for (i = 0; i < items.Length; i++)
+        {
+            string factor = items[i];
+            string upper = factor.ToUpper();
+            if (factor.Length > 1)
+            {
+                if (!upper.Substring(1, 1).Equals("="))
+                {
+                    AppException.Raise("invalid generator format", 1u);
+                }
+                if (m_utils.charMap[upper.Substring(0, 1)] != baseFactors + m_q)
+                {
+                    AppException.Raise("generators out of order", 1u);
+                }
+                int prefixLength = 0;
+                if (upper.Substring(2, 1).Equals("+"))
+                {
+                    prefixLength = 1;
+                }
+                if (upper.Substring(2, 1).Equals("-"))
+                {
+                    prefixLength = 1;
+                    m_gens_sgn[m_q] = -1;
+                }
+                m_gens[m_q++] = upper.Substring(2 + prefixLength);
+            }
+            else if (factor.Length == 1 && m_q > 0)
+            {
+                AppException.Raise("Aliased factors must be defined last", 1u);
+            }
+            else if (!m_utils.charMap.ContainsKey(upper))
+            {
+                AppException.Raise("invalid generators", 1u);
+            }
+        }
+        m_nruns = 1 << m_nfacts - m_gens.Length;
+        init();
+        if (!m_utils.verifyGens(m_nfacts - m_q, m_gens))
+        {
+            AppException.Raise("invalid generators", 1u);
+        }
+        m_keepOldOrder = keepOldOrder;
+    }
 
     public FractFact(int nfacts, int q, bool keepOldOrder)
     {
