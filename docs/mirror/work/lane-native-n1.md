@@ -186,6 +186,7 @@
 - Tried `btk_u32sspn` with a nested prefix scan, then empty-set and singleton fast paths, a null guard and pointer-offset/count returns. Searches reached 50, 106, 117, and 113 bytes against the 123-byte original; the closest rewrite hoisted the set pointer out of the outer loop without resetting it, changing the function's behavior. Removed the candidates; the function remains parked pending the original scan's branch and pointer schedule.
 - Tried `btk_u32sstr` with the usual first-unit precheck and nested substring scan. `native_permute.py` made 366 attempts (264 did not build) without finding a match; the closest body remained 75 vs 137 bytes. Removed it; the original does additional work beyond the standard substring scan and remains parked pending its search structure.
 - Tried `btk_u32tou16` as a null-checked UTF-32 scalar to UTF-16 conversion with surrogate-pair output. `native_permute.py` made 282 attempts (all built), but the closest body remained 128 vs the 83-byte original; removed the candidate and parked it pending recovery of its internal conversion call structure.
+- Retried `btk_u32sclen` by calling the exact `btk_u32clen` validator, then with pointer-difference and inline scalar-check forms. The best call-based body was 80 vs 73 bytes (and 81 vs 73 without a null guard); no search matched. Removed the candidate and retained the park pending the original count/error path.
 
 ## Requests for the maintainer
 
