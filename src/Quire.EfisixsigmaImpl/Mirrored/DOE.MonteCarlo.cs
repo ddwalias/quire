@@ -228,7 +228,7 @@ public partial class MonteCarlo
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad loads m_G before storing m_nomvals into a local and passes that local to Apply, so the call target stays on the stack across the store; Roslyn loads the local first, and the Function temp adds two instructions.")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps m_G on the stack while it stores m_nomvals in local slot 4 and reloads it; C# cannot express that. Tried a Function local (two extra instructions), the field directly with a declared local (slot order differs), and an assignment argument (dup instead of stloc/ldloc).")]
     public MatVal Sample_() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private double sample(int vidx)
