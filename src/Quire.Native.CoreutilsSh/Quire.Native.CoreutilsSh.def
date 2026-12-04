@@ -1,4 +1,6 @@
 EXPORTS
+    AVLGetNodeData @171
+    AVLGetSize @172
     ??4ddtReadWriteIntf@cu@@QEAAAEAV01@AEBV01@@Z @45
     MTtasks_config_enabled @201
     aq_action_pending @337

@@ -27,6 +27,14 @@ int pro_color_from_true_color(void) { return 2; }
 int get_invis_mdls_list_size(void) { return 21; }
 int get_newer_creo_wrapper_msg_id(void) { return 0x00e4504f; }
 int get_save_ver(void) { return 2794; }
+void* AVLGetNodeData(const void* node) {
+    if (node) return *(void* const*)((const char*)node + 0x18);
+    return nullptr;
+}
+unsigned __int64 AVLGetSize(const void* node) {
+    if (node) return *(const unsigned __int64*)((const char*)node + 0x28);
+    return 0;
+}
 
 namespace cu {
 class ddtReadWriteIntf {
