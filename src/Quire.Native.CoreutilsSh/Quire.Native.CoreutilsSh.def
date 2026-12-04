@@ -345,6 +345,7 @@ EXPORTS
     denom_decimal_places @775
     is_true_color @1419
     get_update_assembly_graphics @1230
+    get_enable_occlusion_culling @1025
     get_intmtx_val @1085
     so_candidate_len_sqr @2383
     zero_translation @2827

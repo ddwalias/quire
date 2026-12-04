@@ -20,6 +20,6 @@
 - Batch 16: implemented `geom_sret_get_info_handle`, `enttools_sret_get_info_handle`, and `pgltools_sret_get_info_handle` as nested pointer-field reads.
 - Batch 17: implemented `denom_decimal_places` with a shift-count loop and `is_true_color` with a positivity check and bit-29 test.
 - Batch 18: implemented `get_update_assembly_graphics` as a conditional read of two mapped globals; consistent non-volatile declarations reproduce the original memory compare and conditional move while existing setters remain exact.
-- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 663 checked, no failures.
-- Parked: `get_enable_occlusion_culling`; Mathcad compares the global against a zeroed EAX then sets AL, while the pinned MSVC emits an immediate compare or load/test sequence for the equivalent C++ forms tried.
-- Remaining: 2,597 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
+- Batch 19: implemented `get_enable_occlusion_culling` with a consistent non-volatile backing global to reproduce the original zero-register memory compare and `setne`.
+- Gate: `python tools/validation/native_gate.py --base main --project Quire.Native.CoreutilsSh` passed, 664 checked, no failures.
+- Remaining: 2,596 exports; continue with additional exact accessor, wrapper and constant-return shapes, then record mismatches that need class/layout or dependency work.
