@@ -195,7 +195,6 @@ public partial class PlotControl
 
     private static readonly global::System.Type _typeOfThis;
 
-    private global::System.Action _attachGraphSizeChangedOnApplyTemplate;
 
     public static readonly global::System.Windows.DependencyProperty PlotTypeProperty;
 
@@ -253,6 +252,9 @@ public partial class PlotControl
             });
         }
     }
+
+    // Declared after HandleContainedInCollapsedWhiteboardChanged, as in the original: the field's position sets the closure ordinals of the constructors.
+    private global::System.Action _attachGraphSizeChangedOnApplyTemplate;
 
     private static void HandleMinWidthChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
     {
