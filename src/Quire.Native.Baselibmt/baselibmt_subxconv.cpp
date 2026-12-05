@@ -1695,6 +1695,18 @@ class httpGeneralHeader { public: virtual void Clear(); private: int value; };
 class httpRequestHeader { public: virtual void Clear(); private: int value; };
 class httpResponseHeader { public: virtual void Clear(); private: int value; };
 
+class httpCookie {
+public:
+    void SetDiscard(bool value);
+    void SetSecure(bool value);
+private:
+    unsigned int flags;
+    char reserved[0x24];
+    bool discard;
+    char reserved1[0x27];
+    bool secure;
+};
+
 struct trap {};
 template<class T>
 class dsXArray {
@@ -2408,6 +2420,14 @@ void elogStream::Enable(void (*callbackFunction)(char const*)) {
     callback = callbackFunction;
 }
 bool btkFileStream::OnOpen(char const*, int, btkIOSerializer*) { return true; }
+void httpCookie::SetDiscard(bool value) {
+    flags |= 0x20;
+    discard = value;
+}
+void httpCookie::SetSecure(bool value) {
+    flags |= 0x40;
+    secure = value;
+}
 bool btkNMSServiceList::OnReceiveInfo(btkNMSServiceInfo&) { return true; }
 bool btkEventProcessor::Event::OnSignaled() { return true; }
 bool btkEventProcessor::Event::OnTimeout() { return true; }

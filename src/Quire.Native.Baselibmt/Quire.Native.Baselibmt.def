@@ -1101,3 +1101,5 @@ EXPORTS
     ?StdIn@btkPipedProcess@@QEAAAEAVbtkOPipeStream@@XZ @5733
     ?Close@btkOneIPAddressFactory@@UEAAXXZ @3280
     ?Open@btkOneIPAddressFactory@@UEAA_NXZ @4930
+    ?SetDiscard@httpCookie@@QEAAX_N@Z @5496
+    ?SetSecure@httpCookie@@QEAAX_N@Z @5611
