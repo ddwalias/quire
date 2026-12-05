@@ -1679,7 +1679,14 @@ private:
     virtual BtkTypeT DoGetNewFieldType(char const*) const;
 };
 
-class btkOCLStream;
+class btkOCLStream {
+public:
+    virtual ~btkOCLStream();
+protected:
+    void DoInit(xstreambuf* buffer);
+private:
+    xstreambuf* buffer;
+};
 
 class btkNetThread {
 public:
@@ -2950,6 +2957,7 @@ bool btkFSPath::IsEmpty() const { return size <= 0; }
 bool btkFSPath::IsDenormalized() const { return ((denormalized >> 2) & 1) != 0; }
 btkICLStream& btkNetThread::SignalStream() { return *reinterpret_cast<btkICLStream*>(reinterpret_cast<char*>(this) + 0x30); }
 btkOCLStream& btkNetThread::ControlStream() { return *reinterpret_cast<btkOCLStream*>(reinterpret_cast<char*>(this) + 0xd0); }
+void btkOCLStream::DoInit(xstreambuf* value) { buffer = value; }
 btkOPipeStream& btkPipedProcess::StdIn() { return *reinterpret_cast<btkOPipeStream*>(reinterpret_cast<char*>(this) + 0x28); }
 btkIPipeStream& btkPipedProcess::StdOut() { return *reinterpret_cast<btkIPipeStream*>(reinterpret_cast<char*>(this) + 0xb0); }
 bool btkOneIPAddressFactory::Open() { return isOpen = shouldOpen; }

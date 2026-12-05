@@ -1119,6 +1119,7 @@ EXPORTS
     thrThread_GetUserTerminate @7490
     thrThread_GetUserUnhandled @7491
     ?ControlStream@btkNetThread@@QEAAAEAVbtkOCLStream@@XZ @3346
+    ?DoInit@btkOCLStream@@IEAAXPEAVxstreambuf@@@Z @3578
     ?IsAbsolute@btkFSEntry@@QEBA_NXZ @4437
     ?IsRoot@btkFSPath@@QEBA_NXZ @4581
     ?StdOut@btkPipedProcess@@QEAAAEAVbtkIPipeStream@@XZ @5734
