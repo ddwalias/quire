@@ -26,3 +26,8 @@
 ## Subsequent park probes
 
 - `VisualMultiLineAligningBinaryOperatorNode.GetSymbolRectangle`: the ternary and statement forms reverse the VisualSymbolNode/Rect local order. A type-pattern switch allocates Rect in slot 0, VisualSymbolNode in slot 1, and a second Rect in slot 2; Mathcad uses VisualSymbolNode slot 0 and Rect slot 1. Park retained after three measured forms.
+
+## Current re-verification
+
+- `VisualMatrixNode.SetupResizeIndicatorBehaviour` now matches Release IL. The ordered declaration layout places Mathcad's 24 preceding fields before this method, preserving its `b__75_0` closure ordinal; the guard-return form matches the `IsResizeIndicator` branch polarity.
+- `VisualMatrixNode.MeasureOverride` remains parked after five Release shapes. The natural form reverses the initial double/Size locals; the assignment-expression form evaluates `_matrixGrid` before the font call and puts the Rect temporary at slot 14; a scoped Rect plus explicit declaration order restores the initial Rect slot but leaves subsequent locals shifted; the final explicit local form removes the conditional `dup` with nested guards but differs in branch arithmetic and Size temporary allocation (Mathcad keeps the sum on the stack while Roslyn materializes it). Release build passed; `ildiff.py` confirmed these remaining differences.
