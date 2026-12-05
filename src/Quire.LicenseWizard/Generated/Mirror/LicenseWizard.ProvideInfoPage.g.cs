@@ -11,30 +11,4 @@ namespace Quire.LicenseWizard;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.ProvideInfoPage, LicenseWizard")]
 public partial class ProvideInfoPage : global::Quire.LicenseWizard.BasePage, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.TextBlock PART_DESCRIPTION;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.LicenseWizard.ProductCode PRODUCT_CODE;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.ComboBox HOST_ID;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.CheckBox HOME_USE;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    public ProvideInfoPage() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void SetPreferredHostId(string hostId) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal override void NextPageExecuted(object target, global::System.Windows.Input.ExecutedRoutedEventArgs e) => base.NextPageExecuted(target, e);
-    [global::Quire.Mirror.MirrorStub]
-    internal override void NextPageCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => base.NextPageCanExecute(sender, e);
-    [global::Quire.Mirror.MirrorStub]
-    public void SetProductCode(string productCodeString) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
