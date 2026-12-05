@@ -1,5 +1,6 @@
 #nullable disable
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -344,6 +345,72 @@ public partial class MathNodeToRlTransformer
         [MirrorStub]
         [MirrorBlocked("Mathcad calls the captured transformer with call; a non-this receiver is emitted as callvirt (same as i_ and j_)")]
         internal string a((MathNode value, MathNode unit) pair) => throw MirrorStub.NotImplemented();
+    }
+
+    partial class l_
+    {
+        [MirrorVerified("Release IL")]
+        public l_(int state)
+        {
+            a_ = state;
+            c_ = Environment.CurrentManagedThreadId;
+        }
+
+        [MirrorVerified("Release IL")]
+        void IDisposable.Dispose()
+        {
+            int state = a_;
+            if (state == -3 || state == 2)
+            {
+                try
+                {
+                }
+                finally
+                {
+                    a();
+                }
+            }
+
+            f = null;
+            a_ = -2;
+        }
+
+        [MirrorVerified("Release IL")]
+        void IEnumerator.Reset() => throw new NotSupportedException();
+
+        [MirrorVerified("Release IL")]
+        MathNode IEnumerator<MathNode>.Current => b_;
+
+        [MirrorVerified("Release IL")]
+        object IEnumerator.Current => b_;
+
+        [MirrorVerified("Release IL")]
+        IEnumerator<MathNode> IEnumerable<MathNode>.GetEnumerator()
+        {
+            l_ iterator;
+            if (a_ == -2 && c_ == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                iterator = this;
+            }
+            else
+            {
+                iterator = new l_(0);
+            }
+
+            iterator.d = e_;
+            return iterator;
+        }
+
+        [MirrorVerified("Release IL")]
+        private void a()
+        {
+            a_ = -1;
+            if (f != null)
+            {
+                f.Dispose();
+            }
+        }
     }
 
     partial class h_

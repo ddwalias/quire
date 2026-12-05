@@ -274,27 +274,15 @@ public partial class MathNodeToRlTransformer
         [global::Quire.Mirror.MirrorName("c")]
         private int c_;
         [global::Quire.Mirror.MirrorStub]
-        private global::Quire.EquationEditor.Tree.MathNode d;
-        [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("e")]
         public global::Quire.EquationEditor.Tree.MathNode e_;
         [global::Quire.Mirror.MirrorStub]
+        private global::Quire.EquationEditor.Tree.MathNode d;
+        [global::Quire.Mirror.MirrorStub]
         private global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode> f;
-        [global::Quire.Mirror.MirrorStub]
-        public l_(int A_0) { }
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.IDisposable.Dispose() { }
         [global::Quire.Mirror.MirrorStub]
         bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         [global::Quire.Mirror.MirrorStub]
-        void global::System.Collections.IEnumerator.Reset() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode> global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.Tree.MathNode>.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
         global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::Quire.EquationEditor.Tree.MathNode global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode>.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        object global::System.Collections.IEnumerator.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     }
 }

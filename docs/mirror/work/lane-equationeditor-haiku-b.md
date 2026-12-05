@@ -469,6 +469,13 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - Release IL gate: PASS, 3503 exact, 0 failures.
 - Batch 29 landing was stopped by the uncommitted edit (lane_merge needs a clean tree after validation); this commit carries both batches.
 
+## Batch 31 (MathNodeToRlTransformer iterator l_, all members but MoveNext)
+
+- Verified: `l_(int)` constructor, `IDisposable.Dispose` (try/finally on states -3 and 2, then clears `f` and sets state -2), `IEnumerator.Reset` (throws), `IEnumerator<MathNode>.Current`, `IEnumerator.Current`, `IEnumerable<MathNode>.GetEnumerator` (reuse on the same thread in state -2, otherwise a new `l_`, then `iterator.d = e_`), and the private helper `a()` (state -1, dispose `f`).
+- Bare field stubs `d` and `f` are kept in the `.g.cs` because the members above read them.
+- Open: `MoveNext` (257 bytes). Mathcad wraps the state machine in a `try` with a `fault` handler that calls `b()` (Dispose). C# hand-written code can only emit `finally` or `catch` handlers; `fault` comes from compiler-generated iterators. Shapes to measure before parking.
+- Release IL gate: 3515 exact; one failure in `Native.PtcEquationEditor.bj..ctor` that comes from stale base (main has newer `bj.g.cs`). Rebasing onto main before the next gate run.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:
