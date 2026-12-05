@@ -81,26 +81,9 @@ public partial class PlotLegend
         {
             return ActualWidth;
         }
-        set
-        {
-            if (value == 0.0)
-            {
-                return;
-            }
-            double? pendingLegendWidth = _pendingLegendWidth;
-            _pendingLegendWidth = value;
-            if (pendingLegendWidth.HasValue)
-            {
-                return;
-            }
-            WpfUtils.ExecuteOnLoad(this, () =>
-            {
-                if (_pendingLegendWidth.HasValue)
-                {
-                    WpfUtils.ExecuteOnLayoutUpdated(this, SetLegendWidthWhenLayoutReady);
-                }
-            });
-        }
+        [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorBlocked("Setter lambda closure is named <Quire.Controls.Plots.Presenter.IPlotLegend.set_LegendWidth>b__30_0; Mathcad's is <Ptc.Controls.Plots.Presenter.IPlotLegend.set_LegendWidth>b__30_0 and no Quire name can match it. Body otherwise matches (local compare exact).")]
+        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     internal void SetLegendWidthWhenLayoutReady()
