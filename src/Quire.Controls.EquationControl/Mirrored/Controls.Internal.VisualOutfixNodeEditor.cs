@@ -271,7 +271,7 @@ internal partial class VisualOutfixNodeEditor
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: Mathcad evaluates Region.RootNode as UIElement first and keeps it on the stack (no commonContainer local), then stores nodeChildren and reloads it (stloc.1; ldloc.1) before the constructor call. A nodeChildren argument assignment gives dup, not store-then-reload, and the switch on direction is lowered with brtrue where the if chain gives brfalse")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: the natural source form stores Region.RootNode and nodeChildren into locals before constructing the highlighter, while Mathcad keeps RootNode on the stack and does a nodeChildren store/reload; an assignment-expression form adds dup instead of the required store/reload. A source switch over direction lowers to brfalse plus a second compare and unconditional branch (106 instructions), versus Mathcad's two brtrue/br.un branches (99 instructions); the prior if-chain variant has the same branch-polarity mismatch.")]
     protected virtual void UpdateParens(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected void BindHighlighterProperties(RubberBandHighlighter highlighter, EquationEditModeEnum mode)

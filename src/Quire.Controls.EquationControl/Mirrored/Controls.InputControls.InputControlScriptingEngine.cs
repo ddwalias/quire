@@ -258,7 +258,7 @@ public abstract partial class InputControlScriptingEngine
     protected abstract void RunEventWithInputsOutputs(string eventName);
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked with the natural form: the SelectedCalculatedValue?.Count test and the ScriptInternalInputOutputsInit call match. Mathcad re-reads engineParams.Data.OutputFieldSize into the Size local before each of its three tests, and it shares one return; the single-read form differs. Mathcad also loads this twice and the Outputs string before it reads the field for the Height argument, where Roslyn reads the field first")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: the natural source form and a named selected-value local differ in the OutputFieldSize reloads, selected Count test, and return/branch shape; repeating OutputFieldSize property reads and testing SelectedCalculatedValue directly restores the target local count (118 vs 118 instructions) but still differs in control flow/evaluation order. Mathcad reads OutputFieldSize into its Size local before each of three tests, shares one return, and loads the Outputs string before the final field read; Roslyn's source order still reads the field first. The remaining mismatch is in source lowering, not a missing member.")]
     public virtual string AddInternalScripts(string script, string scriptObjectClass, object[] inputs, IScriptEngineParams engineParams = null) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected abstract void GetExistingEvents(string convertUserScript);

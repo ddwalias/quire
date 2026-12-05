@@ -242,9 +242,45 @@ internal partial class VisualComboBoxControlNode
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: the modifier test, the IsDropDownOpen test and the four case targets match. Mathcad keeps the Key in its local (stloc.1), then loads it, subtracts 21 and switches on the result without a temporary. Roslyn always stores the switch operand before a jump-table switch (stloc of key - 21), and the Key-typed local is the only other difference")]
-    protected override void OnPreviewKeyDown(KeyEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        if ((e.KeyboardDevice.Modifiers & (ModifierKeys)1) == (ModifierKeys)1)
+        {
+            return;
+        }
+        if (ComboBoxControl.IsDropDownOpen)
+        {
+            return;
+        }
+
+        RoutedUICommand command = null;
+        Key key = e.Key;
+        // This enum switch lets Roslyn emit Mathcad's normalized key jump table.
+        switch (key)
+        {
+            case (Key)21:
+                command = EquationCommands.NavigateToEquationEnd;
+                break;
+            case (Key)25:
+                command = EquationCommands.NavigateRight;
+                break;
+            case (Key)22:
+                command = EquationCommands.NavigateToEquationStart;
+                break;
+            case (Key)23:
+                command = EquationCommands.NavigateLeft;
+                break;
+        }
+        if (command != null)
+        {
+            RaiseEvent(new CustomRoutedEventArgs<RoutedUICommand>(RequestNavigateOutOfInputControlNodeEvent, command));
+            e.Handled = true;
+        }
+        else
+        {
+            base.OnPreviewKeyDown(e);
+        }
+    }
 
     internal override HitTestResult GetNodeAtPoint(Point hitPoint)
     {

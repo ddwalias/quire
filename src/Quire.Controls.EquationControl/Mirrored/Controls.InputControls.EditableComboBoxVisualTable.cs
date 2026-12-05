@@ -808,7 +808,7 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             return true;
         }
         [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("XAML loader connection is blocked: component loads a different resource URI shape")]
+        [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: the natural generated form has the wrong guard branch and omits DebuggerNonUserCode/GeneratedCode metadata; adding the metadata and early-return guard matches the body, but the Quire component URI literal differs from Mathcad's Ptc URI; RelativeOrAbsolute changes UriKind from the target Relative value. The Ptc literal cannot load Quire's BAML resource, so the runtime-correct Quire URI remains a literal IL mismatch.")]
         public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         void IComponentConnector.Connect(int connectionId, object target)

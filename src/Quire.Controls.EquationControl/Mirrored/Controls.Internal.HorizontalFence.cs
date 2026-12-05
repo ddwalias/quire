@@ -180,7 +180,7 @@ internal partial class HorizontalFence
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: the early-return block and the tail are the same statements, but the locals are numbered differently. Mathcad allocates count, top, the RenderSize temporary, the Bounds Rect, the loop index, then loc, num6, rect and the second loop index; Roslyn allocates the method-level loc first. The ternary for top stores the 0.0 arm on the stack with one join store in Mathcad, and Roslyn stores per arm with an if/else, so the form is not reachable with a ternary either")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: the existing form puts method-level loc before Mathcad's count/top/RenderSize/Bounds/loop locals; scoping the post-stretch path in an else block still creates extra Size/float locals and the top ternary branches opposite to Mathcad; removing the special-branch Size local places count at slot 0, but the top condition branch remains opposite and the tail has more locals than Mathcad. Mathcad orders count, top, Size, Bounds Rect, loop index, loc, then num6/rect/second loop index.")]
     protected override void OnRender(DrawingContext dc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void DrawAndIncrementX(DrawingContext dc, FormattedText text, GlyphGap gap, ref Point loc)
