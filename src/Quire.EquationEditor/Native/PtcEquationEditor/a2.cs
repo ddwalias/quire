@@ -38,6 +38,18 @@ internal partial class a2
         }
     }
 
+    private static void n(b_ state)
+    {
+        d_ closure = new();
+        closure.a_ = state;
+        global::System.Predicate<IMathNodeDescriptor> predicate = closure.a;
+        MathNode replacement = closure.a_.c().a(closure.a_.g, predicate);
+        if (replacement != null)
+        {
+            closure.a_.g = replacement.Descriptor;
+        }
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
