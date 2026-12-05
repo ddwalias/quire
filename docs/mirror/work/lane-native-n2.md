@@ -331,6 +331,8 @@ Batch 176: `httpCookie::SetDiscard` and `SetSecure` set their flag bits and byte
 
 Batch 177: narrow character equality, narrow integer-type equality, and `WouldBlock` now compare their original values (3 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (920 object functions checked).
 
+Batch 178: `btkStreamBase::ClearState` clears the requested bits from the status field at offset `0x1C` (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (921 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.

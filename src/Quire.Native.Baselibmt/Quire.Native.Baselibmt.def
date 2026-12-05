@@ -1106,3 +1106,4 @@ EXPORTS
     ?eq@?$_Narrow_char_traits@DH@std@@SA_NDD@Z @6509
     ?eq_int_type@?$_Narrow_char_traits@DH@std@@SA_NHH@Z @6510
     ?WouldBlock@@YA_NW4btkIORC@@@Z @6033
+    ?ClearState@btkStreamBase@@IEAAXH@Z @3243

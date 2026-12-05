@@ -441,6 +441,7 @@ public:
 protected:
     virtual void OnUseSerializer(btkIOSerializer*);
     virtual void SetState(int);
+    void ClearState(int);
 private:
     char reserved[8];
     btkIOSerializer* serializer;
@@ -2605,6 +2606,7 @@ void btkObject::Recycle() {}
 void btkStreamBase::OnUseSerializer(btkIOSerializer*) {}
 void btkStreamBase::SetFail() { status |= 2; }
 void btkStreamBase::SetState(int value) { status |= value; }
+void btkStreamBase::ClearState(int value) { status &= ~value; }
 void btkErrorInfo::Log() const {}
 void btkErrorInfo::LogTo(btkLogger*) const {}
 void btkMemFSys::OnCreateEntry(btkMFSEntry*) {}
