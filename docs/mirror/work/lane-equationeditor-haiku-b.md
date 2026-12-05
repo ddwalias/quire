@@ -292,3 +292,18 @@ before the value lookup, which matches the IL order.
 
 Still open: `DefaultDescriptorTable.f()` (90 registrations, 20 KB IL), and the `MathNodeToRlTransformer` static
 constructor, which blocks `n`, `o` and `b`.
+
+## Batch 13 (DefaultDescriptorTable.f)
+
+Verified: `DefaultDescriptorTable.f()` (90 registrations, Release IL exact; the gate reports 3443 checked, 3438 exact).
+The 5 failures are all in `Native.PtcEquationEditor.n` (Codex-owned; navigator parks), and none are in `f`.
+
+Notes for the next reader:
+- Glyph constants follow the gate's Mathcad values, not the IL text dump: the placeholder and `rplaceholder` use U+2592,
+  the division visual and `SExpName` use U+00F7, and the degree visual uses U+00B0.
+- Keyword locals from the Mathcad slots (`try`, `else`, `if`, `break`, `continue`, `return`) are named with a
+  `Descriptor` suffix. Names are not in Release IL.
+- The `delegates` list is built in Mathcad order. `e()` runs after `ComboBoxControl`, and `d()` runs before the
+  `foreach` that invokes the registered delegates.
+
+Still open: the `MathNodeToRlTransformer` static constructor, which blocks `o` and `b` (see batch 9).
