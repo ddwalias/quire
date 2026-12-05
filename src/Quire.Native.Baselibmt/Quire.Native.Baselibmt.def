@@ -1099,3 +1099,5 @@ EXPORTS
     thrThread_SetData=?SetData@thrThread@@QEAAXPEAX@Z @7497
     ?SignalStream@btkNetThread@@IEAAAEAVbtkICLStream@@XZ @5679
     ?StdIn@btkPipedProcess@@QEAAAEAVbtkOPipeStream@@XZ @5733
+    ?Close@btkOneIPAddressFactory@@UEAAXXZ @3280
+    ?Open@btkOneIPAddressFactory@@UEAA_NXZ @4930

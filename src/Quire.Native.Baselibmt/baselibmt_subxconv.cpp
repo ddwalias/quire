@@ -1673,6 +1673,15 @@ public:
     btkOPipeStream& StdIn();
 };
 
+class btkOneIPAddressFactory {
+public:
+    virtual bool Open();
+    virtual void Close();
+private:
+    bool isOpen;
+    bool shouldOpen;
+};
+
 class btkLogOptions {
 public:
     void UseHourLogs(bool);
@@ -2834,6 +2843,8 @@ bool btkFSPath::IsEmpty() const { return size <= 0; }
 bool btkFSPath::IsDenormalized() const { return ((denormalized >> 2) & 1) != 0; }
 btkICLStream& btkNetThread::SignalStream() { return *reinterpret_cast<btkICLStream*>(reinterpret_cast<char*>(this) + 0x30); }
 btkOPipeStream& btkPipedProcess::StdIn() { return *reinterpret_cast<btkOPipeStream*>(reinterpret_cast<char*>(this) + 0x28); }
+bool btkOneIPAddressFactory::Open() { return isOpen = shouldOpen; }
+void btkOneIPAddressFactory::Close() { isOpen = false; }
 bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }
 unsigned __int64 btkIOSerializer::SizeOf(signed char value) { return vtable->sizeOfSignedChar(this, value); }
 unsigned __int64 btkIOSerializer::SizeOf(char value) { return vtable->sizeOfChar(this, value); }

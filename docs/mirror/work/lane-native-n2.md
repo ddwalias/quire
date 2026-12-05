@@ -325,6 +325,8 @@ Batch 173: `thrThread::SetData` stores the pointer at offset `0x30`, and `thrThr
 
 Batch 174: `btkNetThread::SignalStream` and `btkPipedProcess::StdIn` return embedded stream references at offsets `0x30` and `0x28` (2 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (913 object functions checked).
 
+Batch 175: `btkOneIPAddressFactory::Open` copies the state byte at offset `0x9` to `0x8`, and `Close` clears the byte at `0x8` (2 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (915 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
