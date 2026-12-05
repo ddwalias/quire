@@ -24,5 +24,30 @@ public partial class StringToComboBoxMathTransformerForConvertor
     }
 
     [global::Quire.Mirror.MirrorVerified("Release IL")]
+    internal override bool bn(string text, out (bool isNegative, string real, bool isSubtraction, string imaginary) result)
+    {
+        result = (false, null, false, null);
+        if (text.IsNullOrEmpty())
+        {
+            return false;
+        }
+
+        string imaginaryPartNumber = "ImaginaryPartNumber";
+        global::System.Text.RegularExpressions.Regex regex = new global::System.Text.RegularExpressions.Regex($"^{f}(?<{g}>{bl()})?(?<{i}>{m}){f}(?<{k}>{b}){f}(?<{imaginaryPartNumber}>{m})?(?<{n}>{e}){f}$");
+        global::System.Text.RegularExpressions.Match match = regex.Match(text);
+        if (match.Success && match.Groups[k].Success)
+        {
+            string imaginary = match.Groups[imaginaryPartNumber].Value;
+            imaginary = imaginary.IsNotEmpty() ? ExponentNotationToPrime(imaginary) : imaginary;
+            string suffix = match.Groups[n].Value;
+            imaginary = imaginary.IsNullOrEmpty() ? "1" + suffix : imaginary + suffix;
+            string real = ExponentNotationToPrime(match.Groups[i].Value);
+            result = (match.Groups[g].Value == a_, real, match.Groups[k].Value == a_, imaginary);
+        }
+
+        return match.Success;
+    }
+
+    [global::Quire.Mirror.MirrorVerified("Release IL")]
     protected override string bl() => b;
 }
