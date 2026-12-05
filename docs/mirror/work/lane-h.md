@@ -1,5 +1,13 @@
 # Lane H: efistatsci_.dll → Quire.Native.EfistatsciImpl
 
+## Continuation update (2026-12-05, moment closure)
+
+- **Smallest image consumer next:** `imguniv_moment_invariant` (73 bytes) compiles byte exact as a double-input/double-output wrapper. It calls `imgdbl_moment_invariant`, so the wrapper cannot land until the typed target and its call closure are exact.
+- **Re-verified park:** `imgdbl_moment_invariant` (1097 bytes) was measured in four distinct forms: direct centered-moment loops (1768 bytes), seven explicit normalized calls (1274), order-pair arrays and loop (1114), and loops for both normalized calls and raw moments (1004). A five-minute search on the 1114-byte form made 167 attempts and reached 0.2558 similarity; no match.
+- **Re-verified park:** `imgdbl_moment_normalized` (208 bytes) was measured at 212 bytes in the previous five-minute, 23-attempt search (0.7705), then at 204 bytes with inline division, 204 with explicit exponent/scale locals, and 239 with an added output-null check. A separate bounded search made 245 attempts at 0.5691 without a match. The closest source relies on the still-non-exact central-moment target.
+- **Re-verified park:** `imgdbl_moment_central` (1669 bytes) has the prior 1663-byte candidate (0.63; a 30-minute search reached 0.73 with unnatural local types), plus current forms at 1355, 1444, and 1476 bytes. A five-minute search on the 1444-byte form made 161 attempts and reached 0.5387. The original checks p/q and output before the image, takes the raw-moment path for p=q=0, and otherwise uses an unrolled centered-moment loop; the current candidates do not reproduce that code shape.
+- All moment candidates were discarded after measurement. The clean focused gate remains 393 exact exports; the moment group remains outside the landed set under the closed-subset rule.
+
 ## Continuation update (2026-12-05)
 
 - **Owner / branch:** dispatched worker; `feature/codex-native-efistatsci`.
