@@ -332,7 +332,7 @@ public partial class ComboBoxInputControlData
             return false;
         }
 
-        MathNode IEnumerator<MathNode>.Current => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        MathNode IEnumerator<MathNode>.Current => b__;
 
         void IEnumerator.Reset()
         {
@@ -341,7 +341,23 @@ public partial class ComboBoxInputControlData
 
         object IEnumerator.Current => b__;
 
-        IEnumerator<MathNode> IEnumerable<MathNode>.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        IEnumerator<MathNode> IEnumerable<MathNode>.GetEnumerator()
+        {
+            b_ iterator;
+            if (a_ == -2 && c == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                iterator = this;
+            }
+            else
+            {
+                iterator = new b_(0);
+                iterator.d_ = d_;
+            }
+
+            iterator.e = f_;
+            return iterator;
+        }
 
         IEnumerator IEnumerable.GetEnumerator()
         {

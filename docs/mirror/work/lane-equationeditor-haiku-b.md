@@ -376,3 +376,9 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 
 - `Native.PtcEquationEditor.a5.b(r)` (static factory calling the a5 setters in Mathcad order): Release IL exact. The
   stub is removed from the Generated file in the same commit. Gate: 3462 exact, 0 failures.
+
+## Batch 19 (ComboBoxInputControlData iterator members)
+
+- `ComboBoxInputControlData/b_`: `IEnumerator<MathNode>.Current` (returns the current node) and
+  `IEnumerable<MathNode>.GetEnumerator` (reuses the iterator on the same thread in state -2, otherwise makes a new
+  one, then sets its start index). Release IL exact; gate 3464 exact, 0 failures.
