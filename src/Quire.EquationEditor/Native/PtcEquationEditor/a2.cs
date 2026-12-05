@@ -1,11 +1,61 @@
 #nullable disable
 using Quire.Mirror;
-using Quire.Mirror;
+using Quire.EquationEditor.Tree;
+using Quire.EquationEditor.Tree.Parsing;
 
 namespace Quire.Native.PtcEquationEditor;
 
 internal partial class a2
 {
+    private static bool a(IMathNodeDescriptor first, IMathNodeDescriptor second)
+    {
+        if (second.ChildCount != first.ChildCount)
+        {
+            return false;
+        }
+
+        if (second.Fixity != first.Fixity)
+        {
+            return false;
+        }
+
+        if (second.IsLeafOperator != first.IsLeafOperator)
+        {
+            return false;
+        }
+
+        if (first.Fixity == Fixity.Special)
+        {
+            if (first.ContainerSlots.Length != second.ContainerSlots.Length)
+            {
+                return false;
+            }
+
+            if (first.NavigablePartPositions.Length != second.NavigablePartPositions.Length)
+            {
+                return false;
+            }
+
+            for (int index = 0; index < first.ContainerSlots.Length; index++)
+            {
+                if (first.ContainerSlots[index] != second.ContainerSlots[index])
+                {
+                    return false;
+                }
+            }
+
+            for (int index = 0; index < first.NavigablePartPositions.Length; index++)
+            {
+                if (first.NavigablePartPositions[index] != second.NavigablePartPositions[index])
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
     partial class d_
     {
         [MirrorVerified("Release IL")]
