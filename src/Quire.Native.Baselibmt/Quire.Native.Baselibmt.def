@@ -1122,6 +1122,7 @@ EXPORTS
     ?IsAbsolute@btkFSEntry@@QEBA_NXZ @4437
     ?IsRoot@btkFSPath@@QEBA_NXZ @4581
     ?StdOut@btkPipedProcess@@QEAAAEAVbtkIPipeStream@@XZ @5734
+    ??2@YAPEAX_KPEAX@Z @1787
     ??7btkStreamBase@@QEAA_NXZ @2004
     ?CheckIORC@btkStreamBase@@IEAAXW4btkIORC@@@Z @3171
     ?Use@btkStreamBase@@QEAAXPEAVbtkIOSerializer@@@Z @5969

@@ -23,6 +23,12 @@ EXTERN ?UsePortN@btkNMSServerProxy@@QEAAXI@Z:PROC
 
 .code
 
+PUBLIC ??2@YAPEAX_KPEAX@Z
+??2@YAPEAX_KPEAX@Z PROC
+    mov rax, rdx
+    ret
+??2@YAPEAX_KPEAX@Z ENDP
+
 PUBLIC baselibmt_ao_cas_waiter
 baselibmt_ao_cas_waiter PROC
     DB 48h

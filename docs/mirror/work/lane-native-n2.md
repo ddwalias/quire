@@ -357,6 +357,8 @@ Batch 190: `btkFSEntry::IsSymbolicLink` and both `btkFSPath::ParseOpaque` overlo
 
 Batch 191: `thrCThread::OnExecute` tail-calls its callback at object offset `0x78` (1 export, ordinal 4817). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (939 object functions checked).
 
+Batch 192: placement `operator new(std::size_t, void*)` returns its second argument (1 export, ordinal 1787); the MASM body matches the original `mov rax, rdx; ret` four-byte sequence. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (940 object functions checked).
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
 
 ## Parked and remaining
