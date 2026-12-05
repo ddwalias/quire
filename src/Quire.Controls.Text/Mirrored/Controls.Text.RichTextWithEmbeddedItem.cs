@@ -1148,7 +1148,47 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         CommandBuffer.Execute(new EmbededItemsCommandWithKeepSelection(this, name, internalCommandDo), null);
     }
 
-    protected override void CopyingHandler(object sender, global::System.Windows.DataObjectCopyingEventArgs e) => base.CopyingHandler(sender, e);
+    protected override void CopyingHandler(object sender, global::System.Windows.DataObjectCopyingEventArgs e)
+    {
+        if (ActiveItem != null)
+        {
+            e.CancelCommand();
+            return;
+        }
+        List<IWhiteboardItem> list = SelectedWhiteboardItems.ToList();
+        IWhiteboardItem whiteboardItem = list.Count == 1 ? list.First() : null;
+        IDataObject dataObject = e.DataObject;
+        string xaml = dataObject.GetData(DataFormats.Xaml) as string;
+        string text = InlayXamlWithEmbeddedItems(Selection, xaml, out var richTextEmbeddedItemsInfoData, list);
+        if (text.IsNotEmpty())
+        {
+            dataObject.SetData(DataFormats.Xaml, text);
+            if (whiteboardItem != null && SelectionContainsEmbeddedItemsOnly)
+            {
+                WhiteboardItemsCollection whiteboardItemsCollection = new WhiteboardItemsCollection { whiteboardItem };
+                WpfClipboard.CopyPrimeXamlToDataObject(dataObject, whiteboardItemsCollection, whiteboardItemsCollection.Count);
+                if (whiteboardItem is ISpecialCopyType specialCopyType)
+                {
+                    specialCopyType.Accept(new SingleRichTextCopyVisitor(dataObject));
+                }
+            }
+        }
+        dataObject.SetTextWithEmbeddedItemsInfo(richTextEmbeddedItemsInfoData);
+        if (_copyLinkText.IsNotEmpty())
+        {
+            dataObject.SetData(DataFormats.Text, "");
+            dataObject.SetData(DataFormats.UnicodeText, _copyLinkText);
+        }
+        if (Selection.IsNotEmpty() && Selection.EnumerateHyperlinksInRange().Any())
+        {
+            string rtfStr = dataObject.GetData(DataFormats.Rtf) as string;
+            if (RtfHelper.FixHyperlinksRtfSerialization(ref rtfStr, Selection))
+            {
+                dataObject.SetData(DataFormats.Rtf, rtfStr);
+            }
+        }
+        base.CopyingHandler(sender, e);
+    }
 
     public void CopyWholeRangeXamlToDataObject(IDataObject dataObject)
     {
@@ -1312,7 +1352,32 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
 
     IUIElementArrangeInfoProvider IHasChildArrangeInfoProvider.ChildArrangeInfoProvider => ContainerItemManager;
 
-    public override int CaretOffset { get => base.CaretOffset; set => base.CaretOffset = value; }
+    public override int CaretOffset
+    {
+        get
+        {
+            if (ActiveItem != null)
+            {
+                return -1;
+            }
+            return base.CaretOffset;
+        }
+        set
+        {
+            AppServiceRegistry.GetService<IFrameworkElementFacade>().ExecuteOnLoad(this, GetFocusWithCaretAtPos);
+            void GetFocusWithCaretAtPos()
+            {
+                TextPointer textPointer = GetPointerToInsertionPoint(value);
+                if (DebugTools.AssertNotNull(textPointer, $"{value}, {InsertionPoints.Count()}").Failed)
+                {
+                    textPointer = CaretPosition;
+                }
+                SetCaretPositionAndClearSuggestedX(textPointer);
+                ActiveItem = null;
+                Focus();
+            }
+        }
+    }
 
     public override IEnumerable<object> EnumerateEmbeddedObjectsInRange(DocumentTextRange range)
     {
@@ -1472,7 +1537,23 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         return true;
     }
 
-    protected override void OnGotFocus(global::System.Windows.RoutedEventArgs e) => base.OnGotFocus(e);
+    protected override void OnGotFocus(global::System.Windows.RoutedEventArgs e)
+    {
+        base.OnGotFocus(e);
+        ActiveItem = null;
+        TextPointer textPointer = null;
+        TextPointer textPointer2 = null;
+        if (Selection != null && !Selection.IsEmpty)
+        {
+            textPointer = Selection.Start;
+            textPointer2 = Selection.End;
+        }
+        CaretOffset = CaretOffset;
+        if (textPointer != null && textPointer2 != null)
+        {
+            Selection.Select(textPointer, textPointer2);
+        }
+    }
 
     protected override void OnLostFocus(global::System.Windows.RoutedEventArgs e) => base.OnLostFocus(e);
 

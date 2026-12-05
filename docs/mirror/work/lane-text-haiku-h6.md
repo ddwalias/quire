@@ -28,3 +28,12 @@ Release IL: `release_il.py --base main --project Quire.Controls.Text`: PASS, 851
 
 - `ildiff.py` diffs need a Release build in the worktree (`dotnet build src/Quire.Controls.Text/Quire.Controls.Text.csproj -c Release`, about 1.5 minutes). A failed build leaves the previous DLL in place, so check the build log before reading a diff.
 - A `ildiff` result that shows only assembly-prefix changes plus matching `N N` counts is exact at the instruction level; `release_il.py` is the authoritative check.
+
+## Batch 2 (dispatch ctx_a6f7d53ae396)
+
+Exact and landing with this batch (Release IL, project run: 858 checked before the HandleTextChanged revert): `RichTextWithEmbeddedItem.OnGotFocus`, `CaretOffset` getter and setter (the setter's local-function display class matches Mathcad's `DisplayClass113_0` ordinal), `CopyingHandler` (130 entries, names only).
+
+Non-matching, left as placeholders so the gate stays clean (a changed body must match):
+
+- `PastingHandler`: three measured shapes, none exact. `a || (b && !c)` with one cancel block: 60 vs 61 entries (the Mathcad cancel block is shared between the two condition halves and placed after the CanAddItems test); a `bool` local for the condition: 66; the cancel block duplicated for each half: 63. The first form is the idiomatic one and stays the reference body (not committed).
+- `HandleTextChanged`: the body matches except for `TextFormat.MarkerStyle`: Mathcad calls the non-virtual getter with `call` on a `TextFormat` local, and C# always emits `callvirt` on a reference receiver. Three shapes measured: the original `if (Count != 0) { ... }` form (82 vs 83 entries, extra early-return branch), the early `if (Count == 0) return;` form (83 entries, `callvirt` on both getter calls), and the `global::` qualified local (same `callvirt`). Compiler-shape park; the placeholder stays.
