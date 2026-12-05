@@ -64,6 +64,10 @@ internal partial class a2
 
     partial class b_
     {
+        public bool b() => e.HasFlag(a1.b);
+
+        public bool a() => !e.HasFlag(a1.c);
+
         [MirrorVerified("Release IL")]
         public aw d() => a_.f();
 
