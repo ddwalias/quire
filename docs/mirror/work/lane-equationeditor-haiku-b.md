@@ -486,6 +486,14 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - Reason: Mathcad lays out the Current block between the case 1 block and the loop check, which a C# switch cannot place, and the `fault` handler kind is emitted by C# only for iterator lowering. Placeholder `[MirrorStub][MirrorBlocked]` in Mathcad order in `Closures.cs`; generated stub removed from the `.g.cs`.
 - Release IL gate on the branch before rebasing: 3516 exact; the only failure is a Codex-owned `bo` constructor that differs because main moved past this branch's base.
 
+## Batch 33 (StringToComboBox ForConvertor overrides bn and bm): verified
+
+- `bn` (644 bytes): interpolated regex with the `ImaginaryPartNumber` name in a local, `IsNotEmpty` / `IsNullOrEmpty` ternaries, `ExponentNotationToPrime` on the real part, tuple of `(Groups[g] == a, real, Groups[k] == a, imaginary)`. Idiomatic interpolation matched exactly.
+- `bm` (942 bytes): three interpolated regexes (the third uses the local `(?:bl)` string built first), a `Regex[]` initializer, and a scanning loop. Two shape notes:
+  - The loop index is declared in a `for` statement. A block-level `int index` moved the interpolation temporaries to later local slots (Mathcad uses slots 6 to 8 for the handlers and 9 for the index).
+  - The regex literal `\d` needs a doubled backslash in the C# source.
+- Release IL gate after rebasing onto current main: PASS, 3521 exact, 0 failures.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:
