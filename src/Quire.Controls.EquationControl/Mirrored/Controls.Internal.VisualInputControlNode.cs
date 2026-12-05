@@ -60,7 +60,7 @@ internal partial class VisualInputControlNode
     public bool IsEditorFrameVisible { get; internal set; }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("the original keeps the DpiScale temporary and the ink-box local in slots 0 and 1 swapped against Roslyn's allocation (stloc.1 vs stloc.0 at the ink box)")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked three shapes: the natural body swaps the DpiScale and Rect locals; an explicit DpiScale assignment adds a duplicate DpiScale temp and raises maxstack to 9; an `is var` DpiScale plus assignment expression puts DpiScale in slot 0 and Rect in slot 1 but Roslyn adds a second Rect temp and dup. Mathcad uses exactly two locals and no dup.")]
     protected override Size MeasureStaticLayout(Size availableSize) => base.MeasureStaticLayout(availableSize);
 
     protected override Size ArrangeStaticLayout(Size finalSize)

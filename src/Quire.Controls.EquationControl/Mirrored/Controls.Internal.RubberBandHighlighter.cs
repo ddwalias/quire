@@ -216,9 +216,31 @@ public partial class RubberBandHighlighter
         linesRects[startIndex] = value;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: the natural form differs at one place only: after the second ContainsStepRangeAndItsDescendants call Mathcad has br.s over a ldc.i4.1 before brtrue (the second negated test is materialized as a value), which Roslyn does not emit for !A && !B")]
-    private bool AreLinesRectanglesNotIntersect_DEBUG(List<Rect> linesRects) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private bool AreLinesRectanglesNotIntersect_DEBUG(List<Rect> linesRects)
+    {
+        bool result = true;
+        if (linesRects == null)
+        {
+            return true;
+        }
+
+        for (int i = 1; i < linesRects.Count; i++)
+        {
+            if (ContainsStepRangeAndItsDescendants(i - 1, i) ? true : ContainsStepRangeAndItsDescendants(i, i - 1))
+            {
+                continue;
+            }
+
+            Rect intersection = Rect.Intersect(linesRects[i - 1], linesRects[i]);
+            if (DoubleComparer.DefaultDoubleComparer.Compare(intersection.Height, 0.0) == 1 && DoubleComparer.DefaultDoubleComparer.Compare(intersection.Width, 0.0) == 1)
+            {
+                result = false;
+                break;
+            }
+        }
+
+        return result;
+    }
 
     private bool ContainsStepRangeAndItsDescendants(int idx, int otherIdx)
     {
