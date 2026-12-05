@@ -40,4 +40,6 @@
 - Batch 29: `bl` constructor, fields, fixity helper, and left/right insertion checks are exact. Release IL gate PASS; landed as `828b8a4b1` after refreshed-base validation.
 - Batch 30: implemented the `bj` constructor and fields. Release IL gate PASS; landed as `5dff1df24` after refreshed-base validation.
 - Batch 31 in progress: implemented the `bo` constructor and fields. Release IL PASS, 3,510 checked; `.mirror-cache/release-il-22a5a0a71c89/release-il.json`. Pending lane gate.
+- Batch 31: implemented the `bo` constructor and fields. Release IL gate PASS; landed as `092c66b3f` after refreshed-base validation.
+- Batch 32 in progress: implemented `bo.a()` to update a string-valued node and compute its next caret state. Release IL PASS, 3,511 checked; `.mirror-cache/release-il-9246665a4094/release-il.json`. Pending lane gate.
 - Remaining: assigned `bp.a(Direction)` still differs; `bg` overrides, `bl`, `bo`, `bj`, `a2`, `g`, and `bq` members still need implementation/reference review. Continue with the smallest remaining assigned types, then use the Haiku handoff list at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
