@@ -22,8 +22,6 @@ public partial class TypeoverState : global::Quire.EquationEditor.Tree.Scoping.N
         public global::Quire.EquationEditor.Tree.Scoping.TypeoverState a__;
         [global::Quire.Mirror.MirrorStub]
         public global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.Tree.MathNode> b;
-        [global::Quire.Mirror.MirrorStub]
-        internal string a(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Scoping.TypeoverState+b, Ptc.EquationEditor")]

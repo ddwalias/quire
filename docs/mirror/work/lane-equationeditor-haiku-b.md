@@ -429,6 +429,16 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - `AreMatrixCellsInTypeover()` (65-byte body): `base.a()` guard, then `FindCommonAncestor(LeftNode, RightNode)` compared with `MATRIX` or `ScriptableControl`. `base.a()` is required because `TypeoverState.a()` (excluded nodes) shadows `NavigatorSegment.a()`.
 - Release IL gate: PASS, 3485 checked, 3485 exact, 0 failures.
 
+## Batch 26 (TypeoverState closure a_.a(MathNode)): parked
+
+- Member: `TypeoverState+a.a(MathNode)` (101-byte body): `b.Contains(node)` or `a.IsInSegment(node)` returns "ot"; otherwise `GetPartsOfOperatorInSegment` builds "ot_N" suffixes.
+- Measured shapes, all with first difference at call #1 (`callvirt` in Quire, `call` in Mathcad for `NavigatorSegment::IsInSegment` on the captured `TypeoverState` field):
+  1. `a__.IsInSegment(node)` (direct field receiver): callvirt.
+  2. `var segment = a__; segment.IsInSegment(node)` (local receiver): callvirt.
+  3. `((NavigatorSegment)a__).IsInSegment(node)` (base-type cast receiver): callvirt.
+- Placeholder stays in Mathcad order as `[MirrorStub][MirrorBlocked]` in `Tree/Scoping/TypeoverState.cs`; generated stub removed from the `.g.cs`. Same mechanism as the closures parked in batch 24.
+- Release IL gate: PASS, 3485 checked, 3485 exact, 0 failures.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:

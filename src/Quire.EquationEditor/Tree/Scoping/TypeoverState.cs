@@ -193,6 +193,10 @@ public partial class TypeoverState
     {
         [MirrorVerified("Release IL")]
         public a_() { }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls NavigatorSegment.IsInSegment and GetPartsOfOperatorInSegment with call on a field receiver; a non-this receiver is emitted as callvirt")]
+        internal string a(MathNode node) => throw MirrorStub.NotImplemented();
     }
 
     partial class b_
