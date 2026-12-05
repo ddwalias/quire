@@ -120,6 +120,40 @@ internal partial class n
         return direction;
     }
 
+    public override void ad()
+    {
+        TypeoverState typeoverState = ab().Clone();
+        bool isInNumericPartOfEvaluationResult = typeoverState.NavState.Current.IsInNumericPartOfEvaluationResult;
+        IList<int> path = typeoverState.NavState.Current.PathFromEquationRoot();
+        IList<int> leftPath = typeoverState.LeftNavigatorState.Current.PathFromEquationRoot();
+        IList<int> rightPath = typeoverState.RightNavigatorState.Current.PathFromEquationRoot();
+        base.ad();
+        NavigatorState navigatorState;
+        if (isInNumericPartOfEvaluationResult)
+        {
+            navigatorState = a();
+        }
+        else
+        {
+            navigatorState = typeoverState.NavState;
+        }
+        NavigatorState rightState = typeoverState.RightNavigatorState;
+        NavigatorState leftState = typeoverState.LeftNavigatorState;
+        if (NavigatorState.UpdateCurrentIfNeeded(path, ref navigatorState, base.a_.EquationRoot)
+            && NavigatorState.UpdateCurrentIfNeeded(leftPath, ref leftState, base.a_.EquationRoot)
+            && NavigatorState.UpdateCurrentIfNeeded(rightPath, ref rightState, base.a_.EquationRoot))
+        {
+            typeoverState = new TypeoverState(leftState, rightState, navigatorState, typeoverState.IncludePrimalChildren);
+            a(typeoverState);
+            i();
+        }
+        else
+        {
+            NavigatorState state = a();
+            a(state);
+        }
+    }
+
     public override bool bh()
     {
         if (g() == null)

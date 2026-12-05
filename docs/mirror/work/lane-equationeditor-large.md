@@ -22,4 +22,5 @@
 - Batch 14: implemented `n.u(string)` and `n.v(DelegateFunction0<MathNode>)` for matrix-aware operator insertion. Release IL PASS, 3,435 checked, 0 failures; `.mirror-cache/release-il-e6f13669e571/release-il.json`.
 - Batch 15: implemented `n.a()` to choose the evaluation/worksheet root navigator and `n.ar(NavigatorState)` to choose typeover direction. Release IL PASS, 3,439 checked, 0 failures; `.mirror-cache/release-il-22fdc037b705/release-il.json`.
 - Batch 16: implemented `n.bh()`, `n.bi()`, and `n.bj()` for selecting matrix rows, columns, and rectangular cell ranges. Release IL PASS, 3,442 checked, 0 failures; `.mirror-cache/release-il-6300a3e894e9/release-il.json`.
+- Batch 17: implemented `n.ad()` to restore typeover navigator paths after model changes. Release IL PASS, 3,443 checked, 0 failures; `.mirror-cache/release-il-62c4429e5a77/release-il.json`.
 - Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.
