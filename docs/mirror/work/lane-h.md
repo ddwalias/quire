@@ -4,7 +4,7 @@
 
 - **Owner / branch:** dispatched worker; `feature/codex-native-efistatsci`.
 - **Members:** `matdbl_cast_to_flt` landed as `c86f18bb8`; focused linked native gate reverified PASS at 393 exports (`.mirror-cache/native-gate-8904d2020bdd/native.json`).
-- **Re-verified parks:** `imguniv_binary_dilate` (candidate 373 bytes vs. 474; five-minute permutation reached 0.7773, no match); `imguniv_grayscale_erode` (candidate 337 bytes vs. 836; five-minute permutation stayed at 0.2007); `matcpx_flip_up_down` (500 bytes; two five-minute searches, best 0.9839, residual loop-setup difference). Candidate source was discarded for all three. Permutation reports remain in `.mirror-cache/permute/` and are ignored (D15).
+- **Re-verified parks:** `imguniv_binary_dilate` (candidate 373 bytes vs. 474; five-minute permutation reached 0.7773, no match); `imguniv_grayscale_erode` (candidate 337 bytes vs. 836; five-minute permutation stayed at 0.2007); `matcpx_flip_up_down` (500 bytes; two five-minute searches plus one 15-minute search (406 attempts), best 0.9839, residual loop-setup difference). Candidate source was discarded for all three. Permutation reports remain in `.mirror-cache/permute/` and are ignored (D15).
 - **Remaining:** 388 of 781 exports are not exact; 170 of the 171 consumer-path exports remain outside the exact set. Existing checkpoint parks still apply.
 
 ## Continuation update (2026-12-04)
