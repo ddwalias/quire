@@ -48,6 +48,24 @@ internal partial class a5
     [MirrorVerified("Release IL")]
     public aw f() => b_ ?? aw.a__;
 
+    [MirrorVerified("Release IL")]
+    public static a5 b(r r)
+    {
+        if (r == null)
+        {
+            return a_;
+        }
+
+        var result = new a5();
+        result.a(r);
+        result.a(new at(result.e()));
+        result.a(aw.a__);
+        result.a(new a4(result.a(), result.f()));
+        result.a(new a6(result.e(), result.d()));
+        result.a(new a3(result.e()));
+        return result;
+    }
+
     static a5()
     {
         a_ = new a5();

@@ -371,3 +371,8 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
   generated files), so they are null at runtime. `IsSExpressionOf` and `IsValidInitializerString` throw until a
   maintainer decides how the closure class is named. Renaming the nested class changes the MirrorGen stub for `a`,
   which is outside this lane's files.
+
+## Batch 18 (Native a5.b)
+
+- `Native.PtcEquationEditor.a5.b(r)` (static factory calling the a5 setters in Mathcad order): Release IL exact. The
+  stub is removed from the Generated file in the same commit. Gate: 3462 exact, 0 failures.
