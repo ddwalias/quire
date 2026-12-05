@@ -476,6 +476,16 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - Open: `MoveNext` (257 bytes). Mathcad wraps the state machine in a `try` with a `fault` handler that calls `b()` (Dispose). C# hand-written code can only emit `finally` or `catch` handlers; `fault` comes from compiler-generated iterators. Shapes to measure before parking.
 - Release IL gate: 3515 exact; one failure in `Native.PtcEquationEditor.bj..ctor` that comes from stale base (main has newer `bj.g.cs`). Rebasing onto main before the next gate run.
 
+## Batch 32 (MathNodeToRlTransformer iterator l_.MoveNext): parked
+
+- Member: `l_.MoveNext` (257 bytes). Mathcad's state machine is wrapped in a `try` with a `fault` handler that calls `b()` (Dispose).
+- Measured shapes, all with the same first difference at call #5 (`callvirt get_Current` in Mathcad before the loop's `MoveNext`):
+  1. Plain switch with returns, no handler (state 0 start, state 1 end, state 2 resume, state 3 end, default false): the loop check is emitted before the Current block, so the call order differs.
+  2. Body in `try { } catch { Dispose(); throw; }`: same first difference.
+  3. Body in `try { } finally { }`: same first difference.
+- Reason: Mathcad lays out the Current block between the case 1 block and the loop check, which a C# switch cannot place, and the `fault` handler kind is emitted by C# only for iterator lowering. Placeholder `[MirrorStub][MirrorBlocked]` in Mathcad order in `Closures.cs`; generated stub removed from the `.g.cs`.
+- Release IL gate on the branch before rebasing: 3516 exact; the only failure is a Codex-owned `bo` constructor that differs because main moved past this branch's base.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:

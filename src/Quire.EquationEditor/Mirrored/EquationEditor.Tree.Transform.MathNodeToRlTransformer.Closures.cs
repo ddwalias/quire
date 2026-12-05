@@ -375,6 +375,10 @@ public partial class MathNodeToRlTransformer
             a_ = -2;
         }
 
+        [MirrorStub]
+        [MirrorBlocked("Mathcad lays out the Current block between the case 1 block and the loop check, which a C# switch cannot place; the wrapping fault handler (try/fault calling Dispose) is emitted only by iterator lowering. Same first difference for catch and finally wrappers.")]
+        bool IEnumerator.MoveNext() => throw MirrorStub.NotImplemented();
+
         [MirrorVerified("Release IL")]
         void IEnumerator.Reset() => throw new NotSupportedException();
 
