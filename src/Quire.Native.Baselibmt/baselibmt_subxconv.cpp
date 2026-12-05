@@ -2377,6 +2377,8 @@ int print_stack_to_file(char*, int) { return -1; }
 extern "C" __int64 thrCondition_GetUserCheckOrChange(thrCondition const* condition) { return condition->userCheckOrChange; }
 extern "C" void* thrThread_GetData(thrThread* thread) { return thread->GetData(); }
 extern "C" void* thrThread_GetUserExecute(thrThread* thread) { return *reinterpret_cast<void**>(reinterpret_cast<char*>(thread) + 0x78); }
+extern "C" void* thrThread_GetUserTerminate(thrThread* thread) { return *reinterpret_cast<void**>(reinterpret_cast<char*>(thread) + 0x88); }
+extern "C" void* thrThread_GetUserUnhandled(thrThread* thread) { return *reinterpret_cast<void**>(reinterpret_cast<char*>(thread) + 0x80); }
 extern "C" thrThreadCallback thrThread_SetUserExecute(thrThread* thread, thrThreadCallback callback) {
     auto* field = reinterpret_cast<thrThreadCallback*>(reinterpret_cast<char*>(thread) + 0x78);
     thrThreadCallback previous = *field;

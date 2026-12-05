@@ -1115,3 +1115,5 @@ EXPORTS
     thrThread_SetUserExecute @7498
     thrThread_SetUserTerminate @7499
     thrThread_SetUserUnhandled @7500
+    thrThread_GetUserTerminate @7490
+    thrThread_GetUserUnhandled @7491
