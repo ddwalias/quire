@@ -269,6 +269,17 @@ internal partial class m
         av().q(direction);
     }
 
+    public override void r(Direction direction)
+    {
+        if (aa().v() == direction)
+        {
+            return;
+        }
+
+        aa().e(direction);
+        c();
+    }
+
     public override void t()
     {
         if (av() != this)
