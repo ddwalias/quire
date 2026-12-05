@@ -7,6 +7,13 @@ namespace Quire.Native.PtcEquationEditor;
 
 internal partial class a2
 {
+    public a2(a5 descriptorFactory)
+    {
+        a__ = descriptorFactory ?? a5.a_;
+        b__ = b();
+        c__ = a();
+    }
+
     private static bool a(IMathNodeDescriptor first, IMathNodeDescriptor second)
     {
         if (second.ChildCount != first.ChildCount)

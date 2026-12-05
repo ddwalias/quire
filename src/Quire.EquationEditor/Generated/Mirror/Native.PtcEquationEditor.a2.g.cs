@@ -21,8 +21,6 @@ internal partial class a2
     [global::Quire.Mirror.MirrorName("c")]
     private readonly global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> c__;
     [global::Quire.Mirror.MirrorStub]
-    public a2(global::Quire.Native.PtcEquationEditor.a5 A_0) { }
-    [global::Quire.Mirror.MirrorStub]
     private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
