@@ -55,3 +55,7 @@ Still open:
 - Non-matching, not yet implemented: `RichTextBase` `.ctor` (nested closures b__93_*, `<>c` cache), `RichTextWithEmbeddedItem` `.ctor` (`<>c__86_0`), `CreateTextChangedCommand` (nested closures `<CreateTextChangedCommand>b__138_0/1`, a foreach with pattern match, `UndoableCommand` lambdas).
 - Non-matching placeholders with measured shapes: `PastingHandler` (3 shapes, listed above), `HandleTextChanged` (compiler `callvirt` park, listed above).
 - Generated stubs and MirrorBlocked parks (10 open): the 3-shape re-verification has not been done for these in this dispatch. `ClearFormatPropertiesInRange`, `HandleToggleSubSuperScriptCommand`, `UpdateCurrentRuns`, `IsInvalidOperation`, `get_VerticalAlignmentOffset`, `GetTextBoundary`, `get_/set_CustomScriptsSizesForXamlSerialization`, `OpenHyperlinkUrl`, `LogDocumentContents`.
+
+## Batch 5 (dispatch ctx_552375523fd4)
+
+- `HandleTextChanged`: exact (83 entries, names only). The `MarkerStyle` getter emits `call` only when read through a null-conditional (`textFormat?.MarkerStyle`); the local-variable read (`textFormat.MarkerStyle` after a null check) emits `callvirt` and was the earlier park.

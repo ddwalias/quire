@@ -1846,7 +1846,29 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         CaretShouldLeaveTextRegionInDirection(CommonRoutedEvents.CaretLeavesTextRegionEventArgs.TextAreaLeavingDirection.Right);
     }
 
-    protected override void HandleTextChanged(object sender, global::System.Windows.Controls.TextChangedEventArgs args) => base.HandleTextChanged(sender, args);
+    protected override void HandleTextChanged(object sender, global::System.Windows.Controls.TextChangedEventArgs args)
+    {
+        base.HandleTextChanged(sender, args);
+        if (args.Changes.Count == 0)
+        {
+            return;
+        }
+        TryPostChangeHyperlinkInsertion(args.Changes);
+        if (!EnvironmentScope.IsCurrentlyInsideUndoOrRedo && args.UndoAction != UndoAction.Undo && args.UndoAction != UndoAction.Redo && args.UndoAction != UndoAction.Create)
+        {
+            CreateTextChangedCommand(args);
+        }
+        UpdateItemOffsetMap();
+        global::Quire.Core.TextFormat textFormat = CurrentTextFormat ?? _textFormatInitialization;
+        if (textFormat?.MarkerStyle == TextMarkerStyle.Decimal && Document.Blocks.Count == 0)
+        {
+            EditingCommands.ToggleNumbering.Execute(null, this);
+        }
+        else if (textFormat?.MarkerStyle == TextMarkerStyle.Disc && Document.Blocks.Count == 0)
+        {
+            EditingCommands.ToggleBullets.Execute(null, this);
+        }
+    }
 
     protected override global::Quire.Undo.IUndoableCommand CreateTextChangedCommand(global::System.Windows.Controls.TextChangedEventArgs args) => base.CreateTextChangedCommand(args);
 
