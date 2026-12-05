@@ -369,9 +369,53 @@ internal partial class VisualMatrixNode
     [global::Quire.Mirror.MirrorBlocked("re-checked five shapes: natural locals reverse the initial double/Size allocation; field-assignment expression evaluates the matrix receiver before the font call and places the Rect temp at slot 14; a scoped Rect and explicit slot-order declarations restore the initial Rect slot but leave later locals shifted; nested guarded as-locals remove the conditional dup but still differ in branch arithmetic and Size temporary allocation (Mathcad keeps the sum on the stack while Roslyn materializes it).")]
     protected override Size MeasureOverride(Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: three shapes differ. ((DependencyObject)(object)this) emits castclass where Mathcad has none; the visibility ternary has its null arm on the opposite side (brfalse to Visible, Roslyn brtrue); and Mathcad stores the nested HeadingsVisibility assignment with dup; stloc.1 and no reload, where Roslyn stores a temporary and reloads it")]
-    protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        VisualMathRegionNode visualMathRegionNode = this.TryFindVisualAncestor<VisualMathRegionNode>();
+        Visibility visibility;
+        if (visualMathRegionNode != null)
+        {
+            HeadingsVisibility = (visibility = _matrixInfo.ShowIndices || visualMathRegionNode.IsFocused
+                ? Visibility.Visible
+                : Visibility.Hidden);
+        }
+        else
+        {
+            visibility = Visibility.Visible;
+        }
+
+        if (_rowHeading.Children.Count > 0)
+        {
+            _rowHeading.Visibility = visibility;
+            _rowHeading.Arrange(new Rect(0.0, _rowHeadingTop, _rowHeading.DesiredSize.Width, _rowHeading.DesiredSize.Height));
+        }
+        else if (!_rowHeading.IsArrangeValid)
+        {
+            _rowHeading.Visibility = Visibility.Hidden;
+        }
+
+        if (_columnHeading.Children.Count > 0)
+        {
+            _columnHeading.Visibility = visibility;
+            _columnHeading.Arrange(new Rect(_columnHeadingLeft, 0.0, _columnHeading.Height, _columnHeading.Width));
+        }
+        else if (!_columnHeading.IsArrangeValid)
+        {
+            _columnHeading.Visibility = Visibility.Hidden;
+        }
+
+        _leftBracket.Arrange(new Rect(new Point(_matrixLeft, _matrixTop), _leftBracket.DesiredSize));
+        double left = _matrixContentLeft;
+        if (_matrixGrid != null)
+        {
+            _matrixGrid.Arrange(new Rect(new Point(_matrixContentLeft, _matrixContentTop), _matrixGrid.DesiredSize));
+            left += _matrixGrid.DesiredSize.Width;
+        }
+
+        _rightBracket.Arrange(new Rect(new Point(left, _matrixTop), _rightBracket.DesiredSize));
+        DebugTools.DevAssert(IsMeasureValid, null);
+        return DesiredSize;
+    }
 
     public override IVisualMathNode LeftFence => _leftBracket;
 
