@@ -437,6 +437,7 @@ public:
     bool IsGood();
     bool IsOpen();
     bool IsEof();
+    bool operator!();
     void SetFail();
 protected:
     virtual void OnUseSerializer(btkIOSerializer*);
@@ -2728,6 +2729,7 @@ btkIOSerializer* btkStreamBase::GetSerializer() { return serializer; }
 bool btkStreamBase::IsBad() { return ((status >> 2) & 1) != 0; }
 bool btkStreamBase::IsGood() { return status == 0; }
 bool btkStreamBase::IsOpen() { return isOpen; }
+bool btkStreamBase::operator!() { return !isOpen || status != 0; }
 void* btkIPipeStream::GetIHandle() { return handle; }
 int btkcStream::GetPeerPort() { return port; }
 char const* btkcStream::GetPeerHost() { return peerHost; }

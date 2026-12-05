@@ -341,6 +341,8 @@ Batch 181: the three `thrThread_SetUser*` exports return and replace their callb
 
 Batch 182: `thrThread_GetUserTerminate` and `GetUserUnhandled` read their callback pointers at offsets `0x88` and `0x80` (2 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (931 object functions checked).
 
+Batch 183: `btkStreamBase::operator!` reports closed or failed state (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (932 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
@@ -374,6 +376,7 @@ Batch 182: `thrThread_GetUserTerminate` and `GetUserUnhandled` read their callba
 - `btkStrBuf::EndModify` remains parked: the empty virtual method body was not emitted from the minimal class declaration, even with a global vtable anchor.
 - `thrGuard::SetIdleInterval`, `btkSocketStreamBuf::set_itimeout`, and `btkIPipeSBuf::set_timeout` remain parked: the by-value `btkTimeval` parameter emits a 20-byte candidate because its copy constructor materializes a local copy, against eight-byte originals.
 - `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
+- `btkStreamBase::operator void*` remains parked: its 15-byte original checks `isOpen`, then conditionally selects `this` when the status word is zero; the idiomatic conditional emitted 19 bytes, and early-return and local-result forms emitted 18 bytes rather than the original compare and conditional-move sequence.
 - `thrThread::GetCurrent` and its `thrThread_GetCurrent` alias remain parked after verifying their shared 24-byte body: it reads a thread-local key at RVA `0x1c1590`, returns null when unset, and otherwise jumps through the `TlsGetValue` import. The current project models the thread ID helper only and does not have Mathcad's TLS key state to reproduce this path.
 - `btkFSPath::GetRootOffs` remains parked after verifying its 162-byte body: it computes root offsets across two path objects from host, volume, and root flags and writes through an output pointer; the current path model does not reproduce that branch logic.
 - The remaining export families have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
