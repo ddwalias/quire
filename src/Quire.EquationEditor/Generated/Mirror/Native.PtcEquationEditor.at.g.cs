@@ -41,7 +41,5 @@ internal partial class at
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("f")]
         public global::Quire.Native.PtcEquationEditor.aq f_;
-        [global::Quire.Mirror.MirrorStub]
-        bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

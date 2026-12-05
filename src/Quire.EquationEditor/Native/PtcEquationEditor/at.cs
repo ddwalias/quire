@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using Quire.EquationEditor.Tree.Parsing;
 using Quire.Mirror;
 
+using MatchDelegate = Quire.Delegate2<System.Collections.Generic.LinkedListNode<Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle>, Quire.Native.PtcEquationEditor.aq>;
+
 namespace Quire.Native.PtcEquationEditor;
 
 internal partial class at
@@ -23,6 +25,10 @@ internal partial class at
         {
             a_ = -2;
         }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls at.a(string) with call on the captured owner; a non-this receiver is emitted as callvirt. Switch layout, shared delegate path and ldftn order match before that call")]
+        bool IEnumerator.MoveNext() => throw MirrorStub.NotImplemented();
 
         [MirrorVerified("Release IL")]
         void IEnumerator.Reset() => throw new NotSupportedException();

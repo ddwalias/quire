@@ -454,6 +454,15 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - Parked `IEnumerable.GetEnumerator` (7 bytes): same first difference as batch 27 (`call` to the explicit typed method, `callvirt` through the interface).
 - Release IL gate: PASS, 3502 exact, 0 failures.
 
+## Batch 29 (Native at iterator c_.MoveNext): parked
+
+- Member: `at+c.MoveNext` (476 bytes), a 12-state switch yielding `Delegate2` values built from `at` methods (`ldftn`).
+- Measured shapes:
+  1. Switch with the default after the cases: first difference at switch-table entry #7 (Quire has an extra `br` after the switch; Mathcad places the default directly after the switch).
+  2. Default first and a labelled shared delegate path for states 3 and 4 (`goto` into state 4's body, which Mathcad's IL requires): the switch layout, every `ldftn`, and the state stores match; first difference at call #18, `callvirt at::a(string)` in Quire versus `call` in Mathcad. Same non-`this` receiver mechanism as batches 24, 26 and 27.
+- Parked as `[MirrorStub][MirrorBlocked]` in Mathcad order in `Native/PtcEquationEditor/at.cs`; generated stub removed from the `.g.cs`. The `IEnumerable.GetEnumerator` parked in batch 28 is unchanged.
+- Release IL gate: PASS, 3502 exact, 0 failures.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:
