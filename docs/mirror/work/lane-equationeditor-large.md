@@ -54,5 +54,7 @@
 - Batch 37 in progress: implemented the pair nary insertion path `bg.a()`. Release IL PASS, 3,527 checked; `.mirror-cache/release-il-f9680a60ea20/release-il.json`. Pending lane gate.
 - Batch 37: implemented the pair nary insertion path `bg.a()`. Release IL gate PASS; landed as `7af08d697` after refreshed-base validation.
 - Batch 38: implemented `bo.bq()` and its undo/redo closure. Release IL gate PASS; landed as `d4e524479` after refreshed-base validation.
-- Batch 39: implemented `bp.a(Direction)` for navigator state transitions. Release IL PASS, 3,531 checked; `.mirror-cache/release-il-a42eaa73ddde/release-il.json`. Pending lane gate.
-- Remaining: navigator overrides in `bl`, any remaining own-scope members in `a2`/`g`/`bq`, and re-verification of `ak`/`aw` parks; then take the Haiku handoff at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
+- Batch 39: `bp.a(Direction)` is exact and landed on main as `0d746af6e` after the refreshed-base gate; the local report was PASS, 3,531 checked.
+- Re-verified park `m.a4(FindReplaceQuery)` with three Release shapes: direct call result in the condition (270 vs 272 entries, branch mismatch #42), call result used as the `DevAssert` argument (276 vs 272, extra call #65), and ternary (272 entries each, branch displacement mismatch #42). The bool local remains necessary for the original shape but none of these forms matches.
+- Batch 40: implemented `bl.bq()` and removed its generated stub. Release IL PASS, 3,532 checked; `.mirror-cache/release-il-93417fcfe4b5/release-il.json`. The matching shape uses explicit fixity comparisons, inline repeated child access, direct struct construction in list calls, and direct placeholder checks in the tree walk.
+- Remaining: own-scope members in `m`, `l`, `a2`, `ap`, `g`, `a4`, `n`, `j`, and `bl`/`a0`/`bo`/`bj`/`bh`/`bq`; re-verify `ak`/`aw` parks, then take the Haiku handoff at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
