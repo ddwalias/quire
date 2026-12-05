@@ -270,3 +270,11 @@ Re-checked parks:
 Re-checked, now parked with a more specific reason: `MathNodeToSExpressionTransform.a(MathNode, string)`. Mathcad
 pushes the `(@LABEL {0} {1}{2})` literal before it computes and stores the label and the algorithm. The natural form
 computes the label first, so the first instruction differs (gate: first difference at #18).
+
+## Batch 11 (MathNodeToSExpressionTransform.d and c)
+
+Verified (Release IL PASS, 3434 checked): `d` and `c`. Both use `string.Format` with five or six arguments over the
+`bs` accessors. The old park ("loads its element accessors from the obfuscated PrivateImplementationDetails container")
+does not hold: the gate pairs the container, as it did for the batch 9 matrix members. Named locals keep the Mathcad slots:
+the `TableSize` read twice stays a local, and the foreach temporaries follow the named locals. In `c`, the foreach runs
+before the value lookup, which matches the IL order.

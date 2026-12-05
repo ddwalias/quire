@@ -207,13 +207,39 @@ public partial class MathNodeToSExpressionTransform
         return result;
     }
 
-    [MirrorStub]
-    [MirrorBlocked("string.Format(format, InlineArray5<object>) loads its element accessors from Mathcad's obfuscated <PrivateImplementationDetails> container bs, which the gate does not pair with Quire's")]
-    private string d(MathNode A_0, DelegateFunction1<string, MathNode> A_1) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string d(MathNode node, DelegateFunction1<string, MathNode> labelGenerator)
+    {
+        string format = "({0}{1} {2} {3}{4})";
+        var builder = new StringBuilder();
+        string prefix = e(node, labelGenerator);
+        foreach (MathNode child in node.Children)
+        {
+            builder.Append(" " + Transform(child, labelGenerator));
+        }
+        TableSize size = ((MatrixNodeInfo)node.NodeInfo).ActualSize;
+        return string.Format(format, node.OperatorSExpName, prefix, size.Rows, size.Columns, builder);
+    }
 
-    [MirrorStub]
-    [MirrorBlocked("string.Format(format, InlineArray6<object>) loads its element accessors from Mathcad's obfuscated <PrivateImplementationDetails> container bs, which the gate does not pair with Quire's")]
-    private string c(MathNode A_0, DelegateFunction1<string, MathNode> A_1) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string c(MathNode node, DelegateFunction1<string, MathNode> labelGenerator)
+    {
+        string format = "({0}{1} {2} {3}{4} {5})";
+        var builder = new StringBuilder();
+        string prefix = e(node, labelGenerator);
+        foreach (MathNode child in node.Children)
+        {
+            builder.Append(" " + Transform(child, labelGenerator));
+        }
+        string value = string.Empty;
+        IInputControlNodeInfo input = node.NodeInfo as IInputControlNodeInfo;
+        if (input != null)
+        {
+            value = input.ValueSExpression;
+        }
+        TableSize size = ((MatrixNodeInfo)node.NodeInfo).ActualSize;
+        return string.Format(format, node.OperatorSExpName, prefix, size.Rows, size.Columns, builder, value);
+    }
 
     private string b(MathNode A_0, DelegateFunction1<string, MathNode> A_1)
     {
