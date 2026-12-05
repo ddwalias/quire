@@ -34,4 +34,6 @@
 - Batch 26: implemented `bp` constructors and direction/node navigation helpers. Release IL gate PASS; landed as `f3f5d1686` after refreshed-base validation.
 - Re-verified park `m.a4(FindReplaceQuery)` after three Release shape measurements: direct condition (270 vs 272 entries, branch differs at #42), condition passed as a `DevAssert` argument (extra call mismatch at #65, 276 vs 272), and ternary (272 entries on both sides, branch displacement differs at #42).
 - Batch 27 in progress: implemented `bp.b(MathNode, Direction)` and `bh` constructor/overrides; current Release IL comparison shows these members exact. Pending lane gate.
-- Remaining: assigned `bp.a(Direction)` still differs; `a2`, `g`, `bg`, `bl`, `bo`, `bj`, and `bq` members still need implementation/reference review. Continue with the smallest remaining assigned types, then use the Haiku handoff list at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
+- Batch 27: implemented `bp.b(MathNode, Direction)` and the `bh` constructor/overrides. Release IL gate PASS; landed as `342b67768` after refreshed-base validation.
+- Batch 28 in progress: implemented the `bg` constructor and fields. Release IL PASS, 3,490 checked; `.mirror-cache/release-il-a6277fdf8581/release-il.json`. Pending lane gate.
+- Remaining: assigned `bp.a(Direction)` still differs; `bg` overrides, `bl`, `bo`, `bj`, `a2`, `g`, and `bq` members still need implementation/reference review. Continue with the smallest remaining assigned types, then use the Haiku handoff list at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
