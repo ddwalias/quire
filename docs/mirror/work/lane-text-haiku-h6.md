@@ -37,3 +37,7 @@ Non-matching, left as placeholders so the gate stays clean (a changed body must 
 
 - `PastingHandler`: three measured shapes, none exact. `a || (b && !c)` with one cancel block: 60 vs 61 entries (the Mathcad cancel block is shared between the two condition halves and placed after the CanAddItems test); a `bool` local for the condition: 66; the cancel block duplicated for each half: 63. The first form is the idiomatic one and stays the reference body (not committed).
 - `HandleTextChanged`: the body matches except for `TextFormat.MarkerStyle`: Mathcad calls the non-virtual getter with `call` on a `TextFormat` local, and C# always emits `callvirt` on a reference receiver. Three shapes measured: the original `if (Count != 0) { ... }` form (82 vs 83 entries, extra early-return branch), the early `if (Count == 0) return;` form (83 entries, `callvirt` on both getter calls), and the `global::` qualified local (same `callvirt`). Compiler-shape park; the placeholder stays.
+
+## Batch 3
+
+Exact (ildiff counts match, names only): `RichTextWithEmbeddedItem.DoGetRegionPersistentDataInternal` (16), `RichTextBase.Dispose` (7), `RichTextBase.OnMouseMove` (71; try/catch with the `_lastCaretPosition` branch).

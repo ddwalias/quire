@@ -1284,7 +1284,27 @@ public partial class RichTextBase
         DebugTools.FailAssertion("Unexpected command: {0}", command.Name);
     }
 
-    protected override void OnMouseMove(global::System.Windows.Input.MouseEventArgs args) => base.OnMouseMove(args);
+    protected override void OnMouseMove(global::System.Windows.Input.MouseEventArgs args)
+    {
+        try
+        {
+            base.OnMouseMove(args);
+        }
+        catch (InvalidOperationException)
+        {
+            TextPointer caretPosition;
+            if (_lastCaretPosition != null && _lastCaretPosition.IsInSameDocument(CaretPosition))
+            {
+                caretPosition = _lastCaretPosition.CompareTo(Selection.Start) == 0 || _lastCaretPosition.CompareTo(Selection.End) == 0 ? _lastCaretPosition : CaretPosition;
+            }
+            else
+            {
+                caretPosition = CaretPosition;
+                DebugTools.FailAssertion("_lastCaretPosition is {0}", _lastCaretPosition == null ? "null" : "not in document");
+            }
+            CaretPosition = caretPosition;
+        }
+    }
 
     private void OnPreviewCopy(object sender, ExecutedRoutedEventArgs e)
     {
@@ -2691,7 +2711,10 @@ public partial class RichTextBase
         }
     }
 
-    public virtual void Dispose() { }
+    public virtual void Dispose()
+    {
+        DisableSpellCheck();
+    }
 
     public XmlLanguage CurrentProofingLanguage
     {

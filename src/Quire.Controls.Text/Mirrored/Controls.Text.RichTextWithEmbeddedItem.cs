@@ -2237,7 +2237,12 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         base.OnStyleChanged(TextStyles);
     }
 
-    protected override global::Quire.PersistentDataObjects.textType DoGetRegionPersistentDataInternal(global::Quire.Serialization.IS11NProvider s11NProvider) => base.DoGetRegionPersistentDataInternal(s11NProvider);
+    protected override global::Quire.PersistentDataObjects.textType DoGetRegionPersistentDataInternal(global::Quire.Serialization.IS11NProvider s11NProvider)
+    {
+        global::Quire.PersistentDataObjects.textType textType2 = base.DoGetRegionPersistentDataInternal(s11NProvider);
+        textType2.Regions = _serializationStrategy.GetRegions(s11NProvider);
+        return textType2;
+    }
 
     public override IList<IRegionPersistentData> SetRegionPersistentData(IDeS11NProvider d11NProvider, object data)
     {
