@@ -439,6 +439,14 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - Placeholder stays in Mathcad order as `[MirrorStub][MirrorBlocked]` in `Tree/Scoping/TypeoverState.cs`; generated stub removed from the `.g.cs`. Same mechanism as the closures parked in batch 24.
 - Release IL gate: PASS, 3485 checked, 3485 exact, 0 failures.
 
+## Batch 27 (TypeoverState iterator d_): constructor, Dispose, Reset, Current x2, typed GetEnumerator verified; two parks
+
+- Verified: `d_(int)` (25 bytes), `IDisposable.Dispose` (16), `IEnumerator.Reset` (6, throws NotSupportedException), `IEnumerator<MathNode>.Current` (7), `IEnumerator.Current` (7), `IEnumerable<MathNode>.GetEnumerator` (55, reuses the iterator on the same thread in state -2; otherwise a new `d_` with `d__` assigned after the store to a local, which is the form Mathcad's IL requires).
+- Parked `MoveNext` (186 bytes): the natural form fails at call #0 (`callvirt NavigatorSegment::get_LeftNode` in Quire, `call` in Mathcad). This is the same mechanism measured in batch 26 for a non-`this` receiver of a non-virtual NavigatorSegment member; the body also reads `get_IncludePrimalChildren` and `get_SegmentIsSingleNode` through the same receiver.
+- Parked `IEnumerable.GetEnumerator` (7 bytes): the natural form fails at call #0 (`callvirt IEnumerable<MathNode>::GetEnumerator` in Quire, `call d::f` in Mathcad). Mathcad calls its own explicit implementation directly; C# reaches an explicit implementation only through the interface, so the call is always callvirt. A public non-Mathcad method would be needed to match, which is not allowed.
+- Placeholders are `[MirrorStub][MirrorBlocked]` in Mathcad order in `Tree/Scoping/TypeoverState.cs`; generated stubs removed from the `.g.cs`.
+- Release IL gate: PASS, 3495 exact, 0 failures.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:

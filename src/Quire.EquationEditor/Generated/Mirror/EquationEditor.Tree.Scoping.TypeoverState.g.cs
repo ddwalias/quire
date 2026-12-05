@@ -48,21 +48,5 @@ public partial class TypeoverState : global::Quire.EquationEditor.Tree.Scoping.N
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("f")]
         private int f_;
-        [global::Quire.Mirror.MirrorStub]
-        public d_(int A_0) { }
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.IDisposable.Dispose() { }
-        [global::Quire.Mirror.MirrorStub]
-        bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.Collections.IEnumerator.Reset() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode> global::System.Collections.Generic.IEnumerable<global::Quire.EquationEditor.Tree.MathNode>.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::Quire.EquationEditor.Tree.MathNode global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode>.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        object global::System.Collections.IEnumerator.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     }
 }

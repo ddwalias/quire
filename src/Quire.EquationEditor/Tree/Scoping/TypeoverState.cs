@@ -199,6 +199,58 @@ public partial class TypeoverState
         internal string a(MathNode node) => throw MirrorStub.NotImplemented();
     }
 
+    partial class d_
+    {
+        [MirrorVerified("Release IL")]
+        public d_(int state)
+        {
+            a_ = state;
+            c = Environment.CurrentManagedThreadId;
+        }
+
+        [MirrorVerified("Release IL")]
+        void IDisposable.Dispose()
+        {
+            e = null;
+            a_ = -2;
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad reads NavigatorSegment.get_LeftNode, get_IncludePrimalChildren and get_SegmentIsSingleNode with call on the captured owner; a non-this receiver is emitted as callvirt (batch 26)")]
+        bool IEnumerator.MoveNext() => throw MirrorStub.NotImplemented();
+
+        [MirrorVerified("Release IL")]
+        void IEnumerator.Reset() => throw new NotSupportedException();
+
+        [MirrorVerified("Release IL")]
+        MathNode IEnumerator<MathNode>.Current => b_;
+
+        [MirrorVerified("Release IL")]
+        object IEnumerator.Current => b_;
+
+        [MirrorVerified("Release IL")]
+        IEnumerator<MathNode> IEnumerable<MathNode>.GetEnumerator()
+        {
+            d_ iterator;
+            if (a_ == -2 && c == Environment.CurrentManagedThreadId)
+            {
+                a_ = 0;
+                iterator = this;
+            }
+            else
+            {
+                iterator = new d_(0);
+                iterator.d__ = d__;
+            }
+
+            return iterator;
+        }
+
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls its own explicit typed GetEnumerator with call on this; C# reaches an explicit implementation only through the interface, which is callvirt")]
+        IEnumerator IEnumerable.GetEnumerator() => throw MirrorStub.NotImplemented();
+    }
+
     partial class b_
     {
         [MirrorVerified("Release IL")]
