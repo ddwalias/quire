@@ -18,6 +18,11 @@
 
 ## Batch 3
 
+- Landed: `a04a46a0e`; main gate PASS.
 - `RubberBandHighlighter.ResizableParentNode` now matches with two separate, guarded `as`-local blocks; the local sequence is VisualMathNode, VisualInputScriptableControlNode, VisualMathNode, VisualMathNode, VisualInputScriptableControlNode as in Mathcad.
 - `RubberBandHighlighter.IsParentVisibilitySensitive` remains parked after three shapes: nested type/property patterns reorder locals and shorten the guard branch; explicit locals with null-conditional access add dup/null scaffolding; explicit locals with nested guards put the interface and VisualMathNode temporaries in the opposite slots.
 - Release IL PASS: `python tools/validation/release_il.py --base main --project Quire.Controls.EquationControl`; 5,246 checked. 32 generated stubs, 2 no-pair members, and 2 unchanged unmatched bodies remain unverified/skipped.
+
+## Subsequent park probes
+
+- `VisualMultiLineAligningBinaryOperatorNode.GetSymbolRectangle`: the ternary and statement forms reverse the VisualSymbolNode/Rect local order. A type-pattern switch allocates Rect in slot 0, VisualSymbolNode in slot 1, and a second Rect in slot 2; Mathcad uses VisualSymbolNode slot 0 and Rect slot 1. Park retained after three measured forms.
