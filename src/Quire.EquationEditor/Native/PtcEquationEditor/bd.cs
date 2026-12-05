@@ -1,13 +1,26 @@
 #nullable disable
 using Quire.EquationEditor.Tree.Navigation;
-using Quire.EquationEditor.Tree.Navigation;
-using Quire.Mirror;
+using Quire.EquationEditor.Tree.Scoping;
+using Quire.EquationEditor.Tree;
 using Quire.Mirror;
 
 namespace Quire.Native.PtcEquationEditor;
 
 internal partial class bd
 {
+    [MirrorVerified("Release IL")]
+    public bd(a5 owner, NavigatorSegment segmentToRemove) : base(owner)
+    {
+        if (segmentToRemove == null)
+        {
+            throw new System.ArgumentNullException("segmentToRemove");
+        }
+
+        a_ = segmentToRemove;
+        a(true);
+        a(NavigatorState.Empty);
+    }
+
     [MirrorVerified("Release IL")]
     private NavigatorState c;
 

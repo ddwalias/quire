@@ -395,3 +395,13 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
   `segmentToRemove`, stores it, and sets the two defaults through its own setters. Hand-written; the base call is
   `base(owner)` rather than the generated `base(default)`. Release IL exact; the stub is removed from the Generated
   file in the same commit.
+
+## Batch 22 (navigator constructors bb, bc, bd, be, bm and br)
+
+- Constructors of `bb`, `bc`, `bd`, `be` and `bm` call the base constructor first, then the null checks and stores,
+  as Mathcad does. `bb` carries `[SkipLocalsInit]` for its header (no locals). `bm` stores `d = new a2(c_)` first.
+- `br(NavigatorState)` and `br.a()`: exact. `a()` takes the node from the struct copy before it reads the navigator
+  field, which is the IL order.
+- The field stubs for these classes stay in the Generated file (bare field stubs, used by the hand-written
+  members). Stubs removed in the same commit: the constructor and method stubs only.
+- Gate: 3477 exact, 0 failures.

@@ -1,11 +1,21 @@
 #nullable disable
 using Quire.EquationEditor.Tree.Navigation;
+using Quire.EquationEditor.Tree.Scoping;
+using Quire.EquationEditor.Tree;
 using Quire.Mirror;
 
 namespace Quire.Native.PtcEquationEditor;
 
 internal partial class bc
 {
+    [MirrorVerified("Release IL")]
+    public bc(a5 owner, NavigatorSegment segment, FormattedString text) : base(owner)
+    {
+        a_ = segment;
+        b_ = text;
+        a(true);
+    }
+
     [MirrorVerified("Release IL")]
     private bool c;
 
