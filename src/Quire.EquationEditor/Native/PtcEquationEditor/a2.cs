@@ -50,6 +50,19 @@ internal partial class a2
         }
     }
 
+    private static void f(b_ state)
+    {
+        if (!state.b__.IsPlaceholder || state.g.DescriptorName != "OVERLOADED_BRACKET")
+        {
+            return;
+        }
+
+        MathNode matrix = state.c().a("MATRIX", global::System.Array.Empty<MathNode>());
+        MathNode.Utilities.ReplaceNode(state.b__, matrix);
+        state.i = new NavigatorState(matrix[0]);
+        state.j = true;
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
