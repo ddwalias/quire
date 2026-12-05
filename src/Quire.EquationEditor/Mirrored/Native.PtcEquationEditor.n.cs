@@ -301,6 +301,39 @@ internal partial class n
         return true;
     }
 
+    public override void a6()
+    {
+        if (!a5())
+        {
+            return;
+        }
+
+        MathNode leftNode = ab().LeftNode;
+        MathNode rightNode = ab().RightNode;
+        MathNode matrix = MathNode.Utilities.FindCommonAncestor(leftNode, rightNode);
+        int columns = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns;
+        int rows = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Rows;
+        a(leftNode, rightNode, matrix, rows, columns, out int first, out int last);
+        if ((decimal)first == -1m || (decimal)last == -1m)
+        {
+            return;
+        }
+
+        DiscreteRect rectangle = MatrixHelper.RectFromCornerIndices(first, last, columns);
+        MathNode[] cells = new MathNode[(rectangle.Height + 1) * (rectangle.Width + 1)];
+        int index = 0;
+        for (int row = rectangle.Top; row <= rectangle.Bottom; row++)
+        {
+            for (int column = rectangle.Left; column <= rectangle.Right; column++)
+            {
+                cells[index++] = matrix[row * columns + column].Clone();
+            }
+        }
+
+        MathNode selection = global::Quire.Native.PtcEquationEditor.r.a_.a(rectangle.Height + 1, rectangle.Width + 1, cells);
+        WpfClipboard.Current.SetSExpression(selection.SExpression);
+    }
+
     public override EquationEditModeEnum e() => EquationEditModeEnum.Typeover;
 
     public override NavigatorState f() => ab().NavState;

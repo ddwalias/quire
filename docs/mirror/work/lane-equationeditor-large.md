@@ -23,4 +23,5 @@
 - Batch 15: implemented `n.a()` to choose the evaluation/worksheet root navigator and `n.ar(NavigatorState)` to choose typeover direction. Release IL PASS, 3,439 checked, 0 failures; `.mirror-cache/release-il-22fdc037b705/release-il.json`.
 - Batch 16: implemented `n.bh()`, `n.bi()`, and `n.bj()` for selecting matrix rows, columns, and rectangular cell ranges. Release IL PASS, 3,442 checked, 0 failures; `.mirror-cache/release-il-6300a3e894e9/release-il.json`.
 - Batch 17: implemented `n.ad()` to restore typeover navigator paths after model changes. Release IL PASS, 3,443 checked, 0 failures; `.mirror-cache/release-il-62c4429e5a77/release-il.json`.
+- Batch 18: implemented `n.a6()` to copy the selected matrix cell range to the clipboard. Release IL PASS, 3,444 checked, 0 failures; `.mirror-cache/release-il-bf2b912538da/release-il.json`.
 - Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.

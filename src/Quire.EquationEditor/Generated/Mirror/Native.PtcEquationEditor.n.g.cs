@@ -15,8 +15,6 @@ internal partial class n : global::Quire.EquationEditor.Equation.EquationModel.b
     private bool b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public override bool aa(global::Quire.EquationEditor.Tree.FormattedString A_0, int A_1, global::System.Nullable<global::Quire.Controls.Core.IdLabels> A_2) => base.aa(A_0, A_1, A_2);
-    [global::Quire.Mirror.MirrorStub]
-    public override void a6() => base.a6();
 
     [global::Quire.Mirror.MirrorOf("n+a, Ptc.EquationEditor")]
     private sealed partial class a_
