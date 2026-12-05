@@ -14,6 +14,4 @@ internal partial class bp
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("a")]
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState a_;
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::Quire.Direction A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

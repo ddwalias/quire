@@ -53,5 +53,6 @@
 - Batch 36: implemented `bg.bq()` and the overloaded replacement-state navigator `bg.a(Direction, MathNode, Fixity?)`. Release IL gate PASS; landed as `780d0b458` after refreshed-base validation.
 - Batch 37 in progress: implemented the pair nary insertion path `bg.a()`. Release IL PASS, 3,527 checked; `.mirror-cache/release-il-f9680a60ea20/release-il.json`. Pending lane gate.
 - Batch 37: implemented the pair nary insertion path `bg.a()`. Release IL gate PASS; landed as `7af08d697` after refreshed-base validation.
-- Batch 38 in progress: implemented `bo.bq()` and its undo/redo closure. Release IL PASS, 3,530 checked; `.mirror-cache/release-il-31ea2660974b/release-il.json`. Pending lane gate.
-- Remaining: assigned `bp.a(Direction)` still differs; `bg` overrides, `bl`, `bo`, `bj`, `a2`, `g`, and `bq` members still need implementation/reference review. Continue with the smallest remaining assigned types, then use the Haiku handoff list at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
+- Batch 38: implemented `bo.bq()` and its undo/redo closure. Release IL gate PASS; landed as `d4e524479` after refreshed-base validation.
+- Batch 39: implemented `bp.a(Direction)` for navigator state transitions. Release IL PASS, 3,531 checked; `.mirror-cache/release-il-a42eaa73ddde/release-il.json`. Pending lane gate.
+- Remaining: navigator overrides in `bl`, any remaining own-scope members in `a2`/`g`/`bq`, and re-verification of `ak`/`aw` parks; then take the Haiku handoff at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
