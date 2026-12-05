@@ -41,3 +41,7 @@ Non-matching, left as placeholders so the gate stays clean (a changed body must 
 ## Batch 3
 
 Exact (ildiff counts match, names only): `RichTextWithEmbeddedItem.DoGetRegionPersistentDataInternal` (16), `RichTextBase.Dispose` (7), `RichTextBase.OnMouseMove` (71; try/catch with the `_lastCaretPosition` branch).
+
+## Batch 4
+
+Exact: `RichTextWithEmbeddedItem.OnLostFocus` (17; closure `<OnLostFocus>b__123_0` at ordinal 123), `Activate` (37; closure `<Activate>b__179_0`), `HandleSelectionChanged` (24; closure `<HandleSelectionChanged>b__258_0`).

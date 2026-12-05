@@ -1555,7 +1555,14 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         }
     }
 
-    protected override void OnLostFocus(global::System.Windows.RoutedEventArgs e) => base.OnLostFocus(e);
+    protected override void OnLostFocus(global::System.Windows.RoutedEventArgs e)
+    {
+        base.OnLostFocus(e);
+        WhiteboardItems.OfType<DependencyObject>().Each((DependencyObject item) =>
+        {
+            ProhibitMouseClickOnItem(item, prohibit: false);
+        });
+    }
 
     protected override void OnContextMenuOpening(ContextMenuEventArgs e)
     {
@@ -2215,7 +2222,32 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         ContainerItemManager.SetItemHandlesContextMenus(item, ContainerItemManager.GetItemHandlesContextMenus(this));
     }
 
-    public override void Activate(bool isActive) => base.Activate(isActive);
+    public override void Activate(bool isActive)
+    {
+        if (isActive)
+        {
+            RestoreSavedState();
+            ClearSavedState();
+            if (ActiveItem != null)
+            {
+                ActiveItem.Activate(isActive: true);
+            }
+            else
+            {
+                ContainerItemManager.ExecuteOnLoad(this, () =>
+                {
+                    Focus();
+                });
+            }
+            UpdateHideFromCalculationButton();
+            FireGotFocusEvent();
+        }
+        else
+        {
+            SaveState();
+            ClearState();
+        }
+    }
 
     public IRegionFactory RegionFactory { get; set; }
 
@@ -2800,7 +2832,21 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
             select hosted.item;
     }
 
-    protected override void HandleSelectionChanged(object sender, global::System.EventArgs args) => base.HandleSelectionChanged(sender, args);
+    protected override void HandleSelectionChanged(object sender, global::System.EventArgs args)
+    {
+        base.HandleSelectionChanged(sender, args);
+        global::System.Action action = () =>
+        {
+            UpdateCurrentFormats();
+            DependencyObject[] selectedItems = SelectedWhiteboardItems.OfType<DependencyObject>().ToArray();
+            WhiteboardItems.OfType<DependencyObject>().Each((DependencyObject item) =>
+            {
+                ProhibitMouseClickOnItem(item, selectedItems.Contains(item, null));
+            });
+            UpdateHideFromCalculationButton();
+        };
+        ContainerItemManager.ExecuteInBackground(action, asynch: true);
+    }
 
     protected override void UpdateCurrentFormats()
     {
