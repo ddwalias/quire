@@ -18,14 +18,6 @@ internal partial class QuickTrace
 
     private readonly string name;
 
-    private static readonly int SAMPLE_POINTS = 4;
-
-    private static readonly int SAMPLE_DEPTH = 3;
-
-    public string Name => name;
-
-    private bool IsParametric => parametric;
-
     public QuickTrace(Spec spec, Dim xDim, Dim yDim, bool parametric)
         : base(spec, xDim, yDim)
     {
@@ -39,6 +31,10 @@ internal partial class QuickTrace
         enumerator = PointEnumerator(engine);
         engine.ProcessTrace(this, currentTrace);
     }
+
+    public string Name => name;
+
+    private bool IsParametric => parametric;
 
     private bool IsValidAt(double t)
     {
@@ -65,6 +61,31 @@ internal partial class QuickTrace
         }
         t = 0.0;
         return -1;
+    }
+
+    private void AdjustDomain(AxisOptions axis, ref double xLow, ref double xHigh)
+    {
+        double t;
+        for (int i = 0; i < 2; i++)
+        {
+            double step = (xHigh - xLow) / (double)(Size - 1);
+            bool lowMoved = false;
+            if (axis.isLLAuto() && GetFirstValidX(xLow, step, out t) >= 0 && t < xHigh - step)
+            {
+                xLow = t;
+                lowMoved = true;
+            }
+            bool highMoved = false;
+            if (axis.isULAuto() && GetFirstValidX(xHigh, -step, out t) >= 0 && t >= xLow + step)
+            {
+                xHigh = t;
+                highMoved = true;
+            }
+            if (!lowMoved && !highMoved)
+            {
+                break;
+            }
+        }
     }
 
     private void CalculateDomain(Engine plot, out double xLow, out double xHigh)
@@ -107,6 +128,58 @@ internal partial class QuickTrace
         }
         AdjustDomain(plot.X, ref xLow, ref xHigh);
     }
+
+    private IEnumerator<Pair<object>> PointEnumerator(Engine plot)
+    {
+        double xLow;
+        double xLowLog;
+        NumVal num;
+        int i;
+        if (plot.X.isCategory() || plot.Y.isCategory())
+        {
+            AppException.Raise("invalid category plot");
+        }
+        CalculateDomain(plot, out xLow, out double xHigh);
+        xLowLog = 0.0;
+        double xHighLog = 0.0;
+        if (plot.X.isLog())
+        {
+            xLowLog = Math.Log10(xLow);
+            xHighLog = Math.Log10(xHigh);
+            delta = (xHighLog - xLowLog) / (double)(Size - 1);
+        }
+        else
+        {
+            delta = (xHigh - xLow) / (double)(Size - 1);
+        }
+        num = new NumVal();
+        i = 0;
+        while (i < Size)
+        {
+            if (plot.X.isLog())
+            {
+                num.Data.rp = Math.Pow(10.0, xLowLog + (double)i * delta);
+            }
+            else
+            {
+                num.Data.rp = Util.Round(xLow + (double)i * delta, delta);
+            }
+            object xValue = Util.Evaluate(lambdaX, num);
+            object yValue = Util.Evaluate(lambdaY, num);
+            yield return new Pair<object>(xValue, yValue);
+            // The IL steps the index through a temporary; a direct i = i + 1 emits a different sequence.
+            int next = i + 1;
+            i = next;
+        }
+    }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the base.AddPoint result on the evaluation stack across the tail of the method and returns it from each exit; C# needs a local for it, which the Release IL does not have.")]
+    public override bool AddPoint(double x, double y, AxisOptions X, AxisOptions Y) => base.AddPoint(x, y, X, Y);
+
+    private static readonly int SAMPLE_POINTS = 4;
+
+    private static readonly int SAMPLE_DEPTH = 3;
 
     private static bool HasSingularity(ArraySegment<Pair<double>> points, Function lambda, int depth, ref double xsing)
     {
@@ -173,6 +246,35 @@ internal partial class QuickTrace
         return false;
     }
 
+    public bool HasSingularityY(List<Pair<double>> trace, int i, ref double xsing)
+    {
+        if (i < 3 || trace[i].y == -Util.MARKER || trace[i - 1].y == -Util.MARKER || trace[i - 2].y == -Util.MARKER || trace[i - 3].y == -Util.MARKER)
+        {
+            return false;
+        }
+        return HasSingularity(new ArraySegment<Pair<double>>(new Pair<double>[4]
+        {
+            new Pair<double>(trace[i - 3].x, trace[i - 3].y),
+            new Pair<double>(trace[i - 2].x, trace[i - 2].y),
+            new Pair<double>(trace[i - 1].x, trace[i - 1].y),
+            new Pair<double>(trace[i].x, trace[i].y)
+        }), lambdaY, SAMPLE_DEPTH, ref xsing);
+    }
+
+    public bool HasSingularityX(List<Pair<double>> trace, int i, ref double ysing)
+    {
+        if (i < 3 || trace[i].x == -Util.MARKER || trace[i - 1].x == -Util.MARKER || trace[i - 2].x == -Util.MARKER || trace[i - 3].x == -Util.MARKER)
+        {
+            return false;
+        }
+        return HasSingularity(new ArraySegment<Pair<double>>(new Pair<double>[4]
+        {
+            new Pair<double>(trace[i - 3].y, trace[i - 3].x),
+            new Pair<double>(trace[i - 2].y, trace[i - 2].x),
+            new Pair<double>(trace[i - 1].y, trace[i - 1].x),
+            new Pair<double>(trace[i].y, trace[i].x)
+        }), lambdaX, SAMPLE_DEPTH, ref ysing);
+    }
     public bool VerifySingularityY(double x)
     {
         Pair<double>[] array = new Pair<double>[4]
@@ -229,60 +331,5 @@ internal partial class QuickTrace
         }
         double ysing = Util.MARKER;
         return HasSingularityX(new List<Pair<double>>(array), 3, ref ysing);
-    }
-
-    private void AdjustDomain(AxisOptions axis, ref double xLow, ref double xHigh)
-    {
-        double t;
-        for (int i = 0; i < 2; i++)
-        {
-            double step = (xHigh - xLow) / (double)(Size - 1);
-            bool lowMoved = false;
-            if (axis.isLLAuto() && GetFirstValidX(xLow, step, out t) >= 0 && t < xHigh - step)
-            {
-                xLow = t;
-                lowMoved = true;
-            }
-            bool highMoved = false;
-            if (axis.isULAuto() && GetFirstValidX(xHigh, -step, out t) >= 0 && t >= xLow + step)
-            {
-                xHigh = t;
-                highMoved = true;
-            }
-            if (!lowMoved && !highMoved)
-            {
-                break;
-            }
-        }
-    }
-
-    public bool HasSingularityY(List<Pair<double>> trace, int i, ref double xsing)
-    {
-        if (i < 3 || trace[i].y == -Util.MARKER || trace[i - 1].y == -Util.MARKER || trace[i - 2].y == -Util.MARKER || trace[i - 3].y == -Util.MARKER)
-        {
-            return false;
-        }
-        return HasSingularity(new ArraySegment<Pair<double>>(new Pair<double>[4]
-        {
-            new Pair<double>(trace[i - 3].x, trace[i - 3].y),
-            new Pair<double>(trace[i - 2].x, trace[i - 2].y),
-            new Pair<double>(trace[i - 1].x, trace[i - 1].y),
-            new Pair<double>(trace[i].x, trace[i].y)
-        }), lambdaY, SAMPLE_DEPTH, ref xsing);
-    }
-
-    public bool HasSingularityX(List<Pair<double>> trace, int i, ref double ysing)
-    {
-        if (i < 3 || trace[i].x == -Util.MARKER || trace[i - 1].x == -Util.MARKER || trace[i - 2].x == -Util.MARKER || trace[i - 3].x == -Util.MARKER)
-        {
-            return false;
-        }
-        return HasSingularity(new ArraySegment<Pair<double>>(new Pair<double>[4]
-        {
-            new Pair<double>(trace[i - 3].y, trace[i - 3].x),
-            new Pair<double>(trace[i - 2].y, trace[i - 2].x),
-            new Pair<double>(trace[i - 1].y, trace[i - 1].x),
-            new Pair<double>(trace[i].y, trace[i].x)
-        }), lambdaX, SAMPLE_DEPTH, ref ysing);
     }
 }

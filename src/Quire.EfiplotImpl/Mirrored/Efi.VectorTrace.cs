@@ -27,4 +27,8 @@ internal partial class VectorTrace
             array[i] = item;
         }
     }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad reuses the slots of the two evaluated values for the loop's point values; Roslyn gives the loop variables their own slots, and yield break exits take the inline ret rather than Mathcad's shared exit.")]
+    private IEnumerator<Pair<object>> PointEnumerator(object argument) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

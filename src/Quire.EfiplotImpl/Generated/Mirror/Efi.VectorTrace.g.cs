@@ -11,6 +11,4 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.VectorTrace, efiplot_")]
 internal partial class VectorTrace : global::Quire.Efi.Trace
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerator<global::Quire.Efi.Pair<object>> PointEnumerator(object argument) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

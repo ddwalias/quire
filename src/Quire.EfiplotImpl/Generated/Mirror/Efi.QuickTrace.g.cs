@@ -11,8 +11,4 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.QuickTrace, efiplot_")]
 internal partial class QuickTrace : global::Quire.Efi.Trace
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerator<global::Quire.Efi.Pair<object>> PointEnumerator(global::Quire.Efi.Engine plot) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public override bool AddPoint(double x, double y, global::Quire.Efi.AxisOptions X, global::Quire.Efi.AxisOptions Y) => base.AddPoint(x, y, X, Y);
 }

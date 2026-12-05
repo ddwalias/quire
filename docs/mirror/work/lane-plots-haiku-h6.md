@@ -46,3 +46,16 @@ Measured with Release builds of `Quire.EfiplotImpl` and the Mathcad IL (`efiplot
 - `Efi.PlotTools.EliminateCollinearPoints` (3-argument): (1) round A shape: entry 24 differs; (2) round A second shape: entry 24 differs; (3) `for (int i = 0; i < num / 2; i++)` loop form: entry 24 (`stloc.s 4` vs `stloc.s 7`). Park remains; cause: local slot layout of the temporaries.
 
 Both parked bodies were reverted to their committed stubs; only the exact `traceInterior` body is landed in this batch.
+
+## Batch 6: QuickTrace and VectorTrace enumerators
+
+- Exact: `Efi.QuickTrace.PointEnumerator` (caller and `MoveNext`, 163 entries). The iterator needs the members in Mathcad order: the four fields before it (`QUICK_PLOT_POINTS`, `delta`, `parametric`, `name`), the constructor, `Process`, both `Name` accessors, `IsValidAt`, `GetFirstValidX`, `AdjustDomain`, `CalculateDomain`. `SAMPLE_POINTS`, `SAMPLE_DEPTH` and the rest follow `AddPoint`. The loop step goes through a temporary (`int next = i + 1; i = next;`) because the IL does.
+- Park, `Efi.QuickTrace.AddPoint` (3 shapes): (1) base result in a local, idiomatic branches: entry 6 (Mathcad keeps the base result on the stack, Roslyn stores it); (2) single exit with `else if` chain: entry 25 (branch layout of the bad-point path); (3) `xsing`/`ysing` initialised inside the good-point path: entry 6 again. Cause: the base result stays on the evaluation stack across the whole method. The stub stays in Mathcad order as a marked park.
+- Park, `Efi.VectorTrace.PointEnumerator` (3 shapes): (1) flat guards with `yield break`: entry 56 (Roslyn inlines `ldc.i4.0; ret`, Mathcad jumps to a shared exit); (2) nested `||` guards with the `pop` discards: entry 154 (the loop's `xv`/`yv` reuse the slots of `xValue`/`yValue`); (3) first evaluations in a block: entry 18 (slot numbering). Cause: Mathcad reuses method-scope local slots for the loop variables; Roslyn does not. The iterator's `ldfld; pop` discards are reproduced with `_ = ...` (the loop body matches up to the slot reuse).
+- Release IL: PASS, 337 checked (`release-il-06409dc7bb11`).
+
+## Remaining after batch 6
+
+- `Efi.ContourUtil.MakeBLoop` (third shape, parked at two shapes so far).
+- `Efi.PlotTools.EliminateCollinearPoints` (3-argument; parked).
+- `Efi.Plot2D.try_calc_mt_values`, `Efi.Plot2D.eval_range_plot`, `Efi.Plot2D.MultiRangeEnumerator`, `Efi.RangeTrace.MultiRangeEnumerator`: not started.
