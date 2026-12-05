@@ -27,6 +27,17 @@ internal partial class a2
         }
     }
 
+    [SkipLocalsInit]
+    private static void o(b_ state)
+    {
+        if (state.b__.CarriesValue && state.b__.Descriptor == state.g)
+        {
+            MathNode.Utilities.ReplaceNode(state.b__, state.d_);
+            state.i = bq.c(Direction.Left, state.d_).f();
+            state.j = true;
+        }
+    }
+
     private static bool a(IMathNodeDescriptor first, IMathNodeDescriptor second)
     {
         if (second.ChildCount != first.ChildCount)
