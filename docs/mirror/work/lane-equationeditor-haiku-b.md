@@ -318,3 +318,22 @@ Still open: the `MathNodeToRlTransformer` static constructor, which blocks `o` a
   (first difference: `stloc` slot 8 vs 7).
 - The `n::a6` failure in the gate (Codex-owned `n`, calls into `EquationModel+b`) is present on the clean main
   (97e02391c) with no edits from this lane. It came from another lane's landing, so it is not part of this batch.
+
+## Batch 15 (method and constructor stubs, smallest first)
+
+Scope from the coordinator: method and constructor stubs only. Bare generated field stubs stay (maintainer
+regeneration item); a field moves only when a member needs it.
+
+- `DotfuscatorAttribute` getters `A` and `C` (`get_A`, `get_C`, Mathcad `a()`/`c()` behind the properties): Release IL exact.
+  Their stub lines are removed from the Generated file in the same commit.
+- `DotfuscatorAttribute(string, int)`: parked. Mathcad duplicates `this` (`dup`) before the `Attribute` base constructor
+  call. Roslyn emits `ldarg.0` and the base call with no `dup`, so the constructor cannot match.
+- `Tree.Scoping.LinearSegment()` and `LinearSegment(MathNode, MathNode)`: parked with the same class of reason as the
+  classification document (constructor stores fields before the base `Object` call; C# always runs the base call first).
+
+Still open in this lane's method and constructor list: the iterator state-machine members (no `MirrorOf` on iterator
+classes), the abstract and interface declarations of the `Native` obfuscated types, and the `Tree` members listed in
+`openstubs.py` output.
+
+Maintainer regeneration item: the bare field stubs (about 490 generated field declarations plus their `MirrorName`
+lines, mostly `Panceaux` data fields and `Tree` read-only fields). They have no Release IL body.
