@@ -13,22 +13,9 @@ internal partial class n : global::Quire.EquationEditor.Equation.EquationModel.b
 {
     [global::Quire.Mirror.MirrorStub]
     private bool b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public override bool aa(global::Quire.EquationEditor.Tree.FormattedString A_0, int A_1, global::System.Nullable<global::Quire.Controls.Core.IdLabels> A_2) => base.aa(A_0, A_1, A_2);
 
     [global::Quire.Mirror.MirrorOf("n+a, Ptc.EquationEditor")]
     private sealed partial class a_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.Native.PtcEquationEditor.n a__;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.FormattedString b;
-        [global::Quire.Mirror.MirrorStub]
-        public global::System.Nullable<global::Quire.Controls.Core.IdLabels> c;
-        [global::Quire.Mirror.MirrorStub]
-        public int d;
-        [global::Quire.Mirror.MirrorStub]
-        internal global::Quire.EquationEditor.Tree.MathNode a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

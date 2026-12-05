@@ -154,6 +154,29 @@ internal partial class n
         }
     }
 
+    public override bool aa(FormattedString text, int index, IdLabels? labels)
+    {
+        a_ closure = new a_();
+        closure.a__ = this;
+        closure.b = text;
+        closure.c = labels;
+        closure.d = index;
+        if (ab().AreMatrixCellsInTypeover())
+        {
+            return false;
+        }
+
+        NavigatorState state = al().a(ab(), new DelegateFunction0<MathNode>(closure.a));
+        if (NavigatorState.Empty.Equals(state))
+        {
+            return false;
+        }
+
+        b(state);
+        a(state);
+        return true;
+    }
+
     public override bool bh()
     {
         if (g() == null)
@@ -577,5 +600,16 @@ internal partial class n
     {
         [MirrorVerified("Release IL")]
         public a_() { }
+
+        [MirrorName("a")]
+        public n a__;
+
+        public FormattedString b;
+
+        public IdLabels? c;
+
+        public int d;
+
+        internal MathNode a() => a__.a3().a(b, c, d);
     }
 }
