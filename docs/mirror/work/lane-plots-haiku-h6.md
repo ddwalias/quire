@@ -18,3 +18,14 @@
 
 - Quire.Controls.Plots: a `+1` ordinal offset at about 86 to 90 that clears by 155 (not investigated).
 - Quire.EfiplotImpl parks (`lane-plots-haiku-b.md` batches 8 to 10, `lane-Quire.Efi-lane.md`): not yet attempted. Each needs three measured shapes.
+
+## Batch 3: EfiplotImpl (exact members and measured parks)
+
+Measured with Release builds of `Quire.EfiplotImpl` and the Mathcad IL (`efiplot_`), comparing one member's body with names normalised. Gate: `release_il.py --project Quire.EfiplotImpl` PASS, 329 checked.
+
+- Exact: `Efi.ContourUtil.polyArea` (scaled in place, `num2 *= 0.5; return num2;`). Shape 1 (named result `area`) and shape 2 (plain `return num2 * 0.5`) both keep the Mathcad `stloc.s 4` out.
+- Exact: `Efi.Engine.CreateStatsVector` (no `labels` local; `matVal.set_1(0, new MatVal(stats.labels))`). The local form differs at entry 162.
+- Park, `Efi.Util.IsPureReal` (3 shapes): (1) `CoreExports.mcabs(ref A_, ref num.Data)`: first difference at entry 14, the `modopt(IsConst)` on the second by-ref argument, which C# does not emit; (2) `ref num_val data = ref num.Data`: first difference at entry 11 (Mathcad copies into local 1, Roslyn does not); (3) `num_val data = num.Data` copy: entry 11 as well. Cause: the modopt on the call.
+- Park, `Efi.AxisStats.Merge` (2 shapes so far): (1) plain assignments: entry 1, Mathcad `dup`, Roslyn `ldarg.0`; (2) `AxisStats merged = a` local: entry 2, `dup` vs `ldarg.0`. Cause: Mathcad keeps the receiver on the stack across the statements.
+- Park, `Efi.pltGridCell.getCell` (3 shapes): (1) plain: entry 6, `stloc.2` (Mathcad) vs `stloc.1`; (2) unused local declared first: same at entry 6 (Roslyn drops it); (3) trace point at method scope: entry 12, branch target `IL_0104` vs `IL_0101`. Cause: local slot layout and the branch shape of the trace loop.
+- Not yet measured: `Merge` third shape, `ContourUtil.MakeBLoop`, `pltContour.traceInterior`, `PlotTools.EliminateCollinearPoints`, `Plot2D.MultiRangeEnumerator`, `RangeTrace.MultiRangeEnumerator`, `QuickTrace.AddPoint`, `QuickTrace.PointEnumerator`, `VectorTrace.PointEnumerator`, `Plot2D.try_calc_mt_values`, `Plot2D.eval_range_plot`.

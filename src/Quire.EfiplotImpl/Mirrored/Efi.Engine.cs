@@ -341,8 +341,36 @@ internal partial class Engine
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: the labels path adds a stloc/ldloc temp around new MatVal(labels) (Quire 183 entries vs Mathcad 181); the string[] local alone does not remove it. Verified against Mathcad IL.")]
-    private static MatVal CreateStatsVector(AxisStats stats) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static MatVal CreateStatsVector(AxisStats stats)
+    {
+        double[] array = null;
+        if (stats is YAxisStats)
+        {
+            YAxisStats yAxisStats = (YAxisStats)stats;
+            array = new double[19]
+            {
+                0.0, yAxisStats.lowerLimit, yAxisStats.upperLimit, yAxisStats.marker1, yAxisStats.marker2, yAxisStats.min, yAxisStats.max, yAxisStats.min1, yAxisStats.max1, yAxisStats.QPmin,
+                yAxisStats.QPmax, yAxisStats.traces, yAxisStats.SQmin, yAxisStats.SQmax, yAxisStats.median, yAxisStats.dataQPmin, yAxisStats.dataQPmax, yAxisStats.nmin1, yAxisStats.nmax1
+            };
+        }
+        else
+        {
+            array = new double[11]
+            {
+                0.0, stats.lowerLimit, stats.upperLimit, stats.marker1, stats.marker2, stats.min, stats.max, stats.min1, stats.max1, stats.QPmin,
+                stats.QPmax
+            };
+        }
+        MatVal matVal = new MatVal(array);
+        if (stats.labels != null)
+        {
+            matVal.set_1(0, new MatVal(stats.labels));
+        }
+        else
+        {
+            matVal.set_1(0, 0.0);
+        }
+        return matVal;
+    }
 
 }

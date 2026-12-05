@@ -123,9 +123,28 @@ public partial class ContourUtil
 
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the scaled area in a local (stloc.s 4, ldloc, ret) before returning; a single-use local is optimized away in Release, so the return differs at #93. Verified against Mathcad IL.")]
-    public double polyArea(List<shpPoint3D> strip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public double polyArea(List<shpPoint3D> strip)
+    {
+        int count = strip.Count;
+        double[] array = new double[count + 1];
+        double[] array2 = new double[count + 1];
+        int num = 0;
+        foreach (shpPoint3D item in strip)
+        {
+            array[num] = item.X();
+            array2[num] = item.Y();
+            num++;
+        }
+        array[count] = array[0];
+        array2[count] = array2[0];
+        double num2 = 0.0;
+        for (int i = 0; i < count; i++)
+        {
+            num2 += (array[i + 1] + array[i]) * (array2[i + 1] - array2[i]);
+        }
+        num2 *= 0.5;
+        return num2;
+    }
 
     private double interpGridData(double x, double y, glMesh grid)
     {
