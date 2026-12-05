@@ -24,6 +24,35 @@ public partial class StringToComboBoxMathTransformerForConvertor
     }
 
     [global::Quire.Mirror.MirrorVerified("Release IL")]
+    internal override bool bm(string text, out (bool isNegative, string number) result)
+    {
+        string optionalBl = "(?:" + bl() + ")";
+        result = (false, null);
+        if (text.IsNullOrEmpty())
+        {
+            return false;
+        }
+
+        global::System.Text.RegularExpressions.Regex regex1 = new global::System.Text.RegularExpressions.Regex($"^{f}(?<{g}>{bl()})?{f}(?<{h}>(?:\\d+)){f}$");
+        global::System.Text.RegularExpressions.Regex regex2 = new global::System.Text.RegularExpressions.Regex($"^{f}(?<{g}>{bl()})?{f}(?<{h}>(?:{m}))(?<{n}>{e}){f}$");
+        global::System.Text.RegularExpressions.Regex regex3 = new global::System.Text.RegularExpressions.Regex($"^{f}(?<{g}>{bl()})?(?<{h}>(?:{m})){f}(?:(?<{n}>{e})|{optionalBl})?{f}$");
+        global::System.Text.RegularExpressions.Regex[] regexes = { regex1, regex2, regex3 };
+        global::System.Text.RegularExpressions.Match match = regexes[0].Match(text);
+        for (int index = 1; index < regexes.Length && !match.Success; index++)
+        {
+            match = regexes[index].Match(text);
+        }
+
+        if (match.Success)
+        {
+            string real = ExponentNotationToPrime(match.Groups[h].Value);
+            result = (match.Groups[g].Value == a_, real + match.Groups[n].Value);
+        }
+
+        return match.Success;
+    }
+
+    [global::Quire.Mirror.MirrorVerified("Release IL")]
     internal override bool bn(string text, out (bool isNegative, string real, bool isSubtraction, string imaginary) result)
     {
         result = (false, null, false, null);
