@@ -278,3 +278,17 @@ Verified (Release IL PASS, 3434 checked): `d` and `c`. Both use `string.Format` 
 does not hold: the gate pairs the container, as it did for the batch 9 matrix members. Named locals keep the Mathcad slots:
 the `TableSize` read twice stays a local, and the foreach temporaries follow the named locals. In `c`, the foreach runs
 before the value lookup, which matches the IL order.
+
+## Batch 12 (EquationModel survey; parks re-checked, no code change)
+
+- `EquationModel.OnCanTraverseForward(ref bool)` (74 bytes): Mathcad reads `CurrentModeNavigatorState` once, then
+  reuses `Current` through `dup` for both `GetNearestAncestor` and `GetMatrixCellIndex`. A C# rewrite reads the getter
+  twice, and a local for the struct would shift the slots. Parked with this reason; the earlier bool-materialization
+  reason is not the blocker.
+- `EquationModel.a(string, bool)` (56 bytes): `callvirt` on a command object. The command class is Mathcad's `e`
+  (ctor `(model, DelegateFunction0<bool>, string)`, method `a()`), which maps to Quire's `e_`, whose three-argument
+  constructor is a MirrorStub. The closure is Mathcad's `g` with fields `model`, `string` and `bool`; Quire's `g_`
+  declares no fields. Parked until the closure and the command constructor are mirrored.
+
+Still open: `DefaultDescriptorTable.f()` (90 registrations, 20 KB IL), and the `MathNodeToRlTransformer` static
+constructor, which blocks `n`, `o` and `b`.
