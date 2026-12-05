@@ -16,7 +16,7 @@
 
 ## Remaining
 
-- Quire.Controls.Plots: a `+1` ordinal offset at about 86 to 90 that clears by 155 (not investigated).
+- Quire.Controls.Plots: the constructor ordinal offset is resolved in `8327ad044` (`_attachGraphSizeChangedOnApplyTemplate` moved after `HandleContainedInCollapsedWhiteboardChanged`, as in Mathcad). Release IL exact for the checked members.
 - Quire.EfiplotImpl parks (`lane-plots-haiku-b.md` batches 8 to 10, `lane-Quire.Efi-lane.md`): not yet attempted. Each needs three measured shapes.
 
 ## Batch 3: EfiplotImpl (exact members and measured parks)
@@ -35,3 +35,14 @@ Measured with Release builds of `Quire.EfiplotImpl` and the Mathcad IL (`efiplot
 - `Efi.AxisStats.Merge` third shape: body moved to a private `MergeInto(a, b)` that the public `Merge` returns. Release IL first differs at entry 1 (Mathcad `dup`, Roslyn `ldarg.0`), the same receiver shape as the first two shapes. Park stands with three measured shapes.
 - `Efi.PlotTools.EliminateCollinearPoints` (3-argument overload, Mathcad IL occurrence 1): plain transcription of the original. The body is entry-for-entry identical until entry 24, where Mathcad stores into local 7 and Roslyn into local 4 (local slot layout of the `num4`..`num11` temporaries and `array2`). Not yet measured with two more shapes; still parked.
 - Overload note: `ilcmp.py`-style comparisons select by header occurrence. Mathcad's IL holds two `EliminateCollinearPoints` headers (occurrence 0 is the 4-argument wrapper, which is exact; occurrence 1 is the 3-argument body).
+
+## Batch 5: traceInterior (exact)
+
+- Exact: `Efi.pltContour.traceInterior`. The exit test is a named `bool outside = col <= 0 || row <= 0 || col > myLastCol || row > myLastRow;` followed by `if (outside) { return 0; }`. Mathcad materializes the last range comparison as a bool (`cgt`, `br.s`, `brfalse.s`), which this shape reproduces. The earlier `[MirrorBlocked]` park is withdrawn. Entry-by-entry EQUAL on 131 entries.
+
+## Batch 5 parks (round B, three measured shapes each)
+
+- `Efi.ContourUtil.MakeBLoop`: (1) direct `if` on the range test: entry 25 differs; (2) `bool notOnEdges = ...; if (notOnEdges)`: entry 41 differs (`IL_008c` vs `IL_0089`, branch layout). Third shape still to measure.
+- `Efi.PlotTools.EliminateCollinearPoints` (3-argument): (1) round A shape: entry 24 differs; (2) round A second shape: entry 24 differs; (3) `for (int i = 0; i < num / 2; i++)` loop form: entry 24 (`stloc.s 4` vs `stloc.s 7`). Park remains; cause: local slot layout of the temporaries.
+
+Both parked bodies were reverted to their committed stubs; only the exact `traceInterior` body is landed in this batch.

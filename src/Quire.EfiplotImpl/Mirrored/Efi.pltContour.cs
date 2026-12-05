@@ -269,7 +269,50 @@ internal partial class pltContour
 
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the last range comparison of the exit test as a bool value (cgt, br.s, brfalse.s); C# condition lowering emits a direct branch.")]
-    private int traceInterior(int col_, int row_, int levelNum, pltGridCell cell, BoolMap gridMap, bool isSecond) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private int traceInterior(int col_, int row_, int levelNum, pltGridCell cell, BoolMap gridMap, bool isSecond)
+    {
+        int col = col_;
+        int row = row_;
+        int num = 0;
+        cell.initTrace();
+        double level = normalizeZ(myLevels[levelNum]);
+        cell.newCell(col, row, level, mySurf);
+        if (cell.isDouble())
+        {
+            num = cell.mapIndex();
+        }
+        if (isSecond)
+        {
+            cell.mapIndex((num == 5) ? 7 : 11);
+        }
+        if (isSecond || (!gridMap.bitSet(col - 1, row - 1) && cell.hasContour()))
+        {
+            myNtraces++;
+            cell.startCell(col, row);
+            gridMap.setBit(col - 1, row - 1);
+            cell.getCell();
+            while (true)
+            {
+                cell.nextCell(out col, out row);
+                bool outside = col <= 0 || row <= 0 || col > myLastCol || row > myLastRow;
+                if (outside)
+                {
+                    return 0;
+                }
+                cell.newCell(col, row, level, mySurf);
+                if (cell.isStartCell(col, row))
+                {
+                    break;
+                }
+                gridMap.setBit(col - 1, row - 1);
+                if (cell.hasContour())
+                {
+                    cell.getCell();
+                }
+            }
+            List<shpPoint3D> cont = cell.trace();
+            saveContour(cont);
+        }
+        return num;
+    }
 }
