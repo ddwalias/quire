@@ -29,6 +29,12 @@ PUBLIC ??2@YAPEAX_KPEAX@Z
     ret
 ??2@YAPEAX_KPEAX@Z ENDP
 
+PUBLIC ?_Mysize@?$deque@VbtkFSPath@@V?$allocator@VbtkFSPath@@@std@@@std@@AEAAAEA_KXZ
+?_Mysize@?$deque@VbtkFSPath@@V?$allocator@VbtkFSPath@@@std@@@std@@AEAAAEA_KXZ PROC
+    lea rax, [rcx+20h]
+    ret
+?_Mysize@?$deque@VbtkFSPath@@V?$allocator@VbtkFSPath@@@std@@@std@@AEAAAEA_KXZ ENDP
+
 PUBLIC baselibmt_ao_cas_waiter
 baselibmt_ao_cas_waiter PROC
     DB 48h
