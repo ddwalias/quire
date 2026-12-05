@@ -120,6 +120,153 @@ internal partial class n
         return direction;
     }
 
+    public override bool bh()
+    {
+        if (g() == null)
+        {
+            throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+        }
+
+        MathNode matrix = ab().LeftNode.GetNearestAncestor("MATRIX");
+        if (matrix == null)
+        {
+            return false;
+        }
+
+        int columns = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns;
+        List<int> indices;
+        int row = 0;
+        if (ab().AreMatrixCellsInTypeover())
+        {
+            MathNode leftNode = ab().LeftNode;
+            MathNode rightNode = ab().RightNode;
+            matrix = MathNode.Utilities.FindCommonAncestor(leftNode, rightNode);
+            int rows = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Rows;
+            a(leftNode, rightNode, matrix, rows, columns, out int first, out int last);
+            if ((decimal)first == -1m || (decimal)last == -1m)
+            {
+                return false;
+            }
+
+            DiscreteRect rectangle = MatrixHelper.RectFromCornerIndices(first, last, columns);
+            indices = new List<int>(rectangle.Height + 1);
+            for (int index = rectangle.Top; index <= rectangle.Bottom; index++)
+            {
+                indices.Add(index);
+            }
+        }
+        else
+        {
+            MathNode cell = matrix[g().PathFromAncestor(matrix)[0]];
+            int selectedRow = MatrixHelper.RowOf(cell.IndexInParent, columns);
+            row = MatrixHelper.ColumnOf(cell.IndexInParent, columns);
+            indices = new List<int>();
+            indices.Add(selectedRow);
+        }
+
+        NavigatorState state = b(matrix, row, indices.ToArray());
+        b(state);
+        a(state);
+        return true;
+    }
+
+    public override bool bi()
+    {
+        if (g() == null)
+        {
+            throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+        }
+
+        MathNode matrix = ab().LeftNode.GetNearestAncestor("MATRIX");
+        if (matrix == null)
+        {
+            return false;
+        }
+
+        int columns = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns;
+        List<int> indices;
+        int row = 0;
+        if (ab().AreMatrixCellsInTypeover())
+        {
+            MathNode leftNode = ab().LeftNode;
+            MathNode rightNode = ab().RightNode;
+            matrix = MathNode.Utilities.FindCommonAncestor(leftNode, rightNode);
+            int rows = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Rows;
+            a(leftNode, rightNode, matrix, rows, columns, out int first, out int last);
+            if ((decimal)first == -1m || (decimal)last == -1m)
+            {
+                return false;
+            }
+
+            DiscreteRect rectangle = MatrixHelper.RectFromCornerIndices(first, last, columns);
+            indices = new List<int>(rectangle.Width + 1);
+            for (int index = rectangle.Left; index <= rectangle.Right; index++)
+            {
+                indices.Add(index);
+            }
+        }
+        else
+        {
+            MathNode cell = matrix[g().PathFromAncestor(matrix)[0]];
+            row = MatrixHelper.RowOf(cell.IndexInParent, columns);
+            int selectedColumn = MatrixHelper.ColumnOf(cell.IndexInParent, columns);
+            indices = new List<int>();
+            indices.Add(selectedColumn);
+        }
+
+        NavigatorState state = a(matrix, row, indices.ToArray());
+        b(state);
+        a(state);
+        return true;
+    }
+
+    public override bool bj()
+    {
+        if (g() == null)
+        {
+            throw new InvalidOperationException("Logic Error: Current edit mode can't locate an edited MathNode");
+        }
+
+        MathNode matrix = ab().LeftNode.GetNearestAncestor("MATRIX");
+        if (matrix == null)
+        {
+            return false;
+        }
+
+        List<int> indices;
+        if (!ab().AreMatrixCellsInTypeover())
+        {
+            return base.bj();
+        }
+
+        MathNode leftNode = ab().LeftNode;
+        MathNode rightNode = ab().RightNode;
+        matrix = MathNode.Utilities.FindCommonAncestor(leftNode, rightNode);
+        int columns = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns;
+        int rows = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Rows;
+        a(leftNode, rightNode, matrix, rows, columns, out int first, out int last);
+        if ((decimal)first == -1m || (decimal)last == -1m)
+        {
+            return false;
+        }
+
+        DiscreteRect rectangle = MatrixHelper.RectFromCornerIndices(first, last, columns);
+        indices = new List<int>(rectangle.Width * rectangle.Width);
+        for (int row = rectangle.Top; row <= rectangle.Bottom; row++)
+        {
+            for (int column = rectangle.Left; column <= rectangle.Right; column++)
+            {
+                indices.Add(MatrixHelper.IndexOf(row, column, columns));
+            }
+        }
+
+        a(matrix, indices.ToArray());
+        NavigatorState state = new NavigatorState(matrix[indices[0]]);
+        b(state);
+        a(state);
+        return true;
+    }
+
     public override EquationEditModeEnum e() => EquationEditModeEnum.Typeover;
 
     public override NavigatorState f() => ab().NavState;

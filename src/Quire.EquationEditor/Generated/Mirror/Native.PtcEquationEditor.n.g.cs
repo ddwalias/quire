@@ -18,12 +18,6 @@ internal partial class n : global::Quire.EquationEditor.Equation.EquationModel.b
     [global::Quire.Mirror.MirrorStub]
     public override bool aa(global::Quire.EquationEditor.Tree.FormattedString A_0, int A_1, global::System.Nullable<global::Quire.Controls.Core.IdLabels> A_2) => base.aa(A_0, A_1, A_2);
     [global::Quire.Mirror.MirrorStub]
-    public override bool bh() => base.bh();
-    [global::Quire.Mirror.MirrorStub]
-    public override bool bi() => base.bi();
-    [global::Quire.Mirror.MirrorStub]
-    public override bool bj() => base.bj();
-    [global::Quire.Mirror.MirrorStub]
     public override void a6() => base.a6();
 
     [global::Quire.Mirror.MirrorOf("n+a, Ptc.EquationEditor")]
