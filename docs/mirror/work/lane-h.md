@@ -1,5 +1,11 @@
 # Lane H: efistatsci_.dll → Quire.Native.EfistatsciImpl
 
+## Continuation update (2026-12-05, column allocators)
+
+- **Exact batch candidate:** `allocRealColArr` (89 bytes) now uses the original column-pointer loop and `aMatrix` field layout; its generated instructions match. The call to the CRT array allocator is classified as a pinned toolchain target at original RVA `0xaa750` in `internal-targets.json` under D23, allowing the linked closure comparison to verify the compiler-supplied allocator target. `allocImagColArr` remains excluded from this batch.
+- **Re-verified park:** `allocImagColArr` (98 bytes) was measured in direct `new[]`/for-loop form (93 bytes), raw `operator new`/ternary form (75), `new[]` with pointer caching (137), and `new[]` with the original do/while and explicit null branch (98). The last gate reached the allocator target and isolated the remaining register assignment difference at `+0x2a` (`mov r10,rax` vs. original `mov r9,rax`); the latest lifetime variant retains that mismatch. Candidate body was discarded after this check.
+- The focused gate with the exact real allocator and parked imaginary allocator is being rerun before landing; the imaginary form has at least three distinct measured shapes and stays outside the closed exact set.
+
 ## Continuation update (2026-12-05, discrete cosine closure)
 
 - **Small consumer dispatcher:** `siguniv_transform_discrete_cosine_II` (74 bytes) was measured in three source forms. The first two compiled byte exact; the conditional/cmov form measured 44 bytes. It calls the non-exact typed export, so it cannot land yet.

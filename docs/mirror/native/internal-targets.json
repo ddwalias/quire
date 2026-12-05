@@ -259,6 +259,10 @@
         "rva": "0xac3d8",
         "size": 13
       },
+      "??_U@YAPEAX_K@Z": {
+        "rva": "0xaa750",
+        "toolchain": true
+      },
       "?mutil_interrupt_step@mutils@@3NA": {
         "rva": "0xcc0c0",
         "size": 8

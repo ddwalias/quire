@@ -19,4 +19,10 @@ void mutil_realloc(Efi::ImcAllocator *allocator, void **out, unsigned __int64 ne
     *out = data;
 }
 
+EFI_EXPORT double **allocRealColArr(const Efi::aMatrix *matrix) {
+    double **columns = new double *[matrix->cols];
+    for (int col = 0; col < matrix->cols; ++col) columns[col] = matrix->real + col * matrix->rows;
+    return columns;
+}
+
 }  // namespace mutils

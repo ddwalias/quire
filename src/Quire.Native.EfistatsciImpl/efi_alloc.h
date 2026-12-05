@@ -9,4 +9,13 @@ struct ImcAllocator {
     __declspec(dllimport) void *allocate_array(unsigned __int64 bytes);
 };
 
+struct aMatrix {
+    int rows;
+    int reserved0;
+    int reserved1;
+    int cols;
+    double *real;
+    double *imag;
+};
+
 }  // namespace Efi
