@@ -17,6 +17,9 @@ EXTERN ??_V@YAXPEAX_K@Z:PROC
 EXTERN ??3@YAXPEAX@Z:PROC
 EXTERN ??3@YAXPEAX_K@Z:PROC
 EXTERN ??2@YAPEAX_K@Z:PROC
+EXTERN ?GetNHeaders@btkMPHeaders@@QEBAIXZ:PROC
+EXTERN ?IsAssociated@btkNMSRecord@@QEBA_NXZ:PROC
+EXTERN ?UsePortN@btkNMSServerProxy@@QEAAXI@Z:PROC
 
 .code
 
@@ -121,6 +124,21 @@ PUBLIC baselibmt_allocate
 baselibmt_allocate PROC
     jmp ??2@YAPEAX_K@Z
 baselibmt_allocate ENDP
+
+PUBLIC baselibmt_nms_rec_get_num_fields
+baselibmt_nms_rec_get_num_fields PROC
+    jmp ?GetNHeaders@btkMPHeaders@@QEBAIXZ
+baselibmt_nms_rec_get_num_fields ENDP
+
+PUBLIC baselibmt_nms_rec_is_associated
+baselibmt_nms_rec_is_associated PROC
+    jmp ?IsAssociated@btkNMSRecord@@QEBA_NXZ
+baselibmt_nms_rec_is_associated ENDP
+
+PUBLIC baselibmt_nms_serv_set_default_port
+baselibmt_nms_serv_set_default_port PROC
+    jmp ?UsePortN@btkNMSServerProxy@@QEAAXI@Z
+baselibmt_nms_serv_set_default_port ENDP
 
 PUBLIC baselibmt_get_current_process_id
 baselibmt_get_current_process_id PROC

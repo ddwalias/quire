@@ -1081,3 +1081,6 @@ EXPORTS
     ?__global_delete@@YAXPEAX_K@Z=baselibmt_delete_sized @6335
     ?_Allocate@_Default_allocate_traits@std@@SAPEAX_K@Z=baselibmt_allocate @6094
     ?GetCurrentId@btkProcess@@SAKXZ=baselibmt_get_current_process_id @3886
+    nmsRecGetNumFields=baselibmt_nms_rec_get_num_fields @7375
+    nmsRecIsAssociated=baselibmt_nms_rec_is_associated @7378
+    nmsServSetDefaultPort=baselibmt_nms_serv_set_default_port @7388

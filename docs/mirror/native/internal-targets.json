@@ -68,6 +68,15 @@
       },
       "baselibmt_get_current_process_id_thunk": {
         "rva": "0x3dd0"
+      },
+      "baselibmt_nms_rec_get_num_fields": {
+        "rva": "0xaf20"
+      },
+      "baselibmt_nms_rec_is_associated": {
+        "rva": "0xaf50"
+      },
+      "baselibmt_nms_serv_set_default_port": {
+        "rva": "0xb0d0"
       }
     }
   },

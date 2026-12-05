@@ -307,6 +307,8 @@ Batch 164: `FreeByCxxArrDelete` narrow/wide and global array/scalar delete forwa
 
 Batch 165: `std::_Uninitialized_copy_unchecked` and `std::uninitialized_copy` for path pointers now alias the already verified `std::_Copy_memmove` body at the same original RVA (2 exports). The original copy body is 48 bytes and calls the `memmove` import thunk; `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (896 object functions checked).
 
+Batch 166: three NMS record/service C forwarding exports now jump to their existing implemented methods (`GetNHeaders`, `IsAssociated`, and `UsePortN`) (3 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (899 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
