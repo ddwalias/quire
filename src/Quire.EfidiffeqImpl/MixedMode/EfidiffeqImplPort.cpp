@@ -1,6 +1,7 @@
 #include <vcclr.h>
 
 #pragma warning(disable: 4100)
+#pragma warning(disable: 4701)
 // C4702: EFI_THROW_NORETURN makes the original's dead return statements unreachable.
 #pragma warning(disable: 4702)
 // Fallback throw with no code after it: without __assume(0) MSVC adds GC.KeepAlive(this) at the epilogue
@@ -26,6 +27,24 @@ namespace Efi
             }
 
             return matrix;
+        }
+
+        __declspec(noinline)
+        int as_int(System::Object^ value, unsigned int param, System::String^ message)
+        {
+            int result;
+            unsigned char isInteger = false;
+            if (value != nullptr)
+            {
+                isInteger = static_cast<Quire::Mcd::DimVal^>(value)->isInt(&result);
+            }
+
+            if (!isInteger)
+            {
+                EFI_THROW_NORETURN(message, param);
+            }
+
+            return result;
         }
     }
 }
@@ -260,6 +279,64 @@ namespace Quire::Efi
     public value struct DiffEq
     {
     public:
+        [Quire::Mirror::MirrorStubAttribute]
+        __declspec(noinline)
+        static System::Object^ radau5(System::Object^ A_0, System::Object^ A_1, System::Object^ A_2,
+            System::Object^ A_3, Quire::Mpl::Run::Function^ A_4, System::Object^ opt1,
+            System::Object^ opt2, System::Object^ opt3)
+        {
+            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        static System::Object^ radau5_SB(System::Object^ A_0, System::Object^ A_1,
+            System::Object^ A_2, System::Object^ A_3, System::Object^ A_4,
+            Quire::Mpl::Run::Function^ A_5, System::Object^ A_6, System::Object^ A_7)
+        {
+            int num = ::Efi::Error::as_int(A_4, static_cast<unsigned int>(-1), "must be integer");
+            int num2 = 1;
+            if (Quire::Mcd::MatVal^ matrix = dynamic_cast<Quire::Mcd::MatVal^>(A_0))
+            {
+                num2 = matrix->Rows;
+            }
+
+            Quire::Mcd::MatVal^ matVal2 = nullptr;
+            if (num != 0)
+            {
+                int num3 = num2;
+                matVal2 = gcnew Quire::Mcd::MatVal(num3, num3);
+                int num4 = 0;
+                if (0 < num2)
+                {
+                    do
+                    {
+                        int num5 = 0;
+                        do
+                        {
+                            if (num4 == num5 && num4 < num2 - num)
+                            {
+                                matVal2->mcd_set_2(num4, num5, gcnew Quire::Mcd::NumVal(1));
+                            }
+                            else
+                            {
+                                matVal2->mcd_set_2(num4, num5, gcnew Quire::Mcd::NumVal());
+                            }
+
+                            num5++;
+                        }
+                        while (num5 < num2);
+
+                        num4++;
+                    }
+                    while (num4 < num2);
+                }
+            }
+
+            array<System::Object^>^ arguments = gcnew array<System::Object^>(2);
+            arguments[0] = matVal2;
+            arguments[1] = A_6;
+            return radau5(A_0, A_1, A_2, A_7, A_5, matVal2, A_6, nullptr);
+        }
+
         static Quire::Mcd::MatVal^ numol_help2(int column, System::String^ kind, System::Object^ value)
         {
             Quire::Mcd::MatVal^ matrix = ::Efi::Error::as_matrix(value, 9, "invalid bc_func matrix");
