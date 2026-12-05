@@ -175,8 +175,6 @@ public partial class MathNode : global::Quire.EquationEditor.Tree.IMathNodeDescr
         [global::Quire.Mirror.MirrorName("f")]
         private global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode> f_;
 
-        [global::Quire.Mirror.MirrorStub]
-        global::Quire.EquationEditor.Tree.MathNode global::System.Collections.Generic.IEnumerator<global::Quire.EquationEditor.Tree.MathNode>.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.MathNode+i, Ptc.EquationEditor")]

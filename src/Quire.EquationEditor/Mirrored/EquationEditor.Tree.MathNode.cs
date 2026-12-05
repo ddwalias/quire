@@ -2628,6 +2628,9 @@ public partial class MathNode
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => h();
 
         [System.Diagnostics.DebuggerHidden]
+        [MirrorVerified("Release IL")]
+        MathNode System.Collections.Generic.IEnumerator<MathNode>.Current => b_;
+
         object System.Collections.IEnumerator.Current => b_;
     }
 

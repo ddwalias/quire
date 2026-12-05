@@ -463,6 +463,12 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - Parked as `[MirrorStub][MirrorBlocked]` in Mathcad order in `Native/PtcEquationEditor/at.cs`; generated stub removed from the `.g.cs`. The `IEnumerable.GetEnumerator` parked in batch 28 is unchanged.
 - Release IL gate: PASS, 3502 exact, 0 failures.
 
+## Batch 30 (MathNode iterator h_): typed Current verified
+
+- `IEnumerator<MathNode>.Current => b_` (7 bytes) added in the hand-written `h_` partial in `Mirrored/EquationEditor.Tree.MathNode.cs`; generated stub removed from the `.g.cs`. The rest of `h_` (constructor, Dispose, Reset, both Current getters, both GetEnumerator forms) was already verified; `MoveNext` remains parked as before (`get_Children` call shape).
+- Release IL gate: PASS, 3503 exact, 0 failures.
+- Batch 29 landing was stopped by the uncommitted edit (lane_merge needs a clean tree after validation); this commit carries both batches.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:
