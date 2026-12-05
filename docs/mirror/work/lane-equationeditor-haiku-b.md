@@ -356,3 +356,18 @@ lines, mostly `Panceaux` data fields and `Tree` read-only fields). They have no 
   `m::a6`, `m::aw`, `m+a_::.cctor`, present on the base and not touched here.
 
 Maintainer regeneration item (unchanged): bare generated field stubs remain in the Generated files.
+
+## Batch 17 (LimitSideNodeInfo static constructor and closure): parked
+
+- `LimitSideNodeInfo` `.cctor` fills `b` and `c` with `Each(b, a.a_.a)`, where `a` is a nested closure class whose
+  method is also named `a`. Three measured shapes, all parked:
+  1. Singleton `a_` without `[MirrorName("a")]`: the gate reports the field `a_` against Mathcad field `a`, plus the
+     method `a__` against `a`.
+  2. `[MirrorName("a")]` on `a_`: the field pairs. The remaining first difference is `ldftn ...a::a__` against Mathcad
+     `ldftn ...a::a`, and the gate reports "no Mathcad counterpart: ...a has no member named a__". The gate maps
+     `MirrorName` for fields only, not methods.
+  3. Method named `a` inside nested class `a`: CS0542 (member names cannot be the same as their enclosing type).
+- Consequence: `LimitSideNodeInfo.b` and `c` have no initializer anywhere (no static constructor in the hand-written or
+  generated files), so they are null at runtime. `IsSExpressionOf` and `IsValidInitializerString` throw until a
+  maintainer decides how the closure class is named. Renaming the nested class changes the MirrorGen stub for `a`,
+  which is outside this lane's files.
