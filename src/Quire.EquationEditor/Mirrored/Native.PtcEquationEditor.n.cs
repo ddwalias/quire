@@ -34,6 +34,64 @@ internal partial class n
         base.a_.HookupMatrixFormatChanged(matrix);
     }
 
+    public override bool u(string text)
+    {
+        if (ab().AreMatrixCellsInTypeover())
+        {
+            if (base.a_.CurrentOperatorMayBeReplaced)
+            {
+                base.a_.PrevStepForMultiKeyOpFailed = true;
+            }
+            return false;
+        }
+
+        if (!base.a_.IsReplacingPreviouseOperator && base.a_.CurrentOperatorMayBeReplaced)
+        {
+            base.a_.ReplaceDirectionForMultiKeyOp = ar(NavigatorState.Empty);
+        }
+
+        NavigatorState state = al().a(ab(), text);
+        if (NavigatorState.Empty.Equals(state))
+        {
+            if (base.a_.CurrentOperatorMayBeReplaced)
+            {
+                base.a_.PrevStepForMultiKeyOpFailed = true;
+            }
+            return false;
+        }
+
+        b(state);
+        a(state);
+        base.a(state);
+        if (text == "MATRIX" || (text == "OVERLOADED_BRACKET" && state.Current.Parent.DescriptorName == "MATRIX"))
+        {
+            base.a_.HookupMatrixFormatChanged(state.Current.Parent);
+        }
+        return true;
+    }
+
+    public override bool v(DelegateFunction0<MathNode> factory)
+    {
+        if (ab().AreMatrixCellsInTypeover())
+        {
+            return false;
+        }
+
+        NavigatorState state = al().a(ab(), factory);
+        if (NavigatorState.Empty.Equals(state))
+        {
+            return false;
+        }
+
+        b(state);
+        a(state);
+        if (factory().DescriptorName == "MATRIX")
+        {
+            base.a_.HookupMatrixFormatChanged(state.Current.Parent);
+        }
+        return true;
+    }
+
     public override EquationEditModeEnum e() => EquationEditModeEnum.Typeover;
 
     public override NavigatorState f() => ab().NavState;
