@@ -29,6 +29,8 @@ template int std::_Narrow_char_traits<char, int>::eof() noexcept;
 template char std::_Narrow_char_traits<char, int>::to_char_type(int) noexcept;
 template int std::_Narrow_char_traits<char, int>::to_int_type(char) noexcept;
 template void std::_Narrow_char_traits<char, int>::assign(char&, const char&) noexcept;
+template bool std::_Narrow_char_traits<char, int>::eq(char, char) noexcept;
+template bool std::_Narrow_char_traits<char, int>::eq_int_type(int, int) noexcept;
 template char* std::pointer_traits<char*>::pointer_to(char&) noexcept;
 template std::allocator<char> std::_Default_allocator_traits<std::allocator<char>>::select_on_container_copy_construction(const std::allocator<char>&);
 
@@ -2414,6 +2416,7 @@ int btkEvent::GetKind() {
 
 bool btkStdoutStream::OnClose() { return true; }
 bool btkEvent::OnEventSignaled() { return true; }
+bool WouldBlock(btkIORC value) { return static_cast<int>(value) == 1; }
 void elogStream::Disable() { *reinterpret_cast<unsigned char*>(this) = 0; }
 void elogStream::Enable(void (*callbackFunction)(char const*)) {
     enabled = 1;
