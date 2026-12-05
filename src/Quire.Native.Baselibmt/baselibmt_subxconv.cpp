@@ -298,6 +298,7 @@ public:
     bool HasHost() const;
     bool HasTail() const;
     bool HasVolume() const;
+    bool IsAbsolute() const;
     bool IsEmpty() const;
     bool IsDenormalized() const;
 private:
@@ -2820,6 +2821,7 @@ char const* DirList_Name(DIRLIST const& entry) { return entry.name; }
 bool btkFSPath::HasHost() const { return static_cast<short>(hostFlags) >= 0; }
 bool btkFSPath::HasTail() const { return (static_cast<unsigned int>(tail) >> 31) == 0; }
 bool btkFSPath::HasVolume() const { return static_cast<short>(volumeFlags) >= 0; }
+bool btkFSPath::IsAbsolute() const { return static_cast<short>(absoluteFlags) >= 0; }
 bool btkFSPath::IsEmpty() const { return size <= 0; }
 bool btkFSPath::IsDenormalized() const { return ((denormalized >> 2) & 1) != 0; }
 bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }

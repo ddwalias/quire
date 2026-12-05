@@ -319,6 +319,8 @@ Batch 170: `elogStream::Disable` clears the byte at object offset 0 (1 export). 
 
 Batch 171: `elogStream::Enable` sets the state byte and stores its callback at offset `0x8` (1 export); the gate also rechecked `Disable`. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (909 object functions checked).
 
+Batch 172: `btkFSPath::IsAbsolute` applies the signed flag test to `absoluteFlags` (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (910 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
@@ -336,7 +338,7 @@ Batch 171: `elogStream::Enable` sets the state byte and stores its callback at o
 - The five scalar `iosize` specializations remain parked: `sizeof(T)` candidates compile to 6-byte bodies, while the originals are 408–425 bytes and require the serializer's type-specific logic.
 - The four `btkMapBase` indexed value accessors and four indexed key accessors remain parked: explicit template members compile to 15-byte and 10-byte bodies, respectively, against 19-byte and 11-byte originals.
 - The narrow and wide URI nibble encode/decode helpers remain parked: encode candidates select the alternate base immediate at the wrong offset, and decode candidates differ in their final branch instruction.
-- `btkFSEntry::IsAbsolute` and `btkFSPath::IsAbsolute` remain parked: both direct flag tests emit 12-byte candidates against 11-byte originals.
+- `btkFSEntry::IsAbsolute` remains parked: the direct flag test emitted a 12-byte candidate against its 11-byte original.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
 - `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
