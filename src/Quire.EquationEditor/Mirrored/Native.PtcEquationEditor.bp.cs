@@ -23,6 +23,8 @@ internal partial class bp
         a_ = state;
     }
 
+
+
     private NavigatorState a(MathNode node, Direction direction)
     {
         MathNode adjacent = node.AdjacentSubexpression(direction);
@@ -56,6 +58,45 @@ internal partial class bp
         if (result.Current == node || result.Current.IsDescendentOf(node))
         {
             return a(node.Parent, direction);
+        }
+
+        return result;
+    }
+
+    private NavigatorState b(MathNode node, Direction direction)
+    {
+        if (node is RootMathNode || node == null)
+        {
+            return NavigatorState.Empty;
+        }
+
+        // Preserve Mathcad's branch order for its overloaded navigation helpers.
+        NavigatorState result;
+        if (node.IsInContainerSlot
+            || node.Parent.IsContainerSlot(direction == Direction.Left ? 0 : node.Parent.ChildCount - 1))
+        {
+            result = a(direction, node);
+        }
+        else
+        {
+            result = a(node, direction);
+        }
+        if (result.Equals(NavigatorState.Empty))
+        {
+            return result;
+        }
+
+        if (!result.Current.AllowCaretOn(result.EnterSide))
+        {
+            MathNode adjacent = result.Current.AdjacentSubexpression(direction);
+            if (adjacent != null)
+            {
+                result = bq.c(direction, adjacent).f();
+            }
+            else
+            {
+                result = NavigatorState.Empty;
+            }
         }
 
         return result;

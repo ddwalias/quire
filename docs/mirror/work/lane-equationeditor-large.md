@@ -30,4 +30,8 @@
 - Batch 22: implemented `m.a6()` to copy the current scope as S-expression, including its cached evaluatable-node predicate. Release IL PASS, 3,452 checked, 0 failures; `.mirror-cache/release-il-ecdd5b045d33/release-il.json`.
 - Batch 23: implemented `m.aw()` to replace the current scope with a grouping and preserve unlabeled identifier descendants. Release IL PASS, 3,453 checked, 0 failures; `.mirror-cache/release-il-5d5582bd3692/release-il.json`.
 - Batch 24: implemented `m.u(string)` and `m.v(DelegateFunction0<MathNode>)` for scope-aware operator insertion. Release IL PASS, 3,455 checked, 0 failures; `.mirror-cache/release-il-dd64e441a44e/release-il.json`.
-- Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.
+- Batch 25: implemented `j`'s region constructor, connected facade lookup, and transform entry point. Release IL gate PASS; landed as `4bbfe8b2f` after refreshed-base validation.
+- Batch 26: implemented `bp` constructors and direction/node navigation helpers. Release IL gate PASS; landed as `f3f5d1686` after refreshed-base validation.
+- Re-verified park `m.a4(FindReplaceQuery)` after three Release shape measurements: direct condition (270 vs 272 entries, branch differs at #42), condition passed as a `DevAssert` argument (extra call mismatch at #65, 276 vs 272), and ternary (272 entries on both sides, branch displacement differs at #42).
+- Batch 27 in progress: implemented `bp.b(MathNode, Direction)` and `bh` constructor/overrides; current Release IL comparison shows these members exact. Pending lane gate.
+- Remaining: assigned `bp.a(Direction)` still differs; `a2`, `g`, `bg`, `bl`, `bo`, `bj`, and `bq` members still need implementation/reference review. Continue with the smallest remaining assigned types, then use the Haiku handoff list at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
