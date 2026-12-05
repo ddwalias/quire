@@ -3,6 +3,7 @@ using Quire.Mirror;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Parsing;
 using Quire.EquationEditor.Tree.Navigation;
+using System.Runtime.CompilerServices;
 
 namespace Quire.Native.PtcEquationEditor;
 
@@ -13,6 +14,17 @@ internal partial class a2
         a__ = descriptorFactory ?? a5.a_;
         b__ = b();
         c__ = a();
+    }
+
+    [SkipLocalsInit]
+    private static void p(b_ state)
+    {
+        if (state.b__.Descriptor == state.g
+            && ((state.b__.NodeInfo == null && state.h == null)
+                || (state.b__.NodeInfo != null && state.b__.NodeInfo.IsEquivalentTo(state.h))))
+        {
+            state.j = true;
+        }
     }
 
     private static bool a(IMathNodeDescriptor first, IMathNodeDescriptor second)
