@@ -11,8 +11,6 @@ namespace Quire.Native.PtcEquationEditor;
 [global::Quire.Mirror.MirrorOf("bj, Ptc.EquationEditor")]
 internal partial class bj : global::Quire.Native.PtcEquationEditor.bf
 {
-    [global::Quire.Mirror.MirrorStub]
-    protected override global::Quire.EquationEditor.Tree.Navigation.NavigatorState bq() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("bj+a, Ptc.EquationEditor")]
     private sealed partial class a_

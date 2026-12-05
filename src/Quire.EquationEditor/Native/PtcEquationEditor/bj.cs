@@ -2,6 +2,7 @@
 using Quire.EquationEditor.Tree.Parsing;
 using Quire.EquationEditor.Tree;
 using System.Collections.Generic;
+using Quire.EquationEditor.Tree.Navigation;
 using Quire.EquationEditor.Tree.Parsing;
 using Quire.Mirror;
 using Quire.Mirror;
@@ -66,5 +67,94 @@ internal partial class bj
         }
 
         return null;
+    }
+
+    protected override NavigatorState bq()
+    {
+        if (c == null)
+        {
+            return NavigatorState.Empty;
+        }
+
+        new RootMathNode(c);
+        Direction direction = a__;
+        MathNode containerRoot = b.ContainerRoot;
+        MathNode originalContainer = containerRoot.Clone();
+        MathNode parent = containerRoot.Parent;
+        int indexInParent = containerRoot.IndexInParent;
+        LinkedList<MathNodeAnalysisHandle> handles = h().b(containerRoot);
+        LinkedListNode<MathNodeAnalysisHandle> insertionNode = h().c(handles, b);
+        LinkedList<MathNodeAnalysisHandle> insertedHandles = h().b(c);
+        LinkedListNode<MathNodeAnalysisHandle> first = insertedHandles.First;
+        LinkedListNode<MathNodeAnalysisHandle> last = insertedHandles.Last;
+        if (direction == Direction.Right)
+        {
+            for (int count = insertedHandles.Count; count > 0; count--)
+            {
+                LinkedListNode<MathNodeAnalysisHandle> handle = insertedHandles.Last;
+                insertedHandles.RemoveLast();
+                handles.AddAfter(insertionNode, handle);
+            }
+        }
+        else if (direction == Direction.Left)
+        {
+            for (int count = insertedHandles.Count; count > 0; count--)
+            {
+                LinkedListNode<MathNodeAnalysisHandle> handle = insertedHandles.First;
+                insertedHandles.RemoveFirst();
+                handles.AddBefore(insertionNode, handle);
+            }
+        }
+        else
+        {
+            throw new ArgumentException("Invalid insertion side");
+        }
+
+        aq options = new aq
+        {
+            d = false,
+        };
+        MathNode insertedRoot = e().a(handles, options, b_);
+        if (insertedRoot == null)
+        {
+            return NavigatorState.Empty;
+        }
+
+        if (options.b.HasValue)
+        {
+            direction = options.b.Value;
+        }
+
+        parent[indexInParent] = insertedRoot;
+        if (!d().b(ref parent, b_, c))
+        {
+            return NavigatorState.Empty;
+        }
+
+        MathNode firstInserted = first.Value.Node;
+        if (firstInserted.RootNode != parent.RootNode)
+        {
+            firstInserted = a(parent[indexInParent], originalContainer, false);
+        }
+
+        MathNode lastInserted = last.Value.Node;
+        if (lastInserted.RootNode != parent.RootNode)
+        {
+            lastInserted = a(parent[indexInParent], originalContainer, true);
+        }
+
+        Quire.Native.PtcEquationEditor.bq navigator = Quire.Native.PtcEquationEditor.bq.c(Direction.Left, firstInserted);
+        MathNode current = navigator.f().Current;
+        while (current != null && current != lastInserted && !current.IsPlaceholder)
+        {
+            current = navigator.b(Direction.Right).Current;
+        }
+
+        if (current != null && current.IsPlaceholder)
+        {
+            return new NavigatorState(current);
+        }
+
+        return Quire.Native.PtcEquationEditor.bq.c(Direction.Right, lastInserted).f();
     }
 }
