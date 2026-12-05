@@ -37,9 +37,19 @@ public abstract partial class ComboBoxRow
 
     public IEnumerable<ICellData> AllCells => _cells;
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad stores the Skip result in a local (stloc.0; ldloc.0; ret) after the DevAssert guard. Roslyn Release drops that pair when the local is only returned; every shape that keeps the local adds IL (named local returned after an unrelated call, null check or ternary adds branches or calls, a for loop builds a list) or still drops it (nested block, return x = ...)")]
-    protected IEnumerable<ICellData> AllButFirstCell => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected IEnumerable<ICellData> AllButFirstCell
+    {
+        get
+        {
+            if (!DebugTools.DevAssert(CellCount > 0, null).Passed)
+            {
+                return Enumerable.Empty<ICellData>();
+            }
+
+            // The var pattern preserves Mathcad's interface-typed store/load pair before return.
+            return ((IEnumerable<ICellData>)_cells.Skip(1)) is var result ? result : null;
+        }
+    }
 
     public int CellCount => _cells.Count;
 

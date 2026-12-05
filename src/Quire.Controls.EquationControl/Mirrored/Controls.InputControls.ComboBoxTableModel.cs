@@ -97,9 +97,16 @@ public partial class ComboBoxTableModel
 
     public IEnumerable<INameValuesRow> NameValuesRows => _nameValuesRows;
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: Mathcad stores the Select result in an IEnumerable<IReadonlyCellData> local and returns it (stloc.1; ldloc.1; ret); Roslyn Release drops a store-then-return pair, the same as ComboBoxRow.AllButFirstCell. The other differences are the extra local and the DisplayClass slot. Return the expression directly is the only Roslyn form")]
-    public IEnumerable<IReadonlyCellData> GetColumnCells(int columnIndex) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public IEnumerable<IReadonlyCellData> GetColumnCells(int columnIndex)
+    {
+        if (!DebugTools.DevAssert(0 <= columnIndex && columnIndex < Columns, null).Failed)
+        {
+            // The var pattern preserves Mathcad's interface-typed store/load pair before return.
+            return ((IEnumerable<IReadonlyCellData>)AllRows.Select((ComboBoxRow row) => row.GetCellAt(columnIndex))) is var result ? result : null;
+        }
+
+        return Enumerable.Empty<IReadonlyCellData>();
+    }
 
     IReadonlyCellData IComboBoxTableModel.GetCellAt(int rowIdx, int colIdx)
     {

@@ -377,9 +377,15 @@ internal partial class VisualMatrixNode
 
     public override IVisualMathNode RightFence => _rightBracket;
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: Mathcad keeps the UIElement[] copy target in its own local (ldloc.0; stloc.1; ldloc.1; CopyTo), a store followed by a reload. Roslyn Release removes an assign-then-read pair of a local, and the dup form that keeps it adds a dup the original does not have")]
-    public override VisualMathNode[] NodeChildren => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public override VisualMathNode[] NodeChildren
+    {
+        get
+        {
+            VisualMathNode[] array = new VisualMathNode[_matrixGrid.Children.Count];
+            _matrixGrid.Children.CopyTo(array, 0);
+            return array;
+        }
+    }
 
     public override Size DesiredSizeWithoutFences
     {
