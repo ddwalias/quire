@@ -188,6 +188,57 @@ internal partial class m
         return true;
     }
 
+    public override bool u(string text)
+    {
+        if (!base.a_.IsReplacingPreviouseOperator && base.a_.CurrentOperatorMayBeReplaced)
+        {
+            base.a_.ReplaceDirectionForMultiKeyOp = ar(aa().a());
+        }
+
+        DirectionalPair<MathNode, MathNode> pair = a();
+        NavigatorState state = al().a(pair.Left, pair.Right, ax(), text);
+        if (state.Current == null)
+        {
+            if (base.a_.CurrentOperatorMayBeReplaced)
+            {
+                base.a_.PrevStepForMultiKeyOpFailed = true;
+            }
+            return false;
+        }
+
+        b(state);
+        c(state);
+        a1();
+        av().t();
+        a(state);
+        if (text == "MATRIX" || (text == "OVERLOADED_BRACKET" && state.Current.Parent.DescriptorName == "MATRIX"))
+        {
+            base.a_.HookupMatrixFormatChanged(state.Current.Parent);
+        }
+        return true;
+    }
+
+    public override bool v(DelegateFunction0<MathNode> factory)
+    {
+        DirectionalPair<MathNode, MathNode> pair = a();
+        MathNode node = factory();
+        NavigatorState state = al().a(pair.Left, pair.Right, ax(), node);
+        if (state.Current == null)
+        {
+            return false;
+        }
+
+        b(state);
+        c(state);
+        a1();
+        av().t();
+        if (node.DescriptorName == "MATRIX")
+        {
+            base.a_.HookupMatrixFormatChanged(state.Current.Parent);
+        }
+        return true;
+    }
+
     public override void ad()
     {
         if (aa().m())
