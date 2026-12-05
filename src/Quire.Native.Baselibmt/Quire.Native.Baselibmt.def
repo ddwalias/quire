@@ -1118,3 +1118,4 @@ EXPORTS
     thrThread_GetUserTerminate @7490
     thrThread_GetUserUnhandled @7491
     ??7btkStreamBase@@QEAA_NXZ @2004
+    ?CheckIORC@btkStreamBase@@IEAAXW4btkIORC@@@Z @3171

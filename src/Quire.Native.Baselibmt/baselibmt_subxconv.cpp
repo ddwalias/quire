@@ -424,6 +424,7 @@ public:
 
 class btkStreamBase {
 public:
+    virtual ~btkStreamBase();
     virtual bool SetBufSize(unsigned __int64);
     btkIOSerializer* GetSerializer();
     unsigned __int64 SizeOf(signed char);
@@ -443,6 +444,7 @@ protected:
     virtual void OnUseSerializer(btkIOSerializer*);
     virtual void SetState(int);
     void ClearState(int);
+    void CheckIORC(btkIORC);
 private:
     char reserved[8];
     btkIOSerializer* serializer;
@@ -2634,6 +2636,19 @@ void btkStreamBase::OnUseSerializer(btkIOSerializer*) {}
 void btkStreamBase::SetFail() { status |= 2; }
 void btkStreamBase::SetState(int value) { status |= value; }
 void btkStreamBase::ClearState(int value) { status &= ~value; }
+void btkStreamBase::CheckIORC(btkIORC value) {
+    switch (static_cast<int>(value)) {
+    case 2:
+        SetState(1);
+        break;
+    case 3:
+        SetState(4);
+        break;
+    case 4:
+        SetState(2);
+        break;
+    }
+}
 void btkErrorInfo::Log() const {}
 void btkErrorInfo::LogTo(btkLogger*) const {}
 void btkMemFSys::OnCreateEntry(btkMFSEntry*) {}
