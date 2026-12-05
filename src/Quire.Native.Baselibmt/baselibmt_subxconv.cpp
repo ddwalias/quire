@@ -290,6 +290,9 @@ protected:
 
 class btkFSPath {
 public:
+    bool HasHost() const;
+    bool HasTail() const;
+    bool HasVolume() const;
     bool IsEmpty() const;
     bool IsDenormalized() const;
 private:
@@ -2785,6 +2788,9 @@ bool btkIPAddressFactory::GetNextSockAddress(sockaddr_in6&) { return false; }
 bool ParseASCTimeDate(char const*, btkTime&) { return false; }
 bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, wchar_t const*) { return false; }
 bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, char const*) { return false; }
+bool btkFSPath::HasHost() const { return static_cast<short>(hostFlags) >= 0; }
+bool btkFSPath::HasTail() const { return (static_cast<unsigned int>(tail) >> 31) == 0; }
+bool btkFSPath::HasVolume() const { return static_cast<short>(volumeFlags) >= 0; }
 bool btkFSPath::IsEmpty() const { return size <= 0; }
 bool btkFSPath::IsDenormalized() const { return ((denormalized >> 2) & 1) != 0; }
 bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }

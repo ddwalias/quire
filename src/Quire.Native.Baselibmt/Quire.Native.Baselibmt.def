@@ -1084,3 +1084,6 @@ EXPORTS
     nmsRecGetNumFields=baselibmt_nms_rec_get_num_fields @7375
     nmsRecIsAssociated=baselibmt_nms_rec_is_associated @7378
     nmsServSetDefaultPort=baselibmt_nms_serv_set_default_port @7388
+    ?HasHost@btkFSPath@@QEBA_NXZ @4330
+    ?HasTail@btkFSPath@@QEBA_NXZ @4334
+    ?HasVolume@btkFSPath@@QEBA_NXZ @4336
