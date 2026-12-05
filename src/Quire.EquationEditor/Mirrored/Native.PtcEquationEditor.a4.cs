@@ -1,6 +1,7 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
+using Quire.Core;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Parsing;
 using Quire.Mirror;
@@ -188,4 +189,40 @@ internal partial class a4
 
         return handles.First.Next.Value.Node;
     }
+
+    private void h(ref LinkedListNode<MathNodeAnalysisHandle> current)
+    {
+        LinkedListNode<MathNodeAnalysisHandle> node = current;
+        LinkedListNode<MathNodeAnalysisHandle> previous = node.Previous;
+        node.List.Remove(previous);
+        current = node;
+        current.Value = new MathNodeAnalysisHandle(current.Value.Node, Fixity.None, Associativity.None);
+        node.Value.Node[0] = previous.Value.Node;
+    }
+
+    private void d(ref LinkedListNode<MathNodeAnalysisHandle> current)
+    {
+        LinkedListNode<MathNodeAnalysisHandle> previous = current.Previous;
+        LinkedListNode<MathNodeAnalysisHandle> next = previous.Next;
+        previous.List.Remove(next);
+        current = previous;
+        current.Value = new MathNodeAnalysisHandle(current.Value.Node, Fixity.None, Associativity.None);
+        int index = previous.Value.Node.ChildCount - 1;
+        previous.Value.Node[index] = next.Value.Node;
+    }
+
+    private void b(ref LinkedListNode<MathNodeAnalysisHandle> current)
+    {
+        LinkedListNode<MathNodeAnalysisHandle> previous = current.Previous;
+        LinkedListNode<MathNodeAnalysisHandle> beforePrevious = previous.Previous;
+        LinkedListNode<MathNodeAnalysisHandle> next = previous.Next;
+        previous.List.Remove(beforePrevious);
+        previous.List.Remove(next);
+        current = previous;
+        current.Value = new MathNodeAnalysisHandle(current.Value.Node, Fixity.None, Associativity.None);
+        previous.Value.Node[0] = beforePrevious.Value.Node;
+        int index = previous.Value.Node.ChildCount - 1;
+        previous.Value.Node[index] = next.Value.Node;
+    }
+
 }

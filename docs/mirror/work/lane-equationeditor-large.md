@@ -17,4 +17,5 @@
 - Batch 9: implemented both `a4` tree-replacement overloads. Release IL PASS, 3,416 checked, 0 failures; `.mirror-cache/release-il-31d6d794e3d3/release-il.json`.
 - Batch 10: implemented `a4.a(LinkedList<MathNodeAnalysisHandle>, aq, ay)` to attach analysis results and root the selected node. Release IL PASS, 3,417 checked, 0 failures; `.mirror-cache/release-il-73973ed5174f/release-il.json`.
 - Batch 11: implemented the precedence/associativity reduction loop in `a4.a(LinkedList<MathNodeAnalysisHandle>)`. Release IL PASS, 3,423 checked, 0 failures; `.mirror-cache/release-il-ea6ac0bae7d6/release-il.json`.
+- Batch 12: implemented `a4`'s linked-list reductions for suffix, prefix, and infix cases (`b`, `d`, `h`). Release IL PASS, 3,427 checked, 0 failures; `.mirror-cache/release-il-9c927fe4af5d/release-il.json`.
 - Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.
