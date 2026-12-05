@@ -1524,6 +1524,8 @@ private:
 class thrCThread {
 public:
     virtual operator thrCThread*();
+protected:
+    virtual void OnExecute();
 };
 
 class thrLocalObject {
@@ -2556,6 +2558,10 @@ int btkBaseArray<T, Capacity, Allocator, Policy, Dtor>::Count() const {
 template class btkBaseArray<TreeNodeT*, 3, btkSysAllocatorBase, 0, ArrDtorNone<TreeNodeT*>>;
 
 thrCThread::operator thrCThread*() { return this; }
+void thrCThread::OnExecute() {
+    using Callback = void (__fastcall*)(thrCThread*);
+    (*reinterpret_cast<Callback const*>(reinterpret_cast<const char*>(this) + 0x78))(this);
+}
 thrLocalObject::operator thrLocalObject*() { return this; }
 thrMutex::operator thrMutex*() { return this; }
 void thrMutex::RegisterUnlock() { registered = 0; }

@@ -644,6 +644,7 @@ EXPORTS
     ??BbtkWZString@@QEBAPEB_WXZ @2193
     ??BbtkZString@@QEBAPEBDXZ @2194
     ??BthrCThread@@UEAAPEAV0@XZ @2201
+    ?OnExecute@thrCThread@@MEAAXXZ @4817
     ??BthrLocalObject@@UEAAPEAV0@XZ @2202
     ??BthrMutex@@UEAAPEAV0@XZ @2203
     ??BthrSemaphore@@UEAAPEAV0@XZ @2204
