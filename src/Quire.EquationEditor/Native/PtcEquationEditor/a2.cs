@@ -247,6 +247,45 @@ internal partial class a2
         state.i = new NavigatorState(nodeHandle.Value.Node);
     }
 
+    private void i(b_ state)
+    {
+        if (!state.b())
+        {
+            return;
+        }
+
+        int childIndex = 0;
+        if (state.b__.Fixity == Fixity.Prefix && state.g.IsInfix)
+        {
+            state.j = true;
+            childIndex = 1;
+        }
+        else if (state.b__.Fixity == Fixity.Suffix && state.g.IsInfix)
+        {
+            state.j = true;
+        }
+        else
+        {
+            return;
+        }
+
+        MathNode replacement = state.c().a(state.g.DescriptorName, global::System.Array.Empty<MathNode>());
+        replacement[childIndex] = state.b__[0];
+        MathNode.Utilities.ReplaceNode(state.b__, replacement);
+        int parentPrecedence = replacement.Parent.Precedence;
+        if (!replacement.IsInContainerSlot && parentPrecedence > replacement.Precedence)
+        {
+            MathNode parent = state.c().a();
+            MathNode.Utilities.InsertAsParent(replacement, parent, 0);
+        }
+        else
+        {
+            a__.d().a(replacement.ContainerRoot, state.f);
+        }
+
+        state.i = new NavigatorState(replacement);
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
