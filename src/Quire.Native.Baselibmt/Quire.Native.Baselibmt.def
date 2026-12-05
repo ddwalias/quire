@@ -1109,3 +1109,6 @@ EXPORTS
     ?ClearState@btkStreamBase@@IEAAXH@Z @3243
     ?OnExecute@thrThread@@MEAAXXZ @4818
     ?OnUnhandled@thrThread@@MEAAXPEAD@Z @4898
+    ?SetOnExecute@thrThread@@QEAAP6AXPEAV1@@ZP6AX0@Z@Z @5589
+    ?SetOnTerminate@thrThread@@QEAAP6AXPEAV1@@ZP6AX0@Z@Z @5590
+    ?SetOnUnhandled@thrThread@@QEAAP6AXPEAV1@PEAD@ZP6AX01@Z@Z @5591

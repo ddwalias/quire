@@ -901,8 +901,11 @@ public:
     void* GetData();
     void SetData(void* value);
     thrThreadCallback GetOnExecute();
+    thrThreadCallback SetOnExecute(thrThreadCallback callback);
     thrThreadCallback GetOnTerminate();
+    thrThreadCallback SetOnTerminate(thrThreadCallback callback);
     thrThreadUnhandledCallback GetOnUnhandled();
+    thrThreadUnhandledCallback SetOnUnhandled(thrThreadUnhandledCallback callback);
 protected:
     virtual void OnExecute();
     virtual void OnUnhandled(char* message);
@@ -2684,8 +2687,23 @@ void thrThread::SetData(void* value) { data = value; }
 void thrThread::OnExecute() { onExecute(this); }
 void thrThread::OnUnhandled(char* message) { onUnhandled(this, message); }
 thrThreadCallback thrThread::GetOnExecute() { return onExecute; }
+thrThreadCallback thrThread::SetOnExecute(thrThreadCallback callback) {
+    thrThreadCallback previous = onExecute;
+    onExecute = callback;
+    return previous;
+}
 thrThreadCallback thrThread::GetOnTerminate() { return onTerminate; }
+thrThreadCallback thrThread::SetOnTerminate(thrThreadCallback callback) {
+    thrThreadCallback previous = onTerminate;
+    onTerminate = callback;
+    return previous;
+}
 thrThreadUnhandledCallback thrThread::GetOnUnhandled() { return onUnhandled; }
+thrThreadUnhandledCallback thrThread::SetOnUnhandled(thrThreadUnhandledCallback callback) {
+    thrThreadUnhandledCallback previous = onUnhandled;
+    onUnhandled = callback;
+    return previous;
+}
 btkIOSerializer* btkStreamBase::GetSerializer() { return serializer; }
 bool btkStreamBase::IsBad() { return ((status >> 2) & 1) != 0; }
 bool btkStreamBase::IsGood() { return status == 0; }
