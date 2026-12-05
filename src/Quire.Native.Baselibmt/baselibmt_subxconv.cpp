@@ -974,6 +974,8 @@ class btkCBuf {
 public:
     char* GetData() const;
     int GetSize() const;
+    static void MemCpy(char* destination, char const* source, int size);
+    static void MemMove(char* destination, char const* source, int size);
 private:
     char* data;
 };
@@ -997,6 +999,8 @@ class btkWBuf {
 public:
     wchar_t* GetData() const;
     int GetSize() const;
+    static void MemCpy(wchar_t* destination, wchar_t const* source, int size);
+    static void MemMove(wchar_t* destination, wchar_t const* source, int size);
 private:
     wchar_t* data;
 };
@@ -2640,6 +2644,8 @@ bool btkDNSHeader::IsQuery() const { return ((*reinterpret_cast<unsigned int con
 void btkDNSHeader::SetQuery() { *reinterpret_cast<unsigned int*>(this) &= 0xff7fffff; }
 char* btkCBuf::GetData() const { return data; }
 int btkCBuf::GetSize() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8) - 1; }
+void btkCBuf::MemCpy(char* destination, char const* source, int size) { std::memcpy(destination, source, static_cast<__int64>(size)); }
+void btkCBuf::MemMove(char* destination, char const* source, int size) { std::memmove(destination, source, static_cast<__int64>(size)); }
 void* btkUBuf::GetData() const { return data; }
 bool btkUBuf::IsNull() const { return data == nullptr; }
 bool btkUBuf::IsAttached(const btkUBuf& other) const { return data == other.data; }
@@ -2650,6 +2656,8 @@ int& btkUBuf::bufferSize() const { return *reinterpret_cast<int*>(reinterpret_ca
 int& btkUBuf::numRefs() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 0x18); }
 wchar_t* btkWBuf::GetData() const { return data; }
 int btkWBuf::GetSize() const { return static_cast<int>((static_cast<unsigned __int64>(static_cast<__int64>(*reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8))) >> 1) - 1); }
+void btkWBuf::MemCpy(wchar_t* destination, wchar_t const* source, int size) { std::memcpy(destination, source, static_cast<__int64>(size) * sizeof(wchar_t)); }
+void btkWBuf::MemMove(wchar_t* destination, wchar_t const* source, int size) { std::memmove(destination, source, static_cast<__int64>(size) * sizeof(wchar_t)); }
 int btkStreamBufferSize::GetBufferSize() { return size; }
 bool btkStreamBufferSize::SetBufferSize(int value) { size = value; return true; }
 int btkWStrFunc::MBSConv::GetSize() { return size; }

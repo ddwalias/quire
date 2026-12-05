@@ -313,6 +313,8 @@ Batch 167: `btkFSPath::HasHost`, `HasTail`, and `HasVolume` use the original fla
 
 Batch 168: `DirList_Name` returns the inline `DIRLIST::name` field at offset `0x2c` (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (903 object functions checked).
 
+Batch 169: `btkCBuf` and `btkWBuf` narrow/wide `MemCpy` and `MemMove` forwarding helpers preserve the original length conversion and CRT targets (4 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (907 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.

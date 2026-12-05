@@ -1088,3 +1088,7 @@ EXPORTS
     ?HasTail@btkFSPath@@QEBA_NXZ @4334
     ?HasVolume@btkFSPath@@QEBA_NXZ @4336
     ?DirList_Name@@YAPEBDAEBUDIRLIST@@@Z @3542
+    ?MemCpy@btkCBuf@@SAXPEADPEBDH@Z @4706
+    ?MemCpy@btkWBuf@@SAXPEA_WPEB_WH@Z @4707
+    ?MemMove@btkCBuf@@SAXPEADPEBDH@Z @4708
+    ?MemMove@btkWBuf@@SAXPEA_WPEB_WH@Z @4709
