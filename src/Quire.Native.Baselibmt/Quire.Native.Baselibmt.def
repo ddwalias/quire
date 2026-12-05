@@ -1095,3 +1095,5 @@ EXPORTS
     ?Disable@elogStream@@QEAAXXZ @3546
     ?Enable@elogStream@@QEAAXP6AXPEBD@Z@Z @3548
     ?IsAbsolute@btkFSPath@@QEBA_NXZ @4438
+    ?SetData@thrThread@@QEAAXPEAX@Z @5488
+    thrThread_SetData=?SetData@thrThread@@QEAAXPEAX@Z @7497

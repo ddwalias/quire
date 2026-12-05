@@ -896,6 +896,7 @@ class thrThread {
 public:
     static unsigned long GetCurrentThreadId();
     void* GetData();
+    void SetData(void* value);
     thrThreadCallback GetOnExecute();
     thrThreadCallback GetOnTerminate();
     thrThreadUnhandledCallback GetOnUnhandled();
@@ -2636,6 +2637,7 @@ char const* btkLogger::GetFullId() const { return fullId; }
 char const* btkLogger::GetFullParentId() const { return fullParentId; }
 char const* btkLogger::GetId() const { return reinterpret_cast<char const*>(reinterpret_cast<unsigned __int64>(fullId) + idOffset); }
 void* thrThread::GetData() { return data; }
+void thrThread::SetData(void* value) { data = value; }
 thrThreadCallback thrThread::GetOnExecute() { return onExecute; }
 thrThreadCallback thrThread::GetOnTerminate() { return onTerminate; }
 thrThreadUnhandledCallback thrThread::GetOnUnhandled() { return onUnhandled; }

@@ -321,6 +321,8 @@ Batch 171: `elogStream::Enable` sets the state byte and stores its callback at o
 
 Batch 172: `btkFSPath::IsAbsolute` applies the signed flag test to `absoluteFlags` (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (910 object functions checked).
 
+Batch 173: `thrThread::SetData` stores the pointer at offset `0x30`, and `thrThread_SetData` exports the same implementation (2 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (911 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
