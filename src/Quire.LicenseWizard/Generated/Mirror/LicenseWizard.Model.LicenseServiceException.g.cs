@@ -11,6 +11,4 @@ namespace Quire.LicenseWizard.Model;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Model.LicenseServiceException, LicenseWizard")]
 public partial class LicenseServiceException : global::System.Exception
 {
-    [global::Quire.Mirror.MirrorStub]
-    public LicenseServiceException(string errorMessage) { }
 }

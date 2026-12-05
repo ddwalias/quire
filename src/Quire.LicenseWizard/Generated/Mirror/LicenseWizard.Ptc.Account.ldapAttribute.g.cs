@@ -11,14 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.ldapAttribute, LicenseWizard")]
 public partial class ldapAttribute
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string attrNameField;
-    [global::Quire.Mirror.MirrorStub]
-    private string[] valuesField;
-    [global::Quire.Mirror.MirrorStub]
-    public string attrName { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string[] values { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ldapAttribute() { }
 }

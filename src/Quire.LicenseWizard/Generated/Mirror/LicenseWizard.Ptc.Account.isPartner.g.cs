@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.isPartner, LicenseWizard")]
 public partial class isPartner
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest;
-    [global::Quire.Mirror.MirrorStub]
-    public isPartner() { }
-    [global::Quire.Mirror.MirrorStub]
-    public isPartner(global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest) { }
 }

@@ -11,8 +11,4 @@ namespace Quire.LicenseWizard.Model;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Model.PerfectureLocality, LicenseWizard")]
 internal partial class PerfectureLocality : global::Quire.LicenseWizard.Model.Locality
 {
-    [global::Quire.Mirror.MirrorStub]
-    public override string ToString() => base.ToString();
-    [global::Quire.Mirror.MirrorStub]
-    public PerfectureLocality() { }
 }
