@@ -353,6 +353,8 @@ Batch 188: `btkFSEntry::IsAbsolute` applies the signed test to the flag word at 
 
 Batch 189: `btkFSPath::IsRoot` checks its signed absolute flag and compares `rootFlags` with `size` (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (938 object functions checked).
 
+Batch 190: `btkFSEntry::IsSymbolicLink` and both `btkFSPath::ParseOpaque` overloads were rechecked directly against the native exports; each Release body is exactly 3 bytes with no relocations or unverified targets. The two `btkOneIPAddressFactory` sockaddr copy members remain parked by name: `SetIPAddress(sockaddr_in6)` has a 28-byte original (20-byte memcpy and 26-byte explicit-copy candidates), and `GetNextSockAddress` has a 39-byte original (31-byte memcpy and 37-byte explicit-copy candidates). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (938 object functions checked).
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
 
 ## Parked and remaining
