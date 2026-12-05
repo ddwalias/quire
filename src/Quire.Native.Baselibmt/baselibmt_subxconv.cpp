@@ -555,6 +555,7 @@ public:
     class Event {
     public:
         btkEvent* GetEvent();
+        void SetEvent(btkEvent* value);
     protected:
         virtual bool OnSignaled();
         virtual bool OnTimeout();
@@ -2553,6 +2554,7 @@ bool TreeNodeT::IsRoot() const { return *reinterpret_cast<void* const*>(this) ==
 std::basic_streambuf<char>* btkIStream::GetIStreamBuf() { return streambuf; }
 char const* btkMBStrFunc::IstreamConv::GetResult() { return result; }
 btkEvent* btkEventProcessor::Event::GetEvent() { return event; }
+void btkEventProcessor::Event::SetEvent(btkEvent* value) { event = value; }
 unsigned __int64 btkMappedRegion::Length() const { return length; }
 void* btkMappedRegion::Base() const { return base; }
 
