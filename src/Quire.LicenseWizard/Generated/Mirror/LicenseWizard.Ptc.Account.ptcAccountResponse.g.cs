@@ -11,18 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.ptcAccountResponse, LicenseWizard")]
 public partial class ptcAccountResponse
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.LicenseWizard.Ptc.Account.ptcLdapPerson[] accountListField;
-    [global::Quire.Mirror.MirrorStub]
-    private int returnCodeField;
-    [global::Quire.Mirror.MirrorStub]
-    private string returnMsgField;
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcLdapPerson[] accountList { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public int returnCode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string returnMsg { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ptcAccountResponse() { }
 }

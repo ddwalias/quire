@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.isEmailVerifiedResponse, LicenseWizard")]
 public partial class isEmailVerifiedResponse
 {
-    [global::Quire.Mirror.MirrorStub]
-    public bool @return;
-    [global::Quire.Mirror.MirrorStub]
-    public isEmailVerifiedResponse() { }
-    [global::Quire.Mirror.MirrorStub]
-    public isEmailVerifiedResponse(bool @return) { }
 }

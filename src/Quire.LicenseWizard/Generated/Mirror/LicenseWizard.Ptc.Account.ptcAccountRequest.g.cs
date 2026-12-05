@@ -11,42 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.ptcAccountRequest, LicenseWizard")]
 public partial class ptcAccountRequest
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string accountUidField;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequestEntry[] attributeValuesField;
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequestEntry1[] optionsField;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestMd5Field;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestTimestampField;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestorDnField;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestorIdField;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestorPwField;
-    [global::Quire.Mirror.MirrorStub]
-    private string searchFilterField;
-    [global::Quire.Mirror.MirrorStub]
-    public string accountUid { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequestEntry[] attributeValues { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequestEntry1[] options { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestMd5 { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestTimestamp { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestorDn { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestorId { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestorPw { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string searchFilter { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ptcAccountRequest() { }
 }

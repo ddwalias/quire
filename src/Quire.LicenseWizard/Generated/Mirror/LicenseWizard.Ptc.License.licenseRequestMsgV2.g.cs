@@ -11,34 +11,4 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.licenseRequestMsgV2, LicenseWizard")]
 public partial class licenseRequestMsgV2 : global::Quire.LicenseWizard.Ptc.License.licenseRequestMsg
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string currententitlementtypeField;
-    [global::Quire.Mirror.MirrorStub]
-    private string currententitlementvalueField;
-    [global::Quire.Mirror.MirrorStub]
-    private string licensetypeField;
-    [global::Quire.Mirror.MirrorStub]
-    private string priorproductcodeField;
-    [global::Quire.Mirror.MirrorStub]
-    private string productfamilyField;
-    [global::Quire.Mirror.MirrorStub]
-    private string upgradeflagField;
-    [global::Quire.Mirror.MirrorStub]
-    private string upgradeneededField;
-    [global::Quire.Mirror.MirrorStub]
-    public string currententitlementtype { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string currententitlementvalue { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string licensetype { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string priorproductcode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string productfamily { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string upgradeflag { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string upgradeneeded { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public licenseRequestMsgV2() { }
 }

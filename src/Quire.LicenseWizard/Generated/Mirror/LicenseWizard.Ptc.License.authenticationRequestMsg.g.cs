@@ -11,34 +11,4 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.authenticationRequestMsg, LicenseWizard")]
 public partial class authenticationRequestMsg
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string requestoridField;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestsrcField;
-    [global::Quire.Mirror.MirrorStub]
-    private string versionField;
-    [global::Quire.Mirror.MirrorStub]
-    private string localeField;
-    [global::Quire.Mirror.MirrorStub]
-    private string usernameField;
-    [global::Quire.Mirror.MirrorStub]
-    private string sonField;
-    [global::Quire.Mirror.MirrorStub]
-    private string custnumField;
-    [global::Quire.Mirror.MirrorStub]
-    public string requestorid { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestsrc { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string version { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string locale { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string username { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string son { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string custnum { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public authenticationRequestMsg() { }
 }

@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.isEmailVerified, LicenseWizard")]
 public partial class isEmailVerified
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest;
-    [global::Quire.Mirror.MirrorStub]
-    public isEmailVerified() { }
-    [global::Quire.Mirror.MirrorStub]
-    public isEmailVerified(global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest) { }
 }

@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.setAsUnverifiedSupportResponse, LicenseWizard")]
 public partial class setAsUnverifiedSupportResponse
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountResponse @return;
-    [global::Quire.Mirror.MirrorStub]
-    public setAsUnverifiedSupportResponse() { }
-    [global::Quire.Mirror.MirrorStub]
-    public setAsUnverifiedSupportResponse(global::Quire.LicenseWizard.Ptc.Account.ptcAccountResponse @return) { }
 }

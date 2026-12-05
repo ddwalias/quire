@@ -11,26 +11,4 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.transactionCompleteRequestMsg, LicenseWizard")]
 public partial class transactionCompleteRequestMsg
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string requestoridField;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestsrcField;
-    [global::Quire.Mirror.MirrorStub]
-    private string versionField;
-    [global::Quire.Mirror.MirrorStub]
-    private string localeField;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestidField;
-    [global::Quire.Mirror.MirrorStub]
-    public string requestorid { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestsrc { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string version { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string locale { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestid { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public transactionCompleteRequestMsg() { }
 }

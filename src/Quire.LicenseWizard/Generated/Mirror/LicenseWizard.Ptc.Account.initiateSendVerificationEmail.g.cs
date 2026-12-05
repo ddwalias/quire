@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.initiateSendVerificationEmail, LicenseWizard")]
 public partial class initiateSendVerificationEmail
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest;
-    [global::Quire.Mirror.MirrorStub]
-    public initiateSendVerificationEmail() { }
-    [global::Quire.Mirror.MirrorStub]
-    public initiateSendVerificationEmail(global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest) { }
 }

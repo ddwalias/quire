@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.verifyAuthTokenResponse, LicenseWizard")]
 public partial class verifyAuthTokenResponse
 {
-    [global::Quire.Mirror.MirrorStub]
-    public bool @return;
-    [global::Quire.Mirror.MirrorStub]
-    public verifyAuthTokenResponse() { }
-    [global::Quire.Mirror.MirrorStub]
-    public verifyAuthTokenResponse(bool @return) { }
 }

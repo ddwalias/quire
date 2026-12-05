@@ -11,12 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.isPassword, LicenseWizard")]
 public partial class isPassword
 {
-    [global::Quire.Mirror.MirrorStub]
-    public string uid;
-    [global::Quire.Mirror.MirrorStub]
-    public string pw;
-    [global::Quire.Mirror.MirrorStub]
-    public isPassword() { }
-    [global::Quire.Mirror.MirrorStub]
-    public isPassword(string uid, string pw) { }
 }

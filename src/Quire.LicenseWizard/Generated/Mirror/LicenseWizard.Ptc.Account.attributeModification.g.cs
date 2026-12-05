@@ -11,18 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.attributeModification, LicenseWizard")]
 public partial class attributeModification
 {
-    [global::Quire.Mirror.MirrorStub]
-    private int actionField;
-    [global::Quire.Mirror.MirrorStub]
-    private string attributeNameField;
-    [global::Quire.Mirror.MirrorStub]
-    private string[] valuesField;
-    [global::Quire.Mirror.MirrorStub]
-    public int action { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string attributeName { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string[] values { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public attributeModification() { }
 }

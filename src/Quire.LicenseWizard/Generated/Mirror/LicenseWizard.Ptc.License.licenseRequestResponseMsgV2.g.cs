@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.licenseRequestResponseMsgV2, LicenseWizard")]
 public partial class licenseRequestResponseMsgV2 : global::Quire.LicenseWizard.Ptc.License.licenseRequestResponseMsg
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string parametersField;
-    [global::Quire.Mirror.MirrorStub]
-    public string parameters { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public licenseRequestResponseMsgV2() { }
 }

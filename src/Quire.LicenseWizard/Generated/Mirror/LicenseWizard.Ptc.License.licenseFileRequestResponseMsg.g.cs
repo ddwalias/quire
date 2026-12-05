@@ -11,38 +11,4 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.licenseFileRequestResponseMsg, LicenseWizard")]
 public partial class licenseFileRequestResponseMsg
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string statusField;
-    [global::Quire.Mirror.MirrorStub]
-    private string msgcodeField;
-    [global::Quire.Mirror.MirrorStub]
-    private string msgtextField;
-    [global::Quire.Mirror.MirrorStub]
-    private string urlField;
-    [global::Quire.Mirror.MirrorStub]
-    private string licensefileField;
-    [global::Quire.Mirror.MirrorStub]
-    private string pollintervalField;
-    [global::Quire.Mirror.MirrorStub]
-    private string requestidField;
-    [global::Quire.Mirror.MirrorStub]
-    private string casenumberField;
-    [global::Quire.Mirror.MirrorStub]
-    public string status { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string msgcode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string msgtext { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string url { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string licensefile { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string pollinterval { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string requestid { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string casenumber { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public licenseFileRequestResponseMsg() { }
 }

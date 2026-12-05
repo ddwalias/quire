@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.transactionCompleteRequestMsgV2, LicenseWizard")]
 public partial class transactionCompleteRequestMsgV2 : global::Quire.LicenseWizard.Ptc.License.transactionCompleteRequestMsg
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string authidField;
-    [global::Quire.Mirror.MirrorStub]
-    public string authid { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public transactionCompleteRequestMsgV2() { }
 }

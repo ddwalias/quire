@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.TransactionComplete, LicenseWizard")]
 public partial class TransactionComplete
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.License.transactionCompleteRequestMsgV2 TransactionCompleteRequestMsg;
-    [global::Quire.Mirror.MirrorStub]
-    public TransactionComplete() { }
-    [global::Quire.Mirror.MirrorStub]
-    public TransactionComplete(global::Quire.LicenseWizard.Ptc.License.transactionCompleteRequestMsgV2 TransactionCompleteRequestMsg) { }
 }

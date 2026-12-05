@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.getAccountDataResponse, LicenseWizard")]
 public partial class getAccountDataResponse
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountResponse @return;
-    [global::Quire.Mirror.MirrorStub]
-    public getAccountDataResponse() { }
-    [global::Quire.Mirror.MirrorStub]
-    public getAccountDataResponse(global::Quire.LicenseWizard.Ptc.Account.ptcAccountResponse @return) { }
 }

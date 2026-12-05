@@ -11,14 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.ptcAuthToken, LicenseWizard")]
 public partial class ptcAuthToken
 {
-    [global::Quire.Mirror.MirrorStub]
-    private string authTokenField;
-    [global::Quire.Mirror.MirrorStub]
-    private bool authenticatedField;
-    [global::Quire.Mirror.MirrorStub]
-    public string authToken { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public bool authenticated { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public ptcAuthToken() { }
 }

@@ -11,12 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.getAuthToken, LicenseWizard")]
 public partial class getAuthToken
 {
-    [global::Quire.Mirror.MirrorStub]
-    public string uid;
-    [global::Quire.Mirror.MirrorStub]
-    public string pw;
-    [global::Quire.Mirror.MirrorStub]
-    public getAuthToken() { }
-    [global::Quire.Mirror.MirrorStub]
-    public getAuthToken(string uid, string pw) { }
 }

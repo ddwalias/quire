@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.createAccount, LicenseWizard")]
 public partial class createAccount
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest;
-    [global::Quire.Mirror.MirrorStub]
-    public createAccount() { }
-    [global::Quire.Mirror.MirrorStub]
-    public createAccount(global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest) { }
 }

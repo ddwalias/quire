@@ -11,10 +11,4 @@ namespace Quire.LicenseWizard.Ptc.Account;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.Account.sendPasswordResetEmail, LicenseWizard")]
 public partial class sendPasswordResetEmail
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest;
-    [global::Quire.Mirror.MirrorStub]
-    public sendPasswordResetEmail() { }
-    [global::Quire.Mirror.MirrorStub]
-    public sendPasswordResetEmail(global::Quire.LicenseWizard.Ptc.Account.ptcAccountRequest accountRequest) { }
 }
