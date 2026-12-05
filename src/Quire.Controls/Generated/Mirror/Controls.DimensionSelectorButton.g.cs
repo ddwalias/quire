@@ -11,8 +11,4 @@ namespace Quire.Controls;
 [global::Quire.Mirror.MirrorOf("Ptc.Controls.DimensionSelectorButton, Ptc.Controls")]
 public partial class DimensionSelectorButton : global::Quire.DevComponents.WpfRibbon.ButtonDropDown, global::Quire.Controls.IDimensionSelectorView
 {
-    [global::Quire.Mirror.MirrorStub]
-    public DimensionSelectorButton() { }
-    [global::Quire.Mirror.MirrorStub]
-    object global::Quire.Controls.IDimensionSelectorView.CommandParameter { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }

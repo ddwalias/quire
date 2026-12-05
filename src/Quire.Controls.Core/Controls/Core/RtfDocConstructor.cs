@@ -46,10 +46,18 @@ public partial class RtfDocConstructor
         ImprovedColorMatchingDictionary.Add(Color.FromArgb(255, 246, 136, 31).ToArgb(), Color.FromArgb(255, 128, 128, 128));
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Mathcad calls the private instance PopulateRtfTree with callvirt (non-virtual, but the receiver is a fresh constructor result); Roslyn emits call for a non-virtual private method, so the body otherwise matches and the one call differs (measured: gate calls differ at #18; a local receiver also emits call)")]
     public static RtfTree PrepareRtf(IEnumerable<IRtfItemBase> rtfItems, Size pageSize, Size pageBodySize, bool isSavingWholeDocument)
-        => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    {
+        RtfTree rtfTree = InitTree();
+        if (rtfItems.IsNullOrEmpty())
+        {
+            DebugTools.DevAssert(isSavingWholeDocument, null);
+            return rtfTree;
+        }
+
+        RtfDocConstructor constructor = new RtfDocConstructor(rtfItems, pageSize, pageBodySize, isSavingWholeDocument);
+        return constructor.PopulateRtfTree(rtfTree);
+    }
 
     private static RtfTree InitTree()
     {

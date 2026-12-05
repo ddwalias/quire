@@ -1256,7 +1256,7 @@ public partial class EngineeringDocument
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Measured: Mathcad stores the SaveFile result in local 2 and reloads it (stloc.2; ldloc.2) and ends with br.s to one shared ret. Shape 1 (declared inline out var) and shape 2 (extensionOut declared first, matching local 0) both have Roslyn keep the result on the stack (dup, no local) and emit a ret where Mathcad branches to the shared ret")]
+    [global::Quire.Mirror.MirrorBlocked("Measured: Mathcad stores the SaveFile result in local 2 and reloads it (stloc.2; ldloc.2) and ends with br.s to one shared ret. Shape 1 (declared inline out var) and shape 2 (extensionOut declared first, matching local 0) both have Roslyn keep the result on the stack (dup, no local) and emit a ret where Mathcad branches to the shared ret; shape 3 (early return on ex != null, single return null) changes the local slots (ex in slot 1, extensionOut in slot 2) and the branch sense")]
     public Exception SaveFileAndUpdateCWDState(string fileName, IDocumentSaveOptions options, out bool wasRenamed) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public Exception SaveFile(string fileName, IDocumentSaveOptions options, out string extensionOut)
