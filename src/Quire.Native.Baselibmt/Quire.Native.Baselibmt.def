@@ -1087,3 +1087,4 @@ EXPORTS
     ?HasHost@btkFSPath@@QEBA_NXZ @4330
     ?HasTail@btkFSPath@@QEBA_NXZ @4334
     ?HasVolume@btkFSPath@@QEBA_NXZ @4336
+    ?DirList_Name@@YAPEBDAEBUDIRLIST@@@Z @3542

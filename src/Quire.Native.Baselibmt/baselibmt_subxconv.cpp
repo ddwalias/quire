@@ -281,6 +281,11 @@ btkTimeval::btkTimeval(const btkTimeval& other) {
 
 struct sockaddr_in6;
 
+struct DIRLIST {
+    char reserved[0x2c];
+    char name[1];
+};
+
 class btkIPAddressFactory {
 protected:
     virtual bool GetNextHostName(btkString&);
@@ -2788,6 +2793,7 @@ bool btkIPAddressFactory::GetNextSockAddress(sockaddr_in6&) { return false; }
 bool ParseASCTimeDate(char const*, btkTime&) { return false; }
 bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, wchar_t const*) { return false; }
 bool btkFSPath::ParseOpaque(void*, wchar_t*, wchar_t const*, char const*) { return false; }
+char const* DirList_Name(DIRLIST const& entry) { return entry.name; }
 bool btkFSPath::HasHost() const { return static_cast<short>(hostFlags) >= 0; }
 bool btkFSPath::HasTail() const { return (static_cast<unsigned int>(tail) >> 31) == 0; }
 bool btkFSPath::HasVolume() const { return static_cast<short>(volumeFlags) >= 0; }
