@@ -2945,6 +2945,8 @@ extern "C" int nmsRecArrCount(void* records) {
     return *reinterpret_cast<int*>(static_cast<char*>(records) + 20);
 }
 
+extern "C" int Cmp_integers(int const* left, int const* right) { return *left - *right; }
+
 __int64 btkIOStreamBuf::showmanyc() { return 0; }
 __int64 btkIStreamBuf::showmanyc() { return 0; }
 __int64 btkOStreamBuf::showmanyc() { return 0; }

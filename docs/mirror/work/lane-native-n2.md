@@ -365,6 +365,8 @@ Batch 194: `EnvDataT<char>::VarsToData` returns the header at `variables - 0x10`
 
 Batch 195: `std::deque<btkFSPath>::_Mysize` returns the size reference at object offset `0x20` (1 export, ordinal 6261); a direct MASM definition matches the original five-byte LEA/RET body after the private STL specialization did not emit the symbol. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (943 object functions checked).
 
+Batch 196: `Cmp_integers` returns `*left - *right` (1 export, ordinal 6978), matching the original five-byte integer load/subtract/return body. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (944 object functions checked).
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
 
 ## Parked and remaining
