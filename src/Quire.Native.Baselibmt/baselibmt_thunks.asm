@@ -18,6 +18,7 @@ EXTERN ??3@YAXPEAX@Z:PROC
 EXTERN ??3@YAXPEAX_K@Z:PROC
 EXTERN ??2@YAPEAX_K@Z:PROC
 EXTERN ?GetNHeaders@btkMPHeaders@@QEBAIXZ:PROC
+EXTERN ?GetFieldName@btkNMSRecord@@QEBAPEBDI@Z:PROC
 EXTERN ?IsAssociated@btkNMSRecord@@QEBA_NXZ:PROC
 EXTERN ?UsePortN@btkNMSServerProxy@@QEAAXI@Z:PROC
 
@@ -146,6 +147,11 @@ PUBLIC baselibmt_nms_rec_is_associated
 baselibmt_nms_rec_is_associated PROC
     jmp ?IsAssociated@btkNMSRecord@@QEBA_NXZ
 baselibmt_nms_rec_is_associated ENDP
+
+PUBLIC nmsRecGetFieldName
+nmsRecGetFieldName PROC
+    jmp ?GetFieldName@btkNMSRecord@@QEBAPEBDI@Z
+nmsRecGetFieldName ENDP
 
 PUBLIC baselibmt_nms_serv_set_default_port
 baselibmt_nms_serv_set_default_port PROC

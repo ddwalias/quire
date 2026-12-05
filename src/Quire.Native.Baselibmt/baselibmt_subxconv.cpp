@@ -1312,15 +1312,23 @@ private:
     unsigned int count;
 };
 
+struct btkNMSRecordField {
+    char const* name;
+    char const* value;
+};
+
 class btkNMSRecord {
 public:
     unsigned int GetNumFields() const;
+    char const* GetFieldName(unsigned int index) const;
     bool IsInternal() const;
     bool IsAssociated() const;
 private:
-    char reserved[20];
+    char reserved[8];
+    btkNMSRecordField* fields;
+    char reserved1[4];
     unsigned int count;
-    char reserved1[32];
+    char reserved2[32];
     unsigned int internal;
 };
 
@@ -2527,6 +2535,7 @@ btkTimeval btkNetBaseServer::GetTimeSlice() const { return timeSlice; }
 
 unsigned int btkMPHeaders::GetNHeaders() const { return count; }
 unsigned int btkNMSRecord::GetNumFields() const { return count; }
+char const* btkNMSRecord::GetFieldName(unsigned int index) const { return fields[index].name; }
 int btkSocket::GetPortN() const { return port; }
 errstatus btkSocket::GetError() const { return error; }
 bool btkSocket::IsOpen() { return socket != static_cast<unsigned __int64>(-1); }

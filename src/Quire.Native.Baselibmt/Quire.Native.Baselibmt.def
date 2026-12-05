@@ -1123,6 +1123,8 @@ EXPORTS
     ?VarsToData@?$EnvDataT@D@@SAPEAU1@PEAPEAD@Z @5999
     ?_Mysize@?$deque@VbtkFSPath@@V?$allocator@VbtkFSPath@@@std@@@std@@AEAAAEA_KXZ @6261
     Cmp_integers @6978
+    ?GetFieldName@btkNMSRecord@@QEBAPEBDI@Z @3964
+    nmsRecGetFieldName @7372
     ?IsAbsolute@btkFSEntry@@QEBA_NXZ @4437
     ?IsRoot@btkFSPath@@QEBA_NXZ @4581
     ?StdOut@btkPipedProcess@@QEAAAEAVbtkIPipeStream@@XZ @5734

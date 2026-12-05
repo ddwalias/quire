@@ -367,6 +367,8 @@ Batch 195: `std::deque<btkFSPath>::_Mysize` returns the size reference at object
 
 Batch 196: `Cmp_integers` returns `*left - *right` (1 export, ordinal 6978), matching the original five-byte integer load/subtract/return body. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (944 object functions checked).
 
+Batch 197: `btkNMSRecord::GetFieldName` reads the name pointer from its 16-byte field record (ordinal 3964), and `nmsRecGetFieldName` tail-jumps to it (ordinals 7372; 2 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (946 object functions checked).
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
 
 ## Parked and remaining
