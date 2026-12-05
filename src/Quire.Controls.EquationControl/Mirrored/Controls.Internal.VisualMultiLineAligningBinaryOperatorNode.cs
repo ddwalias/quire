@@ -231,9 +231,12 @@ internal partial class VisualMultiLineAligningBinaryOperatorNode
         return DesiredSize;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked three shapes: the ternary and statement forms reverse the VisualSymbolNode/Rect local order; a type-pattern switch allocates Rect in slot 0, VisualSymbolNode in slot 1, then another Rect in slot 2, while Mathcad uses VisualSymbolNode slot 0 and Rect slot 1. The switch form also copies the branch Rect through an extra local.")]
-    protected virtual Rect GetSymbolRectangle() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected virtual Rect GetSymbolRectangle()
+    {
+        VisualSymbolNode visualSymbolNode = OperatorElement as VisualSymbolNode;
+        Rect rect = visualSymbolNode != null ? visualSymbolNode.SymbolBounds : new Rect(new Point(0.0, 0.0), new Size(OperatorElement.ActualWidth, OperatorElement.ActualHeight));
+        return _operator.TransformToAncestor(this).TransformBounds(rect);
+    }
 
     private Rect ComputeOperatorRectangle()
     {

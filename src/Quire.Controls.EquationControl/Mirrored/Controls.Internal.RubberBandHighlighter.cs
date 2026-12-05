@@ -126,7 +126,7 @@ public partial class RubberBandHighlighter
     }
 
     [MirrorStub]
-    [MirrorBlocked("re-checked five shapes: type/property patterns put the nested locals in the wrong slots; conditional access adds dup/null scaffolding; explicit as locals plus nested guards put the interface and math-node locals in reversed slots; upfront six-slot declarations with early returns shorten the count guards and duplicate false returns; nested guards restore Mathcad's slots and long common false branches, but Roslyn branches on IsInputsAreaShown to the second path while Mathcad branches false to the true return (and falls through to the second path).")]
+    [MirrorBlocked("re-checked seven shapes: patterns and conditional access reorder the six typed locals; explicit locals and early returns shorten Mathcad's long guard branches; stored-bool and nested-guard forms reverse the IsInputsAreaShown branch; the latest six-slot form restores Mathcad's local order and branch polarity but duplicates the second-parent path (23 extra instructions) and widens the first type-test branch. Mathcad has one shared second-parent path, with false branching to the true return and true falling through that path.")]
     private bool IsParentVisibilitySensitive => throw MirrorStub.NotImplemented();
 
     private VisualMathNode ResizableParentNode
