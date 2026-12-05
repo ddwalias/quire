@@ -41,9 +41,6 @@ public partial class EquationList
     private global::Quire.Controls.Plots.IEquationListViewModel _viewModel;
     private readonly global::System.Windows.RoutedEventHandler _focusChangeEventHandler;
     public static readonly global::System.Windows.DependencyProperty ItemMarginProperty;
-    private static readonly global::System.Windows.Size InfiniteSize;
-    internal global::Quire.Controls.Plots.EquationListContents EquationListGrid;
-    private bool _contentLoaded;
     public IEquationListViewModel ViewModel
     {
         get
@@ -87,6 +84,7 @@ public partial class EquationList
     }
     public event global::System.Action<int, int> RequestAddEquation;
     public event global::System.Action<global::Quire.Controls.Plots.Presenter.IPlotEquation, int, int, global::Quire.Direction> EquationRemoved;
+    public event global::System.Action<global::Quire.Controls.Plots.Presenter.IPlotEquation> ActiveEquationChanged;
     public EquationList()
     {
         _focusChangeEventHandler = (object sender, RoutedEventArgs routedEventArgs) =>
@@ -523,6 +521,8 @@ public partial class EquationList
         return desiredSize.Width;
     }
 
+    // Declared between these members, as in the original: a field's position sets the closure ordinal of GetEquationListItem.
+    private static readonly global::System.Windows.Size InfiniteSize;
     private static void ForceMeasure(FrameworkElement element)
     {
         element.Measure(InfiniteSize);
@@ -566,9 +566,7 @@ public partial class EquationList
 
     public IPlotEquation this[int itemIndex] => ((EquationListItem)EquationListGrid.Children[itemIndex]).Equation;
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL is identical to the original except the closure display class ordinal (DisplayClass95 vs 96): the member count between ArrangeEquationsHorizontally and this method is one short, and moving the EquationListItemsEnumerable property changes it by two; cause not identified")]
-    private EquationListItem GetEquationListItem(IPlotEquation plotEquation) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private EquationListItem GetEquationListItem(IPlotEquation plotEquation) => EquationListItemsEnumerable.First(item => item.Equation == plotEquation);
 
     private IEnumerable<EquationListItem> EquationListItemsEnumerable => EquationListGrid.Children.Cast<EquationListItem>();
 
@@ -630,9 +628,21 @@ public partial class EquationList
             return result;
         }
     }
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL is identical to the original except the closure display class ordinal (DisplayClass107 vs 108), the same member-count shortfall as GetEquationListItem; cause not identified")]
-    private void HandleInsertItemToLegendCommand(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void HandleInsertItemToLegendCommand(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (!ContainsLabels)
+        {
+            EquationListItem item = AddEquationByPosition();
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, (Action)(() =>
+            {
+                item.Equation.DelegateFocus();
+            }));
+        }
+    }
+
+    // XAML-generated members come last in the original; their position sets the closure ordinals above.
+    internal global::Quire.Controls.Plots.EquationListContents EquationListGrid;
+    private bool _contentLoaded;
 
     [DebuggerNonUserCode]
     [GeneratedCode("PresentationBuildTasks", "10.0.11.0")]
@@ -668,7 +678,6 @@ public partial class EquationList
             _contentLoaded = true;
         }
     }
-    public event global::System.Action<global::Quire.Controls.Plots.Presenter.IPlotEquation> ActiveEquationChanged;
 
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public IMathFormat DeserializeMathFormat { get; set; }
