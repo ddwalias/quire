@@ -1985,6 +1985,7 @@ public bool HandleTextInput(string text)
         return equationControl != null;
     }
 
+private bool _headerFooterZombiesReady;
 public bool HandleKeyDown(System.Windows.Input.KeyEventArgs args)
     {
         if (!CanCreateControlOfType<IEquationControl>())
@@ -2140,8 +2141,6 @@ public Point GetWorksheetSectionItemLocation(IWhiteboardItem item)
     }
 
 public DragMode CurrentDragMode { get; set; }
-
-private bool _headerFooterZombiesReady;
 
 public global::Quire.Controls.Worksheet.IWorksheetSection ActiveSection
     {
