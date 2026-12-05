@@ -29,3 +29,9 @@ Measured with Release builds of `Quire.EfiplotImpl` and the Mathcad IL (`efiplot
 - Park, `Efi.AxisStats.Merge` (2 shapes so far): (1) plain assignments: entry 1, Mathcad `dup`, Roslyn `ldarg.0`; (2) `AxisStats merged = a` local: entry 2, `dup` vs `ldarg.0`. Cause: Mathcad keeps the receiver on the stack across the statements.
 - Park, `Efi.pltGridCell.getCell` (3 shapes): (1) plain: entry 6, `stloc.2` (Mathcad) vs `stloc.1`; (2) unused local declared first: same at entry 6 (Roslyn drops it); (3) trace point at method scope: entry 12, branch target `IL_0104` vs `IL_0101`. Cause: local slot layout and the branch shape of the trace loop.
 - Not yet measured: `Merge` third shape, `ContourUtil.MakeBLoop`, `pltContour.traceInterior`, `PlotTools.EliminateCollinearPoints`, `Plot2D.MultiRangeEnumerator`, `RangeTrace.MultiRangeEnumerator`, `QuickTrace.AddPoint`, `QuickTrace.PointEnumerator`, `VectorTrace.PointEnumerator`, `Plot2D.try_calc_mt_values`, `Plot2D.eval_range_plot`.
+
+## Batch 4: more EfiplotImpl shapes (no new exact members)
+
+- `Efi.AxisStats.Merge` third shape: body moved to a private `MergeInto(a, b)` that the public `Merge` returns. Release IL first differs at entry 1 (Mathcad `dup`, Roslyn `ldarg.0`), the same receiver shape as the first two shapes. Park stands with three measured shapes.
+- `Efi.PlotTools.EliminateCollinearPoints` (3-argument overload, Mathcad IL occurrence 1): plain transcription of the original. The body is entry-for-entry identical until entry 24, where Mathcad stores into local 7 and Roslyn into local 4 (local slot layout of the `num4`..`num11` temporaries and `array2`). Not yet measured with two more shapes; still parked.
+- Overload note: `ilcmp.py`-style comparisons select by header occurrence. Mathcad's IL holds two `EliminateCollinearPoints` headers (occurrence 0 is the 4-argument wrapper, which is exact; occurrence 1 is the 3-argument body).
