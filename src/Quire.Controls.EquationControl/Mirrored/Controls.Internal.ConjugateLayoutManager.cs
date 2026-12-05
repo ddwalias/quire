@@ -34,49 +34,6 @@ public partial class ConjugateLayoutManager
         _baseline = ConjugatedExprRect.Top + _childItems[0].TextBaselineOffset;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad declares .maxstack 3 where its IL needs 2 (checked on ConjugateLayoutManager); Roslyn computes the exact depth, so the header cannot match")]
-    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
-    {
-        for (int i = 0; i < _childItems.Length; i++)
-        {
-            if (_childItems[i].Rect.Contains(hitPoint))
-            {
-                childType = LayoutChildType.Child;
-                childIndex = i;
-                childSideHit = Direction.Indeterminate;
-                return;
-            }
-        }
-
-        for (int j = 0; j < _operatorPartItems.Length; j++)
-        {
-            if (_operatorPartItems[j].Rect.Contains(hitPoint))
-            {
-                childType = LayoutChildType.OperatorPart;
-                childIndex = j;
-                childSideHit = Direction.Indeterminate;
-                return;
-            }
-        }
-
-        if (hitPoint.X < 0.0 || hitPoint.X < OperatorSymbolRect.Left)
-        {
-            childType = LayoutChildType.OperatorPart;
-            childIndex = 0;
-            childSideHit = Direction.Left;
-            return;
-        }
-
-        if (hitPoint.X > OperatorSymbolRect.Width)
-        {
-            childType = LayoutChildType.OperatorPart;
-            childIndex = 0;
-            childSideHit = Direction.Right;
-            return;
-        }
-
-        childType = LayoutChildType.OperatorPart;
-        childIndex = 0;
-        childSideHit = Direction.Indeterminate;
-    }
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("re-checked with three Release shapes: the decompiled source's nested rectangle tests branch around the left-result block opposite to Mathcad's early target; converting both array loops to while preserves the same branch layout; foreach adds array, item and Rect locals and changes the loop IL. Mathcad's header is .maxstack 3 while the matching two-index body needs 2, and Roslyn derives 2 from source.")]
+    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

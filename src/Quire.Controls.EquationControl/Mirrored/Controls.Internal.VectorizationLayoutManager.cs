@@ -34,49 +34,6 @@ public partial class VectorizationLayoutManager
         _baseline = VectorizedExprRect.Top + _childItems[0].TextBaselineOffset;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad declares .maxstack 3 where its IL needs 2 (checked on ConjugateLayoutManager); Roslyn computes the exact depth, so the header cannot match")]
-    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit)
-    {
-        for (int i = 0; i < _childItems.Length; i++)
-        {
-            if (_childItems[i].Rect.Contains(hitPoint))
-            {
-                childType = LayoutChildType.Child;
-                childIndex = i;
-                childSideHit = Direction.Indeterminate;
-                return;
-            }
-        }
-
-        for (int j = 0; j < _operatorPartItems.Length; j++)
-        {
-            if (_operatorPartItems[j].Rect.Contains(hitPoint))
-            {
-                childType = LayoutChildType.OperatorPart;
-                childIndex = j;
-                childSideHit = Direction.Indeterminate;
-                return;
-            }
-        }
-
-        if (hitPoint.X < 0.0 || hitPoint.X < OperatorSymbolRect.Left)
-        {
-            childType = LayoutChildType.OperatorPart;
-            childIndex = 0;
-            childSideHit = Direction.Left;
-            return;
-        }
-
-        if (hitPoint.X > OperatorSymbolRect.Width)
-        {
-            childType = LayoutChildType.OperatorPart;
-            childIndex = 0;
-            childSideHit = Direction.Right;
-            return;
-        }
-
-        childType = LayoutChildType.OperatorPart;
-        childIndex = 0;
-        childSideHit = Direction.Indeterminate;
-    }
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("re-checked with three Release shapes: the decompiled source shares the left-result tail after the symbol-rectangle checks while Mathcad branches to its result blocks in a different order; while loops preserve the tail branches; foreach adds array/item/Rect locals and shifts the slots. Mathcad's .maxstack 3 header cannot be requested from C# when Roslyn computes 2.")]
+    public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
