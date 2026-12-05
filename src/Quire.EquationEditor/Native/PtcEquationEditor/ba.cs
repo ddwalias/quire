@@ -8,6 +8,19 @@ namespace Quire.Native.PtcEquationEditor;
 internal partial class ba
 {
     [MirrorVerified("Release IL")]
+    public ba(a5 owner, LinearSegment segmentToRemove) : base(owner)
+    {
+        if (segmentToRemove == null)
+        {
+            throw new System.ArgumentNullException("segmentToRemove");
+        }
+
+        a_ = segmentToRemove;
+        a(true);
+        a(NavigatorState.Empty);
+    }
+
+    [MirrorVerified("Release IL")]
     public LinearSegment c() => a_;
 
     [MirrorVerified("Release IL")]

@@ -388,3 +388,10 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - Both setters: Release IL exact with the natural closure form (`new ab_ { a_ = this, b_ = value.Clone() }`, then
   the redo and undo delegates, then `CommandBuffer.Execute`). The earlier park claimed Roslyn cannot emit the
   `dup` pattern; the gate shows the natural form matches, so the park was withdrawn. Gate: 3466 exact, 0 failures.
+
+## Batch 21 (Native ba constructor)
+
+- `Native.PtcEquationEditor.ba(a5, LinearSegment)`: Mathcad calls the base constructor first, then checks
+  `segmentToRemove`, stores it, and sets the two defaults through its own setters. Hand-written; the base call is
+  `base(owner)` rather than the generated `base(default)`. Release IL exact; the stub is removed from the Generated
+  file in the same commit.
