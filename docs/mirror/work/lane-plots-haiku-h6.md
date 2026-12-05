@@ -54,8 +54,13 @@ Both parked bodies were reverted to their committed stubs; only the exact `trace
 - Park, `Efi.VectorTrace.PointEnumerator` (3 shapes): (1) flat guards with `yield break`: entry 56 (Roslyn inlines `ldc.i4.0; ret`, Mathcad jumps to a shared exit); (2) nested `||` guards with the `pop` discards: entry 154 (the loop's `xv`/`yv` reuse the slots of `xValue`/`yValue`); (3) first evaluations in a block: entry 18 (slot numbering). Cause: Mathcad reuses method-scope local slots for the loop variables; Roslyn does not. The iterator's `ldfld; pop` discards are reproduced with `_ = ...` (the loop body matches up to the slot reuse).
 - Release IL: PASS, 337 checked (`release-il-06409dc7bb11`).
 
-## Remaining after batch 6
+## Status after batch 6 (not worker_done)
 
-- `Efi.ContourUtil.MakeBLoop` (third shape, parked at two shapes so far).
-- `Efi.PlotTools.EliminateCollinearPoints` (3-argument; parked).
-- `Efi.Plot2D.try_calc_mt_values`, `Efi.Plot2D.eval_range_plot`, `Efi.Plot2D.MultiRangeEnumerator`, `Efi.RangeTrace.MultiRangeEnumerator`: not started.
+Still open in this lane. None of these is exact yet:
+
+- `Efi.ContourUtil.MakeBLoop`: two shapes measured (entries 25 and 41 differ); a third is still to measure.
+- `Efi.PlotTools.EliminateCollinearPoints` (3-argument): parked, three shapes measured in batch 5.
+- `Efi.Plot2D.eval_range_plot`: not started. About 380 IL lines.
+- `Efi.Plot2D.try_calc_mt_values`: not started. Has a lambda closure `<try_calc_mt_values>b__18_0`.
+- `Efi.Plot2D.MultiRangeEnumerator`: existing park (MoveNext matches; iterator ordinal shifted by 3 by the generated nested types `RangeEnumerator`, `arg_desc`, `args` that compile before the hand-written members). Needs a generator or project compile-order fix, or a maintainer decision. Not resolvable by hand-written members alone.
+- `Efi.RangeTrace.MultiRangeEnumerator`: existing park (index local hoisted because Roslyn hoists locals whose scope contains a yield). Shapes not re-measured in this lane.
