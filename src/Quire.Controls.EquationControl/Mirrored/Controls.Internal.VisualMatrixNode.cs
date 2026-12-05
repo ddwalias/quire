@@ -552,7 +552,7 @@ internal partial class VisualMatrixNode
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: the statement order matches, but the locals do not. Mathcad's slots are a different allocation of the Label, string and int locals of the four blocks, with the struct temporaries (TableCoordinate, TableSize) numbered between them (slot 0 is a Label, slot 1 the ViewportOffset temporary); Roslyn gives each block-scoped declaration its own slot in order")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: the natural decompiled body has the wrong per-block local allocation; sharing one upfront Label puts Label, TableCoordinate and TableSize in slots 0-2 but leaves one integer local missing and still differs in string construction/order (299 vs. 297 instructions); inlining all label strings drops the target string locals, raises maxstack to 5 and changes label construction order (285 vs. 297 instructions). Mathcad's local order interleaves the Label, TableCoordinate, TableSize, string and int temporaries across its four blocks.")]
     private void PopulateMatrixHeadings() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override void BuildChildren(IVisualMathNode[] children)
