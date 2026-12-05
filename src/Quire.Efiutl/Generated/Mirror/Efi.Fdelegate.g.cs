@@ -11,12 +11,4 @@ namespace Quire.Efi;
 [global::Quire.Mirror.MirrorOf("Efi.Fdelegate, efiutl")]
 public partial class Fdelegate
 {
-    [global::Quire.Mirror.MirrorStub]
-    private Fdelegate(global::Quire.Mpl.Run.Function f, global::Quire.Mcd.Dim d) { }
-    [global::Quire.Mirror.MirrorStub]
-    private Fdelegate(global::Quire.Mpl.Run.Function f) { }
-    [global::Quire.Mirror.MirrorStub]
-    private unsafe void invoke_cplx_to_cplx(global::Quire.Efi.Managed.mcComplex* res, global::Quire.Efi.Managed.mcComplex* v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private unsafe void invoke_dbl_to_cplx(global::Quire.Efi.Managed.mcComplex* res, double v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

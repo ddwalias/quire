@@ -2,8 +2,13 @@
 #define NOMINMAX
 #include <sdkddkver.h>
 #pragma warning(disable: 4100)
+// C4702: EFI_THROW_NORETURN makes the original's dead return statements unreachable.
+#pragma warning(disable: 4702)
 #pragma warning(disable: 4018)
 #pragma warning(disable: 4701)
+// Fallback throw with no code after it: without __assume(0) MSVC adds GC.KeepAlive(this) at the epilogue
+// (IL check). Efi::Throw stays a plain void call, so no new member appears in the global module.
+#define EFI_THROW_NORETURN(message, code) do { ::Efi::Throw(message, code); __assume(0); } while (0)
 
 namespace Efi {
     struct ImcAllocator
@@ -80,6 +85,7 @@ namespace Efi {
     }
 
     __declspec(noinline) void Throw(System::String^ message, unsigned __int64 code);
+
 }
 
 namespace Quire { namespace Efi { namespace User {
@@ -321,10 +327,10 @@ namespace Quire { namespace Efi { namespace User {
             System::GC::KeepAlive(this);
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
         __declspec(noinline) System::Object^ TooManyArgs(System::Object^ arg1)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
+            EFI_THROW_NORETURN("maximum 10 arguments", static_cast<unsigned __int64>(-1));
+            return nullptr;
         }
 
         [Quire::Mirror::MirrorStubAttribute]
@@ -814,11 +820,14 @@ namespace Quire::Efi
         Quire::Mpl::Run::F<System::Object^, System::Object^>^ m_f;
         Quire::Mcd::NumVal^ m_arg;
 
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
         Fdelegate(Quire::Mpl::Run::Function^ f, Quire::Mcd::Dim^ d)
+            : m_f(f->AsDelegate_1()), m_arg(gcnew Quire::Mcd::NumVal(0.0, 0.0, d))
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
+        }
+
+        Fdelegate(Quire::Mpl::Run::Function^ f)
+            : m_f(f->AsDelegate_1()), m_arg(gcnew Quire::Mcd::NumVal())
+        {
         }
 
         System::Object^ invoke_dbl_to_obj(double v)
@@ -829,29 +838,72 @@ namespace Quire::Efi
             return result;
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
-        double invoke_dbl_to_dbl(double v) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
-        double invoke_dbl_to_dbl_pure(double v) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
-        double invoke_dbl_to_dbl_img(double v) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
-
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
-        void invoke_dbl_to_cplx(Quire::Efi::Managed::mcComplex& result, double value)
+        double invoke_dbl_to_dbl(double v)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
+            m_arg->Data.rp = v;
+            if (Quire::Mcd::NumVal^ numVal = dynamic_cast<Quire::Mcd::NumVal^>(m_f(m_arg)))
+            {
+                System::GC::KeepAlive(this);
+                return numVal->Data.rp;
+            }
+            EFI_THROW_NORETURN("argument function error", 1);
+            return 0.0;
         }
 
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
+        double invoke_dbl_to_dbl_pure(double v)
+        {
+            m_arg->Data.rp = v;
+            if (Quire::Mcd::NumVal^ numVal = dynamic_cast<Quire::Mcd::NumVal^>(m_f(m_arg)))
+            {
+                if (System::Math::Abs(numVal->Data.ip) > 1E-16)
+                {
+                    EFI_THROW_NORETURN("argument function error", 1);
+                }
+                System::GC::KeepAlive(this);
+                return numVal->Data.rp;
+            }
+            EFI_THROW_NORETURN("argument function error", 1);
+            return 0.0;
+        }
+
+        double invoke_dbl_to_dbl_img(double v)
+        {
+            m_arg->Data.rp = v;
+            if (Quire::Mcd::NumVal^ numVal = dynamic_cast<Quire::Mcd::NumVal^>(m_f(m_arg)))
+            {
+                System::GC::KeepAlive(this);
+                return numVal->Data.ip;
+            }
+            EFI_THROW_NORETURN("argument function error", 1);
+            return 0.0;
+        }
+
+        void invoke_dbl_to_cplx(Quire::Efi::Managed::mcComplex& result, double value)
+        {
+            m_arg->Data.rp = value;
+            if (Quire::Mcd::NumVal^ numVal = dynamic_cast<Quire::Mcd::NumVal^>(m_f(m_arg)))
+            {
+                result.alignment = numVal->Data.rp;
+                result.padding = numVal->Data.ip;
+                System::GC::KeepAlive(this);
+                return;
+            }
+            EFI_THROW_NORETURN("argument function error", 1);
+        }
+
         void invoke_cplx_to_cplx(Quire::Efi::Managed::mcComplex& result,
             const Quire::Efi::Managed::mcComplex& value)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
+            m_arg->Data.rp = value.alignment;
+            m_arg->Data.ip = value.padding;
+            if (Quire::Mcd::NumVal^ numVal = dynamic_cast<Quire::Mcd::NumVal^>(m_f(m_arg)))
+            {
+                result.alignment = numVal->Data.rp;
+                result.padding = numVal->Data.ip;
+                System::GC::KeepAlive(this);
+                return;
+            }
+            EFI_THROW_NORETURN("argument function error", 1);
         }
 
     public:

@@ -32,8 +32,6 @@ public partial class Function
     [global::Quire.Mirror.MirrorStub]
     public Function(string fname, nint f, int retType, int[] argType, string[] errTbl) { }
     [global::Quire.Mirror.MirrorStub]
-    public object TooManyArgs(object arg1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public void CheckError(uint errcode) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public object Invoke1(object arg1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
