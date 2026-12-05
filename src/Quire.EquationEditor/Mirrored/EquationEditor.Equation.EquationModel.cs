@@ -603,19 +603,31 @@ public partial class EquationModel
     }
 
     [MirrorVerified("Release IL")]
-    [MirrorBlocked("IL keeps ab/ac on the eval stack across two delegate creations (dup, ldftn b, ldftn a), no closure local; Roslyn cannot emit")]
     public NumberFormat ResultNumberFormat
     {
         get => k__.DisplayNumberFormat.Clone();
-        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        set
+        {
+            var closure = new ab_ { a_ = this, b_ = value.Clone() };
+            var redo = new DelegateFunction0<bool>(closure.b);
+            closure.c = ResultNumberFormat;
+            var undo = new Delegate0(closure.a);
+            CommandBuffer.Execute("ResultNumberFormat_Set", redo, undo);
+        }
     }
 
     [MirrorVerified("Release IL")]
-    [MirrorBlocked("IL keeps ab/ac on the eval stack across two delegate creations (dup, ldftn b, ldftn a), no closure local; Roslyn cannot emit")]
     public MatrixFormat ResultMatrixFormat
     {
         get => k__.ResultMatrixFormat.Clone();
-        set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        set
+        {
+            var closure = new ac_ { a_ = this, b_ = value.Clone() };
+            var redo = new DelegateFunction0<bool>(closure.b);
+            closure.c = ResultMatrixFormat;
+            var undo = new Delegate0(closure.a);
+            CommandBuffer.Execute("ResultMatrixFormat_Set", redo, undo);
+        }
     }
 
     [MirrorVerified("Release IL")]

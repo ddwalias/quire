@@ -382,3 +382,9 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - `ComboBoxInputControlData/b_`: `IEnumerator<MathNode>.Current` (returns the current node) and
   `IEnumerable<MathNode>.GetEnumerator` (reuses the iterator on the same thread in state -2, otherwise makes a new
   one, then sets its start index). Release IL exact; gate 3464 exact, 0 failures.
+
+## Batch 20 (EquationModel ResultNumberFormat and ResultMatrixFormat setters)
+
+- Both setters: Release IL exact with the natural closure form (`new ab_ { a_ = this, b_ = value.Clone() }`, then
+  the redo and undo delegates, then `CommandBuffer.Execute`). The earlier park claimed Roslyn cannot emit the
+  `dup` pattern; the gate shows the natural form matches, so the park was withdrawn. Gate: 3466 exact, 0 failures.
