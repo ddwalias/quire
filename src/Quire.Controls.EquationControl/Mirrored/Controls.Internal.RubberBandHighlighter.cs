@@ -126,12 +126,46 @@ public partial class RubberBandHighlighter
     }
 
     [MirrorStub]
-    [MirrorBlocked("re-checked with a declared `as` variable and the natural pattern form: Mathcad stores the VisualMathNode first (slot 0) and the property-pattern temporaries after it; Roslyn puts the pattern temporaries first, and the Count > 0 guard is a long-form ble in Mathcad but ble.s in Roslyn")]
+    [MirrorBlocked("re-checked three shapes: the type/property pattern form orders the two nested blocks' locals incorrectly and shortens the Count guard to ble.s; explicit as locals with conditional access introduce dup/null scaffolding; explicit as locals with nested guards put IInputScriptableWithInputNodeInfo in slot 3 instead of 2 and VisualMathNode in slot 2 instead of 3. Mathcad requires six ordered locals and a long ble guard.")]
     private bool IsParentVisibilitySensitive => throw MirrorStub.NotImplemented();
 
-    [MirrorStub]
-    [MirrorBlocked("re-checked with a declared `as` variable: Mathcad stores the first block as VisualMathNode (slot 0) then VisualInputScriptableControlNode (slot 1), and the second block in slots 2-4; Roslyn orders the first block with the parent temporary before the node and reuses the same slots differently")]
-    private VisualMathNode ResizableParentNode => throw MirrorStub.NotImplemented();
+    private VisualMathNode ResizableParentNode
+    {
+        get
+        {
+            if (_linesElements != null && _linesElements.Count > 0 && _linesElements[0].Count > 0)
+            {
+                VisualMathNode visualMathNode = _linesElements[0][0] as VisualMathNode;
+                if (visualMathNode != null)
+                {
+                    VisualInputScriptableControlNode parentNode = visualMathNode.ParentNode as VisualInputScriptableControlNode;
+                    if (parentNode != null)
+                    {
+                        return parentNode;
+                    }
+                }
+            }
+
+            if (_linesElements != null && _linesElements.Count > 0 && _linesElements[0].Count > 0)
+            {
+                VisualMathNode visualMathNode = _linesElements[0][0] as VisualMathNode;
+                if (visualMathNode != null)
+                {
+                    VisualMathNode parentMathNode = visualMathNode.ParentNode as VisualMathNode;
+                    if (parentMathNode != null)
+                    {
+                        VisualInputScriptableControlNode parentNode = parentMathNode.ParentNode as VisualInputScriptableControlNode;
+                        if (parentNode != null)
+                        {
+                            return parentNode;
+                        }
+                    }
+                }
+            }
+
+            return null;
+        }
+    }
 
     private static void OnColorChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {

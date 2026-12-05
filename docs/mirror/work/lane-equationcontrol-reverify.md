@@ -15,3 +15,9 @@
 - `RubberBandHighlighter.AreLinesRectanglesNotIntersect_DEBUG`: the original `!A && !B` form and direct `A || B` both differ. The ternary `A ? true : B` reproduces the legacy materialized-boolean branch exactly.
 - `VisualInputControlNode.MeasureStaticLayout` remains parked after three measured shapes: natural locals reverse the DpiScale/Rect slots; an explicit DpiScale assignment duplicates the struct temp and raises maxstack; `is var` plus a Rect assignment expression gets the slot order but emits a second Rect temp and `dup`.
 - Remaining parks are pending individual re-verification; see the report's skipped list.
+
+## Batch 3
+
+- `RubberBandHighlighter.ResizableParentNode` now matches with two separate, guarded `as`-local blocks; the local sequence is VisualMathNode, VisualInputScriptableControlNode, VisualMathNode, VisualMathNode, VisualInputScriptableControlNode as in Mathcad.
+- `RubberBandHighlighter.IsParentVisibilitySensitive` remains parked after three shapes: nested type/property patterns reorder locals and shorten the guard branch; explicit locals with null-conditional access add dup/null scaffolding; explicit locals with nested guards put the interface and VisualMathNode temporaries in the opposite slots.
+- Release IL PASS: `python tools/validation/release_il.py --base main --project Quire.Controls.EquationControl`; 5,246 checked. 32 generated stubs, 2 no-pair members, and 2 unchanged unmatched bodies remain unverified/skipped.
