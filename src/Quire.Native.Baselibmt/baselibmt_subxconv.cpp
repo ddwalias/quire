@@ -313,6 +313,11 @@ private:
     int denormalized;
 };
 
+class elogStream {
+public:
+    void Disable();
+};
+
 class btkCSBuf {
 public:
     bool IsEmpty() const;
@@ -2375,6 +2380,7 @@ int btkEvent::GetKind() {
 
 bool btkStdoutStream::OnClose() { return true; }
 bool btkEvent::OnEventSignaled() { return true; }
+void elogStream::Disable() { *reinterpret_cast<unsigned char*>(this) = 0; }
 bool btkFileStream::OnOpen(char const*, int, btkIOSerializer*) { return true; }
 bool btkNMSServiceList::OnReceiveInfo(btkNMSServiceInfo&) { return true; }
 bool btkEventProcessor::Event::OnSignaled() { return true; }
