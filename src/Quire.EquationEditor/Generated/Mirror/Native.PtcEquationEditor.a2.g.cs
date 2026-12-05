@@ -121,8 +121,6 @@ internal partial class a2
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("a")]
         public global::Quire.Native.PtcEquationEditor.a2.b_ a_;
-        [global::Quire.Mirror.MirrorStub]
-        internal bool a(global::Quire.EquationEditor.Tree.IMathNodeDescriptor A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("a2+e, Ptc.EquationEditor")]

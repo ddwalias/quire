@@ -58,6 +58,21 @@ internal partial class a2
 
     partial class d_
     {
+        internal bool a(IMathNodeDescriptor descriptor)
+        {
+            if (a2.a((IMathNodeDescriptor)a_.b__.Descriptor, descriptor))
+            {
+                return true;
+            }
+
+            if (a_.b__.Fixity == Fixity.Suffix && descriptor.IsInfix)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
         [MirrorVerified("Release IL")]
         public d_() { }
     }
