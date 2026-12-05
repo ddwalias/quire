@@ -8,7 +8,7 @@
 - Exact: `EquationList.GetEquationListItem`, `HandleInsertItemToLegendCommand`.
 - Cause: whole-class ordinal accounting. Mathcad declares `ActiveEquationChanged` with the other events, `InfiniteSize` between `SetMinMaxWidth(double,double)` and `ForceMeasure`, and the XAML fields (`EquationListGrid`, `_contentLoaded`) last. Quire had the event late, `InfiniteSize` at the top and the XAML fields at the top. The three moves cancel before the members that were already exact and add one slot after `InfiniteSize`.
 
-## Batch 2: PlotControl.CompareXmls (in landing)
+## Batch 2: PlotControl.CompareXmls (landed `7aa4d8108`)
 
 - Exact: `PlotControl.CompareXmls`; `_changedEvent` moved to sit before `ContentChangedEvent` (after `SetGraphSize` in the original), which corrects the ordinal of `CompareXmls` (465) and `SetGraphSize` (467).
 - Body layout: the attribute comparison follows the null test as an `if`/`else` with `continue`, and the string comparison is a `!= 0` guard with the throw inside; both are needed for the original's branch layout.
