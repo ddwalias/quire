@@ -172,7 +172,7 @@ internal partial class VisualNthRootOperatorNode
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: declaring childItems, operatorPartItems, nodeChildren and i up front matches Mathcad's slots 0-3. The rest does not: Mathcad stores each val = ... in a statement-level store and reads it through ldloca (stloc.s 4; ldloca.s 4), with an extra ldarg.0 receiver order, while an assignment used as the struct receiver of a call makes Roslyn emit dup, a second temporary and a store-load pair")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: predeclaring childItems, operatorPartItems, nodeChildren and i matches Mathcad's slots 0-3 but struct assignments still add dup/temporary locals; the natural decompiled form puts nodeChildren first, then Size and double before the LayoutItem arrays; assigning ContentSize inside each Measure argument adds dup and a second Size temporary. Mathcad's statement-level Size stores are read through ldloca and its arrays/index locals precede the Size temporary.")]
     protected override Size MeasureStaticLayout(Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override Size ArrangeStaticLayout(Size finalSize)

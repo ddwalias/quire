@@ -405,7 +405,7 @@ public partial class MatrixResizeAdorner
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: the source shape matches (guards, two early returns inside the try, the catch); the slot order does not. Mathcad's try-block return value is slot 4, before the Point position (slot 5), while Roslyn numbers the return temporary after the named locals, so every return store and the position store shift by one")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: the source-shaped body preserves the guards and catch but Roslyn numbers the try return temp after the Point position and gives it slot 5 instead of Mathcad's slot 4; removing the named x temporary restores instruction count but leaves Size/Point slots reversed. Declaring a Size result after the early guards cannot be used by them (CS0841), while declaring it before them allocates it ahead of the fence locals. Mathcad stores the try return temp before the position local.")]
     protected override Size ArrangeOverride(Size finalSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public void InitializeComponent()
