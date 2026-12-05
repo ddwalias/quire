@@ -427,6 +427,7 @@ public:
     virtual ~btkStreamBase();
     virtual bool SetBufSize(unsigned __int64);
     btkIOSerializer* GetSerializer();
+    void Use(btkIOSerializer* value);
     unsigned __int64 SizeOf(signed char);
     unsigned __int64 SizeOf(char);
     unsigned __int64 SizeOf(short);
@@ -2741,6 +2742,10 @@ thrThreadUnhandledCallback thrThread::SetOnUnhandled(thrThreadUnhandledCallback 
     return previous;
 }
 btkIOSerializer* btkStreamBase::GetSerializer() { return serializer; }
+void btkStreamBase::Use(btkIOSerializer* value) {
+    serializer = value;
+    OnUseSerializer(value);
+}
 bool btkStreamBase::IsBad() { return ((status >> 2) & 1) != 0; }
 bool btkStreamBase::IsGood() { return status == 0; }
 bool btkStreamBase::IsOpen() { return isOpen; }

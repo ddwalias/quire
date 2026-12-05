@@ -1119,3 +1119,4 @@ EXPORTS
     thrThread_GetUserUnhandled @7491
     ??7btkStreamBase@@QEAA_NXZ @2004
     ?CheckIORC@btkStreamBase@@IEAAXW4btkIORC@@@Z @3171
+    ?Use@btkStreamBase@@QEAAXPEAVbtkIOSerializer@@@Z @5969

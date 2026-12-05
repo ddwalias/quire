@@ -345,6 +345,8 @@ Batch 183: `btkStreamBase::operator!` reports closed or failed state (1 export).
 
 Batch 184: `btkStreamBase::CheckIORC` maps serializer statuses 2, 3, and 4 to stream states 1, 4, and 2; the virtual destructor declaration preserves the original `SetState` vtable slot (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (933 object functions checked).
 
+Batch 185: `btkStreamBase::Use` stores the serializer pointer and dispatches `OnUseSerializer` (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (934 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
