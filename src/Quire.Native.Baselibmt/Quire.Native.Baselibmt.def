@@ -1093,3 +1093,4 @@ EXPORTS
     ?MemMove@btkCBuf@@SAXPEADPEBDH@Z @4708
     ?MemMove@btkWBuf@@SAXPEA_WPEB_WH@Z @4709
     ?Disable@elogStream@@QEAAXXZ @3546
+    ?Enable@elogStream@@QEAAXP6AXPEBD@Z@Z @3548

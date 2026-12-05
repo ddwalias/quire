@@ -316,6 +316,11 @@ private:
 class elogStream {
 public:
     void Disable();
+    void Enable(void (*callback)(char const*));
+private:
+    unsigned char enabled;
+    char reserved[7];
+    void (*callback)(char const*);
 };
 
 class btkCSBuf {
@@ -2381,6 +2386,10 @@ int btkEvent::GetKind() {
 bool btkStdoutStream::OnClose() { return true; }
 bool btkEvent::OnEventSignaled() { return true; }
 void elogStream::Disable() { *reinterpret_cast<unsigned char*>(this) = 0; }
+void elogStream::Enable(void (*callbackFunction)(char const*)) {
+    enabled = 1;
+    callback = callbackFunction;
+}
 bool btkFileStream::OnOpen(char const*, int, btkIOSerializer*) { return true; }
 bool btkNMSServiceList::OnReceiveInfo(btkNMSServiceInfo&) { return true; }
 bool btkEventProcessor::Event::OnSignaled() { return true; }
