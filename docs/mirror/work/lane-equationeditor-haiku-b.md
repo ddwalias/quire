@@ -405,3 +405,11 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - The field stubs for these classes stay in the Generated file (bare field stubs, used by the hand-written
   members). Stubs removed in the same commit: the constructor and method stubs only.
 - Gate: 3477 exact, 0 failures.
+
+## Batch 23 (Native bs span helpers)
+
+- `bs.b<a,b>(in a, int)` (`MemoryMarshal.CreateReadOnlySpan` over `Unsafe.As`) and `bs.a<a,b>(ref a, int)`
+  (`Unsafe.Add` over `Unsafe.As`): Release IL exact. The `in` parameter matches Mathcad's `[in]` attribute, so the
+  generated `ref` declaration was wrong. Stubs for the two methods removed; the data fields and nested structs stay
+  as generated (they carry MirrorName/MirrorOf already).
+- Gate: 3479 exact, 0 failures.
