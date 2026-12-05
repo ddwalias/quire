@@ -1125,6 +1125,8 @@ EXPORTS
     Cmp_integers @6978
     ?GetFieldName@btkNMSRecord@@QEBAPEBDI@Z @3964
     nmsRecGetFieldName @7372
+    ?GetFieldValue@btkNMSRecord@@QEBAPEBDI@Z @3965
+    nmsRecGetFieldValue @7373
     ?IsAbsolute@btkFSEntry@@QEBA_NXZ @4437
     ?IsRoot@btkFSPath@@QEBA_NXZ @4581
     ?StdOut@btkPipedProcess@@QEAAAEAVbtkIPipeStream@@XZ @5734

@@ -1321,6 +1321,7 @@ class btkNMSRecord {
 public:
     unsigned int GetNumFields() const;
     char const* GetFieldName(unsigned int index) const;
+    char const* GetFieldValue(unsigned int index) const;
     bool IsInternal() const;
     bool IsAssociated() const;
 private:
@@ -2536,6 +2537,7 @@ btkTimeval btkNetBaseServer::GetTimeSlice() const { return timeSlice; }
 unsigned int btkMPHeaders::GetNHeaders() const { return count; }
 unsigned int btkNMSRecord::GetNumFields() const { return count; }
 char const* btkNMSRecord::GetFieldName(unsigned int index) const { return fields[index].name; }
+char const* btkNMSRecord::GetFieldValue(unsigned int index) const { return fields[index].value; }
 int btkSocket::GetPortN() const { return port; }
 errstatus btkSocket::GetError() const { return error; }
 bool btkSocket::IsOpen() { return socket != static_cast<unsigned __int64>(-1); }
