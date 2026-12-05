@@ -150,6 +150,46 @@ internal partial class a2
         }
     }
 
+    private void e(b_ state)
+    {
+        MathNode node = state.b__;
+        MathNodeDescriptor descriptor = state.g;
+        if (!node.IsLeafOperator)
+        {
+            return;
+        }
+
+        if (descriptor.ChildCount == 0 && !descriptor.IsLeafOperator)
+        {
+            return;
+        }
+
+        state.j = true;
+        MathNode containerRoot = node.ContainerRoot;
+        MathNode parent = containerRoot.Parent;
+        int indexInParent = containerRoot.IndexInParent;
+        global::System.Collections.Generic.LinkedList<MathNodeAnalysisHandle> handles = state.d().b(containerRoot);
+        global::System.Collections.Generic.LinkedListNode<MathNodeAnalysisHandle> nodeHandle = state.d().c(handles, node);
+        MathNode replacement = state.c().a(descriptor.DescriptorName, global::System.Array.Empty<MathNode>());
+        nodeHandle.Value = new MathNodeAnalysisHandle(replacement);
+        MathNode analyzedRoot = a__.d().a(handles, null, state.f);
+        parent[indexInParent] = analyzedRoot;
+        if (analyzedRoot == null || !a__.c().a(ref parent, state.f, null, false))
+        {
+            return;
+        }
+
+        replacement = nodeHandle.Value.Node;
+        if (replacement.NavigablePartCount > 1)
+        {
+            state.i = new NavigatorState(replacement, Direction.Indeterminate, Direction.Left);
+        }
+        else
+        {
+            state.i = new NavigatorState(replacement);
+        }
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
