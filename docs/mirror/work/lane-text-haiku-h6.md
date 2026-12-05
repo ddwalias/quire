@@ -45,3 +45,13 @@ Exact (ildiff counts match, names only): `RichTextWithEmbeddedItem.DoGetRegionPe
 ## Batch 4
 
 Exact: `RichTextWithEmbeddedItem.OnLostFocus` (17; closure `<OnLostFocus>b__123_0` at ordinal 123), `Activate` (37; closure `<Activate>b__179_0`), `HandleSelectionChanged` (24; closure `<HandleSelectionChanged>b__258_0`).
+
+## Status after dispatch ctx_a6f7d53ae396 (landed through batch 4)
+
+Exact and landed in this dispatch: OnGotFocus, CaretOffset get/set, CopyingHandler, OnMouseMove, Dispose, DoGetRegionPersistentDataInternal, OnLostFocus, Activate, HandleSelectionChanged (plus the earlier seven).
+
+Still open:
+
+- Non-matching, not yet implemented: `RichTextBase` `.ctor` (nested closures b__93_*, `<>c` cache), `RichTextWithEmbeddedItem` `.ctor` (`<>c__86_0`), `CreateTextChangedCommand` (nested closures `<CreateTextChangedCommand>b__138_0/1`, a foreach with pattern match, `UndoableCommand` lambdas).
+- Non-matching placeholders with measured shapes: `PastingHandler` (3 shapes, listed above), `HandleTextChanged` (compiler `callvirt` park, listed above).
+- Generated stubs and MirrorBlocked parks (10 open): the 3-shape re-verification has not been done for these in this dispatch. `ClearFormatPropertiesInRange`, `HandleToggleSubSuperScriptCommand`, `UpdateCurrentRuns`, `IsInvalidOperation`, `get_VerticalAlignmentOffset`, `GetTextBoundary`, `get_/set_CustomScriptsSizesForXamlSerialization`, `OpenHyperlinkUrl`, `LogDocumentContents`.
