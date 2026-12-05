@@ -375,6 +375,8 @@ Batch 199 reverified five NMS record parks by original Release extent (77–283 
 
 Batch 200 reverified eight NMS service-wrapper parks by original Release extents (55–533 bytes); each C wrapper is a five-byte jump into the named method, and the native gate remained clean at 948 checked functions.
 
+Batch 201 reverified the file-entry access family and the empty-string-buffer thunk by original Release bytes; the native gate remained clean at 948 checked functions.
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
 - `btkNMSRecord::Add` / `nmsRecAdd` remain parked: the 283-byte method constructs temporary strings and calls the record insertion path; the current record model has no matching conversion or allocation helpers (C wrapper ordinal 7365).
 - `btkNMSRecord::Clear` / `nmsRecClear` remain parked: the 226-byte method tears down the record through virtual cleanup calls and an element loop; the current record model lacks the owned-container and destructor path (C wrapper ordinal 7369).
@@ -389,6 +391,8 @@ Batch 200 reverified eight NMS service-wrapper parks by original Release extents
 - `btkNMSServerProxy::Delete` / `nmsServRemove` remain parked: the 380-byte method removes a record through the network status path and updates output state; those helpers are not modeled (C wrapper ordinal 7387).
 - `btkNMSServerProxy::Shutdown` / `nmsServShutdown` remain parked: the 533-byte method walks and tears down service state through internal helpers; the proxy lifecycle is not modeled (C wrapper ordinal 7389).
 - `btkNMSServerProxy::Version` / `nmsServVersion` remain parked: the 354-byte method builds a version record and returns network status; the record-conversion and status helpers are not modeled (C wrapper ordinal 7390).
+- `btkFSEntry::IsAccess` remains parked with `Exists`, `CanExecute`, `CanRead`, and `CanWrite`: the shared 1,150-byte method parses and checks a path; the wrappers are 7 bytes (`Exists`) or 10 bytes (the three access masks) and jump to that unmodeled logic (ordinals 4439, 3646, 3151, 3155, and 3156).
+- `btkCSBuf::GetEmptyStringBuf` remains parked: its 7-byte original jumps through the function pointer at RVA `0x1B9FF0` (value `0x1800D9940`); that private target has no candidate definition or reviewed target entry (ordinal 3940).
 
 ## Parked and remaining
 
