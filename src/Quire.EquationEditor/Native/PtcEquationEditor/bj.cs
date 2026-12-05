@@ -17,6 +17,12 @@ internal partial class bj
     partial class a_
     {
         [MirrorVerified("Release IL")]
+        internal void b(MathNodeAnalysisHandle mathNodeAnalysisHandle) => a__.Add(mathNodeAnalysisHandle.Node);
+    }
+
+    partial class a_
+    {
+        [MirrorVerified("Release IL")]
         internal void a(MathNodeAnalysisHandle mathNodeAnalysisHandle) => b_.Add(mathNodeAnalysisHandle.Node);
     }
 }
