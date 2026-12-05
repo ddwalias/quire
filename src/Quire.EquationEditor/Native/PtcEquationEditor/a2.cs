@@ -106,6 +106,50 @@ internal partial class a2
         }
     }
 
+    private void b(b_ state)
+    {
+        if (state.b__.DescriptorName == "STEPRANGE")
+        {
+            if (state.c_.Value.NodeSide == Direction.Left)
+            {
+                MathNode descriptor = state.d_;
+                if (!descriptor.IsInfix && descriptor.Alternates.Length != 0)
+                {
+                    string[] alternates = descriptor.Alternates;
+                    foreach (string alternate in alternates)
+                    {
+                        if (a__.e().c(alternate).Fixity == Fixity.Infix)
+                        {
+                            descriptor = a__.e().a(alternate, global::System.Array.Empty<MathNode>());
+                            break;
+                        }
+                    }
+                }
+
+                if (descriptor.IsInfix)
+                {
+                    MathNode binaryOperator = descriptor;
+                    binaryOperator[0] = state.b__[0].Clone();
+                    binaryOperator[1] = state.b__[1].Clone();
+                    MathNode end = state.b__[2].Clone();
+                    MathNode range = a__.e().a("RANGE", binaryOperator, end);
+                    MathNode.Utilities.ReplaceNode(state.b__, range);
+                    state.i = new bq(range[0]).f();
+                }
+                else
+                {
+                    state.i = state.c_.Value;
+                }
+            }
+            else
+            {
+                state.i = state.c_.Value;
+            }
+
+            state.j = true;
+        }
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)

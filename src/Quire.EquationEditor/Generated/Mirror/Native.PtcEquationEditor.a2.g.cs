@@ -51,8 +51,6 @@ internal partial class a2
     [global::Quire.Mirror.MirrorStub]
     private void c(global::Quire.Native.PtcEquationEditor.a2.b_ A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    private void b(global::Quire.Native.PtcEquationEditor.a2.b_ A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private void a(global::Quire.Native.PtcEquationEditor.a2.b_ A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorOf("a2+a, Ptc.EquationEditor")]
     private delegate void a_(global::Quire.Native.PtcEquationEditor.a2.b_ A_0);
