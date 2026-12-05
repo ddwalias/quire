@@ -1097,3 +1097,5 @@ EXPORTS
     ?IsAbsolute@btkFSPath@@QEBA_NXZ @4438
     ?SetData@thrThread@@QEAAXPEAX@Z @5488
     thrThread_SetData=?SetData@thrThread@@QEAAXPEAX@Z @7497
+    ?SignalStream@btkNetThread@@IEAAAEAVbtkICLStream@@XZ @5679
+    ?StdIn@btkPipedProcess@@QEAAAEAVbtkOPipeStream@@XZ @5733
