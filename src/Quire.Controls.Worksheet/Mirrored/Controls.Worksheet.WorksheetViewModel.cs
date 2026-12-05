@@ -978,8 +978,10 @@ public void TraverseWhiteboardItems(IEnumerable<IWhiteboardItem> wbiCollection, 
         }
     }
 
+private global::Quire.Controls.Worksheet.WorksheetDragger _worksheetDragHandler;
+
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Body written and re-measured. Mathcad keeps the bool flag = false store right after the DisplayClass205_0 setup, and its locals are bool, Size, float64, Point; a flag declared at the bottom gives Size before bool (first difference #17), a flag declared at the top has its initial store dropped by Roslyn (first difference #5). Closure ordinal is 204 vs Mathcad 205, one member short before this method.")]
+    [global::Quire.Mirror.MirrorBlocked("Closure ordinal now 205 as Mathcad, measured with field _worksheetDragHandler declared before this method (it was after it, which gave 204). Body still differs: Mathcad keeps bool flag in local 1 before Size and float64, and keeps flag = false after the DisplayClass setup. Flag at the bottom: first difference #17 (Size before bool). Flag at the top: initial store dropped, first difference #5.")]
     public bool CanDeleteVerticalSpace(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void DeleteActiveItem()
@@ -1089,8 +1091,6 @@ public NumberFormat DisplayNumberFormat { get; set; }
 public global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IdLabels, global::Quire.Controls.Core.ExtendedFont> LabeledIdFormat { get => WorksheetContent.LabeledIdFormat; set => WorksheetContent.LabeledIdFormat = value; }
 
 public MatrixFormat ResultMatrixFormat { get; set; }
-
-private global::Quire.Controls.Worksheet.WorksheetDragger _worksheetDragHandler;
 
 private global::System.Windows.ResourceDictionary Resources;
 
