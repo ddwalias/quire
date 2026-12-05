@@ -190,6 +190,63 @@ internal partial class a2
         }
     }
 
+    private void h(b_ state)
+    {
+        bool insertBefore = false;
+        if (state.b__.Fixity == Fixity.Prefix && state.g.IsInfix)
+        {
+            state.j = true;
+            insertBefore = true;
+        }
+        else if (state.b__.Fixity == Fixity.Suffix && state.g.IsInfix)
+        {
+            state.j = true;
+        }
+        else
+        {
+            return;
+        }
+
+        MathNode containerRoot = state.b__.ContainerRoot;
+        MathNode parent = containerRoot.Parent;
+        int indexInParent = containerRoot.IndexInParent;
+        global::System.Collections.Generic.List<MathNode> containerChildren = new();
+        int[] containerSlots = state.b__.ContainerSlots;
+        foreach (int index in containerSlots)
+        {
+            containerChildren.Add(state.b__[index]);
+        }
+
+        global::System.Collections.Generic.LinkedList<MathNodeAnalysisHandle> handles = state.d().a(
+            state.b__.ContainerRoot,
+            (global::System.Collections.Generic.IEnumerable<MathNode>)containerChildren);
+        global::System.Collections.Generic.LinkedListNode<MathNodeAnalysisHandle> nodeHandle = state.d().c(handles, state.b__);
+        MathNode replacement = state.c().a(state.g.DescriptorName, global::System.Array.Empty<MathNode>());
+        if (replacement.Descriptor.InfoType != null && replacement.Descriptor.InfoType.IsInstanceOfType(state.h))
+        {
+            replacement.NodeInfo = state.h;
+        }
+
+        nodeHandle.Value = new MathNodeAnalysisHandle(replacement);
+        if (insertBefore)
+        {
+            handles.AddBefore(nodeHandle, new MathNodeAnalysisHandle(state.c().c()));
+        }
+        else
+        {
+            handles.AddAfter(nodeHandle, new MathNodeAnalysisHandle(state.c().c()));
+        }
+
+        MathNode analyzedRoot = a__.d().a(handles, null, state.f);
+        parent[indexInParent] = analyzedRoot;
+        if (analyzedRoot == null || !a__.c().a(ref parent, state.f, null, false))
+        {
+            return;
+        }
+
+        state.i = new NavigatorState(nodeHandle.Value.Node);
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
