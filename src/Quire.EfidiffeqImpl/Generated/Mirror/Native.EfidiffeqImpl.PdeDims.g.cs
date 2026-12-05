@@ -27,8 +27,4 @@ internal partial class PdeDims
     private int m_num_pde;
     [global::Quire.Mirror.MirrorStub]
     private global::Quire.Mcd.MatVal m_boundary_cond;
-    [global::Quire.Mirror.MirrorStub]
-    private int to_int(object x) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public PdeDims(object left, object right, object start_time, object end_time, global::Quire.Mpl.Run.Function pinit_func, object oinit_vec, int num_pde, object boundary_cond) { }
 }

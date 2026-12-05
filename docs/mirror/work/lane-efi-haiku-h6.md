@@ -20,4 +20,14 @@
 
 - `Efi.User.Function.Invoke1..10`, `Hidden1..10`, `MarshalArg`, `MarshalRet`: depend on unmatched Efiutl native allocation members (`ImcAllocator::allocate_array`, `MathcadArrayAllocate`); not re-attempted in this batch.
 - `Quire.EfiimageImpl`: `Image.convolve_correlate`, `dct_`, `binarize_auto`, `binarize1`, `binarize2` remain blocked. `main` still has no `convolve_or_correlate`, `conv_corr_1D_apply_shift`, binarize, or dct exports in `Quire.Native.EfistatsciImpl`, so there is nothing to unblock them.
-- `Quire.EfidiffeqImpl`: `PdeDims` constructor and `to_int` are next. The constructor should use the same mem-initializer shape as `Fdelegate`; `to_int` needs `EFI_THROW_NORETURN`-style handling. Not yet measured.
+## Quire.EfidiffeqImpl (batch)
+
+- Implemented `PdeDims` 8-argument constructor (mem-initializer list for the two field stores, then the original's `Core.sub`, `Matrix.div`, and bottom checks) and `to_int`. Generated stubs for both removed in the same change.
+- Park resolved: `to_int` exact with a file-local `EFI_THROW_NORETURN` (`Throw` then `__assume(0)`) and the receiver keep-alive kept only on the success path. The recorded extra `GC.KeepAlive` after `get_IsInt` did not appear with this shape. `PdeDims` constructor exact (108 instructions).
+- Release IL: PASS, 100 checked (was 98); the C4702 suppression is needed for the same reason as Efiutl.
+- `to_int` and the constructor differ from Mathcad only in parameter names (`x`, `left`... vs `value`), which Release IL does not compare.
+
+## Still parked
+
+- `Efi.User.Function.Invoke1..10`, `Hidden1..10`, `MarshalArg`, `MarshalRet`: depend on unmatched Efiutl native allocation members (`ImcAllocator::allocate_array`, `MathcadArrayAllocate`); not re-attempted in this batch.
+- `Quire.EfiimageImpl`: `Image.convolve_correlate`, `dct_`, `binarize_auto`, `binarize1`, `binarize2` remain blocked. `main` still has no `convolve_or_correlate`, `conv_corr_1D_apply_shift`, binarize, or dct exports in `Quire.Native.EfistatsciImpl`, so there is nothing to unblock them.

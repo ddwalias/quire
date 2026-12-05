@@ -1,6 +1,11 @@
 #include <vcclr.h>
 
 #pragma warning(disable: 4100)
+// C4702: EFI_THROW_NORETURN makes the original's dead return statements unreachable.
+#pragma warning(disable: 4702)
+// Fallback throw with no code after it: without __assume(0) MSVC adds GC.KeepAlive(this) at the epilogue
+// (IL check). Efi::Throw stays a plain void call.
+#define EFI_THROW_NORETURN(message, code) do { ::Efi::Throw(message, code); __assume(0); } while (0)
 
 namespace Efi
 {
@@ -70,11 +75,18 @@ namespace Quire::Native::EfidiffeqImpl
     ref class PdeDims
     {
     private:
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline)
         int to_int(System::Object^ value)
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
+            Quire::Mcd::NumVal^ number = dynamic_cast<Quire::Mcd::NumVal^>(value);
+            if (number != nullptr && number->IsInt != 0)
+            {
+                int result = static_cast<int>(number->Real);
+                System::GC::KeepAlive(this);
+                return result;
+            }
+
+            EFI_THROW_NORETURN("must be integer", static_cast<unsigned __int64>(-1));
+            return 0;
         }
 
         Quire::Mcd::Dim^ get_dim(System::Object^ value)
@@ -119,12 +131,39 @@ namespace Quire::Native::EfidiffeqImpl
         int m_num_pde;
         Quire::Mcd::MatVal^ m_boundary_cond;
 
-        [Quire::Mirror::MirrorStubAttribute]
         PdeDims(System::Object^ left, System::Object^ right, System::Object^ start_time,
             System::Object^ end_time, Quire::Mpl::Run::Function^ pinit_func, System::Object^ oinit_vec,
             int num_pde, System::Object^ boundary_cond)
+            : m_num_pde(num_pde), m_boundary_cond(dynamic_cast<Quire::Mcd::MatVal^>(boundary_cond))
         {
-            throw Quire::Mirror::MirrorStub::NotImplemented();
+            Quire::Efi::Core::sub(right, left);
+            Quire::Efi::Core::sub(end_time, start_time);
+            Quire::Mcd::NumVal^ leftNumber = dynamic_cast<Quire::Mcd::NumVal^>(left);
+            if (leftNumber == nullptr)
+            {
+                EFI_THROW_NORETURN("must be real", 0);
+            }
+            System::GC::KeepAlive(this);
+            m_xdim = leftNumber->m_dim;
+            Quire::Mcd::NumVal^ startNumber = dynamic_cast<Quire::Mcd::NumVal^>(start_time);
+            if (startNumber == nullptr)
+            {
+                EFI_THROW_NORETURN("must be real", 0);
+            }
+            System::GC::KeepAlive(this);
+            m_tdim = startNumber->m_dim;
+            System::Object^ obj = pinit_func->DynCall(left);
+            m_udim = get_matdim(obj);
+            Quire::Mcd::NumVal^ unit = gcnew Quire::Mcd::NumVal(1.0);
+            unit->m_dim = m_xdim;
+            System::Object^ obj2 = Quire::Efi::Matrix::div(obj, unit);
+            m_uxdim = get_matdim(obj2);
+            System::Object^ m = Quire::Efi::Matrix::div(obj2, unit);
+            m_uxxdim = get_matdim(m);
+            if (oinit_vec != nullptr)
+            {
+                m_vdim = get_matdim(oinit_vec);
+            }
         }
 
         Quire::Mcd::Dim^ GetXDim() { return m_xdim; }
