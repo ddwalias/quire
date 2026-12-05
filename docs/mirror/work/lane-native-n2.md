@@ -371,7 +371,14 @@ Batch 197: `btkNMSRecord::GetFieldName` reads the name pointer from its 16-byte 
 
 Batch 198: `btkNMSRecord::GetFieldValue` reads the value pointer at offset `0x8` in its 16-byte field record, and `nmsRecGetFieldValue` tail-jumps to it (ordinals 3965 and 7373; 2 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (948 object functions checked).
 
+Batch 199 reverified five NMS record parks by original Release extent (77–283 bytes); the native gate remained clean at 948 checked functions.
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
+- `btkNMSRecord::Add` / `nmsRecAdd` remain parked: the 283-byte method constructs temporary strings and calls the record insertion path; the current record model has no matching conversion or allocation helpers (C wrapper ordinal 7365).
+- `btkNMSRecord::Clear` / `nmsRecClear` remain parked: the 226-byte method tears down the record through virtual cleanup calls and an element loop; the current record model lacks the owned-container and destructor path (C wrapper ordinal 7369).
+- `btkNMSRecord::GetFieldValueByName` / `nmsRecGetFieldValueByName` remain parked: the 164-byte method converts the search name, walks fields, and cleans up temporary strings; that conversion/search path is not modeled (C wrapper ordinal 7374).
+- `btkNMSRecord::HasField` / `nmsRecHasField` remain parked: the 135-byte method converts a name and invokes the field search helper; the current record model lacks those helpers (C wrapper ordinal 7376).
+- `btkNMSRecord::IsAlive` / `nmsRecIsAlive` remain parked: the 77-byte method calls a status helper with record flags and cleans up its temporary state; the required status helper is not modeled (C wrapper ordinal 7377).
 
 ## Parked and remaining
 
