@@ -114,8 +114,6 @@ public partial class MathNodeToRlTransformer
     private const string ae = "(eval (symbolic() ui_result1))";
     [global::Quire.Mirror.MirrorStub]
     private global::System.Collections.Generic.IList<string> a(global::Quire.EquationEditor.Tree.MathNode A_0, global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode> A_1, global::Quire.EquationEditor.Tree.MathNode A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerable<string> a(global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode> A_0, global::Quire.EquationEditor.Tree.MathNode A_1, int A_2, string A_3, bool A_4 = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToRlTransformer+PositionsToLabel, Ptc.EquationEditor")]
     public partial class PositionsToLabel : global::System.Tuple<int[], string>

@@ -494,6 +494,13 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
   - The regex literal `\d` needs a doubled backslash in the C# source.
 - Release IL gate after rebasing onto current main: PASS, 3521 exact, 0 failures.
 
+## Batch 34 (MathNodeToRlTransformer `IEnumerable<string> a(IList<MathNode>, MathNode, int, string, bool)`): verified
+
+- 782-byte body, `[opt] bool isWithinSolveBlock = false`. Implemented in `Mirrored/EquationEditor.Tree.Transform.MathNodeToRlTransformer.Members.cs` with `[MirrorVerified("Release IL")]`; generated stub removed from the `.g.cs`.
+- Uses the existing static fields `b__`, `c__`, `e__`, `f__` (set by the hand-written static constructor); they are not changed.
+- Shape note: `Transform(node, null)` is ambiguous between the two overloads, so the calls pass `(IDictionary<string, PositionsToLabel>)null` as the other `Transform` call sites do.
+- Release IL gate: PASS, 3523 exact, 25 missing (unchanged), 0 failures. This overload changed from generated stub to exact.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:

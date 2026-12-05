@@ -398,6 +398,104 @@ public partial class MathNodeToRlTransformer
         return false;
     }
 
+    [MirrorVerified("Release IL")]
+    private IEnumerable<string> a(IList<MathNode> evaluationNodes, MathNode node, int index, string variable, bool isWithinSolveBlock = false)
+    {
+        string resultName = string.Format("{0}{1}", b__, index);
+        string text;
+        var lines = new List<string>(4);
+        MathNode first = node[0];
+        if (node.DescriptorName == "ScriptableControl")
+        {
+            if (((IInputScriptableWithInputNodeInfo)node.NodeInfo).IsInputsExists)
+            {
+                text = string.Format("(fragment {0})", string.Concat(new[]
+                {
+                    string.Format("(define:0x{0:x8}", 1), " ",
+                    string.Format("(subscript:0x{0:x8}", 2), " ",
+                    string.Format("mc_script{{VARIABLE}}:0x{0:x8}", 3), " ",
+                    string.Format("(string \"input\"{{}}:0x{0:x8})", 4),
+                })) + string.Format(" {0}))", h(node));
+                lines.Add(text);
+            }
+
+            return lines;
+        }
+
+        if (first.IsEvaluation)
+        {
+            if (node.DescriptorName == "EVALUATION")
+            {
+                text = string.Format("(progn:0x{0:x8} ,%-)", 65535u);
+            }
+            else
+            {
+                text = string.Format("{0}{1}", b__, index - 1);
+            }
+        }
+        else
+        {
+            text = Transform(first, (IDictionary<string, PositionsToLabel>)null);
+            if (node.EquationRootNode.DescriptorName != "DEFINITION")
+            {
+                text = string.Format(f__, text);
+            }
+            else if (variable != null && node.DescriptorName == "SYMBOLIC_EVALUATION")
+            {
+                lines.Add(string.Format("(%undefine-subscripts {0})", variable));
+            }
+        }
+
+        if (node.DescriptorName == "SYMBOLIC_EVALUATION")
+        {
+            MathNode symbolic = node[1];
+            lines.Add(string.Format("(define-only-symbolic:0x{0:x8} {1} {2} {3})", node.RLID, resultName, text, Transform(symbolic, (IDictionary<string, PositionsToLabel>)null)));
+            if (a(evaluationNodes, isWithinSolveBlock))
+            {
+                lines.Add(ae);
+            }
+
+            return lines;
+        }
+
+        string label = variable ?? resultName;
+        lines.Add(string.Format(e__, label, text));
+        string value = Transform(node[1], (IDictionary<string, PositionsToLabel>)null).Trim();
+        string scale;
+        if (string.IsNullOrEmpty(value))
+        {
+            if (!a(evaluationNodes, isWithinSolveBlock))
+            {
+                lines.Add("nil");
+            }
+
+            scale = string.Empty;
+        }
+        else
+        {
+            value = a(variable, value);
+            lines.Add(string.Format(e__, c__, value));
+            scale = c__;
+        }
+
+        if (variable != null)
+        {
+            lines.Add(string.Format("(eval:0x{0:x8} (numeric (eval_range_loops {1})) {2})", node.RLID, variable, scale));
+        }
+        else
+        {
+            lines.Add(string.Format("(eval:0x{0:x8} (numeric {1}) {2})", node.RLID, resultName, scale));
+        }
+
+        if (variable != null)
+        {
+            string bindings = string.Format("(%bindings-range-looped {0})", variable);
+            lines.Add(string.Format("(eval:0x{0:x8} (numeric {1}) {2})", node.RLID, bindings, scale));
+        }
+
+        return lines;
+    }
+
     private static string a(string variable, string rl)
     {
         if (variable.IsNullOrEmpty() || rl.IsNullOrEmpty())
