@@ -7,6 +7,32 @@ namespace Quire.EquationEditor.Tree.Scoping;
 
 public partial class LinearSegment
 {
+    // Mathcad stores the node array before the Object constructor runs; a field initializer reproduces that order.
+    private readonly Quire.Native.PtcEquationEditor.s[] c = new Quire.Native.PtcEquationEditor.s[2];
+
+    [MirrorVerified("Release IL")]
+    public LinearSegment()
+    {
+    }
+
+    [MirrorVerified("Release IL")]
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    public LinearSegment(MathNode leftNode, MathNode rightNode)
+    {
+        if (leftNode == null)
+        {
+            throw new System.ArgumentNullException("leftNode", "must specify a valid left node");
+        }
+
+        if (rightNode == null)
+        {
+            throw new System.ArgumentNullException("rightNode", "must specify a valid right node");
+        }
+
+        LeftNode = leftNode;
+        RightNode = rightNode;
+    }
+
     [MirrorName("b")]
     private const int b_ = 1;
 
