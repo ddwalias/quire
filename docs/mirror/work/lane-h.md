@@ -1,5 +1,11 @@
 # Lane H: efistatsci_.dll → Quire.Native.EfistatsciImpl
 
+## Continuation update (2026-12-05, discrete cosine closure)
+
+- **Small consumer dispatcher:** `siguniv_transform_discrete_cosine_II` (74 bytes) was measured in three source forms. The first two compiled byte exact; the conditional/cmov form measured 44 bytes. It calls the non-exact typed export, so it cannot land yet.
+- **Re-verified park:** `sigdbl_transform_discrete_cosine_II` (367 bytes) was measured at 318 bytes with a direct separable DCT helper, 363 bytes after giving the helper the original four-argument shape and marking it noinline, and 325 bytes with a shared cleanup return. Five-minute searches on the first two shapes made 162 attempts each and remained at 0.4724 and 0.4550 similarity. The original calls exact `matdbl_assign` and `matdbl_transpose` around a private 1773-byte DCT core at RVA 0x9CB70; the candidate direct DCT helper does not match that target.
+- Candidate source and the temporary `matdbl_transpose` declaration were discarded. No DCT export landed; the clean focused native gate remains 393 exact exports.
+
 ## Continuation update (2026-12-05, moment closure)
 
 - **Smallest image consumer next:** `imguniv_moment_invariant` (73 bytes) compiles byte exact as a double-input/double-output wrapper. It calls `imgdbl_moment_invariant`, so the wrapper cannot land until the typed target and its call closure are exact.
