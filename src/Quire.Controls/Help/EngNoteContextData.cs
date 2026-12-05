@@ -13,7 +13,7 @@ public static partial class EngNoteContextData
     private const string HelpEnvVarNameKey = "HelpEnvVarName";
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("GeneratedRegex (re-verified: Quire.Controls Release IL fails) emits a nested <RegexGenerator_g> class whose members have no Mathcad counterpart in the completeness check, and the ldsfld Instance target is in this assembly while Mathcad reads it from Ptc.Controls")]
+    [global::Quire.Mirror.MirrorBlocked("Measured with the gate: [GeneratedRegex] (shape 1) fails 11 rows: the nested <RegexGenerator_g>...KeyValuePairRegex_0 and its RunnerFactory/Runner types have no Mathcad counterpart, and the body ldsfld targets the Quire nested Instance field (Mathcad reads Ptc.Controls); the GeneratedCode attribute version also differs (compiler build)")]
     private static Regex KeyValuePairRegex() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public static void Parse(string[] contextData)

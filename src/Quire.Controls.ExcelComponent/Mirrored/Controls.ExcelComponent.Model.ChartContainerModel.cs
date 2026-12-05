@@ -349,7 +349,51 @@ public partial class ChartContainerModel
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad calls get_ChartObject before CreateEmptyChartMinMax and keeps no chart-object local, with ChartMinMax as the last slot; a local for the chart object or a ChartMinMax declared in the try block moves the slot or the call order, and no other spelling tried emits both")]
-    public void ClearTracesAndLimits() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void ClearTracesAndLimits()
+    {
+        DebugTools.LogData("ChartContainerModel.ClearTraces: Start");
+        lock (_dataLimitsLock)
+        {
+            _dataLimitsDict = null;
+        }
+
+        AddImageFreezeSource(ImageFreezeSources.SynchronousUpdate);
+        try
+        {
+            int num = 0;
+            foreach (uint currentTraceId in CurrentTraceIds)
+            {
+                TraceData data = new TraceData
+                {
+                    m_type = ChartAppType.xy_chart,
+                    m_minMax = CreateEmptyChartMinMax(),
+                    m_arrXLength = 0,
+                    m_arrYLength = 0,
+                    m_arrZLength = 0,
+                    m_sectionLength = 0,
+                    m_X = null,
+                    m_Y = null,
+                    m_Z = null,
+                    m_uniqueId = ChartTraceCalculatable.TraceIdForChartApp(currentTraceId),
+                };
+                ChartObject.setTraceData(ref data);
+                num++;
+            }
+
+            // The block keeps the chart-object and ChartMinMax locals after the loop locals, and the chart-object local keeps the Mathcad call order (IL).
+            {
+                ChartAppOLE chartObject = ChartObject;
+                ChartMinMax data2 = CreateEmptyChartMinMax();
+                chartObject.setChartMinMax(ref data2);
+            }
+        }
+        catch (Exception ex)
+        {
+            DebugTools.FailAssertion(ex);
+        }
+        finally
+        {
+            RemoveImageFreezeSource(ImageFreezeSources.SynchronousUpdate);
+        }
+    }
 }

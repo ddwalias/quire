@@ -47,6 +47,7 @@ public partial class RtfDocConstructor
     }
 
     [MirrorStub]
+    [MirrorBlocked("Mathcad calls the private instance PopulateRtfTree with callvirt (non-virtual, but the receiver is a fresh constructor result); Roslyn emits call for a non-virtual private method, so the body otherwise matches and the one call differs (measured: gate calls differ at #18; a local receiver also emits call)")]
     public static RtfTree PrepareRtf(IEnumerable<IRtfItemBase> rtfItems, Size pageSize, Size pageBodySize, bool isSavingWholeDocument)
         => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 

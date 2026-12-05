@@ -88,7 +88,7 @@ public partial class McdxSerializer
         throw args.Exception;
     }
 
-    // Parked: Mathcad keeps the method-entry display class in a local; Roslyn emits newobj and dup for the same captures.
+    // Parked (measured, release IL): Mathcad keeps the display class in local 0 (newobj; stloc.0; ldloc.0 before each store). Shapes tried: (1) lambdas at method scope: Roslyn emits newobj; dup for each capture store and no display-class local; (2) local functions: different closure layout (no delegate locals, names <PackImage>g__...); (3) lambdas inside a nested block: still newobj; dup. No shape stores the display class to a local.
     public static string PackImage(PackagePart sourcePackagePart, ISerializationHelper serializationHelper, Uri imageSourceUri, byte[] imageSourceStreamHash, BitmapSource image, string uniqueImageName, string imageExtension) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public static string PackFile(PackagePart sourcePackagePart, string sourceFileName, string pathInPackage, string relationshipUri, string mimeType)

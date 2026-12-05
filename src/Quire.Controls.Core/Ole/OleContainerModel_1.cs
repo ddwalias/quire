@@ -142,7 +142,7 @@ public abstract partial class OleContainerModel<TPersistentData> : IPublicOleCon
     public Size OleViewportSize
     {
         get => SizeData.OleViewportSize;
-        // Parked: Mathcad's original compiler allocated the struct temporary in slot 0 before user variables num and num2; modern Roslyn always orders user locals before expression temporaries (slot 2 or 3) and adds a defensive copy when using assignment expressions.
+        // Parked (measured, release IL): Mathcad re-reads the getter into slot 0 before each use and loads num before the getter for the ratio. Shapes tried: (1) reassigning a named local before each read with the early-return guards: the two guard branches have the opposite polarity and num is loaded after the getter; (2) the positive `||` form with (oleViewportSize = OleViewportSize).Width inline: Roslyn adds a Size temporary (local 3) with dup, so the local layout differs; (3) inline property reads with no named reassignment: the getter is stored in a temporary slot other than 0.
         set => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
