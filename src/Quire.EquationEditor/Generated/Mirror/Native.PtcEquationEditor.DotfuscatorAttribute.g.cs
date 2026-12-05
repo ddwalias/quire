@@ -16,9 +16,5 @@ public sealed partial class DotfuscatorAttribute : global::System.Attribute
     [global::Quire.Mirror.MirrorStub]
     private int c;
     [global::Quire.Mirror.MirrorStub]
-    public string A { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public int C { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
     public DotfuscatorAttribute(string a, int c) { }
 }
