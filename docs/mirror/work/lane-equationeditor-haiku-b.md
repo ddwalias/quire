@@ -413,3 +413,13 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
   generated `ref` declaration was wrong. Stubs for the two methods removed; the data fields and nested structs stay
   as generated (they carry MirrorName/MirrorOf already).
 - Gate: 3479 exact, 0 failures.
+
+## large, unstarted, for the Codex EquationEditor worker
+
+Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:
+
+- `Ptc.EquationEditor.Tree.Transform.ComboBoxInputControlDataToSExpressionTransform.Transform(IInputControlDataCalculatedValue)`:
+  3870 bytes (0xf1e). Type-test chain over the control types, with about 75 locals and interpolated strings
+  (`DefaultInterpolatedStringHandler`). Quire stub: `Generated/Mirror/EquationEditor.Tree.Transform.ComboBoxInputControlDataToSExpressionTransform.g.cs`.
+
+No other open body measured over 1.5 KB. Open bodies under that size stay with this lane (for example `StringToComboBoxMathTransformerForConvertor.bm` 942 bytes, `bn` 644 bytes, `EquationModel.Find` 780 bytes, and the `MathNodeToRlTransformer` `a` overloads 35 to 882 bytes).
