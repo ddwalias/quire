@@ -347,6 +347,8 @@ Batch 184: `btkStreamBase::CheckIORC` maps serializer statuses 2, 3, and 4 to st
 
 Batch 185: `btkStreamBase::Use` stores the serializer pointer and dispatches `OnUseSerializer` (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (934 object functions checked).
 
+- `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
