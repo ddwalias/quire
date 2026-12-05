@@ -305,6 +305,8 @@ Batch 163: `memchr`, narrow `strstr`, and wide `wcsstr` CRT forwarding exports (
 
 Batch 164: `FreeByCxxArrDelete` narrow/wide and global array/scalar delete forwarding exports, `std::_Default_allocate_traits::_Allocate`, and `btkProcess::GetCurrentId` (8 exports). The C++ operator thunks and Win32 process-ID import thunk match their original targets; `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (896 object functions checked).
 
+Batch 165: `std::_Uninitialized_copy_unchecked` and `std::uninitialized_copy` for path pointers now alias the already verified `std::_Copy_memmove` body at the same original RVA (2 exports). The original copy body is 48 bytes and calls the `memmove` import thunk; `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (896 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.
@@ -327,7 +329,6 @@ Batch 164: `FreeByCxxArrDelete` narrow/wide and global array/scalar delete forwa
 - `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
 - `std::_Uninitialized_move` for logger pointers remains parked after explicit instantiation left the decorated export unresolved at link time.
-- `std::_Uninitialized_copy_unchecked` for path pointers remains parked: its candidate calls `memcpy`, while Mathcad calls the `memmove` import thunk.
 - The 16-byte allocation/deallocation helpers remain parked: both allocation candidates differ at their overflow branch, deallocation is shorter than the original, and the family introduces exception exports with byte mismatches and unverified targets.
 - The string-tree `_Kfn` key extractor remains parked after direct instantiation left its export unresolved and an explicit specialization did not match the standard-library declaration.
 - `std::_Tree<...>::_Lower_bound_duplicate` remains parked after direct member instantiation did not emit the exported symbol.
@@ -339,4 +340,5 @@ Batch 164: `FreeByCxxArrDelete` narrow/wide and global array/scalar delete forwa
 - `btkStrBuf::EndModify` remains parked: the empty virtual method body was not emitted from the minimal class declaration, even with a global vtable anchor.
 - `thrGuard::SetIdleInterval`, `btkSocketStreamBuf::set_itimeout`, and `btkIPipeSBuf::set_timeout` remain parked: the by-value `btkTimeval` parameter emits a 20-byte candidate because its copy constructor materializes a local copy, against eight-byte originals.
 - `btkMemCmp<wchar_t>` remains parked: the `memcmp` candidate is 8 bytes against the 54-byte original.
+- `thrThread::GetCurrent` and its `thrThread_GetCurrent` alias remain parked after verifying their shared 36-byte body: it reads a thread-local key at RVA `0x1c1590`, returns null when unset, and otherwise jumps through the `TlsGetValue` import. The current project models the thread ID helper only and does not have Mathcad's TLS key state to reproduce this path.
 - The remaining export families have not yet been classified or implemented. Continue by families; verify each parked family against the original before recording its reason.
