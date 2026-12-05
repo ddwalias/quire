@@ -137,13 +137,13 @@ public partial class ContourUtil
         }
         array[count] = array[0];
         array2[count] = array2[0];
-        double num2 = 0.0;
+        double areaSum = 0.0;
         for (int i = 0; i < count; i++)
         {
-            num2 += (array[i + 1] + array[i]) * (array2[i + 1] - array2[i]);
+            areaSum += (array[i + 1] + array[i]) * (array2[i + 1] - array2[i]);
         }
-        num2 *= 0.5;
-        return num2;
+        areaSum *= 0.5;
+        return areaSum;
     }
 
     private double interpGridData(double x, double y, glMesh grid)
