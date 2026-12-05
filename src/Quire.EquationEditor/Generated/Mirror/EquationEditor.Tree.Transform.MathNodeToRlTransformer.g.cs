@@ -183,8 +183,6 @@ public partial class MathNodeToRlTransformer
         public global::Quire.EquationEditor.Tree.Transform.MathNodeToRlTransformer a_;
         [global::Quire.Mirror.MirrorStub]
         public global::Quire.EquationEditor.Tree.MathNode b;
-        [global::Quire.Mirror.MirrorStub]
-        internal string a(global::System.ValueTuple<global::Quire.EquationEditor.Tree.MathNode, global::Quire.EquationEditor.Tree.MathNode> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Transform.MathNodeToRlTransformer+d, Ptc.EquationEditor")]

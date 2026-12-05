@@ -414,6 +414,21 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
   as generated (they carry MirrorName/MirrorOf already).
 - Gate: 3479 exact, 0 failures.
 
+## Batch 24 (MathNodeToRlTransformer closure c_.a): parked
+
+- Member: `MathNodeToRlTransformer+c.a((MathNode value, MathNode unit))` (35-byte body), calls the captured transformer's private `a(MathNode, MathNode, int)` with the RLID of the captured node.
+- Measured shapes, all with the same first difference at call #1 (`callvirt` in Quire, `call` in Mathcad):
+  1. `a_.a(pair.value, pair.unit, b.RLID)` (direct field receiver): callvirt.
+  2. `var transformer = a_; return transformer.a(...)` (local receiver): callvirt.
+  3. Same mechanism as the already-blocked closures `i_` and `j_` (captured transformer receiver), so no idiomatic form emits `call` from a closure holder.
+- Placeholder stub kept in Mathcad order in `Mirrored/EquationEditor.Tree.Transform.MathNodeToRlTransformer.Closures.cs` with `MirrorBlocked`; generated stub removed from the `.g.cs`.
+
+## Batch 25 (TypeoverState ICloneable.Clone and AreMatrixCellsInTypeover)
+
+- `object ICloneable.Clone() => Clone();` (7-byte body).
+- `AreMatrixCellsInTypeover()` (65-byte body): `base.a()` guard, then `FindCommonAncestor(LeftNode, RightNode)` compared with `MATRIX` or `ScriptableControl`. `base.a()` is required because `TypeoverState.a()` (excluded nodes) shadows `NavigatorSegment.a()`.
+- Release IL gate: PASS, 3485 checked, 3485 exact, 0 failures.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:

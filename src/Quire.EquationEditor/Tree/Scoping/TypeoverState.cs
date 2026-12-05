@@ -94,6 +94,21 @@ public partial class TypeoverState
     public TypeoverState Clone() => new TypeoverState(this);
 
     [MirrorVerified("Release IL")]
+    object ICloneable.Clone() => Clone();
+
+    [MirrorVerified("Release IL")]
+    public bool AreMatrixCellsInTypeover()
+    {
+        if (!base.a())
+        {
+            return false;
+        }
+
+        MathNode ancestor = MathNode.Utilities.FindCommonAncestor(LeftNode, RightNode);
+        return ancestor.DescriptorName == "MATRIX" || ancestor.DescriptorName == "ScriptableControl";
+    }
+
+    [MirrorVerified("Release IL")]
     public IEnumerable<MathNode> ExcludedNodes => b();
 
     [MirrorVerified("Release IL")]

@@ -13,10 +13,6 @@ public partial class TypeoverState : global::Quire.EquationEditor.Tree.Scoping.N
 {
     [global::Quire.Mirror.MirrorStub]
     public global::System.Collections.Generic.IList<global::Quire.EquationEditor.Tree.MathNode> TypeoverNodes { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    object global::System.ICloneable.Clone() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public bool AreMatrixCellsInTypeover() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.Scoping.TypeoverState+a, Ptc.EquationEditor")]
     private sealed partial class a_

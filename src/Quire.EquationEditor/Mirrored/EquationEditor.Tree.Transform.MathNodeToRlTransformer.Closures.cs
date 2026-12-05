@@ -339,6 +339,13 @@ public partial class MathNodeToRlTransformer
     [MirrorBlocked("Mathcad loads the format string before the Stack locals are created, which a C# string.Format call cannot emit")]
     private string a(MathNode comparison) => throw MirrorStub.NotImplemented();
 
+    partial class c_
+    {
+        [MirrorStub]
+        [MirrorBlocked("Mathcad calls the captured transformer with call; a non-this receiver is emitted as callvirt (same as i_ and j_)")]
+        internal string a((MathNode value, MathNode unit) pair) => throw MirrorStub.NotImplemented();
+    }
+
     partial class h_
     {
         internal bool a(KeyValuePair<MathNode, int> pair) => pair.Value == a_;
