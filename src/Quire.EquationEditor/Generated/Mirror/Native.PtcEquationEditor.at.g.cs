@@ -42,20 +42,6 @@ internal partial class at
         [global::Quire.Mirror.MirrorName("f")]
         public global::Quire.Native.PtcEquationEditor.aq f_;
         [global::Quire.Mirror.MirrorStub]
-        public c_(int A_0) { }
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.IDisposable.Dispose() { }
-        [global::Quire.Mirror.MirrorStub]
         bool global::System.Collections.IEnumerator.MoveNext() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        void global::System.Collections.IEnumerator.Reset() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::System.Collections.Generic.IEnumerator<global::Quire.Delegate2<global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle>, global::Quire.Native.PtcEquationEditor.aq>> global::System.Collections.Generic.IEnumerable<global::Quire.Delegate2<global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle>, global::Quire.Native.PtcEquationEditor.aq>>.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-        [global::Quire.Mirror.MirrorStub]
-        global::Quire.Delegate2<global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle>, global::Quire.Native.PtcEquationEditor.aq> global::System.Collections.Generic.IEnumerator<global::Quire.Delegate2<global::System.Collections.Generic.LinkedListNode<global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle>, global::Quire.Native.PtcEquationEditor.aq>>.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-        [global::Quire.Mirror.MirrorStub]
-        object global::System.Collections.IEnumerator.Current { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
     }
 }

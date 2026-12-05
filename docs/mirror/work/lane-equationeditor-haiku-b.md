@@ -447,6 +447,13 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
 - Placeholders are `[MirrorStub][MirrorBlocked]` in Mathcad order in `Tree/Scoping/TypeoverState.cs`; generated stubs removed from the `.g.cs`.
 - Release IL gate: PASS, 3495 exact, 0 failures.
 
+## Batch 28 (Native at iterator c_): constructor, Dispose, Reset, Current x2, typed GetEnumerator verified; two parks
+
+- Verified: `c_(int)` (25 bytes), `IDisposable.Dispose` (9, sets state -2), `IEnumerator.Reset` (6), `IEnumerator<Delegate2>.Current` (7), `IEnumerator.Current` (7), `IEnumerable<Delegate2>.GetEnumerator` (67, same reuse pattern as `d_`, then `iterator.e = f_`).
+- Left open for the next batch: `MoveNext` (476 bytes; builds Delegate2 values from `at` methods with `ldftn`).
+- Parked `IEnumerable.GetEnumerator` (7 bytes): same first difference as batch 27 (`call` to the explicit typed method, `callvirt` through the interface).
+- Release IL gate: PASS, 3502 exact, 0 failures.
+
 ## large, unstarted, for the Codex EquationEditor worker
 
 Bodies over about 1.5 KB of Mathcad IL (measured from `Code size`), left unstarted by this lane and not parks:
