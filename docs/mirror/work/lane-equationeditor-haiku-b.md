@@ -337,3 +337,22 @@ classes), the abstract and interface declarations of the `Native` obfuscated typ
 
 Maintainer regeneration item: the bare field stubs (about 490 generated field declarations plus their `MirrorName`
 lines, mostly `Panceaux` data fields and `Tree` read-only fields). They have no Release IL body.
+
+## Batch 16 (LinearSegment constructors; MathTransformer members)
+
+- `Tree.Scoping.LinearSegment()` and `LinearSegment(MathNode, MathNode)`: Release IL exact. Mathcad stores the node
+  array before the `Object` constructor, so the array is a field initializer and the two constructors are hand-written
+  with `[SkipLocalsInit]` on the two-argument form. The field stub `c` and both constructor stubs are removed from the
+  Generated file in the same commit.
+- `DotfuscatorAttribute(string, int)`: still parked. Three measured shapes (plain assignment, tuple deconstruction,
+  explicit base call) all emit the parameter stores before the base call; Mathcad duplicates `this` before it.
+- `PersistentDataObjects.MathTransformer`: static constructor, `MathNode`, `ResultNode` and `a()` (the `HasUnitOverride`
+  getter, Mathcad method `a`) exact. The static singleton of type `XmlNodeToMathNodeTransform` is `a__` with
+  `[MirrorName("a")]`, because the method `a()` takes the name in C#. The four static fields move into the hand-written
+  partial and their stub lines are removed from the Generated file in the same commit.
+  - `ResultNode` first differed in the `"real"`/`"complex"` test. The form that matches is
+    `if (!(localName == "real" || localName == "complex"))`; `!=` calls `op_Inequality` (Mathcad calls `op_Equality`), and `is not (...)` adds a branch.
+- Gate after this batch: 3456 exact, 0 failures in the lane's members. The remaining three failures are Codex-owned
+  `m::a6`, `m::aw`, `m+a_::.cctor`, present on the base and not touched here.
+
+Maintainer regeneration item (unchanged): bare generated field stubs remain in the Generated files.

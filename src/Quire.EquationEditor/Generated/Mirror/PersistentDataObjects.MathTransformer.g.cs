@@ -11,16 +11,4 @@ namespace Quire.PersistentDataObjects;
 [global::Quire.Mirror.MirrorOf("Ptc.PersistentDataObjects.MathTransformer, Ptc.EquationEditor")]
 public partial class MathTransformer
 {
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::Quire.EquationEditor.Tree.Transform.XmlNodeToMathNodeTransform a;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::Quire.EquationEditor.Tree.Transform.MathNodeToXmlTransform b;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::Quire.Native.PtcEquationEditor.ax c;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::Quire.Calculation.Core.XmcdToIResultNodeTransform d;
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.MathNode MathNode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.Calculation.Core.IResultNode ResultNode { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 }
