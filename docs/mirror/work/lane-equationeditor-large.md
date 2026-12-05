@@ -37,4 +37,6 @@
 - Batch 27: implemented `bp.b(MathNode, Direction)` and the `bh` constructor/overrides. Release IL gate PASS; landed as `342b67768` after refreshed-base validation.
 - Batch 28 in progress: implemented the `bg` constructor and fields. Release IL PASS, 3,490 checked; `.mirror-cache/release-il-a6277fdf8581/release-il.json`. Pending lane gate.
 - Batch 29 in progress: implemented the `bl` constructor, fields, fixity helper, and left/right insertion checks. Release IL shows all four methods exact; `.mirror-cache/release-il-0d896d7f3d12/release-il.json`. Pending lane gate.
+- Batch 29: `bl` constructor, fields, fixity helper, and left/right insertion checks are exact. Release IL gate PASS; landed as `828b8a4b1` after refreshed-base validation.
+- Batch 30 in progress: implemented the `bj` constructor and fields. Release IL PASS, 3,508 checked; `.mirror-cache/release-il-8744059b912a/release-il.json`. Pending lane gate.
 - Remaining: assigned `bp.a(Direction)` still differs; `bg` overrides, `bl`, `bo`, `bj`, `a2`, `g`, and `bq` members still need implementation/reference review. Continue with the smallest remaining assigned types, then use the Haiku handoff list at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
