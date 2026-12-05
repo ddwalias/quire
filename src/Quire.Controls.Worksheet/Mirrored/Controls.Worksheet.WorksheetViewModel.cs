@@ -981,7 +981,7 @@ public void TraverseWhiteboardItems(IEnumerable<IWhiteboardItem> wbiCollection, 
 private global::Quire.Controls.Worksheet.WorksheetDragger _worksheetDragHandler;
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Closure ordinal now 205 as Mathcad, measured with field _worksheetDragHandler declared before this method (it was after it, which gave 204). Body still differs: Mathcad keeps bool flag in local 1 before Size and float64, and keeps flag = false after the DisplayClass setup. Flag at the bottom: first difference #17 (Size before bool). Flag at the top: initial store dropped, first difference #5.")]
+    [global::Quire.Mirror.MirrorBlocked("Closure ordinal 205 as Mathcad (field _worksheetDragHandler declared before this method). Body parked on the flag store: Mathcad emits ldc.i4.0/stloc.1 for flag = false after the early returns; Roslyn Release drops that constant store in every shape measured (flag declared at the bottom: first difference #17 with Size before bool; declared at the top: #5; declared after the checks: #17; bool flag; flag = false; after the checks: #17). The store is elided, so the local slot cannot be produced by a Roslyn-emitted bool store of false.")]
     public bool CanDeleteVerticalSpace(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void DeleteActiveItem()
