@@ -564,9 +564,11 @@ public partial class MathNodeToRlTransformer
         return a(node, format, null);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
-    private string o(MathNode node) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string o(MathNode node)
+    {
+        return string.Format("(op_matcol:0x{1:x8} {2} {3})", string.Empty, node.RLID, Transform(node[0], (IDictionary<string, PositionsToLabel>)null), d(node[1], d__));
+    }
 
     [MirrorStub]
     [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
@@ -670,7 +672,7 @@ public partial class MathNodeToRlTransformer
     }
 
     [MirrorStub]
-    [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
+    [MirrorBlocked("Mathcad keeps the alternate-form index, the first loop index and the InlineArray5 format temp in local slots 2, 7 and 6; the natural scoping of the nodes loop and the two format branches assigns different slots (first difference at the first loop index store)")]
     private string b(MathNode node) => throw MirrorStub.NotImplemented();
 
     private void a(MathNode node, Stack<string> operators, Stack<string> operands)

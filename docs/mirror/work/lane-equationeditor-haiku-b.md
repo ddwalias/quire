@@ -307,3 +307,14 @@ Notes for the next reader:
   `foreach` that invokes the registered delegates.
 
 Still open: the `MathNodeToRlTransformer` static constructor, which blocks `o` and `b` (see batch 9).
+
+## Batch 14 (MathNodeToRlTransformer.o and b; static constructor check)
+
+- The static constructor is already mirrored (landed in c1b518b78, `Members.cs`), so the batch 9 `.cctor` blocker is stale.
+- `o` (`op_matcol`, 4 format arguments through the ReadOnlySpan overload): Release IL exact.
+- `b(MathNode)` (Mathcad 444 bytes, alternate-form pair branch and the backward loop): parked. Mathcad keeps the
+  alternate-form index in slot 2, the first loop index in slot 7 and the InlineArray5 temp in slot 6. Every natural
+  scoping tried (hoisted formats, shared index, renamed loop indices) left the first loop index one slot off
+  (first difference: `stloc` slot 8 vs 7).
+- The `n::a6` failure in the gate (Codex-owned `n`, calls into `EquationModel+b`) is present on the clean main
+  (97e02391c) with no edits from this lane. It came from another lane's landing, so it is not part of this batch.
