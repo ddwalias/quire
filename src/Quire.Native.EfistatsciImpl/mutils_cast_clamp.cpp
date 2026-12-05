@@ -4,6 +4,26 @@
 
 namespace mutils {
 
+EFI_EXPORT void matdbl_cast_to_s16(const _double_mat *src, unsigned char clamp, void *context, _sint16_mat *dst) {
+    check_src_f(src);
+    check_dst_f(dst);
+    if (src->rows != dst->rows || src->cols != dst->cols) Efi::Throw("array size mismatch", ~0ull);
+    for (int i = 0; i < src->size; ++i) {
+        double value = floor(src->data[i] + 0.5);
+        if (value < -32767.0) {
+            if (!clamp) Efi::Throw("overflow", ~0ull);
+            dst->data[i] = -32767;
+        } else if (value > 32767.0) {
+            if (!clamp) Efi::Throw("overflow", ~0ull);
+            dst->data[i] = 32767;
+        } else {
+            dst->data[i] = static_cast<short>(value);
+        }
+    }
+    double work = (double)src->size * 5.0;
+    if (work > 0.0) mutil_interrupt_inline(work, nullptr, context);
+}
+
 EFI_EXPORT void matdbl_cast_to_flt(const _double_mat *src, unsigned char clamp, void *context, _float_mat *dst) {
     check_src_f(src);
     check_dst_f(dst);
