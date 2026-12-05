@@ -408,10 +408,15 @@ internal partial class PlotAxis3D
         return AxisDirection.Y > 0.0;
     }
 
-    // Parked: Mathcad stores the inner MaterialGroup and GeometryModel3D in locals before duping ModelVisual3D for Content; modern Roslyn emits dup immediately after newobj with no locals.
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the new ModelVisual3D on the evaluation stack (dup) across the MaterialGroup and GeometryModel3D construction with two locals; Roslyn emits a named local for it (locals and stack shape differ)")]
-    private ModelVisual3D CreateTickmarkModelVisual3D(MeshGeometry3D mesh) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private ModelVisual3D CreateTickmarkModelVisual3D(MeshGeometry3D mesh)
+    {
+        ModelVisual3D modelVisual3D = new ModelVisual3D();
+        MaterialGroup materialGroup = new MaterialGroup();
+        materialGroup.Children.Add(BaseModel.Material);
+        GeometryModel3D content = new GeometryModel3D(mesh, materialGroup);
+        modelVisual3D.Content = content;
+        return modelVisual3D;
+    }
 
     private void AddTickmarksToMeshAndPositionLabels(Point3DCollection meshVertices, Int32Collection meshIndices)
     {
