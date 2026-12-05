@@ -38,6 +38,51 @@ internal partial class a2
         }
     }
 
+    private void q(b_ state)
+    {
+        if (!state.b__.IsPlaceholder || state.d_ == null)
+        {
+            return;
+        }
+
+        state.j = true;
+        MathNode parent = state.b__.ContainerRoot.Parent;
+        int indexInParent = state.b__.ContainerRoot.IndexInParent;
+        bq navigator = bq.d(new NavigatorState(state.b__));
+        NavigatorState nextState = NavigatorState.Empty;
+        if (navigator != null && navigator.d(Direction.Right))
+        {
+            nextState = navigator.b(Direction.Right);
+        }
+
+        MathNode root = state.b__.RootNode;
+        MathNode.Utilities.ReplaceNode(state.b__, state.d_);
+        if (state.b())
+        {
+            a__.b().a(root);
+        }
+
+        aq selection = new() { e = state.a() };
+        if (a__.c().a(state.d_.ContainerRoot, selection, state.f) == null)
+        {
+            return;
+        }
+
+        if (!a__.c().a(ref root, state.f, null, false))
+        {
+            return;
+        }
+
+        if (nextState.Current == null)
+        {
+            state.i = bq.c(Direction.Right, parent[indexInParent]).f();
+        }
+        else
+        {
+            state.i = new bq(nextState).b(Direction.Left);
+        }
+    }
+
     private static bool a(IMathNodeDescriptor first, IMathNodeDescriptor second)
     {
         if (second.ChildCount != first.ChildCount)
