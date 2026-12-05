@@ -114,6 +114,165 @@ internal partial class bg
         return b_.a();
     }
 
+    private new NavigatorState a()
+    {
+        int childCount = c.Descriptor.ChildCount;
+        int insertionIndex = -1;
+        int parentInsertionIndex = -1;
+        int splitIndex = -1;
+        MathNode ancestor = null;
+        bool useCurrentAncestor = false;
+        if (b.DescriptorName == c.ParentPairNaryDescriptorName && a_ == Direction.Right && !b.HasLastElement)
+        {
+            ancestor = b;
+            useCurrentAncestor = true;
+        }
+
+        bool usePreviousParent = false;
+        if (ancestor == null)
+        {
+            MathNode parent = b.Parent;
+            MathNode previousSibling = null;
+            if (b.IsPlaceholder && parent.Family == OperatorFamily.Program && b.IndexInParent > 0)
+            {
+                previousSibling = parent[b.IndexInParent - 1];
+            }
+
+            if (previousSibling != null && previousSibling.IsPairNary && !previousSibling.HasLastElement)
+            {
+                ancestor = previousSibling;
+                usePreviousParent = true;
+            }
+        }
+
+        if (ancestor == null)
+        {
+            ancestor = b.GetNearestAncestor(c.ParentPairNaryDescriptorName);
+        }
+
+        if (ancestor == null)
+        {
+            return NavigatorState.Empty;
+        }
+
+        if (useCurrentAncestor | usePreviousParent)
+        {
+            insertionIndex = ancestor.ChildCount;
+        }
+        else if (ancestor != b)
+        {
+            int ancestorPathIndex = b.PathFromAncestor(ancestor)[0];
+            if (ancestor.HasLastElement)
+            {
+                if (c.DescriptorName == ancestor.LastElementDescriptorName)
+                {
+                    return NavigatorState.Empty;
+                }
+
+                if (ancestorPathIndex == ancestor.ChildCount - 1)
+                {
+                    return NavigatorState.Empty;
+                }
+            }
+
+            MathNode containerRoot = b.ContainerRoot;
+            MathNode sourceParent = containerRoot.Parent;
+            if (ancestor != sourceParent && ancestor != sourceParent.Parent)
+            {
+                return NavigatorState.Empty;
+            }
+
+            int containerIndex = containerRoot.IndexInParent;
+            int sourceParentIndex = sourceParent.IndexInParent;
+            bool canInsertLeft = Quire.Native.PtcEquationEditor.bq.a(Direction.Left, b) && (a_ == Direction.Left || b.IsPlaceholder);
+            bool canInsertRight = Quire.Native.PtcEquationEditor.bq.a(Direction.Right, b) && (a_ == Direction.Right || b.IsPlaceholder);
+            if (b == containerRoot && containerRoot.IsContainerSlot(containerRoot.ChildCount - 1) && !containerRoot.AllowCaretOnRight)
+            {
+                canInsertRight = a_ == Direction.Right;
+            }
+
+            if (!(canInsertLeft | canInsertRight))
+            {
+                return NavigatorState.Empty;
+            }
+
+            if (sourceParent.IsInherentChildOfParent)
+            {
+                splitIndex = containerIndex + (canInsertRight ? 1 : 0);
+                if (splitIndex < sourceParent.ChildCount && splitIndex > 0)
+                {
+                    parentInsertionIndex = sourceParentIndex;
+                }
+
+                insertionIndex = sourceParentIndex + 1;
+                if (splitIndex <= 0)
+                {
+                    insertionIndex = sourceParentIndex;
+                }
+            }
+
+            if (sourceParent == ancestor)
+            {
+                insertionIndex = containerIndex + (canInsertRight ? 1 : 0);
+            }
+        }
+
+        if (insertionIndex < 0)
+        {
+            return NavigatorState.Empty;
+        }
+
+        if (c.DescriptorName == ancestor.LastElementDescriptorName && insertionIndex < ancestor.ChildCount - 1)
+        {
+            return NavigatorState.Empty;
+        }
+
+        if ((c.DescriptorName == ancestor.MiddleElementDescriptorName || c.DescriptorName == ancestor.AlternateMiddleElementDescriptorName) && !ancestor.PairNaryNodeCoincideWithMiddleSubOperator(c.DescriptorName))
+        {
+            return NavigatorState.Empty;
+        }
+
+        MathNode[] children = new MathNode[childCount];
+        for (int index = 0; index < childCount; index++)
+        {
+            children[index] = g().c();
+        }
+
+        if (parentInsertionIndex >= 0)
+        {
+            MathNode sourceNode = ancestor[parentInsertionIndex];
+            children[childCount - 1] = sourceNode.SplitNode(splitIndex);
+        }
+
+        if (usePreviousParent)
+        {
+            ancestor.Parent.RemoveChildren(ancestor.IndexInParent + 1, 1);
+        }
+
+        ancestor.InsertChildren(insertionIndex, children);
+        if (!d().a(ref ancestor, b_, null, false))
+        {
+            return NavigatorState.Empty;
+        }
+
+        if (c.DescriptorName == ancestor.AlternateMiddleElementDescriptorName)
+        {
+            ancestor.IsAlternateFormPairNary = true;
+        }
+        else if (c.DescriptorName == ancestor.MiddleElementDescriptorName)
+        {
+            ancestor.IsAlternateFormPairNary = false;
+        }
+
+        MathNode insertedNode = ancestor[insertionIndex];
+        if (insertedNode.IsInherentChildOfParent && parentInsertionIndex < 0)
+        {
+            insertedNode = insertedNode[0];
+        }
+
+        return Quire.Native.PtcEquationEditor.bq.c(Direction.Left, insertedNode).f();
+    }
+
     private new NavigatorState a(Direction direction, MathNode node, Fixity? originalFixity)
     {
         Direction outfixEnterSide = Direction.Indeterminate;
