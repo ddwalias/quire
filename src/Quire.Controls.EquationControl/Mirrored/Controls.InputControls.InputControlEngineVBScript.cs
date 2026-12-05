@@ -82,7 +82,7 @@ public abstract partial class InputControlEngineVBScript
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: the dynamic call sites match in order, but the dynamic binder flags differ (Mathcad passes CSharpBinderFlags 16 for the foreach element conversion, Roslyn passes 0) and the locals are numbered in a different order (the Cols/Rows temporaries come before the Value object in Mathcad)")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with an explicit IEnumerable foreach cast: this changes the dynamic conversion binder flags from Roslyn's 0 to Mathcad's 16, but local order still differs (Mathcad stores the foreach object before Cols/Rows; Roslyn assigns the Cols/Rows locals first), and the dynamic call result/object-array locals are numbered differently. The natural dynamic foreach has the correct call-site sequence but binder flags 0.")]
     protected override void ParseOutputCells(ref List<object> val) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override IList<object> RunEventStandalone(string eventCommand, out string exception)
