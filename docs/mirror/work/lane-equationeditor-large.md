@@ -27,4 +27,5 @@
 - Batch 19: implemented `n.aa(FormattedString, int, IdLabels?)` with its captured text, label, and index closure. Release IL PASS, 3,447 checked, 0 failures; `.mirror-cache/release-il-1dd8be50df79/release-il.json`.
 - Batch 20: implemented `n.b()` to replace or reshape matrix selections while in typeover mode. Release IL PASS, 3,448 checked, 0 failures; `.mirror-cache/release-il-db0875f70f09/release-il.json`.
 - Batch 21: implemented `m.r(Direction)` to update the scope direction when it changes. Release IL PASS, 3,449 checked, 0 failures; `.mirror-cache/release-il-272c356a40bd/release-il.json`.
+- Batch 22: implemented `m.a6()` to copy the current scope as S-expression, including its cached evaluatable-node predicate. Release IL PASS, 3,452 checked, 0 failures; `.mirror-cache/release-il-ecdd5b045d33/release-il.json`.
 - Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.

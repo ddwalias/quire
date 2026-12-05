@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 using System.Text.RegularExpressions;
 using Quire.Controls.Core;
@@ -129,6 +130,18 @@ internal partial class m
         }
 
         return query.Status.IsEmpty();
+    }
+
+    public override void a6()
+    {
+        string text = ay();
+        if (f().Current.GetNearestAncestor("RSCALE") != null
+            && !az().Any(a_.b ?? (a_.b = new Func<MathNode, bool>(a_.a__.a))))
+        {
+            text = Regex.Replace(text, "@RSCALE", "@SCALE");
+            text = Regex.Replace(text, "@RPLACEHOLDER", "@PLACEHOLDER");
+        }
+        WpfClipboard.Current.SetSExpression(text);
     }
 
     public override bool x(FormattedString text)
@@ -412,6 +425,16 @@ internal partial class m
 
     partial class a_
     {
+        [MirrorName("a")]
+        public static readonly a_ a__;
+
+        public static Func<MathNode, bool> b;
+
+        static a_()
+        {
+            a__ = new a_();
+        }
+
         [MirrorVerified("Release IL")]
         public a_() { }
 
