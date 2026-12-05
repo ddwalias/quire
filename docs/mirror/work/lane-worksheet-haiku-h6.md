@@ -34,3 +34,11 @@ These markers come from earlier lanes. Their reasons were not re-measured here, 
 
 - Locate the missing closure weight before `CanDeleteVerticalSpace` (compare Quire's `DisplayClass` ordinals from the inventory with Mathcad's `anchors.py` output) before any layout change.
 - Re-measure each marker above with a targeted `--method` run; do not reorder `WorksheetViewModel` as a whole (a whole-file reorder regressed 495 exact members).
+
+## Whole-class ordinal accounting (second dispatch)
+
+- Method: closure ordinals per owner from the Quire inventory (`release_il.py --type WorksheetViewModel`, nested `DisplayClassN_k` names) against Mathcad's `members.tsv`, for the 73 owners that have a closure on both sides.
+- Result: 70 owners match exactly. Three differ: `CanDeleteVerticalSpace` (Mathcad 205, Quire 204), `SearchSymbolDescriptorsForKeygesture` (362 vs 361), and `.ctor` (Mathcad closure 7 has no Quire counterpart). Owners after 205 (for example `GetLastVisibleCalculatable` 294) match, so the gap is a single missing unit between `set_WorksheetPageLayoutMode` (194, exact) and `GetLastVisibleCalculatable` (294).
+- Experiment: moving the `PageLayout` getter from before `WorksheetPageLayoutMode` to after it moved `set_WorksheetPageLayoutMode` to 192 (breaking an exact owner) and left `CanDeleteVerticalSpace` at 204. Reverted; not kept.
+- Status: the missing unit is located only to the interval between `set_WorksheetPageLayoutMode` and `GetLastVisibleCalculatable`. The member that carries it is not identified. Nothing landed in this round.
+- Not re-verified in this round: `SelectItems`, `ProcessXamlObject` and the other closure markers.
