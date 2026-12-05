@@ -373,12 +373,22 @@ Batch 198: `btkNMSRecord::GetFieldValue` reads the value pointer at offset `0x8`
 
 Batch 199 reverified five NMS record parks by original Release extent (77–283 bytes); the native gate remained clean at 948 checked functions.
 
+Batch 200 reverified eight NMS service-wrapper parks by original Release extents (55–533 bytes); each C wrapper is a five-byte jump into the named method, and the native gate remained clean at 948 checked functions.
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
 - `btkNMSRecord::Add` / `nmsRecAdd` remain parked: the 283-byte method constructs temporary strings and calls the record insertion path; the current record model has no matching conversion or allocation helpers (C wrapper ordinal 7365).
 - `btkNMSRecord::Clear` / `nmsRecClear` remain parked: the 226-byte method tears down the record through virtual cleanup calls and an element loop; the current record model lacks the owned-container and destructor path (C wrapper ordinal 7369).
 - `btkNMSRecord::GetFieldValueByName` / `nmsRecGetFieldValueByName` remain parked: the 164-byte method converts the search name, walks fields, and cleans up temporary strings; that conversion/search path is not modeled (C wrapper ordinal 7374).
 - `btkNMSRecord::HasField` / `nmsRecHasField` remain parked: the 135-byte method converts a name and invokes the field search helper; the current record model lacks those helpers (C wrapper ordinal 7376).
 - `btkNMSRecord::IsAlive` / `nmsRecIsAlive` remain parked: the 77-byte method calls a status helper with record flags and cleans up its temporary state; the required status helper is not modeled (C wrapper ordinal 7377).
+- `btkNMSServerProxy::ClearConnectionCache` / `nmsServClearLocalConnCache` remain parked: the 143-byte method walks the singleton connection cache and performs cleanup; the proxy/cache layout and helpers are missing (C wrapper ordinal 7380).
+- `btkNMSServerProxy::CreateByName` / `nmsServConnectByName` remain parked: the 55-byte method allocates and initializes a service instance through internal helpers; the proxy and service layouts are missing (C wrapper ordinal 7381).
+- `btkNMSServerProxy::CreateLocal` / `nmsServConnectLocal` remain parked: the 185-byte method resolves and initializes a local service through internal helpers; the corresponding service state is not modeled (C wrapper ordinal 7382).
+- `btkNMSServerProxy::Ping` / `nmsServPing` remain parked: the 319-byte method builds and sends a network status request; the socket and status-object path is not modeled (C wrapper ordinal 7384).
+- `btkNMSServerProxy::Register` / `nmsServRegister` remain parked: the 411-byte method serializes a record and submits it through the network status path, which is not modeled (C wrapper ordinal 7386).
+- `btkNMSServerProxy::Delete` / `nmsServRemove` remain parked: the 380-byte method removes a record through the network status path and updates output state; those helpers are not modeled (C wrapper ordinal 7387).
+- `btkNMSServerProxy::Shutdown` / `nmsServShutdown` remain parked: the 533-byte method walks and tears down service state through internal helpers; the proxy lifecycle is not modeled (C wrapper ordinal 7389).
+- `btkNMSServerProxy::Version` / `nmsServVersion` remain parked: the 354-byte method builds a version record and returns network status; the record-conversion and status helpers are not modeled (C wrapper ordinal 7390).
 
 ## Parked and remaining
 
