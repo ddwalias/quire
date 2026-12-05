@@ -84,6 +84,6 @@ public partial class IntegralLayoutManager
         _baseline = IntegrandRect.Top + _childItems[2].TextBaselineOffset;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("re-checked with three Release shapes: the decompiled source's nested X/Y rectangle guards emit different branch polarity and return placement from Mathcad; while loops preserve those branches; foreach adds enumerator, array and current-item locals. Mathcad declares .maxstack 3 while Roslyn computes 2 for the source body.")]
+    [global::Quire.Mirror.MirrorBlocked("Four Release shapes measured: decompiled nested tests, equivalent while loops, foreach loops, and the established indexed-loop body. The established body still orders rectangle tests and out-result blocks differently from Mathcad (387 instructions on both sides); Mathcad also declares .maxstack 3 while Roslyn computes 2.")]
     public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

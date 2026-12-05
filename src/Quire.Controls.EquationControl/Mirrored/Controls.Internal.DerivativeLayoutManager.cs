@@ -61,6 +61,6 @@ public partial class DerivativeLayoutManager
         _baseline = ExpressionOperandRect.Top + _childItems[2].TextBaselineOffset;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("re-checked with three Release shapes: the decompiled source numbers the two Rect temporaries before the child/operator indices while Mathcad orders its indices before the Rect slot; while loops preserve that slot order and branch layout; foreach adds array/item/Rect locals and shifts both loops. Mathcad declares .maxstack 3 while Roslyn computes 2 for the source body.")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Four Release shapes measured: decompiled local order, equivalent while loop, foreach loop, and the established indexed-loop body. The established source matches all method instructions, locals, and branches; only .maxstack differs (Mathcad 3, Roslyn 2), which C# source cannot set.")]
     public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

@@ -41,6 +41,6 @@ public partial class NthRootLayoutManager
         _baseline = RootExprRect.Top + _childItems[1].TextBaselineOffset;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("re-checked with three Release shapes: the decompiled source shares the left-result tail after the NthExpr/Overbar tests while Mathcad branches to its result blocks in a different order; while loops preserve the tail branches; foreach adds array/item/Rect locals and shifts the slots. Mathcad's .maxstack 3 header cannot be requested from C# when Roslyn computes 2.")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Four Release shapes measured: decompiled nested rectangles, equivalent while loops, foreach loops, and the established indexed-loop/|| body. The indexed body differs from Mathcad by one branch-result constant; Mathcad also declares .maxstack 3 while Roslyn computes 2, which C# source cannot set.")]
     public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

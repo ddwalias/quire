@@ -34,6 +34,6 @@ public partial class ConjugateLayoutManager
         _baseline = ConjugatedExprRect.Top + _childItems[0].TextBaselineOffset;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("re-checked with three Release shapes: the decompiled source's nested rectangle tests branch around the left-result block opposite to Mathcad's early target; converting both array loops to while preserves the same branch layout; foreach adds array, item and Rect locals and changes the loop IL. Mathcad's header is .maxstack 3 while the matching two-index body needs 2, and Roslyn derives 2 from source.")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Four Release shapes measured: decompiled nested rectangles, equivalent while loops, foreach loops, and the established indexed-loop/|| body. The indexed body matches Mathcad's instructions, locals, and branches; only .maxstack differs (Mathcad 3, Roslyn 2), which C# source cannot set.")]
     public override void FindClosestChild(Point hitPoint, out LayoutChildType childType, out int childIndex, out Direction childSideHit) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
