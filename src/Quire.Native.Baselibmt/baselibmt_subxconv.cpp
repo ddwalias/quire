@@ -824,9 +824,12 @@ class btkFSEntry {
 public:
     virtual bool IsSymbolicLink();
     bool IsEmpty() const;
+    bool IsAbsolute() const;
 private:
     virtual btkFSEntryInfo* GetFSEntryInfo();
-    char reserved[36];
+    char reserved[28];
+    unsigned short absoluteFlags;
+    char reserved1[6];
     int size;
 };
 
@@ -2717,6 +2720,7 @@ errstatus btkSocketStreamBuf::GetError() { return errorData->error; }
 btkFSEntryInfo* btkFSEntry::GetFSEntryInfo() { return nullptr; }
 bool btkFSEntry::IsSymbolicLink() { return false; }
 bool btkFSEntry::IsEmpty() const { return size <= 0; }
+bool btkFSEntry::IsAbsolute() const { return static_cast<short>(absoluteFlags) >= 0; }
 btkPrivateStorage* btkPrivateStorage::Instance(btkPrivateStorage**, char const*, CryptorT*) {
     return nullptr;
 }

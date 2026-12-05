@@ -349,6 +349,8 @@ Batch 185: `btkStreamBase::Use` stores the serializer pointer and dispatches `On
 
 Batch 187: `btkNetThread::ControlStream` and `btkPipedProcess::StdOut` return embedded stream references at offsets `0xD0` and `0xB0` (2 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (936 object functions checked).
 
+Batch 188: `btkFSEntry::IsAbsolute` applies the signed test to the flag word at offset `0x24` (1 export). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (937 object functions checked).
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
 
 ## Parked and remaining
@@ -368,7 +370,6 @@ Batch 187: `btkNetThread::ControlStream` and `btkPipedProcess::StdOut` return em
 - The five scalar `iosize` specializations remain parked: `sizeof(T)` candidates compile to 6-byte bodies, while the originals are 408–425 bytes and require the serializer's type-specific logic.
 - The four `btkMapBase` indexed value accessors and four indexed key accessors remain parked: explicit template members compile to 15-byte and 10-byte bodies, respectively, against 19-byte and 11-byte originals.
 - The narrow and wide URI nibble encode/decode helpers remain parked: encode candidates select the alternate base immediate at the wrong offset, and decode candidates differ in their final branch instruction.
-- `btkFSEntry::IsAbsolute` remains parked: the direct flag test emitted a 12-byte candidate against its 11-byte original.
 - `std::_Zero_range<btkFSPath**>` remains parked after explicit instantiation emitted no linkable definition for the exported decorated symbol.
 - `btkStrAllocatorBase::Free` remains parked because the linked Rtlcoremt project does not export `btkStrFree`.
 - `std::basic_string<char>::_Construct<1/2, char const*>` remains parked: the standard-library private member was not emitted for the explicit instantiations, leaving both original exports unresolved at link time.
