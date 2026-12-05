@@ -16,6 +16,24 @@ namespace Quire.Native.PtcEquationEditor;
 
 internal partial class n
 {
+    private new void a(MathNode node)
+    {
+        MathNode matrix;
+        if (node.DescriptorName == "MATRIX")
+        {
+            matrix = a3().a(1, 1);
+        }
+        else
+        {
+            matrix = a3().a(new TableSize(1, 1), 0, new TableCoordinate(0, 0), new TableSize(1, 1), false, false, node.NodeInfo);
+        }
+        NavigatorState state = new NavigatorState(matrix[0]);
+        MathNode.Utilities.ReplaceNode(node, matrix);
+        b(state);
+        a(state);
+        base.a_.HookupMatrixFormatChanged(matrix);
+    }
+
     public override EquationEditModeEnum e() => EquationEditModeEnum.Typeover;
 
     public override NavigatorState f() => ab().NavState;
