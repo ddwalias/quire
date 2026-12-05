@@ -32,6 +32,8 @@
     <Project Path="src/Quire.Interop.Mathcad/Quire.Interop.Mathcad.csproj" />
     <Project Path="src/Quire.Interop.MathcadOld/Quire.Interop.MathcadOld.csproj" />
     <Project Path="src/Quire.Interop.VSInterfacesLib/Quire.Interop.VSInterfacesLib.csproj" />
+    <Project Path="src/Quire.License.Plpf/Quire.License.Plpf.csproj" />
+    <Project Path="src/Quire.LicenseWizard/Quire.LicenseWizard.csproj" />
     <Project Path="src/Quire.Mccore12/Quire.Mccore12.csproj" />
     <Project Path="src/Quire.Mcdepman/Quire.Mcdepman.csproj" />
     <Project Path="src/Quire.Mceng/Quire.Mceng.csproj" />

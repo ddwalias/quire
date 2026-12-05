@@ -126,7 +126,7 @@ public sealed class Rules
         if (stem.StartsWith("system.servicemodel.")) return "dependency: System.ServiceModel (dotnet/wcf)";
         return stem switch
         {
-            "licensewizard" or "ptc.license.plpf" => "pending: licensing, mirrored under D38",
+            "licensewizard" when path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) => "pending: LicenseWizard native host, mirrored under D38",
             "mathcadprime" when path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) => "app host: built with the Quire project",
             "ijwhost" => "toolchain: .NET host shim the C++/CLI build ships",
             "documentformat.openxml" => "dependency: DocumentFormat.OpenXml",
@@ -258,6 +258,7 @@ public sealed class Rules
         "ptc.engnotebook.automation" => "Quire.EngNotebook.Automation",
         "ptc.engnotebookplus.automation" => "Quire.EngNotebookPlus.Automation",
         "ptc.oleinterop" => "Quire.Ptc.OleInterop",
+        "licensewizard" => "Quire.LicenseWizard",
         var a when a.StartsWith("ptc.") => "Quire." + asm[4..],
         // Already 1:1 before D20; the names stay.
         "mplasb" => "Quire.Mpl.Emit",
@@ -326,7 +327,7 @@ public sealed class Rules
     /// </summary>
     private static string D2Host(string asm) => asm.ToLowerInvariant() switch
     {
-        var a when a.StartsWith("ptc.") || a.StartsWith("interop.") || a == "mathcadprime" => ProjectFor(asm),
+        var a when a.StartsWith("ptc.") || a.StartsWith("interop.") || a == "mathcadprime" || a == "licensewizard" => ProjectFor(asm),
         "mplasb" => "Quire.Mpl.Emit",
         "mplrun" => "Quire.Mpl",
         var a when a.StartsWith("mpl") || a is "hashtable" or "mcdrun" || a.StartsWith("mcdstaticunitsystem") => "Quire.Mpl.Modules",
