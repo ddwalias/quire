@@ -3277,8 +3277,6 @@ public partial class PlotControl
         return xmlElement.FirstChild.FirstChild;
     }
 
-    private static readonly global::System.Windows.RoutedEvent _changedEvent;
-
     [Conditional("DEBUG")]
     private void AssertPlotDataXml(global::Quire.PersistentDataObjects.plotType dummyPlotType)
     {
@@ -3294,9 +3292,70 @@ public partial class PlotControl
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL matches Mathcad instruction for instruction except the lambda display class number: Quire emits <>c__DisplayClass466_0 where Mathcad emits 465_0. The number is one higher from the start of the member order around this method, but members 479 and later agree, so the cause is not identified.")]
-    private static void CompareXmls(global::System.Xml.XmlNode node1, global::System.Xml.XmlNode node2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static void CompareXmls(global::System.Xml.XmlNode node1, global::System.Xml.XmlNode node2)
+    {
+        if (node1.Name.CompareTo(node2.Name) != 0)
+        {
+            throw new Exception(string.Format("Found node {0} instead of {1}", node1.Name, node2.Name));
+        }
+        XmlElement xmlElement = node1 as XmlElement;
+        XmlElement element2 = node2 as XmlElement;
+        if (xmlElement != null && element2 != null)
+        {
+            if (xmlElement.ChildNodes.Count != element2.ChildNodes.Count && xmlElement.Name != "numberFormat")
+            {
+                throw new XmlException(string.Format("Element {0} has different count of child nodes {1} != {2}", xmlElement.Name, xmlElement.ChildNodes.Count, element2.ChildNodes.Count));
+            }
+            int num = 0;
+            for (int i = 0; i < xmlElement.Attributes.Count; i++)
+            {
+                XmlAttribute xmlAttribute = xmlElement.Attributes[i];
+                XmlAttribute xmlAttribute2 = element2.Attributes[xmlAttribute.Name];
+                // The comparison follows the if, not inside it: the original's branch layout (null test to the else,
+                // then the shared call) is what the Release IL requires.
+                if (xmlAttribute2 != null)
+                {
+                    num++;
+                }
+                else
+                {
+                    if (xmlAttribute.SchemaInfo.IsDefault)
+                    {
+                        continue;
+                    }
+                    throw new XmlException(string.Format("could not find attribute {0} in node: {1}", xmlAttribute.Name, xmlElement.Name));
+                }
+                CompareXmls(xmlAttribute, xmlAttribute2);
+            }
+            string[] source = new string[] { "resultRef" };
+            num += source.Count(attrName => element2.Attributes[attrName] != null);
+            if (num != element2.Attributes.Count)
+            {
+                throw new Exception(string.Format("Second element: {0} , has more attributes than expected", element2.Name));
+            }
+            for (int j = 0; j < xmlElement.ChildNodes.Count; j++)
+            {
+                CompareXmls(xmlElement.ChildNodes[j], element2.ChildNodes[j]);
+            }
+        }
+        else
+        {
+            DebugTools.DevAssert(xmlElement == null && element2 == null, "Node types do not match");
+        }
+        if (string.Compare(node1.Value, node2.Value) != 0)
+        {
+            if (node1.Name == "legendWidth" || node1.Name == "start" || node1.Name == "end" || node1.Name == "width" || node1.Name == "height")
+            {
+                double d2 = XmlConvert.ToDouble(node1.Value);
+                double d3 = XmlConvert.ToDouble(node2.Value);
+                if (CompareDouble(d2, d3, 10))
+                {
+                    return;
+                }
+            }
+            throw new XmlException(string.Format("value of node {0} doesn't match: {1} != {2}", node1.Name, node1.Value, node2.Value));
+        }
+    }
 
     private static bool CompareDouble(double d1, double d2, int digits)
     {
@@ -3462,6 +3521,8 @@ public partial class PlotControl
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the Set case tests availability and the two range limits with one shared false exit (Roslyn merges the constant false loads); Mathcad keeps a separate ldc.i4.0 for each failed test before the shared stloc. Every nested ternary, && and if-flag shape gives the shared exit; cause is the compiler merge")]
     public void UpdateTraceNumOfPoints(global::Quire.Controls.Plots.PlotControl.NumberOfPointsAction action, int num) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
+    // Declared here, after SetGraphSize, as in the original: the field's position sets the closure ordinal of CompareXmls.
+    private static readonly global::System.Windows.RoutedEvent _changedEvent;
     private static readonly global::System.Windows.RoutedEvent ContentChangedEvent;
 
     protected global::System.Action _postInitializeResizeEventsCallback;
