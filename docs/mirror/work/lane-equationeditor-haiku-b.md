@@ -238,3 +238,19 @@ Open for a later batch:
   `bs::a`/`bs::b` accessors. The project targets net10.0-windows with LangVersion latest. The first test must match
   the overload exactly: Mathcad's `b` is `instance string b(MathNode, string)`, while the Quire stub is `b(MathNode)`.
 - `DefaultDescriptorTable.f()` (90 registrations, 20 KB IL).
+
+## Batch 9 (MathNodeToRlTransformer string.Format members)
+
+Verified (Release IL PASS, 3427 checked): `h`, `e` (matrix StringBuilder loop, `foreach` over the swapped children;
+the explicit `int rows = 1` in `h` and two separate `FullSize` reads in `e`), `v` and `w` (sigma/range product and
+sum branches with `a(node, format, null)`; the explicit `null` keeps the three-argument overload).
+
+Parked in this batch:
+- `r`: Mathcad keeps the `LimitSideNodeInfo` receiver on the stack across the `string.Empty` initializer of the label
+  local (cast, ldsfld, stloc, get_Value). A C# switch initializes the label first, so the first instruction differs.
+- `n`, `o`, `b`: read static string fields `d`, `b`, and others from Mathcad's `.cctor` (669 bytes: literal strings and
+  the `t`/`u`/`v` dictionaries). Quire has no static constructor for this class, so those fields are unset. Mirroring
+  `.cctor` is the prerequisite.
+- `g`: keeps the existing park (constant nil hole folded into the literal).
+
+Still open: `g` (414 bytes), the `.cctor` prerequisite, `DefaultDescriptorTable.f()`.

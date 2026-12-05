@@ -470,13 +470,51 @@ public partial class MathNodeToRlTransformer
         return Transform(scaleNode);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
-    private string w(MathNode node) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string w(MathNode node)
+    {
+        string sigmaFormat = "(op_sigmasum:0x{1:x8} {4})";
+        string rangeFormat = "(op_rangesum:0x{1:x8} (lambda ({2}) {4}) (no-loop {2}))";
+        string rangeOfFormat = "(op_rangesum:0x{1:x8} (lambda ({3}) {6}) (no-loop (op_range2:0x{2:x8} {4} {5})))";
+        MathNode first = node[0];
+        MathNode second = node[1];
+        MathNode third = node[2];
+        if (first.IsPlaceholder && second.IsPlaceholder)
+        {
+            return a(node, sigmaFormat, null);
+        }
+        if (first.DescriptorName != "LOCAL_RANGE_VAR_DEF")
+        {
+            return a(node, rangeFormat, null);
+        }
+        MathNode rangeVariable = first;
+        MathNode lower = rangeVariable[0];
+        MathNode upper = rangeVariable[1];
+        return string.Format(rangeOfFormat, string.Empty, node.RLID, rangeVariable.RLID, Transform(lower), Transform(upper), Transform(second), Transform(third));
+    }
 
-    [MirrorStub]
-    [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
-    private string v(MathNode node) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string v(MathNode node)
+    {
+        string sigmaFormat = "(op_sigmaproduct:0x{1:x8} {4})";
+        string rangeFormat = "(op_rangeproduct:0x{1:x8} (lambda ({2}) {4}) (no-loop {2}))";
+        string rangeOfFormat = "(op_rangeproduct:0x{1:x8} (lambda ({3}) {6}) (no-loop (op_range2:0x{2:x8} {4} {5})))";
+        MathNode first = node[0];
+        MathNode second = node[1];
+        MathNode third = node[2];
+        if (first.IsPlaceholder && second.IsPlaceholder)
+        {
+            return a(node, sigmaFormat, null);
+        }
+        if (first.DescriptorName != "LOCAL_RANGE_VAR_DEF")
+        {
+            return a(node, rangeFormat, null);
+        }
+        MathNode rangeVariable = first;
+        MathNode lower = rangeVariable[0];
+        MathNode upper = rangeVariable[1];
+        return string.Format(rangeOfFormat, string.Empty, node.RLID, rangeVariable.RLID, Transform(lower), Transform(upper), Transform(second), Transform(third));
+    }
 
     private string u(MathNode node)
     {
@@ -511,7 +549,7 @@ public partial class MathNodeToRlTransformer
     }
 
     [MirrorStub]
-    [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
+    [MirrorBlocked("Mathcad keeps the LimitSideNodeInfo receiver on the stack across the string.Empty initializer of the label local; a C# switch initializes the label first")]
     private string r(MathNode node) => throw MirrorStub.NotImplemented();
 
     private string q(MathNode node)
@@ -554,17 +592,37 @@ public partial class MathNodeToRlTransformer
         return $"(eval (named-component:0x{node.RLID:x8} {{mc_script}}{{VARIABLE}} {{HANDLE}} %@ 0))";
     }
 
-    [MirrorStub]
-    [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
-    private string h(MathNode node) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string h(MathNode node)
+    {
+        string format = "(op_matrix:0x{1:x8} (unboxed {2}) (unboxed {3}) (list{4}))";
+        var builder = new StringBuilder();
+        int rows = 1;
+        int columns = ((MatrixNodeInfo)node.NodeInfo).FullSize.Columns;
+        foreach (MathNode child in MatrixHelper.SwapRowsColumns(rows, columns, node.Children.ToArray()))
+        {
+            builder.Append(" " + Transform(child));
+        }
+        return string.Format(format, string.Empty, node.RLID, rows, columns, builder);
+    }
 
     [MirrorStub]
     [MirrorBlocked("Roslyn folds the constant nil hole into the interpolated literal; Mathcad appends it as a formatted hole")]
     private string g(MathNode node) => throw MirrorStub.NotImplemented();
 
-    [MirrorStub]
-    [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
-    private string e(MathNode node) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string e(MathNode node)
+    {
+        string format = "(op_matrix:0x{1:x8} (unboxed {2}) (unboxed {3}) (list{4}))";
+        var builder = new StringBuilder();
+        int rows = ((MatrixNodeInfo)node.NodeInfo).FullSize.Rows;
+        int columns = ((MatrixNodeInfo)node.NodeInfo).FullSize.Columns;
+        foreach (MathNode child in MatrixHelper.SwapRowsColumns(rows, columns, node.Children.ToArray()))
+        {
+            builder.Append(" " + Transform(child));
+        }
+        return string.Format(format, string.Empty, node.RLID, rows, columns, builder);
+    }
 
     private string d(MathNode node)
     {
