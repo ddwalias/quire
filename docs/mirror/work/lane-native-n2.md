@@ -361,6 +361,8 @@ Batch 192: placement `operator new(std::size_t, void*)` returns its second argum
 
 Batch 193: `btkOCLStream::DoInit` stores its `xstreambuf*` parameter at object offset `0x8` (1 export, ordinal 3578); the five-byte store/return matches. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (941 object functions checked).
 
+Batch 194: `EnvDataT<char>::VarsToData` returns the header at `variables - 0x10` (1 export, ordinal 5999), matching the original five-byte LEA/RET body. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (942 object functions checked).
+
 - `btkOneIPAddressFactory::SetIPAddress(sockaddr_in6)` and `GetNextSockAddress` remain parked: their 28- and 39-byte originals copy a 16-byte prefix and trailing scalars around an availability flag; `memcpy` candidates were 20 and 31 bytes, and explicit unaligned 16+8+4 copies were 26 and 37 bytes.
 
 ## Parked and remaining

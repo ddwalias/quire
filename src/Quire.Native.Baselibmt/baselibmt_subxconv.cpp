@@ -1521,6 +1521,18 @@ private:
     int count;
 };
 
+template<class T>
+struct EnvDataT {
+    static EnvDataT* VarsToData(T** variables);
+};
+
+template<class T>
+EnvDataT<T>* EnvDataT<T>::VarsToData(T** variables) {
+    return reinterpret_cast<EnvDataT<T>*>(reinterpret_cast<char*>(variables) - 0x10);
+}
+
+template struct EnvDataT<char>;
+
 class thrCThread {
 public:
     virtual operator thrCThread*();
