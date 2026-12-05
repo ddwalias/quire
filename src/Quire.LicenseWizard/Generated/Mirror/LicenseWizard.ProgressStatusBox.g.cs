@@ -11,12 +11,4 @@ namespace Quire.LicenseWizard;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.ProgressStatusBox, LicenseWizard")]
 public partial class ProgressStatusBox : global::System.Windows.Controls.UserControl, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    public ProgressStatusBox() { }
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

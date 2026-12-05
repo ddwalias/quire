@@ -11,12 +11,4 @@ namespace Quire.LicenseWizard.Model;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Model.BackgroundWorker, LicenseWizard")]
 internal partial class BackgroundWorker : global::System.ComponentModel.BackgroundWorker
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Globalization.CultureInfo _ownerThreadCurrentCulture;
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::System.Globalization.CultureInfo _ownerThreadCurrentUICulture;
-    [global::Quire.Mirror.MirrorStub]
-    public BackgroundWorker() { }
-    [global::Quire.Mirror.MirrorStub]
-    protected override void OnDoWork(global::System.ComponentModel.DoWorkEventArgs e) => base.OnDoWork(e);
 }
