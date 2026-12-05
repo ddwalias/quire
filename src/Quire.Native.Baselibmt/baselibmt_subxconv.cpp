@@ -903,8 +903,11 @@ public:
     thrThreadCallback GetOnExecute();
     thrThreadCallback GetOnTerminate();
     thrThreadUnhandledCallback GetOnUnhandled();
+protected:
+    virtual void OnExecute();
+    virtual void OnUnhandled(char* message);
 private:
-    char reserved[16];
+    char reserved[8];
     thrThreadCallback onExecute;
     thrThreadUnhandledCallback onUnhandled;
     thrThreadCallback onTerminate;
@@ -2678,6 +2681,8 @@ char const* btkLogger::GetFullParentId() const { return fullParentId; }
 char const* btkLogger::GetId() const { return reinterpret_cast<char const*>(reinterpret_cast<unsigned __int64>(fullId) + idOffset); }
 void* thrThread::GetData() { return data; }
 void thrThread::SetData(void* value) { data = value; }
+void thrThread::OnExecute() { onExecute(this); }
+void thrThread::OnUnhandled(char* message) { onUnhandled(this, message); }
 thrThreadCallback thrThread::GetOnExecute() { return onExecute; }
 thrThreadCallback thrThread::GetOnTerminate() { return onTerminate; }
 thrThreadUnhandledCallback thrThread::GetOnUnhandled() { return onUnhandled; }
