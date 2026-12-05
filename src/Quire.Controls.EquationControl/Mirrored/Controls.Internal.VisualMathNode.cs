@@ -24,7 +24,7 @@ internal abstract partial class VisualMathNode
 
     private ExtendedFont _font;
 
-    protected Point _alignmentPoint;
+    protected Point _alignmentPoint = new Point(0.0, 0.0);
 
     public static readonly DependencyProperty IsValidProperty = DependencyProperty.Register("IsValid", typeof(bool), typeof(VisualMathNode), new FrameworkPropertyMetadata(true));
 
@@ -38,9 +38,19 @@ internal abstract partial class VisualMathNode
         global::Quire.Controls.EquationControl.ActiveNonNavigatableElementOpacityProperty.AddOwner(typeof(VisualMathNode));
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("the original stores _alignmentPoint before the base constructor call; C# always calls the base constructor first")]
-    protected VisualMathNode() { }
+    protected VisualMathNode()
+    {
+        Focusable = false;
+        Trigger trigger = new Trigger();
+        Setter opacitySetter = new Setter(UIElement.OpacityProperty, 0.3);
+        trigger.Property = IsValidProperty;
+        trigger.Value = false;
+        trigger.Setters.Add(opacitySetter);
+        Style style = new Style();
+        style.Triggers.Add(trigger);
+        Style = style;
+        MathFormat = new MathFormatDobjController(this);
+    }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

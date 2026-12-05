@@ -26,32 +26,21 @@ internal partial class VisualDerivativeOperatorNodeBase
 
     private const int _expressionOperandIndex = 2;
 
-    public VisualMathNode[] NodeChildren => _nodeChildren;
-
-    public VisualDerivativeSymbolNode OperatorSymbol => _derivativeSymbol;
-
-    public override double TextBaselineY
+    protected VisualDerivativeOperatorNodeBase(MathNodeDescriptor descriptor)
     {
-        get
-        {
-            if (_layout == null)
-            {
-                return 0.0;
-            }
-
-            return _layout.TextBaselineOffset;
-        }
+        _derivativeDescriptor = descriptor;
+        _derivativeSymbol = new VisualDerivativeSymbolNode(_derivativeDescriptor.OperatorSymbol);
+        _nodeChildren = new VisualMathNode[_derivativeDescriptor.ChildCount];
+        Children.Add(_derivativeSymbol);
     }
 
-    public override double EffectiveBaselineY => Math.Max(((VisualMathNode)_derivativeSymbol).EffectiveBaselineY, _nodeChildren[2].EffectiveBaselineY);
-
-    public override double EffectiveScriptBaselineY => Math.Min(((VisualMathNode)_derivativeSymbol).EffectiveScriptBaselineY, _nodeChildren[2].EffectiveScriptBaselineY);
-
-    public override VisualMathNode OperatorElement => OperatorSymbol;
-
-    public IVisualMathNode Operator => OperatorSymbol;
-
-    public override IVisualMathNode[] NavigatableParts => new IVisualMathNode[] { ((VisualUnaryOperatorNodeForEditor)this).OperatorElement };
+    public override void ModifyChildMathFormat(int childIndex, MathFormatValues childMathFormat)
+    {
+        if (childIndex == 1)
+        {
+            childMathFormat.FontSize = VisualMathNode.FontManager.GetScaledFontSize(MathFormat, FontConstants.ScriptFontSizeRatio);
+        }
+    }
 
     public override IVisualMathNode this[int index]
     {
@@ -89,39 +78,6 @@ internal partial class VisualDerivativeOperatorNodeBase
         }
     }
 
-    [MirrorStub]
-    [MirrorBlocked("re-checked: the iterator body matches, but the state-machine name does not. Mathcad names it <get_CoreElements>d__15; Roslyn's ordinal moves with the member's position in the class (d__8 directly after the fields, d__27 after the indexer, which is Mathcad's order), so the number is set by the members before it and no position tried gives 15")]
-    public override IEnumerable<UIElement> CoreElements => throw MirrorStub.NotImplemented();
-
-    public Point OperatorSymbolTopLeft
-    {
-        get
-        {
-            var operatorSymbolRect = _layout.OperatorSymbolRect;
-            return operatorSymbolRect.TopLeft;
-        }
-    }
-
-    public override VisualMathNode Child
-    {
-        get => _nodeChildren[2];
-        set => this[2] = value;
-    }
-
-    IVisualMathNode IVisualUnaryOperatorNode.Child
-    {
-        get => Child;
-        set => Child = (VisualMathNode)value;
-    }
-
-    protected VisualDerivativeOperatorNodeBase(MathNodeDescriptor descriptor)
-    {
-        _derivativeDescriptor = descriptor;
-        _derivativeSymbol = new VisualDerivativeSymbolNode(_derivativeDescriptor.OperatorSymbol);
-        _nodeChildren = new VisualMathNode[_derivativeDescriptor.ChildCount];
-        Children.Add(_derivativeSymbol);
-    }
-
     private void CopyOrderOperandToOrderSymbol()
     {
         if (this[1] is VisualMathNode orderOperand)
@@ -138,6 +94,46 @@ internal partial class VisualDerivativeOperatorNodeBase
             _derivativeSymbol.SetOrderSymbolShowOperatorOnlyWhenActive(show: true);
         }
     }
+
+    public override IEnumerable<UIElement> CoreElements
+    {
+        get
+        {
+            yield return _derivativeSymbol;
+            yield return (UIElement)this[0];
+            yield return (UIElement)this[1];
+        }
+    }
+
+    public VisualMathNode[] NodeChildren => _nodeChildren;
+
+    public VisualDerivativeSymbolNode OperatorSymbol => _derivativeSymbol;
+
+    public Point OperatorSymbolTopLeft
+    {
+        get
+        {
+            var operatorSymbolRect = _layout.OperatorSymbolRect;
+            return operatorSymbolRect.TopLeft;
+        }
+    }
+
+    public override double TextBaselineY
+    {
+        get
+        {
+            if (_layout == null)
+            {
+                return 0.0;
+            }
+
+            return _layout.TextBaselineOffset;
+        }
+    }
+
+    public override double EffectiveBaselineY => Math.Max(((VisualMathNode)_derivativeSymbol).EffectiveBaselineY, _nodeChildren[2].EffectiveBaselineY);
+
+    public override double EffectiveScriptBaselineY => Math.Min(((VisualMathNode)_derivativeSymbol).EffectiveScriptBaselineY, _nodeChildren[2].EffectiveScriptBaselineY);
 
     public void SetVisibilityOfOperatorSymbol(Visibility visibility)
     {
@@ -169,4 +165,22 @@ internal partial class VisualDerivativeOperatorNodeBase
         OperatorSymbol.ArrangeMathNode(_layout.OperatorSymbolRect);
         return DesiredSize;
     }
+
+    public override VisualMathNode Child
+    {
+        get => _nodeChildren[2];
+        set => this[2] = value;
+    }
+
+    public override VisualMathNode OperatorElement => OperatorSymbol;
+
+    public IVisualMathNode Operator => OperatorSymbol;
+
+    IVisualMathNode IVisualUnaryOperatorNode.Child
+    {
+        get => Child;
+        set => Child = (VisualMathNode)value;
+    }
+
+    public override IVisualMathNode[] NavigatableParts => new IVisualMathNode[] { ((VisualUnaryOperatorNodeForEditor)this).OperatorElement };
 }

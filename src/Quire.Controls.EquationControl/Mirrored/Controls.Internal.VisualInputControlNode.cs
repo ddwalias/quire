@@ -14,40 +14,6 @@ namespace Quire.Controls.Internal;
 
 internal partial class VisualInputControlNode
 {
-    protected readonly Border _border;
-
-    private readonly double BORDER_THICKNESS = 1.0;
-
-    protected readonly Control _inputControl;
-
-    private FormattedText _formattedText;
-
-    private double _baseline;
-
-    private double _exponentBaseline;
-
-    public bool IsEditorFrameVisible { get; internal set; }
-
-    public override double TextBaselineY => _baseline;
-
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("the original lambda in the constructor is <.ctor>b__3_0; the Quire closure ordinal does not line up with member order (ordinal 12 against 3)")]
-    public VisualInputControlNode(string mathNodeName, INodeInfo nodeInfo) { }
-
-    public override double EffectiveBaselineY => _baseline;
-
-    public override double EffectiveScriptBaselineY => _exponentBaseline;
-
-    public virtual bool BlockFocus => true;
-
-    public bool IsAdornerFocused { get; }
-
-    public Control InputControl => _inputControl;
-
-    public IDataExchangeModel DataExchangeModel { get; private set; }
-
-    public IVisualMathNode[] MathChildren { get; }
-
     protected virtual void HandleMouseDown(object sender, MouseButtonEventArgs e)
     {
         e.Handled = true;
@@ -70,6 +36,29 @@ internal partial class VisualInputControlNode
         e.Handled = true;
     }
 
+    public VisualInputControlNode(string mathNodeName, INodeInfo nodeInfo)
+    {
+        _inputControl = VisualInputControlFactory.CreateVisualInputControl(mathNodeName, nodeInfo);
+        Brush brush = WpfUtils.ChangeBrushColor(null, MathcadSettings.Instance.ComboBoxColor);
+        brush.Freeze();
+        _inputControl.Background = brush;
+        _border = new Border
+        {
+            BorderThickness = new Thickness(BORDER_THICKNESS, 0.0, BORDER_THICKNESS, 0.0),
+            BorderBrush = Brushes.Transparent
+        };
+        Children.Add(_border);
+        _border.Child = _inputControl;
+        _inputControl.LostKeyboardFocus += (sender, args) => OnControlLostKeyboardFocusOrDataChanged();
+        AddHandler(UIElement.MouseDownEvent, new MouseButtonEventHandler(HandleMouseDown), handledEventsToo: true);
+        AddHandler(UIElement.GotFocusEvent, new RoutedEventHandler(HandleGotFocusOrLostFocus), handledEventsToo: true);
+        AddHandler(UIElement.LostFocusEvent, new RoutedEventHandler(HandleGotFocusOrLostFocus), handledEventsToo: true);
+        CommandBindings.Add(new CommandBinding(EditableComboBoxCommands.OpenEditingMode, HandleOpenEditingMode));
+        CommandBindings.Add(new CommandBinding(InputScriptingControlCommands.OpenEditingMode, HandleOpenEditingMode));
+    }
+
+    public bool IsEditorFrameVisible { get; internal set; }
+
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("the original keeps the DpiScale temporary and the ink-box local in slots 0 and 1 swapped against Roslyn's allocation (stloc.1 vs stloc.0 at the ink box)")]
     protected override Size MeasureStaticLayout(Size availableSize) => base.MeasureStaticLayout(availableSize);
@@ -80,11 +69,21 @@ internal partial class VisualInputControlNode
         return finalSize;
     }
 
+    public override double TextBaselineY => _baseline;
+
+    public override double EffectiveBaselineY => _baseline;
+
+    public override double EffectiveScriptBaselineY => _exponentBaseline;
+
     internal override HitTestResult GetNodeAtPoint(Point hitPoint)
     {
         Direction caretSideHit = Direction.Left;
         return new VisualMathNodeHitTestResult(this, caretSideHit, Direction.Indeterminate, hitPoint);
     }
+
+    public virtual bool BlockFocus => true;
+
+    public bool IsAdornerFocused { get; }
 
     public virtual bool NavigateInto(Direction direction)
     {
@@ -107,6 +106,10 @@ internal partial class VisualInputControlNode
         return result;
     }
 
+    public Control InputControl => _inputControl;
+
+    public IDataExchangeModel DataExchangeModel { get; private set; }
+
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
     }
@@ -122,4 +125,19 @@ internal partial class VisualInputControlNode
             DebugTools.FailAssertion(NodeInfo?.GetType().Name);
         }
     }
+
+    public IVisualMathNode[] MathChildren { get; }
+
+    protected readonly Border _border;
+
+    private readonly double BORDER_THICKNESS = 1.0;
+
+    protected readonly Control _inputControl;
+
+    private FormattedText _formattedText;
+
+    private double _baseline;
+
+    private double _exponentBaseline;
+
 }
