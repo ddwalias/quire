@@ -92,6 +92,34 @@ internal partial class n
         return true;
     }
 
+    private new NavigatorState a()
+    {
+        NavigatorState result;
+        if (base.a_.EvaluationRoot != null && base.a_.EvaluationRoot.DescriptorName == "EVALUATION")
+        {
+            result = bq.c(Direction.Left, base.a_.EvaluationRoot[1]).f();
+        }
+        else
+        {
+            result = bq.c(Direction.Right, base.a_.EquationRoot).f();
+        }
+        return result;
+    }
+
+    protected override Direction ar(NavigatorState state)
+    {
+        Direction direction = Direction.Indeterminate;
+        if (!ab().LeftNode.Equals(ab().RightNode) && global::Quire.Native.PtcEquationEditor.@as.a(ab().LeftNode.Descriptor.Fixity))
+        {
+            direction = Direction.Left;
+        }
+        else
+        {
+            direction = Direction.Right;
+        }
+        return direction;
+    }
+
     public override EquationEditModeEnum e() => EquationEditModeEnum.Typeover;
 
     public override NavigatorState f() => ab().NavState;

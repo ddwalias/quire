@@ -20,4 +20,5 @@
 - Batch 12: implemented `a4`'s linked-list reductions for suffix, prefix, and infix cases (`b`, `d`, `h`). Release IL PASS, 3,427 checked, 0 failures; `.mirror-cache/release-il-9c927fe4af5d/release-il.json`.
 - Batch 13: implemented `n.a(MathNode)` to replace a node with a matrix and hook up matrix-format changes. Release IL PASS, 3,432 checked, 0 failures; `.mirror-cache/release-il-9a357de10db1/release-il.json`.
 - Batch 14: implemented `n.u(string)` and `n.v(DelegateFunction0<MathNode>)` for matrix-aware operator insertion. Release IL PASS, 3,435 checked, 0 failures; `.mirror-cache/release-il-e6f13669e571/release-il.json`.
+- Batch 15: implemented `n.a()` to choose the evaluation/worksheet root navigator and `n.ar(NavigatorState)` to choose typeover direction. Release IL PASS, 3,439 checked, 0 failures; `.mirror-cache/release-il-22fdc037b705/release-il.json`.
 - Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.
