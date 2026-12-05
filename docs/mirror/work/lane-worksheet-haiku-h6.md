@@ -1,0 +1,36 @@
+# Lane Quire.Controls.Worksheet: closure-ordinal markers (haiku-h6)
+
+- Owner: Orca worker task_806aa54287cf (haiku-h6)
+- Branch: `feature/haiku-h6-ws`, child worktree of `main` (784c1c97a)
+- Scope: the MirrorBlocked closure-ordinal markers in `src/Quire.Controls.Worksheet/Mirrored`
+
+## Landed
+
+- Nothing. No batch reached exact Release IL in this lane.
+
+## Release IL
+
+- `python tools/validation/release_il.py --base main --project Quire.Controls.Worksheet`: PASS, 3141 checked, 0 failures (run with the `CanDeleteVerticalSpace` edit in the working tree, which was later reverted).
+- `--type Quire.Controls.Worksheet.WorksheetViewModel`: FAIL, 3156 checked, 10 failures. Nine are unfinished stubs that a type selection checks (`AddItemAtLocation`, `CanMoveInDirection`, `DirectionalMoveHandler`, `OnRequestMoveAndResize`, `Paste`, `ChangePageLayoutAndGridAreaIfNeeded`, `SetupDefaultPageLayout`, `HandlePageWideSizableHeightChanged`, `HandleHeaderFooterNavigation`); the full-project gate reports stubs as unfinished, not failures. The tenth, `CanDeleteVerticalSpace`, is a real mismatch when its body is written (see below).
+
+## Re-verified parks
+
+- `WorksheetViewModel.CanDeleteVerticalSpace` (closure ordinal 204 vs Mathcad 205). Body written idiomatically and measured twice with `il_diff.py`:
+  - `bool flag` declared at the bottom: Roslyn allocates `Size` before `bool` (locals order differs); first difference at IL #17 (`ldarg.0` vs `ldloc.0`).
+  - `bool flag = false` declared at the top: Roslyn drops the initial `ldc.i4.0; stloc` store; first difference at IL #5.
+  - Still open: the closure ordinal is one short before this method. Quire has `DisplayClass204_0`, Mathcad `205`. The member before it, `set_WorksheetPageLayoutMode` (Mathcad 194), is declared in a different order in Quire (`PageLayout` before `WorksheetPageLayoutMode`); moving it does not change the count before `CanDeleteVerticalSpace`, so the missing weight comes from earlier in the type and has not been located.
+  - The stub stays, reason updated.
+
+## Not re-verified in this lane
+
+These markers come from earlier lanes. Their reasons were not re-measured here, so they remain unverified, not confirmed parks:
+
+- `WorksheetControlContent.SelectItems` (closure b__77 ordering)
+- `WorksheetPasteHandler.ProcessXamlObject` (closure anchor)
+- `WorksheetViewModel`: `AddItemAtLocation` (1548), `CanMoveInDirection` (1921), `HandlePageWideSizableHeightChanged` and `HandleHeaderFooterNavigation` (5361, 5370, non-closure), `OnRequestMoveAndResize` (2275, nested DisplayClass396), `ChangePageLayoutAndGridAreaIfNeeded` (4103), `SetupDefaultPageLayout` (4121), `Paste` (3251), `HandlePreviewMouseDown` (6217), the `<>O` cache at 5577 (`CommandMembers` 231 also differs)
+- `WorksheetItemManager.SmartDescendantsSatisfyingCondition`, `XmlSpreadsheetPasteHandler.ProcessXmlSpreadsheet`, `WorksheetVisualHelper.IsItemInView`, `ZombieCreator.CreateZombies`, `TemplatedTextBox`, `WorksheetPasteHandler`
+
+## Remaining work
+
+- Locate the missing closure weight before `CanDeleteVerticalSpace` (compare Quire's `DisplayClass` ordinals from the inventory with Mathcad's `anchors.py` output) before any layout change.
+- Re-measure each marker above with a targeted `--method` run; do not reorder `WorksheetViewModel` as a whole (a whole-file reorder regressed 495 exact members).

@@ -979,7 +979,7 @@ public void TraverseWhiteboardItems(IEnumerable<IWhiteboardItem> wbiCollection, 
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("The main body and lambda bodies match, but Roslyn emits closure ordinal 204 where Mathcad expects 205. The method is already in metadata order; the remaining difference comes from the surrounding partial-type member order.")]
+    [global::Quire.Mirror.MirrorBlocked("Body written and re-measured. Mathcad keeps the bool flag = false store right after the DisplayClass205_0 setup, and its locals are bool, Size, float64, Point; a flag declared at the bottom gives Size before bool (first difference #17), a flag declared at the top has its initial store dropped by Roslyn (first difference #5). Closure ordinal is 204 vs Mathcad 205, one member short before this method.")]
     public bool CanDeleteVerticalSpace(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void DeleteActiveItem()
