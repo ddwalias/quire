@@ -11,6 +11,7 @@
     <ProjectReference Include="..\Quire.Controls.Text\Quire.Controls.Text.csproj" />
     <ProjectReference Include="..\Quire.Controls.Plots\Quire.Controls.Plots.csproj" />
     <ProjectReference Include="..\Quire.Controls.SolveBlock\Quire.Controls.SolveBlock.csproj" />
+    <ProjectReference Include="..\Quire.Controls.ExcelComponent\Quire.Controls.ExcelComponent.csproj" />
     <ProjectReference Include="..\Quire.Core\Quire.Core.csproj" />
     <ProjectReference Include="..\Quire.EquationEditor\Quire.EquationEditor.csproj" />
     <ProjectReference Include="..\Quire.Calculation.Core\Quire.Calculation.Core.csproj" />
