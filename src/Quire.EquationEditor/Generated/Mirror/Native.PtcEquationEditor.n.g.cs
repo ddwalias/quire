@@ -11,8 +11,6 @@ namespace Quire.Native.PtcEquationEditor;
 [global::Quire.Mirror.MirrorOf("n, Ptc.EquationEditor")]
 internal partial class n : global::Quire.EquationEditor.Equation.EquationModel.b_
 {
-    [global::Quire.Mirror.MirrorStub]
-    private bool b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("n+a, Ptc.EquationEditor")]
     private sealed partial class a_

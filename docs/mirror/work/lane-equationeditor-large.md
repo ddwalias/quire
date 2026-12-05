@@ -25,4 +25,5 @@
 - Batch 17: implemented `n.ad()` to restore typeover navigator paths after model changes. Release IL PASS, 3,443 checked, 0 failures; `.mirror-cache/release-il-62c4429e5a77/release-il.json`.
 - Batch 18: implemented `n.a6()` to copy the selected matrix cell range to the clipboard. Release IL PASS, 3,444 checked, 0 failures; `.mirror-cache/release-il-bf2b912538da/release-il.json`.
 - Batch 19: implemented `n.aa(FormattedString, int, IdLabels?)` with its captured text, label, and index closure. Release IL PASS, 3,447 checked, 0 failures; `.mirror-cache/release-il-1dd8be50df79/release-il.json`.
+- Batch 20: implemented `n.b()` to replace or reshape matrix selections while in typeover mode. Release IL PASS, 3,448 checked, 0 failures; `.mirror-cache/release-il-db0875f70f09/release-il.json`.
 - Remaining: assigned methods not named in the batches above still need implementation and reference review; no parks are recorded for this lane yet.

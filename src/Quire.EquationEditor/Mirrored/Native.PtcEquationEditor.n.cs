@@ -357,6 +357,62 @@ internal partial class n
         WpfClipboard.Current.SetSExpression(selection.SExpression);
     }
 
+    private new bool b()
+    {
+        MathNode leftNode = ab().LeftNode;
+        MathNode rightNode = ab().RightNode;
+        MathNode matrix = MathNode.Utilities.FindCommonAncestor(leftNode, rightNode);
+        int rows = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Rows;
+        int columns = ((MatrixNodeInfo)matrix.NodeInfo).FullSize.Columns;
+        a(leftNode, rightNode, matrix, rows, columns, out int first, out int last);
+        if ((decimal)first == -1m || (decimal)last == -1m)
+        {
+            return false;
+        }
+
+        DiscreteRect rectangle = MatrixHelper.RectFromCornerIndices(first, last, columns);
+        bool fullWidth = rectangle.Left == 0;
+        bool fullColumns = rectangle.Right == columns - 1;
+        bool firstRow = rectangle.Top == 0;
+        bool lastRow = rectangle.Bottom == rows - 1;
+        if (fullWidth & fullColumns & firstRow & lastRow)
+        {
+            a(matrix);
+        }
+        else if (fullWidth & fullColumns)
+        {
+            List<int> selectedRows = new List<int>(rectangle.Height + 1);
+            for (int row = rectangle.Top; row <= rectangle.Bottom; row++)
+            {
+                selectedRows.Add(row);
+            }
+            NavigatorState state = b(matrix, 0, selectedRows.ToArray());
+            b(state);
+            a(state);
+        }
+        else if (firstRow & lastRow)
+        {
+            List<int> selectedColumns = new List<int>(rectangle.Width + 1);
+            for (int column = rectangle.Left; column <= rectangle.Right; column++)
+            {
+                selectedColumns.Add(column);
+            }
+            NavigatorState state = a(matrix, 0, selectedColumns.ToArray());
+            b(state);
+            a(state);
+        }
+        else
+        {
+            List<int> selectedCells = new List<int>(ab().MatrixCellsInTypeover);
+            a(matrix, selectedCells.ToArray());
+            int index = MatrixHelper.IndexOf(rectangle.Top, rectangle.Left, columns);
+            NavigatorState state = new NavigatorState(matrix.Children[index]);
+            b(state);
+            a(state);
+        }
+        return true;
+    }
+
     public override EquationEditModeEnum e() => EquationEditModeEnum.Typeover;
 
     public override NavigatorState f() => ab().NavState;
