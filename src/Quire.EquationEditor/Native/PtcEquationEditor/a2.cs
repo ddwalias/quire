@@ -63,6 +63,49 @@ internal partial class a2
         state.j = true;
     }
 
+    private void d(b_ state)
+    {
+        if (!state.b())
+        {
+            return;
+        }
+
+        MathNode node = state.b__;
+        MathNodeDescriptor descriptor = state.g;
+        if (!node.IsLeafOperator)
+        {
+            return;
+        }
+
+        if (descriptor.ChildCount == 0 && !descriptor.IsLeafOperator)
+        {
+            return;
+        }
+
+        state.j = true;
+        MathNode replacement = state.c().a(descriptor.DescriptorName, global::System.Array.Empty<MathNode>());
+        MathNode.Utilities.ReplaceNode(node, replacement);
+        int parentPrecedence = replacement.Parent.Precedence;
+        if (!replacement.IsInContainerSlot && parentPrecedence > replacement.Precedence)
+        {
+            MathNode parent = state.c().a();
+            MathNode.Utilities.InsertAsParent(replacement, parent, 0);
+        }
+        else
+        {
+            a__.d().a(replacement.ContainerRoot, state.f);
+        }
+
+        if (replacement.NavigablePartCount > 1)
+        {
+            state.i = new NavigatorState(replacement, Direction.Indeterminate, Direction.Left);
+        }
+        else
+        {
+            state.i = new NavigatorState(replacement);
+        }
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
