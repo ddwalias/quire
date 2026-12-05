@@ -47,6 +47,27 @@
       },
       "baselibmt_wcsstr": {
         "rva": "0xe6880"
+      },
+      "baselibmt_array_delete": {
+        "rva": "0x3b200"
+      },
+      "baselibmt_array_delete_sized": {
+        "rva": "0x3b210"
+      },
+      "baselibmt_delete": {
+        "rva": "0x3b220"
+      },
+      "baselibmt_delete_sized": {
+        "rva": "0x3b230"
+      },
+      "baselibmt_allocate": {
+        "rva": "0x61ad0"
+      },
+      "baselibmt_get_current_process_id": {
+        "rva": "0xa5ef0"
+      },
+      "baselibmt_get_current_process_id_thunk": {
+        "rva": "0x3dd0"
       }
     }
   },

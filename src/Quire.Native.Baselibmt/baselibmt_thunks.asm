@@ -11,6 +11,12 @@ EXTERN wcsrchr:PROC
 EXTERN memchr:PROC
 EXTERN strstr:PROC
 EXTERN wcsstr:PROC
+EXTERN GetCurrentProcessId:PROC
+EXTERN ??_V@YAXPEAX@Z:PROC
+EXTERN ??_V@YAXPEAX_K@Z:PROC
+EXTERN ??3@YAXPEAX@Z:PROC
+EXTERN ??3@YAXPEAX_K@Z:PROC
+EXTERN ??2@YAPEAX_K@Z:PROC
 
 .code
 
@@ -90,5 +96,44 @@ PUBLIC baselibmt_wcsstr
 baselibmt_wcsstr PROC
     jmp wcsstr
 baselibmt_wcsstr ENDP
+
+PUBLIC baselibmt_array_delete
+baselibmt_array_delete PROC
+    jmp ??_V@YAXPEAX@Z
+baselibmt_array_delete ENDP
+
+PUBLIC baselibmt_array_delete_sized
+baselibmt_array_delete_sized PROC
+    jmp ??_V@YAXPEAX_K@Z
+baselibmt_array_delete_sized ENDP
+
+PUBLIC baselibmt_delete
+baselibmt_delete PROC
+    jmp ??3@YAXPEAX@Z
+baselibmt_delete ENDP
+
+PUBLIC baselibmt_delete_sized
+baselibmt_delete_sized PROC
+    jmp ??3@YAXPEAX_K@Z
+baselibmt_delete_sized ENDP
+
+PUBLIC baselibmt_allocate
+baselibmt_allocate PROC
+    jmp ??2@YAPEAX_K@Z
+baselibmt_allocate ENDP
+
+PUBLIC baselibmt_get_current_process_id
+baselibmt_get_current_process_id PROC
+    jmp NEAR PTR baselibmt_get_current_process_id_thunk
+baselibmt_get_current_process_id ENDP
+
+baselibmt_pid_seg SEGMENT ALIGN(16) 'CODE'
+EXTERN __imp_GetCurrentProcessId:QWORD
+PUBLIC baselibmt_get_current_process_id_thunk
+baselibmt_get_current_process_id_thunk PROC
+    DB 48h
+    jmp QWORD PTR [__imp_GetCurrentProcessId]
+baselibmt_get_current_process_id_thunk ENDP
+baselibmt_pid_seg ENDS
 
 END

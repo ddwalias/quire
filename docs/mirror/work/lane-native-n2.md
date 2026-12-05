@@ -303,6 +303,8 @@ Batch 162: narrow `strchr`/`strrchr` and wide `wcschr`/`wcsrchr` CRT forwarding 
 
 Batch 163: `memchr`, narrow `strstr`, and wide `wcsstr` CRT forwarding exports (3 exports), each matching the original five-byte relative jump to its CRT import thunk. `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (889 object functions checked).
 
+Batch 164: `FreeByCxxArrDelete` narrow/wide and global array/scalar delete forwarding exports, `std::_Default_allocate_traits::_Allocate`, and `btkProcess::GetCurrentId` (8 exports). The C++ operator thunks and Win32 process-ID import thunk match their original targets; `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (896 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.

@@ -1071,3 +1071,11 @@ EXPORTS
     ?memchr@@YAPEAXPEAXH_K@Z=baselibmt_memchr @6595
     ?strstr@@YAPEADQEADQEBD@Z=baselibmt_strstr @6784
     ?Strstr@@YAPEA_WPEB_W0@Z=baselibmt_wcsstr @5815
+    ?Free@?$FreeByCxxArrDelete@D@@SAXPEAD@Z=baselibmt_array_delete @3768
+    ?Free@?$FreeByCxxArrDelete@_W@@SAXPEA_W@Z=baselibmt_array_delete @3769
+    ?__global_array_delete@@YAXPEAX@Z=baselibmt_array_delete @6332
+    ?__global_array_delete@@YAXPEAX_K@Z=baselibmt_array_delete_sized @6333
+    ?__global_delete@@YAXPEAX@Z=baselibmt_delete @6334
+    ?__global_delete@@YAXPEAX_K@Z=baselibmt_delete_sized @6335
+    ?_Allocate@_Default_allocate_traits@std@@SAPEAX_K@Z=baselibmt_allocate @6094
+    ?GetCurrentId@btkProcess@@SAKXZ=baselibmt_get_current_process_id @3886
