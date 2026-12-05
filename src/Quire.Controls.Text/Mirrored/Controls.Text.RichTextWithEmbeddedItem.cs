@@ -1283,9 +1283,30 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
 
     protected override void PastingHandler(object sender, global::System.Windows.DataObjectPastingEventArgs e) => base.PastingHandler(sender, e);
 
-    protected override void PrePasting() => base.PrePasting();
+    protected override void PrePasting()
+    {
+        MathFormatAttachedProperties.SetHandleChangesEnabled(this, value: false);
+        MathFormatForPaste.Generate(this);
+        base.PrePasting();
+        _pastingCommandScope = new CommandScope("Paste RichText.");
+    }
 
-    protected override void PostPasting() => base.PostPasting();
+    protected override void PostPasting()
+    {
+        try
+        {
+            base.PostPasting();
+            DocumentTextRange range = new DocumentTextRange(GetPointerToInsertionPoint(PasteStartPositionOffset), CaretPosition);
+            GetWhiteboardItemsInRange(range).Each(CommitItem);
+        }
+        finally
+        {
+            _pastingCommandScope.Dispose();
+            _pastingCommandScope = null;
+            MathFormatAttachedProperties.ClearHandleChangesEnabled(this);
+            MathFormatForPaste.Instance.Dispose();
+        }
+    }
 
     public IContainerItemManager ContainerItemManager => WhiteboardItemContainerExtensions.ItemManager;
 
@@ -1920,7 +1941,18 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         return false;
     }
 
-    protected override void OnPreviewDrop(global::System.Windows.DragEventArgs e) => base.OnPreviewDrop(e);
+    protected override void OnPreviewDrop(global::System.Windows.DragEventArgs e)
+    {
+        if (DebugTools.DevAssert(CanDrop(e), null).Failed)
+        {
+            e.Effects = global::System.Windows.DragDropEffects.None;
+            e.Handled = true;
+        }
+        else
+        {
+            base.OnPreviewDrop(e);
+        }
+    }
 
     private bool CanDrop(System.Windows.DragEventArgs args)
     {
@@ -2623,7 +2655,28 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         }
     }
 
-    public override global::Quire.Core.TextFormat CurrentTextFormat { get => base.CurrentTextFormat; set => base.CurrentTextFormat = value; }
+    public override global::Quire.Core.TextFormat CurrentTextFormat
+    {
+        get => base.CurrentTextFormat;
+        set
+        {
+            if (Selection != null && !Selection.IsEmpty)
+            {
+                if (SelectedWhiteboardItems.OfType<DependencyObject>().ToArray().Any() && string.IsNullOrWhiteSpace(Selection.Text))
+                {
+                    base.CurrentTextFormat = null;
+                }
+                else
+                {
+                    base.CurrentTextFormat = value;
+                }
+            }
+            else
+            {
+                base.CurrentTextFormat = value;
+            }
+        }
+    }
 
     // Compile-order device: keeps the earlier closure ordinals (the TabInto stub removal lowers them by one).
     public override void SetSelection(int fromOffset, int toOffset)
@@ -2633,7 +2686,14 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         base.SetSelection(fromOffset, toOffset);
     }
 
-    public override void SelectTo(int toOffset) => base.SelectTo(toOffset);
+    public override void SelectTo(int toOffset)
+    {
+        if (ActiveItem != null)
+        {
+            return;
+        }
+        base.SelectTo(toOffset);
+    }
 
     public bool HasRegionsWithConverterAnnotations => this.HasRegionsWithConverterAnnotations();
 
@@ -2656,7 +2716,29 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
 
     protected override void HandleSelectionChanged(object sender, global::System.EventArgs args) => base.HandleSelectionChanged(sender, args);
 
-    protected override void UpdateCurrentFormats() => base.UpdateCurrentFormats();
+    protected override void UpdateCurrentFormats()
+    {
+        base.UpdateCurrentFormats();
+        object obj;
+        if (ContainerItemManager.IsItemSelected(this) && WhiteboardItems.Any())
+        {
+            obj = AppServiceRegistry.GetService<IRegionCollectionWithPropertyCreator>().CreateRegionCollection(WhiteboardItems);
+        }
+        else
+        {
+            if (SelectedWhiteboardItems.Any())
+            {
+                obj = AppServiceRegistry.GetService<IRegionCollectionWithPropertyCreator>().CreateRegionCollection(SelectedWhiteboardItems);
+            }
+            else
+            {
+                obj = ActiveItem;
+            }
+        }
+        CurrentNumberFormat = (obj as ICurrentNumberFormatProperty)?.CurrentNumberFormat;
+        CurrentMatrixFormat = (obj as ICurrentMatrixFormatProperty)?.CurrentMatrixFormat;
+        CurrentMathFormat = (obj as ICurrentMathFormatProperty)?.CurrentMathFormat;
+    }
 
     private void CanSetNumberFormat(object sender, CanExecuteRoutedEventArgs e)
     {
@@ -2850,7 +2932,14 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         runRange.ApplyPropertyValue(TextElement.FontWeightProperty, fontWeight != FontWeights.Bold ? FontWeights.Bold : FontWeights.DemiBold);
     }
 
-    public override string GetHelpContext() => base.GetHelpContext();
+    public override string GetHelpContext()
+    {
+        if (ActiveItem == null)
+        {
+            return base.GetHelpContext();
+        }
+        return ActiveItem.GetHelpContext();
+    }
 
     public global::Quire.Core.ISnapToPixelHelper SnappingHelper => _snappingHelper ??= SnapToPixelWhiteboardHelper.Create(this);
 
