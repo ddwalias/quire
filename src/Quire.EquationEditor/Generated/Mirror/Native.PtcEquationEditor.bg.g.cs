@@ -12,9 +12,5 @@ namespace Quire.Native.PtcEquationEditor;
 internal partial class bg : global::Quire.Native.PtcEquationEditor.bf
 {
     [global::Quire.Mirror.MirrorStub]
-    protected override global::Quire.EquationEditor.Tree.Navigation.NavigatorState bq() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::Quire.Direction A_0, global::Quire.EquationEditor.Tree.MathNode A_1, global::System.Nullable<global::Quire.EquationEditor.Tree.Parsing.Fixity> A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
