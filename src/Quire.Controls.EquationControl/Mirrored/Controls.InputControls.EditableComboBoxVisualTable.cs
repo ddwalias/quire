@@ -194,7 +194,7 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
             e.CanExecute = canExecute;
         }
         [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("re-checked: the focus-direction test is an || chain whose last operand is !IsNotEmpty(); the Release IL keeps the Right arm as the fall-through (brtrue to the Left arm, one value stored at the join). Every C# form tried (ternary, if/else with per-arm stores, negated && chain) emits brfalse to the Right arm, so the branch sense differs at the IsNotEmpty test")]
+        [global::Quire.Mirror.MirrorBlocked("re-checked with four measured shapes: ternary and if/else emit brfalse to the Right arm at IsNotEmpty where Mathcad branches true to Left; the negated && form reverses that branch; a named isAtTextStart bool produces extra ceq/branch instructions and duplicates the Direction local. Mathcad uses exactly four locals (IReadonlyCellData, TextBox, Direction, object), stores the direction once at the join, and lets Right fall through.")]
         private void HandleInsertColumn(object sender, ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         private void CanDeleteRows(object sender, CanExecuteRoutedEventArgs e)
         {
