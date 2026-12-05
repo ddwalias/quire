@@ -254,3 +254,19 @@ Parked in this batch:
 - `g`: keeps the existing park (constant nil hole folded into the literal).
 
 Still open: `g` (414 bytes), the `.cctor` prerequisite, `DefaultDescriptorTable.f()`.
+
+## Batch 10 (MathNodeToRlTransformer.g; parks re-checked)
+
+Verified: `MathNodeToRlTransformer.g` (`DebugTools.DevAssert` guard, `nil` hole kept as a formatted hole, and the
+placeholder branch written as `if (!node[0].IsPlaceholder) return four-hole; return three-hole;` to match Mathcad's
+`brtrue`). Release IL: PASS, 3432 checked.
+
+Re-checked parks:
+- `EscapeIdentifier`: Mathcad concatenates four object operands through `String.Concat(ReadOnlySpan<object>)` over an
+  InlineArray4. Roslyn lowers the same operands to `Concat(object, object, object, object)`.
+- `p` (closure `j.a()` callvirt parks): blocked by the closure's callvirt-on-field-receiver park.
+- `n`, `o`, `b`: blocked on the class static constructor (see batch 9).
+
+Re-checked, now parked with a more specific reason: `MathNodeToSExpressionTransform.a(MathNode, string)`. Mathcad
+pushes the `(@LABEL {0} {1}{2})` literal before it computes and stores the label and the algorithm. The natural form
+computes the label first, so the first instruction differs (gate: first difference at #18).

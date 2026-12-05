@@ -234,7 +234,7 @@ public partial class MathNodeToSExpressionTransform
     }
 
     [MirrorStub]
-    [MirrorBlocked("Mathcad pushes the format string before evaluating the label and algorithm arguments, which Roslyn does not emit for string.Format")]
+    [MirrorBlocked("Mathcad pushes the (@LABEL) format literal before computing the label (stored in a local) and algorithm (stored in a local), then loads both; the natural form computes the label first, so the first instruction differs")]
     private string a(MathNode A_0, string A_1) => throw MirrorStub.NotImplemented();
 
     private string a(MathNode A_0)

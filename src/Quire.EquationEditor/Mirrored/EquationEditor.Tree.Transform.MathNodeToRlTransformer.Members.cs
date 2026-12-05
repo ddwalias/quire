@@ -137,7 +137,7 @@ public partial class MathNodeToRlTransformer
     }
 
     [MirrorStub]
-    [MirrorBlocked("string.Format with four or more arguments goes through Mathcad's obfuscated bs:: InlineArray helpers")]
+    [MirrorBlocked("Mathcad concatenates four object operands through String.Concat(ReadOnlySpan<object>) over an InlineArray4; Roslyn lowers the same four operands to Concat(object, object, object, object)")]
     public static string EscapeIdentifier(string oldVal) => throw MirrorStub.NotImplemented();
 
     public static string UnescapeIdentifier(string oldVal)
@@ -606,9 +606,19 @@ public partial class MathNodeToRlTransformer
         return string.Format(format, string.Empty, node.RLID, rows, columns, builder);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("Roslyn folds the constant nil hole into the interpolated literal; Mathcad appends it as a formatted hole")]
-    private string g(MathNode node) => throw MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private string g(MathNode node)
+    {
+        if (DebugTools.DevAssert(node?.Children != null && node.Children.Count == node.Descriptor.ChildCount).Failed)
+        {
+            return $"{"nil"}:0x{node.RLID:x8}";
+        }
+        if (!node[0].IsPlaceholder)
+        {
+            return $"(op_apply:0x{node.RLID:x8} mc_nabla{{FUNCTION}}:0x{node.RLID:x8} {Transform(node[0])} {Transform(node[1])})";
+        }
+        return $"(op_apply:0x{node.RLID:x8} mc_nabla{{FUNCTION}}:0x{node.RLID:x8} {Transform(node[1])})";
+    }
 
     [MirrorVerified("Release IL")]
     private string e(MathNode node)
