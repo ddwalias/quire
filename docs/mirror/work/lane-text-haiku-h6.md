@@ -60,3 +60,13 @@ Still open:
 
 - `HandleTextChanged`: exact (83 entries, names only). The `MarkerStyle` getter emits `call` only when read through a null-conditional (`textFormat?.MarkerStyle`); the local-variable read (`textFormat.MarkerStyle` after a null check) emits `callvirt` and was the earlier park.
 - `CreateTextChangedCommand`: exact (158 entries; the `<>9__138_0`/`_1` cached delegates and the `CompoundCommand` `using` scope match). The earlier name-level diff lines are `ildiff` truncation of longer Quire names, not instruction differences.
+
+## Status after dispatch ctx_552375523fd4 (landed through `CreateTextChangedCommand`)
+
+Exact now (this dispatch, in addition to the batch-4 list): `HandleTextChanged` (null-conditional `MarkerStyle` reads), `CreateTextChangedCommand`.
+
+Still open:
+
+- `RichTextBase` `.ctor` and `RichTextWithEmbeddedItem` `.ctor`: not written. The `RichTextBase` ctor needs closures `<.ctor>b__93_0..10` and the `<>c` cache placed; the `RichTextWithEmbeddedItem` ctor needs `<>c__86_0`. Both need whole-class ordinal accounting and ordered placeholder stubs.
+- `PastingHandler`: 3 measured shapes (60/61, 66, 63); stays a placeholder.
+- Generated-stub parks (10): not re-verified with three measured shapes each in this dispatch.
