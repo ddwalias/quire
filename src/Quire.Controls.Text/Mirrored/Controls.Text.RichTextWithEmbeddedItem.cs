@@ -1870,7 +1870,46 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         }
     }
 
-    protected override global::Quire.Undo.IUndoableCommand CreateTextChangedCommand(global::System.Windows.Controls.TextChangedEventArgs args) => base.CreateTextChangedCommand(args);
+    protected override global::Quire.Undo.IUndoableCommand CreateTextChangedCommand(global::System.Windows.Controls.TextChangedEventArgs args)
+    {
+        CompoundCommand compoundCommand = new CompoundCommand
+        {
+            Name = "text w/ embedded items changed"
+        };
+        using (new CommandScope(compoundCommand))
+        {
+            if (args.Changes.Any((TextChange textChange) => textChange.RemovedLength > 0))
+            {
+                WhiteboardItems.Cast<IWhiteboardItemInText>().ToArray().Where(IsItemRemovedFromDocument).Each(ExecuteRemoveItemFromListCommand);
+            }
+            CommandBuffer.Execute(base.CreateTextChangedCommand(args));
+            foreach (TextChange change in args.Changes)
+            {
+                if (change.AddedLength <= 0)
+                {
+                    continue;
+                }
+                TextPointer textPointer = textType.GetPositionAtOffset(Document, change.Offset);
+                for (int num = 0; num < change.AddedLength; num++)
+                {
+                    if (textPointer.GetPointerContext(LogicalDirection.Forward) == TextPointerContext.EmbeddedElement && textPointer.GetAdjacentElement(LogicalDirection.Backward) is InlineUIContainer container)
+                    {
+                        IWhiteboardItemInText item = GetItem(container);
+                        if (item != null)
+                        {
+                            ExecuteAddItemToListCommand(item);
+                        }
+                    }
+                    textPointer = textPointer.GetNextContextPosition(LogicalDirection.Forward);
+                    if (textPointer == null)
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+        return new UndoableCommand(compoundCommand.Name, () => true, compoundCommand.Undo, compoundCommand.Redo);
+    }
 
     public WhiteboardItemsCollection WhiteboardItems => _whiteboardItems;
 

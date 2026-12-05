@@ -59,3 +59,4 @@ Still open:
 ## Batch 5 (dispatch ctx_552375523fd4)
 
 - `HandleTextChanged`: exact (83 entries, names only). The `MarkerStyle` getter emits `call` only when read through a null-conditional (`textFormat?.MarkerStyle`); the local-variable read (`textFormat.MarkerStyle` after a null check) emits `callvirt` and was the earlier park.
+- `CreateTextChangedCommand`: exact (158 entries; the `<>9__138_0`/`_1` cached delegates and the `CompoundCommand` `using` scope match). The earlier name-level diff lines are `ildiff` truncation of longer Quire names, not instruction differences.
