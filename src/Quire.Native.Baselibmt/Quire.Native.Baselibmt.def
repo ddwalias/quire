@@ -1119,6 +1119,7 @@ EXPORTS
     thrThread_GetUserUnhandled @7491
     ?ControlStream@btkNetThread@@QEAAAEAVbtkOCLStream@@XZ @3346
     ?IsAbsolute@btkFSEntry@@QEBA_NXZ @4437
+    ?IsRoot@btkFSPath@@QEBA_NXZ @4581
     ?StdOut@btkPipedProcess@@QEAAAEAVbtkIPipeStream@@XZ @5734
     ??7btkStreamBase@@QEAA_NXZ @2004
     ?CheckIORC@btkStreamBase@@IEAAXW4btkIORC@@@Z @3171

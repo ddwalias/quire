@@ -301,6 +301,7 @@ public:
     bool HasTail() const;
     bool HasVolume() const;
     bool IsAbsolute() const;
+    bool IsRoot() const;
     bool IsEmpty() const;
     bool IsDenormalized() const;
 private:
@@ -2938,6 +2939,7 @@ bool btkFSPath::HasHost() const { return static_cast<short>(hostFlags) >= 0; }
 bool btkFSPath::HasTail() const { return (static_cast<unsigned int>(tail) >> 31) == 0; }
 bool btkFSPath::HasVolume() const { return static_cast<short>(volumeFlags) >= 0; }
 bool btkFSPath::IsAbsolute() const { return static_cast<short>(absoluteFlags) >= 0; }
+bool btkFSPath::IsRoot() const { return static_cast<short>(absoluteFlags) >= 0 && size == static_cast<short>(rootFlags); }
 bool btkFSPath::IsEmpty() const { return size <= 0; }
 bool btkFSPath::IsDenormalized() const { return ((denormalized >> 2) & 1) != 0; }
 btkICLStream& btkNetThread::SignalStream() { return *reinterpret_cast<btkICLStream*>(reinterpret_cast<char*>(this) + 0x30); }
