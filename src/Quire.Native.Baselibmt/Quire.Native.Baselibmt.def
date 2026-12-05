@@ -1112,3 +1112,6 @@ EXPORTS
     ?SetOnExecute@thrThread@@QEAAP6AXPEAV1@@ZP6AX0@Z@Z @5589
     ?SetOnTerminate@thrThread@@QEAAP6AXPEAV1@@ZP6AX0@Z@Z @5590
     ?SetOnUnhandled@thrThread@@QEAAP6AXPEAV1@PEAD@ZP6AX01@Z@Z @5591
+    thrThread_SetUserExecute @7498
+    thrThread_SetUserTerminate @7499
+    thrThread_SetUserUnhandled @7500

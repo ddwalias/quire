@@ -337,6 +337,8 @@ Batch 179: `thrThread::OnExecute` and `OnUnhandled` tail-call their stored callb
 
 Batch 180: `thrThread::SetOnExecute`, `SetOnTerminate`, and `SetOnUnhandled` return and replace their stored callbacks (3 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (926 object functions checked).
 
+Batch 181: the three `thrThread_SetUser*` exports return and replace their callback pointers at offsets `0x78`, `0x88`, and `0x80` (3 exports). `native_gate.py --base main --project Quire.Native.Baselibmt --timeout 7200` passed with 0 failures (929 object functions checked).
+
 ## Parked and remaining
 
 - `btkICLStream::SetITimeout` remains unimplemented after checking its original 62-byte body: it calls the current `xstreambuf` vtable at offset `0x48` when the buffer is non-null, then copies the timeout field. The direct field setter is only 8 bytes; revisit when the `xstreambuf` virtual layout and callback are modeled.

@@ -2377,6 +2377,24 @@ int print_stack_to_file(char*, int) { return -1; }
 extern "C" __int64 thrCondition_GetUserCheckOrChange(thrCondition const* condition) { return condition->userCheckOrChange; }
 extern "C" void* thrThread_GetData(thrThread* thread) { return thread->GetData(); }
 extern "C" void* thrThread_GetUserExecute(thrThread* thread) { return *reinterpret_cast<void**>(reinterpret_cast<char*>(thread) + 0x78); }
+extern "C" thrThreadCallback thrThread_SetUserExecute(thrThread* thread, thrThreadCallback callback) {
+    auto* field = reinterpret_cast<thrThreadCallback*>(reinterpret_cast<char*>(thread) + 0x78);
+    thrThreadCallback previous = *field;
+    *field = callback;
+    return previous;
+}
+extern "C" thrThreadCallback thrThread_SetUserTerminate(thrThread* thread, thrThreadCallback callback) {
+    auto* field = reinterpret_cast<thrThreadCallback*>(reinterpret_cast<char*>(thread) + 0x88);
+    thrThreadCallback previous = *field;
+    *field = callback;
+    return previous;
+}
+extern "C" thrThreadUnhandledCallback thrThread_SetUserUnhandled(thrThread* thread, thrThreadUnhandledCallback callback) {
+    auto* field = reinterpret_cast<thrThreadUnhandledCallback*>(reinterpret_cast<char*>(thread) + 0x80);
+    thrThreadUnhandledCallback previous = *field;
+    *field = callback;
+    return previous;
+}
 void* Event_GetWaitHandle(void* value) { return value; }
 std::basic_streambuf<char>* btkOStream::GetOStreamBuf() { return outputBuffer; }
 void* btkOPipeStream::GetOHandle() { return outputHandle; }
