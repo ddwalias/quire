@@ -96,8 +96,6 @@ internal partial class a2
         public global::Quire.EquationEditor.Tree.Navigation.NavigatorState i;
         [global::Quire.Mirror.MirrorStub]
         public bool j;
-        [global::Quire.Mirror.MirrorStub]
-        public b_(global::Quire.Native.PtcEquationEditor.a5 A_0, global::Quire.EquationEditor.Tree.MathNode A_1, global::System.Nullable<global::Quire.EquationEditor.Tree.Navigation.NavigatorState> A_2, global::Quire.EquationEditor.Tree.MathNode A_3, global::Quire.Native.PtcEquationEditor.a1 A_4) { }
     }
 
     [global::Quire.Mirror.MirrorOf("a2+c, Ptc.EquationEditor")]

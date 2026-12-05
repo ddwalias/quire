@@ -2,6 +2,7 @@
 using Quire.Mirror;
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.Tree.Parsing;
+using Quire.EquationEditor.Tree.Navigation;
 
 namespace Quire.Native.PtcEquationEditor;
 
@@ -86,6 +87,16 @@ internal partial class a2
 
     partial class b_
     {
+        public b_(a5 descriptorFactory, MathNode node, NavigatorState? navigatorState, MathNode descriptorNode, a1 flags)
+        {
+            a_ = descriptorFactory;
+            b__ = node;
+            c_ = navigatorState;
+            d_ = descriptorNode;
+            e = flags;
+            f = new ay();
+        }
+
         public bool b() => e.HasFlag(a1.b);
 
         public bool a() => !e.HasFlag(a1.c);

@@ -60,5 +60,6 @@
 - Batch 41: implemented `a2.a(IMathNodeDescriptor, IMathNodeDescriptor)` to compare descriptor structure, including special-fixity container slots and navigable positions. Release IL gate PASS; landed as `814bb3412` after refreshed-base validation.
 - Batch 42: implemented the `a2.b_` flag accessors `b()` and `a()` from their `a1` flags. Release IL gate PASS; landed as `f7bd87b8b` after refreshed-base validation.
 - Batch 43: implemented `a2.d_.a(IMathNodeDescriptor)` to compare node descriptors and accept suffix-to-infix insertion. Release IL gate PASS; landed as `febd6ca76` after refreshed-base validation.
-- Batch 44: implemented the `a2` constructor, selecting the default `a5` and creating the member enumerables. Release IL PASS, 3,537 checked; `.mirror-cache/release-il-a0b2bd9d7f09/release-il.json`.
+- Batch 44: implemented the `a2` constructor, selecting the default `a5` and creating the member enumerables. Release IL gate PASS; landed as `b8beabca2` after refreshed-base validation.
+- Batch 45: implemented `a2.b_`'s constructor, capturing the descriptor factory, node, navigator state, flags, and new `ay` state. Release IL PASS, 3,538 checked; `.mirror-cache/release-il-0d9818ef1baa/release-il.json`.
 - Remaining: own-scope members in `m`, `l`, `a2`, `ap`, `g`, `a4`, `n`, `j`, and `bl`/`a0`/`bo`/`bj`/`bh`/`bq`; re-verify `ak`/`aw` parks, then take the Haiku handoff at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
