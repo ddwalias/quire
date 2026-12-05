@@ -44,4 +44,6 @@
 - Batch 32 in progress: implemented `bo.a()` to update a string-valued node and compute its next caret state. Release IL PASS, 3,511 checked; `.mirror-cache/release-il-9246665a4094/release-il.json`. Pending lane gate.
 - Batch 32: implemented `bo.a()` to update a string-valued node and compute its next caret state. Release IL gate PASS; landed as `3c81a4e0e` after refreshed-base validation.
 - Batch 33 in progress: implemented `bj.a_.b(MathNodeAnalysisHandle)` to collect analyzed nodes. Release IL PASS, 3,512 checked; `.mirror-cache/release-il-1556ac8f4505/release-il.json`. Pending lane gate.
+- Batch 33: implemented `bj.a_.b(MathNodeAnalysisHandle)` to collect analyzed nodes. Release IL gate PASS; landed as `a89dae0cc` after refreshed-base validation.
+- Batch 34 in progress: implemented `bj.a(MathNode, MathNode, bool)` with its analysis-handle closures. Release IL PASS, 3,520 checked; `.mirror-cache/release-il-f9af22cc4964/release-il.json`. Pending lane gate.
 - Remaining: assigned `bp.a(Direction)` still differs; `bg` overrides, `bl`, `bo`, `bj`, `a2`, `g`, and `bq` members still need implementation/reference review. Continue with the smallest remaining assigned types, then use the Haiku handoff list at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
