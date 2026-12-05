@@ -3,8 +3,10 @@
 ## Continuation update (2026-12-05)
 
 - **Owner / branch:** dispatched worker; `feature/codex-native-efistatsci`.
-- **Members:** `matdbl_cast_to_flt` landed as `c86f18bb8`; focused linked native gate reverified PASS at 393 exports (`.mirror-cache/native-gate-8904d2020bdd/native.json`).
+- **Members:** `matdbl_cast_to_flt` landed as `c86f18bb8`; focused linked native gate reverified PASS at 393 exports (`.mirror-cache/native-gate-c4675e2a01df/native.json`).
 - **Re-verified parks:** `imguniv_binary_dilate` (candidate 373 bytes vs. 474; five-minute permutation reached 0.7773, no match); `imguniv_grayscale_erode` (candidate 337 bytes vs. 836; five-minute permutation stayed at 0.2007); `matcpx_flip_up_down` (500 bytes; two five-minute searches plus one 15-minute search (406 attempts), best 0.9839, residual loop-setup difference). Candidate source was discarded for all three. Permutation reports remain in `.mirror-cache/permute/` and are ignored (D15).
+- **Smallest-first park:** `matuniv_wrap_data` (152 bytes) was measured in three distinct forms (184, 123 and 123 bytes); a five-minute permutation run (122 attempts) stayed at 0.4051. The original shares one switch target across nine enum values; all candidates were discarded.
+- **Smallest-first park:** `matuniv_wrap_matrix` (152 bytes) was measured in three distinct forms: the prior 152-byte header-copy switch (seven permutations, mismatch at +0x25), a switch with direct struct assignment (local target differs at +0x0a), and explicit field assignments (101 bytes). The original shares a nine-case jump-table target; candidates were discarded.
 - **Remaining:** 388 of 781 exports are not exact; 170 of the 171 consumer-path exports remain outside the exact set. Existing checkpoint parks still apply.
 
 ## Continuation update (2026-12-04)
