@@ -83,7 +83,7 @@ public abstract partial class InputControlEngineJScript
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked with an explicit IEnumerable cast in the foreach source: binder flags moved to the Mathcad value, but the first remaining difference is a branch target two instructions later than Mathcad; locals also remain differently ordered. The natural dynamic foreach emits flags 0 instead of Mathcad's 16")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: natural dynamic foreach, explicit IEnumerable cast in the foreach source, and an upfront IEnumerable local assigned from the dynamic Outputs member. The natural binder flags are 0 rather than Mathcad's 16; the foreach cast corrects flags but branches two instructions later and has different local order; the upfront local removes the dynamic Outputs binder setup from the method preamble but still reorders the enumerator, KeyValuePair and list/array locals (308 vs 310 instructions).")]
     protected override void ParseOutputCells(ref List<object> val) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override string AddInternalScripts(string script, string controlObjectName, object[] inputs, IScriptEngineParams engineParams = null)
@@ -96,7 +96,7 @@ public abstract partial class InputControlEngineJScript
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked with the source form: the first difference is in the preamble, where Mathcad copies the int? parameter to a temporary (ldarg.2; stloc.1; ldloca.s 1) and Roslyn reads it through ldarga.s, and the == 0 test is lowered as a non-short-circuit and; the same preamble is in the Python member. The locals are numbered differently after it")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: the decompiled body and a split reset guard with an explicit Nullable<int> copy and bitwise HasValue test were measured, then the same local-copy form used short-circuit &&. The local-copy forms put the Nullable and zero locals after the method's first String local instead of reusing Mathcad slots 1-2; && also replaces Mathcad's ceq/and with bne.un/brfalse. Mathcad copies the argument into slot 1 after the reset guard, reuses slot 2 for zero/valueOrDefault, and uses a non-short-circuit and for HasValue.")]
     public override bool ScriptInternalInputsInit(object[] inputs, int? currentInputSize, bool reset = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public static string EscapeAndFormatString(string input)

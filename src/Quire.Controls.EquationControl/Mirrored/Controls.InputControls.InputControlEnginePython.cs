@@ -217,7 +217,7 @@ public abstract partial class InputControlEnginePython
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked with the source form: the first difference is in the preamble, where Mathcad copies the int? parameter to a temporary (ldarg.2; stloc.1; ldloca.s 1) and Roslyn reads it through ldarga.s, and the == 0 test is lowered as a non-short-circuit and; the same preamble is in the Python member. The locals are numbered differently after it")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with three shapes: the decompiled body and an explicit Nullable<int> copy followed by a bitwise HasValue check were measured, then the same local-copy form used short-circuit &&. Both local-copy variants add Nullable/int locals after the first String instead of reusing Mathcad slots 1-2, and && replaces Mathcad's ceq/and with bne.un/brfalse; the remaining loop local slots also shift. Mathcad copies the parameter after the reset guard and into slot 1 again at the later loop check.")]
     public override bool ScriptInternalInputsInit(object[] inputs, int? currentInputSize, bool reset = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public override string ScriptInternalInputOutputsInit(string inOut, int length)
@@ -290,9 +290,31 @@ public abstract partial class InputControlEnginePython
         return val;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked with the source form: Mathcad keeps the foreach element in its own object local (ldloc.1; get_Current; stloc.2) before the PyObject dynamic conversion, where Roslyn Release folds the element into the call. The dynamic call-site fields are also numbered in reverse (Mathcad <>p__2 is the IEnumerable site, Roslyn gives it <>p__3)")]
-    private int FillMatrix(dynamic pyObj, object[,] matrix, int rowIndex = 0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private int FillMatrix(dynamic pyObj, object[,] matrix, int rowIndex = 0)
+    {
+        if (IsPythonList(pyObj))
+        {
+            int num = 0;
+            // Keep the foreach element in the PyObject local used by Mathcad's dynamic conversion.
+            foreach (PyObject pyObject in pyObj)
+            {
+                if (IsPythonList(pyObject))
+                {
+                    rowIndex = FillMatrix(pyObject, matrix, rowIndex);
+                }
+                else if (IsPythonNumber(pyObject))
+                {
+                    matrix[rowIndex, num++] = double.Parse(pyObject.ToString(), CultureInfo.InvariantCulture);
+                }
+                else if (IsPythonString(pyObject))
+                {
+                    matrix[rowIndex, num++] = pyObject.ToString();
+                }
+            }
+            rowIndex++;
+        }
+        return rowIndex;
+    }
 
     private object[,] ConvertPythonListToMatrix(dynamic pyObj)
     {
