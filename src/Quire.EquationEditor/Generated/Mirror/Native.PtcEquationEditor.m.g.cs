@@ -14,8 +14,6 @@ internal partial class m : global::Quire.EquationEditor.Equation.EquationModel.b
     [global::Quire.Mirror.MirrorStub]
     public override bool a4(global::Quire.Controls.Core.FindReplaceQuery A_0) => base.a4(A_0);
     [global::Quire.Mirror.MirrorStub]
-    public override bool aw() => base.aw();
-    [global::Quire.Mirror.MirrorStub]
     public override bool u(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public override bool v(global::Quire.DelegateFunction0<global::Quire.EquationEditor.Tree.MathNode> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

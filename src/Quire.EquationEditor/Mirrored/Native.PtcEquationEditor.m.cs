@@ -144,6 +144,35 @@ internal partial class m
         WpfClipboard.Current.SetSExpression(text);
     }
 
+    public override bool aw()
+    {
+        if (!d())
+        {
+            return false;
+        }
+
+        MathNode node = EquationModel.m();
+        NavigatorState state;
+        DirectionalPair<MathNode, MathNode> pair = a();
+        if (!MathNode.Utilities.FindCommonAncestor(pair.Left, pair.Right).IsNonLabeledIdDescendantAllowed)
+        {
+            node.ForceUnlabeledIdDescendantsToHaveLabelNone();
+        }
+
+        base.a_.HookupDescendantsMatrixFormatChanged(node);
+        state = al().a(new LinearSegment(pair.Left, pair.Right), node,
+            global::Quire.Native.PtcEquationEditor.a1.b | global::Quire.Native.PtcEquationEditor.a1.c);
+        if (!state.Equals(NavigatorState.Empty))
+        {
+            b(state);
+            c(state);
+            a1();
+            av().t();
+            return true;
+        }
+        return false;
+    }
+
     public override bool x(FormattedString text)
     {
         NavigatorState state = al().a(new LinearSegment(aa().t(), aa().s()), text);
