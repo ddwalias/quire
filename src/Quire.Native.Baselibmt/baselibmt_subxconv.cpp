@@ -1356,6 +1356,7 @@ public:
     unsigned __int64 GetBufSize();
     char* GetDataBuf();
     bool IsEmpty();
+    void SetDataSize(unsigned __int64 value);
 private:
     unsigned __int64 bufSize;
     unsigned __int64 dataSize;
@@ -2546,6 +2547,7 @@ unsigned __int64 btkDNSMessage::GetDataSize() { return dataSize; }
 unsigned __int64 btkDNSMessage::GetBufSize() { return bufSize; }
 char* btkDNSMessage::GetDataBuf() { return data; }
 bool btkDNSMessage::IsEmpty() { return dataSize == 0; }
+void btkDNSMessage::SetDataSize(unsigned __int64 value) { dataSize = value; }
 bool TreeNodeT::IsEmpty() const { return size == 0; }
 bool TreeNodeT::IsRoot() const { return *reinterpret_cast<void* const*>(this) == this; }
 std::basic_streambuf<char>* btkIStream::GetIStreamBuf() { return streambuf; }
