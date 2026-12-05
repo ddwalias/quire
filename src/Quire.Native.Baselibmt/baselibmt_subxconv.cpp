@@ -1673,7 +1673,11 @@ private:
     virtual BtkTypeT DoGetNewFieldType(char const*) const;
 };
 
+class btkOCLStream;
+
 class btkNetThread {
+public:
+    btkOCLStream& ControlStream();
 private:
     bool IsExitSignaled();
 protected:
@@ -1684,6 +1688,7 @@ protected:
 class btkPipedProcess {
 public:
     btkOPipeStream& StdIn();
+    btkIPipeStream& StdOut();
 };
 
 class btkOneIPAddressFactory {
@@ -2932,7 +2937,9 @@ bool btkFSPath::IsAbsolute() const { return static_cast<short>(absoluteFlags) >=
 bool btkFSPath::IsEmpty() const { return size <= 0; }
 bool btkFSPath::IsDenormalized() const { return ((denormalized >> 2) & 1) != 0; }
 btkICLStream& btkNetThread::SignalStream() { return *reinterpret_cast<btkICLStream*>(reinterpret_cast<char*>(this) + 0x30); }
+btkOCLStream& btkNetThread::ControlStream() { return *reinterpret_cast<btkOCLStream*>(reinterpret_cast<char*>(this) + 0xd0); }
 btkOPipeStream& btkPipedProcess::StdIn() { return *reinterpret_cast<btkOPipeStream*>(reinterpret_cast<char*>(this) + 0x28); }
+btkIPipeStream& btkPipedProcess::StdOut() { return *reinterpret_cast<btkIPipeStream*>(reinterpret_cast<char*>(this) + 0xb0); }
 bool btkOneIPAddressFactory::Open() { return isOpen = shouldOpen; }
 void btkOneIPAddressFactory::Close() { isOpen = false; }
 bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }
