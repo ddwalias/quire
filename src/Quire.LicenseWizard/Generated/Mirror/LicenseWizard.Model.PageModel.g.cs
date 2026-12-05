@@ -11,16 +11,4 @@ namespace Quire.LicenseWizard.Model;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Model.PageModel, LicenseWizard")]
 public partial class PageModel : global::System.ComponentModel.INotifyPropertyChanged
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.LicenseWizard.Model.CollectedData _userData;
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsComplete { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Model.CollectedData UserData { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-    [global::Quire.Mirror.MirrorStub]
-    public PageModel(global::Quire.LicenseWizard.Model.CollectedData userData) { }
-    [global::Quire.Mirror.MirrorStub]
-    protected void FirePropertyChanged(string propertyName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

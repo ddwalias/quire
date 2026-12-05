@@ -11,32 +11,4 @@ namespace Quire.LicenseWizard.Model;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Model.AccountInfo, LicenseWizard")]
 public partial class AccountInfo
 {
-    [global::Quire.Mirror.MirrorStub]
-    public string FirstName;
-    [global::Quire.Mirror.MirrorStub]
-    public string LastName;
-    [global::Quire.Mirror.MirrorStub]
-    public string EMail;
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Security.SecureString Password;
-    [global::Quire.Mirror.MirrorStub]
-    public string Title;
-    [global::Quire.Mirror.MirrorStub]
-    public string Company;
-    [global::Quire.Mirror.MirrorStub]
-    public string Address;
-    [global::Quire.Mirror.MirrorStub]
-    public string City;
-    [global::Quire.Mirror.MirrorStub]
-    public string State;
-    [global::Quire.Mirror.MirrorStub]
-    public string ZipCode;
-    [global::Quire.Mirror.MirrorStub]
-    public string Country;
-    [global::Quire.Mirror.MirrorStub]
-    public string Phone;
-    [global::Quire.Mirror.MirrorStub]
-    public bool IsStudent;
-    [global::Quire.Mirror.MirrorStub]
-    public AccountInfo() { }
 }
