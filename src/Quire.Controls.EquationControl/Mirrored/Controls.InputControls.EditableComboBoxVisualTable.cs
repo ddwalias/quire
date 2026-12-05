@@ -101,7 +101,7 @@ public partial class EditableComboBoxVisualTable : global::Quire.Controls.Core.V
         global::Quire.DebugTools.DevAssert(IsCellCountValid(), null);
     }
         [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("re-checked: the statements match, but Mathcad's two locals are Thickness (slot 0, the Margin temporaries) and Size (slot 1, matrixSize). Roslyn numbers the named Size local before the temporaries, and the Size-typed local it needs for matrixSize shifts every slot. The expression-assignment form that avoids the named local changes the slots again")]
+        [global::Quire.Mirror.MirrorBlocked("re-checked with a third shape: predeclaring Thickness margin and Size result, then assigning them, gives Mathcad's first two slots but adds a third double local for the new Size constructor and reads Margin once before both midpoint calls. Mathcad reloads Margin at each use and keeps the Size returned by base.MeasureOverride on the evaluation stack through the remaining statements; Roslyn materializes locals instead. Earlier natural and expression-assignment forms also mismatch the two target slots.")]
         protected override Size MeasureOverride(Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
         protected override Size ArrangeOverride(Size finalSize)
         {

@@ -472,9 +472,50 @@ public partial class RubberBandHighlighter
         return base.MeasureOverride(constraint);
     }
 
-    [MirrorStub]
-    [MirrorBlocked("re-checked: with an explicit empty Squared case the CornerStyle switch matches Mathcad (switch with three targets). The remaining difference is the local slot order: Mathcad allocates the switch temporary (slot 4) before the Geometry seed local (slot 5); Roslyn allocates the declared seed local first and the temporary after it")]
-    protected override void OnRender(DrawingContext dc) => throw MirrorStub.NotImplemented();
+    protected override void OnRender(DrawingContext dc)
+    {
+        InvalidateBoundsCache();
+        List<Rect> boundsPerLine = BoundsPerLine;
+        if (boundsPerLine.IsNullOrEmpty())
+        {
+            return;
+        }
+        Rect rect = ((IEnumerable<Rect>)boundsPerLine).Aggregate(Rect.Empty, (Func<Rect, Rect, Rect>)Rect.Union);
+        if (DebugTools.DevAssert(rect != Rect.Empty, null).Failed)
+        {
+            return;
+        }
+        // Mathcad's local slots put the bounds array before the switch value and the Geometry seed.
+        Rect[] interiorBounds;
+        double radius = 0.0;
+        System.Windows.Media.Pen borderPen = null;
+        HighlightCornerStyle cornerStyle = CornerStyle;
+        switch (cornerStyle)
+        {
+            case HighlightCornerStyle.Squared:
+                break;
+            case HighlightCornerStyle.Rounded:
+                radius = 3.0;
+                break;
+            case HighlightCornerStyle.RoundedWithBorder:
+                radius = 3.0;
+                borderPen = _pen;
+                break;
+        }
+        interiorBounds = GetInteriorBounds(rect);
+        if (interiorBounds.Length == 0)
+        {
+            boundsPerLine.Each((Rect lineRect) =>
+            {
+                RenderGeometry(dc, borderPen, new RectangleGeometry(lineRect, radius, radius));
+            });
+            return;
+        }
+        DebugTools.DevAssert(boundsPerLine.Count == 1, null);
+        Geometry seed = new RectangleGeometry(rect, radius, radius);
+        seed = interiorBounds.Aggregate(seed, (Geometry currentGeometry, Rect excludeRect) => new CombinedGeometry(GeometryCombineMode.Exclude, currentGeometry, new RectangleGeometry(excludeRect, radius, radius)));
+        RenderGeometry(dc, borderPen, seed);
+    }
 
     private void RenderGeometry(DrawingContext dc, System.Windows.Media.Pen borderPen, Geometry bounds)
     {

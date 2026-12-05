@@ -154,7 +154,7 @@ internal partial class VisualDerivativeOperatorNodeBase
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("re-checked: with num, childItems, operatorPartItems, nodeChildren, i and desiredSize declared up front, the slots match Mathcad and only the 'width' sum differs. Mathcad keeps width + desiredSize.Width on the evaluation stack across the store of desiredSize, so it has no num2 local; the C# statement form needs num2 (stloc.s 6; ldloc.s 6), and the expression form that keeps it on the stack uses dup and a temporary")]
+    [global::Quire.Mirror.MirrorBlocked("re-checked with a third shape: direct DesiredSize property expressions for both widths and height repeat child and property loads and allocate the nodeChildren array local in slot 0 ahead of Mathcad's double local. Mathcad's slots are double, LayoutItem[], LayoutItem[], VisualMathNode[], int, Size. The statement form adds num2; the stack-expression form to remove it introduces dup and a temporary.")]
     protected override Size MeasureStaticLayout(Size availableSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected override Size ArrangeStaticLayout(Size finalSize)
