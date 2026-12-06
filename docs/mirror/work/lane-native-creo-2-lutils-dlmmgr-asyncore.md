@@ -74,6 +74,25 @@ Not started: everything else, including the vtable-storing constructors and dest
 the class's whole vtable emitted), functions that tail-call an import slot or a sibling function (need manifest entries
 or sibling imports), and functions that read globals (need data targets in `internal-targets.json`).
 
+## Remaining exports, by blocker (classified at batch 2)
+
+Each unimplemented export is counted once under the first rule its original body matches. The categories name the
+blocker that has to be lifted before the body can be written and compared; they are not a verdict on the function.
+
+| Blocker | `lutilsmt` | `dlmmgrmt` | `asyncoremt` | What lifts it |
+|---|---:|---:|---:|---|
+| IMP: calls or jumps through an import slot | 97 | 64 | 290 | Sibling DLL linkage (Baselibmt, Rtlcoremt, Asyncoremt, Dlmmgrmt, Licommonmt, Srvcmgrmt) and CRT imports; a `ProjectReference` each, as in N1/N2 |
+| CALL: tail call or call to an internal function not yet recorded | 24 | 17 | 79 | `native_targets.py` entries for the callee once it is implemented, or a parked entry (D29) |
+| VC: virtual dispatch on a class whose layout is unmodeled | 17 | 18 | 110 | Declaring the class's full virtual table in order (vtable slots) |
+| VT: stores a vftable pointer (constructors, destructors) | 12 | 6 | 49 | The class's whole vtable emitted with every slot defined |
+| DATA: reads or writes a global or static | 0 | 7 | 12 | Data targets in `internal-targets.json` (N1 precedent) |
+| R0: `ret 0` body (3 bytes) | 20 | 3 | 76 | The shape open in the parked note above |
+| BODY: self-contained, source not yet written | 16 | 50 | 200 | Ordinary batches: write, build, gate |
+
+Totals: 186 remaining in `lutilsmt` (21 exact), 165 in `dlmmgrmt` (12 exact), 816 in `asyncoremt` (45 exact).
+Only the BODY rows are unblocked work today; the rest wait on sibling DLLs, internal targets, vtable emission or the
+`ret 0` shape. The two blocked adjustor-thunk exports and the parked setters are counted under the rules above.
+
 ## Gate
 
 `python tools/validation/native_gate.py --base main --project Quire.Native.Asyncoremt --project Quire.Native.Dlmmgrmt
