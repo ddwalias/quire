@@ -94,3 +94,8 @@ Still open in this lane. None of these is exact yet:
 
 - The earlier park reason said the `MoveNext` matches. Re-measured with three shapes (same as RangeTrace): direct loop, entry 34 (index hoisted); goto restart with a `range` local, entry 49 (branch layout); continue-based reset, entry 49. The reason text is corrected.
 - The iterator ordinal (d__27 against d__24) is also shifted by the three generated nested types. That part needs a generator or project compile-order change and is outside this lane.
+
+## Status (not worker_done)
+
+- Quire.EfiplotImpl: exact members landed (polyArea, CreateStatsVector, traceInterior, PointEnumerator, MakeBLoop, eval_range_plot). Parks with three measured shapes: IsPureReal, AxisStats.Merge, getCell, EliminateCollinearPoints, QuickTrace.AddPoint, VectorTrace.PointEnumerator, RangeTrace.MultiRangeEnumerator, Plot2D.try_calc_mt_values, Plot2D.MultiRangeEnumerator. Two of the parks (Plot2D iterator, try_calc_mt_values) are blocked by the generated nested types shifting the ordinal by three; that needs a generator or compile-order decision.
+- Quire.Controls.Plots: EquationList, CompareXmls and the PlotControl constructor ordinal are landed. About 20 managed stubs remain open and are not yet assessed (for example `KeepGraphMinSize`, `SetXmlNode` in `AxisModel`, `createPlot` in `PlotModel`, `GetMajorTickmaks` and `GetRelativeDistanceInWorld`, plus dependency-property callbacks in `EvaluativeEquationControl`). These are the next work before worker_done.
