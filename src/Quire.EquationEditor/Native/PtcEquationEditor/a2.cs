@@ -16,6 +16,11 @@ internal partial class a2
         c__ = a();
     }
 
+    public NavigatorState a(MathNode node, MathNode insertedNode, MathNodeDescriptor descriptor, bool isOvertype)
+    {
+        return a(node, (NavigatorState?)null, insertedNode, descriptor, isOvertype);
+    }
+
     [SkipLocalsInit]
     private static void p(b_ state)
     {
