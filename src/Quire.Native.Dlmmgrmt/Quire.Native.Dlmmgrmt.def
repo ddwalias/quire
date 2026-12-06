@@ -13,3 +13,5 @@ EXPORTS
     ?IsSelfConnected@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBA_NXZ @136
     ?IsServiceConnected@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBA_NAEAUUniIdT@@@Z @137
     ?SetFactoryInfo@btkInterface@@QEAAXPEAUIntfFactoryEntryT@@@Z @156
+    ?SetIdleTimeout@btkSvcIdleStateMonitor@@QEAAXH@Z @157
+    ??4btkSvcIdleStateMonitor@@QEAAAEAV0@AEBV0@@Z @61

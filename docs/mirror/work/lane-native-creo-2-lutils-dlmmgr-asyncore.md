@@ -55,6 +55,15 @@ virtual members starts its fields after an 8-byte vptr, and the padding counts i
   returning the second argument), `btkThrJobSet::LimitConcurrency` (concurrency-fixed byte at +0x3F, 16-bit store at
   +0x52 for -255..255) and its C wrapper `btkThrJobSet_LimitConcurrency` (4). Gate after batch 4: 63 exact in asyncoremt.
 
+- Batch 5 (asyncoremt): `btkEvBaseHandler` `AccessData` (virtual), `GetNtfMode`, `GetBinding` over an `EvEventT` model
+  (ntfBits at +0x4A, field at +0x70, data at +0xC8, binding at +0xE8), the move constructors of `VoidCtxSinkT` and
+  `MsgCtxSinkT`, `btkEvSinkRegistry::SinkExists(handler, context)`, and `EvNotifyT::operator=` (a 0x50-byte header as a
+  nested struct: a `char` array member makes MSVC emit an overlap check the original lacks) (7). Gate: 70 checked, PASS.
+- Batch 6 (dlmmgrmt): `btkSvcIdleStateMonitor::SetIdleTimeout` (the two store paths written separately: a combined
+  `||` form merges to 9 bytes against 17) and the defaulted `operator=` (2). Gate: 16 checked, PASS.
+- Batch 6 (lutilsmt): `LuInterface_AppRegistry::OnAppRegistryApplAdded`, a protected virtual empty stub (`ret 0`) (1).
+  Gate: 22 checked, PASS.
+
   Shape learned: a status result that is 0 or 0x23 by a null test compiles to `xor eax; mov ecx,23h; test; cmove` only
   when written as `if (p) return 0; return 0x23;`. The `if (!p) result = 0x23;` and ternary forms gave `cmovne`.
 
@@ -84,6 +93,17 @@ virtual members starts its fields after an 8-byte vptr, and the padding counts i
   a bit smear with a top-tested `while` count (79 bytes), a shift loop counting `v > 1` (61 bytes), and a bit smear
   inside a `for` (81 bytes). None matched the original's bottom-tested loop and branch order, so the predicates are
   parked with these measurements.
+- **`btkEvSinkRegistry::SinkExists(unsigned int)` (parked).** The candidate is 39 bytes against the original 41: the
+  original keeps the element id in `r8d` while the candidate uses `ecx`. Five shapes measured (a plain range `for`, the
+  end cached in a local, a `while` loop, `static_cast` on the id, and a do-while): all 39 bytes.
+- **`btkEvSinkRegistry` constructor (blocked).** Its body matches (five zeroing stores, then `this`), but the original
+  extent (45 bytes) runs into the unrecorded leaf at `0x24080` (`mov rcx,[rcx]; test; jne`). Blocker: that neighbour.
+- **`btkMsgPeer::AccessData` and `btkMsgEnvelope::GetPayloadSize` (blocked).** Both bodies match, but their original
+  extents run into unrecorded leaves at `0x26580` and `0x28fa0`. Blocker: those neighbouring leaves.
+- **`btkThrRunnable` default constructor (blocked on a manifest entry).** It stores `&EvNotifyT::~EvNotifyT` (the RVA
+  `0x1c60` callback, a protected non-virtual empty destructor, `ret 0`) at `+0x18`. Blocker: a recorded target for that
+  destructor (native_targets.py, the candidate must reference it first). The copy constructor (34 bytes) and the
+  destructor (`call` through `[this-8]`, embedded in a containing object) are not written.
 - **`btkThrGroup::Cancel` (blocked).** Its original extent is 20 bytes: `mov eax,1C3h; ret`, two `int3`, then the
   adjustor thunk `movsxd rax,[rcx-4]; sub rcx,rax; jmp` of the second base. D26 counts the thunk as part of the
   extent, and no candidate of Cancel alone reproduces it. Blocker name: virtual members of `btkThrGroup` whose
@@ -113,7 +133,7 @@ blocker that has to be lifted before the body can be written and compared; they 
 | R0: `ret 0` body (3 bytes) | 20 | 3 | 76 | The shape open in the parked note above |
 | BODY: self-contained, source not yet written | 16 | 50 | 200 | Ordinary batches: write, build, gate |
 
-Totals: 186 remaining in `lutilsmt` (21 exact), 165 in `dlmmgrmt` (12 exact), 812 in `asyncoremt` (63 exact after batch 4).
+Totals after batch 6: `lutilsmt` 22 exact, `dlmmgrmt` 16 exact (of the gate's 16 checked), `asyncoremt` 70 exact. The remaining unblocked code is the state predicates (parked), the `btkThrRunnable` constructors and destructor (blocked on a manifest entry), and the blocked and parked items above.
 Only the BODY rows are unblocked work today; the rest wait on sibling DLLs, internal targets, vtable emission or the
 `ret 0` shape. The two blocked adjustor-thunk exports and the parked setters are counted under the rules above.
 

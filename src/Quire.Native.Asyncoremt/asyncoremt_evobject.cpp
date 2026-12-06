@@ -71,9 +71,26 @@ void btkEvObject::ClearEvsMask(int mask)
     evsMask &= ~mask;
 }
 
+enum NtfTypeT {};
+class btkEvProcessor;
+
+struct EvEventT {
+    char reserved[0x4A];
+    unsigned short ntfBits;
+    char reserved2[0x24];
+    void* field70;
+    char reserved3[0x50];
+    void* data;
+    char reserved4[0x18];
+    btkEvProcessor* binding;
+};
+
 class btkEvBaseHandler {
 public:
     EvEventT* GetEvent() const;
+    virtual void* AccessData() const;
+    NtfTypeT GetNtfMode() const;
+    btkEvProcessor* GetBinding() const;
 private:
     bool operator==(btkEvBaseHandler const&);
     virtual bool DoDisableLow();
@@ -85,6 +102,24 @@ private:
 EvEventT* btkEvBaseHandler::GetEvent() const
 {
     return event;
+}
+
+void* btkEvBaseHandler::AccessData() const
+{
+    return event->data;
+}
+
+NtfTypeT btkEvBaseHandler::GetNtfMode() const
+{
+    return static_cast<NtfTypeT>((event->ntfBits >> 4) & 3);
+}
+
+btkEvProcessor* btkEvBaseHandler::GetBinding() const
+{
+    if ((event->ntfBits & 0x30) == 0 && event->field70 != nullptr) {
+        return event->binding;
+    }
+    return nullptr;
 }
 
 bool btkEvBaseHandler::operator==(btkEvBaseHandler const&)

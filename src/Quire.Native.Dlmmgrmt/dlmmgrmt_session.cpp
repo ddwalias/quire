@@ -17,15 +17,36 @@ bool btkSvcSession::IsRecoveredAfterCrash() const
 
 class btkSvcIdleStateMonitor {
 public:
+    btkSvcIdleStateMonitor& operator=(btkSvcIdleStateMonitor const&);
     bool IsQuitting() const;
+    void SetIdleTimeout(int timeout);
 protected:
     virtual void QuitService();
 private:
-    char reserved[0x28];
+    void* field8;
+    void* field10;
+    void* field18;
+    void* field20;
+    void* field28;
     int idleTimeout;
-    char reserved2[0x6];
+    int field34;
+    bool field38;
+    bool field39;
     bool quitting;
 };
+
+btkSvcIdleStateMonitor& btkSvcIdleStateMonitor::operator=(btkSvcIdleStateMonitor const&) = default;
+
+void btkSvcIdleStateMonitor::SetIdleTimeout(int timeout)
+{
+    if (timeout == -1) {
+        idleTimeout = timeout;
+        return;
+    }
+    if (timeout >= 0) {
+        idleTimeout = timeout;
+    }
+}
 
 bool btkSvcIdleStateMonitor::IsQuitting() const
 {

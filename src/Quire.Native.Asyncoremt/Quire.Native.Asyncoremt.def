@@ -62,3 +62,10 @@ EXPORTS
     ??2btkThrJob@@SAPEAX_KPEAX@Z @197
     ?LimitConcurrency@btkThrJobSet@@QEAAXH@Z @577
     btkThrJobSet_LimitConcurrency @842
+    ?AccessData@btkEvBaseHandler@@UEBAPEAXXZ @332
+    ?GetNtfMode@btkEvBaseHandler@@QEBA?AW4NtfTypeT@@XZ @522
+    ?GetBinding@btkEvBaseHandler@@QEBAPEAVbtkEvProcessor@@XZ @502
+    ??4EvNotifyT@@QEAAAEAU0@AEBU0@@Z @207
+    ??0VoidCtxSinkT@@QEAA@$$QEAU0@@Z @29
+    ??0MsgCtxSinkT@@QEAA@$$QEAU0@@Z @17
+    ?SinkExists@btkEvSinkRegistry@@QEBA_NPEBVbtkEvHandler@@PEBX@Z @780

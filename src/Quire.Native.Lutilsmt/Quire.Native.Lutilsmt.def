@@ -20,3 +20,4 @@ EXPORTS
     ?delayProcessing@LuPeer2PeerSession@@UEBA_NPEAVbtkMsgEnvelope@@@Z @202
     ?getEvProcessor@?$LuInterface@VAppDataRegistry@@@@UEAAPEAVbtkEvProcessor@@XZ @203
     ?getNtfType@LuIntegratedEvp@@UEAA?AW4NtfTypeT@@XZ @207
+    ?OnAppRegistryApplAdded@LuInterface_AppRegistry@@MEAAXW4BtkErrorT@@PEAVbtkString@@@Z @118
