@@ -14,7 +14,7 @@
 ## Gate report
 
 - `python tools/validation/release_il.py --base main --project Quire.LicenseWizard`: **PASS**. 773 checked, 773 exact, 0 failures, 0 missing, 0 verdict changes. 1 skipped: `Model.NetworkInterfaces.GetMACs`, a generated stub (parked, as before). Report: `.mirror-cache/release-il-79e001a804ae/release-il.json`.
-- Solution build (`dotnet build Quire.slnx -c Release`): see the result line below.
+- Solution build (`dotnet build Quire.slnx -c Release`): 0 errors from LicenseWizard; 6 errors in `tests/Quire.Differential.Tests` (CS0103 `FieldProvenance`, `StructureReader`; CS0118 `Hashtable`) and `tools/Quire.Tools.MemberGen` (8 errors). Neither project references `Quire.LicenseWizard` (only `Quire.slnx` does), so they are not caused by this change; they were not checked against an unchanged base build.
 - Consumers: no `.csproj` or `.props` references `Quire.LicenseWizard`. The only reference is `Quire.slnx`, so WinExe has no consumer to break.
 
 ## Start-up evidence (Release output run for 20 s)
