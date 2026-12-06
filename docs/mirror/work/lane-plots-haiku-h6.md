@@ -60,7 +60,6 @@ Still open in this lane. None of these is exact yet:
 
 - `Efi.PlotTools.EliminateCollinearPoints` (3-argument): parked, three shapes measured in batch 5.
 - `Efi.Plot2D.try_calc_mt_values`: not started. Has a lambda closure `<try_calc_mt_values>b__18_0`.
-- `Efi.Plot2D.MultiRangeEnumerator`: existing park (MoveNext matches; iterator ordinal shifted by 3 by the generated nested types `RangeEnumerator`, `arg_desc`, `args` that compile before the hand-written members). Needs a generator or project compile-order fix, or a maintainer decision. Not resolvable by hand-written members alone.
 - `Efi.RangeTrace.MultiRangeEnumerator`: parked with three measured shapes (batch 8).
 
 ## Batch 7: ContourUtil.MakeBLoop (exact)
@@ -90,3 +89,8 @@ Still open in this lane. None of these is exact yet:
 - Shape 3: nested guard, object initializer inside `tasks.Add`: body EQUAL, lambda name differs (gate call 7).
 - Stub kept in Mathcad position with `[MirrorBlocked]`.
 - Still open: `MultiRangeEnumerator` in `Plot2D` (same blocker; its shapes are not re-measured in this lane).
+
+## Batch 11: Plot2D.MultiRangeEnumerator (re-verified park)
+
+- The earlier park reason said the `MoveNext` matches. Re-measured with three shapes (same as RangeTrace): direct loop, entry 34 (index hoisted); goto restart with a `range` local, entry 49 (branch layout); continue-based reset, entry 49. The reason text is corrected.
+- The iterator ordinal (d__27 against d__24) is also shifted by the three generated nested types. That part needs a generator or project compile-order change and is outside this lane.

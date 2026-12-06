@@ -1018,6 +1018,6 @@ public partial class Plot2D
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: MoveNext matches Mathcad call for call with a while(true) inner loop and the yield inside the success branch, but the state machine is d__27 against Mathcad d__24: the three generated nested types declared before the hand-written members shift the iterator ordinal by 3.")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the odometer index a plain local and branches to the reset path with the yield as fall-through; Roslyn hoists the index into a state-machine field because its scope contains a yield. Measured: direct loop, entry 34 (index hoisted); goto restart, entry 49 (branch layout); continue-based reset, entry 49 (same layout). The iterator ordinal is also shifted by the three generated nested types (d__27 against Mathcad d__24).")]
     private IEnumerator<object[]> MultiRangeEnumerator(IEnumerator<double>[] arguments) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
