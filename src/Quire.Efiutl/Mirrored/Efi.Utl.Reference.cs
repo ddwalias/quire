@@ -63,52 +63,77 @@ public partial struct Utl
     public static global::Quire.Mcd.NumVal as_scalar(object value) =>
         as_scalar(value, uint.MaxValue, "must be scalar");
 
-    [global::Quire.Mirror.MirrorStub]
-    public static int as_int(object value, uint param, string message) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static unsafe int as_int(object value, uint param, string message)
+    {
+        int result;
+        if (value is global::Quire.Mcd.DimVal dimension && dimension.isInt(&result))
+            return result;
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return 0;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public static int as_int(object value, uint param, string message, predicate_int predicate) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static unsafe int as_int(object value, uint param, string message, predicate_int predicate)
+    {
+        int result;
+        if (value is global::Quire.Mcd.DimVal dimension && dimension.isInt(&result) && predicate(result))
+            return result;
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return 0;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public static int as_int(object value, uint param) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static int as_int(object value, uint param) => as_int(value, param, "must be integer");
 
-    [global::Quire.Mirror.MirrorStub]
-    public static int as_int(object value) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static int as_int(object value) => as_int(value, uint.MaxValue, "must be integer");
 
-    [global::Quire.Mirror.MirrorStub]
-    public static double as_real(object value, uint param, string message, predicate_real predicate) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static double as_real(object value, uint param, string message, predicate_real predicate)
+    {
+        if (value is global::Quire.Mcd.DimVal dimension && dimension.IsReal != 0)
+        {
+            double result = dimension.asReal();
+            if (predicate(result))
+                return result;
+        }
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return 0.0;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public static double as_real(object value, uint param, string message) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static double as_real(object value, uint param, string message)
+    {
+        if (value is global::Quire.Mcd.DimVal dimension && dimension.IsReal != 0)
+            return dimension.asReal();
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return 0.0;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public static double as_real(object value, uint param) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static double as_real(object value, uint param) => as_real(value, param, "must be real");
 
-    [global::Quire.Mirror.MirrorStub]
-    public static double as_real(object value) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static double as_real(object value) => as_real(value, uint.MaxValue, "must be real");
 
-    [global::Quire.Mirror.MirrorStub]
-    public static bool as_bool(object value, uint param, string message, predicate_bool predicate) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static unsafe bool as_bool(object value, uint param, string message, predicate_bool predicate)
+    {
+        int integer;
+        if (value is global::Quire.Mcd.DimVal dimension && dimension.isInt(&integer))
+        {
+            bool result = integer != 0;
+            if (predicate(result))
+                return result;
+        }
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return false;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public static bool as_bool(object value, uint param, string message) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static unsafe bool as_bool(object value, uint param, string message)
+    {
+        int integer;
+        if (value is global::Quire.Mcd.DimVal dimension && dimension.isInt(&integer))
+            return integer != 0;
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return false;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public static bool as_bool(object value, uint param) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static bool as_bool(object value, uint param) => as_bool(value, param, "must be integer");
 
-    [global::Quire.Mirror.MirrorStub]
-    public static bool as_bool(object value) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static bool as_bool(object value) => as_bool(value, uint.MaxValue, "must be integer");
 
     public static global::Quire.Mcd.MatVal as_matrix(object value, uint param, string message)
     {
