@@ -16,12 +16,13 @@
 | 1 | Quire.Native.Srvcmgrmt | 13 (`btkWorkerBase` state predicates: `IsDoneWorking`, `IsEnded`, `IsFailed`, `IsFinished`, `IsGettingInput`, `IsIdle`, `IsLoadingData`, `IsNew`, `IsProcessing`, `IsStarted`, `IsStopping`, `IsWaitingForData`, `IsWaitingForInput`) | PASS, 13 checked, 13 exact |
 | 2 | Quire.Native.Srvcmgrmt | 29 message ID constants (`?ID@Svc...T@@2IB`, data exports read from the original's `.rdata`; `srvcmgrmt_ids.cpp`) | PASS, 42 checked, 42 exact |
 | 3 | Quire.Native.Srvcmgrmt | 14: `btkSvcRecoveryConnector::DisableRecovery`, `btkSvcProxyImplBase` `GetClientPeer`/`EnableServiceRecovery`/`EnableServiceStatusChannel`, `btkSvcConnector` `GetSvcProcessID`/`GetSvcStartTime`/`OnQueueCallbackInfo`, `OnMsgPairClientProxy`, `OnRegisterSessionFailed`, `SvcMsgWorkerStoppingT::WriteTo`, four copy assignments (`srvcmgrmt_small.cpp`) | PASS, 56 checked, 56 exact |
+| 5 | Quire.Native.Srvcmgrmt | 14 copy assignments of message and parameter records (`srvcmgrmt_copies.cpp`; field offsets from each body) | PASS, 70 checked, 70 exact |
 
 ## Counts
 
 | Project | Original exports | Exact and exported | Parked | Blocked |
 |---|---:|---:|---:|---:|
-| `Quire.Native.Srvcmgrmt` | 808 | 56 | 0 | 0 |
+| `Quire.Native.Srvcmgrmt` | 808 | 70 | 0 | 0 |
 | `Quire.Native.Limanifestmt` | 99 | 0 | 0 | 0 |
 | `Quire.Native.ExitloggerAppSh` | 171 | 0 | 0 | 0 |
 | `Quire.Native.TeleconUtils` | 10 | 0 | 0 | 0 |
@@ -29,3 +30,8 @@
 ## Remaining
 
 Work in progress: remaining exports are listed below by family as batches land.
+
+
+## Landing note
+
+The exitlogger batch (19 exports and 13 data targets, which change `internal-targets.json`) is on branch `feature/haiku-creo-3-exitlogger` (commit 1f496a618). Its first landing failed in the base Cryptomt build because the gitignored NASM toolchain is absent from the temporary clone. Coordinator's fix: land it with `QUIRE_NATIVE_TOOLCHAIN=C:/Projects/Quire/.mirror-cache/toolchain`.

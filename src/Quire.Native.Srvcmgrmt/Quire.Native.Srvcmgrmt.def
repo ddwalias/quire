@@ -55,3 +55,17 @@ EXPORTS
     ??4SvcMsgWorkStartedT@@QEAAAEAU0@AEBU0@@Z @236
     ??4SvcInitExtDataT@@QEAAAEAU0@AEBU0@@Z @195
     ??4btkXDRSerializable@@QEAAAEAU0@AEBU0@@Z @242
+    ??4PsClientIdT@@QEAAAEAU0@AEBU0@@Z @193
+    ??4SvcMsgExposeServiceT@@QEAAAEAU0@AEBU0@@Z @208
+    ??4SvcMsgSpawnedProcessInfoT@@QEAAAEAU0@AEBU0@@Z @226
+    ??4SvcMsgClientSelfIdT@@QEAAAEAU0@AEBU0@@Z @201
+    ??4SvcMsgWorkInfoT@@QEAAAEAU0@AEBU0@@Z @232
+    ??4SvcMsgWorkProgressT@@QEAAAEAU0@AEBU0@@Z @235
+    ??4WrkParamsT@@QEAAAEAU0@AEBU0@@Z @241
+    ??4SvcMsgSetupParamsT@@QEAAAEAU0@AEBU0@@Z @222
+    ??4SvcMsgErrorInfoT@@QEAAAEAU0@AEBU0@@Z @207
+    ??4SvcWrkParamsT@@QEAAAEAU0@AEBU0@@Z @240
+    ??4SvcMsgWorkerFailedT@@QEAAAEAU0@AEBU0@@Z @237
+    ??4SvcMsgDatasetInfoT@@QEAAAEAU0@AEBU0@@Z @202
+    ??4SvcMsgPairInfoDataT@@QEAAAEAU0@AEBU0@@Z @213
+    ??4SvcMsgWorkDoneT@@QEAAAEAU0@AEBU0@@Z @231
