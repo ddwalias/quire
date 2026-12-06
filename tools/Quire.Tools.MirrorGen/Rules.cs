@@ -126,7 +126,7 @@ public sealed class Rules
         if (stem.StartsWith("system.servicemodel.")) return "dependency: System.ServiceModel (dotnet/wcf)";
         return stem switch
         {
-            "licensewizard" when path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) => "pending: LicenseWizard native host, mirrored under D38",
+            "licensewizard" when path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) => "app host: built with the Quire project",
             "mathcadprime" when path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) => "app host: built with the Quire project",
             "ijwhost" => "toolchain: .NET host shim the C++/CLI build ships",
             "documentformat.openxml" => "dependency: DocumentFormat.OpenXml",

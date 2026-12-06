@@ -1,7 +1,7 @@
 # Assembly dependency map
 
 Generated from installed Mathcad assembly metadata, PE imports and evaluated Release project references.
-Snapshot: 2026-12-05T22:04:23+00:00; revision `4013c90e3c39`.
+Snapshot: 2026-12-06T10:00:27+00:00; revision `3eca1f5c8e33`.
 
 This is a planning aid for step 1 of the [five-step workflow](PLAN.md). It adds no validation step.
 
@@ -377,7 +377,7 @@ flowchart TD
     a130 -.-> a56
     a89 --> a57
     a56 -.-> a58
-    a115 -.-> a63
+    a115 --> a63
     a116 --> a64
     a100 --> a64
     a3 --> a64
@@ -536,7 +536,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.EfiDebug` | `efidebug.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 5 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfidebugImpl` | `efidebug_.dll` | CppCli | `Quire.Efi` | `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiDiffEQ` | `efidiffeq.dll` | Mpl | split | `Quire.EfidiffeqImpl`, `Quire.EfimatrixImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 3 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.EfidiffeqImpl` | `efidiffeq_.dll` | CppCli | split | `Quire.EficoreImpl`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 123 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.EfidiffeqImpl` | `efidiffeq_.dll` | CppCli | split | `Quire.EficoreImpl`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 121 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiFinance` | `efifinance.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfifinanceImpl` | `efifinance_.dll` | CppCli | `Quire.Efi` | `Quire.EfifittingImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiFitting` | `efifitting.dll` | Mpl | split | `Quire.EfifittingImpl`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 2 | deferred / out of scope | incomplete | Not recorded |
@@ -553,7 +553,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.EfiMatrix` | `efimatrix.dll` | Mpl | split | `Quire.EfiCore`, `Quire.EficoreImpl`, `Quire.EfimatrixImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 11 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfimatrixImpl` | `efimatrix_.dll` | CppCli | `Quire.Efi` | `Quire.EficoreImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.Utl` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiPlot` | `efiplot.dll` | Mpl | split | `Quire.EfiMatrix`, `Quire.EfiplotImpl`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 6 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.EfiplotImpl` | `efiplot_.dll` | CSharp | split | `Quire.EfiMatrix`, `Quire.EficalculusImpl`, `Quire.EficoreImpl`, `Quire.EfigraphicsImpl`, `Quire.Efiutl`, `Quire.Mpl` | 14 | active / mixed | incomplete | Not recorded |
+| `Quire.EfiplotImpl` | `efiplot_.dll` | CSharp | split | `Quire.EfiMatrix`, `Quire.EficalculusImpl`, `Quire.EficoreImpl`, `Quire.EfigraphicsImpl`, `Quire.Efiutl`, `Quire.Mpl` | 8 | active / mixed | incomplete | Not recorded |
 | `Quire.EfiSignal` | `efisignal.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfisignalImpl` | `efisignal_.dll` | CppCli | `Quire.Efi` | `Quire.EficoreImpl`, `Quire.EfifourierImpl`, `Quire.EfimatrixImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.EfistatsciImpl` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EfiSixsigma` | `efisixsigma.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
@@ -572,7 +572,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.EfiSymbolicsMacros` | `efisymbolicsmacros.dll` | Mpl | split | `Quire.EfisymbolicsImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplMacro`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 8 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiSymbolicsMap` | `efisymbolicsmap.dll` | Mpl | split | `Quire.EfiSymbolicsLabels`, `Quire.EfisymbolicsImpl`, `Quire.Engine.Utl`, `Quire.Hashtable`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 16 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiSymbolicsParser` | `efisymbolicsparser.dll` | Mpl | split | `Quire.EfiSymbolicsLabels`, `Quire.EfiSymbolicsLexer`, `Quire.EfiSymbolicsMacros`, `Quire.EfimatrixImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.MplPrelude`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 110 | deferred / out of scope | incomplete | Not recorded |
-| `Quire.Efiutl` | `efiutl.dll` | CppCli | split | `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.Utl` | 232 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.Efiutl` | `efiutl.dll` | CppCli | split | `Quire.Mpl`, `Quire.MplModule`, `Quire.Native.Utl` | 175 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiWavelets` | `efiwavelets.dll` | Mpl | split | `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.EfiwaveletsImpl` | `efiwavelets_.dll` | CppCli | `Quire.Efi` | `Quire.EfifourierImpl`, `Quire.Efiutl`, `Quire.Mpl`, `Quire.MplModule` | 0 (host) | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EngutilsMgd` | `engutils-mgd.dll` | CppCli | split | `Quire.Automationmgd`, `Quire.Mpl`, `Quire.Native.Engutils`, `Quire.Native.Msmpl`, `Quire.Native.Utl` | 0 | deferred / out of scope | unconfirmed | Not recorded |
@@ -582,7 +582,7 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.AutomationPrivate` | `interop.mathcadautomationprivate.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Interop.MathcadOld` | `interop.mathcadold.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Interop.VSInterfacesLib` | `interop.vsinterfaceslib.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
-| `Quire.LicenseWizard` | `LicenseWizard.dll` | CSharp | split | `Quire.Core`, `Quire.License.Plpf` | 608 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.LicenseWizard` | `LicenseWizard.dll` | CSharp | split | `Quire.Core`, `Quire.License.Plpf` | 1 | deferred / out of scope | incomplete | Not recorded |
 | `Quire` | `MathcadPrime.dll` | CSharp | split | `Quire.Automation`, `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.Text`, `Quire.Controls.Worksheet`, `Quire.Core`, `Quire.DevComponents.WpfDock`, `Quire.DevComponents.WpfRibbon`, `Quire.EngNotebook.Automation`, `Quire.EngNotebookPlus.Automation`, `Quire.EquationEditor`, `Quire.License.Plpf` | 18 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.Mccore12` | `mccore12.dll` | CppCli | split | `Quire.EfisymbolicsImpl`, `Quire.Engine`, `Quire.Engine.Utl`, `Quire.EngutilsMgd`, `Quire.Mcdepman`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Native.Engutils`, `Quire.Native.Mcaduser`, `Quire.Native.Mctranslator`, `Quire.Native.Mshex`, `Quire.Native.Msmpl`, `Quire.Native.Utl` | 80 | deferred / out of scope | incomplete | Not recorded |
 | `Quire.McdDynamicEfi` | `mcddynamicefi.dll` | Mpl | split | `Quire.EfiCore`, `Quire.EfiDebug`, `Quire.EfiDiffEQ`, `Quire.EfiGraphics`, `Quire.EfiMatrix`, `Quire.EfibesselImpl`, `Quire.EficoreImpl`, `Quire.EfidataImpl`, `Quire.EfidebugImpl`, `Quire.EfidiffeqImpl`, `Quire.EfifinanceImpl`, `Quire.EfifittingImpl`, `Quire.EfifourierImpl`, `Quire.EfigraphicsImpl`, `Quire.EfiimageImpl`, `Quire.EfiioImpl`, `Quire.EfimatrixImpl`, `Quire.EfiplotImpl`, `Quire.EfisignalImpl`, `Quire.EfisixsigmaImpl`, `Quire.EfispecialImpl`, `Quire.EfistatisticsImpl`, `Quire.EfiwaveletsImpl`, `Quire.McdRun`, `Quire.Mpl`, `Quire.Mpl.Emit`, `Quire.Msclr`, `Quire.Msgen`, `Quire.Native.Mshex`, `Quire.Native.Msmpl` | 106 | deferred / out of scope | incomplete | Not recorded |
@@ -621,19 +621,19 @@ IL counts are the last recorded Release audit of that original’s rows.
 | `Quire.Calculation.Core` | `Ptc.Calculation.Core.dll` | CSharp | split | `Quire.Core` | 0 | active / mixed | unconfirmed | Not recorded |
 | `Quire.Controls` | `Ptc.Controls.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.Worksheet`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor` | 4 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.CollapsibleArea` | `Ptc.Controls.CollapsibleArea.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.Whiteboard`, `Quire.Core` | 2 | active / mixed | incomplete | Not recorded |
-| `Quire.Controls.Core` | `Ptc.Controls.Core.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Core` | 3 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.Core` | `Ptc.Controls.Core.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Core` | 2 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.EquationControl` | `Ptc.Controls.EquationControl.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor` | 22 | active / mixed | incomplete | Not recorded |
-| `Quire.Controls.ExcelComponent` | `Ptc.Controls.ExcelComponent.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.Interop.Mathcad`, `Quire.Ptc.OleInterop` | 1 | deferred / out of scope | incomplete | Not recorded |
+| `Quire.Controls.ExcelComponent` | `Ptc.Controls.ExcelComponent.dll` | CSharp | split | `Quire.Automationmgd`, `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.Interop.Mathcad`, `Quire.Ptc.OleInterop` | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Controls.Include` | `Ptc.Controls.Include.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Core` | 0 | active / mixed | unconfirmed | Not recorded |
-| `Quire.Controls.Plots` | `Ptc.Controls.Plots.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Text`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor`, `Quire.Media3D` | 22 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.Plots` | `Ptc.Controls.Plots.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Text`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.EquationEditor`, `Quire.Media3D` | 19 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.SolveBlock` | `Ptc.Controls.SolveBlock.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.EquationEditor` | 0 | active / mixed | unconfirmed | Not recorded |
-| `Quire.Controls.Text` | `Ptc.Controls.Text.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Core` | 10 | active / mixed | incomplete | Not recorded |
+| `Quire.Controls.Text` | `Ptc.Controls.Text.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Core` | 8 | active / mixed | incomplete | Not recorded |
 | `Quire.Controls.Whiteboard` | `Ptc.Controls.Whiteboard.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.Include`, `Quire.Controls.Text`, `Quire.Core` | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Controls.Worksheet` | `Ptc.Controls.Worksheet.dll` | CSharp | split | `Quire.Calculation`, `Quire.Calculation.Core`, `Quire.Controls.CollapsibleArea`, `Quire.Controls.Core`, `Quire.Controls.EquationControl`, `Quire.Controls.ExcelComponent`, `Quire.Controls.Include`, `Quire.Controls.Plots`, `Quire.Controls.SolveBlock`, `Quire.Controls.Text`, `Quire.Controls.Whiteboard`, `Quire.Core`, `Quire.DevComponents.WpfRibbon`, `Quire.Engine`, `Quire.EquationEditor` | 114 | active / mixed | incomplete | Not recorded |
 | `Quire.Core` | `Ptc.Core.dll` | CSharp | split | None | 0 | active / mixed | unconfirmed | Not recorded |
 | `Quire.EngNotebook.Automation` | `Ptc.EngNotebook.Automation.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.EngNotebookPlus.Automation` | `Ptc.EngNotebookPlus.Automation.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
-| `Quire.EquationEditor` | `Ptc.EquationEditor.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Core`, `Quire.Mpl` | 282 | active / mixed | incomplete | Not recorded |
+| `Quire.EquationEditor` | `Ptc.EquationEditor.dll` | CSharp | split | `Quire.Calculation.Core`, `Quire.Controls.Core`, `Quire.Core`, `Quire.Mpl` | 256 | active / mixed | incomplete | Not recorded |
 | `Quire.License.Plpf` | `Ptc.License.Plpf.dll` | CppCli | `Quire.License.Plpf` | `Quire.Core`, `Quire.Native.Asyncoremt`, `Quire.Native.Baselibmt`, `Quire.Native.CoretoolsSh`, `Quire.Native.CoreutilsSh`, `Quire.Native.Dlmmgrmt`, `Quire.Native.ExitloggerAppSh`, `Quire.Native.Liappcoremt`, `Quire.Native.Licommonmt`, `Quire.Native.Lutilsmt`, `Quire.Native.Rtlcoremt` | 28 (host) | deferred / out of scope | incomplete | Not recorded |
 | `Quire.Automation` | `Ptc.MathcadPrime.Automation.dll` | CSharp | split | None | 0 | deferred / out of scope | unconfirmed | Not recorded |
 | `Quire.Media3D` | `Ptc.Media3D.dll` | CSharp | split | `Quire.Core` | 0 | deferred / out of scope | unconfirmed | Not recorded |
@@ -743,7 +743,7 @@ Every other DLL and EXE in the install, with the reason it has no Quire project 
 | `knitro1510.dll` | native | substitute: IPOPT or NLopt for Knitro (D6) | `Quire.EfisolverImpl` |
 | `libimalloc.dll` | native | substitute: MathNet.Numerics for Intel oneMKL (D6) | None |
 | `libiomp5md.dll` | native | substitute: MathNet.Numerics for Intel oneMKL (D6) | None |
-| `LicenseWizard.exe` | native | pending: LicenseWizard native host, mirrored under D38 | None |
+| `LicenseWizard.exe` | native | app host: built with the Quire project | None |
 | `MathcadPrime.exe` | native | app host: built with the Quire project | None |
 | `mfc140u.dll` | native | not needed: MSVC runtime redistributable | `Quire.EfiioImpl` |
 | `Microsoft.Extensions.ObjectPool.dll` | managed | dependency: Microsoft.Extensions.ObjectPool | None |

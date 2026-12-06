@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T22:04:23+00:00",
-  "revision": "4013c90e3c3967d32a029812f17dfed8cecac91e",
+  "generated_at": "2026-12-06T10:00:27+00:00",
+  "revision": "3eca1f5c8e3369fd91e1195de20d827ef12d442d",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -1933,7 +1933,7 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 123,
+      "stub_bodies": 121,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -3993,7 +3993,7 @@
         "abstract": 1
       },
       "scope": "active / mixed",
-      "stub_bodies": 14,
+      "stub_bodies": 8,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -6086,7 +6086,7 @@
         "abstract": 0
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 232,
+      "stub_bodies": 175,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -7029,7 +7029,8 @@
       "split": true,
       "interim": null,
       "project_references": [
-        "Quire.Core"
+        "Quire.Core",
+        "Quire.License.Plpf"
       ],
       "dependencies": [
         "Quire.Core",
@@ -7037,7 +7038,7 @@
       ],
       "tiers": {},
       "scope": "deferred / out of scope",
-      "stub_bodies": 608,
+      "stub_bodies": 1,
       "status": "incomplete",
       "audit": null,
       "dependents": [],
@@ -10953,7 +10954,7 @@
         "abstract": 761
       },
       "scope": "active / mixed",
-      "stub_bodies": 3,
+      "stub_bodies": 2,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11151,8 +11152,8 @@
         "abstract": 151
       },
       "scope": "deferred / out of scope",
-      "stub_bodies": 1,
-      "status": "incomplete",
+      "stub_bodies": 0,
+      "status": "unconfirmed",
       "audit": null,
       "dependents": [
         "Quire",
@@ -11312,7 +11313,7 @@
         "abstract": 596
       },
       "scope": "active / mixed",
-      "stub_bodies": 22,
+      "stub_bodies": 19,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11461,7 +11462,7 @@
         "abstract": 4
       },
       "scope": "active / mixed",
-      "stub_bodies": 10,
+      "stub_bodies": 8,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11901,7 +11902,7 @@
         "abstract": 856
       },
       "scope": "active / mixed",
-      "stub_bodies": 282,
+      "stub_bodies": 256,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -14612,7 +14613,7 @@
     {
       "file": "LicenseWizard.exe",
       "kind": "native",
-      "treatment": "pending: LicenseWizard native host, mirrored under D38",
+      "treatment": "app host: built with the Quire project",
       "used_by": [],
       "satellites": []
     },
