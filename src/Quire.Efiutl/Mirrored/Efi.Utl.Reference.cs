@@ -40,21 +40,28 @@ public partial struct Utl
     }
 
     // Preserve the reference assembly API for dependent projects; the Release mixed-mode target provides these bodies.
-    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.NumVal as_scalar(object value, uint param, string message,
-        predicate_scalar predicate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        predicate_scalar predicate)
+    {
+        if (value is global::Quire.Mcd.NumVal number && predicate(number))
+            return number;
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return null;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Mcd.NumVal as_scalar(object value, uint param, string message) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static global::Quire.Mcd.NumVal as_scalar(object value, uint param, string message)
+    {
+        if (value is global::Quire.Mcd.NumVal number)
+            return number;
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return null;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.NumVal as_scalar(object value, uint param) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        as_scalar(value, param, "must be scalar");
 
-    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.NumVal as_scalar(object value) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        as_scalar(value, uint.MaxValue, "must be scalar");
 
     [global::Quire.Mirror.MirrorStub]
     public static int as_int(object value, uint param, string message) =>
@@ -103,19 +110,26 @@ public partial struct Utl
     public static bool as_bool(object value) =>
         throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    [global::Quire.Mirror.MirrorStub]
-    public static global::Quire.Mcd.MatVal as_matrix(object value, uint param, string message) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public static global::Quire.Mcd.MatVal as_matrix(object value, uint param, string message)
+    {
+        if (value is global::Quire.Mcd.MatVal matrix)
+            return matrix;
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return null;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.MatVal as_matrix(object value, uint param, string message,
-        predicate_matrix predicate) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        predicate_matrix predicate)
+    {
+        if (value is global::Quire.Mcd.MatVal matrix && predicate(matrix))
+            return matrix;
+        global::Quire.Mpl.Run.AppException.Raise(message, param);
+        return null;
+    }
 
-    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.MatVal as_matrix(object value, uint param) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        as_matrix(value, param, "must be matrix");
 
-    [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.MatVal as_matrix(object value) =>
-        throw global::Quire.Mirror.MirrorStub.NotImplemented();
+        as_matrix(value, uint.MaxValue, "must be matrix");
 }
