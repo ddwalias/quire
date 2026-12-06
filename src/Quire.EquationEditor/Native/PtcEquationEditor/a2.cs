@@ -46,6 +46,26 @@ internal partial class a2
         return state.i;
     }
 
+    public NavigatorState a(MathNode node, MathNode descriptorNode, a1 flags)
+    {
+        b_ state = new(a__, node, null, descriptorNode, flags)
+        {
+            h = descriptorNode.NodeInfo,
+            g = descriptorNode.Descriptor
+        };
+
+        foreach (a_ handler in c__)
+        {
+            handler(state);
+            if (state.j)
+            {
+                break;
+            }
+        }
+
+        return state.i;
+    }
+
     [SkipLocalsInit]
     private static void p(b_ state)
     {
