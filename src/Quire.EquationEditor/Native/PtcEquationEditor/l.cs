@@ -625,11 +625,11 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
         return result;
     }
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: LIMIT_SIDE section and shared return order; Roslyn places the return-false block before the LIMIT body")]
-    public override bool x(FormattedString input) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
+    public override bool x(FormattedString A_0) => base.x(A_0);
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: ComboBox case stores Empty before reading Current; Roslyn cannot spill Current first")]
-    public override bool y(InputControlTypes inputControlType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
+    public override bool y(InputControlTypes A_0) => base.y(A_0);
     [MirrorVerified("Release IL")]
     public override bool z(string text)
     {
