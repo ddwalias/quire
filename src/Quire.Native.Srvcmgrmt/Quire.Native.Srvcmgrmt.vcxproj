@@ -52,6 +52,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="srvcmgrmt_worker.cpp" />
+    <ClCompile Include="srvcmgrmt_ids.cpp" />
+    <ClCompile Include="srvcmgrmt_small.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Quire.Native.Srvcmgrmt.def" />

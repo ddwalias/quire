@@ -12,3 +12,46 @@ EXPORTS
     ?IsStopping@btkWorkerBase@@AEBA_NXZ @522
     ?IsWaitingForData@btkWorkerBase@@AEBA_NXZ @523
     ?IsWaitingForInput@btkWorkerBase@@AEBA_NXZ @524
+    ?ID@SvcMsgDisconnectT@@2IB @483 DATA
+    ?ID@SvcMsgShutdownT@@2IB @496 DATA
+    ?ID@SvcMsgSpawnedProcessInfoT@@2IB @497 DATA
+    ?ID@SvcMsgErrorInfoT@@2IB @484 DATA
+    ?ID@SvcMsgRegisterSessionT@@2IB @492 DATA
+    ?ID@SvcMsgSessionRegisteredT@@2IB @494 DATA
+    ?ID@SvcMsgPairClientProxyT@@2IB @488 DATA
+    ?ID@SvcMsgPairInfoPeerT@@2IB @490 DATA
+    ?ID@SvcMsgPairInfoDataT@@2IB @489 DATA
+    ?ID@SvcMsgSessionIdleT@@2IB @493 DATA
+    ?ID@SvcMsgClientSelfIdT@@2IB @480 DATA
+    ?ID@SvcMsgClientAddedT@@2IB @478 DATA
+    ?ID@SvcMsgClientRemovedT@@2IB @479 DATA
+    ?ID@SvcMsgDatasetNeededT@@2IB @482 DATA
+    ?ID@SvcMsgDatasetInfoT@@2IB @481 DATA
+    ?ID@SvcMsgWorkNeededT@@2IB @502 DATA
+    ?ID@SvcMsgWorkInfoT@@2IB @501 DATA
+    ?ID@SvcMsgNoMoreWorkT@@2IB @487 DATA
+    ?ID@SvcMsgUnloadDatasetT@@2IB @499 DATA
+    ?ID@SvcMsgStopWorkerT@@2IB @498 DATA
+    ?ID@SvcMsgWorkStartedT@@2IB @504 DATA
+    ?ID@SvcMsgWorkProgressT@@2IB @503 DATA
+    ?ID@SvcMsgWorkDoneT@@2IB @500 DATA
+    ?ID@SvcMsgWorkerStoppingT@@2IB @506 DATA
+    ?ID@SvcMsgWorkerFailedT@@2IB @505 DATA
+    ?ID@SvcMsgExposeServiceT@@2IB @485 DATA
+    ?ID@SvcMsgExposureInfoT@@2IB @486 DATA
+    ?ID@SvcMsgSetupParamsT@@2IB @495 DATA
+    ?ID@SvcMsgRecycleInstanceT@@2IB @491 DATA
+    ?DisableRecovery@btkSvcRecoveryConnector@@QEAAXXZ @423
+    ?EnableServiceRecovery@btkSvcProxyImplBase@@IEAA?AW4BtkErrorT@@XZ @449
+    ?EnableServiceStatusChannel@btkSvcProxyImplBase@@IEAA?AW4BtkErrorT@@XZ @450
+    ?GetClientPeer@btkSvcProxyImplBase@@UEBAPEBVbtkMsgPeer@@XZ @461
+    ?GetSvcProcessID@btkSvcConnector@@QEBAKXZ @471
+    ?GetSvcStartTime@btkSvcConnector@@QEBA_KXZ @472
+    ?OnQueueCallbackInfo@btkSvcConnector@@MEAA_NXZ @607
+    ?OnMsgPairClientProxy@btkSvcContainerMsgSessionBase@@MEAA?AW4BtkErrorT@@PEAVbtkMsgEnvelope@@PEAUSvcMsgPairClientProxyT@@@Z @598
+    ?OnRegisterSessionFailed@btkSvcPsMsgSessionBase@@EEAA_N_N@Z @618
+    ?WriteTo@SvcMsgWorkerStoppingT@@UEAA?AW4BtkErrorT@@PEAVbtkOStream@@F@Z @795
+    ??4SvcMsgShutdownT@@QEAAAEAU0@AEBU0@@Z @224
+    ??4SvcMsgWorkStartedT@@QEAAAEAU0@AEBU0@@Z @236
+    ??4SvcInitExtDataT@@QEAAAEAU0@AEBU0@@Z @195
+    ??4btkXDRSerializable@@QEAAAEAU0@AEBU0@@Z @242
