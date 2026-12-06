@@ -13,9 +13,9 @@
 
 | Project | Original exports | Exact (in `.def`) | Parked | Blocked | Not yet done |
 |---|---:|---:|---:|---:|---:|
-| `Quire.Native.Lutilsmt` | 207 | 16 | 0 | 0 | 191 |
-| `Quire.Native.Dlmmgrmt` | 177 | 9 | 0 | 3 | 165 |
-| `Quire.Native.Asyncoremt` | 861 | 31 | 0 | 0 | 830 |
+| `Quire.Native.Lutilsmt` | 207 | 21 | 0 | 1 | 185 |
+| `Quire.Native.Dlmmgrmt` | 177 | 12 | 3 | 0 | 162 |
+| `Quire.Native.Asyncoremt` | 861 | 45 | 2 | 2 | 812 |
 
 ## Exact batches
 
@@ -35,6 +35,16 @@
 Class layouts are declared as padding up to the offsets the code reads (`reserved` arrays, as in N2). A class with
 virtual members starts its fields after an 8-byte vptr, and the padding counts it.
 
+- Batch 2 (lutilsmt): `LuPeer2Peer::IsSafeToDestroy` (three counters at +0x54, +0x7C, +0x80), `LuInterface<AppDataRegistry>`
+  copy assignment, `LuInterface_AppRegistry` copy and move assignment (defaulted out of line so they are emitted),
+  `LuProcessNames::GetName` (5).
+- Batch 2 (dlmmgrmt): `ManagedOpaqueSession::GetID` (a 16-byte `UniIdT` returned by value) and `GetSession`,
+  `btkInterface::SetFactoryInfo` (3).
+- Batch 2 (asyncoremt): `btkThrAttrs` constructor (member initializer, then `name[0]`: the original's store order),
+  `btkMsgPeer::GetEndpoint`, `btkMsgEnvelope` `GetSequence`/`GetReplyOnSequence`/`AccessData`, `btkEvObject::GetBaseLogger`,
+  `btkThread` `BindToProcessor`/`SetPriority`, `btkThrFactory::ShutdownAll`, `btkThrGroup::DoShutdown`,
+  `btkMessage` `CreateBodyStream`/`SetLinkToBody`, `btkMsgTransport` `RegisterNew`/`UnRegister` (14).
+
 ## Parked and blocked
 
 - **`ret 0` bodies (3 bytes, C2 00 00), blocker for `dlmmgrmt`'s `btkSvcClntSessionRegistry::ChannelSession`,
@@ -45,6 +55,21 @@ virtual members starts its fields after an 8-byte vptr, and the padding counts i
   class destructor (11 bytes each). The `/EHa` and `/EHsc` models give the same bytes. The three definitions are left
   out of the `.def` and the sources until a shape reproduces `ret 0`.
 
+- **`btkThrAttrs::SetDetachState` and `SetStackSize` (parked).** Both store back with a read-modify-write
+  (`and dword ptr [rcx+48h]`, `or dword ptr [rcx+48h],eax`, `xor edx,[rcx+48h]`), where the original loads `attributes`
+  once into a register and stores once. Three source shapes measured per setter: the masked merge with the bool first
+  and with the field first, a ternary for the bool, and the xor merge written with a temporary or inline. All gave the
+  same 15-byte and 22-byte bodies (original 23 and 18). Left out of the `.def`.
+- **`btkThrGroup::Cancel` (blocked).** Its original extent is 20 bytes: `mov eax,1C3h; ret`, two `int3`, then the
+  adjustor thunk `movsxd rax,[rcx-4]; sub rcx,rax; jmp` of the second base. D26 counts the thunk as part of the
+  extent, and no candidate of Cancel alone reproduces it. Blocker name: virtual members of `btkThrGroup` whose
+  extents include a second-base adjustor thunk (the same shape as `LuProcessNames::FlushNum` in `lutilsmt`).
+- **`btkThrAttrs::GetStackAddr` (blocked).** The original extent is 24 bytes: `mov rax,[rcx]; ret`, `int3` padding,
+  then the leaf `mov rax,[rcx+270h]; ret` that is neither exported nor in the manifest. D26 fails the length
+  rather than passing in part. Blocker name: an unrecorded neighbouring leaf (the manifest needs that function first).
+- **`LuProcessNames::FlushNum` (blocked).** `add dword ptr [rcx+40h],edx; ret` followed by an adjustor thunk in the
+  same extent, as for `Cancel`.
+
 Not started: everything else, including the vtable-storing constructors and destructors (`lea` of a vftable, which need
 the class's whole vtable emitted), functions that tail-call an import slot or a sibling function (need manifest entries
 or sibling imports), and functions that read globals (need data targets in `internal-targets.json`).
@@ -52,4 +77,4 @@ or sibling imports), and functions that read globals (need data targets in `inte
 ## Gate
 
 `python tools/validation/native_gate.py --base main --project Quire.Native.Asyncoremt --project Quire.Native.Dlmmgrmt
---project Quire.Native.Lutilsmt`: PASS; 56 checked (16 + 9 + 31), no failures, no unverified targets.
+--project Quire.Native.Lutilsmt`: PASS; 78 checked (21 + 12 + 45), no failures, no unverified targets (batch 2 run).

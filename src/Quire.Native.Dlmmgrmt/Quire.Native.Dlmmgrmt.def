@@ -1,10 +1,13 @@
 EXPORTS
     ??8btkInterface@@AEAA_NAEBV0@@Z @64
     ??8btkIntfFactory@@AEAA_NAEBV0@@Z @65
+    ?GetID@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBA?AUUniIdT@@XZ @115
     ?GetOwner@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBAPEBDXZ @122
+    ?GetSession@ManagedOpaqueSession@btkSvcClntSessionRegistry@@QEBAPEAUOpaqueClientSession@btkSvcSession@@XZ @125
     ?GetURI@ManagedOpaqueSession@btkSvcClntSessionRegistry@@QEBAPEBDXZ @127
     ?IsAuxSession@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBA_NXZ @132
     ?IsQuitting@btkSvcIdleStateMonitor@@QEBA_NXZ @134
     ?IsRecoveredAfterCrash@btkSvcSession@@UEBA_NXZ @135
     ?IsSelfConnected@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBA_NXZ @136
     ?IsServiceConnected@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBA_NAEAUUniIdT@@@Z @137
+    ?SetFactoryInfo@btkInterface@@QEAAXPEAUIntfFactoryEntryT@@@Z @156

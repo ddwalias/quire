@@ -1,10 +1,15 @@
 EXPORTS
+    ??4?$LuInterface@VAppDataRegistry@@@@QEAAAEAV0@AEBV0@@Z @29
+    ??4LuInterface_AppRegistry@@QEAAAEAV0@$$QEAV0@@Z @30
+    ??4LuInterface_AppRegistry@@QEAAAEAV0@AEBV0@@Z @31
     ?GetAllowedMsgTypes@LuIntegratedEvp@@EEBAIXZ @77
     ?GetCalls@LuPrintTraceback@@QEBAHXZ @78
     ?GetInterface@?$LuInterface@VAppDataRegistry@@@@QEAAPEAVAppDataRegistry@@XZ @84
+    ?GetName@LuProcessNames@@QEBAAEAVbtkString@@H@Z @86
     ?IsCommEvHandlerRestricted@LuPeer2Peer@@UEBA_NXZ @102
     ?IsCommEvHandlerRestricted@LuPeer2PeerSession@@MEBA_NXZ @103
     ?IsInitialized@LuPeer2PeerSession@@IEBA_NXZ @104
+    ?IsSafeToDestroy@LuPeer2Peer@@AEBA_NXZ @105
     ?LocalMessageProcess@LuIntegratedEvp@@UEAA_NUtagMSG@@@Z @106
     ?MsgProcessingIsActive@LuIntegratedEvp@@EEBA_NXZ @116
     ?MsgProcessingIsPending@LuIntegratedEvp@@EEBA_NXZ @117

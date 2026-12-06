@@ -52,7 +52,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="lutilsmt_appdata.cpp" />
+    <ClCompile Include="lutilsmt_appregistry.cpp" />
     <ClCompile Include="lutilsmt_evp.cpp" />
+    <ClCompile Include="lutilsmt_names.cpp" />
     <ClCompile Include="lutilsmt_peer.cpp" />
     <ClCompile Include="lutilsmt_print.cpp" />
   </ItemGroup>

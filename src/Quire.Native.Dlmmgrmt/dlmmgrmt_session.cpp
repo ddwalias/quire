@@ -1,9 +1,12 @@
 // btkSvcClntSessionRegistry, btkSvcSession and btkSvcIdleStateMonitor members of dlmmgrmt.dll that read no other code.
 
-struct UniIdT;
+struct UniIdT {
+    char bytes[16];
+};
 
 class btkSvcSession {
 public:
+    struct OpaqueClientSession;
     virtual bool IsRecoveredAfterCrash() const;
 };
 
@@ -42,10 +45,14 @@ public:
         virtual bool IsSelfConnected() const;
         virtual bool IsServiceConnected(UniIdT&) const;
         virtual const char* GetOwner() const;
+        virtual UniIdT GetID() const;
         const char* GetURI() const;
+        btkSvcSession::OpaqueClientSession* GetSession() const;
     private:
-        char reserved[0x18];
+        char reserved[0x10];
+        btkSvcSession::OpaqueClientSession* session;
         const char* owner;
+        UniIdT id;
     };
 };
 
@@ -69,7 +76,17 @@ const char* btkSvcClntSessionRegistry::ManagedOpaqueSession::GetOwner() const
     return owner;
 }
 
+UniIdT btkSvcClntSessionRegistry::ManagedOpaqueSession::GetID() const
+{
+    return id;
+}
+
 const char* btkSvcClntSessionRegistry::ManagedOpaqueSession::GetURI() const
 {
     return owner;
+}
+
+btkSvcSession::OpaqueClientSession* btkSvcClntSessionRegistry::ManagedOpaqueSession::GetSession() const
+{
+    return session;
 }

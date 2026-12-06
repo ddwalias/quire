@@ -2,6 +2,8 @@
 
 enum BtkErrorT {};
 
+class btkLogger;
+
 class btkEvObject {
 protected:
     virtual bool CanNotifyDirectly() const;
@@ -13,6 +15,7 @@ protected:
     void ClearEvqMask(int mask);
     void ClearEvsMask(int mask);
 private:
+    virtual btkLogger* GetBaseLogger() const;
     char reserved[0x8];
     int evsMask;
     char reserved2[0x34];
@@ -24,6 +27,11 @@ private:
 bool btkEvObject::CanNotifyDirectly() const
 {
     return false;
+}
+
+btkLogger* btkEvObject::GetBaseLogger() const
+{
+    return nullptr;
 }
 
 bool btkEvObject::IsActive() const

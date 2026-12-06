@@ -13,12 +13,15 @@ template<class T> class LuInterface;
 template<> class LuInterface<AppDataRegistry> {
 public:
     virtual ~LuInterface();
+    LuInterface& operator=(LuInterface const&);
     AppDataRegistry* GetInterface();
     virtual btkEvProcessor* getEvProcessor();
 private:
-    char reserved[0x8];
+    void* field8;
     AppDataRegistry* interfaceObject;
 };
+
+LuInterface<AppDataRegistry>& LuInterface<AppDataRegistry>::operator=(LuInterface const&) = default;
 
 AppDataRegistry* LuInterface<AppDataRegistry>::GetInterface()
 {

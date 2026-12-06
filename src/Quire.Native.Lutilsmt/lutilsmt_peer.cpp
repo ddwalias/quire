@@ -7,7 +7,19 @@ class btkMsgEnvelope;
 class LuPeer2Peer {
 public:
     virtual bool IsCommEvHandlerRestricted() const;
+private:
+    bool IsSafeToDestroy() const;
+    char reserved[0x4C];
+    int pendingConnects;
+    char reserved2[0x24];
+    int pendingSends;
+    int pendingSessions;
 };
+
+bool LuPeer2Peer::IsSafeToDestroy() const
+{
+    return pendingSessions == 0 && pendingSends == 0 && pendingConnects == 0;
+}
 
 bool LuPeer2Peer::IsCommEvHandlerRestricted() const
 {
