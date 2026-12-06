@@ -32,9 +32,6 @@ internal partial class g : global::Quire.Native.PtcEquationEditor.c
     [global::Quire.Mirror.MirrorStub]
     private static global::System.Predicate<global::Quire.EquationEditor.Tree.MathNode> a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("g")]
-    private static bool g_(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private static bool f(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private static bool c(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

@@ -25,6 +25,23 @@ internal partial class g
     [MirrorVerified("Release IL")]
     private static bool a(MathNode mathNode) => mathNode.NoLogicOnlyVisual;
 
+    [MirrorName("g")]
+    private static bool g_(MathNode node)
+    {
+        Fixity fixity = node.Fixity;
+        if (fixity == Fixity.Special)
+        {
+            fixity = aw.a(node);
+        }
+
+        if (fixity != Fixity.Prefix)
+        {
+            return fixity == Fixity.Suffix;
+        }
+
+        return true;
+    }
+
     partial struct a_
     {
         [MirrorVerified("Release IL")]
