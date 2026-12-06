@@ -11,34 +11,4 @@ namespace Quire.LicenseWizard;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.AcquireLicensePage, LicenseWizard")]
 public partial class AcquireLicensePage : global::Quire.LicenseWizard.BasePage, global::System.Windows.Markup.IComponentConnector
 {
-    [global::Quire.Mirror.MirrorStub]
-    private readonly global::Quire.LicenseWizard.Model.LicenseService _licenseService;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::Quire.LicenseWizard.AcquireLicensePage _this;
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Windows.Controls.TextBlock PART_DESCRIPTION;
-    [global::Quire.Mirror.MirrorStub]
-    private bool _contentLoaded;
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Model.LicenseService LicenseService { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public AcquireLicensePage() { }
-    [global::Quire.Mirror.MirrorStub]
-    private void LicenseServicePropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal override void NextPageExecuted(object target, global::System.Windows.Input.ExecutedRoutedEventArgs e) => base.NextPageExecuted(target, e);
-    [global::Quire.Mirror.MirrorStub]
-    internal override void NextPageCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => base.NextPageCanExecute(sender, e);
-    [global::Quire.Mirror.MirrorStub]
-    internal override void OnNavigated() => base.OnNavigated();
-    [global::Quire.Mirror.MirrorStub]
-    private void CancelExecuted(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private void CancelCanExecute(object sender, global::System.Windows.Input.CanExecuteRoutedEventArgs e) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public void InitializeComponent() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal global::System.Delegate _CreateDelegate(global::System.Type delegateType, string handler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    void global::System.Windows.Markup.IComponentConnector.Connect(int connectionId, object target) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
