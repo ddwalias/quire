@@ -1,92 +1,31 @@
-# Quire.EquationEditor large lane checkpoint
+# Quire.EquationEditor large types checkpoint
 
-- Owner: EquationEditor large types worker (`task_2e9dd3a8254a`).
-- Branch: `feature/codex-eqed-large`.
-- Members: assigned `Quire.Native.PtcEquationEditor` types `m`, `l`, `a2`, `ap`, `g`, `a4`, `n`, `j`, `bp`, `bg`, `bl`, `a0`, `bo`, `bj`, `bh`, `bq`, `ak`, and `aw`.
-- Baseline Release IL report: PASS, 3,359 checked, 0 failures; `.mirror-cache/release-il-2fbc587c2b8e/release-il.json`.
-- Earlier `aw` cluster checkpoint reports `aw.b(MathNode, params MathNode[])` already implemented; the supplied large-lane checkpoint did not exist on `main`.
-- Batch 1: implemented `aw.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)` from Mathcad IL's left/right/default selection. Release IL PASS, 3,360 checked, 0 failures; `.mirror-cache/release-il-579db90f340b/release-il.json`. Landed by `lane_merge.py` as `8404e196e` after two refreshed-base rounds.
-- Batch 2: implemented `ap.a(LinkedListNode<MathNodeAnalysisHandle>, Direction)` with the reference's edge exception, navigation loop, and right-suffix handling. Release IL PASS, 3,369 checked, 0 failures; `.mirror-cache/release-il-b70de51454a4/release-il.json`.
-- Batch 3: implemented `m.j(Direction)` using the reference's readonly guard and navigator-state update. Release IL PASS, 3,370 checked, 0 failures; `.mirror-cache/release-il-f3e9f0696fd0/release-il.json`.
-- Re-verified the `aw.b(MathNode, MathNode[])` params overload in Mathcad `aw.il`; the hand-written overload is present.
-- Batch 4: implemented `l.b(NavigatorState)` and `l.m()`; the original branch order required the early-return forms. Release IL PASS, 3,372 checked, 0 failures; `.mirror-cache/release-il-a077cf978755/release-il.json`.
-- Batch 5: implemented `l.o()` using the normal-mode navigator transition. Release IL PASS, 3,373 checked, 0 failures; `.mirror-cache/release-il-d22e857c6234/release-il.json`.
-- Batch 6: implemented `l.n()` after re-verifying its old base-call park; Release IL PASS, 3,401 checked, 0 failures; `.mirror-cache/release-il-be09370c3e16/release-il.json`.
-- Batch 7: implemented the unfinished `a0` constructor, result accessors `a()`/`b()`, and linked-handle lookup. Release IL PASS, 3,407 checked, 0 failures; `.mirror-cache/release-il-9467a419ec65/release-il.json`.
-- Batch 8: implemented `a4`'s static descriptor and singleton initialization, both constructors, and placeholder-node factory. Release IL PASS, 3,413 checked, 0 failures; `.mirror-cache/release-il-439dffa93222/release-il.json`.
-- Batch 9: implemented both `a4` tree-replacement overloads. Release IL PASS, 3,416 checked, 0 failures; `.mirror-cache/release-il-31d6d794e3d3/release-il.json`.
-- Batch 10: implemented `a4.a(LinkedList<MathNodeAnalysisHandle>, aq, ay)` to attach analysis results and root the selected node. Release IL PASS, 3,417 checked, 0 failures; `.mirror-cache/release-il-73973ed5174f/release-il.json`.
-- Batch 11: implemented the precedence/associativity reduction loop in `a4.a(LinkedList<MathNodeAnalysisHandle>)`. Release IL PASS, 3,423 checked, 0 failures; `.mirror-cache/release-il-ea6ac0bae7d6/release-il.json`.
-- Batch 12: implemented `a4`'s linked-list reductions for suffix, prefix, and infix cases (`b`, `d`, `h`). Release IL PASS, 3,427 checked, 0 failures; `.mirror-cache/release-il-9c927fe4af5d/release-il.json`.
-- Batch 13: implemented `n.a(MathNode)` to replace a node with a matrix and hook up matrix-format changes. Release IL PASS, 3,432 checked, 0 failures; `.mirror-cache/release-il-9a357de10db1/release-il.json`.
-- Batch 14: implemented `n.u(string)` and `n.v(DelegateFunction0<MathNode>)` for matrix-aware operator insertion. Release IL PASS, 3,435 checked, 0 failures; `.mirror-cache/release-il-e6f13669e571/release-il.json`.
-- Batch 15: implemented `n.a()` to choose the evaluation/worksheet root navigator and `n.ar(NavigatorState)` to choose typeover direction. Release IL PASS, 3,439 checked, 0 failures; `.mirror-cache/release-il-22fdc037b705/release-il.json`.
-- Batch 16: implemented `n.bh()`, `n.bi()`, and `n.bj()` for selecting matrix rows, columns, and rectangular cell ranges. Release IL PASS, 3,442 checked, 0 failures; `.mirror-cache/release-il-6300a3e894e9/release-il.json`.
-- Batch 17: implemented `n.ad()` to restore typeover navigator paths after model changes. Release IL PASS, 3,443 checked, 0 failures; `.mirror-cache/release-il-62c4429e5a77/release-il.json`.
-- Batch 18: implemented `n.a6()` to copy the selected matrix cell range to the clipboard. Release IL PASS, 3,444 checked, 0 failures; `.mirror-cache/release-il-bf2b912538da/release-il.json`.
-- Batch 19: implemented `n.aa(FormattedString, int, IdLabels?)` with its captured text, label, and index closure. Release IL PASS, 3,447 checked, 0 failures; `.mirror-cache/release-il-1dd8be50df79/release-il.json`.
-- Batch 20: implemented `n.b()` to replace or reshape matrix selections while in typeover mode. Release IL PASS, 3,448 checked, 0 failures; `.mirror-cache/release-il-db0875f70f09/release-il.json`.
-- Batch 21: implemented `m.r(Direction)` to update the scope direction when it changes. Release IL PASS, 3,449 checked, 0 failures; `.mirror-cache/release-il-272c356a40bd/release-il.json`.
-- Batch 22: implemented `m.a6()` to copy the current scope as S-expression, including its cached evaluatable-node predicate. Release IL PASS, 3,452 checked, 0 failures; `.mirror-cache/release-il-ecdd5b045d33/release-il.json`.
-- Batch 23: implemented `m.aw()` to replace the current scope with a grouping and preserve unlabeled identifier descendants. Release IL PASS, 3,453 checked, 0 failures; `.mirror-cache/release-il-5d5582bd3692/release-il.json`.
-- Batch 24: implemented `m.u(string)` and `m.v(DelegateFunction0<MathNode>)` for scope-aware operator insertion. Release IL PASS, 3,455 checked, 0 failures; `.mirror-cache/release-il-dd64e441a44e/release-il.json`.
-- Batch 25: implemented `j`'s region constructor, connected facade lookup, and transform entry point. Release IL gate PASS; landed as `4bbfe8b2f` after refreshed-base validation.
-- Batch 26: implemented `bp` constructors and direction/node navigation helpers. Release IL gate PASS; landed as `f3f5d1686` after refreshed-base validation.
-- Re-verified park `m.a4(FindReplaceQuery)` after three Release shape measurements: direct condition (270 vs 272 entries, branch differs at #42), condition passed as a `DevAssert` argument (extra call mismatch at #65, 276 vs 272), and ternary (272 entries on both sides, branch displacement differs at #42).
-- Batch 27 in progress: implemented `bp.b(MathNode, Direction)` and `bh` constructor/overrides; current Release IL comparison shows these members exact. Pending lane gate.
-- Batch 27: implemented `bp.b(MathNode, Direction)` and the `bh` constructor/overrides. Release IL gate PASS; landed as `342b67768` after refreshed-base validation.
-- Batch 28 in progress: implemented the `bg` constructor and fields. Release IL PASS, 3,490 checked; `.mirror-cache/release-il-a6277fdf8581/release-il.json`. Pending lane gate.
-- Batch 29 in progress: implemented the `bl` constructor, fields, fixity helper, and left/right insertion checks. Release IL shows all four methods exact; `.mirror-cache/release-il-0d896d7f3d12/release-il.json`. Pending lane gate.
-- Batch 29: `bl` constructor, fields, fixity helper, and left/right insertion checks are exact. Release IL gate PASS; landed as `828b8a4b1` after refreshed-base validation.
-- Batch 30: implemented the `bj` constructor and fields. Release IL gate PASS; landed as `5dff1df24` after refreshed-base validation.
-- Batch 31 in progress: implemented the `bo` constructor and fields. Release IL PASS, 3,510 checked; `.mirror-cache/release-il-22a5a0a71c89/release-il.json`. Pending lane gate.
-- Batch 31: implemented the `bo` constructor and fields. Release IL gate PASS; landed as `092c66b3f` after refreshed-base validation.
-- Batch 32 in progress: implemented `bo.a()` to update a string-valued node and compute its next caret state. Release IL PASS, 3,511 checked; `.mirror-cache/release-il-9246665a4094/release-il.json`. Pending lane gate.
-- Batch 32: implemented `bo.a()` to update a string-valued node and compute its next caret state. Release IL gate PASS; landed as `3c81a4e0e` after refreshed-base validation.
-- Batch 33 in progress: implemented `bj.a_.b(MathNodeAnalysisHandle)` to collect analyzed nodes. Release IL PASS, 3,512 checked; `.mirror-cache/release-il-1556ac8f4505/release-il.json`. Pending lane gate.
-- Batch 33: implemented `bj.a_.b(MathNodeAnalysisHandle)` to collect analyzed nodes. Release IL gate PASS; landed as `a89dae0cc` after refreshed-base validation.
-- Batch 34 in progress: implemented `bj.a(MathNode, MathNode, bool)` with its analysis-handle closures. Release IL PASS, 3,520 checked; `.mirror-cache/release-il-f9af22cc4964/release-il.json`. Pending lane gate.
-- Batch 34: implemented `bj.a(MathNode, MathNode, bool)` with its analysis-handle closures. Release IL gate PASS; landed as `4ea10d171` after refreshed-base validation.
-- Batch 35 in progress: implemented `bj.bq()` to insert replacement handles and restore the caret. Release IL PASS, 3,521 checked; `.mirror-cache/release-il-68543c04802c/release-il.json`. Pending lane gate.
-- Batch 35: implemented `bj.bq()` to insert replacement handles and restore the caret. Release IL gate PASS; landed as `a9e2498fc` after refreshed-base validation.
-- Batch 36 in progress: implemented `bg.bq()` and the overloaded replacement-state navigator `bg.a(Direction, MathNode, Fixity?)`. Release IL PASS, 3,525 checked; `.mirror-cache/release-il-577482b507b7/release-il.json`. Pending lane gate.
-- Batch 36: implemented `bg.bq()` and the overloaded replacement-state navigator `bg.a(Direction, MathNode, Fixity?)`. Release IL gate PASS; landed as `780d0b458` after refreshed-base validation.
-- Batch 37 in progress: implemented the pair nary insertion path `bg.a()`. Release IL PASS, 3,527 checked; `.mirror-cache/release-il-f9680a60ea20/release-il.json`. Pending lane gate.
-- Batch 37: implemented the pair nary insertion path `bg.a()`. Release IL gate PASS; landed as `7af08d697` after refreshed-base validation.
-- Batch 38: implemented `bo.bq()` and its undo/redo closure. Release IL gate PASS; landed as `d4e524479` after refreshed-base validation.
-- Batch 39: `bp.a(Direction)` is exact and landed on main as `0d746af6e` after the refreshed-base gate; the local report was PASS, 3,531 checked.
-- Re-verified park `m.a4(FindReplaceQuery)` with three Release shapes: direct call result in the condition (270 vs 272 entries, branch mismatch #42), call result used as the `DevAssert` argument (276 vs 272, extra call #65), and ternary (272 entries each, branch displacement mismatch #42). The bool local remains necessary for the original shape but none of these forms matches.
-- Batch 40: implemented `bl.bq()` and removed its generated stub. Release IL PASS, 3,532 checked; `.mirror-cache/release-il-93417fcfe4b5/release-il.json`. The matching shape uses explicit fixity comparisons, inline repeated child access, direct struct construction in list calls, and direct placeholder checks in the tree walk.
-- Batch 41: implemented `a2.a(IMathNodeDescriptor, IMathNodeDescriptor)` to compare descriptor structure, including special-fixity container slots and navigable positions. Release IL gate PASS; landed as `814bb3412` after refreshed-base validation.
-- Batch 42: implemented the `a2.b_` flag accessors `b()` and `a()` from their `a1` flags. Release IL gate PASS; landed as `90a5007de` after refreshed-base validation.
-- Batch 43: implemented `a2.d_.a(IMathNodeDescriptor)` to compare node descriptors and accept suffix-to-infix insertion. Release IL gate PASS; landed as `febd6ca76` after refreshed-base validation.
-- Batch 44: implemented the `a2` constructor, selecting the default `a5` and creating the member enumerables. Release IL gate PASS; landed as `b8beabca2` after refreshed-base validation.
-- Batch 45: implemented `a2.b_`'s constructor, capturing the descriptor factory, node, navigator state, flags, and new `ay` state. Release IL gate PASS; landed as `32fbfee48` after refreshed-base validation.
-- Batch 46: implemented `a2.p(b_)` to mark unchanged descriptors with equivalent node info. Release IL gate PASS; landed after refreshed-base validation as `c8f52cef8` (uses `[SkipLocalsInit]` to match the original method header).
-- Batch 47: implemented `a2.o(b_)` to replace a value-carrying node that matches the descriptor, update its navigator state, and mark the command handled. Release IL gate PASS; landed as `1a3844168` after refreshed-base validation (uses `[SkipLocalsInit]` to match the original method header).
-- Batch 48: implemented `a2.q(b_)` to replace placeholder nodes while preserving analysis and navigator state. Release IL gate PASS; landed as `008824a9f` after refreshed-base validation.
-- Batch 49: implemented `a2.n(b_)` to find an equivalent descriptor and update the state. The mapped closure type `d_` preserves the original capture and delegate IL. Release IL gate PASS; landed as `8f84fa4b5` after refreshed-base validation.
-- Batch 50: implemented `a2.f(b_)` to replace an overloaded-bracket placeholder with a matrix node. Release IL PASS, 3,543 checked; `.mirror-cache/release-il-4821123794ec/release-il.json`. Landed as `aeb94b0bc` after refreshed-base validation.
-- Batch 51: implemented `a2.d(b_)` to replace a leaf operator and restore the descriptor-aware navigator state. Release IL PASS, 3,544 checked; `.mirror-cache/release-il-084f367cf921/release-il.json`. Landed as `f5663eeb4` after refreshed-base validation.
-- Batch 52: implemented `a2.b(b_)` to replace a STEPRANGE node using its selected infix alternate and restore the navigator state. Release IL PASS, 3,545 checked; `.mirror-cache/release-il-bcbf098e054d/release-il.json`. Landed as `5ae803a5f` after refreshed-base validation.
-- Batch 53: implemented `a2.e(b_)` to analyze a replacement operator and restore its navigator state. Release IL PASS, 3,546 checked; `.mirror-cache/release-il-2e348146a963/release-il.json`. Landed as `65ebe1dd3` after refreshed-base validation.
-- Batch 54: implemented `a2.h(b_)` for prefix/suffix to infix descriptor conversion and container-slot analysis. Release IL PASS, 3,547 checked; `.mirror-cache/release-il-fac501926c9d/release-il.json`. Landed as `ad373f1ba` after refreshed-base validation.
-- Batch 55: implemented `a2.i(b_)` to move the existing child into a prefix/suffix to infix replacement and restore navigation. Release IL PASS, 3,548 checked; `.mirror-cache/release-il-2a95921d2198/release-il.json`. Landed as `145f62ae0` after refreshed-base validation.
-- Batch 56: implemented `a2.j(b_)` to replace a full unary container with an infix descriptor and analyze it. Release IL PASS, 3,549 checked; `.mirror-cache/release-il-05093faa20e9/release-il.json`. Landed as `4cbdc0267` after refreshed-base validation.
-- Batch 57: implemented `a2.l(b_)` to convert RANGE insertion into STEPRANGE. Release IL PASS, 3,550 checked; `.mirror-cache/release-il-2e9e3014db00/release-il.json`. Landed as `77fc1010a` after refreshed-base validation.
-- Batch 58: implemented `a2.k(b_)` to match and update node descriptors; it calls the remaining `a(MathNode, MathNodeDescriptor, MathNodeDescriptor)` helper. Release IL PASS, 3,551 checked; `.mirror-cache/release-il-cf258e34115b/release-il.json`. Landed as `5b0115342` after refreshed-base validation.
-- Batch 59: implemented `a2.a(MathNode, MathNodeDescriptor, MathNodeDescriptor)` to collect surviving navigable children. Release IL PASS, 3,552 checked; `.mirror-cache/release-il-3d9fe66bed21/release-il.json`. Landed on main as `a365f0a45`.
-- Batch 60: implemented `a2.g(b_)` to insert an outfix descriptor and restore navigation. Release IL PASS, 3,553 checked; `.mirror-cache/release-il-e14ae83de15e/release-il.json`. The analysis bool stays stored across separate branches, and the equality branch comes first to preserve the original branch layout. Landed on main as `7e84bca89`.
-- Batch 61: implemented `a2.m(b_)` for infix operand overtype and neighbor repair. Release IL PASS, 3,554 checked; `.mirror-cache/release-il-8690bb704271/release-il.json`. Explicit descriptor branches preserve the original interface-local flow; constructing the `aq` selection before setting its node field matches the original IL. Landed as `768711309`.
-- Batch 62: implemented `a2.c(b_)` for container analysis and replacement navigation. Release IL PASS, 3,555 checked; `.mirror-cache/release-il-d96318c7e33a/release-il.json`. The replacement uses explicit branches, stores the analyzer result separately before updating the parent, and declares the outfix child local before the fixity switch to match local ordinals. Landed as `3e7d99793`.
-- Batch 63: implemented the forwarding overload `a2.a(MathNode, MathNode, MathNodeDescriptor, bool)`. Release IL PASS, 3,556 checked; `.mirror-cache/release-il-29a888b33775/release-il.json`. Landed as `900a5ad1f`.
-- Batch 64: implemented `a2.a(MathNode, NavigatorState?, MathNode, MathNodeDescriptor, bool)`. Release IL PASS, 3,557 checked; `.mirror-cache/release-il-e06efac19fb6/release-il.json`. The `NodeInfo` assignment uses an explicit null pattern to preserve Mathcad's conditional getter call. Landed as `65ffa035f` after refreshed-base validation.
-- Batch 65: implemented `a2.a(MathNode, MathNode, a1)` for insertion handlers. Release IL PASS, 3,558 checked; `.mirror-cache/release-il-3da205fae72c/release-il.json`. The overload stores descriptor-derived info and dispatches the insertion handler list. Landed as `fa44cb9e1`.
-- Batch 66: implemented the `a2.b()` and `a2.a()` handler sequence iterators. Release IL PASS, 3,576 checked; `.mirror-cache/release-il-caaf2eae20ad/release-il.json`. The four static handler delegates use the original `c_` cache fields with explicit lazy initialization. Landed as pending receipt.
-- Batch 66: implemented the `a2.b()` and `a2.a()` handler sequence iterators. Release IL PASS, 3,576 checked; `.mirror-cache/release-il-caaf2eae20ad/release-il.json`. The four static handler delegates use the original `c_` cache fields with explicit lazy initialization. Landed as `6afd65487` after refreshed-base validation.
-- Batch 67: implemented `a2.a(b_)` for pair-nary insertion. Release IL PASS, 3,577 checked; `.mirror-cache/release-il-2f1271a54088/release-il.json`. The node/caret guard and nested descriptor comparisons preserve the original branches. `a2.q(b_)` was already hand-written and exact in the refreshed Release IL report. Landed as `cc7345529`.
-- Batch 68: moved the already-used `a2`, `a2+b`, and `a2+d` fields from generated stubs to hand-written declarations. Release IL PASS, 3,577 checked; `.mirror-cache/release-il-0af5ca06d524/release-il.json`. Landed as `eff713667`.
-- Batch 69: implemented `j`'s fields and constructor. Release IL PASS, 3,579 checked; `.mirror-cache/release-il-c2be99ad67a0/release-il.json`. Landed as `63fa3f7a0`.
-- Batch 70: re-verified the `j.a(MathNode, IDictionary<MathNode, IVisualMathNode>, IMathFormat, bool, object)` park after five Release shapes (direct branch assignments, both ternary branch orders, explicit temporary, and `as`/`is` outfix checks). The binary-node temporary is removed or assigned after the outfix locals; the closest form differs at its local ordinal. Release IL PASS, 3,579 checked; `.mirror-cache/release-il-268354d4ca94/release-il.json`. Landed as `b1674238a`.
-- Batch 71 in progress: implemented `g.g_(MathNode)` with `[MirrorName("g")]`; Release IL PASS, 3,580 checked; `.mirror-cache/release-il-44259975f84d/release-il.json`.
-- Remaining: `a2` iterator state-machine members; inventory any other assigned members, then re-verify `ak`/`aw` parks against current main and take the Haiku handoff at `docs/mirror/work/lane-equationeditor-haiku-b.md`.
+- Owner: EquationEditor large-types worker (`task_2e9dd3a8254a`, Orca session `acf15049`).
+- Branch: `feature/eqed-large-hamlet-20261206` (child worktree `hamlet`, from `main`).
+- Scope: `Native.PtcEquationEditor` types `m`, `l`, `a2`, `ap`, `g`, `a4`, `n`, `j`, the navigator types `bp`,
+  `bg`, `bl`, `a0`, `bo`, `bj`, `bh`, `bq`, and the `ak`/`aw` parks. Earlier batch history is in `git log`.
+
+## Batch: `l` navigation members (this checkpoint)
+
+- Implemented: `l.j(Direction)`, `l.k(Direction)`, `l.p(Direction)` (vertical navigatability walk),
+  `l.a(NavigatorState, Direction, ref int, ref int)`, `l.b(Direction)`, `l.a(Direction)`, `l.q(Direction)`,
+  `l.a(int)`, `l.a(Delegate1<NavigatorState>)`, `l.ar(NavigatorState)`, `l.am()`, `l.an()`, `l.ao()`.
+- Release IL (full project gate, `--base main`): PASS, 3,597 checked, 0 failures, 3,597 exact.
+- Parked as blocked stubs, bodies kept out of the tree:
+  - `l.al(MathNode, Direction, Direction)`: Mathcad compares MathNode references in the MATRIX guard with
+    `ceq` followed by a branch. Roslyn emits `bne.un` for `!=` in a branch, and bool locals shift every slot.
+    No form matched after bool locals, `==` negation, and reordering the CarriesValue branch.
+  - `l.a(NavigatorState, Direction)` (matrix viewport overload): structure and instructions match; one
+    `brfalse.s` target differs by one byte in the RowOf guard body (between Mathcad offset 36 and Quire 37).
+  - `l+i.a(NavigatorState)` (lambda closure): calls `aa()` with `call` in Mathcad, Roslyn emits `callvirt`
+    on a non-`this` receiver.
+- Closure `l+i` (`i_`) fields are exact (fields are not gated); its method is parked.
+
+## Remaining in this lane (not started in this batch)
+
+- `l`: `a(string, Fixity?)`, `w(MathNode)`, `a(DelegateFunction0, Fixity?)`, static `a(NavigatorState)`,
+  `a()`, `a(FormattedString, int, IdLabels?, string[])`, `al`-helpers, `l()`, `x`/`y`/`z`/`ab`/`ad`/`ap` base-call
+  stubs (re-verify: Mathcad bodies are real overrides, not base calls), constructor with `f` field.
+- `ap` (about 37 stubs), `g` (about 45 stubs, the visual-editor factories), `a2` iterator state machines (`a2+e_`, `a2+f_`),
+  `j.a(...)` overload, `m.a4(FindReplaceQuery)` (re-verify park), `ak` (5 stubs).
+
