@@ -70,3 +70,7 @@ Still open:
 - `RichTextBase` `.ctor` and `RichTextWithEmbeddedItem` `.ctor`: not written. The `RichTextBase` ctor needs closures `<.ctor>b__93_0..10` and the `<>c` cache placed; the `RichTextWithEmbeddedItem` ctor needs `<>c__86_0`. Both need whole-class ordinal accounting and ordered placeholder stubs.
 - `PastingHandler`: 3 measured shapes (60/61, 66, 63); stays a placeholder.
 - Generated-stub parks (10): not re-verified with three measured shapes each in this dispatch.
+
+## Batch 6 (dispatch ctx_7a980c6f66b4)
+
+- `RichTextWithEmbeddedItem` `.ctor`: exact (279 entries; op-level diff shows only truncated field names). The field initializers `_hyperlinkDictionary`, `_whiteboardItems`, `_itemOffsetMap` and `_defaultCloneHelper` run in declaration order before the body, as Mathcad's constructor does; `_richTextWithEmbededItemCloneHelper` is assigned again in the body, as in Mathcad.

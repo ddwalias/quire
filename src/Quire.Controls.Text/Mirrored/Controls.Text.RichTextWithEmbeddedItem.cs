@@ -809,7 +809,7 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
 
     private ITextStyleChangedHandler _textStyleChangedHandler;
 
-    private readonly global::System.Collections.Generic.IDictionary<int, global::System.Collections.Generic.IDictionary<int, global::System.Windows.Media.Brush>> _hyperlinkDictionary;
+    private readonly global::System.Collections.Generic.IDictionary<int, global::System.Collections.Generic.IDictionary<int, global::System.Windows.Media.Brush>> _hyperlinkDictionary = new global::System.Collections.Generic.Dictionary<int, global::System.Collections.Generic.IDictionary<int, global::System.Windows.Media.Brush>>();
 
     public static readonly global::System.Windows.Input.RoutedUICommand OpenFileCommand;
 
@@ -958,7 +958,7 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
 
     public static readonly global::System.Windows.DependencyProperty HyperlinkCanHaveToolTipProperty;
 
-    private global::Quire.Controls.Core.WhiteboardItemsCollection _whiteboardItems;
+    private global::Quire.Controls.Core.WhiteboardItemsCollection _whiteboardItems = new global::Quire.Controls.Core.WhiteboardItemsCollection();
 
     private global::Quire.Calculation.Core.Support.CalculatableChildHider _childManager;
 
@@ -968,7 +968,7 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
 
     private global::Quire.Controls.Text.RichTextDeserializationStrategy _deserializationStrategy;
 
-    private global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItemInText, int> _itemOffsetMap;
+    private global::System.Collections.Generic.IDictionary<global::Quire.Controls.Core.IWhiteboardItemInText, int> _itemOffsetMap = new global::System.Collections.Generic.Dictionary<global::Quire.Controls.Core.IWhiteboardItemInText, int>();
 
     private global::Quire.Controls.Core.NumberFormat _currentNumberFormat;
 
@@ -980,7 +980,37 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
 
     private bool _hideFromCalculationButtonChecked;
 
-    internal RichTextWithEmbeddedItem() { }
+    internal RichTextWithEmbeddedItem()
+    {
+        IsDocumentEnabled = true;
+        BindHyperlinkCommands();
+        CommandBindings.Add(new CommandBinding(RegionCommands.DeleteRegion, DeleteActiveOrSelectedItems, CanDeleteActiveOrSelectedItems));
+        CommandBindings.Add(new CommandBinding(EquationCommands.SetNumberFormatFieldCommand, OnSetNumberFormat, CanSetNumberFormat));
+        CommandBindings.Add(new CommandBinding(EquationCommands.ClearResultFormat, OnSetNumberFormat, CanSetNumberFormat));
+        CommandBindings.Add(new CommandBinding(EquationCommands.SetMatrixFormatFieldCommand, OnSetMatrixFormat, CanSetNumberFormat));
+        CommandBindings.Add(new CommandBinding(EquationCommands.ToggleHideFromCalculationContext, OnToggleHideFromCalculationContext, CanToggleHideFromCalculationContext));
+        CommandBindings.Add(new CommandBinding(MathFormat.ClearMathFormatCommand, ExecuteClearMathFormat, CanExecuteMathFormatCommands));
+        CommandBindings.Add(new CommandBinding(MathFormat.IncreaseFontSizeCommand, ExecuteIncreaseFontSize, CanExecuteMathFormatCommands));
+        CommandBindings.Add(new CommandBinding(MathFormat.DecreaseFontSizeCommand, ExecuteDecreaseFontSize, CanExecuteMathFormatCommands));
+        CommandBindings.Add(new CommandBinding(MathFormat.ChangeFontColorCommand, ExecuteChangeFontColor, CanExecuteMathFormatCommands));
+        CommandBindings.Add(new CommandBinding(MathFormat.ChangeHighlightColorCommand, ExecuteChangeHighlightColor, CanExecuteMathFormatCommands));
+        CommandBindings.Add(new CommandBinding(RegionCommands.TagCommand, HandleBookmarkTag, CanBookmarkTag));
+        CommandBindings.Add(new CommandBinding(RegionCommands.RemoveTagCommand, HandleRemoveBookmarkTag, CanRemoveBookmarkTag));
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveDownByLine, OnPreviewMoveDownByLine, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveUpByLine, OnPreviewMoveUpByLine, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveLeftByCharacter, OnPreviewMoveLeftByCharacter, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveRightByCharacter, OnPreviewMoveRightByCharacter, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.EnterParagraphBreak, OnPreviewEnter, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.TabForward, OnPreviewTabForward, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.TabBackward, OnPreviewTabBackward, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveDownByPage, OnPreviewMoveDownByPage, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.MoveUpByPage, OnPreviewMoveUpByPage, null, bindingMarksEventAsHandled: false);
+        WhiteboardItems.RangeChanged += HandleItemsListChanged;
+        _childManager = InitializeChildManager();
+        _serializationStrategy = new RichTextSerializationStrategy(this, () => new textEmbeddedRegionType());
+        _deserializationStrategy = new RichTextDeserializationStrategy(this);
+        _richTextWithEmbededItemCloneHelper = new DefaultRichTextWithEmbededItemCloneHelper();
+    }
 
     private void OnPreviewMoveUpByPage(object sender, ExecutedRoutedEventArgs e)
     {
@@ -2529,7 +2559,7 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
     }
 
     // Compile-order device: these fields precede the ordinal 219/220 closure anchors.
-    private readonly global::Quire.Controls.Text.IRichTextWithEmbededItemCloneHelper _defaultCloneHelper;
+    private readonly global::Quire.Controls.Text.IRichTextWithEmbededItemCloneHelper _defaultCloneHelper = new global::Quire.Controls.Text.DefaultRichTextWithEmbededItemCloneHelper();
 
     private global::Quire.Core.ISnapToPixelHelper _snappingHelper;
 
