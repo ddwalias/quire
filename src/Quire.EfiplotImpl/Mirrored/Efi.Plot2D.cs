@@ -902,6 +902,117 @@ public partial class Plot2D
         }
     }
 
+    public void eval_range_plot(Function xf, Function yf, object[] args, out DimVal xs, out int xrngs, out DimVal ys, out int yrngs)
+    {
+        int argCount = args.Length;
+        arg_desc[] rngs = null;
+        int nrngs = 0;
+        bool nonRange = false;
+        bool manyRanges = false;
+        for (int i = 0; i < argCount; i++)
+        {
+            RngVal rng = args[i] as RngVal;
+            if (rng != null)
+            {
+                if (nrngs == 0)
+                {
+                    rngs = new arg_desc[argCount - i];
+                }
+                else if (rng != rngs[0].m_rng)
+                {
+                    if (nonRange)
+                    {
+                        AppException.Raise("too many range variables");
+                    }
+                    else
+                    {
+                        manyRanges = true;
+                    }
+                }
+                rngs[nrngs].m_rng = rng;
+                rngs[nrngs].m_pos = i;
+                rngs[nrngs].m_idx = 0;
+                rngs[nrngs].rsize = rng.Rsize;
+                nrngs++;
+            }
+            else
+            {
+                nonRange = true;
+            }
+        }
+        if (nrngs == 0)
+        {
+            xs = eval(xf, args) as DimVal;
+            ys = eval(yf, args) as DimVal;
+            xrngs = nrngs;
+            yrngs = nrngs;
+            return;
+        }
+        if (nonRange & manyRanges)
+        {
+            AppException.Raise("too many range variables");
+        }
+        if (!try_calc_mt_range(xf, yf, args, rngs, nrngs, manyRanges, out xs, out xrngs, out ys, out yrngs))
+        {
+            if (Rts.IsCancellationRequested())
+            {
+                throw new AbortRequestedException();
+            }
+            // The IL allocates the sizes and result matrices after the loop variables; a nested block gives that slot order.
+            {
+                int rsize = rngs[0].rsize;
+                if (manyRanges)
+                {
+                    for (int k = 1; k < nrngs; k++)
+                    {
+                        rsize *= rngs[k].rsize;
+                    }
+                }
+                MatVal xres = MatVal.reserve(rsize);
+                MatVal yres = MatVal.reserve(rsize);
+                if (manyRanges)
+                {
+                    IEnumerator<object[]> enumerator = ArgumentEnumerator(args);
+                    while (enumerator.MoveNext())
+                    {
+                        xres.PushRaw(eval(xf, enumerator.Current) as DimVal);
+                        yres.PushRaw(eval(yf, enumerator.Current) as DimVal);
+                    }
+                    object[] first = new object[argCount];
+                    for (int k = 0; k < argCount; k++)
+                    {
+                        first[k] = rngs[k].m_rng.range_get(0);
+                    }
+                    DimVal template = eval(xf, first) as DimVal;
+                    xs = xres.SetDim(DimVal.DimOf(template));
+                    template = eval(yf, first) as DimVal;
+                    ys = yres.SetDim(DimVal.DimOf(template));
+                }
+                else
+                {
+                    object[] scratch = new object[argCount];
+                    for (int k = 0; k < argCount; k++)
+                    {
+                        scratch[k] = args[k];
+                    }
+                    for (int i = 0; i < rngs[0].rsize; i++)
+                    {
+                        for (int k = 0; k < nrngs; k++)
+                        {
+                            rngs[k].FetchInto(scratch, i);
+                        }
+                        xres.PushRaw1(eval(xf, scratch) as DimVal);
+                        yres.PushRaw1(eval(yf, scratch) as DimVal);
+                    }
+                    xs = xres;
+                    ys = yres;
+                }
+            }
+            xrngs = nrngs;
+            yrngs = nrngs;
+        }
+    }
+
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("Release IL: MoveNext matches Mathcad call for call with a while(true) inner loop and the yield inside the success branch, but the state machine is d__27 against Mathcad d__24: the three generated nested types declared before the hand-written members shift the iterator ordinal by 3.")]
     private IEnumerator<object[]> MultiRangeEnumerator(IEnumerator<double>[] arguments) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

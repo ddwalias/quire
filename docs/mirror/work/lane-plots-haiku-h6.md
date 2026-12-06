@@ -59,7 +59,6 @@ Both parked bodies were reverted to their committed stubs; only the exact `trace
 Still open in this lane. None of these is exact yet:
 
 - `Efi.PlotTools.EliminateCollinearPoints` (3-argument): parked, three shapes measured in batch 5.
-- `Efi.Plot2D.eval_range_plot`: not started. About 380 IL lines.
 - `Efi.Plot2D.try_calc_mt_values`: not started. Has a lambda closure `<try_calc_mt_values>b__18_0`.
 - `Efi.Plot2D.MultiRangeEnumerator`: existing park (MoveNext matches; iterator ordinal shifted by 3 by the generated nested types `RangeEnumerator`, `arg_desc`, `args` that compile before the hand-written members). Needs a generator or project compile-order fix, or a maintainer decision. Not resolvable by hand-written members alone.
 - `Efi.RangeTrace.MultiRangeEnumerator`: parked with three measured shapes (batch 8).
@@ -76,3 +75,9 @@ Still open in this lane. None of these is exact yet:
 - Shape 2: `goto Restart` with the index in a block that holds no `yield`, `range` local, `goto Found`: entry 49 (`brtrue` to the found path vs Mathcad's `brfalse` to the reset path). Entries 1 to 48 match.
 - Shape 3: the same with `if (!range.MoveNext()) { range.Reset(); i--; continue; }`: entry 49 again.
 - Cause: the scope rule, not the source shape. Reverted to the committed stub with the measured reason.
+
+## Batch 9: Plot2D.eval_range_plot (exact)
+
+- Exact: `Efi.Plot2D.eval_range_plot` (300 entries). The argument scan keeps the `rng != rngs[0].m_rng` operand order. The `try_calc_mt_range` success path falls through to the shared end instead of returning inline, so the source uses `if (!try_calc_mt_range(...)) { ... }`. The size, result-matrix and loop locals sit in a nested block, which gives Mathcad's local slot order. The `DimVal` temporary is one variable reused for both `DimOf` calls, as in the IL.
+- Release IL: PASS, 339 checked.
+- Still open: `Plot2D.try_calc_mt_values` (try/catch/finally around the task pool, with a lambda whose name depends on the member ordinal).
