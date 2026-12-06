@@ -1,5 +1,16 @@
 # Current project decisions
 
+## D43: no Quire-only types; Quire.Mirror is the only support project (2026-12-06)
+
+The owner ruled that every DLL is mirrored exactly, with nothing missing and nothing in excess: Quire has no types without
+a Mathcad counterpart. [The audit](work/audit-quire-only-types.md) found 78 Quire-authored types; the EquationEditor
+renderer and parser (40), `ResultFormatOptions`, the `Quire.Engine` interpreter and `Quire.Mpl.Runtime` were removed
+([the lane](work/lane-remove-quire-only.md)). `Quire.Mirror` stays as the support project until the mirror is complete,
+and is then removed. This supersedes D20's "Support projects" list (`Quire.Mpl.Runtime` and a home for the interpreter)
+and the D-interim-split repeat of it. `Engine.Factory.CreateFactory` is a placeholder stub until the real engine is
+mirrored, so worksheets do not calculate meanwhile. The Release IL gate lets a never-exact body become a generated stub
+of the same member, so removing Quire-only logic from a mirrored member is not a regression.
+
 ## D42: renamed methods carry MirrorName claims (2026-12-06)
 
 When C# requires a mirrored method to use a different name, MirrorGen emits `[MirrorName]` on that method and MethodAudit

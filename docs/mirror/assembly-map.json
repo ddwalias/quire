@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T10:00:27+00:00",
-  "revision": "3eca1f5c8e3369fd91e1195de20d827ef12d442d",
+  "generated_at": "2026-12-06T14:34:51+00:00",
+  "revision": "9ef034caf95c03b097d53e018ca1aa95d0f169f8",
   "units": [
     {
       "name": "Quire.Automation.Native",
@@ -6861,7 +6861,7 @@
         "abstract": 92
       },
       "scope": "active / mixed",
-      "stub_bodies": 73,
+      "stub_bodies": 74,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11462,7 +11462,7 @@
         "abstract": 4
       },
       "scope": "active / mixed",
-      "stub_bodies": 8,
+      "stub_bodies": 5,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -11902,7 +11902,7 @@
         "abstract": 856
       },
       "scope": "active / mixed",
-      "stub_bodies": 256,
+      "stub_bodies": 227,
       "status": "incomplete",
       "audit": null,
       "dependents": [
@@ -14976,20 +14976,13 @@
       "name": "Quire.Mirror",
       "role": "support (no Mathcad counterpart)",
       "hosts": []
-    },
-    {
-      "name": "Quire.Mpl.Runtime",
-      "role": "support (no Mathcad counterpart)",
-      "hosts": []
     }
   ],
   "support": [
-    "Quire.Mirror",
-    "Quire.Mpl.Runtime"
+    "Quire.Mirror"
   ],
   "available": [
-    "Quire.Mirror",
-    "Quire.Mpl.Runtime"
+    "Quire.Mirror"
   ],
   "ready_now": [
     "Quire.Automation",
