@@ -1,0 +1,14 @@
+EXPORTS
+    ?IsDoneWorking@btkWorkerBase@@AEBA_NXZ @512
+    ?IsEnded@btkWorkerBase@@AEBA_NXZ @513
+    ?IsFailed@btkWorkerBase@@AEBA_NXZ @514
+    ?IsFinished@btkWorkerBase@@AEBA_NXZ @515
+    ?IsGettingInput@btkWorkerBase@@AEBA_NXZ @516
+    ?IsIdle@btkWorkerBase@@AEBA_NXZ @517
+    ?IsLoadingData@btkWorkerBase@@AEBA_NXZ @518
+    ?IsNew@btkWorkerBase@@AEBA_NXZ @519
+    ?IsProcessing@btkWorkerBase@@AEBA_NXZ @520
+    ?IsStarted@btkWorkerBase@@AEBA_NXZ @521
+    ?IsStopping@btkWorkerBase@@AEBA_NXZ @522
+    ?IsWaitingForData@btkWorkerBase@@AEBA_NXZ @523
+    ?IsWaitingForInput@btkWorkerBase@@AEBA_NXZ @524
