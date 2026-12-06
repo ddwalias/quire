@@ -625,6 +625,7 @@ public:
     btkPair<Key, Value>* GetDataPtr() const;
     unsigned int GetSize() const;
     bool IsEmpty() const;
+    Key& GetKeyByIndex(unsigned int) const;
 private:
     char reserved[8];
     btkPair<Key, Value>* data;
@@ -1534,9 +1535,12 @@ private:
 template<class T>
 class btkDDtorPtr {
 public:
+    btkDDtorPtr(void (*)(void*));
+    btkDDtorPtr& operator=(T*);
+    bool operator==(T const*) const;
     operator T*() const;
 private:
-    char reserved[8];
+    void (*destroy)(void*);
     T* value;
 };
 
@@ -2442,6 +2446,8 @@ template<class Key, class Value, class ArrayImpl, class IterImpl>
 unsigned int btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetSize() const { return size; }
 template<class Key, class Value, class ArrayImpl, class IterImpl>
 bool btkMapBase<Key, Value, ArrayImpl, IterImpl>::IsEmpty() const { return size == 0; }
+template<class Key, class Value, class ArrayImpl, class IterImpl>
+Key& btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetKeyByIndex(unsigned int index) const { return data[index].key; }
 
 template class btkMapBase<char const*, btkPropertyMap::MapPropField*, btkXArrayImpl, btkMapIterImpl>;
 template class btkMapBase<int, btkDatagramSocket*, btkXArrayImpl, btkMapIterImpl>;
@@ -2796,6 +2802,9 @@ btkUniId& btkUniId::operator=(UniIdT const& value) { id = value; return *this; }
 template<class T>
 btkDDtorPtr<T>::operator T*() const { return value; }
 
+template<class T> btkDDtorPtr<T>::btkDDtorPtr(void (*destructor)(void*)) : destroy(destructor), value(nullptr) {}
+template<class T> btkDDtorPtr<T>& btkDDtorPtr<T>::operator=(T* pointer) { value = pointer; return *this; }
+template<class T> bool btkDDtorPtr<T>::operator==(T const* pointer) const { return value == pointer; }
 template class btkDDtorPtr<wchar_t*>;
 template class btkDDtorPtr<void>;
 

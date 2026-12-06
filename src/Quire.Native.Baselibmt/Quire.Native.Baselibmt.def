@@ -1320,3 +1320,13 @@ EXPORTS
     ??4btkUniId@@QEAAAEAV0@AEBV0@@Z @1891
     ??4btkUniId@@QEAAAEAV0@$$QEAV0@@Z @1889
     ??4btkUniId@@QEAAAEAV0@AEBUUniIdT@@@Z @1890
+    ?GetKeyByIndex@?$btkMapBase@PEAXPEAXVbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAAEAPEAXI@Z @4037
+    ?GetKeyByIndex@?$btkMapBase@PEBDPEAVMapPropField@btkPropertyMap@@VbtkXArrayImpl@@VbtkMapIterImpl@@@@QEBAAEAPEBDI@Z @4038
+    ?GetKeyByIndex@?$btkMapBase@VbtkString@@PEADVbtkClassXArrayImpl@@VbtkMapIterImpl@@@@QEBAAEAVbtkString@@I@Z @4039
+    ?GetKeyByIndex@?$btkMapBase@VbtkString@@V1@VbtkClassXArrayImpl@@VbtkMapIterImpl@@@@QEBAAEAVbtkString@@I@Z @4040
+    ??0?$btkDDtorPtr@PEA_W@@QEAA@P6AXPEAX@Z@Z @352
+    ??0?$btkDDtorPtr@X@@QEAA@P6AXPEAX@Z@Z @353
+    ??4?$btkDDtorPtr@PEA_W@@QEAAAEAV0@PEAPEA_W@Z @1817
+    ??4?$btkDDtorPtr@X@@QEAAAEAV0@PEAX@Z @1818
+    ??8?$btkDDtorPtr@PEA_W@@QEBA_NPEBQEA_W@Z @2012
+    ??8?$btkDDtorPtr@X@@QEBA_NPEBX@Z @2013
