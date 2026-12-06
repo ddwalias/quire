@@ -80,8 +80,8 @@ Gate note: `release_il.py --type WorksheetItemManager` reports `GetDescendantBou
 
 ## WorksheetViewModel markers (seventh dispatch)
 
-- Landed: `SetupDefaultPageLayout` (exact on the Release IL check; its closure ordinals match Mathcad). Its marker is removed.
-- Parked, each with three measured shapes recorded in its `MirrorBlocked` reason: `AddItemAtLocation`, `CanMoveInDirection`, `ChangePageLayoutAndGridAreaIfNeeded`, `HandleHeaderFooterNavigation`, `DirectionalMoveHandler` (Direction, Vector overload), `HandlePageWideSizableHeightChanged`, `HandlePageWideSizablePasted` (the `<>O` cache), `OnRequestMoveAndResize`, `Paste`, `PageBreakCommand` (Point overload).
+- Not landed: `SetupDefaultPageLayout`. The outer method matches, but the gate checks its three closures separately and they differ (the `<>9__6` cache for the `Each` callback). The stub is restored with the measured reason.
+- Parked, each with three measured shapes recorded in its `MirrorBlocked` reason (`SetupDefaultPageLayout` has one): `AddItemAtLocation`, `CanMoveInDirection`, `ChangePageLayoutAndGridAreaIfNeeded`, `HandleHeaderFooterNavigation`, `DirectionalMoveHandler` (Direction, Vector overload), `HandlePageWideSizableHeightChanged`, `HandlePageWideSizablePasted` (the `<>O` cache), `OnRequestMoveAndResize`, `Paste`, `PageBreakCommand` (Point overload).
 - Not measured: `WorksheetMouseDownHandler.HandlePreviewMouseDown` (nested class, the `<>9__0` cache). Its Mathcad body exists only as IL in the cache, with no C# source to transcribe, so no shapes were recorded. Its existing reason is unchanged.
 - The `CanDeleteVerticalSpace` park (four shapes) is unchanged.
 
