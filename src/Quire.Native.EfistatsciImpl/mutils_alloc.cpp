@@ -25,4 +25,10 @@ EFI_EXPORT double **allocRealColArr(const Efi::aMatrix *matrix) {
     return columns;
 }
 
+EFI_EXPORT double **allocImagColArr(const Efi::aMatrix *matrix) {
+    double **columns = new double *[matrix->cols];
+    for (int col = 0; col < matrix->cols; ++col) columns[col] = matrix->imag ? matrix->imag + col * matrix->rows : nullptr;
+    return columns;
+}
+
 }  // namespace mutils
