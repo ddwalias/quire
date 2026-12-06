@@ -1627,51 +1627,8 @@ public partial class RichTextBase
 
     private readonly global::System.Collections.Generic.Queue<double> _splitData = new global::System.Collections.Generic.Queue<double>(2);
 
-    protected void UpdateCurrentRuns(global::System.Windows.Documents.TextRange range, bool isNewRun = false, bool textRemoved = false)
-    {
-        range.EnumerateRunsInRange().Each((global::System.Windows.Documents.Run run) =>
-        {
-            string text = global::Quire.TextElementAttachedProperties.GetStyleKey(run);
-            if (text == null)
-            {
-                text = (string)run.Tag ?? _currentTextFormat?.StyleKey ?? _textFormatInitialization?.StyleKey;
-                global::Quire.TextElementAttachedProperties.SetStyleKey(run, text);
-            }
-            else if (_isEndOfLine)
-            {
-                _isEndOfLine = false;
-                text = _currentTextFormat?.StyleKey;
-                global::Quire.TextElementAttachedProperties.SetStyleKey(run, text);
-                run.Tag = text;
-            }
-            double num = 0.0;
-            if (isNewRun)
-            {
-                global::Quire.Core.TextFormat currentTextFormat = _currentTextFormat;
-                if (currentTextFormat?.TextDecorations?.Count > 0 && !textRemoved)
-                {
-                    if (_currentTextFormat?.TextIndent > 0.0 && run.Parent is global::System.Windows.Documents.Paragraph)
-                    {
-                        num = _currentTextFormat.TextIndent;
-                    }
-                    run.TextDecorations = currentTextFormat.TextDecorations;
-                }
-            }
-            if (run.Parent is global::System.Windows.Documents.Span { Background: not null } span)
-            {
-                run.Background = span.Background;
-            }
-            bool indentParagraph = (isNewRun && _currentTextFormat?.TextIndent > 0.0) || !num.Equals(0.0);
-            if (indentParagraph && run.Parent is global::System.Windows.Documents.Paragraph paragraph)
-            {
-                paragraph.TextIndent = !num.Equals(0.0) ? num : _currentTextFormat.TextIndent;
-            }
-            if (run.Tag == null)
-            {
-                run.Tag = text;
-            }
-        });
-    }
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the Each lambda reads TextFormat.TextIndent with callvirt where Mathcad uses call on the non-virtual getter; three shapes measured: field ?. reads (callvirt at #15, captured isNewRun loaded in another order), local currentTextFormat2?.TextIndent (callvirt at #15), explicit null-check local with callvirt on TextDecorations (the original park); no shape gives the call")]
+    protected void UpdateCurrentRuns(global::System.Windows.Documents.TextRange range, bool isNewRun = false, bool textRemoved = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected void UpdateCurrentProofingLanguage(DocumentTextRange range)
     {
