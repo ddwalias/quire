@@ -63,6 +63,16 @@
   <ItemGroup>
     <None Include="Quire.Native.Asyncoremt.def" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Quire.Native.Rtlcoremt\Quire.Native.Rtlcoremt.vcxproj">
+      <Project>{2BF9B27A-A29E-4BDF-9F27-7599C6E1730C}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\Quire.Native.Baselibmt\Quire.Native.Baselibmt.vcxproj">
+      <Project>{41F4D43D-0B1C-4F6A-A4CB-A413FB1B76AC}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
 </Project>

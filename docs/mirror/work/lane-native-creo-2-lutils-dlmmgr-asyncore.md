@@ -5,9 +5,10 @@
 - Projects: `src/Quire.Native.Lutilsmt` (`lutilsmt.dll`, 207 exports), `src/Quire.Native.Dlmmgrmt` (`dlmmgrmt.dll`,
   177), `src/Quire.Native.Asyncoremt` (`asyncoremt.dll`, 861). Native `.vcxproj` with `.def`, pinned MSVC (v145,
   Release|x64), `/EHa` (D28). No `Quire.slnx` entry: the N1/N2 native projects have none either.
-- Dependencies: none referenced yet. The batches so far are self-contained, so no `ProjectReference` and no manifest
-  entries. Calls into sibling DLLs (Baselibmt, Rtlcoremt, Asyncoremt for Dlmmgrmt, Licommonmt and Srvcmgrmt for
-  Lutilsmt) are not yet implemented.
+- Dependencies: `ProjectReference`s, with `ReferenceOutputAssembly` false as in N1 and N2, follow the assembly map:
+  `Quire.Native.Asyncoremt` to Rtlcoremt and Baselibmt; `Quire.Native.Dlmmgrmt` to Rtlcoremt, Baselibmt and Asyncoremt;
+  `Quire.Native.Lutilsmt` to Rtlcoremt, Baselibmt, Asyncoremt, Dlmmgrmt and Srvcmgrmt. No body calls a sibling yet, so
+  the references only make the import libraries available. Licommonmt has no project on main and is not referenced.
 
 ## Exports
 

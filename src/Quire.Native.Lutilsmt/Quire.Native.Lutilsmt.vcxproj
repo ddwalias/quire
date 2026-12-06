@@ -61,6 +61,28 @@
   <ItemGroup>
     <None Include="Quire.Native.Lutilsmt.def" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Quire.Native.Rtlcoremt\Quire.Native.Rtlcoremt.vcxproj">
+      <Project>{2BF9B27A-A29E-4BDF-9F27-7599C6E1730C}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\Quire.Native.Baselibmt\Quire.Native.Baselibmt.vcxproj">
+      <Project>{41F4D43D-0B1C-4F6A-A4CB-A413FB1B76AC}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\Quire.Native.Asyncoremt\Quire.Native.Asyncoremt.vcxproj">
+      <Project>{E11B9712-2DB8-4758-BF59-9E154E6A3753}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\Quire.Native.Dlmmgrmt\Quire.Native.Dlmmgrmt.vcxproj">
+      <Project>{712344CD-511A-4AF5-95F6-50EE090E70FF}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\Quire.Native.Srvcmgrmt\Quire.Native.Srvcmgrmt.vcxproj">
+      <Project>{22635001-CF36-4AD0-95F5-83E4AC1AFC44}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
 </Project>
