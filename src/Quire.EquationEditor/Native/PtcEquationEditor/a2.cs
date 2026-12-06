@@ -339,6 +339,80 @@ internal partial class a2
         }
     }
 
+    private void g(b_ state)
+    {
+        if (state.g.Fixity != Fixity.Outfix)
+        {
+            return;
+        }
+
+        state.j = true;
+        MathNode navigationNode = state.d_;
+        MathNode parent = state.b__;
+        if (state.b__.IsInfix && !state.b__.IsScopingBoundary)
+        {
+            if (!parent.IsScopable)
+            {
+                while (parent.MustScopeParent)
+                {
+                    parent = parent.Parent;
+                }
+
+                if (!parent.IsScopable)
+                {
+                    return;
+                }
+            }
+
+            ak navigator = new();
+            navigator.a(new NavigatorState(parent));
+            a0 command = new bl(a__, navigator.t(), navigator.s(), Direction.Left, state.d_.Clone());
+            command.a();
+            navigationNode = parent.Parent;
+        }
+        else
+        {
+            MathNode.Utilities.InsertAsParent(parent, navigationNode, 0);
+            a__.c().a(navigationNode[0], state.f);
+            a__.c().a(navigationNode.ContainerRoot, state.f);
+            MathNode containerRoot = navigationNode.ContainerRoot;
+            bool analyzed;
+            if (containerRoot == navigationNode)
+            {
+                analyzed = a__.c().a(ref navigationNode, state.f);
+            }
+            else
+            {
+                analyzed = a__.c().a(ref containerRoot, state.f);
+            }
+
+            if (!analyzed)
+            {
+                return;
+            }
+        }
+
+        switch (state.b__.Fixity)
+        {
+            case Fixity.None:
+            case Fixity.Outfix:
+                state.i = bq.c(Direction.Left, navigationNode[0]).f();
+                return;
+            case Fixity.Special:
+                state.i = state.c_.Value;
+                return;
+        }
+
+        if (parent.RestrictFromNavigation)
+        {
+            state.i = bq.c(Direction.Left, navigationNode[0]).f();
+        }
+        else
+        {
+            state.i = new NavigatorState(parent);
+        }
+    }
+
     private void k(b_ state)
     {
         MathNode node = state.b__;
