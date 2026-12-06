@@ -4150,11 +4150,11 @@ private void ChangePageLayoutAndGridAreaIfNeeded(global::Quire.Controls.Core.IWh
                 insertionPoint = InsertionPoint;
                 InsertionPoint = worksheetGrid.ConvertGridCoordinatesToDips(new Point(num, insertionPoint.Y / oldSize.Height));
             }
-            foreach (IWorksheetPageBreak item2 in PageBreaks.ToList())
+            foreach (IWorksheetPageBreak pageBreak in PageBreaks.ToList())
             {
-                Point itemLocation2 = WorksheetContent.GetItemLocation(item2);
-                Point value2 = new Point(itemLocation2.X / oldSize.Width, itemLocation2.Y / oldSize.Height);
-                WorksheetContent.SetItemLocation(item2, _worksheetGrid.ConvertGridCoordinatesToDips(value2));
+                Point itemLocation2 = WorksheetContent.GetItemLocation(pageBreak);
+                Point pageBreakPosition = new Point(itemLocation2.X / oldSize.Width, itemLocation2.Y / oldSize.Height);
+                WorksheetContent.SetItemLocation(pageBreak, _worksheetGrid.ConvertGridCoordinatesToDips(pageBreakPosition));
             }
             WorksheetItems.Where((IWhiteboardItem item) => item is ICollapsibleAreaControl).Each((IWhiteboardItem area) =>
             {
