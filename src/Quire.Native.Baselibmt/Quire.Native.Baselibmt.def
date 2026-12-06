@@ -1330,3 +1330,13 @@ EXPORTS
     ??4?$btkDDtorPtr@X@@QEAAAEAV0@PEAX@Z @1818
     ??8?$btkDDtorPtr@PEA_W@@QEBA_NPEBQEA_W@Z @2012
     ??8?$btkDDtorPtr@X@@QEBA_NPEBX@Z @2013
+    ?Swap@btkUBuf@@QEAAXAEAV1@@Z @5844
+    ?swap@btkWZString@@AEAAXAEAV1@@Z @6789
+    ?swap@btkZString@@AEAAXAEAV1@@Z @6790
+    ?StartsWith@btkString@@QEBA_ND@Z @5727
+    ?StartsWith@btkWString@@QEBA_N_W@Z @5730
+    ??9@YA_NAEBVbtkTime@@0@Z @2072
+    ??M@YA_NAEBVbtkTime@@0@Z @2252
+    ??N@YA_NAEBVbtkTime@@0@Z @2284
+    ??O@YA_NAEBVbtkTime@@0@Z @2315
+    ??P@YA_NAEBVbtkTime@@0@Z @2348

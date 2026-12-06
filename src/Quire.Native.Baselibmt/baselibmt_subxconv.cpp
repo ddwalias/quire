@@ -220,6 +220,7 @@ public:
     operator char const*() const;
     bool IsEmpty() const;
     unsigned __int64 GetSize() const;
+    bool StartsWith(char) const;
 private:
     char const* data;
 };
@@ -228,6 +229,7 @@ class btkWString {
 public:
     operator wchar_t const*() const;
     unsigned __int64 GetSize() const;
+    bool StartsWith(wchar_t) const;
 private:
     wchar_t const* data;
 };
@@ -238,6 +240,7 @@ public:
     bool IsNull() const;
     unsigned __int64 GetSize() const;
 private:
+    void swap(btkWZString&);
     wchar_t const* data;
 };
 
@@ -248,6 +251,7 @@ public:
     bool IsEmpty() const;
     unsigned __int64 GetSize() const;
 private:
+    void swap(btkZString&);
     char const* data;
 };
 
@@ -1038,6 +1042,7 @@ public:
     bool IsNull() const;
     bool IsAttached(const btkUBuf&) const;
     int GetSize() const;
+    void Swap(btkUBuf&);
 protected:
     void Attach(btkUBuf const&);
     void Detach();
@@ -2193,6 +2198,25 @@ unsigned __int64 btkWZString::GetSize() const { return static_cast<__int64>(stat
 btkZString::operator char const*() const { return data; }
 bool btkZString::IsNull() const { return data == nullptr; }
 bool btkZString::IsEmpty() const { return *data == '\0'; }
+void btkZString::swap(btkZString& other) {
+    char const* first = data;
+    char const* second = other.data;
+    other.data = first;
+    data = second;
+}
+void btkWZString::swap(btkWZString& other) {
+    wchar_t const* first = data;
+    wchar_t const* second = other.data;
+    other.data = first;
+    data = second;
+}
+bool btkString::StartsWith(char c) const { return *static_cast<char const*>(*this) == c; }
+bool btkWString::StartsWith(wchar_t c) const { return *static_cast<wchar_t const*>(*this) == c; }
+bool operator!=(btkTime const& left, btkTime const& right) { return static_cast<__int64>(left) != static_cast<__int64>(right); }
+bool operator<(btkTime const& left, btkTime const& right) { return static_cast<__int64>(left) < static_cast<__int64>(right); }
+bool operator<=(btkTime const& left, btkTime const& right) { return static_cast<__int64>(left) <= static_cast<__int64>(right); }
+bool operator>(btkTime const& left, btkTime const& right) { return static_cast<__int64>(left) > static_cast<__int64>(right); }
+bool operator>=(btkTime const& left, btkTime const& right) { return static_cast<__int64>(left) >= static_cast<__int64>(right); }
 unsigned __int64 btkZString::GetSize() const { return static_cast<unsigned __int64>(*reinterpret_cast<const int*>(data - 8) - 1); }
 btkTime::operator __int64() const { return value; }
 
@@ -3052,6 +3076,12 @@ bool btkUBuf::IsNull() const { return data == nullptr; }
 bool btkUBuf::IsAttached(const btkUBuf& other) const { return data == other.data; }
 void btkUBuf::Attach(btkUBuf const& other) { data = other.data; }
 void btkUBuf::Detach() { data = nullptr; }
+void btkUBuf::Swap(btkUBuf& other) {
+    void* first = data;
+    void* second = other.data;
+    other.data = first;
+    data = second;
+}
 int btkUBuf::GetSize() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8); }
 int& btkUBuf::bufferSize() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 8); }
 int& btkUBuf::numRefs() const { return *reinterpret_cast<int*>(reinterpret_cast<char*>(data) - 0x18); }
