@@ -1,0 +1,17 @@
+EXPORTS
+    ?GetAllowedMsgTypes@LuIntegratedEvp@@EEBAIXZ @77
+    ?GetCalls@LuPrintTraceback@@QEBAHXZ @78
+    ?GetInterface@?$LuInterface@VAppDataRegistry@@@@QEAAPEAVAppDataRegistry@@XZ @84
+    ?IsCommEvHandlerRestricted@LuPeer2Peer@@UEBA_NXZ @102
+    ?IsCommEvHandlerRestricted@LuPeer2PeerSession@@MEBA_NXZ @103
+    ?IsInitialized@LuPeer2PeerSession@@IEBA_NXZ @104
+    ?LocalMessageProcess@LuIntegratedEvp@@UEAA_NUtagMSG@@@Z @106
+    ?MsgProcessingIsActive@LuIntegratedEvp@@EEBA_NXZ @116
+    ?MsgProcessingIsPending@LuIntegratedEvp@@EEBA_NXZ @117
+    ?Query@AppDataRegistry@@UEAA?AW4BtkErrorT@@AEAVAppDataPropertyRecord@@PEAVbtkEvHandler@@@Z @170
+    ?QueryData@AppDataRegistry@@UEAA?AW4BtkErrorT@@AEAVAppDataPropertyRecord@@PEAVbtkEvHandler@@@Z @171
+    ?SetUserCB@LuPrintTraceback@@QEAAXP6AXPEAX@Z0@Z @196
+    ?SetWait@LuPrintTraceback@@QEAAXH@Z @197
+    ?delayProcessing@LuPeer2PeerSession@@UEBA_NPEAVbtkMsgEnvelope@@@Z @202
+    ?getEvProcessor@?$LuInterface@VAppDataRegistry@@@@UEAAPEAVbtkEvProcessor@@XZ @203
+    ?getNtfType@LuIntegratedEvp@@UEAA?AW4NtfTypeT@@XZ @207
