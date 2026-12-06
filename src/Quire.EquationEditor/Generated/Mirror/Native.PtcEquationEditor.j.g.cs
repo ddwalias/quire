@@ -11,9 +11,6 @@ namespace Quire.Native.PtcEquationEditor;
 [global::Quire.Mirror.MirrorOf("j, Ptc.EquationEditor")]
 internal partial class j : global::Quire.EquationEditor.View.IMathViewTransformer
 {
-    [global::Quire.Mirror.MirrorStub]
-    private global::Quire.EquationEditor.View.IVisualMathNode a(global::Quire.EquationEditor.Tree.MathNode A_0, global::System.Collections.Generic.IDictionary<global::Quire.EquationEditor.Tree.MathNode, global::Quire.EquationEditor.View.IVisualMathNode> A_1, global::Quire.Controls.Core.IMathFormat A_2, bool A_3, object A_4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
     [global::Quire.Mirror.MirrorOf("j+a, Ptc.EquationEditor")]
     private partial struct a_
     {

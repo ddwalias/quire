@@ -2,7 +2,9 @@
 using Quire.EquationEditor.Tree;
 using Quire.EquationEditor.View;
 using Quire.EquationEditor;
+using Quire.EquationEditor.Tree.Parsing;
 using Quire.Controls.Core;
+using Quire;
 using Quire.Mirror;
 using System.Collections.Generic;
 
@@ -99,6 +101,10 @@ internal partial class j
         }
         c = symbolMargins;
     }
+
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL park after five measured forms: direct branch assignments, both ternary branch orders, explicit temporary, and as/is outfix checks. Roslyn either removes the binary-node temporary or assigns it after the outfix temporaries, changing the switch merge.")]
+    private IVisualMathNode a(MathNode node, IDictionary<MathNode, IVisualMathNode> modelToViewMap, IMathFormat mathFormat, bool overrideLabelColor, object labelIdFormatDictionary) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     partial struct a_
     {
