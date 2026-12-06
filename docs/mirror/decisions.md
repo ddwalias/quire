@@ -1,5 +1,14 @@
 # Current project decisions
 
+## D42: renamed methods carry MirrorName claims (2026-12-06)
+
+When C# requires a mirrored method to use a different name, MirrorGen emits `[MirrorName]` on that method and MethodAudit
+uses the claim to pair its Release IL with the Mathcad method. A hand-written claim is allowed only for the CS0542 case:
+the Mathcad name equals the declaring type's simple name and the C# name adds underscores. The audit validates the claim
+against a reviewed type binding and a matching original method signature, including static-ness and parameter count. It
+permits a non-CS0542 claim only when the method's portable PDB points into `Generated/`; otherwise the claim must satisfy
+the hand-written CS0542 rule. Fields keep the existing rename-claim behavior.
+
 ## D41: the ICU projects build with MSVC 14.24.28314 (2026-12-03)
 
 The Rich headers of the original DLLs show that only ucore68, udata68 and ui18n68 were linked by the 2019 toolset (14.24.28314, Visual Studio 2019 16.4.0); every other native original, the third-party libraries included, was linked by the same toolset family as the pinned one (D19). The native gate therefore builds the three ICU projects with MSVC 14.24.28314 from the Visual Studio 2019 16.4.0 Build Tools (C:\BuildTools\VS16.4-msvc, or QUIRE_MSVC_LEGACY_INSTANCE) and requires their DLLs to be linked by that linker (build 28314); all other native projects keep the main pin. Microsoft's current 2019 channel only ships the later servicing build (14.24.28326), so the exact build comes from the fixed-version 16.4.0 bootstrapper on Microsoft's Visual Studio 2019 release history page (https://learn.microsoft.com/en-us/visualstudio/releases/2019/history; SHA-256 27777a3b4c1c200f4a9cf819a2f44e32c9cd7e851faef80a0817cfbea69cbaa3, product version 16.4.29519.181). Install: vs_BuildTools.exe --installPath C:\BuildTools\VS16.4-msvc --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --noUpdateInstaller. The ICU projects must name v142, VCToolsVersion 14.24.28314 and TargetFrameworkVersion v4.8 in their project files and build scripts.

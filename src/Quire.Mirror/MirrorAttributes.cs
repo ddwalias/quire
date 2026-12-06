@@ -11,10 +11,10 @@ public sealed class MirrorOfAttribute(string mathcadType) : Attribute
 }
 
 /// <summary>
-/// The Mathcad field a Quire field mirrors, written by MirrorGen on a field it renames for a name clash (the field keeps
-/// its Mathcad name when the name is free). MethodAudit maps the field to that Mathcad field by this attribute.
+/// The Mathcad name a renamed Quire field or method mirrors. MethodAudit uses this claim to pair the member with its
+/// Mathcad counterpart when C# requires a different name.
 /// </summary>
-[AttributeUsage(AttributeTargets.Field, Inherited = false)]
+[AttributeUsage(AttributeTargets.Field | AttributeTargets.Method, Inherited = false)]
 public sealed class MirrorNameAttribute(string mathcadField) : Attribute
 {
     public string MathcadField { get; } = mathcadField;

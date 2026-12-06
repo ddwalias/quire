@@ -44,6 +44,7 @@ sealed record PInvoke(MethodAttributes Attributes, MethodImplAttributes ImplAttr
 sealed class Artifact
 {
     private readonly Dictionary<int, MethodModel[]> methodModels = [];
+    public Dictionary<int, string> MethodNames { get; } = [];
     private ILookup<string, TypeModel>? typesByName;
 
     // PEReader.GetMethodBody rejects mixed-mode native entry points in C++/CLI images.
@@ -68,6 +69,26 @@ sealed class Artifact
     public string ComparisonKey(RawMethod raw, Func<TypeSig, TypeSig>? map = null)
     {
         var type = (typesByName ??= Model.Types.ToLookup(t => t.FullName))[raw.Owner].Single();
+        var models = Models(raw, type);
+        var keys = models.Select(m => Signatures.Method(MethodNames.GetValueOrDefault(raw.Token, Canonical.MethodName(m, map, type)), m.GenericParams.Length,
+            m.Params.Select(p => map == null ? p.Type : map(p.Type)), map == null ? m.Return : map(m.Return), m.Static))
+            .Distinct().ToArray();
+        // C++/CLI overloads may share a key but differ in custom modifiers. Their common
+        // identity stays intact; callers still resolve the tie using RawMethod.Modifiers.
+        return keys.Length == 1 ? keys[0] : throw new BadImageFormatException($"Ambiguous method metadata: {raw.Owner}::{raw.Key}");
+    }
+
+    public MethodModel? MethodFor(RawMethod raw)
+    {
+        var type = (typesByName ??= Model.Types.ToLookup(t => t.FullName))[raw.Owner].Single();
+        var models = Models(raw, type);
+        if (models.Length == 1) return models[0];
+        int ordinal = Methods.Where(m => m.Owner == raw.Owner && m.Key == raw.Key).TakeWhile(m => m.Token != raw.Token).Count();
+        return ordinal < models.Length ? models[ordinal] : null;
+    }
+
+    private MethodModel[] Models(RawMethod raw, TypeModel type)
+    {
         if (!methodModels.TryGetValue(raw.Token, out var models))
         {
             models = [.. type.Methods.Concat(type.Properties.SelectMany(p => new[] { p.Getter, p.Setter }))
@@ -75,12 +96,7 @@ sealed class Artifact
                 .Where(m => Signatures.Method(m.Name, m.GenericParams.Length, m.Params.Select(p => p.Type), m.Return, m.Static) == raw.Key)];
             methodModels[raw.Token] = models;
         }
-        var keys = models.Select(m => Signatures.Method(Canonical.MethodName(m, map, type), m.GenericParams.Length,
-            m.Params.Select(p => map == null ? p.Type : map(p.Type)), map == null ? m.Return : map(m.Return), m.Static))
-            .Distinct().ToArray();
-        // C++/CLI overloads may share a key but differ in custom modifiers. Their common
-        // identity stays intact; callers still resolve the tie using RawMethod.Modifiers.
-        return keys.Length == 1 ? keys[0] : throw new BadImageFormatException($"Ambiguous method metadata: {raw.Owner}::{raw.Key}");
+        return models;
     }
 
     /// <summary>The key of a private method that implements exactly one interface member, named by that member through its
@@ -141,6 +157,12 @@ sealed class Artifact
             };
         }).ToArray();
     }
+
+    /// <summary>True when the method's portable PDB sequence points to a generated source file.</summary>
+    public bool GeneratedSource(int token) => _debug != null
+        && _debug.GetMethodDebugInformation(MetadataTokens.MethodDefinitionHandle(token).ToDebugInformationHandle())
+            .GetSequencePoints().Any(p => !p.IsHidden
+                && _debug.GetString(_debug.GetDocument(p.Document).Name).Replace('\\', '/').Split('/').Contains("Generated"));
 
     /// <summary>`file:line` of the statement holding the instruction at IL <paramref name="offset"/> of a method, from
     /// the last visible sequence point at or before it; null without a PDB or such a point.</summary>

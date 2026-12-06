@@ -359,9 +359,10 @@ TypeSig Map(TypeSig sig) => sig switch
     _ => sig
 };
 string Key(MethodModel m, bool map) => Signatures.Method(m.Name, m.GenericParams.Length, m.Params.Select(p => map ? Map(p.Type) : p.Type), map ? Map(m.Return) : m.Return, m.Static);
-string ComparisonKey(MethodModel m, bool map, TypeModel type, Func<TypeSig, TypeSig>? normalize = null) => Signatures.Method(Canonical.MethodName(m, map ? Map : null, type),
-    m.GenericParams.Length, m.Params.Select(p => normalize?.Invoke(map ? Map(p.Type) : p.Type) ?? (map ? Map(p.Type) : p.Type)),
-    normalize?.Invoke(map ? Map(m.Return) : m.Return) ?? (map ? Map(m.Return) : m.Return), m.Static);
+string ClaimedComparisonKey(Artifact artifact, RawMethod raw, MethodModel m, bool map, TypeModel type, Func<TypeSig, TypeSig>? normalize = null) =>
+    Signatures.Method(artifact.MethodNames.GetValueOrDefault(raw.Token, Canonical.MethodName(m, map ? Map : null, type)),
+        m.GenericParams.Length, m.Params.Select(p => normalize?.Invoke(map ? Map(p.Type) : p.Type) ?? (map ? Map(p.Type) : p.Type)),
+        normalize?.Invoke(map ? Map(m.Return) : m.Return) ?? (map ? Map(m.Return) : m.Return), m.Static);
 // A .NET Framework original (the TlbImp interop assemblies) names BCL types in mscorlib, where the Quire build's
 // reference assemblies name System.Runtime. Only that spelling is unified; a type .NET moved elsewhere still differs.
 TypeSig Corlib(TypeSig sig) => sig switch
@@ -519,6 +520,54 @@ foreach (var r in resolved)
     { errors.Add($"field provenance: {r.Type}::{r.Field} differs from {r.Binding[0]}::{r.MathcadField} in static, access or type: {claim}"); continue; }
     fieldRenames[(r.Assembly, r.Type, r.Field)] = r.MathcadField;
 }
+// Hand-written claims follow CS0542; generated claims are trusted only when their PDB source is under Generated/.
+var methodTargets = new HashSet<(string Assembly, string Type, string Signature)>();
+foreach (var artifact in closure.Values)
+{
+    bool audited = quire.Contains(artifact);
+    var methodClaimsRead = MethodProvenance.Read(artifact.Metadata);
+    foreach (var duplicate in methodClaimsRead.GroupBy(c => c.Token).Where(g => g.Count() > 1))
+        errors.Add($"method provenance: {artifact.Name} method token 0x{duplicate.Key:x8} is claimed twice");
+    foreach (var (ownerType, methodName, mathcadName, token) in methodClaimsRead.GroupBy(c => c.Token).Where(g => g.Count() == 1).Select(g => g.First()))
+    {
+        var type = artifact.Model.Types.SingleOrDefault(t => t.FullName == ownerType);
+        var raw = artifact.Methods.SingleOrDefault(m => m.Token == token);
+        var method = raw == null ? null : artifact.MethodFor(raw);
+        if (type is null || method is null) { errors.Add($"{artifact.Name}: MirrorName on no method {ownerType}::{methodName}"); continue; }
+        string[]? bound = audited
+            ? (typeNames.TryGetValue((artifact.Name, ownerType), out var known) ? known : null)
+            : type.MirrorOf?.Split(',').Select(s => s.Trim()).ToArray();
+        if (bound is null || bound.Length < 2 || !Reviewed(ownerType, bound))
+        { errors.Add($"method provenance: {ownerType} is not a reviewed binding for {methodName}'s rename to {mathcadName}"); continue; }
+        if (!(methodName.Length > mathcadName.Length && methodName.StartsWith(mathcadName, StringComparison.Ordinal)
+            && methodName[mathcadName.Length..].All(c => c == '_')))
+        { errors.Add($"method provenance: {methodName} is not {mathcadName} plus underscores"); continue; }
+        string simpleName = type.Name;
+        if (!string.Equals(simpleName, mathcadName, StringComparison.Ordinal) && !artifact.GeneratedSource(token))
+        { errors.Add($"method provenance: hand-written claim {mathcadName} is not the CS0542 name of {simpleName}"); continue; }
+        if (!originals.TryGetValue(bound[1], out var source))
+        {
+            try { originals[bound[1]] = source = new Artifact(InstallFile(bound[1])); }
+            catch (Exception e) { errors.Add($"method provenance: {bound[1]} unavailable: {e.Message}"); continue; }
+        }
+        var originalType = source.Model.Types.SingleOrDefault(t => t.FullName == bound[0]);
+        string MethodShape(MethodModel m, Func<TypeSig, TypeSig> map) => Signatures.Method("", m.GenericParams.Length,
+            m.Params.Select(p => map(p.Type)), map(m.Return), m.Static);
+        var targetCandidates = originalType?.Methods.Where(m => m.Name == mathcadName && m.Static == method.Static
+            && m.Params.Length == method.Params.Length).ToList() ?? [];
+        var target = targetCandidates.SingleOrDefault(m => MethodShape(method, Map) == MethodShape(m, Corlib));
+        if (target is null) { errors.Add($"method provenance: no method {bound[0]}::{mathcadName} with matching static-ness and parameter count"); continue; }
+        string targetSignature = Signatures.Method(target.Name, target.GenericParams.Length, target.Params.Select(p => Corlib(Map(p.Type))),
+            Corlib(Map(target.Return)), target.Static);
+        var alreadyPairsByName = originalType!.Methods.FirstOrDefault(m => m.Name == methodName
+            && MethodShape(method, Map) == MethodShape(m, Corlib));
+        if (alreadyPairsByName != null && alreadyPairsByName != target)
+        { errors.Add($"method provenance: {methodName} already pairs by name with {bound[0]}::{methodName}"); continue; }
+        if (!methodTargets.Add((bound[1].ToLowerInvariant(), bound[0], targetSignature)))
+        { errors.Add($"method provenance: {bound[0]}::{mathcadName} is claimed twice"); continue; }
+        artifact.MethodNames[token] = mathcadName;
+    }
+}
 // Auto-event fields: a Quire event's compiler-generated backing field carries the event's name, Mathcad's is obfuscated.
 // The Mathcad field is what the original event's add and remove accessors both operate on (read from their IL, no claim),
 // the same field MirrorGen leaves out of the generated source (EventBacking). It maps only for a field-like event of the
@@ -672,7 +721,7 @@ foreach (var artifact in quire)
         if (typeNames.TryGetValue((artifact.Name, type.FullName), out var fields) && originals.TryGetValue(fields[1].Trim(), out original))
         {
             // The method's key is the same for every original candidate: compute it once, not per candidate.
-            var key = ComparisonKey(method, true, type, generatedBindings.ContainsKey(artifact.Name) ? Corlib : null);
+            var key = ClaimedComparisonKey(artifact, raw, method, true, type, generatedBindings.ContainsKey(artifact.Name) ? Corlib : null);
             var sameKey = Owned(original)[fields[0].Trim()].Where(m => OriginalKey(original, m) == key).ToList();
             if (sameKey.Count == 0 && method.Access == Access.Private && method.Implements.Length == 1)
                 sameKey = [.. Owned(original)[fields[0].Trim()].Where(m => ImplementationKey(original, m) == key)];
@@ -819,7 +868,7 @@ string? PairingMiss(Artifact artifact, RawMethod raw, TypeModel? type, MethodMod
         if (!typeNames.TryGetValue((artifact.Name, type.FullName), out var fields)) return $"{type.FullName} is not bound to a Mathcad type";
         if (!originals.TryGetValue(fields[1].Trim(), out var bound)) return null;
         (mathcad, owner) = (bound, fields[0].Trim());
-        mine = ComparisonKey(method, true, type);
+        mine = ClaimedComparisonKey(artifact, raw, method, true, type);
         string name = KeyName(mine);
         sameName = [.. Owned(bound)[owner].Select(m => OriginalKey(bound, m)).Where(k => KeyName(k) == name)];
     }

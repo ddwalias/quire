@@ -55,7 +55,7 @@ Landed (Release IL exact, gate PASS, 3390 checked):
 
 
 - `EquationPresenter.a(ScopeStateChangeEventArgs)` and `b()`: they call `c::c(...)` on the global interface `c`. CS0542
-  forbids a member named `c` in interface `c`, and MirrorName is field-only, so the method cannot be declared. Real blocker.
+  forbids a member named `c` in interface `c`, and MirrorName was field-only at this checkpoint, so the method could not be declared; this was the blocker then.
 - `IdentifierNodeInfo+a` and `MathNodeDescriptorTable+a` (and `LimitSideNodeInfo+a`, `TransformMathNodeToComboBoxValues+a`):
   the closure methods are named `a` inside class `a`. The generated closure class name is `a` (MirrorGen), so CS0542 applies.
   Real blocker unless MirrorGen names the class `a_`.
@@ -124,7 +124,7 @@ Stubs removed from `Generated/` in the same commits: `ComboBoxMathCreator.Create
 
 - Closure methods named `a` inside a closure class `a` (`TransformMathNodeToComboBoxValues+a.a`, `IdentifierNodeInfo+a.a`,
   `MathNodeDescriptorTable+a.a` used by `GetFunctionOperatorDescriptor`):
-  C# rejects the name (CS0542). `MirrorName` is field-only (`src/Quire.Mirror/MirrorAttributes.cs`), so the ldftn
+  C# rejects the name (CS0542). At that checkpoint, `MirrorName` was field-only (`src/Quire.Mirror/MirrorAttributes.cs`), so the ldftn
   name cannot be mapped to `a`. Blocked by tooling, not by the code shape.
 
 - `IdentifierNodeInfo.set_IdLabel`: Mathcad's undo delegate is the closure method `IdentifierNodeInfo/a::a()`, and
@@ -365,7 +365,7 @@ Maintainer regeneration item (unchanged): bare generated field stubs remain in t
      method `a__` against `a`.
   2. `[MirrorName("a")]` on `a_`: the field pairs. The remaining first difference is `ldftn ...a::a__` against Mathcad
      `ldftn ...a::a`, and the gate reports "no Mathcad counterpart: ...a has no member named a__". The gate maps
-     `MirrorName` for fields only, not methods.
+     `MirrorName` was supported for fields only at that time, not methods.
   3. Method named `a` inside nested class `a`: CS0542 (member names cannot be the same as their enclosing type).
 - Consequence: `LimitSideNodeInfo.b` and `c` have no initializer anywhere (no static constructor in the hand-written or
   generated files), so they are null at runtime. `IsSExpressionOf` and `IsValidInitializerString` throw until a

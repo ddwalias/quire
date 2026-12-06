@@ -255,6 +255,7 @@ public sealed class CSharpWriter(Mapper mapper, Planner plan)
     private void WriteMethod(StringBuilder sb, TypeModel t, MethodModel m, Ctx typeCtx, string pad, string memberName)
     {
         var ctx = typeCtx.WithMethod(m);
+        string original = plan.Renames.GetValueOrDefault(m, m.Name);
         string unsafeMod = Unsafe(m) ? "unsafe " : "";
         string typeName = Identifier.Source(t.Name);
         string generics = m.GenericParams.Length == 0 ? "" : "<" + string.Join(", ", m.GenericParams.Select(g => Identifier.Source(g.Name))) + ">";
@@ -323,6 +324,7 @@ public sealed class CSharpWriter(Mapper mapper, Planner plan)
             ? $" => base.{Identifier.Source(m.Name)}{generics}({Args(m.Params)});"
             : IsDispose(m) ? " { }" : $" => {Throw};";
         sb.AppendLine($"{pad}{StubAttr}");
+        if (memberName != original) sb.AppendLine($"{pad}[global::Quire.Mirror.MirrorName(\"{original}\")]");
         sb.AppendLine($"{pad}{accessText}{mods}{unsafeMod}{RefReturn(m.Return, ctx)} {Identifier.Source(memberName)}{generics}({Params(m, ctx, t)}){constraints}{(hasBody ? body : ";")}");
 
         // Non-private methods that also implement interface members under another name (C++/CLI named overrides).

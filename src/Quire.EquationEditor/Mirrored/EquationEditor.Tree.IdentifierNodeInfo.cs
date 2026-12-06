@@ -135,6 +135,7 @@ public partial class IdentifierNodeInfo
             return true;
         }
 
+        [MirrorName("a")]
         [MirrorVerified("Release IL")]
         internal void a__()
         {

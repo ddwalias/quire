@@ -32,6 +32,7 @@ internal partial class g : global::Quire.Native.PtcEquationEditor.c
     [global::Quire.Mirror.MirrorStub]
     private static global::System.Predicate<global::Quire.EquationEditor.Tree.MathNode> a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorName("g")]
     private static bool g_(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private static bool f(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -86,6 +87,7 @@ internal partial class g : global::Quire.Native.PtcEquationEditor.c
     [global::Quire.Mirror.MirrorStub]
     private global::Quire.EquationEditor.View.IVisualIdNodeEditor h(global::Quire.EquationEditor.View.IVisualMathNode A_0, global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_1, global::Quire.EquationEditor.IMathNodeToVisualNodeMap A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorName("g")]
     private global::Quire.EquationEditor.View.IVisualMathNodeEditor g_(global::Quire.EquationEditor.View.IVisualMathNode A_0, global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_1, global::Quire.EquationEditor.IMathNodeToVisualNodeMap A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private global::Quire.EquationEditor.View.IVisualMathNodeEditor f(global::Quire.EquationEditor.View.IVisualMathNode A_0, global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_1, global::Quire.EquationEditor.IMathNodeToVisualNodeMap A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

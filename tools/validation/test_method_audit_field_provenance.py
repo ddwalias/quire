@@ -8,7 +8,7 @@ from method_audit_fixture import Case, build_audit
 
 MIRROR_NAME = '''namespace Quire.Mirror
 {
-    [System.AttributeUsage(System.AttributeTargets.Field)]
+    [System.AttributeUsage(System.AttributeTargets.Field | System.AttributeTargets.Method)]
     public sealed class MirrorNameAttribute : System.Attribute { public MirrorNameAttribute(string name) { } }
 }
 '''

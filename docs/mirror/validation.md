@@ -302,8 +302,16 @@ Keep the candidate fixed during validation. Never force-push `main`.
 the `[MirrorStub]` marker on committed Generated fields that lack it (once, for trees written before the writer marked
 fields), builds the production projects in Release, runs `MirrorGen emit`, and repeats build and emit until an emit
 writes nothing new. The product `src/*/Generated/` trees change only through this script, run by the maintainer.
-Build `tools/Quire.Tools.MirrorGen` in Release first. `MirrorGen names` checks that each `[MirrorName]` in hand-written
-code and in Generated code is the claim emit makes; it reads the same Release builds, so run it after a build.
+Build `tools/Quire.Tools.MirrorGen` in Release first. `MirrorGen names` allows hand-written field claims and CS0542 method
+claims, rejects other hand-written uses, and checks that each generated `[MirrorName]` matches the claim emit makes.
+MethodAudit validates hand-written field claims by their binding, name shape, and field type. Names reads the same Release
+builds as emit, so run it after a build.
+
+`[MirrorName("a")]` may also name a renamed method. Generated claims come from MirrorGen's member-name collision
+resolution. A hand-written method may carry a claim only for the C# CS0542 case: the Mathcad name equals the declaring
+type's simple name, and the C# method name is that name plus one or more underscores. For example, when implementing
+the method `a` on class `a`, write `[Quire.Mirror.MirrorName("a")]` on the hand-written method `a_`; the generated stub
+and its claim either stay together, or both leave the `.g.cs` when the hand-written implementation replaces it.
 
 ## Entry points
 

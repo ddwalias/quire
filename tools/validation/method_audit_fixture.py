@@ -66,23 +66,25 @@ class Case:
         (self.repo / 'docs/mirror/source-layout.json').write_text('{}\n', encoding='utf-8')
         self.projects = []
 
-    def compile(self, name, source, output):
+    def compile(self, name, source, output, source_name='Source.cs'):
         project = self.work / 'build' / name
         project.mkdir(parents=True)
         (project / f'{name}.csproj').write_text(PROJECT.format(name=name), encoding='utf-8')
-        (project / 'Source.cs').write_text(source, encoding='utf-8')
+        source_path = project / source_name
+        source_path.parent.mkdir(parents=True, exist_ok=True)
+        source_path.write_text(source, encoding='utf-8')
         dotnet('build', project / f'{name}.csproj', '-c', 'Release', '-o', output, '-nologo', '-v:q', cwd=project)
 
     def original(self, name, source):
         """A stand-in for the Mathcad assembly `name`, in the install directory."""
         self.compile(name, source, self.install)
 
-    def quire(self, project, source):
+    def quire(self, project, source, source_name='Source.cs'):
         """The Release assembly of a Quire project; its types bind with [Quire.Mirror.MirrorOf("Type, Assembly")]."""
         directory = project_dir(self.repo, project)
         directory.mkdir(parents=True)
         (directory / f'{project}.csproj').touch()
-        self.compile(project, MIRROR_OF + source, self.assemblies)
+        self.compile(project, MIRROR_OF + source, self.assemblies, source_name)
         self.projects.append(project)
 
     def audit(self, rows):

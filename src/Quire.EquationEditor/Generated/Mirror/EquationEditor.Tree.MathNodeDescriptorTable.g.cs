@@ -23,6 +23,7 @@ public partial class MathNodeDescriptorTable : global::System.Collections.Generi
         [global::Quire.Mirror.MirrorStub]
         public int b;
         [global::Quire.Mirror.MirrorStub]
+        [global::Quire.Mirror.MirrorName("a")]
         internal bool a__(global::Quire.EquationEditor.Tree.FunctionOperatorDescriptor A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
