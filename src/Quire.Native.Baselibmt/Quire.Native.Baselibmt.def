@@ -1351,3 +1351,6 @@ EXPORTS
     ?CharCmp@btkWStrFunc@@SAHPEB_W0@Z @3164
     ?NameIsValid@btkMemFSys@@QEAA_NPEBD@Z @4754
     ?Is64BaseCharacter@@YA_ND@Z @4436
+    ?VersionInfo@btkSWLabel@@QEBA?AVbtkSWVersion@@XZ @6004
+    ?SetVersionInfo@btkSWLabel@@QEAAAEAV1@AEBVbtkSWVersion@@@Z @5661
+    ?GrantHandleOwnership@btkFLock@@QEAAX_N@Z @4318

@@ -124,6 +124,7 @@ public:
     explicit operator bool() const;
     bool operator!() const;
     bool DoesOwnHandle() const;
+    void GrantHandleOwnership(bool);
 private:
     static BtkErrorT MapRC(unsigned long);
     void* handle;
@@ -1220,6 +1221,8 @@ public:
     int SpinNum() const;
     VersionStyleT Style() const;
     bool IsDefined() const;
+    btkSWVersion VersionInfo() const;
+    btkSWLabel& SetVersionInfo(btkSWVersion const&);
 private:
     VersionStyleT style;
     int version;
@@ -2896,6 +2899,11 @@ bool btkPathTree::IsDangling() const { return node == nullptr; }
 btkPathTree::btkPathTree(btkPathTree&& other) : node(other.node) { other.node = nullptr; }
 bool btkPathTree::IsRoot() const { return node == nullptr ? false : node == *static_cast<void* const*>(node); }
 bool btkPathTree::IsDescendant() const { return node != nullptr && node != *static_cast<void* const*>(node); }
+void btkFLock::GrantHandleOwnership(bool owns) {
+    if (handle != nullptr) {
+        ownsHandle = owns;
+    }
+}
 bool btkHTTPStream::NeedsRedirection(char const*, btkString&) { return false; }
 bool btkProperties::IsAwareOf(char const*) const { return true; }
 bool btkNetThread::IsExitSignaled() { return true; }
@@ -3222,6 +3230,11 @@ unsigned int btkXArrayImpl::_GetSize() const { return size; }
 void* btkXArrayImpl::_GetDataPtr() const { return data; }
 VersionStyleT btkSWLabel::Style() const { return style; }
 VersionStyleT btkSWVersion::Style() const { return style; }
+btkSWVersion btkSWLabel::VersionInfo() const { return *reinterpret_cast<btkSWVersion const*>(this); }
+btkSWLabel& btkSWLabel::SetVersionInfo(btkSWVersion const& value) {
+    *reinterpret_cast<btkSWVersion*>(this) = value;
+    return *this;
+}
 void const* BlobImplT::Data() const { return data; }
 unsigned __int64 BlobImplT::Size() const { return size; }
 long btkTimeval::sec() const { return seconds; }
