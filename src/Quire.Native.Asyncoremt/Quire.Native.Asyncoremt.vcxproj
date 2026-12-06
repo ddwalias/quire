@@ -59,6 +59,7 @@
     <ClCompile Include="asyncoremt_msgchannel.cpp" />
     <ClCompile Include="asyncoremt_thread.cpp" />
     <ClCompile Include="asyncoremt_thrattrs.cpp" />
+    <ClCompile Include="asyncoremt_thrjob.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Quire.Native.Asyncoremt.def" />

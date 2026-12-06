@@ -58,3 +58,7 @@ EXPORTS
     btkThrAttrs_IsDetached @828
     btkThrAttrs_SetStackAddr @832
     btkThread_BindToProcessor @855
+    ??2?$btkMemoryBase@UbtkSysAllocatorBase@@@@SAPEAX_KPEAX@Z @193
+    ??2btkThrJob@@SAPEAX_KPEAX@Z @197
+    ?LimitConcurrency@btkThrJobSet@@QEAAXH@Z @577
+    btkThrJobSet_LimitConcurrency @842

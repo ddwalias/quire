@@ -51,24 +51,39 @@ virtual members starts its fields after an 8-byte vptr, and the padding counts i
   `EvNotifyT` `GetOpaqueBase`/`GetOpaquePayload`, C wrappers `btkThrAttrs_GetInitialPriority`/`GetStackSize`/`IsDetached`/
   `GetStackAddr`/`SetStackAddr` and `btkThread_BindToProcessor` (14). Dlmmgrmt batch 3: `btkInterface::GetImplLevel` and
   `GetMinCompatLevel` (tagged factory pointer, word at +0x90/+0x92 of `IntfFactoryEntryT`) (2).
+- Batch 4 (asyncoremt): placement `operator new` of `btkThrJob` and `btkMemoryBase<btkSysAllocatorBase>` (out of line,
+  returning the second argument), `btkThrJobSet::LimitConcurrency` (concurrency-fixed byte at +0x3F, 16-bit store at
+  +0x52 for -255..255) and its C wrapper `btkThrJobSet_LimitConcurrency` (4). Gate after batch 4: 63 exact in asyncoremt.
+
   Shape learned: a status result that is 0 or 0x23 by a null test compiles to `xor eax; mov ecx,23h; test; cmove` only
   when written as `if (p) return 0; return 0x23;`. The `if (!p) result = 0x23;` and ternary forms gave `cmovne`.
 
 ## Parked and blocked
 
-- **`ret 0` bodies (3 bytes, C2 00 00), blocker for `dlmmgrmt`'s `btkSvcClntSessionRegistry::ChannelSession`,
-  `btkDlmManager::PathList` and `PropertyList` destructors.** The same 3-byte shape is shared by many void stubs and
-  destructors in all three DLLs (for example `SetTransport`, every `OnXxx` handler in `lutilsmt`, and the `btkEvPump`
-  and `btkConnection` destructors in `asyncoremt`). Three source shapes measured: a virtual destructor with an empty
-  body (`lea rax,[vftable]; mov [rcx],rax; ret`, 11 bytes), the same with a data member, and a `__declspec(dllexport)`
-  class destructor (11 bytes each). The `/EHa` and `/EHsc` models give the same bytes. The three definitions are left
-  out of the `.def` and the sources until a shape reproduces `ret 0`.
+- **`ret 0` bodies (3 bytes, C2 00 00) (ret-0 investigation).** The shape itself is reproducible. Measured with the
+  pinned toolset (MSVC 19.51.36246, `/O2 /EHa /MD /GS-`): a plain `extern "C" void f(void*) {}`, an empty non-virtual
+  member `void m(int) {}`, a `__declspec(dllexport)` callback function, and an empty virtual member `virtual void h(int) {}`
+  all compile to `C2 00 00`. So empty void members and handlers (`SetTransport`, the `OnXxx` handlers, the `virtual`
+  stubs) are not blocked by the shape; they wait for their class's vtable and constructors to be emitted. The three
+  parked destructors are different: the original `ChannelSession`, `PathList` and `PropertyList` destructors are virtual
+  (`UEAA`), and a virtual destructor always stores the vftable pointer (`lea rax,[vftable]; mov [rcx],rax; ret`, 11 bytes).
+  Three measured shapes, all 11 bytes or longer: a root class with an empty virtual destructor, a derived class whose
+  virtual destructor chains to the base, and a `virtual ~X() = default`. The three destructors stay out of the `.def`
+  and the sources. The callback at RVA `0x1c60` in asyncoremt is `retn 0` and is referenced as a vtable-like slot by
+  `btkThrRunnable`'s constructor and destructor, so `btkThrRunnable` waits on that unexported function's placement.
 
 - **`btkThrAttrs::SetDetachState` and `SetStackSize` (parked).** Both store back with a read-modify-write
   (`and dword ptr [rcx+48h]`, `or dword ptr [rcx+48h],eax`, `xor edx,[rcx+48h]`), where the original loads `attributes`
   once into a register and stores once. Three source shapes measured per setter: the masked merge with the bool first
   and with the field first, a ternary for the bool, and the xor merge written with a temporary or inline. All gave the
   same 15-byte and 22-byte bodies (original 23 and 18). Left out of the `.def`.
+- **`btkEvObject` state predicates (parked).** `IsBogus`, `IsEnding`, `IsExpired`, `IsFailed`, `IsFinished`, `IsNew`,
+  `IsRunning`, `IsSignaled`, `IsWaiting` each compare `GetStateInEffect()` with a constant. `GetStateInEffect` (73 bytes)
+  maps the state word at `+0x10`: `(state - 1) > 0x7E` gives -4, `(state & 0x42) == 2` gives -2, otherwise the index of
+  the highest set bit (from a bit smear and a count) minus 3. Three source shapes measured against the 73-byte original:
+  a bit smear with a top-tested `while` count (79 bytes), a shift loop counting `v > 1` (61 bytes), and a bit smear
+  inside a `for` (81 bytes). None matched the original's bottom-tested loop and branch order, so the predicates are
+  parked with these measurements.
 - **`btkThrGroup::Cancel` (blocked).** Its original extent is 20 bytes: `mov eax,1C3h; ret`, two `int3`, then the
   adjustor thunk `movsxd rax,[rcx-4]; sub rcx,rax; jmp` of the second base. D26 counts the thunk as part of the
   extent, and no candidate of Cancel alone reproduces it. Blocker name: virtual members of `btkThrGroup` whose
@@ -98,7 +113,7 @@ blocker that has to be lifted before the body can be written and compared; they 
 | R0: `ret 0` body (3 bytes) | 20 | 3 | 76 | The shape open in the parked note above |
 | BODY: self-contained, source not yet written | 16 | 50 | 200 | Ordinary batches: write, build, gate |
 
-Totals: 186 remaining in `lutilsmt` (21 exact), 165 in `dlmmgrmt` (12 exact), 816 in `asyncoremt` (45 exact).
+Totals: 186 remaining in `lutilsmt` (21 exact), 165 in `dlmmgrmt` (12 exact), 812 in `asyncoremt` (63 exact after batch 4).
 Only the BODY rows are unblocked work today; the rest wait on sibling DLLs, internal targets, vtable emission or the
 `ret 0` shape. The two blocked adjustor-thunk exports and the parked setters are counted under the rules above.
 
