@@ -1277,3 +1277,7 @@ EXPORTS
     ?RemoveCurrent@?$btkIterBase@PEAVbtkMTSession@@@@QEAAXXZ @5312
     ?RemoveCurrent@?$btkIterBase@PEAVbtkNetAsyncRequest@@@@QEAAXXZ @5313
     ?RemoveCurrent@?$btkIterBase@UbtkNMSServiceInfo@@@@QEAAXXZ @5314
+    ??A?$btkXArrayBase@ULogOp@btkImplLogger@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAAEAULogOp@btkImplLogger@@I@Z @2133
+    ??A?$btkXArrayBase@ULogOpT@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAULogOpT@@I@Z @2134
+    ??A?$btkXArrayBase@UbtkNMSServiceInfo@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAAEAUbtkNMSServiceInfo@@I@Z @2135
+    ??A?$btkXArrayBase@UftpEntry@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAAEAUftpEntry@@I@Z @2136

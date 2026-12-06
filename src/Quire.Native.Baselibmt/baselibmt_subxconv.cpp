@@ -554,9 +554,12 @@ struct btkLogArea;
 struct btkLogTie;
 struct thrOnExitFuncReg;
 struct thrStartupInfo;
-struct LogOpT;
-struct btkNMSServiceInfo;
-struct ftpEntry;
+// Element stride 16 in the original's btkXArray<LogOpT> indexing.
+struct LogOpT { char reserved[16]; };
+// Element stride 152 in the original's btkXArray<btkNMSServiceInfo> indexing.
+struct btkNMSServiceInfo { char reserved[152]; };
+// Element stride 48 in the original's btkXArray<ftpEntry> indexing.
+struct ftpEntry { char reserved[48]; };
 namespace httpOtherHeaders { struct OtherHeader; }
 class btkEventProcessor {
 public:
@@ -623,6 +626,8 @@ private:
 };
 
 class btkImplLogger { public: struct LogOp; private: btkImplLogger& operator=(btkImplLogger const&); };
+// Element stride 24 in the original's btkXArray<LogOp> indexing; the other members are not modeled here.
+struct btkImplLogger::LogOp { char reserved[24]; };
 
 template std::vector<btkImplLogger*>::pointer std::vector<btkImplLogger*>::_Unchecked_end() noexcept;
 template std::vector<btkImplLogger*>::pointer std::vector<btkImplLogger*>::_Unchecked_begin() noexcept;
@@ -2253,6 +2258,14 @@ template<>
 void*& btkXArrayBase<void*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
 template<>
 btkString& btkXArrayBase<btkString, btkClassXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkImplLogger::LogOp& btkXArrayBase<btkImplLogger::LogOp, btkClassXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+LogOpT& btkXArrayBase<LogOpT, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkNMSServiceInfo& btkXArrayBase<btkNMSServiceInfo, btkClassXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+ftpEntry& btkXArrayBase<ftpEntry, btkClassXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
 
 // The iterator impl interface: the vtable order of the iterator family (SetAtFirst, Finished, MoveToNext,
 // Current, CurrentKey, RemoveCurrent). CurrentKey is used by the map iterators only.
