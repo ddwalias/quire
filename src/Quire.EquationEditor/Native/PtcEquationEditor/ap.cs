@@ -84,10 +84,23 @@ internal partial class ap
         }
     }
 
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (initlocals / branch offset)")]
-    private void ah(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    private void ah(ao A_0)
+    {
+        if (A_0.b.Current.DescriptorName == "EMPTY_FUNCTION_NAME")
+        {
+            a(A_0.b.Current.Parent, A_0.c, A_0.h, ref A_0.d, ref A_0.f);
+            if (!A_0.d.Equals(NavigatorState.Empty))
+            {
+                A_0.d = A_0.d.ChangeCaretSide(Direction.Left);
+                A_0.d = A_0.d.ChangeNodeSide(Direction.Indeterminate);
+            }
 
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (initlocals / branch offset)")]
+            A_0.f = true;
+        }
+    }
+
     private void ag(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState b(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -154,7 +167,162 @@ internal partial class ap
     }
     private void ab(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void aa(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private void z(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void z(ao A_0)
+    {
+        MathNode mathNode = A_0.b.Current;
+        MathNode parent = mathNode.Parent;
+        int operatorPartIndex = -1;
+        if (A_0.b.OperatorPartIndex.HasValue)
+        {
+            operatorPartIndex = A_0.b.OperatorPartIndex.Value;
+        }
+
+        if (mathNode.IsPairNary)
+        {
+            if (A_0.b.CaretSide == A_0.c)
+            {
+                return;
+            }
+
+            A_0.f = true;
+        }
+
+        if (!mathNode.IsPairNary)
+        {
+            if (!parent.IsPairNary || !mathNode.IsInherentChildOfParent)
+            {
+                return;
+            }
+
+            if (A_0.b.CaretSide != A_0.c)
+            {
+                if (mathNode.ChildCount == 1 && mathNode[0].IsPlaceholder)
+                {
+                    A_0.f = true;
+                }
+
+                return;
+            }
+
+            operatorPartIndex = parent.ElementIndexOfChild(mathNode.IndexInParent);
+            mathNode = parent;
+        }
+
+        if (!mathNode.IsPairNary)
+        {
+            return;
+        }
+
+        MathNode replacement = null;
+        if (mathNode.AreAllChildrenEmpty() && A_0.b.CaretSide != Direction.Indeterminate && A_0.b.Current.IsPairNary)
+        {
+            A_0.f = true;
+            replacement = c().e().c();
+            MathNode.Utilities.ReplaceNode(mathNode, replacement);
+            A_0.d = bq.c(Direction.Left, replacement).f();
+            return;
+        }
+
+        if (operatorPartIndex < 0)
+        {
+            return;
+        }
+
+        if (operatorPartIndex == 0)
+        {
+            if (!mathNode.AreAllNonPrimalChildrenEmpty())
+            {
+                return;
+            }
+
+            A_0.f = true;
+            if (mathNode.AreAllChildrenEmpty() && A_0.b.Current.IsInherentChildOfParent && A_0.b.CaretSide != A_0.c)
+            {
+                replacement = c().e().c();
+                MathNode.Utilities.ReplaceNode(mathNode, replacement);
+            }
+            else
+            {
+                for (int childIndex = 0; childIndex < mathNode.ChildCount; childIndex++)
+                {
+                    if (mathNode.IsPrimalChild(childIndex))
+                    {
+                        if (replacement == null)
+                        {
+                            replacement = mathNode[childIndex];
+                        }
+                        else
+                        {
+                            replacement.MergeNode(mathNode[childIndex]);
+                        }
+                    }
+                }
+
+                MathNode.Utilities.ReplaceNode(mathNode, replacement);
+                NavigatorState navigatorState = MathNode.Utilities.MergeWithPreviousProgram(replacement, A_0.c);
+                if (!navigatorState.Equals(NavigatorState.Empty))
+                {
+                    A_0.d = navigatorState;
+                    return;
+                }
+
+                if (!c().c().a(ref replacement, A_0.h, null, false))
+                {
+                    return;
+                }
+            }
+
+            A_0.d = bq.c(Direction.Left, replacement).f();
+            return;
+        }
+
+        A_0.f = true;
+        int partPosition = mathNode.NavigablePartPositions[operatorPartIndex];
+        bool isLastPart = mathNode.HasLastElement && partPosition == mathNode.ChildCount - 1;
+        if (!isLastPart && !mathNode[partPosition].IsPlaceholder)
+        {
+            return;
+        }
+
+        Direction direction = DirectionOps.Opposite(A_0.c);
+        MathNode target;
+        if (A_0.b.Current.IsInherentChildOfParent && A_0.b.CaretSide != A_0.c)
+        {
+            mathNode.RemoveChildren(partPosition, isLastPart ? 1 : 2);
+            int adjacentIndex = partPosition;
+            if (A_0.c == Direction.Left)
+            {
+                adjacentIndex--;
+            }
+
+            if (adjacentIndex >= mathNode.ChildCount)
+            {
+                adjacentIndex = mathNode.ChildCount - 1;
+                direction = Direction.Right;
+            }
+
+            target = mathNode[adjacentIndex];
+            A_0.d = bq.c(direction, target).f();
+            return;
+        }
+
+        int anotherIndex = partPosition + (!isLastPart ? 1 : 0);
+        MathNode anotherNode = mathNode[anotherIndex];
+        int previousIndex = partPosition - 1;
+        MathNode previous = mathNode[previousIndex];
+        int previousChildCount = previous.ChildCount;
+        previous.MergeNode(anotherNode);
+        mathNode.RemoveChildren(partPosition, isLastPart ? 1 : 2);
+        replacement = previous;
+        if (A_0.c == Direction.Left)
+        {
+            previousChildCount--;
+        }
+
+        target = replacement[previousChildCount];
+        A_0.d = bq.c(direction, target).f();
+    }
     private void y(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [MirrorVerified("Release IL")]
     private void x(ao A_0)
