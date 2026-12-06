@@ -101,6 +101,7 @@ class btkMemMapping {
 public:
     static BtkErrorT InvalidateRegion(void*, unsigned __int64);
     explicit operator bool() const;
+    bool operator!() const;
     operator void*() const;
 private:
     void* handle;
@@ -121,6 +122,7 @@ public:
         void* value;
     };
     explicit operator bool() const;
+    bool operator!() const;
     bool DoesOwnHandle() const;
 private:
     static BtkErrorT MapRC(unsigned long);
@@ -140,6 +142,7 @@ public:
         void* value;
     };
     explicit operator bool() const;
+    bool operator!() const;
     operator void*() const;
 private:
     void* handle;
@@ -149,6 +152,7 @@ class btkMutex {
 public:
     void* operator new(std::size_t);
     explicit operator bool() const;
+    bool operator!() const;
     operator void*() const;
 private:
     static BtkErrorT MapRC(unsigned long);
@@ -160,6 +164,7 @@ class btkSemaphore {
 public:
     void* operator new(std::size_t);
     explicit operator bool() const;
+    bool operator!() const;
     operator void*() const;
     BtkErrorT QueryValue(unsigned int*);
 private:
@@ -171,6 +176,7 @@ private:
 class btkShMem {
 public:
     explicit operator bool() const;
+    bool operator!() const;
     operator void*() const;
 private:
     void* handle;
@@ -187,6 +193,7 @@ class btkSpinLock {
 public:
     void* operator new(std::size_t);
     explicit operator bool() const;
+    bool operator!() const;
     bool DoesOwnHandle() const;
     operator _RTL_CRITICAL_SECTION*() const;
     void GrantHandleOwnership(bool);
@@ -200,6 +207,7 @@ class btkThrEvent {
 public:
     void* operator new(std::size_t);
     explicit operator bool() const;
+    bool operator!() const;
     operator void*() const;
 private:
     static BtkErrorT MapRC(unsigned long);
@@ -2104,6 +2112,7 @@ btkMemMapping::btkMemMapping(const btkMemMapping&) {}
 bool btkMemMapping::operator==(btkMemMapping const&) const { return false; }
 
 btkFLock::operator bool() const { return handle != nullptr; }
+bool btkFLock::operator!() const { return handle == nullptr; }
 BtkErrorT btkFLock::MapRC(unsigned long) { return static_cast<BtkErrorT>(1); }
 BtkErrorT btkMutex::MapRC(unsigned long) { return static_cast<BtkErrorT>(1); }
 BtkErrorT btkMutex::MapRC() { return static_cast<BtkErrorT>(1); }
@@ -2112,14 +2121,21 @@ BtkErrorT btkSemaphore::MapRC() { return static_cast<BtkErrorT>(1); }
 BtkErrorT btkThrEvent::MapRC(unsigned long) { return static_cast<BtkErrorT>(1); }
 BtkErrorT btkThrEvent::MapRC() { return static_cast<BtkErrorT>(1); }
 btkFile::operator bool() const { return handle != nullptr; }
+bool btkFile::operator!() const { return handle == nullptr; }
 btkMemMapping::operator bool() const { return handle != nullptr; }
+bool btkMemMapping::operator!() const { return handle == nullptr; }
 btkMutex::operator bool() const { return handle != nullptr; }
+bool btkMutex::operator!() const { return handle == nullptr; }
 btkSemaphore::operator bool() const { return handle != nullptr; }
+bool btkSemaphore::operator!() const { return handle == nullptr; }
 btkShMem::operator bool() const { return handle != nullptr; }
+bool btkShMem::operator!() const { return handle == nullptr; }
 btkSpinLock::operator bool() const { return handle != nullptr; }
+bool btkSpinLock::operator!() const { return handle == nullptr; }
 bool btkFLock::DoesOwnHandle() const { return ownsHandle; }
 bool btkSpinLock::DoesOwnHandle() const { return ownsHandle; }
 btkThrEvent::operator bool() const { return handle != nullptr; }
+bool btkThrEvent::operator!() const { return handle == nullptr; }
 
 btkFile::operator void*() const { return handle; }
 btkMemMapping::operator void*() const { return handle; }

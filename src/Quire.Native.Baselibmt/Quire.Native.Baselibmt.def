@@ -1155,3 +1155,11 @@ EXPORTS
     ??A?$btkXArrayBase@PEAVthrMutex@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVthrMutex@@I@Z @2131
     ??A?$btkXArrayBase@PEAXVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAXI@Z @2132
     ??A?$btkXArrayBase@VbtkString@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAAEAVbtkString@@I@Z @2137
+    ??7btkFLock@@QEBA_NXZ @1996
+    ??7btkFile@@QEBA_NXZ @1997
+    ??7btkMemMapping@@QEBA_NXZ @1999
+    ??7btkMutex@@QEBA_NXZ @2000
+    ??7btkSemaphore@@QEBA_NXZ @2001
+    ??7btkShMem@@QEBA_NXZ @2002
+    ??7btkSpinLock@@QEBA_NXZ @2003
+    ??7btkThrEvent@@QEBA_NXZ @2005
