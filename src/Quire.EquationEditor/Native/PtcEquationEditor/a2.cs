@@ -286,6 +286,31 @@ internal partial class a2
         state.i = new NavigatorState(replacement);
     }
 
+    private void j(b_ state)
+    {
+        if (!state.b__.IsUnary
+            || !state.b__.IsFullContainer
+            || state.b__.DescriptorName == "GROUPING"
+            || !state.g.IsInfix)
+        {
+            return;
+        }
+
+        state.j = true;
+        MathNode replacement = state.c().a(state.g.DescriptorName, global::System.Array.Empty<MathNode>());
+        MathNode.Utilities.ReplaceNode(state.b__, replacement);
+        int childIndex = 1;
+        if (state.b__.Fixity == Fixity.Suffix)
+        {
+            childIndex = 0;
+        }
+
+        replacement[childIndex] = state.b__[0];
+        a__.b().a(replacement);
+        a__.d().a(replacement.EquationRootNode, state.f);
+        state.i = new NavigatorState(replacement);
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
