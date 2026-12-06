@@ -54,16 +54,6 @@ public partial class Function
     [global::Quire.Mirror.MirrorStub]
     public object Invoke10(object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9, object arg10) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public object Hidden6(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public object Hidden7(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public object Hidden8(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public object Hidden9(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public object Hidden10(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9, object arg10) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public unsafe void* MarshalArg(global::Quire.Efi.User.Value* loc, int n, object arg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public unsafe object MarshalRet(global::Quire.Efi.User.Value* loc) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

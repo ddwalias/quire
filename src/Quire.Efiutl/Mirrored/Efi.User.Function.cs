@@ -31,4 +31,34 @@ public partial class Function
         m_cwd = cwd;
         return Invoke5(arg1, arg2, arg3, arg4, arg5);
     }
+
+    public object Hidden6(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    {
+        m_cwd = cwd;
+        return Invoke6(arg1, arg2, arg3, arg4, arg5, arg6);
+    }
+
+    public object Hidden7(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    {
+        m_cwd = cwd;
+        return Invoke7(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    }
+
+    public object Hidden8(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8)
+    {
+        m_cwd = cwd;
+        return Invoke8(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+    }
+
+    public object Hidden9(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9)
+    {
+        m_cwd = cwd;
+        return Invoke9(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+    }
+
+    public object Hidden10(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9, object arg10)
+    {
+        m_cwd = cwd;
+        return Invoke10(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+    }
 }
