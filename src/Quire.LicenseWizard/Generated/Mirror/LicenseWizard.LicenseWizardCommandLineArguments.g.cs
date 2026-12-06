@@ -11,18 +11,4 @@ namespace Quire.LicenseWizard;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.LicenseWizardCommandLineArguments, LicenseWizard")]
 public partial class LicenseWizardCommandLineArguments
 {
-    [global::Quire.Mirror.MirrorStub]
-    public string Culture;
-    [global::Quire.Mirror.MirrorStub]
-    public string HostId;
-    [global::Quire.Mirror.MirrorStub]
-    public string DefaultLicenseType;
-    [global::Quire.Mirror.MirrorStub]
-    public string ProductCode;
-    [global::Quire.Mirror.MirrorStub]
-    public bool IncludeNoLicenseOption;
-    [global::Quire.Mirror.MirrorStub]
-    public bool IncludeTrialLicenseOption;
-    [global::Quire.Mirror.MirrorStub]
-    public LicenseWizardCommandLineArguments() { }
 }
