@@ -194,7 +194,15 @@ public partial class WorksheetItemManager
         itemWorksheetLocation.Offset(0.0, item.VerticalAlignmentOffset);
         return new Rect(itemWorksheetLocation, GetRenderSize(item));
     }
-    public override global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> SortItemsByLocation(global::System.Collections.Generic.IEnumerable<global::Quire.Controls.Core.IWhiteboardItem> items, bool descending) => base.SortItemsByLocation(items, descending);
+    public override IEnumerable<IWhiteboardItem> SortItemsByLocation(IEnumerable<IWhiteboardItem> items, bool descending)
+    {
+        IEnumerable<IWhiteboardItem> enumerable = items.OrderBy((IWhiteboardItem item) => GetItemWorksheetLocation(item).Y).ThenBy((IWhiteboardItem item) => GetItemWorksheetLocation(item).X);
+        if (descending)
+        {
+            enumerable = enumerable.Reverse();
+        }
+        return enumerable;
+    }
     public long GetItemAddMoveRemoveTimestamp(IWhiteboardItem item)
     {
         return GetAddMoveRemoveTimestamp(FrameworkElementFacade.GetFrameworkElement(item));
