@@ -85,3 +85,15 @@ Gate note: `release_il.py --type WorksheetItemManager` reports `GetDescendantBou
 - Not measured: `WorksheetMouseDownHandler.HandlePreviewMouseDown` (nested class, the `<>9__0` cache). Its Mathcad body exists only as IL in the cache, with no C# source to transcribe, so no shapes were recorded. Its existing reason is unchanged.
 - The `CanDeleteVerticalSpace` park (four shapes) is unchanged.
 
+
+## Closing the two gaps (eighth dispatch)
+
+- `SetupDefaultPageLayout`: parked, not exact. Three shapes measured (stub restored, reason updated):
+  - Natural form with the `Each` callback inline: `b__532_0` first difference at #70; `b__532_1` at #23; `DisplayClass532_1.b__5` field accesses differ at #10. Roslyn caches the callback in `<>9__6`; Mathcad creates it per invocation.
+  - Unhook callback as a local delegate: `b__5` calls differ at #2, field accesses at #6, first difference at #15.
+  - `foreach` in place of `Each`: `b__5` calls differ at #41, field accesses at #17, first difference at #43.
+- `WorksheetMouseDownHandler.HandlePreviewMouseDown` (nested class): parked, not exact. Its Mathcad body was read from the IL cache (`reference.py --il`) and written in three shapes (stub restored, reason updated):
+  - Natural `if (obj is IWorksheetPage)` with `if (mouseDoubleClicked)`: first difference at #43 (`brfalse 153` against Mathcad `brfalse 165`, which skips the whole chain).
+  - Pattern variable in the type test: first difference at #38 (`stloc.s 5` where Mathcad does `brfalse 100`).
+  - Flipped `mouseDoubleClicked` test: calls differ at #41 (`MoveNext` against Mathcad `get_Current`), field accesses differ at #17 (Mathcad keeps the captured `Where` delegate in `<>9__0` on `DisplayClass4_0`), first difference at #43.
+- Nothing from this dispatch landed. Both members remain stubs with three measured shapes in their reasons.

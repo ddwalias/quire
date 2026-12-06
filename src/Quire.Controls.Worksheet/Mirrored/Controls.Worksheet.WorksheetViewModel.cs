@@ -4117,7 +4117,7 @@ private void ChangePageLayoutAndGridAreaIfNeeded(global::Quire.Controls.Core.IWh
         ItemManager.ExecuteOnUnload(item, () => InsertionPoint = insertionPoint);
     }
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Outer method matches; the gate checks the closures separately and they differ. Measured with the body written: b__532_0 (GridCellSizeChanged) first difference at #70; b__532_1 (HeaderFooterGridCellSizeChanged) first difference at #23 (Roslyn caches the Each callback in <>9__6 with a null-check and store; Mathcad creates it per invocation); DisplayClass532_1.b__5 field accesses differ at #10. Only the natural shape has been measured in this lane; no further shapes tried.")]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Three measured shapes. Natural form with the Each callback inline: b__532_0 (GridCellSizeChanged) first difference at #70; b__532_1 (HeaderFooterGridCellSizeChanged) first difference at #23; DisplayClass532_1.b__5 field accesses differ at #10. Roslyn caches the Each callback in <>9__6; Mathcad creates it per invocation. Local delegate for the unhook callback: DisplayClass532_1.b__5 calls differ at #2, field accesses at #6, first difference at #15. foreach in place of Each: b__5 calls differ at #41, field accesses at #17, first difference at #43.")]
 private void SetupDefaultPageLayout() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void SetupCommandBindings()
@@ -6213,7 +6213,7 @@ private partial class WorksheetMouseDownHandler
         }
 
         [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorBlocked("Roslyn does not cache the captured Where delegate on this display class; Mathcad requires its <>9__0 cache field")]
+        [global::Quire.Mirror.MirrorBlocked("Three measured shapes. Natural if (obj is IWorksheetPage) with if (mouseDoubleClicked): first difference at #43 (brfalse 153 against Mathcad brfalse 165, which skips the whole chain). Pattern variable in the type test: first difference at #38 (stloc.s 5 where Mathcad does brfalse 100). Flipped mouseDoubleClicked test: calls differ at #41 (MoveNext against Mathcad get_Current), field accesses differ at #17 (Roslyn does not cache the captured Where delegate; Mathcad uses the <>9__0 field on DisplayClass4_0), first difference at #43.")]
         public void HandlePreviewMouseDown(object originalSource, Point position, bool mouseDoubleClicked, bool rightButton, out bool handled) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
         public void HandleBlockedPreviewMouseButton(object originalSource)
