@@ -26,14 +26,26 @@ namespace Quire.Controls.Text;
 public partial class RichTextBase
 {
     // Compile-order layout follows Mathcad member ordinals; anchor offsets are recorded in the lane checkpoint.
+    public double[] CustomScriptsSizesForXamlSerialization
+    {
+        get
+        {
+            return TextRange.EnumerateInlinesInRange<CustomScriptRunBase>()?.Select((CustomScriptRunBase run) => run.FontSizeForReport).ToArray();
+        }
+        set
+        {
+            TextRange.EnumerateInlinesInRange<CustomScriptRunBase>()?.EachWithIndex((int idx, CustomScriptRunBase scriptRun) =>
+            {
+                scriptRun.FontSize = value[idx];
+            });
+        }
+    }
+
     [global::Quire.Mirror.MirrorOf("Ptc.Controls.Text.RichTextBase+PropertyNames, Ptc.Controls.Text")]
     public static partial class PropertyNames
     {
         public const string CurrentTextFormat = "CurrentTextFormat";
     }
-
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: getter lambda cache is <>9__2_0 in Mathcad but <>9__3_0 in Quire (one method slot ahead of the property); moving the nested PropertyNames class does not change it; one body attempt")]
-    public double[] CustomScriptsSizesForXamlSerialization { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
 
     public bool IsInPrinting => (bool)GetValue(IsInPrintingProperty);
 
@@ -1615,8 +1627,51 @@ public partial class RichTextBase
 
     private readonly global::System.Collections.Generic.Queue<double> _splitData = new global::System.Collections.Generic.Queue<double>(2);
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the outer method is exact but its Each lambda calls TextFormat.get_TextDecorations with callvirt where Mathcad uses call on the non-virtual getter (compiler shape); idiomatic and ?. forms both emit callvirt")]
-    protected void UpdateCurrentRuns(global::System.Windows.Documents.TextRange range, bool isNewRun = false, bool textRemoved = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    protected void UpdateCurrentRuns(global::System.Windows.Documents.TextRange range, bool isNewRun = false, bool textRemoved = false)
+    {
+        range.EnumerateRunsInRange().Each((global::System.Windows.Documents.Run run) =>
+        {
+            string text = global::Quire.TextElementAttachedProperties.GetStyleKey(run);
+            if (text == null)
+            {
+                text = (string)run.Tag ?? _currentTextFormat?.StyleKey ?? _textFormatInitialization?.StyleKey;
+                global::Quire.TextElementAttachedProperties.SetStyleKey(run, text);
+            }
+            else if (_isEndOfLine)
+            {
+                _isEndOfLine = false;
+                text = _currentTextFormat?.StyleKey;
+                global::Quire.TextElementAttachedProperties.SetStyleKey(run, text);
+                run.Tag = text;
+            }
+            double num = 0.0;
+            if (isNewRun)
+            {
+                global::Quire.Core.TextFormat currentTextFormat = _currentTextFormat;
+                if (currentTextFormat?.TextDecorations?.Count > 0 && !textRemoved)
+                {
+                    if (_currentTextFormat?.TextIndent > 0.0 && run.Parent is global::System.Windows.Documents.Paragraph)
+                    {
+                        num = _currentTextFormat.TextIndent;
+                    }
+                    run.TextDecorations = currentTextFormat.TextDecorations;
+                }
+            }
+            if (run.Parent is global::System.Windows.Documents.Span { Background: not null } span)
+            {
+                run.Background = span.Background;
+            }
+            bool indentParagraph = (isNewRun && _currentTextFormat?.TextIndent > 0.0) || !num.Equals(0.0);
+            if (indentParagraph && run.Parent is global::System.Windows.Documents.Paragraph paragraph)
+            {
+                paragraph.TextIndent = !num.Equals(0.0) ? num : _currentTextFormat.TextIndent;
+            }
+            if (run.Tag == null)
+            {
+                run.Tag = text;
+            }
+        });
+    }
 
     protected void UpdateCurrentProofingLanguage(DocumentTextRange range)
     {

@@ -85,3 +85,8 @@ Open after this batch:
 ## Batch 7 (dispatch ctx_2c66af53fdea)
 
 - `RichTextBase` `.ctor`: exact (406 entries, no instruction differences). Three shapes were measured on the way: (1) the `executed` delegate declared at constructor top level gave 406 entries with `<>9__93_8` numbered for `executed` and `b__93_6`/`b__93_7` for the visibility and timer delegates, the wrong order (6/7/8 against Mathcad's 8/6/7); (2) the same statements with the `executed` local and its 14 bindings inside a nested block (the lane rule: a lambda in a block with its own locals is numbered after the top-level lambdas), exact; (3) the field initializers `_splitData = new Queue<double>(2)`, `OnGotFocusEvent`/`RequestRemove` as `delegate { }` event initializers, and `_redoTextFormatStyleKey = "Normal"` are needed in declaration order (Mathcad's constructor starts with them); without them the count is 377 against 406.
+
+## Batch 8 (dispatch ctx_2c66af53fdea continuation)
+
+- `RichTextBase.UpdateCurrentRuns`: exact (31 entries). The `TextFormat.TextDecorations` read inside the lambda is `currentTextFormat?.TextDecorations?.Count`, which emits `call` (the earlier park was `callvirt`); the goto branches are one positive `indentParagraph` test.
+- `RichTextBase.CustomScriptsSizesForXamlSerialization` getter and setter: exact (25 and 27 entries). Shape A (the nested `PropertyNames` class declared before the property) gave the getter cache `<>9__3_0` and the setter display class `4_0` against Mathcad's `<>9__2_0` and `3_0`; shape B (the nested `PropertyNames` class moved after the property) matches both.
