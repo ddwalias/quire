@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <!-- LicenseWizard.exe is the stock .NET apphost that hosts LicenseWizard.dll (owner ruling, as MathcadPrime.exe). -->
+    <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <!-- LicenseWizard's generated WCF clients: PTC ships dotnet/wcf System.ServiceModel.* (decisions.md D6-style dependency). -->
