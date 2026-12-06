@@ -807,12 +807,15 @@ public:
     void* fd();
     bool is_opened() const;
     bool is_timeout();
+    btkTimeval get_timeout();
+    void set_timeout(btkTimeval);
 private:
     virtual void NativeLayout() = 0;
     char reserved[8];
     void* descriptor;
     bool opened;
-    char reserved1[11];
+    char reserved1[3];
+    btkTimeval timeoutValue;
     bool timeout;
 };
 
@@ -1797,7 +1800,15 @@ private:
     bool useHourLogs;
 };
 
-class httpEntityHeader { public: virtual void Clear(); private: int value; };
+class httpEntityHeader {
+public:
+    virtual void Clear();
+    bool GetContentLength(__int64&) const;
+    void SetContentLength(__int64);
+private:
+    int value;
+    __int64 contentLength;
+};;
 class httpGeneralHeader { public: virtual void Clear(); private: int value; };
 class httpRequestHeader { public: virtual void Clear(); private: int value; };
 class httpResponseHeader { public: virtual void Clear(); private: int value; };
@@ -3022,6 +3033,19 @@ void* btkFileBuf::fd() const { return descriptor; }
 void* btkIPipeSBuf::fd() { return descriptor; }
 bool btkIPipeSBuf::is_opened() const { return opened; }
 bool btkIPipeSBuf::is_timeout() { return timeout; }
+btkTimeval btkIPipeSBuf::get_timeout() { return timeoutValue; }
+void btkIPipeSBuf::set_timeout(btkTimeval value) { timeoutValue = value; }
+bool httpEntityHeader::GetContentLength(__int64& length) const {
+    if ((value & 0x10) != 0) {
+        length = contentLength;
+        return true;
+    }
+    return false;
+}
+void httpEntityHeader::SetContentLength(__int64 length) {
+    value |= 0x10;
+    contentLength = length;
+}
 bool btkOPipeSBuf::is_opened() const { return opened; }
 int btkMemoryControlOStreamBuf::getLength() { return length; }
 bool btkSocketStreamBuf::is_itimeout() { return timeout; }

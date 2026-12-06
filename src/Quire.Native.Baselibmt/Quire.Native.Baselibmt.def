@@ -1354,3 +1354,7 @@ EXPORTS
     ?VersionInfo@btkSWLabel@@QEBA?AVbtkSWVersion@@XZ @6004
     ?SetVersionInfo@btkSWLabel@@QEAAAEAV1@AEBVbtkSWVersion@@@Z @5661
     ?GrantHandleOwnership@btkFLock@@QEAAX_N@Z @4318
+    ?GetContentLength@httpEntityHeader@@QEBA_NAEA_J@Z @3874
+    ?SetContentLength@httpEntityHeader@@QEAAX_J@Z @5479
+    ?get_timeout@btkIPipeSBuf@@QEAA?AVbtkTimeval@@XZ @6543
+    ?set_timeout@btkIPipeSBuf@@QEAAXVbtkTimeval@@@Z @6746
