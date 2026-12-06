@@ -25,8 +25,6 @@ internal partial class a2
     [global::Quire.Mirror.MirrorStub]
     private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::Quire.EquationEditor.Tree.MathNode A_0, global::System.Nullable<global::Quire.EquationEditor.Tree.Navigation.NavigatorState> A_1, global::Quire.EquationEditor.Tree.MathNode A_2, global::Quire.EquationEditor.Tree.MathNodeDescriptor A_3, bool A_4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.EquationEditor.Tree.MathNode A_1, global::Quire.Native.PtcEquationEditor.a1 A_2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     private void a(global::Quire.Native.PtcEquationEditor.a2.b_ A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

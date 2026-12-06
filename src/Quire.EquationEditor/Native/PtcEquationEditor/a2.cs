@@ -21,6 +21,31 @@ internal partial class a2
         return a(node, (NavigatorState?)null, insertedNode, descriptor, isOvertype);
     }
 
+    public NavigatorState a(
+        MathNode node,
+        NavigatorState? navigatorState,
+        MathNode descriptorNode,
+        MathNodeDescriptor descriptor,
+        bool isOvertype)
+    {
+        b_ state = new(a__, node, navigatorState, descriptorNode, isOvertype ? a1.b : a1.a)
+        {
+            h = descriptorNode is null ? null : descriptorNode.NodeInfo,
+            g = descriptor
+        };
+
+        foreach (a_ handler in b__)
+        {
+            handler(state);
+            if (state.j)
+            {
+                break;
+            }
+        }
+
+        return state.i;
+    }
+
     [SkipLocalsInit]
     private static void p(b_ state)
     {
