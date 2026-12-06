@@ -1300,3 +1300,23 @@ EXPORTS
     ?CurrentKey@?$btkMapIterBase@VbtkString@@PEAVbtkRegistryUnixNode@@@@QEBAAEAVbtkString@@XZ @3481
     ?CurrentKey@?$btkMapIterBase@VbtkString@@V1@@@QEBAAEAVbtkString@@XZ @3482
     ?CurrentKey@?$btkMapIterBase@VbtkString@@W4LogLevelT@@@@QEBAAEAVbtkString@@XZ @3483
+    ??0?$btkPair@HPEAVbtkDatagramSocket@@@@QEAA@AEBHAEBQEAVbtkDatagramSocket@@@Z @433
+    ??0?$btkPair@PEAVbtkImplLogger@@PEAUbtkLogTie@@@@QEAA@AEBQEAVbtkImplLogger@@AEBQEAUbtkLogTie@@@Z @434
+    ??0?$btkPair@PEAXPEAX@@QEAA@AEBQEAX0@Z @435
+    ??0?$btkPair@PEBDPEAUbtkLogArea@@@@QEAA@AEBQEBDAEBQEAUbtkLogArea@@@Z @436
+    ??0?$btkPair@PEBDPEAVMapPropField@btkPropertyMap@@@@QEAA@AEBQEBDAEBQEAVMapPropField@btkPropertyMap@@@Z @437
+    ??0?$btkPair@PEBDPEAVbtkImplLogger@@@@QEAA@AEBQEBDAEBQEAVbtkImplLogger@@@Z @438
+    ??0?$btkPair@PEBDPEAVbtkLogStream@@@@QEAA@AEBQEBDAEBQEAVbtkLogStream@@@Z @439
+    ??0?$btkPair@PEBDUintStruct@@@@QEAA@AEBQEBDAEBUintStruct@@@Z @440
+    ??0?$btkPair@PEBDW4BtkTypeT@@@@QEAA@AEBQEBDAEBW4BtkTypeT@@@Z @441
+    ?IsOk@ftpReply@@QEAA_NXZ @4545
+    ?IsIntermediateOk@ftpReply@@QEAA_NXZ @4527
+    ?AllowRedirect@btkHTTPStreamBase@@QEAA_N_N@Z @3049
+    ?AllowRetry@btkHTTPStreamBase@@QEAA_N_N@Z @3050
+    ?SetConnectionFailed@btkHTTPStreamBase@@IEAAXXZ @5477
+    ?SetNoDiskSpace@btkHTTPStreamBase@@IEAAXXZ @5581
+    ??0btkUniId@@QEAA@XZ @1065
+    ??0btkUniId@@QEAA@AEBUUniIdT@@@Z @1062
+    ??4btkUniId@@QEAAAEAV0@AEBV0@@Z @1891
+    ??4btkUniId@@QEAAAEAV0@$$QEAV0@@Z @1889
+    ??4btkUniId@@QEAAAEAV0@AEBUUniIdT@@@Z @1890

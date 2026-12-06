@@ -598,7 +598,8 @@ private:
 class btkMapIterImpl;
 class btkDatagramSocket;
 class btkRegistryUnixNode;
-struct intStruct;
+// A four-byte value in the original (one 32-bit move per copy).
+struct intStruct { char reserved[4]; };
 enum LogLevelT {};
 class btkQueueIterImpl;
 class btkQueueImpl {
@@ -610,7 +611,13 @@ private:
     char reserved[28];
     unsigned int size;
 };
-template<class Key, class Value> class btkPair {};
+template<class Key, class Value>
+class btkPair {
+public:
+    btkPair(Key const& keyValue, Value const& valueValue) : key(keyValue), value(valueValue) {}
+    Key key;
+    Value value;
+};
 
 template<class Key, class Value, class ArrayImpl, class IterImpl>
 class btkMapBase {
@@ -1080,6 +1087,8 @@ public:
 class ftpReply {
 public:
     bool IsPreliminaryOk();
+    bool IsOk();
+    bool IsIntermediateOk();
     ftpReplyCode_t GetCode() const;
     btkClassXArray<btkString> const& GetText() const;
 private:
@@ -1506,10 +1515,15 @@ private:
 };
 
 enum UniIdTypeT {};
-struct UniIdT {};
+struct UniIdT { char reserved[16]; };
 
 class btkUniId {
 public:
+    btkUniId();
+    btkUniId(UniIdT const&);
+    btkUniId& operator=(btkUniId const&);
+    btkUniId& operator=(btkUniId&&);
+    btkUniId& operator=(UniIdT const&);
     UniIdTypeT GetType() const;
     operator UniIdT const&() const;
     operator UniIdT const*() const;
@@ -1670,15 +1684,22 @@ public:
     bool IsChunked();
     httpRequest& GetRequest();
     btkICLStream* GetResponseStream();
+    bool AllowRedirect(bool);
+    bool AllowRetry(bool);
 protected:
     virtual bool DoUseURI(char const*, char const*, int, char const*);
     virtual bool OnAuthenticate(char const*, char const*, btkString&, btkString&, bool);
+    void SetConnectionFailed();
+    void SetNoDiskSpace();
 private:
     char reserved[0x250];
     int responseState;
     int status;
     char reserved1[0x29];
     bool chunked;
+    char reserved2[0x2bc - 0x282];
+    bool allowRetry;
+    bool allowRedirect;
 };
 
 class btkPathTree {
@@ -2370,6 +2391,16 @@ template class btkIterBase<btkString>;
 template class btkIterBase<httpCookie>;
 template class btkIterBase<LogLevelT>;
 
+template class btkPair<int, btkDatagramSocket*>;
+template class btkPair<btkImplLogger*, btkLogTie*>;
+template class btkPair<void*, void*>;
+template class btkPair<char const*, btkLogArea*>;
+template class btkPair<char const*, btkPropertyMap::MapPropField*>;
+template class btkPair<char const*, btkImplLogger*>;
+template class btkPair<char const*, btkLogStream*>;
+template class btkPair<char const*, intStruct>;
+template class btkPair<char const*, BtkTypeT>;
+
 // Types without an operator[] definition here are instantiated without it on purpose (C4661 is expected).
 #pragma warning(push)
 #pragma warning(disable : 4661)
@@ -2756,6 +2787,11 @@ UniIdTypeT btkUniId::GetType() const {
 
 btkUniId::operator UniIdT const&() const { return id; }
 btkUniId::operator UniIdT const*() const { return &id; }
+btkUniId::btkUniId() : id() {}
+btkUniId::btkUniId(UniIdT const& value) : id(value) {}
+btkUniId& btkUniId::operator=(btkUniId const& other) { id = other.id; return *this; }
+btkUniId& btkUniId::operator=(btkUniId&& other) { id = other.id; return *this; }
+btkUniId& btkUniId::operator=(UniIdT const& value) { id = value; return *this; }
 
 template<class T>
 btkDDtorPtr<T>::operator T*() const { return value; }
@@ -2802,6 +2838,10 @@ bool btkHTTPStreamBase::DoUseURI(char const*, char const*, int, char const*) { r
 bool btkHTTPStreamBase::OnAuthenticate(char const*, char const*, btkString&, btkString&, bool) { return false; }
 int btkHTTPStreamBase::GetStatus() { return status; }
 bool btkHTTPStreamBase::IsChunked() { return chunked; }
+bool btkHTTPStreamBase::AllowRedirect(bool allow) { bool previous = allowRedirect; allowRedirect = allow; return previous; }
+bool btkHTTPStreamBase::AllowRetry(bool allow) { bool previous = allowRetry; allowRetry = allow; return previous; }
+void btkHTTPStreamBase::SetConnectionFailed() { status = -2; }
+void btkHTTPStreamBase::SetNoDiskSpace() { status = -7; }
 httpRequest& btkHTTPStreamBase::GetRequest() { return *reinterpret_cast<httpRequest*>(reinterpret_cast<char*>(this) + 0x48); }
 btkICLStream* btkHTTPStreamBase::GetResponseStream() { return responseState == 2 ? reinterpret_cast<btkICLStream*>(this) : nullptr; }
 unsigned __int64 xbrowserstreambuf::GetBufSize() {
@@ -3020,6 +3060,8 @@ unsigned __int64 btkPropertyMap::Count() const { return count; }
 unsigned int btkFSList::GetSize() const { return size; }
 bool btkFSList::IsEmpty() const { return size == 0; }
 ftpReplyCode_t ftpReply::GetCode() const { return code; }
+bool ftpReply::IsOk() { return static_cast<unsigned int>(code) - 200u < 100u; }
+bool ftpReply::IsIntermediateOk() { return static_cast<unsigned int>(code) - 300u < 100u; }
 bool ftpReply::IsPreliminaryOk() {
     int relativeCode = static_cast<int>(code) - 100;
     return static_cast<unsigned int>(relativeCode) < 100;
