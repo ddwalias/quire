@@ -413,6 +413,120 @@ internal partial class a2
         }
     }
 
+    private void c(b_ state)
+    {
+        if (state.b__.ChildCount == 0 && (state.g.ChildCount > 0 || state.g.IsLeafOperator))
+        {
+            state.j = true;
+        }
+        else
+        {
+            return;
+        }
+
+        MathNode containerRoot = state.b__.ContainerRoot;
+        MathNode originalRoot = containerRoot.Clone();
+        MathNode parent = containerRoot.Parent;
+        int indexInParent = containerRoot.IndexInParent;
+        global::System.Collections.Generic.LinkedList<MathNodeAnalysisHandle> handles = state.d().a(
+            state.b__.ContainerRoot,
+            (global::System.Collections.Generic.IEnumerable<MathNode>)a(state.b__, state.b__.Descriptor, state.g));
+        global::System.Collections.Generic.LinkedListNode<MathNodeAnalysisHandle> nodeHandle = state.d().c(handles, state.b__);
+        MathNode replacement;
+        if (state.d_ != null)
+        {
+            replacement = state.d_;
+        }
+        else
+        {
+            replacement = state.c().a(state.g.DescriptorName, global::System.Array.Empty<MathNode>());
+        }
+
+        if (replacement.Descriptor.InfoType != null && replacement.Descriptor.InfoType.IsInstanceOfType(state.h))
+        {
+            replacement.NodeInfo = state.h;
+        }
+
+        if (!replacement.HasVisualRepresentation)
+        {
+            nodeHandle.Value = new MathNodeAnalysisHandle(replacement, Fixity.None, Associativity.None);
+        }
+        else
+        {
+            nodeHandle.Value = new MathNodeAnalysisHandle(replacement);
+        }
+
+        MathNode analyzedRoot = a__.d().a(handles, null, state.f);
+        parent[indexInParent] = analyzedRoot;
+        if (analyzedRoot == null || !a__.c().a(ref parent, state.f, null, false))
+        {
+            return;
+        }
+
+        analyzedRoot = parent[indexInParent];
+        if (analyzedRoot.IsEquivalentTo(originalRoot))
+        {
+            return;
+        }
+
+        MathNode firstChild;
+        switch (nodeHandle.Value.Node.Fixity)
+        {
+            case Fixity.Prefix:
+                state.i = bq.c(Direction.Left, nodeHandle.Value.Node[0]).f();
+                break;
+            case Fixity.Infix:
+                if (nodeHandle.Value.Node.RestrictFromNavigation)
+                {
+                    if (nodeHandle.Value.Node[1].RestrictFromNavigation)
+                    {
+                        state.i = bq.c(Direction.Left, nodeHandle.Value.Node[0]).f();
+                    }
+                    else if (nodeHandle.Value.Node[1].Fixity == Fixity.Outfix)
+                    {
+                        state.i = bq.c(Direction.Left, nodeHandle.Value.Node[1][0]).f();
+                    }
+                    else
+                    {
+                        state.i = bq.c(Direction.Left, nodeHandle.Value.Node[1]).f();
+                    }
+                }
+                else if (new bq(nodeHandle.Value.Node).a(Direction.Left).IsPlaceholder
+                    && nodeHandle.Value.Node.Descriptor.InitialChildPosition == 0)
+                {
+                    state.i = new bq(nodeHandle.Value.Node).b(Direction.Left);
+                }
+                else
+                {
+                    state.i = new bq(nodeHandle.Value.Node).b(Direction.Right);
+                }
+
+                break;
+            case Fixity.Suffix:
+                state.i = new bq(nodeHandle.Value.Node).b(Direction.Left);
+                break;
+            case Fixity.Outfix:
+            case Fixity.Special:
+            {
+                firstChild = nodeHandle.Value.Node[0];
+                foreach (MathNode item in nodeHandle.Value.Node.WalkSubTree())
+                {
+                    if (item.IsPlaceholder)
+                    {
+                        firstChild = item;
+                        break;
+                    }
+                }
+
+                state.i = bq.c(Direction.Left, firstChild).f();
+                break;
+            }
+            case Fixity.None:
+                state.i = bq.c(Direction.Right, nodeHandle.Value.Node).f();
+                break;
+        }
+    }
+
     private void m(b_ state)
     {
         if (!state.b() || state.d_.IgnoreOperandsOnOvertype)
