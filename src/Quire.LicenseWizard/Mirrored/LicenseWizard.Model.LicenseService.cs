@@ -175,12 +175,12 @@ public partial class LicenseService
         BackgroundWorker backgroundWorker = sender as BackgroundWorker;
         CollectedData collectedData = arguments.Argument as CollectedData;
         LicenseServiceHelper licenseServiceHelper = new LicenseServiceHelper(Resources);
-        int num = 0;
+        int progress = 0;
         if (CancelCheck(backgroundWorker, arguments))
         {
             return;
         }
-        backgroundWorker.ReportProgress(num, Resources["action.authenticate"]);
+        backgroundWorker.ReportProgress(progress, Resources["action.authenticate"]);
         string products = string.Join(", ", collectedData.InstalledProducts.Select((ProductInfo product) => product.FullName).ToArray());
         try
         {
@@ -193,29 +193,29 @@ public partial class LicenseService
                 licenseServiceHelper.InitializeParametersForSpecalEditions(collectedData.Username, collectedData.Password, collectedData.IsTrialRequest ? "00000000EXPRESS12TRIAL" : collectedData.ProductCode.Code, collectedData.HostId, products);
             }
             licenseServiceHelper.Authenticate();
-            num += 25;
+            progress += 25;
             if (CancelCheck(backgroundWorker, arguments))
             {
                 return;
             }
-            backgroundWorker.ReportProgress(num, Resources["action.request.license"]);
+            backgroundWorker.ReportProgress(progress, Resources["action.request.license"]);
             string text;
-            int num2 = licenseServiceHelper.RequestLicense();
-            int num3 = 5;
+            int expectedSeconds = licenseServiceHelper.RequestLicense();
+            int attemptsLeft = 5;
             text = null;
-            while (text == null && num3 > 0)
+            while (text == null && attemptsLeft > 0)
             {
-                for (int num4 = 0; num4 < num2 * 2; num4++)
+                for (int tick = 0; tick < expectedSeconds * 2; tick++)
                 {
                     if (CancelCheck(backgroundWorker, arguments))
                     {
                         return;
                     }
-                    backgroundWorker.ReportProgress(num, Resources["action.retrieve.license"]);
+                    backgroundWorker.ReportProgress(progress, Resources["action.retrieve.license"]);
                     Thread.Sleep(500);
-                    if (num < 85)
+                    if (progress < 85)
                     {
-                        num += 2;
+                        progress += 2;
                     }
                 }
                 text = licenseServiceHelper.GetLicenseFile();
@@ -223,36 +223,36 @@ public partial class LicenseService
                 {
                     return;
                 }
-                backgroundWorker.ReportProgress(num, Resources["action.retrieve.license"]);
-                num3--;
+                backgroundWorker.ReportProgress(progress, Resources["action.retrieve.license"]);
+                attemptsLeft--;
             }
             if (text == null)
             {
                 throw new LicenseServiceException((string)Resources["error.service.no.response"]);
             }
-            num = 85;
+            progress = 85;
             if (CancelCheck(backgroundWorker, arguments))
             {
                 return;
             }
-            backgroundWorker.ReportProgress(num, Resources["action.report.request"]);
+            backgroundWorker.ReportProgress(progress, Resources["action.report.request"]);
             licenseServiceHelper.LogRequest();
-            num = 95;
+            progress = 95;
             if (CancelCheck(backgroundWorker, arguments))
             {
                 return;
             }
 
-            backgroundWorker.ReportProgress(num, Resources["action.close.request"]);
+            backgroundWorker.ReportProgress(progress, Resources["action.close.request"]);
             licenseServiceHelper.CloseRequest();
-            num = 100;
+            progress = 100;
             if (CancelCheck(backgroundWorker, arguments))
             {
                 return;
             }
 
             arguments.Result = text;
-            backgroundWorker.ReportProgress(num, Resources["action.done"]);
+            backgroundWorker.ReportProgress(progress, Resources["action.done"]);
         }
         catch (Exception)
         {
