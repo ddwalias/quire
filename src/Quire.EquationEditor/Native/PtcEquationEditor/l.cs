@@ -852,8 +852,8 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
             {
                 MatrixNodeInfo matrixNodeInfo = mathNode2.NodeInfo as MatrixNodeInfo;
                 int matrixCellIndex = current.GetMatrixCellIndex(mathNode2);
-                int num = matrixCellIndex / matrixNodeInfo.ViewportSize.Columns + matrixNodeInfo.ViewportOffset.Row;
-                int num2 = matrixCellIndex % matrixNodeInfo.ViewportSize.Columns + matrixNodeInfo.ViewportOffset.Column;
+                int row = matrixCellIndex / matrixNodeInfo.ViewportSize.Columns + matrixNodeInfo.ViewportOffset.Row;
+                int column = matrixCellIndex % matrixNodeInfo.ViewportSize.Columns + matrixNodeInfo.ViewportOffset.Column;
                 path = current.PathFromAncestor(mathNode2[matrixCellIndex]);
                 mathNode2 = mathNode2[matrixCellIndex];
                 if (!(mathNode3.NodeInfo is MatrixNodeInfo matrixNodeInfo2))
@@ -862,30 +862,30 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
                     break;
                 }
 
-                int num3 = num - matrixNodeInfo2.ViewportOffset.Row;
-                if (num3 >= matrixNodeInfo2.ViewportSize.Rows - 1)
+                int clampedRow = row - matrixNodeInfo2.ViewportOffset.Row;
+                if (clampedRow >= matrixNodeInfo2.ViewportSize.Rows - 1)
                 {
-                    num3 = matrixNodeInfo2.ViewportSize.Rows - 1;
+                    clampedRow = matrixNodeInfo2.ViewportSize.Rows - 1;
                 }
 
-                if (num3 < 0)
+                if (clampedRow < 0)
                 {
-                    num3 = 0;
+                    clampedRow = 0;
                 }
 
-                int num4 = num2 - matrixNodeInfo2.ViewportOffset.Column;
-                if (num4 >= matrixNodeInfo2.ViewportSize.Columns - 1)
+                int clampedColumn = column - matrixNodeInfo2.ViewportOffset.Column;
+                if (clampedColumn >= matrixNodeInfo2.ViewportSize.Columns - 1)
                 {
-                    num4 = matrixNodeInfo2.ViewportSize.Columns - 1;
+                    clampedColumn = matrixNodeInfo2.ViewportSize.Columns - 1;
                 }
 
-                if (num4 < 0)
+                if (clampedColumn < 0)
                 {
-                    num4 = 0;
+                    clampedColumn = 0;
                 }
 
-                mathNode3 = mathNode3[num3 * matrixNodeInfo2.ViewportSize.Columns + num4];
-                if (num3 + matrixNodeInfo2.ViewportOffset.Row != num || num4 + matrixNodeInfo2.ViewportOffset.Column != num2)
+                mathNode3 = mathNode3[clampedRow * matrixNodeInfo2.ViewportSize.Columns + clampedColumn];
+                if (clampedRow + matrixNodeInfo2.ViewportOffset.Row != row || clampedColumn + matrixNodeInfo2.ViewportOffset.Column != column)
                 {
                     flag = false;
                     break;
