@@ -11,14 +11,4 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.LicenseService, LicenseWizard")]
 public partial interface LicenseService
 {
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task CustomerLicensingReportAsync(global::Quire.LicenseWizard.Ptc.License.CustomerLicensingReport request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task TransactionCompleteAsync(global::Quire.LicenseWizard.Ptc.License.TransactionComplete request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.AuthenticationResponse> AuthenticationAsync(global::Quire.LicenseWizard.Ptc.License.Authentication request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.LicenseFileRequestResponse> LicenseFileRequestAsync(global::Quire.LicenseWizard.Ptc.License.LicenseFileRequest request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.LicenseRequestResponse> LicenseRequestAsync(global::Quire.LicenseWizard.Ptc.License.LicenseRequest request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

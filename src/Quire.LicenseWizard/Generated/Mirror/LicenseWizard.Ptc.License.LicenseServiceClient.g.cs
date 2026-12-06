@@ -11,52 +11,6 @@ namespace Quire.LicenseWizard.Ptc.License;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.LicenseServiceClient, LicenseWizard")]
 public partial class LicenseServiceClient : global::System.ServiceModel.ClientBase<global::Quire.LicenseWizard.Ptc.License.LicenseService>, global::Quire.LicenseWizard.Ptc.License.LicenseService
 {
-    [global::Quire.Mirror.MirrorStub]
-    private const string EndpointName = "LicenseServicePort";
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.ServiceModel.EndpointAddress GetEndpointAddressFromConfig() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static void ConfigureEndpoint(global::System.ServiceModel.Description.ServiceEndpoint serviceEndpoint, global::System.ServiceModel.Description.ClientCredentials clientCredentials) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public LicenseServiceClient() { }
-    [global::Quire.Mirror.MirrorStub]
-    public LicenseServiceClient(global::Quire.LicenseWizard.Ptc.License.LicenseServiceClient.EndpointConfiguration endpointConfiguration) { }
-    [global::Quire.Mirror.MirrorStub]
-    public LicenseServiceClient(global::Quire.LicenseWizard.Ptc.License.LicenseServiceClient.EndpointConfiguration endpointConfiguration, string remoteAddress) { }
-    [global::Quire.Mirror.MirrorStub]
-    public LicenseServiceClient(global::Quire.LicenseWizard.Ptc.License.LicenseServiceClient.EndpointConfiguration endpointConfiguration, global::System.ServiceModel.EndpointAddress remoteAddress) { }
-    [global::Quire.Mirror.MirrorStub]
-    public LicenseServiceClient(global::System.ServiceModel.Channels.Binding binding, global::System.ServiceModel.EndpointAddress remoteAddress) { }
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task global::Quire.LicenseWizard.Ptc.License.LicenseService.CustomerLicensingReportAsync(global::Quire.LicenseWizard.Ptc.License.CustomerLicensingReport request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Threading.Tasks.Task CustomerLicensingReportAsync(global::Quire.LicenseWizard.Ptc.License.customerLicensingReportRequestMsgV2 CustomerLicensingReportRequestMsg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task global::Quire.LicenseWizard.Ptc.License.LicenseService.TransactionCompleteAsync(global::Quire.LicenseWizard.Ptc.License.TransactionComplete request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Threading.Tasks.Task TransactionCompleteAsync(global::Quire.LicenseWizard.Ptc.License.transactionCompleteRequestMsgV2 TransactionCompleteRequestMsg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.AuthenticationResponse> global::Quire.LicenseWizard.Ptc.License.LicenseService.AuthenticationAsync(global::Quire.LicenseWizard.Ptc.License.Authentication request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.AuthenticationResponse> AuthenticationAsync(global::Quire.LicenseWizard.Ptc.License.authenticationRequestMsgV2 AuthenticationRequestMsg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.LicenseFileRequestResponse> global::Quire.LicenseWizard.Ptc.License.LicenseService.LicenseFileRequestAsync(global::Quire.LicenseWizard.Ptc.License.LicenseFileRequest request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.LicenseFileRequestResponse> LicenseFileRequestAsync(global::Quire.LicenseWizard.Ptc.License.licenseFileRequestMsgV2 LicenseFileRequestMsg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.LicenseRequestResponse> global::Quire.LicenseWizard.Ptc.License.LicenseService.LicenseRequestAsync(global::Quire.LicenseWizard.Ptc.License.LicenseRequest request) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public global::System.Threading.Tasks.Task<global::Quire.LicenseWizard.Ptc.License.LicenseRequestResponse> LicenseRequestAsync(global::Quire.LicenseWizard.Ptc.License.licenseRequestMsgV2 LicenseRequestMsg) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public virtual global::System.Threading.Tasks.Task OpenAsync() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.ServiceModel.Channels.Binding GetBindingForEndpoint(global::Quire.LicenseWizard.Ptc.License.LicenseServiceClient.EndpointConfiguration endpointConfiguration) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.ServiceModel.EndpointAddress GetEndpointAddress(global::Quire.LicenseWizard.Ptc.License.LicenseServiceClient.EndpointConfiguration endpointConfiguration) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.ServiceModel.Channels.Binding GetDefaultBinding() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.ServiceModel.EndpointAddress GetDefaultEndpointAddress() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     [global::Quire.Mirror.MirrorOf("LicenseWizard.Ptc.License.LicenseServiceClient+EndpointConfiguration, LicenseWizard")]
     public enum EndpointConfiguration
