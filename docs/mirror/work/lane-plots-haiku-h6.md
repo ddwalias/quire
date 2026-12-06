@@ -58,9 +58,13 @@ Both parked bodies were reverted to their committed stubs; only the exact `trace
 
 Still open in this lane. None of these is exact yet:
 
-- `Efi.ContourUtil.MakeBLoop`: two shapes measured (entries 25 and 41 differ); a third is still to measure.
 - `Efi.PlotTools.EliminateCollinearPoints` (3-argument): parked, three shapes measured in batch 5.
 - `Efi.Plot2D.eval_range_plot`: not started. About 380 IL lines.
 - `Efi.Plot2D.try_calc_mt_values`: not started. Has a lambda closure `<try_calc_mt_values>b__18_0`.
 - `Efi.Plot2D.MultiRangeEnumerator`: existing park (MoveNext matches; iterator ordinal shifted by 3 by the generated nested types `RangeEnumerator`, `arg_desc`, `args` that compile before the hand-written members). Needs a generator or project compile-order fix, or a maintainer decision. Not resolvable by hand-written members alone.
 - `Efi.RangeTrace.MultiRangeEnumerator`: existing park (index local hoisted because Roslyn hoists locals whose scope contains a yield). Shapes not re-measured in this lane.
+
+## Batch 7: ContourUtil.MakeBLoop (exact)
+
+- Exact: `Efi.ContourUtil.MakeBLoop`, 600 entries. Shape 3 is a flat sequence of guards, each returning after its add. Each four-term test is grouped as `(A && B) && (C && D)`; a flat `A && B && C && D` leaves the false exits in other places (entry 25 and entry 63 in the earlier shapes). Earlier shapes: (1) direct `!(...) || ...` guard, entry 25; (2) `bool notOnEdges` wrapper, entry 41; (3a) flat early return with flat `&&`, entry 25; (3b) grouped first guard, entry 63; (3c) grouped corners, EQUAL.
+- Release IL: PASS, 338 checked.

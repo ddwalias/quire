@@ -177,9 +177,111 @@ public partial class ContourUtil
         return sum;
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the && pairs inside the else-if chain as bool values (clt, ldc.i4.0, brfalse) before branching; the direct-branch C# form has no such values (IL length 545 vs 603). Verified against Mathcad IL.")]
-    public void MakeBLoop(LRect3 rect, List<shpPoint3D> strip) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    public void MakeBLoop(LRect3 rect, List<shpPoint3D> strip)
+    {
+        double num = 1E-07;
+        double num2 = 1E-15;
+        shpPoint3D first = strip[0];
+        shpPoint3D last = strip[strip.Count - 1];
+        double z = last.Z();
+        // Each four-term test is grouped in pairs; a flat chain of && leaves the false exits in other places.
+        bool onEdges = (Math.Abs(first.X() - rect.xmin) < num && Math.Abs(first.Y() - rect.ymin) < num) && (Math.Abs(last.X() - rect.xmin) < num && Math.Abs(last.Y() - rect.ymax) < num);
+        if (onEdges)
+        {
+            return;
+        }
+        bool bottomLeftCorner = (Math.Abs(first.Y() - rect.ymin) < num2 && Math.Abs(first.X() - rect.xmax) < num2) && (Math.Abs(last.Y() - rect.ymax) < num2 && Math.Abs(last.X() - rect.xmin) < num2);
+        if (bottomLeftCorner)
+        {
+            shpPoint3D bottomLeft = new shpPoint3D(rect.xmin, rect.ymin, z);
+            strip.Add(bottomLeft);
+            return;
+        }
+        bool topRightCorner = (Math.Abs(last.Y() - rect.ymin) < num2 && Math.Abs(last.X() - rect.xmax) < num2) && (Math.Abs(first.Y() - rect.ymax) < num2 && Math.Abs(first.X() - rect.xmin) < num2);
+        if (topRightCorner)
+        {
+            shpPoint3D topRight = new shpPoint3D(rect.xmax, rect.ymax, z);
+            strip.Add(topRight);
+            return;
+        }
+        bool topLeftCorner = (Math.Abs(first.Y() - rect.ymin) < num2 && Math.Abs(first.X() - rect.xmin) < num2) && (Math.Abs(last.Y() - rect.ymax) < num2 && Math.Abs(last.X() - rect.xmax) < num2);
+        if (topLeftCorner)
+        {
+            shpPoint3D topLeft = new shpPoint3D(rect.xmin, rect.ymax, z);
+            strip.Add(topLeft);
+            return;
+        }
+        bool bottomRightCorner = (Math.Abs(last.Y() - rect.ymin) < num2 && Math.Abs(last.X() - rect.xmin) < num2) && (Math.Abs(first.Y() - rect.ymax) < num2 && Math.Abs(first.X() - rect.xmax) < num2);
+        if (bottomRightCorner)
+        {
+            shpPoint3D bottomRight = new shpPoint3D(rect.xmax, rect.ymin, z);
+            strip.Add(bottomRight);
+            return;
+        }
+        bool bottomRightEdge = (Math.Abs(first.Y() - rect.ymin) < num && Math.Abs(last.X() - rect.xmax) < num) || (Math.Abs(last.Y() - rect.ymin) < num && Math.Abs(first.X() - rect.xmax) < num);
+        if (bottomRightEdge)
+        {
+            shpPoint3D edgeBottomRight = new shpPoint3D(rect.xmax, rect.ymin, z);
+            strip.Add(edgeBottomRight);
+            return;
+        }
+        bool topRightEdge = (Math.Abs(first.X() - rect.xmax) < num && Math.Abs(last.Y() - rect.ymax) < num) || (Math.Abs(last.X() - rect.xmax) < num && Math.Abs(first.Y() - rect.ymax) < num);
+        if (topRightEdge)
+        {
+            shpPoint3D edgeTopRight = new shpPoint3D(rect.xmax, rect.ymax, z);
+            strip.Add(edgeTopRight);
+            return;
+        }
+        bool topLeftEdge = (Math.Abs(first.X() - rect.xmin) < num && Math.Abs(last.Y() - rect.ymax) < num) || (Math.Abs(last.X() - rect.xmin) < num && Math.Abs(first.Y() - rect.ymax) < num);
+        if (topLeftEdge)
+        {
+            shpPoint3D edgeTopLeft = new shpPoint3D(rect.xmin, rect.ymax, z);
+            strip.Add(edgeTopLeft);
+            return;
+        }
+        bool bottomLeftEdge = (Math.Abs(first.X() - rect.xmin) < num && Math.Abs(last.Y() - rect.ymin) < num) || (Math.Abs(last.X() - rect.xmin) < num && Math.Abs(first.Y() - rect.ymin) < num);
+        if (bottomLeftEdge)
+        {
+            shpPoint3D edgeBottomLeft = new shpPoint3D(rect.xmin, rect.ymin, z);
+            strip.Add(edgeBottomLeft);
+            return;
+        }
+        bool spansYMinToYMax = Math.Abs(first.Y() - rect.ymin) < num && Math.Abs(last.Y() - rect.ymax) < num;
+        if (spansYMinToYMax)
+        {
+            shpPoint3D leftTop = new shpPoint3D(rect.xmin, rect.ymax, z);
+            strip.Add(leftTop);
+            shpPoint3D leftBottom = new shpPoint3D(rect.xmin, rect.ymin, z);
+            strip.Add(leftBottom);
+            return;
+        }
+        bool spansYMaxToYMin = Math.Abs(last.Y() - rect.ymin) < num && Math.Abs(first.Y() - rect.ymax) < num;
+        if (spansYMaxToYMin)
+        {
+            shpPoint3D rightBottom = new shpPoint3D(rect.xmax, rect.ymin, z);
+            strip.Add(rightBottom);
+            shpPoint3D rightTop = new shpPoint3D(rect.xmax, rect.ymax, z);
+            strip.Add(rightTop);
+            return;
+        }
+        bool spansXMinToXMax = Math.Abs(first.X() - rect.xmin) < num && Math.Abs(last.X() - rect.xmax) < num;
+        if (spansXMinToXMax)
+        {
+            shpPoint3D topRightPoint = new shpPoint3D(rect.xmax, rect.ymax, z);
+            strip.Add(topRightPoint);
+            shpPoint3D topLeftPoint = new shpPoint3D(rect.xmin, rect.ymax, z);
+            strip.Add(topLeftPoint);
+            return;
+        }
+        bool spansXMaxToXMin = Math.Abs(last.X() - rect.xmin) < num && Math.Abs(first.X() - rect.xmax) < num;
+        if (spansXMaxToXMin)
+        {
+            shpPoint3D bottomLeftPoint = new shpPoint3D(rect.xmin, rect.ymin, z);
+            strip.Add(bottomLeftPoint);
+            shpPoint3D bottomRightPoint = new shpPoint3D(rect.xmax, rect.ymin, z);
+            strip.Add(bottomRightPoint);
+        }
+    }
 
     public NumVal BGpoint(List<List<shpPoint3D>> allcontours, List<int> bCntrIdx, LRect3 rect)
     {
