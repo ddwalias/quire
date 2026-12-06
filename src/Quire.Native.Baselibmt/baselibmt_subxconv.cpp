@@ -2254,6 +2254,70 @@ void*& btkXArrayBase<void*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int
 template<>
 btkString& btkXArrayBase<btkString, btkClassXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
 
+// The iterator impl interface: the vtable order of the iterator family (SetAtFirst, Finished, MoveToNext,
+// Current, CurrentKey, RemoveCurrent). CurrentKey is used by the map iterators only.
+template<class Element>
+class btkIterImplBase {
+public:
+    virtual void SetAtFirst() = 0;
+    virtual bool Finished() const = 0;
+    virtual void MoveToNext() = 0;
+    virtual Element& Current() const = 0;
+    virtual void* CurrentKey() const = 0;
+    virtual void RemoveCurrent() = 0;
+};
+
+template<class Element>
+class btkIterBase {
+public:
+    void SetAtFirst();
+    bool Finished() const;
+    void MoveToNext();
+    Element& Current() const;
+    void RemoveCurrent();
+private:
+    char reserved[8];
+    btkIterImplBase<Element>* impl;
+};
+
+template<class Element> void btkIterBase<Element>::SetAtFirst() { impl->SetAtFirst(); }
+template<class Element> bool btkIterBase<Element>::Finished() const { return impl->Finished(); }
+template<class Element> void btkIterBase<Element>::MoveToNext() { impl->MoveToNext(); }
+template<class Element> Element& btkIterBase<Element>::Current() const { return impl->Current(); }
+template<class Element> void btkIterBase<Element>::RemoveCurrent() { impl->RemoveCurrent(); }
+
+template class btkIterBase<char*>;
+template class btkIterBase<httpOtherHeaders::OtherHeader*>;
+template class btkIterBase<btkLogArea*>;
+template class btkIterBase<btkMPHeaders::btkMPHeader*>;
+template class btkIterBase<thrStartupInfo*>;
+template class btkIterBase<btkXArray<void*>*>;
+template class btkIterBase<btkEventProcessor::Event*>;
+template class btkIterBase<btkPropertyMap::MapPropField*>;
+template class btkIterBase<btkAlwaysEvent*>;
+template class btkIterBase<btkAppEvent*>;
+template class btkIterBase<btkDatagramSocket*>;
+template class btkIterBase<btkEvent*>;
+template class btkIterBase<btkFSEntryInfo*>;
+template class btkIterBase<btkImplLogSubStream*>;
+template class btkIterBase<btkImplLogger*>;
+template class btkIterBase<btkLogStream*>;
+template class btkIterBase<btkMFSEntry*>;
+template class btkIterBase<btkMOEvent*>;
+template class btkIterBase<btkMTSession*>;
+template class btkIterBase<btkNetAsyncRequest*>;
+template class btkIterBase<btkRegistryData*>;
+template class btkIterBase<btkRegistryUnixNode*>;
+template class btkIterBase<btkSelectEvent*>;
+template class btkIterBase<thrLocalObject*>;
+template class btkIterBase<void*>;
+template class btkIterBase<btkNMSServiceInfo>;
+template class btkIterBase<intStruct>;
+template class btkIterBase<sockaddr_in6>;
+template class btkIterBase<btkString>;
+template class btkIterBase<httpCookie>;
+template class btkIterBase<LogLevelT>;
+
 // Types without an operator[] definition here are instantiated without it on purpose (C4661 is expected).
 #pragma warning(push)
 #pragma warning(disable : 4661)
