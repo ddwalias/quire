@@ -11,20 +11,4 @@ namespace Quire.LicenseWizard.Model;
 [global::Quire.Mirror.MirrorOf("LicenseWizard.Model.ProductInfo, LicenseWizard")]
 public partial class ProductInfo : global::System.ComponentModel.INotifyPropertyChanged, global::System.IComparable<global::Quire.LicenseWizard.Model.ProductInfo>, global::System.IEquatable<global::Quire.LicenseWizard.Model.ProductInfo>
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.LicenseWizard.Model.ProductName Name { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public string FullName { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); private set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public bool HasLicense { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); set => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public event global::System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-    [global::Quire.Mirror.MirrorStub]
-    public void FirePropertyChanged(string propertyName) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public ProductInfo(global::Quire.LicenseWizard.Model.ProductName product, string fullName) { }
-    [global::Quire.Mirror.MirrorStub]
-    public bool Equals(global::Quire.LicenseWizard.Model.ProductInfo other) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public int CompareTo(global::Quire.LicenseWizard.Model.ProductInfo other) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
