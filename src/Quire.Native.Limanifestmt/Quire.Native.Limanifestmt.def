@@ -1,0 +1,5 @@
+EXPORTS
+    ?CreateNew@liMfBuilder@@SAPEAV1@PEBD@Z @82
+    ??0MfSvcResolveT@@QEAA@XZ @16
+    ??0MfSWDBPkgBlobT@@QEAA@XZ @12
+    ??4liMfStmParser@@QEAAAEAV0@AEBV0@@Z @72

@@ -17,13 +17,14 @@
 | 2 | Quire.Native.Srvcmgrmt | 29 message ID constants (`?ID@Svc...T@@2IB`, data exports read from the original's `.rdata`; `srvcmgrmt_ids.cpp`) | PASS, 42 checked, 42 exact |
 | 3 | Quire.Native.Srvcmgrmt | 14: `btkSvcRecoveryConnector::DisableRecovery`, `btkSvcProxyImplBase` `GetClientPeer`/`EnableServiceRecovery`/`EnableServiceStatusChannel`, `btkSvcConnector` `GetSvcProcessID`/`GetSvcStartTime`/`OnQueueCallbackInfo`, `OnMsgPairClientProxy`, `OnRegisterSessionFailed`, `SvcMsgWorkerStoppingT::WriteTo`, four copy assignments (`srvcmgrmt_small.cpp`) | PASS, 56 checked, 56 exact |
 | 5 | Quire.Native.Srvcmgrmt | 14 copy assignments of message and parameter records (`srvcmgrmt_copies.cpp`; field offsets from each body) | PASS, 70 checked, 70 exact |
+| 6 | Quire.Native.Limanifestmt | 4: `liMfBuilder::CreateNew` (null), `liMfStmParser::operator=` (returns `*this`), `MfSvcResolveT` constructor (clears the flag at +0x60), `MfSWDBPkgBlobT` constructor (zeroes its 24 bytes) (`limanifestmt_leaf.cpp`) | PASS, 4 checked, 4 exact |
 
 ## Counts
 
 | Project | Original exports | Exact and exported | Parked | Blocked |
 |---|---:|---:|---:|---:|
 | `Quire.Native.Srvcmgrmt` | 808 | 70 | 0 | 0 |
-| `Quire.Native.Limanifestmt` | 99 | 0 | 0 | 0 |
+| `Quire.Native.Limanifestmt` | 99 | 4 | 1 | 0 |
 | `Quire.Native.ExitloggerAppSh` | 171 | 0 | 0 | 0 |
 | `Quire.Native.TeleconUtils` | 10 | 0 | 0 | 0 |
 
@@ -35,3 +36,7 @@ Work in progress: remaining exports are listed below by family as batches land.
 ## Landing note
 
 The exitlogger batch (19 exports and 13 data targets, which change `internal-targets.json`) is on branch `feature/haiku-creo-3-exitlogger` (commit 1f496a618). Its first landing failed in the base Cryptomt build because the gitignored NASM toolchain is absent from the temporary clone. Coordinator's fix: land it with `QUIRE_NATIVE_TOOLCHAIN=C:/Projects/Quire/.mirror-cache/toolchain`.
+
+## Parked
+
+- `MfSWDBPkgBlobT::operator=` (`??4MfSWDBPkgBlobT@@QEAAAEAU0@AEBU0@@Z`, 20 bytes): a memberwise copy of a 16-byte block (`movups`) and an 8-byte field at +0x10 (`movsd` through `xmm1`). Declaring the 8-byte field as `std::uint64_t` gives `mov`, and the candidate is 18 bytes against 20. Removed the definition; the `movsd` shape is not reproduced by an integer field.
