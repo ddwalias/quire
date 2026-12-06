@@ -311,6 +311,34 @@ internal partial class a2
         state.i = new NavigatorState(replacement);
     }
 
+    private void l(b_ state)
+    {
+        if (state.b__.Fixity == Fixity.Infix
+            && state.b__.Parent.DescriptorName == "RANGE"
+            && (state.d_.DescriptorName == "STEPRANGE" || state.d_.DescriptorName == "ARGUMENT_SEPARATOR"))
+        {
+            MathNode stepRange;
+            MathNode start = state.b__[0].Clone();
+            MathNode step = state.b__[1].Clone();
+            MathNode end = state.b__.Parent[1].Clone();
+            if (state.d_.DescriptorName == "STEPRANGE")
+            {
+                stepRange = state.d_;
+                stepRange[0] = start;
+                stepRange[1] = step;
+                stepRange[2] = end;
+            }
+            else
+            {
+                stepRange = a__.e().a("STEPRANGE", start, step, end);
+            }
+
+            MathNode.Utilities.ReplaceNode(state.b__.Parent, stepRange);
+            state.i = new bq(stepRange, Direction.Indeterminate, Direction.Left).f();
+            state.j = true;
+        }
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
