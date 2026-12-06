@@ -199,10 +199,80 @@ internal partial class ap
             A_0.b = new NavigatorState(A_0.b.Current.Parent);
         }
     }
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private void s(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (IL field/branch order)")]
-    private void r(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void s(ao A_0)
+    {
+        MathNode current = A_0.b.Current;
+        if (current.Family != OperatorFamily.Program)
+        {
+            return;
+        }
+
+        if (A_0.c == A_0.b.CaretSide)
+        {
+            return;
+        }
+
+        MathNode onlyChild = null;
+        for (int index = 0; index < current.ChildCount; index++)
+        {
+            if (!current.Children[index].IsPlaceholder)
+            {
+                if (onlyChild != null)
+                {
+                    return;
+                }
+
+                onlyChild = current.Children[index];
+            }
+        }
+
+        if (A_0.b.CaretSide == Direction.Right && onlyChild != null)
+        {
+            return;
+        }
+
+        A_0.f = true;
+        if (onlyChild == null)
+        {
+            onlyChild = c().e().c();
+        }
+
+        MathNode.Utilities.ReplaceNode(current, onlyChild);
+        if (!c().c().a(ref onlyChild, A_0.h, null, false))
+        {
+            return;
+        }
+
+        A_0.d = bq.c(Direction.Left, onlyChild).f();
+    }
+    [MirrorVerified("Release IL")]
+    private void r(ao A_0)
+    {
+        MathNode current = A_0.b.Current;
+        MathNode parent;
+        int indexInParent;
+        if (current.Family != OperatorFamily.Program)
+        {
+            return;
+        }
+
+        parent = current.Parent;
+        if (parent.Family != OperatorFamily.Program)
+        {
+            return;
+        }
+
+        if (A_0.b.CaretSide == Direction.Right || A_0.c == A_0.b.CaretSide)
+        {
+            return;
+        }
+
+        A_0.f = true;
+        indexInParent = current.IndexInParent;
+        parent.UpdateChildren(indexInParent, 1, current.Children.ToArray());
+        A_0.d = bq.c(Direction.Left, parent[indexInParent]).f();
+    }
 
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void q(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
