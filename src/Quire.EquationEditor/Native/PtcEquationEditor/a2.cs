@@ -413,6 +413,88 @@ internal partial class a2
         }
     }
 
+    private void m(b_ state)
+    {
+        if (!state.b() || state.d_.IgnoreOperandsOnOvertype)
+        {
+            return;
+        }
+
+        MathNode node = state.b__;
+        IMathNodeDescriptor descriptorToMatch;
+        if (state.d_.Descriptor == state.g)
+        {
+            descriptorToMatch = state.d_;
+        }
+        else
+        {
+            descriptorToMatch = state.g;
+        }
+
+        if (!a(node, descriptorToMatch))
+        {
+            return;
+        }
+
+        state.j = true;
+        NearestNeighborSelector neighborSelector = new();
+        MathNode[] neighbors = neighborSelector.SelectNeighbors(node);
+        MathNodeDescriptor originalDescriptor = node.Descriptor;
+        node.Descriptor = state.g;
+        if (node.Children.Count == 2 && (neighbors[0].Parent != node || neighbors[1].Parent != node))
+        {
+            MathNode parent = neighbors[0].Parent;
+            MathNode.Utilities.ReplaceNode(parent, neighbors[0]);
+            parent[1] = node[0];
+            node[0] = parent;
+            MathNode rightChild = parent[1];
+            MathNode secondNeighbor = neighbors[1];
+            MathNode.Utilities.ReplaceNode(node, node[0]);
+            MathNode.Utilities.ReplaceNode(rightChild, node[1]);
+            MathNode.Utilities.ReplaceNode(secondNeighbor, node);
+            node[0] = rightChild;
+            node[1] = secondNeighbor;
+        }
+
+        foreach (MathNode child in node.Children)
+        {
+            if (child.NoLogicOnlyVisual && child.IsUnary)
+            {
+                MathNode.Utilities.ReplaceNode(child, child[0]);
+            }
+        }
+
+        a__.b().a(node, originalDescriptor.ContainerSlots);
+        foreach (MathNode child in node.Children)
+        {
+            if (!child.IsInContainerSlot && child.Precedence < node.Precedence)
+            {
+                MathNode newParent = state.c().a();
+                MathNode.Utilities.InsertAsParent(child, newParent, 0);
+            }
+        }
+
+        bool isInContainerSlot = node.Parent.IsContainerSlot(node.IndexInParent);
+        bool parentHasHigherPrecedence = node.Parent.Precedence > node.Precedence;
+        if (!isInContainerSlot & parentHasHigherPrecedence)
+        {
+            MathNode.Utilities.InsertAsParent(node, state.c().a(), 0);
+        }
+
+        aq selection = new();
+        selection.a = state.b__;
+        try
+        {
+            a__.c().a(node.ContainerRoot, selection, state.f);
+            a__.c().a(node.ContainerRoot.ContainerRoot, selection, state.f);
+            state.i = new NavigatorState(node);
+        }
+        catch (global::System.Exception)
+        {
+            state.i = NavigatorState.Empty;
+        }
+    }
+
     private void k(b_ state)
     {
         MathNode node = state.b__;
