@@ -339,6 +339,42 @@ internal partial class a2
         }
     }
 
+    private void k(b_ state)
+    {
+        MathNode node = state.b__;
+        IMathNodeDescriptor descriptorToMatch;
+        if (state.d_.Descriptor == state.g)
+        {
+            descriptorToMatch = state.d_;
+        }
+        else
+        {
+            descriptorToMatch = state.g;
+        }
+
+        if (!a(node, descriptorToMatch))
+        {
+            return;
+        }
+
+        state.j = true;
+        MathNodeDescriptor originalDescriptor = node.Descriptor;
+        node.Descriptor = state.g;
+        node.NodeInfo = state.h;
+        foreach (MathNode child in node.Children)
+        {
+            if (child.NoLogicOnlyVisual && child.IsUnary)
+            {
+                MathNode.Utilities.ReplaceNode(child, child[0]);
+            }
+        }
+
+        a__.b().a(node, originalDescriptor.ContainerSlots);
+        global::System.Collections.Generic.List<MathNode> navigableChildren = a(node, originalDescriptor, state.g);
+        a__.c().a(node.ContainerRoot, state.f, navigableChildren.ToArray());
+        state.i = new NavigatorState(node);
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
