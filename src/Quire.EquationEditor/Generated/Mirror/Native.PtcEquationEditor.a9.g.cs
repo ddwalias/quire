@@ -34,7 +34,5 @@ internal partial class a9 : global::Quire.Native.PtcEquationEditor.bf
         public global::Quire.EquationEditor.Tree.MathNode g;
         [global::Quire.Mirror.MirrorStub]
         public bool h;
-        [global::Quire.Mirror.MirrorStub]
-        internal void a(global::Quire.EquationEditor.Tree.Parsing.MathNodeAnalysisHandle A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

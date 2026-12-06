@@ -15,7 +15,7 @@ public static partial class TransformMathNodeToComboBoxValues
             return null;
         }
 
-        return mathNode.Children?.Select((MathNode node) => node.TransformToValueViewString()).ToList();
+        return mathNode.Children?.Select(a.b_ ??= a.a_.b).ToList();
     }
 
     public static bool CanTransform(MathNode mathNode, ComboBoxCellDataType? dataType)
@@ -28,7 +28,7 @@ public static partial class TransformMathNodeToComboBoxValues
         bool result;
         if (mathNode.DescriptorName == "MATRIX")
         {
-            result = mathNode.Children.All((MathNode node) => node.TransformToValueViewString() != null);
+            result = mathNode.Children.All(a.c ??= a.a_.a__);
         }
         else
         {
@@ -41,5 +41,15 @@ public static partial class TransformMathNodeToComboBoxValues
     public static MathNode SExpressionToMathNode(string expr)
     {
         return global::Quire.EquationEditor.Tree.Transform.SExpressionToMathNodeTransform.Default.Transform(expr);
+    }
+
+    partial class a
+    {
+        static a() => a_ = new a();
+
+        internal string b(MathNode node) => node.TransformToValueViewString();
+
+        [MirrorName("a")]
+        internal bool a__(MathNode node) => node.TransformToValueViewString() != null;
     }
 }

@@ -1,5 +1,6 @@
 #nullable disable
 using System.Collections.Generic;
+using System.Linq;
 using Quire.Controls.Core;
 using Quire.Mirror;
 
@@ -78,6 +79,14 @@ public partial class MathNodeDescriptorTable
         return false;
     }
 
+    public FunctionOperatorDescriptor GetFunctionOperatorDescriptor(string name, int argumentCount)
+    {
+        a closure = new a();
+        closure.a_ = name;
+        closure.b = argumentCount;
+        return FunctionOperatorsList.FirstOrDefault(closure.a__);
+    }
+
     [MirrorVerified("Release IL")]
     public MathNodeDescriptorTable() { }
 
@@ -85,5 +94,9 @@ public partial class MathNodeDescriptorTable
     {
         [MirrorVerified("Release IL")]
         public a() { }
+
+        [MirrorName("a")]
+        internal bool a__(FunctionOperatorDescriptor descriptor) =>
+            descriptor.Name == a_ && (descriptor.ArgumentCount == b || descriptor.ArgumentCount == -1);
     }
 }

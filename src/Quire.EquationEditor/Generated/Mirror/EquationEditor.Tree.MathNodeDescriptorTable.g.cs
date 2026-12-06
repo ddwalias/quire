@@ -11,9 +11,6 @@ namespace Quire.EquationEditor.Tree;
 [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.MathNodeDescriptorTable, Ptc.EquationEditor")]
 public partial class MathNodeDescriptorTable : global::System.Collections.Generic.Dictionary<string, global::Quire.EquationEditor.Tree.MathNodeDescriptor>
 {
-    [global::Quire.Mirror.MirrorStub]
-    public global::Quire.EquationEditor.Tree.FunctionOperatorDescriptor GetFunctionOperatorDescriptor(string name, int argumentCount) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.MathNodeDescriptorTable+a, Ptc.EquationEditor")]
     private sealed partial class a
     {
@@ -22,9 +19,6 @@ public partial class MathNodeDescriptorTable : global::System.Collections.Generi
         public string a_;
         [global::Quire.Mirror.MirrorStub]
         public int b;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        internal bool a__(global::Quire.EquationEditor.Tree.FunctionOperatorDescriptor A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 
 }

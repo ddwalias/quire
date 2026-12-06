@@ -35,7 +35,5 @@ public static partial class ComboBoxInputControlDataToSExpressionTransform
         [global::Quire.Mirror.MirrorStub]
         [global::Quire.Mirror.MirrorName("a")]
         public bool a_;
-        [global::Quire.Mirror.MirrorStub]
-        internal string a(string A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

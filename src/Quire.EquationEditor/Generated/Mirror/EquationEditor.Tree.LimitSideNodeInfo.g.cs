@@ -23,11 +23,5 @@ public partial class LimitSideNodeInfo : global::Quire.EquationEditor.Tree.Value
     [global::Quire.Mirror.MirrorOf("Ptc.EquationEditor.Tree.LimitSideNodeInfo+a, Ptc.EquationEditor")]
     private sealed partial class a
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public static readonly global::Quire.EquationEditor.Tree.LimitSideNodeInfo.a a_;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        internal void a__(global::System.Collections.Generic.KeyValuePair<global::Quire.EquationEditor.Tree.LimitSideNodeInfo.LimitSide, string> A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     }
 }

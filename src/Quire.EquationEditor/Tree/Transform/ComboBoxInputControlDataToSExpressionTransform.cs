@@ -50,6 +50,8 @@ public static partial class ComboBoxInputControlDataToSExpressionTransform
 
     partial class a_
     {
+        static a_() => a__ = new a_();
+
         [MirrorVerified("Release IL")]
         public a_() { }
 
@@ -67,5 +69,15 @@ public static partial class ComboBoxInputControlDataToSExpressionTransform
     {
         [MirrorVerified("Release IL")]
         public b() { }
+
+        internal string a(string text)
+        {
+            if (!a_ && !text.IsNullOrEmpty())
+            {
+                return text;
+            }
+
+            return ComboBoxInputControlDataToSExpressionTransform.a(text);
+        }
     }
 }
