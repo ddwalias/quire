@@ -2830,7 +2830,7 @@ public partial class RichTextBase
         }
     }
 
-    internal static global::System.Windows.Documents.TextPointer GetTextBoundary(global::System.Windows.Documents.LogicalDirection direction, out string partialText, global::Quire.Controls.Text.TextFromRunsStops stopFlags, global::System.Windows.Documents.TextRange range)
+    internal static global::System.Windows.Documents.TextPointer GetTextBoundary(global::System.Windows.Documents.LogicalDirection direction, out string partialText, global::Quire.Controls.Text.TextFromRunsStops stopFlags, [global::JetBrains.Annotations.NotNull] global::System.Windows.Documents.TextRange range)
     {
         if (DebugTools.AssertNotNull(range, null).Failed)
         {
