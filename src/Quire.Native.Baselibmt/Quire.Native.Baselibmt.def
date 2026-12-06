@@ -1121,6 +1121,7 @@ EXPORTS
     ?ControlStream@btkNetThread@@QEAAAEAVbtkOCLStream@@XZ @3346
     ?DoInit@btkOCLStream@@IEAAXPEAVxstreambuf@@@Z @3578
     ?VarsToData@?$EnvDataT@D@@SAPEAU1@PEAPEAD@Z @5999
+    ?VarsToData@?$EnvDataT@_W@@SAPEAU1@PEAPEA_W@Z @6000
     ?_Mysize@?$deque@VbtkFSPath@@V?$allocator@VbtkFSPath@@@std@@@std@@AEAAAEA_KXZ @6261
     Cmp_integers @6978
     ?GetFieldName@btkNMSRecord@@QEBAPEBDI@Z @3964

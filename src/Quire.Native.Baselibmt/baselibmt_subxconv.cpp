@@ -1543,6 +1543,7 @@ EnvDataT<T>* EnvDataT<T>::VarsToData(T** variables) {
 }
 
 template struct EnvDataT<char>;
+template struct EnvDataT<wchar_t>;
 
 class thrCThread {
 public:
