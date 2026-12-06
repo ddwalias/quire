@@ -375,6 +375,24 @@ internal partial class a2
         state.i = new NavigatorState(node);
     }
 
+    private static global::System.Collections.Generic.List<MathNode> a(
+        MathNode node,
+        MathNodeDescriptor originalDescriptor,
+        MathNodeDescriptor replacementDescriptor)
+    {
+        global::System.Collections.Generic.List<MathNode> navigableChildren = new(replacementDescriptor.ChildCount);
+        int[] containerSlots = replacementDescriptor.ContainerSlots;
+        foreach (int index in containerSlots)
+        {
+            if (!originalDescriptor.IsContainerSlot(index) && index < originalDescriptor.ChildCount)
+            {
+                navigableChildren.Add(node[index]);
+            }
+        }
+
+        return navigableChildren;
+    }
+
     private void q(b_ state)
     {
         if (!state.b__.IsPlaceholder || state.d_ == null)
