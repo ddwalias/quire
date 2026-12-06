@@ -168,8 +168,33 @@ internal partial class ap
         a(current, A_0.c, A_0.h, ref A_0.d, ref A_0.f);
     }
 
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private void w(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void w(ao A_0)
+    {
+        MathNode current = A_0.b.Current;
+        if (current.DescriptorName != "ComboBoxControl")
+        {
+            return;
+        }
+
+        if (DirectionOps.Opposite(A_0.c) != A_0.b.CaretSide && A_0.b.CaretSide != Direction.Indeterminate)
+        {
+            return;
+        }
+
+        if (current.NodeInfo.IsEquivalentTo(new ComboBoxControlNodeInfo()))
+        {
+            MathNode mathNode = c().e().a("PLACEHOLDER", Array.Empty<MathNode>());
+            MathNode.Utilities.ReplaceNode(current, mathNode);
+            A_0.d = bq.c(A_0.c, mathNode).f();
+        }
+        else
+        {
+            A_0.a(new TypeoverState(current, current, A_0.b));
+        }
+
+        A_0.f = true;
+    }
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void v(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (IL field/branch order)")]
