@@ -421,6 +421,11 @@ namespace Efi {
         Quire::Mpl::Run::AppException::Raise(message, static_cast<unsigned int>(code));
     }
 
+    __declspec(noinline) void Throw(char const* message, unsigned __int64 code)
+    {
+        Throw(gcnew System::String(const_cast<char*>(message)), code);
+    }
+
     namespace Error {
         template<typename T>
         struct nothing
