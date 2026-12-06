@@ -1,6 +1,6 @@
 # EFI C++/CLI lane — codex-r3
 
-- Owner: task_b74e2776bfe5; branch `mirror/efi-codex-r3-utl1`.
+- Owner: task_b74e2776bfe5; landed on main as `579e576e1` (branch `mirror/efi-codex-r3-utl1`); follow-up doc-only branch `mirror/efi-codex-r3-utl2`.
 - Scope: `Quire.Efiutl`, `Quire.EfiimageImpl`, `Quire.EfidiffeqImpl`.
 
 ## Landed this round
@@ -15,6 +15,8 @@ Each shape was built standalone and compared with `ildiff`-style IL diffs agains
 - `Efi.Utl.is_real(object)`, `is_real(object, double*)`, `is_int(object)`, `is_int(object, int*)`, `is_int(object, predicate_int, int*)`, `is_bool(object)`, `is_bool(object, bool*)`, `is_bool(object, predicate_bool, bool*)`: same single-exit `uint8` local pattern; the `is_bool` predicate form also needs a stored `int` temp at local 1 and `stind.i1`. Parked after 2–3 shapes each.
 - `Efi.Utl.is_wchar(object, char*)` and `is_wchar(object)`: the Haiku lane's parks stand.
 - `Efi.Utl.is_char` / `as_char`, the vector/matrix `is_*` and `as_*` families (`is_vector`..`as_nnint`, `is_pint`, `is_nint`, `is_npint`, `is_nnint`, `is_preal`, `is_nreal`, `is_npreal`, `is_nnreal`) depend on `Efi.Error` template helpers (`is_matrix<ofsize_t>`, `is_real<gthan>`, `is_char`, and the `as_*` helpers) that are not yet matched.
+
+- `Efi.Utl.as_string(object, uint, string)`, `as_string(object, uint)`, `as_string(object)`: parked. The shape is Mathcad's single-exit form (`result`/`ret` locals, `brfalse` to `Efi.Throw`, `br` to the return). MSVC zero-initializes the unassigned `result` managed local with an extra `ldnull; stloc.0` at entry, which Mathcad does not have (2 measured shapes: `result` declared first and last, with `ret` assigned first; both add the initialization). Trial reverted.
 
 ## Remaining on current main (Release IL report)
 
