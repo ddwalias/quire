@@ -13,8 +13,6 @@ namespace Quire.Efi;
 public partial struct Utl
 {
     [global::Quire.Mirror.MirrorStub]
-    public static bool is_scalar(object v, global::Quire.Efi.Utl.predicate_scalar p, ref global::Quire.Mcd.NumVal ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static bool is_scalar(object v, ref global::Quire.Mcd.NumVal ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static bool is_scalar(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

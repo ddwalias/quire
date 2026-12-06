@@ -2,6 +2,16 @@ namespace Quire.Efi;
 
 public partial struct Utl
 {
+    public static bool is_scalar(object value, predicate_scalar predicate, ref global::Quire.Mcd.NumVal result)
+    {
+        if (value is global::Quire.Mcd.NumVal scalar)
+        {
+            result = scalar;
+            return predicate(scalar);
+        }
+        return false;
+    }
+
     public static bool is_string(object value, predicate_string predicate, ref string result)
     {
         if (!is_string(value, ref result))
