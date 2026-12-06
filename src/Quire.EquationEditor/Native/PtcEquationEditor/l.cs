@@ -412,7 +412,32 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     public override bool v(DelegateFunction0<MathNode> mathNodeFactory) => a(mathNodeFactory, null);
     public override bool w(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public virtual bool a(global::Quire.DelegateFunction0<global::Quire.EquationEditor.Tree.MathNode> A_0, global::System.Nullable<global::Quire.EquationEditor.Tree.Parsing.Fixity> A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private static void a(global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private new static void a(NavigatorState state)
+    {
+        MathNode current = state.Current;
+        if (!current.IsPlaceholder)
+        {
+            throw new ArgumentException("The current node should be a placeholder");
+        }
+
+        MathNode parent = current.Parent.Parent;
+        if (parent.DescriptorName != "APPLY")
+        {
+            return;
+        }
+
+        MathNode functionName = parent[0];
+        if (functionName.NodeInfo is not IdentifierNodeInfo identifierNodeInfo || !identifierNodeInfo.HasNoLabel)
+        {
+            return;
+        }
+
+        if (DefaultDescriptorTable.Default.FunctionOperatorsList.Any((FunctionOperatorDescriptor functionOperatorDescriptor) => functionOperatorDescriptor.Name == functionName.NodeInfoValueAsString))
+        {
+            identifierNodeInfo.IdLabel = IdLabels.Keyword;
+        }
+    }
     private bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
