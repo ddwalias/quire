@@ -12,6 +12,27 @@ public partial struct Utl
         return false;
     }
 
+    public static bool is_matrix(object value, predicate_matrix predicate, ref global::Quire.Mcd.MatVal result)
+    {
+        if (value is global::Quire.Mcd.MatVal matrix)
+        {
+            result = matrix;
+            return predicate(matrix);
+        }
+        return false;
+    }
+
+    public static unsafe bool is_real(object value, predicate_real predicate, double* result)
+    {
+        if (value is global::Quire.Mcd.DimVal dimension && dimension.IsReal != 0)
+        {
+            if (result != null)
+                *result = dimension.asReal();
+            return predicate(*result);
+        }
+        return false;
+    }
+
     public static bool is_string(object value, predicate_string predicate, ref string result)
     {
         if (!is_string(value, ref result))

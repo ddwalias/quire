@@ -592,6 +592,57 @@ namespace Quire::Efi
             return matched != 0;
         }
 
+        static bool is_matrix(System::Object^ value, predicate_matrix^ predicate, Quire::Mcd::MatVal^% result)
+        {
+            int matched;
+            Quire::Mcd::MatVal^ matrix = dynamic_cast<Quire::Mcd::MatVal^>(value);
+            if (matrix != nullptr)
+            {
+                result = matrix;
+                if (predicate(matrix))
+                {
+                    matched = 1;
+                }
+                else
+                {
+                    matched = 0;
+                }
+            }
+            else
+            {
+                matched = 0;
+            }
+
+            return matched != 0;
+        }
+
+        static bool is_real(System::Object^ value, predicate_real^ predicate, double* ret)
+        {
+            int matched;
+            if (value != nullptr && static_cast<Quire::Mcd::DimVal^>(value)->IsReal != 0)
+            {
+                if (ret != nullptr)
+                {
+                    *ret = static_cast<Quire::Mcd::DimVal^>(value)->asReal();
+                }
+
+                if (predicate(*ret))
+                {
+                    matched = 1;
+                }
+                else
+                {
+                    matched = 0;
+                }
+            }
+            else
+            {
+                matched = 0;
+            }
+
+            return matched != 0;
+        }
+
         static bool is_string(System::Object^ value, predicate_string^ predicate, System::String^% result)
         {
             int matched = (::Efi::Error::is_string(value, result) && predicate(result)) ? 1 : 0;

@@ -17,8 +17,6 @@ public partial struct Utl
     [global::Quire.Mirror.MirrorStub]
     public static bool is_scalar(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public static unsafe bool is_real(object v, global::Quire.Efi.Utl.predicate_real p, double* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public static unsafe bool is_real(object v, double* ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static bool is_real(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -120,8 +118,6 @@ public partial struct Utl
     public static global::Quire.Mcd.MatVal as_ivector(object v, uint param) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static global::Quire.Mcd.MatVal as_ivector(object v) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool is_matrix(object v, global::Quire.Efi.Utl.predicate_matrix p, ref global::Quire.Mcd.MatVal ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public static bool is_matrix(object v, ref global::Quire.Mcd.MatVal ret) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
