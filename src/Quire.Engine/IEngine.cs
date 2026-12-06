@@ -96,6 +96,56 @@ public partial interface IEngine : IDisposable
     /// calculation stops after node <paramref name="h"/>. Stops early with <see cref="OperationCanceledException"/>
     /// when the calling thread's calculation is cancelled (see <c>Rts.RegisterThreadForCancellationChecking</c>).</summary>
     void CalculateNow(int h);
+    int AddAfterAndSet(int h, string expr, int priority, int client_cookie, string valuespec);
+    int AddBeforeAndSet(int h, string expr, int priority, int client_cookie, string valuespec);
+    void SetSynchronousCallbacks(bool b);
+    bool GetSynchronousCallbacks();
+    int GetMessageQueueSize();
+    IDictionary GetValueAfterAsync(int h, string nm);
+    IDictionary GetValueAt(int h, string nm);
+    IDictionary GetValueAtAsync(int h, string nm);
+    IDictionary GetValueBefore(int h, string nm);
+    IDictionary GetLastAvailable(string nm);
+    IDictionary GetLastAvailableAsync(string nm);
+    void SetValue(int h, string valuespec);
+    void TreatAsReady(int h);
+    void ProtectRegionValue(int h);
+    bool IsRegionValueProtected(int h);
+    int AddRegionAfter(int h, int client_cookie);
+    int AddRegionBefore(int h, int client_cookie);
+    int AddChild(int h, string expr, int priority, int client_cookie);
+    int AddChildAndSet(int h, string expr, int priority, int client_cookie, string valuespec);
+    void Adopt(int parent, int child, int client_cookie);
+    int AddAggregateAfter(int h, string parent, ICollection children, int priority, int client_cookie);
+    int AddAggregateAfterAndSet(int h, string parent, ICollection children, int priority, int client_cookie, string valuespec);
+    int AddAggregateBefore(int h, string parent, ICollection children, int priority, int client_cookie);
+    int AddAggregateBeforeAndSet(int h, string parent, ICollection children, int priority, int client_cookie, string valuespec);
+    IList Children(int h);
+    int ChildCount(int h);
+    int Child(int h, int index);
+    int Parent(int h);
+    void PermitEventCallbacks(int h, bool bPermitted);
+    bool EventCallbacksPermitted(int h);
+    void StopWorkers();
+    void StartWorkers();
+    void SetNumThreads(int A_0);
+    int GetNumThreads();
+    void SetOption(string A_0, object A_1);
+    object GetOption(string A_0);
+    void SetOptions(object[] A_0);
+    void WaitUpToDate();
+    void WaitUpToDateWithTimeout(int timeout);
+    void LoadMplFileRec(string A_0);
+    string GetMplModuleName(string A_0);
+    int GetDefinition(string nm, int h);
+    IList GetDependencies(int h);
+    IList GetDependents(string nm, int h);
+    IDictionary PeekValue(int h, int client_cookie, bool bQuoteForXaml);
+    IDictionary PeekValue(int h, int client_cookie);
+    int RegisterComponent(IMathcadComponent component, int handle);
+    int RegisterComponent(IMathcadComponent component);
+    IMathcadComponent LookupComponent(int handle);
+    IMathcadComponent UnregisterComponent(int handle);
 }
 
 public partial interface IBuiltin

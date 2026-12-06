@@ -1,7 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+    <UseIJWHost>true</UseIJWHost>
   </PropertyGroup>
+  <Import Project="Generated\Mirror.props" />
   <ItemGroup>
     <ProjectReference Include="..\Quire.Mpl\Quire.Mpl.csproj" />
   </ItemGroup>
@@ -9,5 +13,31 @@
     <InternalsVisibleTo Include="Quire.Calculation" />
     <InternalsVisibleTo Include="Quire.Calculation.Tests" />
   </ItemGroup>
-  <Import Project="Generated\Mirror.props" />
+
+  <!-- The pinned MSVC 19.51.36246 Build Tools instance (D19). The release gate sets this from vswhere and overrides it. -->
+  <PropertyGroup>
+    <QuireMsvcInstallDir Condition="'$(QuireMsvcInstallDir)' == ''">C:\BuildTools\VS18.6-msvc\</QuireMsvcInstallDir>
+  </PropertyGroup>
+
+  <!-- Release replaces this C# output with the C++/CLI DLL, so the build must use the pinned MSVC that built iengine.dll (D19, D20). -->
+  <Target Name="RequirePinnedMsvcForMixedModeRelease" BeforeTargets="Build"
+          Condition="'$(Configuration)' == 'Release'">
+    <Error Condition="'$(QuireMsvcInstallDir)' == ''"
+           Text="Quire.Engine Release needs QuireMsvcInstallDir set to the MSVC 19.51.36246 Build Tools instance (D19)." />
+  </Target>
+
+  <Target Name="BuildMixedModeRelease" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <_QuireMirrorReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Mirror'" />
+      <_QuireAutomationmgdReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Automationmgd'" />
+      <_QuireEngineUtlReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'Quire.Engine.Utl'" />
+    </ItemGroup>
+    <Error Condition="'@(_QuireMirrorReference)' == ''" Text="Quire.Mirror.dll is not among this project's references." />
+    <Error Condition="'@(_QuireAutomationmgdReference)' == ''" Text="Quire.Automationmgd.dll is not among this project's references." />
+    <Error Condition="'@(_QuireEngineUtlReference)' == ''" Text="Quire.Engine.Utl.dll is not among this project's references." />
+    <!-- Rebuild, not an incremental build: an up-to-date vcxproj would leave the C# DLL copied into bin above in place. -->
+    <Exec Command="&quot;$(QuireMsvcInstallDir)MSBuild\Current\Bin\amd64\MSBuild.exe&quot; &quot;$(MSBuildProjectDirectory)\MixedMode\Quire.Engine.vcxproj&quot; /t:Rebuild /m /p:Configuration=Release /p:Platform=x64 /p:AssemblyOutDir=&quot;$(TargetDir.TrimEnd('\'))&quot; /p:QuireMirrorPath=&quot;@(_QuireMirrorReference->'%(FullPath)')&quot; /p:QuireAutomationmgdPath=&quot;@(_QuireAutomationmgdReference->'%(FullPath)')&quot; /p:QuireEngineUtlPath=&quot;@(_QuireEngineUtlReference->'%(FullPath)')&quot; /v:minimal" />
+    <!-- The mixed DLL cannot use the portable PDB emitted by the preceding C# reference build. -->
+    <Delete Files="$(TargetDir)Quire.Engine.pdb" />
+  </Target>
 </Project>
