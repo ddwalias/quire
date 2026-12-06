@@ -240,7 +240,7 @@ public partial class WorksheetPasteHandler
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Closure ordinal 20 with the outer body matching up to the local function (measured with the body written: outer method exact on the body, first differences only inside the local function). Local function GetPastedItemLocation: as-cast DependencyObject local gives 32 IL entries against Mathcad's 34 (brfalse.s 9 against 11); the ternary cast gives castclass, which Mathcad does not emit. Local function declared before the lambda gives b__1 as in Mathcad.")]
+    [global::Quire.Mirror.MirrorBlocked("Closure ordinal 20 with the outer body matching up to the local function (measured with the body written: outer method exact on the body, first differences only inside the local function). Local function GetPastedItemLocation: three measured shapes for the local function, all 32 IL entries against Mathcad's 34 (first difference at the outer null-check branch, brfalse.s 9 against 11): as-cast DependencyObject local; ternary cast (castclass, which Mathcad does not emit); static local function with an is-pattern. Local function declared before the lambda gives b__1 as in Mathcad.")]
     private static IDictionary<IWhiteboardItem, Vector> ProcessXamlObject(object xamlObject, ITextStyleChangedHandler textStyleChangedHandler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static string ConvertToValidSExpressionIfANegativeNumber(string value)

@@ -504,7 +504,7 @@ internal partial class WorksheetVisualHelper
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Branch layout and the in-place Rect now match; the remaining 12 hunks are local slot order. Mathcad gives the foreach-body locals unique slots 8-14 in source order while Roslyn reuses disjoint-scope slots, and hoisting them moves the foreach temporaries. Shapes tried: ternary with pattern cast; as-cast argument; flipped if/else assignment.")]
+    [global::Quire.Mirror.MirrorBlocked("Branch layout and the in-place Rect now match; the remaining 12 hunks are local slot order. Mathcad gives the foreach-body locals unique slots 8-14 in source order while Roslyn reuses disjoint-scope slots, and hoisting them moves the foreach temporaries. Shapes tried: ternary with pattern cast; as-cast argument; flipped if/else assignment. Re-measured this round: pattern-cast ternary first differs at the FindTop argument (#2, no branch in Mathcad); as-cast argument matches up to the IsItemSplit branch (#37), with the Rect argument of TransformBoundsToAncestor a newobj where Mathcad builds it in place (ldloca; call .ctor, #15); if/else assigning the local directly reverses the branch sense (bne.un.s against Mathcad beq.s, #43) and changes the GetRenderSize call target (#14).")]
     public bool IsItemInView(IWhiteboardItem item, IWorksheetControl parentWorksheet) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public Point TranslateWorksheetItemsCanvasPointToWorksheet(Point point, IWorksheetViewModel worksheetViewModel, Direction? direction = null)

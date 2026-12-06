@@ -78,7 +78,7 @@ public partial class ZombieCreator
         return 0;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the created-zombie count delta on the evaluation stack across the DevAssert call and branches; C# cannot emit that")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad keeps the created-zombie count delta on the evaluation stack across the DevAssert call and branches; C# cannot emit that. Three measured shapes: the body as written first differs at #2 (Mathcad reuses one Rect local, slot 5, for every ItemBounds read; Roslyn allocates a fresh temporary); a single reused Rect local matches the locals up to the DevAssert bounds condition (#6, bgt.un.s 24 against 33: Mathcad evaluates the && chain as nested ifs that re-read ItemBounds per clause); the nested-if condition with int condition = 0 first differs at #3 (Quire stores the initial 0 that Mathcad never emits).")]
     public ICollection<IWhiteboardItemZombie> CreateZombies(out IWhiteboardItemZombie activeZombie)
     {
         CreateZombiesData data;

@@ -472,7 +472,7 @@ public partial class WorksheetItemManager
         AttachedProperties.ClearShouldAssertOnLocation(FrameworkElementFacade.GetFrameworkElement(item));
     }
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad copies the dequeued object into a separate local before the container type test, which shifts MoveNext field and type-operation order; positive container-first, fallback-local and direct-object shapes all differ.")]
+    [global::Quire.Mirror.MirrorBlocked("Mathcad copies the dequeued object into a separate local before the container type test, which shifts MoveNext field and type-operation order; positive container-first, fallback-local and direct-object shapes all differ. Measured on the MoveNext state machine this round (the outer method matches; the iterator does not): natural source 111 IL entries against Mathcad 107, with GetVisualChildren called before Mathcad's get_ActiveItem (#4); as-cast container with the visual-children path first (#4 again, field order at #12); ActiveItem tested first in one condition (first difference at #49: Mathcad isinst then stloc.s 5 copy of the container, which Roslyn does not emit).")]
     public IEnumerable<IWhiteboardItem> SmartDescendantsSatisfyingCondition(IWhiteboardItem startItem, Predicate<IWhiteboardItem> condition) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     public void HookupAreaBorderChanged(IWhiteboardItem item)
     {

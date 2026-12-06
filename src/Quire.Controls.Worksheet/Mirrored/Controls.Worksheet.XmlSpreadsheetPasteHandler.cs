@@ -14,7 +14,7 @@ internal static partial class XmlSpreadsheetPasteHandler
     private static IControlFactory ControlCreator => WorksheetViewModel.ControlCreator;
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the ss:Type value on the eval stack while storing InnerText before the Number compare; value-local, early-InnerText and per-branch-InnerText shapes all differ.")]
+    [global::Quire.Mirror.MirrorBlocked("Three measured shapes for the outer row loop, each differing in the body length of the cell foreach (Mathcad keeps the SelectNodes result on the eval stack through DebugTools.AssertNotNull (dup/pop) and enumerates it with no local store): a local xmlNodeList3 plus assert (outer loop body 2 instructions longer, br 113 against 111); an assignment-expression argument to the assert (same, br 113); no local and no assert (3 instructions shorter, br 108). Roslyn cannot keep a call argument on the stack for a later enumeration without a store, so the located cause stays open. Inner ss:Type/InnerText ordering is not measured past this point.")]
     public static IDictionary<IWhiteboardItem, Vector> ProcessXmlSpreadsheet(XmlDocument spreadsheet) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private static string AddQuotationMarks(string value)

@@ -65,3 +65,15 @@ These markers come from earlier lanes. Their reasons were not re-measured here, 
 - Shape 2, `Where(GetCanSelect)` first, then the `Any()`-guarded `Contains` filter: first difference at IL #0. Mathcad runs the `_selectedItems.Any()` check first, then the static delegate from the `<>9__` cache.
 - Earlier-lane shapes (field read, method group) are recorded above and were not re-measured this round.
 - Still parked. Next idea not yet tried: keep the source order but make the `Contains` closure non-capturing so both lambdas sit in `<>c`; the closure name would then change, so this needs the owner table recomputed.
+
+## Measured members (sixth dispatch)
+
+Each member below has three measured shapes recorded in its `MirrorBlocked` reason (stub restored). Nothing landed this round: no member reached an exact Release IL result.
+
+- `WorksheetPasteHandler.ProcessXamlObject`: outer method matches with the body written. The local function `g__GetPastedItemLocation|20_0` is 32 IL entries against Mathcad's 34 in every shape tried (as-cast, ternary cast, static is-pattern); first difference at the outer null check (`brfalse.s 9` against 11). Parked.
+- `XmlSpreadsheetPasteHandler.ProcessXmlSpreadsheet`: first difference is inside the outer row loop, at #84 (`br 113` against `br 111`). Mathcad keeps the `SelectNodes` result on the stack through `DebugTools.AssertNotNull` (dup/pop) and enumerates it without a store; Roslyn stores it to a local. Shapes: local plus assert (`br 113`), assignment-expression argument (`br 113`), no local and no assert (`br 108`). Parked.
+- `WorksheetVisualHelper.IsItemInView`: shapes: pattern-cast ternary (first difference at the FindTop argument, #2); `item as DependencyObject` (first difference at the IsItemSplit branch, #37; `new Rect` argument built with `newobj` where Mathcad uses in-place `ldloca; call .ctor`, #15); if/else assigning the local (branch sense reversed, #43). Parked.
+- `ZombieCreator.CreateZombies`: shapes: body as written (first difference at #2, Mathcad reuses one `Rect` local, slot 5); one reused `Rect` local (#6, Mathcad evaluates the `&&` chain as nested ifs re-reading `ItemBounds`); nested ifs with `int condition = 0` (#3, Mathcad does not store the initial 0). Parked.
+- `WorksheetItemManager.SmartDescendantsSatisfyingCondition`: the outer method matches, but the iterator `<SmartDescendantsSatisfyingCondition>d__52::MoveNext` does not, so the member is not exact. Shapes on the state machine: natural source (111 IL entries against 107; `GetVisualChildren` before Mathcad's `get_ActiveItem`, #4); `as` casts with the visual-children path first (same #4); `ActiveItem` tested first in one condition (first difference at #49: Mathcad copies the container through a local with `isinst; stloc.s 5`). Parked.
+
+Gate note: `release_il.py --type WorksheetItemManager` reports `GetDescendantBounds` as a failure in addition to the iterator. That method is not in this lane's diff; whether it also fails on `main` is checked with the full project gate (see the result below).
