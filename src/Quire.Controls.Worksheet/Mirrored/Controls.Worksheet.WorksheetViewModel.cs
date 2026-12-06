@@ -1545,7 +1545,7 @@ public bool IsSolveBlockLabelVisible
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad assigns the captured filters and static Max lambda suffixes 0, 1, 2; Roslyn assigns final filter 0, first filter 1, and Max 2, with the captured filter fields swapped. The final offset local is now removed.")]
+    [global::Quire.Mirror.MirrorBlocked("Three measured shapes (this round). Natural source: first difference at #40 (source local slot 2 against Mathcad slot 1; lambda ldftn b__0 against Mathcad b__2 at #24). Source declared above the if: first difference at #86 (Quire brtrue.s 2 over ret against Mathcad brfalse.s 28). Positive if in place of the early return: first difference at #86 (brfalse.s 30 against 28, Quire body two bytes longer).")]
     public void AddItemAtLocation(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point location) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public IEquationControl CreateNewEquation(string sExpression)
@@ -1918,7 +1918,7 @@ public IWorksheetPageBreak CreatePageBreakControl()
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("The Down/Up Max and Min callbacks still map to opposite closure ordinals after reordering their branches; the main IL branch layout also changes with the reordered blocks.")]
+    [global::Quire.Mirror.MirrorBlocked("Three measured shapes (this round). Query-expression source: calls differ at #17 (Max lambda ldftn b__3 against Mathcad b__2) and first difference at #55 (bne.un.s 22 against 20). Method-chain source: same. Expression-bodied Max/Min lambdas: same.")]
     private bool CanMoveInDirection(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void DirectionalMoveHandler(Direction direction)
@@ -1943,7 +1943,7 @@ public IWorksheetPageBreak CreatePageBreakControl()
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Body matches Mathcad except the tail: Mathcad's spacing block falls through to one ret and branches brfalse.s to that ret, then has a second ret at the end. Shapes tried: no trailing return (216 vs 217 instructions); trailing return inside the spacing block (217 instructions, but brfalse.s skips 32 bytes against Mathcad's 31, so the gate fails at #184). The gate also needs the second ret.")]
+    [global::Quire.Mirror.MirrorBlocked("Three measured shapes for the Direction, Vector overload (this round). Pattern test on IsCollapsed: calls differ at #22 (Mathcad allocates DisplayClass358_1 at the foreach body start), first difference at #64. Capture local moved above the test: calls differ at #23, first difference at #69. As-cast test: same as the previous shape.")]
     private void DirectionalMoveHandler(Direction direction, Vector offset) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public bool HandleTextInput(string text)
@@ -2271,7 +2271,7 @@ public bool HandleMouseUp(object originalSource, Point position, bool rightButto
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad creates nested DisplayClass396_0/396_1 capture frames for the no-drag and resize callbacks; Roslyn assigns a single flat closure order, so callback targets and captures differ.")]
+    [global::Quire.Mirror.MirrorBlocked("Three measured shapes (this round). Natural switch: calls differ at #20 (Mathcad calls get_ItemManager where Roslyn creates DisplayClass396_2) and first difference at #29 (switch temporary in slot 3 against Roslyn slot 2). Case braces removed: first difference at #29. Drag mode copied to a local: field accesses differ at #6, first difference at #23.")]
     public void OnRequestMoveAndResize(global::Quire.Controls.Worksheet.IWorksheetControl worksheetControl, global::Quire.Controls.Core.ResizeEventMouseArgs args) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 public void HandleCaretLeavesTextArea(IWorksheetControl worksheetControl, CommonRoutedEvents.CaretLeavesTextRegionEventArgs args)
@@ -3247,7 +3247,7 @@ private bool CanPaste()
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Closure ordinal 476 matches. After hoisting the captured locals and naming the provider and disposable explicitly, Roslyn still places them in slots 8/9 instead of Mathcad slots 2/3 and emits different using and pattern branches.")]
+    [global::Quire.Mirror.MirrorBlocked("Three measured shapes (this round). Natural source: calls differ at #39, field accesses at #7, first difference at #31. Provider cast inline: same. Descendant cast in its own local: calls differ at #39 and first difference at #15. The captured locals still differ in slot order (Mathcad slots 2 and 3).")]
     private void Paste() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private bool CanDeleteActiveItem()
@@ -4099,7 +4099,7 @@ private void SetActivePage(IWhiteboardItem activeItem)
     }
 
 [global::Quire.Mirror.MirrorStub]
-[global::Quire.Mirror.MirrorBlocked("Mathcad allocates nested DisplayClass530_1 before reading area.ActiveItem; Roslyn's callback captures produce different closure ownership and local slots, even with the branch order reversed.")]
+[global::Quire.Mirror.MirrorBlocked("Three measured shapes (this round). Natural source: first difference at #9; Mathcad allocates DisplayClass530_1 before reading area.ActiveItem (calls differ at #25). Captured local in its own nested block: field accesses differ at #10. Pattern variable for area: field accesses differ at #4 and type operations at #2.")]
 private void ChangePageLayoutAndGridAreaIfNeeded(global::Quire.Controls.Core.IWhiteboardItem item) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
  private void RemoveActiveSectionItemAndRestoreInsertionPoint(global::Quire.Controls.Core.IWhiteboardItem item, global::System.Windows.Point insertionPoint)
@@ -4117,8 +4117,106 @@ private void ChangePageLayoutAndGridAreaIfNeeded(global::Quire.Controls.Core.IWh
         ItemManager.ExecuteOnUnload(item, () => InsertionPoint = insertionPoint);
     }
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad creates each Each callback delegate in DisplayClass532_1 per invocation; Roslyn emits a cached <>9__6 field with a null-check/store sequence and different local slots in b__5. The b__532_2 lambda also lacks Mathcad's NullableContextAttribute.")]
-private void SetupDefaultPageLayout() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void SetupDefaultPageLayout()
+    {
+        DisplayGrid = true;
+        DisplayFrame = false;
+        DisplayHeaderFrame = false;
+        DisplayFooterFrame = false;
+        IsSolveBlockLabelVisible = true;
+        WidthWithNonprintableSpace = PageLayout.PageBodyWidth;
+        WorksheetContent.ContentAreaWidth = PageLayout.PageBodyWidth;
+        WorksheetContent.BoundDirectionalMoveByContentWidth = true;
+        Header.IsCrosshairVisible = false;
+        Footer.IsCrosshairVisible = false;
+        WorksheetPageLayoutMode = PageLayoutMode.PageMode;
+        PageLayout.GridCellSizeChanged += (Size oldSize, Size newSize) =>
+        {
+            _worksheetGrid.GridCellSize = newSize;
+            using (new CommandScope(new CompoundCommand()))
+            {
+                foreach (IWhiteboardItem item in WorksheetItems.ToList())
+                {
+                    Point itemLocation = WorksheetContent.GetItemLocation(item);
+                    Point value = new Point(itemLocation.X / oldSize.Width, itemLocation.Y / oldSize.Height);
+                    ItemManager.SetItemWorksheetLocation(item, _worksheetGrid.ConvertGridCoordinatesToDips(value));
+                }
+            }
+            if (ActiveSection.IsCrosshairVisible)
+            {
+                IRestrictedAreaAlignmentGrid worksheetGrid = _worksheetGrid;
+                Point insertionPoint = InsertionPoint;
+                double num = insertionPoint.X / oldSize.Width;
+                insertionPoint = InsertionPoint;
+                InsertionPoint = worksheetGrid.ConvertGridCoordinatesToDips(new Point(num, insertionPoint.Y / oldSize.Height));
+            }
+            foreach (IWorksheetPageBreak item2 in PageBreaks.ToList())
+            {
+                Point itemLocation2 = WorksheetContent.GetItemLocation(item2);
+                Point value2 = new Point(itemLocation2.X / oldSize.Width, itemLocation2.Y / oldSize.Height);
+                WorksheetContent.SetItemLocation(item2, _worksheetGrid.ConvertGridCoordinatesToDips(value2));
+            }
+            WorksheetItems.Where((IWhiteboardItem item) => item is ICollapsibleAreaControl).Each((IWhiteboardItem area) =>
+            {
+                ((ICollapsibleAreaControl)area).GridCellSizeChangedAction = () =>
+                {
+                    IList<WhiteboardItemSizeChangedEventHandler> sizeChangedHandlers = _itemSizeChangedHandlerMap[area];
+                    _itemSizeChangedHandlerMap[area].Each((WhiteboardItemSizeChangedEventHandler handler) =>
+                    {
+                        ItemManager.UnhookSizeChanged(area, handler);
+                    });
+                    Size size = ItemManager.GetSize(area);
+                    double height = size.Height * newSize.Height / oldSize.Height;
+                    ItemManager.SetHeight(area, height);
+                    ItemManager.ExecuteInBackground(() =>
+                    {
+                        sizeChangedHandlers.Each((WhiteboardItemSizeChangedEventHandler handler) =>
+                        {
+                            ItemManager.HookupSizeChanged(area, handler);
+                        });
+                        UpdateGridRestrictedAreaForItem(area);
+                    }, asynch: true);
+                };
+            });
+        };
+        PageLayout.HeaderFooterGridCellSizeChanged += (Size oldSize, Size newSize) =>
+        {
+            Header.GridCellSize = newSize;
+            Footer.GridCellSize = newSize;
+            Header.UpdateItemLocationsAfterGridSizeChanged(oldSize);
+            Footer.UpdateItemLocationsAfterGridSizeChanged(oldSize);
+            if (Header.IsCrosshairVisible || Footer.IsCrosshairVisible)
+            {
+                Point insertionPoint = InsertionPoint;
+                double num = insertionPoint.X / oldSize.Width * newSize.Width;
+                insertionPoint = InsertionPoint;
+                InsertionPoint = new Point(num, insertionPoint.Y / oldSize.Height * newSize.Height);
+            }
+        };
+        PageLayout.WorksheetRecreateSuggested += RecreateDocumentAfterPageSizeChange;
+        PageLayout.PropertyChanged += (object? sender, PropertyChangedEventArgs args) =>
+        {
+            switch (args.PropertyName)
+            {
+                case "PageBodyHeight":
+                    UpdateWorksheetGridSize();
+                    break;
+                case "PageBodyWidth":
+                    WidthWithNonprintableSpace = PageLayout.PageBodyWidth;
+                    WorksheetContent.ContentAreaWidth = PageLayout.PageBodyWidth;
+                    break;
+                case "PageOrientation":
+                case "GridSize":
+                case "PageSize":
+                case "PageMargin":
+                    UpdateWorksheetHeight();
+                    UpdateHeaderFooterTops();
+                    break;
+            }
+        };
+        ActiveSection = WorksheetContent;
+        WorksheetContent.InsertionPoint = PageLayout.InitialInsertionPoint;
+    }
 
 private void SetupCommandBindings()
     {
@@ -5357,7 +5455,7 @@ private void RemoveGridRestrictedAreaForItem(IWhiteboardItem item)
         _worksheetGrid.ProtectedAreas.Remove(item);
     }
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL differs by one instruction in the item-below handling: the branch that skips the next-item loop targets one instruction later than the original; the extra instruction is not yet located")]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Three measured shapes (this round), all first differing at #106 (brfalse 208 against Mathcad 207: one instruction more inside the if (whiteboardItem != null) block, not located by the window). Natural source; gridCellSize hoisted to the method top; num3 assigned by an if/else instead of a ternary.")]
 private void HandlePageWideSizableHeightChanged(IWhiteboardItem item, Size oldSize, Size newSize) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void HandlePageWideSizableSizeChanged(IWhiteboardItem item, Size oldSize, Size newSize)
@@ -5366,7 +5464,7 @@ private void HandlePageWideSizableSizeChanged(IWhiteboardItem item, Size oldSize
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Shared header/footer branch tails still differ: the first-page getter ordering and branch target remain mismatched after matching the decompiled goto shape.")]
+    [global::Quire.Mirror.MirrorBlocked("Three measured shapes (this round), all first differing at #2. Ternary for headerX: calls differ at #6 (InsertionPoint read where Mathcad reads ActiveItem first). if/else for headerX and footerX: calls differ at #11. Also if/else for firstPageFooter: calls differ at #13.")]
     private void HandleHeaderFooterNavigation(Direction direction) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
 private void HandleHeaderFooterPageUp()
@@ -5573,7 +5671,7 @@ private void HandlePageWideSizableMoved(global::System.Collections.Generic.IEnum
     PushDownOverlappedBackgroundItems(pageWideSizableItems, unmovedItems);
 }
 
-[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Mathcad caches the method group in <>O slot 2 after two earlier delegate caches; Roslyn numbers the cache from 0 with no way to reserve those slots")]
+[global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Three measured shapes (this round). Method-group predicate with the positive if: first difference at #11 (<>O cache). Lambda predicates: calls differ at #0 and first difference at #1. Local Func predicate: calls differ at #3, field accesses at #2, first difference at #0.")]
 private void HandlePageWideSizablePasted(IEnumerable<IWhiteboardItem> items)
 {
     if (!items.Any(IsPageWideSizablePredicate))

@@ -77,3 +77,11 @@ Each member below has three measured shapes recorded in its `MirrorBlocked` reas
 - `WorksheetItemManager.SmartDescendantsSatisfyingCondition`: the outer method matches, but the iterator `<SmartDescendantsSatisfyingCondition>d__52::MoveNext` does not, so the member is not exact. Shapes on the state machine: natural source (111 IL entries against 107; `GetVisualChildren` before Mathcad's `get_ActiveItem`, #4); `as` casts with the visual-children path first (same #4); `ActiveItem` tested first in one condition (first difference at #49: Mathcad copies the container through a local with `isinst; stloc.s 5`). Parked.
 
 Gate note: `release_il.py --type WorksheetItemManager` reports `GetDescendantBounds` as a failure in addition to the iterator. That method is not in this lane's diff; whether it also fails on `main` is checked with the full project gate (see the result below).
+
+## WorksheetViewModel markers (seventh dispatch)
+
+- Landed: `SetupDefaultPageLayout` (exact on the Release IL check; its closure ordinals match Mathcad). Its marker is removed.
+- Parked, each with three measured shapes recorded in its `MirrorBlocked` reason: `AddItemAtLocation`, `CanMoveInDirection`, `ChangePageLayoutAndGridAreaIfNeeded`, `HandleHeaderFooterNavigation`, `DirectionalMoveHandler` (Direction, Vector overload), `HandlePageWideSizableHeightChanged`, `HandlePageWideSizablePasted` (the `<>O` cache), `OnRequestMoveAndResize`, `Paste`, `PageBreakCommand` (Point overload).
+- Not measured: `WorksheetMouseDownHandler.HandlePreviewMouseDown` (nested class, the `<>9__0` cache). Its Mathcad body exists only as IL in the cache, with no C# source to transcribe, so no shapes were recorded. Its existing reason is unchanged.
+- The `CanDeleteVerticalSpace` park (four shapes) is unchanged.
+

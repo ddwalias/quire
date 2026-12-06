@@ -228,7 +228,7 @@ internal partial class WorksheetViewModel
         {
         }
 
-        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Roslyn emits a spill local for the null branch of the conditional Where result; Mathcad leaves the sequence on the evaluation stack through the merge")]
+        [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Three measured shapes for the Point overload (this round). Natural conditional Where: first difference at #34 (the if (whiteboardItem != null) block loads the Point twice where Mathcad loads it once). Explicit if/else for enumerable2: same. Reading _startLocation.X in that block: field accesses differ at #6, first difference at #34.")]
         public PageBreakCommand(IWorksheetViewModel viewModel, Point location)
             : base(viewModel, "WorksheetPageBreakCommand")
         {
