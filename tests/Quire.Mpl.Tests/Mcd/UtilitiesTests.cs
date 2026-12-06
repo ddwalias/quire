@@ -1,5 +1,4 @@
 using Quire.Mcd;
-using Quire.Mpl.Internal;
 using Quire.Mpl.Run;
 
 namespace Quire.Mpl.Tests.Mcd;
@@ -10,8 +9,6 @@ namespace Quire.Mpl.Tests.Mcd;
 /// </summary>
 public class UtilitiesTests
 {
-    public UtilitiesTests() => RuntimeThread.Ensure();
-
     [Fact]
     public void Scaling_divides_in_place()
     {

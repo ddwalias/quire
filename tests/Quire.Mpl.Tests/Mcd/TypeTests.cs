@@ -1,6 +1,5 @@
 using System.Text;
 using Quire.Mcd;
-using Quire.Mpl.Internal;
 using Type = Quire.Mcd.Type;
 
 namespace Quire.Mpl.Tests.Mcd;
@@ -11,8 +10,6 @@ namespace Quire.Mpl.Tests.Mcd;
 /// </summary>
 public class TypeTests
 {
-    public TypeTests() => RuntimeThread.Ensure();
-
     [Fact]
     public void Value_signature_is_an_application_of_V_to_a_product()
     {

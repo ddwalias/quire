@@ -1,5 +1,4 @@
 using Quire.Mcd;
-using Quire.Mpl.Internal;
 using Quire.Mpl.Run;
 
 namespace Quire.Mpl.Tests.Mcd;
@@ -10,8 +9,6 @@ namespace Quire.Mpl.Tests.Mcd;
 /// </summary>
 public class DimTests
 {
-    public DimTests() => RuntimeThread.Ensure();
-
     private static Dim D(params int[] c) => Dim.Parse("V{" + string.Join(" ", c.Select((x, i) => (x, i)).Where(p => p.x != 0)
         .Select(p => $"{RuntimeOptions.s_default_unit_system.Dimensions[p.i].Name} {p.x}")) + "}");
 

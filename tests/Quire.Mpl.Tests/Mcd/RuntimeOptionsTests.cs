@@ -1,5 +1,4 @@
 using Quire.Mcd;
-using Quire.Mpl.Internal;
 
 namespace Quire.Mpl.Tests.Mcd;
 
@@ -9,8 +8,6 @@ namespace Quire.Mpl.Tests.Mcd;
 /// </summary>
 public class RuntimeOptionsTests
 {
-    public RuntimeOptionsTests() => RuntimeThread.Ensure();
-
     private static T OnNewThread<T>(Func<T> f)
     {
         T result = default!;

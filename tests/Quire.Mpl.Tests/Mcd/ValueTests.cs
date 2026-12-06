@@ -1,5 +1,4 @@
 using Quire.Mcd;
-using Quire.Mpl.Internal;
 using Quire.Mpl.Run;
 
 namespace Quire.Mpl.Tests.Mcd;
@@ -11,8 +10,6 @@ namespace Quire.Mpl.Tests.Mcd;
 /// </summary>
 public class ValueTests
 {
-    public ValueTests() => RuntimeThread.Ensure();
-
     private static readonly Dim Length = Dim.Parse("V{Length 60000}");
 
     private static unsafe (bool, int) IsInt(double d)

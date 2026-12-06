@@ -55,5 +55,5 @@ public sealed partial class Factory : IFactoryFactory
         return f;
     }
 
-    private static IFactory CreateFactory() => new Internal.EngineFactory();
+    private static IFactory CreateFactory() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }

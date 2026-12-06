@@ -80,7 +80,6 @@ Splitting one out means creating its target and moving its members in the same c
 |---|---|---|
 | `Quire.Efi` | D2 host | `efibessel_`, `eficalculus_`, `eficore_`, `efidata_`, `efidebug_`, `efifinance_`, `efifitting_`, `efifourier_`, `efigraphics_`, `efiio_`, `efimatrix_`, `efisignal_`, `efisolver_`, `efispecial_`, `efistatistics_`, `efisymbolics_`, `efiwavelets_` |
 | `Quire.Mirror` | support (no Mathcad counterpart) | None |
-| `Quire.Mpl.Runtime` | support (no Mathcad counterpart) | None |
 
 ## Native projects
 

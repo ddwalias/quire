@@ -1,5 +1,4 @@
 using Quire.Mcd;
-using Quire.Mpl.Internal;
 using Quire.Mpl.Run;
 using Type = Quire.Mcd.Type;
 
@@ -11,8 +10,6 @@ namespace Quire.Mpl.Tests.Mcd;
 /// </summary>
 public class UnitSystemTests
 {
-    public UnitSystemTests() => RuntimeThread.Ensure();
-
     private static UnitSystem Si => RuntimeOptions.s_default_unit_system;
 
     private static Unit U(string symbol, string quantity, double magnitude, string signature) => new(symbol, symbol, quantity, magnitude, signature);
