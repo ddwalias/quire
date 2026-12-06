@@ -67,7 +67,7 @@ internal partial class RangeTrace
     }
 
     [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Release IL: MoveNext calls match Mathcad only with the yield inside the success branch, and then the index local is hoisted into a state-machine field (<index>5__2) because Roslyn hoists every local whose scope contains a yield; Mathcad keeps it a plain local. Moving the yield out of its scope changes the call order.")]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the odometer index a plain local and branches to the reset path with the yield as fall-through; Roslyn hoists the index into a state-machine field because its scope contains a yield. Measured: direct loop, entry 34 (index hoisted); goto restart, entry 49 (branch layout); continue-based reset, entry 49 (same layout).")]
     private IEnumerator<object[]> MultiRangeEnumerator(IEnumerator<double>[] arguments) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private IEnumerator<object[]> ArgumentEnumerator(object[] ranges)

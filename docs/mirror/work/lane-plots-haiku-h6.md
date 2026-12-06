@@ -62,9 +62,17 @@ Still open in this lane. None of these is exact yet:
 - `Efi.Plot2D.eval_range_plot`: not started. About 380 IL lines.
 - `Efi.Plot2D.try_calc_mt_values`: not started. Has a lambda closure `<try_calc_mt_values>b__18_0`.
 - `Efi.Plot2D.MultiRangeEnumerator`: existing park (MoveNext matches; iterator ordinal shifted by 3 by the generated nested types `RangeEnumerator`, `arg_desc`, `args` that compile before the hand-written members). Needs a generator or project compile-order fix, or a maintainer decision. Not resolvable by hand-written members alone.
-- `Efi.RangeTrace.MultiRangeEnumerator`: existing park (index local hoisted because Roslyn hoists locals whose scope contains a yield). Shapes not re-measured in this lane.
+- `Efi.RangeTrace.MultiRangeEnumerator`: parked with three measured shapes (batch 8).
 
 ## Batch 7: ContourUtil.MakeBLoop (exact)
 
 - Exact: `Efi.ContourUtil.MakeBLoop`, 600 entries. Shape 3 is a flat sequence of guards, each returning after its add. Each four-term test is grouped as `(A && B) && (C && D)`; a flat `A && B && C && D` leaves the false exits in other places (entry 25 and entry 63 in the earlier shapes). Earlier shapes: (1) direct `!(...) || ...` guard, entry 25; (2) `bool notOnEdges` wrapper, entry 41; (3a) flat early return with flat `&&`, entry 25; (3b) grouped first guard, entry 63; (3c) grouped corners, EQUAL.
 - Release IL: PASS, 338 checked.
+
+## Batch 8: RangeTrace.MultiRangeEnumerator (park, three shapes)
+
+- Mathcad keeps the odometer index `i` a plain local, and its reset path is a `brfalse` with the `yield` as fall-through. Roslyn hoists `i` into a state-machine field, because any local whose scope contains a `yield` is hoisted.
+- Shape 1: direct `while (true)` loop with the `yield` inside: entry 34 (`<i>5__2` field vs `stloc.2`).
+- Shape 2: `goto Restart` with the index in a block that holds no `yield`, `range` local, `goto Found`: entry 49 (`brtrue` to the found path vs Mathcad's `brfalse` to the reset path). Entries 1 to 48 match.
+- Shape 3: the same with `if (!range.MoveNext()) { range.Reset(); i--; continue; }`: entry 49 again.
+- Cause: the scope rule, not the source shape. Reverted to the committed stub with the measured reason.
