@@ -2838,42 +2838,42 @@ public partial class RichTextBase
             return null;
         }
         TextPointer textPointer = null;
-        bool flag = stopFlags.HasFlag(TextFromRunsStops.StopOnWhitespace);
-        bool flag2 = stopFlags.HasFlag(TextFromRunsStops.StopOnPunctuation);
-        bool flag3 = stopFlags.HasFlag(TextFromRunsStops.StopOnHyperlink);
-        TextPointer textPointer2 = direction == LogicalDirection.Forward ? range.Start : range.End;
-        TextPointer textPointer3 = direction == LogicalDirection.Forward ? range.End : range.Start;
-        TextPointer insertionPosition = textPointer2.GetInsertionPosition(LogicalDirection.Forward);
-        textPointer3 = textPointer3.GetInsertionPosition(LogicalDirection.Backward);
+        bool stopOnWhitespace = stopFlags.HasFlag(TextFromRunsStops.StopOnWhitespace);
+        bool stopOnPunctuation = stopFlags.HasFlag(TextFromRunsStops.StopOnPunctuation);
+        bool stopOnHyperlink = stopFlags.HasFlag(TextFromRunsStops.StopOnHyperlink);
+        TextPointer rangeStart = direction == LogicalDirection.Forward ? range.Start : range.End;
+        TextPointer rangeEnd = direction == LogicalDirection.Forward ? range.End : range.Start;
+        TextPointer insertionPosition = rangeStart.GetInsertionPosition(LogicalDirection.Forward);
+        rangeEnd = rangeEnd.GetInsertionPosition(LogicalDirection.Backward);
         global::System.Text.StringBuilder stringBuilder = new global::System.Text.StringBuilder();
-        int num = direction == LogicalDirection.Backward ? -1 : 1;
-        int num2 = 1;
-        TextPointer textPointer4 = insertionPosition;
-        while (textPointer4 != null && textPointer3.CompareTo(textPointer4) == num && textPointer == null)
+        int step = direction == LogicalDirection.Backward ? -1 : 1;
+        int advance = 1;
+        TextPointer position = insertionPosition;
+        while (position != null && rangeEnd.CompareTo(position) == step && textPointer == null)
         {
-            DependencyObject adjacentElement = textPointer4.GetAdjacentElement(direction);
-            if (stopFlags != TextFromRunsStops.None && (adjacentElement is Block || adjacentElement is LineBreak || (flag3 && adjacentElement is Hyperlink) || textPointer4.GetPointerContext(direction) == TextPointerContext.EmbeddedElement))
+            DependencyObject adjacentElement = position.GetAdjacentElement(direction);
+            if (stopFlags != TextFromRunsStops.None && (adjacentElement is Block || adjacentElement is LineBreak || (stopOnHyperlink && adjacentElement is Hyperlink) || position.GetPointerContext(direction) == TextPointerContext.EmbeddedElement))
             {
-                textPointer = textPointer4;
+                textPointer = position;
             }
-            else if (textPointer4.GetPointerContext(direction) == TextPointerContext.Text)
+            else if (position.GetPointerContext(direction) == TextPointerContext.Text)
             {
-                string textInRun = textPointer4.GetTextInRun(direction);
+                string textInRun = position.GetTextInRun(direction);
                 int length = textInRun.Length;
-                int num3 = Math.Min(length, Math.Abs(textPointer4.GetOffsetToPosition(textPointer3)));
+                int charCount = Math.Min(length, Math.Abs(position.GetOffsetToPosition(rangeEnd)));
                 int i = 0;
-                int num4 = direction == LogicalDirection.Forward ? 0 : length - 1;
-                for (; i < num3; i++)
+                int startIndex = direction == LogicalDirection.Forward ? 0 : length - 1;
+                for (; i < charCount; i++)
                 {
-                    char c = textInRun[num4 + num * i];
-                    if ((flag && char.IsWhiteSpace(c)) || (flag2 && char.IsPunctuation(c) && !c.Equals('_')))
+                    char c = textInRun[startIndex + step * i];
+                    if ((stopOnWhitespace && char.IsWhiteSpace(c)) || (stopOnPunctuation && char.IsPunctuation(c) && !c.Equals('_')))
                     {
                         break;
                     }
                 }
-                if (i < num3)
+                if (i < charCount)
                 {
-                    TextPointer positionAtOffset = textPointer4.GetPositionAtOffset(i * num);
+                    TextPointer positionAtOffset = position.GetPositionAtOffset(i * step);
                     if (DebugTools.AssertNotNull(positionAtOffset, null).Passed)
                     {
                         textPointer = positionAtOffset;
@@ -2885,22 +2885,22 @@ public partial class RichTextBase
                 }
                 else
                 {
-                    num2 = i;
+                    advance = i;
                     if (direction == LogicalDirection.Forward)
                     {
-                        stringBuilder.Append(textInRun, 0, num2);
+                        stringBuilder.Append(textInRun, 0, advance);
                     }
                     else
                     {
-                        stringBuilder.AppendReverse(textInRun, length - num2, num2);
+                        stringBuilder.AppendReverse(textInRun, length - advance, advance);
                     }
                 }
             }
-            textPointer4 = textPointer4.GetPositionAtOffset(num2 * num);
-            num2 = 1;
+            position = position.GetPositionAtOffset(advance * step);
+            advance = 1;
         }
         partialText = direction == LogicalDirection.Forward ? stringBuilder.ToString() : stringBuilder.ToStringReverse();
-        return textPointer ?? textPointer3;
+        return textPointer ?? rangeEnd;
     }
 
     internal TextPointer GetTextBoundary(LogicalDirection direction, out string partialText, TextFromRunsStops stopFlags = TextFromRunsStops.FindWord)
