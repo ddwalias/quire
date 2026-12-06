@@ -2267,6 +2267,45 @@ btkNMSServiceInfo& btkXArrayBase<btkNMSServiceInfo, btkClassXArrayImpl, btkIterI
 template<>
 ftpEntry& btkXArrayBase<ftpEntry, btkClassXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
 
+// The map iterator impl interface. Slot 4 returns the entry's key, and the entry's value is 8 bytes after it.
+template<class Key>
+class btkMapIterImplBase {
+public:
+    virtual void SetAtFirst() = 0;
+    virtual bool Finished() const = 0;
+    virtual void MoveToNext() = 0;
+    virtual void* Current() const = 0;
+    virtual Key& CurrentKey() const = 0;
+    virtual void RemoveCurrent() = 0;
+};
+
+template<class Key, class Value>
+class btkMapIterBase {
+public:
+    Key& CurrentKey() const;
+    Value& Current() const;
+private:
+    char reserved[8];
+    btkMapIterImplBase<Key>* impl;
+};
+
+template<class Key, class Value> Key& btkMapIterBase<Key, Value>::CurrentKey() const { return impl->CurrentKey(); }
+template<class Key, class Value> Value& btkMapIterBase<Key, Value>::Current() const {
+    return *reinterpret_cast<Value*>(reinterpret_cast<char*>(&impl->CurrentKey()) + 8);
+}
+
+template class btkMapIterBase<int, btkDatagramSocket*>;
+template class btkMapIterBase<char const*, btkLogArea*>;
+template class btkMapIterBase<char const*, btkPropertyMap::MapPropField*>;
+template class btkMapIterBase<char const*, btkImplLogger*>;
+template class btkMapIterBase<char const*, intStruct>;
+template class btkMapIterBase<btkString, char*>;
+template class btkMapIterBase<btkString, btkRegistryData*>;
+template class btkMapIterBase<btkString, btkRegistryUnixNode*>;
+template class btkMapIterBase<btkString, btkString>;
+template class btkMapIterBase<btkString, httpCookie>;
+template class btkMapIterBase<btkString, LogLevelT>;
+
 // The iterator impl interface: the vtable order of the iterator family (SetAtFirst, Finished, MoveToNext,
 // Current, CurrentKey, RemoveCurrent). CurrentKey is used by the map iterators only.
 template<class Element>

@@ -1281,3 +1281,22 @@ EXPORTS
     ??A?$btkXArrayBase@ULogOpT@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAULogOpT@@I@Z @2134
     ??A?$btkXArrayBase@UbtkNMSServiceInfo@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAAEAUbtkNMSServiceInfo@@I@Z @2135
     ??A?$btkXArrayBase@UftpEntry@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAAEAUftpEntry@@I@Z @2136
+    ?Current@?$btkMapIterBase@HPEAVbtkDatagramSocket@@@@QEBAAEAPEAVbtkDatagramSocket@@XZ @3463
+    ?Current@?$btkMapIterBase@PEBDPEAUbtkLogArea@@@@QEBAAEAPEAUbtkLogArea@@XZ @3464
+    ?Current@?$btkMapIterBase@PEBDPEAVMapPropField@btkPropertyMap@@@@QEBAAEAPEAVMapPropField@btkPropertyMap@@XZ @3465
+    ?Current@?$btkMapIterBase@PEBDPEAVbtkImplLogger@@@@QEBAAEAPEAVbtkImplLogger@@XZ @3466
+    ?Current@?$btkMapIterBase@PEBDUintStruct@@@@QEBAAEAUintStruct@@XZ @3467
+    ?Current@?$btkMapIterBase@VbtkString@@PEAD@@QEBAAEAPEADXZ @3468
+    ?Current@?$btkMapIterBase@VbtkString@@PEAVbtkRegistryData@@@@QEBAAEAPEAVbtkRegistryData@@XZ @3469
+    ?Current@?$btkMapIterBase@VbtkString@@PEAVbtkRegistryUnixNode@@@@QEBAAEAPEAVbtkRegistryUnixNode@@XZ @3470
+    ?Current@?$btkMapIterBase@VbtkString@@V1@@@QEBAAEAVbtkString@@XZ @3471
+    ?Current@?$btkMapIterBase@VbtkString@@VhttpCookie@@@@QEBAAEAVhttpCookie@@XZ @3472
+    ?Current@?$btkMapIterBase@VbtkString@@W4LogLevelT@@@@QEBAAEAW4LogLevelT@@XZ @3473
+    ?CurrentKey@?$btkMapIterBase@PEBDPEAUbtkLogArea@@@@QEBAAEAPEBDXZ @3476
+    ?CurrentKey@?$btkMapIterBase@PEBDPEAVMapPropField@btkPropertyMap@@@@QEBAAEAPEBDXZ @3477
+    ?CurrentKey@?$btkMapIterBase@PEBDUintStruct@@@@QEBAAEAPEBDXZ @3478
+    ?CurrentKey@?$btkMapIterBase@VbtkString@@PEAD@@QEBAAEAVbtkString@@XZ @3479
+    ?CurrentKey@?$btkMapIterBase@VbtkString@@PEAVbtkRegistryData@@@@QEBAAEAVbtkString@@XZ @3480
+    ?CurrentKey@?$btkMapIterBase@VbtkString@@PEAVbtkRegistryUnixNode@@@@QEBAAEAVbtkString@@XZ @3481
+    ?CurrentKey@?$btkMapIterBase@VbtkString@@V1@@@QEBAAEAVbtkString@@XZ @3482
+    ?CurrentKey@?$btkMapIterBase@VbtkString@@W4LogLevelT@@@@QEBAAEAVbtkString@@XZ @3483
