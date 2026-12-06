@@ -58,3 +58,10 @@ These markers come from earlier lanes. Their reasons were not re-measured here, 
 - `SelectItems` (parked): Mathcad's static `GetCanSelect` delegate (`<>c` `b__77_0`) is set up before the instance `Contains` closure (`b__77_1`). Natural source order (re-measured here, first difference at IL #6) makes Quire create the instance delegate first. The earlier-lane shapes (field read, method group) are recorded above and not re-measured.
 - `ProcessXamlObject` (parked, not re-measured here): Mathcad's closure 20 comes from the local function `g__GetPastedItemLocation|20_0` and `DisplayClass20_0.b__1`; Quire's body is a stub, so the closure is absent. The earlier-lane shapes stand.
 - Not re-verified in this round: `ProcessXmlSpreadsheet`, `IsItemInView`, `CreateZombies`, `SmartDescendantsSatisfyingCondition`, `WorksheetViewModel` markers (`AddItemAtLocation`, `CanMoveInDirection`, `HandlePageWideSizableHeightChanged`, `HandleHeaderFooterNavigation`, `OnRequestMoveAndResize`, `ChangePageLayoutAndGridAreaIfNeeded`, `SetupDefaultPageLayout`, `Paste`, `HandlePreviewMouseDown`, the `<>O` cache, and `PageBreakCommand`).
+
+## SelectItems shapes (fifth dispatch)
+
+- Shape 1, natural source order (`if (_selectedItems.Any())` filter, then `Where(GetCanSelect)`): first difference at IL #6; Mathcad's static delegate is not created in that position.
+- Shape 2, `Where(GetCanSelect)` first, then the `Any()`-guarded `Contains` filter: first difference at IL #0. Mathcad runs the `_selectedItems.Any()` check first, then the static delegate from the `<>9__` cache.
+- Earlier-lane shapes (field read, method group) are recorded above and were not re-measured this round.
+- Still parked. Next idea not yet tried: keep the source order but make the `Contains` closure non-capturing so both lambdas sit in `<>c`; the closure name would then change, so this needs the owner table recomputed.
