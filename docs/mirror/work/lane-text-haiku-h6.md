@@ -74,3 +74,10 @@ Still open:
 ## Batch 6 (dispatch ctx_7a980c6f66b4)
 
 - `RichTextWithEmbeddedItem` `.ctor`: exact (279 entries; op-level diff shows only truncated field names). The field initializers `_hyperlinkDictionary`, `_whiteboardItems`, `_itemOffsetMap` and `_defaultCloneHelper` run in declaration order before the body, as Mathcad's constructor does; `_richTextWithEmbededItemCloneHelper` is assigned again in the body, as in Mathcad.
+- `RichTextBase` `.ctor`: not landed. The body as written (command bindings, timer, copy/paste handlers, `UndoLimit = -1`) gives 377 entries against Mathcad's 406 at the op level. The gap is Mathcad's field initializers that run before the body: `_splitData = new …(2)`, `OnGotFocusEvent` and `RequestRemove` (delegates that are the `<.ctor>b__93_9` and `b__93_10` closures) and `_redoTextFormatStyleKey = "Normal"`. The closures `b__93_6..8` are also numbered one step off (Mathcad: the timer delegate is `b__93_6`, the `executed` delegate `b__93_8`). The placeholder `{ }` stays, so the gate sees no change.
+
+Open after this batch:
+
+- `PastingHandler`: three measured shapes (60/61, 66, 63); no fourth shape measured in this dispatch. It stays a placeholder.
+- `RichTextBase` `.ctor`: needs the field initializers and closure ordering above.
+- The 10 generated-stub parks: not re-verified in this dispatch.
