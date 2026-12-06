@@ -299,8 +299,62 @@ internal partial class ap
         A_0.d = bq.c(Direction.Left, parent[indexInParent]).f();
     }
 
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private void q(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void q(ao A_0)
+    {
+        MathNode current = A_0.b.Current;
+        if (!current.IsPlaceholder)
+        {
+            return;
+        }
+
+        MathNode parent = current.Parent;
+        int indexInParent;
+        if (parent.Family != OperatorFamily.Program)
+        {
+            return;
+        }
+
+        if (parent.ChildCount == 1)
+        {
+            if (parent.IsInherentChildOfParent)
+            {
+                return;
+            }
+
+            A_0.f = true;
+            MathNode mathNode = c().e().c();
+            MathNode.Utilities.ReplaceNode(parent, mathNode);
+            A_0.d = new NavigatorState(mathNode);
+            return;
+        }
+
+        A_0.f = true;
+        indexInParent = current.IndexInParent;
+        parent.RemoveChildren(indexInParent, 1);
+        if (A_0.c == Direction.Right)
+        {
+            if (indexInParent < parent.ChildCount)
+            {
+                A_0.d = bq.c(Direction.Left, parent[indexInParent]).f();
+            }
+            else
+            {
+                A_0.d = bq.c(Direction.Right, parent[parent.ChildCount - 1]).f();
+            }
+        }
+        else if (A_0.c == Direction.Left)
+        {
+            if (indexInParent > 0)
+            {
+                A_0.d = bq.c(Direction.Right, parent[indexInParent - 1]).f();
+            }
+            else
+            {
+                A_0.d = bq.c(Direction.Left, parent[0]).f();
+            }
+        }
+    }
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void p(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private static void o(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
