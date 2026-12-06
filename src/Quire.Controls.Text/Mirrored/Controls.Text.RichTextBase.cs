@@ -422,7 +422,77 @@ public partial class RichTextBase
 
     private readonly global::System.Windows.Threading.DispatcherTimer _spellCheckActivationTimer;
 
-    public RichTextBase() { }
+    public RichTextBase()
+    {
+        Background = global::System.Windows.Media.Brushes.Transparent;
+        CommandBindings.Add(new CommandBinding(RegionCommands.Replace, HandleReplace, CanReplace));
+        CommandBindings.Add(new CommandBinding(SetCurrentProofingLanguageCommand, HandleSetCurrentProofingLanguage, CanSetCurrentProofingLanguage));
+        CommandBindings.Add(new CommandBinding(ClearTextFormatCommand, HandleClearTextFormat, (object sender, CanExecuteRoutedEventArgs args) =>
+        {
+            args.CanExecute = ClearTextFormatCanExecute(args.Parameter);
+        }));
+        CommandBindings.Add(new CommandBinding(ApplyTextStyleCommand, HandleApplyTextStyle, (object sender, CanExecuteRoutedEventArgs args) =>
+        {
+            args.CanExecute = ApplyTextStyleCanExecute(args.Parameter);
+        }));
+        CommandBindings.Add(new CommandBinding(ToggleSubscriptCommand, HandleToggleSubscriptCommand, (object sender, CanExecuteRoutedEventArgs args) =>
+        {
+            args.CanExecute = ToggleSubSuperscriptCommandCanExecute(args.Parameter);
+        }));
+        CommandBindings.Add(new CommandBinding(ToggleSuperscriptCommand, HandleToggleSuperscriptCommand, (object sender, CanExecuteRoutedEventArgs args) =>
+        {
+            args.CanExecute = ToggleSubSuperscriptCommandCanExecute(args.Parameter);
+        }));
+        WpfUtils.AddPreemptiveCommandBinding(this, ApplicationCommands.Paste, null, CanExecutePasteIntoTextRegion, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, ApplicationCommands.Copy, OnPreviewCopy, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, ApplicationCommands.Cut, OnPreviewCopy, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.Backspace, OnPreviewBackspace, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.EnterLineBreak, OnPreviewEnter, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.EnterParagraphBreak, OnPreviewEnter, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.ToggleSubscript, (object sender, ExecutedRoutedEventArgs args) =>
+        {
+            args.Handled = true;
+        }, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.ToggleSuperscript, (object sender, ExecutedRoutedEventArgs args) =>
+        {
+            args.Handled = true;
+        }, null, bindingMarksEventAsHandled: false);
+        WpfUtils.AddPreemptiveCommandBinding(this, EditingCommands.CorrectSpellingError, OnCorrectSpellingError, null, bindingMarksEventAsHandled: false);
+        {
+            ExecutedRoutedEventHandler executed = delegate
+            {
+            };
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectDownByLine, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectDownByPage, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectDownByParagraph, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectUpByLine, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectUpByPage, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectUpByParagraph, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectLeftByCharacter, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectLeftByWord, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectRightByCharacter, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectRightByWord, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectToDocumentStart, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectToLineStart, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectToDocumentEnd, executed, ShouldNoOpOnSelection));
+            CommandBindings.Add(new CommandBinding(EditingCommands.SelectToLineEnd, executed, ShouldNoOpOnSelection));
+        }
+        TextChanged += HandleTextChanged;
+        SelectionChanged += HandleSelectionChanged;
+        InitializeFeatureFlagCommandBindings();
+        IsVisibleChanged += (object sender, DependencyPropertyChangedEventArgs args) =>
+        {
+            HandleIsVisibleChanged();
+        };
+        _spellCheckActivationTimer = new global::System.Windows.Threading.DispatcherTimer(global::System.TimeSpan.FromMilliseconds(500L), global::System.Windows.Threading.DispatcherPriority.Background, (global::System.EventHandler)delegate
+        {
+            AttemptActivatingSpellCheck();
+        }, Dispatcher);
+        DataObject.AddCopyingHandler(this, CopyingHandler);
+        DataObject.AddPastingHandler(this, PastingHandler);
+        UndoLimit = -1;
+        InitializePasteCommand();
+    }
 
     private void InitializePasteCommand()
     {
@@ -1543,7 +1613,7 @@ public partial class RichTextBase
         return flag;
     }
 
-    private readonly global::System.Collections.Generic.Queue<double> _splitData;
+    private readonly global::System.Collections.Generic.Queue<double> _splitData = new global::System.Collections.Generic.Queue<double>(2);
 
     [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the outer method is exact but its Each lambda calls TextFormat.get_TextDecorations with callvirt where Mathcad uses call on the non-virtual getter (compiler shape); idiomatic and ?. forms both emit callvirt")]
     protected void UpdateCurrentRuns(global::System.Windows.Documents.TextRange range, bool isNewRun = false, bool textRemoved = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -2376,9 +2446,13 @@ public partial class RichTextBase
         }
     }
 
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnGotFocusEvent;
+    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem> OnGotFocusEvent = delegate
+    {
+    };
 
-    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Direction> RequestRemove;
+    public event global::System.Action<global::Quire.Controls.Core.IWhiteboardItem, global::Quire.Direction> RequestRemove = delegate
+    {
+    };
 
     private double Baseline
     {
@@ -2646,7 +2720,7 @@ public partial class RichTextBase
 
     private string _oldTextFormatStyleKey;
 
-    private string _redoTextFormatStyleKey;
+    private string _redoTextFormatStyleKey = "Normal";
 
     private global::System.Collections.Generic.IList<string> _undoRunsTextStyleKey;
 
