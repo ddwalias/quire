@@ -783,6 +783,99 @@ internal partial class a2
         }
     }
 
+    private void a(b_ state)
+    {
+        MathNode insertedNode = state.d_;
+        if (!insertedNode.IsPairNarySubElement && !insertedNode.IsPairNary)
+        {
+            return;
+        }
+
+        if (insertedNode.IsPairNarySubElement)
+        {
+            state.j = true;
+        }
+
+        MathNode node = state.b__;
+        NavigatorState navigator = state.c_.HasValue ? state.c_.Value : new NavigatorState(node);
+        if (!node.IsPairNary || navigator.CaretSide != Direction.Indeterminate)
+        {
+            return;
+        }
+
+        if (insertedNode.DescriptorName != node.DescriptorName)
+        {
+            if (insertedNode.ParentPairNaryDescriptorName != node.DescriptorName)
+            {
+                return;
+            }
+        }
+
+        state.j = true;
+        if (node.HasLastElement && navigator.NodeSide == Direction.Right)
+        {
+            if (node.PairNaryNodeCoincideWithMiddleSubOperator(insertedNode.DescriptorName))
+            {
+                node.InsertChildren(node.ChildCount - 1, state.c().c());
+                state.i = new NavigatorState(node, Direction.Indeterminate, Direction.Right);
+                node.IsAlternateFormPairNary = insertedNode.DescriptorName == node.AlternateMiddleElementDescriptorName;
+            }
+        }
+        else if (navigator.OperatorPartIndex == 0)
+        {
+            if (node.PairNaryNodeCoincideWithMiddleSubOperator(insertedNode.DescriptorName))
+            {
+                MathNode parent = node.Parent;
+                int indexInParent = node.IndexInParent;
+                MathNode previousNode = null;
+                int? operatorPartIndex = null;
+                if (node.IndexInParent > 0)
+                {
+                    previousNode = parent[indexInParent - 1];
+                    operatorPartIndex = previousNode.NavigablePartCount;
+                }
+
+                if (parent.Family == OperatorFamily.Program
+                    && previousNode != null
+                    && previousNode.DescriptorName == node.DescriptorName
+                    && !previousNode.HasLastElement
+                    && previousNode.PairNaryNodeCoincideWithMiddleSubOperator(insertedNode.DescriptorName))
+                {
+                    previousNode.MergeNode(node);
+                    parent.RemoveChildren(indexInParent, 1);
+                    state.i = new NavigatorState(previousNode, Direction.Indeterminate, operatorPartIndex);
+                    previousNode.IsAlternateFormPairNary = insertedNode.DescriptorName == previousNode.AlternateMiddleElementDescriptorName;
+                }
+            }
+        }
+        else if (insertedNode.DescriptorName == node.FirstElementDescriptorName
+            || insertedNode.DescriptorName == node.DescriptorName)
+        {
+            MathNode parent = node.Parent;
+            if (parent.Family != OperatorFamily.Program)
+            {
+                parent = state.c().a("PROGRAM", global::System.Array.Empty<MathNode>());
+                MathNode.Utilities.InsertAsParent(node, parent, 0);
+            }
+
+            int operatorPartIndex = navigator.OperatorPartIndex.Value;
+            int splitIndex = node.NavigablePartPositions[operatorPartIndex];
+            bool isAlternateForm = node.IsAlternateFormPairNary;
+            MathNode splitNode = node.SplitNode(splitIndex);
+            splitNode.IsAlternateFormPairNary = isAlternateForm;
+            parent.InsertChildren(node.IndexInParent + 1, splitNode);
+            state.i = new NavigatorState(splitNode, Direction.Indeterminate, Direction.Left);
+        }
+        else if (navigator.OperatorPartIndex > 0
+            && (!node.HasLastElement || navigator.OperatorPartIndex < node.ElementsCount - 1)
+            && insertedNode.DescriptorName
+                == (node.IsAlternateFormPairNary ? node.MiddleElementDescriptorName : node.AlternateMiddleElementDescriptorName))
+        {
+            node.IsAlternateFormPairNary = !node.IsAlternateFormPairNary;
+            state.i = navigator;
+        }
+    }
+
     private static bool a(IMathNodeDescriptor first, IMathNodeDescriptor second)
     {
         if (second.ChildCount != first.ChildCount)
