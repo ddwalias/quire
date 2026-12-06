@@ -22,6 +22,16 @@ BtkErrorT btkThread::SetPriority(PriorityT)
     return static_cast<BtkErrorT>(0);
 }
 
+extern "C" BtkErrorT btkThread_BindToProcessor(btkThread* thread, unsigned int);
+
+extern "C" BtkErrorT btkThread_BindToProcessor(btkThread* thread, unsigned int)
+{
+    if (thread) {
+        return static_cast<BtkErrorT>(0);
+    }
+    return static_cast<BtkErrorT>(0x23);
+}
+
 class btkThrFactory {
 public:
     static BtkErrorT ShutdownAll();
@@ -48,7 +58,16 @@ class btkMessage {
 public:
     BtkErrorT CreateBodyStream(btkOStream**);
     BtkErrorT SetLinkToBody(btkURI const&);
+    unsigned __int64 GetSize() const;
+private:
+    char reserved[0x10];
+    unsigned __int64 size;
 };
+
+unsigned __int64 btkMessage::GetSize() const
+{
+    return size;
+}
 
 BtkErrorT btkMessage::CreateBodyStream(btkOStream**)
 {

@@ -70,10 +70,11 @@ btkMsgPeer const* btkMsgEnvelope::GetTo() const
 
 class btkMsgPeer {
 public:
+    virtual BtkErrorT StripNonAccessibleEndpoints(btkMsgPeer const*);
     unsigned int CountEndpoints() const;
     btkCommEndpoint const* GetEndpoint(unsigned int index) const;
 private:
-    char reserved[0x28];
+    char reserved[0x20];
     btkCommEndpoint** endpoints;
     unsigned int endpointCount;
 };
@@ -86,4 +87,12 @@ unsigned int btkMsgPeer::CountEndpoints() const
 btkCommEndpoint const* btkMsgPeer::GetEndpoint(unsigned int index) const
 {
     return index < endpointCount ? endpoints[index] : nullptr;
+}
+
+BtkErrorT btkMsgPeer::StripNonAccessibleEndpoints(btkMsgPeer const* other)
+{
+    if (other) {
+        return static_cast<BtkErrorT>(0);
+    }
+    return static_cast<BtkErrorT>(0x23);
 }

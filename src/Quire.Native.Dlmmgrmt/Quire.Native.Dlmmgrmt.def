@@ -2,6 +2,8 @@ EXPORTS
     ??8btkInterface@@AEAA_NAEBV0@@Z @64
     ??8btkIntfFactory@@AEAA_NAEBV0@@Z @65
     ?GetID@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBA?AUUniIdT@@XZ @115
+    ?GetImplLevel@btkInterface@@UEBAFXZ @116
+    ?GetMinCompatLevel@btkInterface@@UEBAFXZ @119
     ?GetOwner@ManagedOpaqueSession@btkSvcClntSessionRegistry@@UEBAPEBDXZ @122
     ?GetSession@ManagedOpaqueSession@btkSvcClntSessionRegistry@@QEBAPEAUOpaqueClientSession@btkSvcSession@@XZ @125
     ?GetURI@ManagedOpaqueSession@btkSvcClntSessionRegistry@@QEBAPEBDXZ @127

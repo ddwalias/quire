@@ -53,8 +53,10 @@
   <ItemGroup>
     <ClCompile Include="asyncoremt_async.cpp" />
     <ClCompile Include="asyncoremt_commendpoint.cpp" />
+    <ClCompile Include="asyncoremt_evnotify.cpp" />
     <ClCompile Include="asyncoremt_evobject.cpp" />
     <ClCompile Include="asyncoremt_msg.cpp" />
+    <ClCompile Include="asyncoremt_msgchannel.cpp" />
     <ClCompile Include="asyncoremt_thread.cpp" />
     <ClCompile Include="asyncoremt_thrattrs.cpp" />
   </ItemGroup>

@@ -14,8 +14,8 @@
 | Project | Original exports | Exact (in `.def`) | Parked | Blocked | Not yet done |
 |---|---:|---:|---:|---:|---:|
 | `Quire.Native.Lutilsmt` | 207 | 21 | 0 | 1 | 185 |
-| `Quire.Native.Dlmmgrmt` | 177 | 12 | 3 | 0 | 162 |
-| `Quire.Native.Asyncoremt` | 861 | 45 | 2 | 2 | 812 |
+| `Quire.Native.Dlmmgrmt` | 177 | 14 | 3 | 0 | 160 |
+| `Quire.Native.Asyncoremt` | 861 | 59 | 2 | 2 | 798 |
 
 ## Exact batches
 
@@ -44,6 +44,14 @@ virtual members starts its fields after an 8-byte vptr, and the padding counts i
   `btkMsgPeer::GetEndpoint`, `btkMsgEnvelope` `GetSequence`/`GetReplyOnSequence`/`AccessData`, `btkEvObject::GetBaseLogger`,
   `btkThread` `BindToProcessor`/`SetPriority`, `btkThrFactory::ShutdownAll`, `btkThrGroup::DoShutdown`,
   `btkMessage` `CreateBodyStream`/`SetLinkToBody`, `btkMsgTransport` `RegisterNew`/`UnRegister` (14).
+
+- Batch 3 (asyncoremt): `btkEvCompletionQueue` `GetFailID`/`GetQueHandler`, `btkEvBaseHandler::GetEvent`, `btkMessage::GetSize`,
+  `btkMsgChannel::EnableTunneling`, `btkMsgPeer::StripNonAccessibleEndpoints` (now virtual, so its padding is 0x20),
+  `EvNotifyT` `GetOpaqueBase`/`GetOpaquePayload`, C wrappers `btkThrAttrs_GetInitialPriority`/`GetStackSize`/`IsDetached`/
+  `GetStackAddr`/`SetStackAddr` and `btkThread_BindToProcessor` (14). Dlmmgrmt batch 3: `btkInterface::GetImplLevel` and
+  `GetMinCompatLevel` (tagged factory pointer, word at +0x90/+0x92 of `IntfFactoryEntryT`) (2).
+  Shape learned: a status result that is 0 or 0x23 by a null test compiles to `xor eax; mov ecx,23h; test; cmove` only
+  when written as `if (p) return 0; return 0x23;`. The `if (!p) result = 0x23;` and ternary forms gave `cmovne`.
 
 ## Parked and blocked
 

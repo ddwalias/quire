@@ -15,14 +15,21 @@ EXPORTS
     ?DoDisableLow@btkEvBaseHandler@@EEAA_NXZ @456
     ?DoEnableLow@btkEvBaseHandler@@EEAA_N_N@Z @457
     ?DoShutdown@btkThrGroup@@EEAA?AW4BtkErrorT@@XZ @466
+    ?EnableTunneling@btkMsgChannel@@UEAA?AW4BtkErrorT@@XZ @473
     ?GetBaseLogger@btkEvObject@@EEBAPEAVbtkLogger@@XZ @501
     ?GetEndpoint@btkMsgPeer@@QEBAPEBVbtkCommEndpoint@@I@Z @506
+    ?GetEvent@btkEvBaseHandler@@QEBAPEAUEvEventT@@XZ @508
+    ?GetFailID@btkEvCompletionQueue@@QEBA_KXZ @510
     ?GetFrom@btkMsgEnvelope@@QEBAPEBVbtkMsgPeer@@XZ @511
     ?GetInitialPriority@btkThrAttrs@@QEBA?AW4PriorityT@@XZ @516
     ?GetMsgVersion@btkMsgEnvelope@@QEBAFXZ @518
     ?GetName@btkThrAttrs@@QEBAPEBDXZ @520
+    ?GetOpaqueBase@EvNotifyT@@AEBA_KXZ @523
+    ?GetOpaquePayload@EvNotifyT@@QEBAPEAXXZ @524
+    ?GetQueHandler@btkEvCompletionQueue@@QEBAPEAVbtkEvHandler@@XZ @527
     ?GetReplyOnSequence@btkMsgEnvelope@@UEBA_KXZ @528
     ?GetSequence@btkMsgEnvelope@@UEBA_KXZ @530
+    ?GetSize@btkMessage@@QEBA_KXZ @532
     ?GetStackSize@btkThrAttrs@@QEBA_KXZ @534
     ?GetTo@btkMsgEnvelope@@QEBAPEBVbtkMsgPeer@@XZ @539
     ?IsActive@btkEvObject@@IEBA_NXZ @555
@@ -43,4 +50,11 @@ EXPORTS
     ?SetMsgVersion@btkMsgEnvelope@@QEAAXF@Z @748
     ?SetPriority@btkThread@@QEAA?AW4BtkErrorT@@W4PriorityT@@@Z @752
     ?ShutdownAll@btkThrFactory@@SA?AW4BtkErrorT@@XZ @767
+    ?StripNonAccessibleEndpoints@btkMsgPeer@@UEAA?AW4BtkErrorT@@PEBV1@@Z @786
     ?UnRegister@btkMsgTransport@@SAPEAV1@I@Z @795
+    btkThrAttrs_GetInitialPriority @823
+    btkThrAttrs_GetStackAddr @825
+    btkThrAttrs_GetStackSize @826
+    btkThrAttrs_IsDetached @828
+    btkThrAttrs_SetStackAddr @832
+    btkThread_BindToProcessor @855

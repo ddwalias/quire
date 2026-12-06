@@ -1,7 +1,11 @@
-// btkThrAttrs members of asyncoremt.dll: the stack address, the attribute word and the name buffer are read in place.
+// btkThrAttrs members and C wrappers of asyncoremt.dll: the stack address, the attribute word and the name buffer are
+// read in place.
 
 enum BtkErrorT {};
 enum PriorityT {};
+class btkThrAttrs;
+
+extern "C" void* btkThrAttrs_GetStackAddr(btkThrAttrs const*);
 
 class btkThrAttrs {
 public:
@@ -12,6 +16,7 @@ public:
     const char* GetName() const;
     unsigned __int64 GetStackSize() const;
     PriorityT GetInitialPriority() const;
+    friend void* btkThrAttrs_GetStackAddr(btkThrAttrs const*);
 private:
     void* stackAddress;
     char name[0x40];
@@ -51,4 +56,33 @@ unsigned __int64 btkThrAttrs::GetStackSize() const
 PriorityT btkThrAttrs::GetInitialPriority() const
 {
     return static_cast<PriorityT>(static_cast<int>(attributes << 26) >> 28);
+}
+
+extern "C" {
+
+void* btkThrAttrs_GetStackAddr(btkThrAttrs const* attrs)
+{
+    return attrs ? attrs->stackAddress : nullptr;
+}
+
+PriorityT btkThrAttrs_GetInitialPriority(btkThrAttrs const* attrs)
+{
+    return attrs ? attrs->GetInitialPriority() : static_cast<PriorityT>(0);
+}
+
+unsigned __int64 btkThrAttrs_GetStackSize(btkThrAttrs const* attrs)
+{
+    return attrs ? attrs->GetStackSize() : 0;
+}
+
+int btkThrAttrs_IsDetached(btkThrAttrs const* attrs)
+{
+    return attrs ? static_cast<int>(attrs->IsDetached()) : 0;
+}
+
+BtkErrorT btkThrAttrs_SetStackAddr(btkThrAttrs* attrs, void*)
+{
+    return attrs ? static_cast<BtkErrorT>(0x22) : static_cast<BtkErrorT>(0x23);
+}
+
 }

@@ -1,6 +1,8 @@
 // btkEvObject, btkEvBaseHandler and btkEvCompletionQueue members of asyncoremt.dll that read only their own fields.
 
 enum BtkErrorT {};
+struct EvEventT;
+class btkEvHandler;
 
 class btkLogger;
 
@@ -70,11 +72,20 @@ void btkEvObject::ClearEvsMask(int mask)
 }
 
 class btkEvBaseHandler {
+public:
+    EvEventT* GetEvent() const;
 private:
     bool operator==(btkEvBaseHandler const&);
     virtual bool DoDisableLow();
     virtual bool DoEnableLow(bool);
+    char reserved[0x8];
+    EvEventT* event;
 };
+
+EvEventT* btkEvBaseHandler::GetEvent() const
+{
+    return event;
+}
 
 bool btkEvBaseHandler::operator==(btkEvBaseHandler const&)
 {
@@ -92,9 +103,25 @@ bool btkEvBaseHandler::DoEnableLow(bool)
 }
 
 class btkEvCompletionQueue {
+public:
+    unsigned __int64 GetFailID() const;
+    btkEvHandler* GetQueHandler() const;
 private:
     bool operator==(btkEvCompletionQueue const&);
+    char reserved[0x8];
+    unsigned __int64 failId;
+    btkEvHandler* queHandler;
 };
+
+unsigned __int64 btkEvCompletionQueue::GetFailID() const
+{
+    return failId;
+}
+
+btkEvHandler* btkEvCompletionQueue::GetQueHandler() const
+{
+    return queHandler;
+}
 
 bool btkEvCompletionQueue::operator==(btkEvCompletionQueue const&)
 {
