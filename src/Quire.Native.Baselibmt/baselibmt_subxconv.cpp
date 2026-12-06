@@ -399,6 +399,7 @@ protected:
 class btkWStrFunc {
 public:
     static int CharLen(wchar_t const*);
+    static int CharCmp(wchar_t const*, wchar_t const*);
     static int StrCSpn(wchar_t const*, wchar_t const*);
     static int StrColl(wchar_t const*, wchar_t const*);
     static int StrSpn(wchar_t const*, wchar_t const*);
@@ -1086,6 +1087,7 @@ private:
 
 class btkMemFSys {
 public:
+    bool NameIsValid(char const*);
     virtual void OnCreateEntry(btkMFSEntry*);
     virtual void OnRemoveEntry(btkMFSEntry*);
 };
@@ -3073,6 +3075,34 @@ btkDNSErr btkDNSHeader::GetOpCode() const { return static_cast<btkDNSErr>((*rein
 int btkDNSHeader::GetResponseCode() const { return reinterpret_cast<unsigned char const*>(this)[3] & 0xf; }
 bool btkDNSHeader::IsQuery() const { return ((*reinterpret_cast<unsigned int const*>(this) >> 23) & 1) == 0; }
 void btkDNSHeader::SetQuery() { *reinterpret_cast<unsigned int*>(this) &= 0xff7fffff; }
+int btkWStrFunc::CharCmp(wchar_t const* first, wchar_t const* second) {
+    wchar_t const firstValue = *first;
+    if (firstValue == *second) {
+        return 0;
+    }
+    return firstValue > *second ? 1 : -1;
+}
+bool btkMemFSys::NameIsValid(char const* name) {
+    if (name != nullptr) {
+        return *name == '/';
+    }
+    return false;
+}
+bool Is64BaseCharacter(char c) {
+    if (static_cast<unsigned char>(c - 'A') <= 25) {
+        return true;
+    }
+    if (static_cast<unsigned char>(c - 'a') <= 25) {
+        return true;
+    }
+    if (static_cast<unsigned char>(c - '0') <= 9) {
+        return true;
+    }
+    if ((static_cast<unsigned char>(c - '+') & 0xFB) == 0) {
+        return true;
+    }
+    return c == '=';
+}
 char uriEscape4(char c) {
     unsigned char nibble = static_cast<unsigned char>(c) & 0x0F;
     return static_cast<char>((nibble >= 10 ? 'W' : '0') + nibble);

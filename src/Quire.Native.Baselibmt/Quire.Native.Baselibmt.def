@@ -1348,3 +1348,6 @@ EXPORTS
     ??0btkPathTree@@QEAA@$$QEAV0@@Z @949
     ?IsRoot@btkPathTree@@QEBA_NXZ @4582
     ?IsDescendant@btkPathTree@@QEBA_NXZ @4468
+    ?CharCmp@btkWStrFunc@@SAHPEB_W0@Z @3164
+    ?NameIsValid@btkMemFSys@@QEAA_NPEBD@Z @4754
+    ?Is64BaseCharacter@@YA_ND@Z @4436
