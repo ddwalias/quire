@@ -99,3 +99,8 @@ Still open in this lane. None of these is exact yet:
 
 - Quire.EfiplotImpl: exact members landed (polyArea, CreateStatsVector, traceInterior, PointEnumerator, MakeBLoop, eval_range_plot). Parks with three measured shapes: IsPureReal, AxisStats.Merge, getCell, EliminateCollinearPoints, QuickTrace.AddPoint, VectorTrace.PointEnumerator, RangeTrace.MultiRangeEnumerator, Plot2D.try_calc_mt_values, Plot2D.MultiRangeEnumerator. Two of the parks (Plot2D iterator, try_calc_mt_values) are blocked by the generated nested types shifting the ordinal by three; that needs a generator or compile-order decision.
 - Quire.Controls.Plots: EquationList, CompareXmls and the PlotControl constructor ordinal are landed. About 20 managed stubs remain open and are not yet assessed (for example `KeepGraphMinSize`, `SetXmlNode` in `AxisModel`, `createPlot` in `PlotModel`, `GetMajorTickmaks` and `GetRelativeDistanceInWorld`, plus dependency-property callbacks in `EvaluativeEquationControl`). These are the next work before worker_done.
+
+## Controls.Plots ownership (open question to coordinator)
+
+- The 20 open members from `tools/worker-kit/openstubs.py` (gate: 20 generated stubs, 2 pairing misses) all carry MirrorBlocked reasons. Batch 11 of `lane-controls-plots-haiku-c.md` (task_17e47f30dbb3) records three measured shapes for most of them. Haiku-controls-plots-b3 and b5 worktrees are also active on Controls.Plots.
+- Not touching these members until the coordinator confirms which lane owns them.
