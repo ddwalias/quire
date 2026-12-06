@@ -54,16 +54,6 @@ public partial class Function
     [global::Quire.Mirror.MirrorStub]
     public object Invoke10(object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9, object arg10) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
-    public object Hidden1(object cwd, object arg1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public object Hidden2(object cwd, object arg1, object arg2) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public object Hidden3(object cwd, object arg1, object arg2, object arg3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public object Hidden4(object cwd, object arg1, object arg2, object arg3, object arg4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public object Hidden5(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     public object Hidden6(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorStub]
     public object Hidden7(object cwd, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7) => throw global::Quire.Mirror.MirrorStub.NotImplemented();

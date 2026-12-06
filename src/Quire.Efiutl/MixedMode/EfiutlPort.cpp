@@ -354,16 +354,31 @@ namespace Quire { namespace Efi { namespace User {
         [Quire::Mirror::MirrorStubAttribute]
         __declspec(noinline) System::Object^ Invoke10(System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6, System::Object^ arg7, System::Object^ arg8, System::Object^ arg9, System::Object^ arg10) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
 
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline) System::Object^ Hidden1(System::Object^ cwd, System::Object^ arg1) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline) System::Object^ Hidden2(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline) System::Object^ Hidden3(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline) System::Object^ Hidden4(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
-        [Quire::Mirror::MirrorStubAttribute]
-        __declspec(noinline) System::Object^ Hidden5(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
+        __declspec(noinline) System::Object^ Hidden1(System::Object^ cwd, System::Object^ arg1)
+        {
+            m_cwd = cwd;
+            return Invoke1(arg1);
+        }
+        __declspec(noinline) System::Object^ Hidden2(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2)
+        {
+            m_cwd = cwd;
+            return Invoke2(arg1, arg2);
+        }
+        __declspec(noinline) System::Object^ Hidden3(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3)
+        {
+            m_cwd = cwd;
+            return Invoke3(arg1, arg2, arg3);
+        }
+        __declspec(noinline) System::Object^ Hidden4(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4)
+        {
+            m_cwd = cwd;
+            return Invoke4(arg1, arg2, arg3, arg4);
+        }
+        __declspec(noinline) System::Object^ Hidden5(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5)
+        {
+            m_cwd = cwd;
+            return Invoke5(arg1, arg2, arg3, arg4, arg5);
+        }
         [Quire::Mirror::MirrorStubAttribute]
         __declspec(noinline) System::Object^ Hidden6(System::Object^ cwd, System::Object^ arg1, System::Object^ arg2, System::Object^ arg3, System::Object^ arg4, System::Object^ arg5, System::Object^ arg6) { throw Quire::Mirror::MirrorStub::NotImplemented(); }
         [Quire::Mirror::MirrorStubAttribute]
