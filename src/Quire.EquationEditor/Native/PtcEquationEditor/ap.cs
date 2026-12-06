@@ -53,8 +53,19 @@ internal partial class ap
         }
     }
 
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs (initlocals / branch offset)")]
-    private static void ak(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    [System.Runtime.CompilerServices.SkipLocalsInit]
+    private static void ak(ao A_0)
+    {
+        if (A_0.b.Current.DescriptorName != "LIMIT_SIDE")
+        {
+            return;
+        }
+
+        A_0.f = true;
+        ((LimitSideNodeInfo)A_0.b.Current.NodeInfo).Value = LimitSideNodeInfo.LimitSide.TwoSided;
+        A_0.d = new NavigatorState(A_0.b.Current);
+    }
 
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
     private void aj(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -82,12 +93,65 @@ internal partial class ap
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState b(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private bool a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void af(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private void ae(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private void ad(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private void ac(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private void ae(ao A_0)
+    {
+        MathNode current = A_0.b.Current;
+        if (current == null || !current.IsLeafOperator || A_0.b.CaretSide != Direction.Indeterminate)
+        {
+            return;
+        }
+
+        A_0.f = true;
+        MathNode mathNode = c().e().c();
+        MathNode.Utilities.ReplaceNode(current, mathNode);
+        A_0.d = bq.c(Direction.Left, mathNode).f();
+    }
+    [MirrorVerified("Release IL")]
+    private void ad(ao A_0)
+    {
+        MathNode current = A_0.b.Current;
+        if (current == null || !current.ReplaceWithChildOnDelete.HasValue)
+        {
+            return;
+        }
+
+        A_0.f = true;
+        if (b(current))
+        {
+            MathNode mathNode = current[current.ReplaceWithChildOnDelete.Value];
+            MathNode.Utilities.ReplaceNode(current, mathNode);
+            A_0.d = bq.c(Direction.Right, mathNode).f();
+        }
+        else
+        {
+            A_0.d = NavigatorState.Empty;
+        }
+    }
+    [MirrorVerified("Release IL")]
+    private void ac(ao A_0)
+    {
+        MathNode current = A_0.b.Current;
+        if (current.ChildCount != 1 || !current.IsFullContainer || current.Fixity == Fixity.Outfix || current.IsNary)
+        {
+            return;
+        }
+
+        Fixity fixity = current.Fixity;
+        if (!((A_0.b.CaretSide == Direction.Indeterminate || fixity != Fixity.Prefix || (A_0.b.CaretSide != Direction.Right && A_0.c != Direction.Left)) && (fixity != Fixity.Suffix || (A_0.b.CaretSide != Direction.Left && A_0.c != Direction.Right))))
+        {
+            return;
+        }
+
+        A_0.f = true;
+        MathNode mathNode = current[0];
+        MathNode.Utilities.ReplaceNode(current, mathNode);
+        MathNode parent = mathNode.Parent;
+        int indexInParent = mathNode.IndexInParent;
+        c().b().a(parent);
+        c().d().a(mathNode.EquationRootNode, A_0.h);
+        A_0.d = bq.c(Direction.Left, parent[indexInParent]).f();
+    }
     private void ab(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void aa(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private void z(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
@@ -298,7 +362,24 @@ internal partial class ap
 
     private void a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1, global::Quire.Native.PtcEquationEditor.ay A_2, ref global::Quire.EquationEditor.Tree.Navigation.NavigatorState A_3, ref bool A_4) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Native.PtcEquationEditor.ay A_1, global::Quire.Direction A_2, global::Quire.Direction A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private bool b(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private bool b(MathNode mathNode)
+    {
+        int[] containerSlots = mathNode.ContainerSlots;
+        foreach (int slot in containerSlots)
+        {
+            if (!mathNode.IsPrimalChild(slot))
+            {
+                MathNode other = c().e().a(c().e().a(mathNode.DescriptorName, slot), Array.Empty<MathNode>());
+                if (!mathNode[slot].IsEquivalentTo(other))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
     private static LinkedListNode<MathNodeAnalysisHandle> a(LinkedListNode<MathNodeAnalysisHandle> node, Direction direction)
     {
         LinkedListNode<MathNodeAnalysisHandle> current = aw.a(node, direction);
