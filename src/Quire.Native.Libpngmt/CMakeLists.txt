@@ -41,9 +41,10 @@ target_include_directories(zlib INTERFACE "$<BUILD_INTERFACE:${QUIRE_ZLIB_SOURCE
 add_library(ZLIB::ZLIB ALIAS zlib)
 set(ZLIB_FOUND TRUE)
 set(ZLIB_LIBRARY zlib)
-set(ZLIB_INCLUDE_DIR "${QUIRE_ZLIB_SOURCE}")
+set(ZLIB_INCLUDE_DIR "${QUIRE_ZLIB_SOURCE}" "${CMAKE_CURRENT_BINARY_DIR}/upstream-zlib")
 set(ZLIB_VERSION_STRING "1.3.1.zlib-ng")
-set(ZLIB_INCLUDE_DIRS "${QUIRE_ZLIB_SOURCE}")
+# zlib-ng generates the compat zlib.h into its binary directory; libpng's generator sources need it before zlib builds.
+set(ZLIB_INCLUDE_DIRS "${QUIRE_ZLIB_SOURCE}" "${CMAKE_CURRENT_BINARY_DIR}/upstream-zlib")
 set(ZLIB_LIBRARIES zlib)
 add_subdirectory("${QUIRE_SOURCE}" upstream)
 set_target_properties(png_shared PROPERTIES
