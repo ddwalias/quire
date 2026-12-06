@@ -294,7 +294,12 @@ btkTimeval::btkTimeval(const btkTimeval& other) {
     *reinterpret_cast<unsigned __int64*>(this) = *reinterpret_cast<const unsigned __int64*>(std::addressof(other));
 }
 
-struct sockaddr_in6;
+// The Windows layout is 28 bytes; the three parts copy as 16, 8 and 4 bytes, as in the original.
+struct sockaddr_in6 {
+    char head[16];
+    char middle[8];
+    int tail;
+};
 
 struct DIRLIST {
     char reserved[0x2c];
@@ -1138,9 +1143,12 @@ private:
 class btkMemoryArray {
 public:
     bool IsOpen();
+    bool GetInfo(unsigned int, void*&);
 private:
     void* reserved;
     void* openState;
+    void** clusters;
+    unsigned int count;
 };
 
 class ListeningStream {
@@ -1790,6 +1798,7 @@ public:
 private:
     bool isOpen;
     bool shouldOpen;
+    sockaddr_in6 address;
 };
 
 class btkLogOptions {
@@ -3375,6 +3384,17 @@ btkOPipeStream& btkPipedProcess::StdIn() { return *reinterpret_cast<btkOPipeStre
 btkIPipeStream& btkPipedProcess::StdOut() { return *reinterpret_cast<btkIPipeStream*>(reinterpret_cast<char*>(this) + 0xb0); }
 bool btkOneIPAddressFactory::Open() { return isOpen = shouldOpen; }
 void btkOneIPAddressFactory::Close() { isOpen = false; }
+bool btkMemoryArray::GetInfo(unsigned int index, void*& info) {
+    if (index >= count) {
+        return false;
+    }
+    void* cluster = clusters[index];
+    if (cluster == nullptr) {
+        return false;
+    }
+    info = *static_cast<void**>(cluster);
+    return true;
+}
 bool btkStreamBase::SetBufSize(unsigned __int64) { return false; }
 unsigned __int64 btkIOSerializer::SizeOf(signed char value) { return vtable->sizeOfSignedChar(this, value); }
 unsigned __int64 btkIOSerializer::SizeOf(char value) { return vtable->sizeOfChar(this, value); }

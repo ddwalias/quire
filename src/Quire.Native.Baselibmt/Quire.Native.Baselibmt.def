@@ -1362,3 +1362,4 @@ EXPORTS
     ?GetSecure@httpCookie@@QEAA_NAEA_N@Z @4193
     ?GetRFC2965@httpCookie@@QEAA_NAEA_N@Z @4158
     ?SetRFC2965@httpCookie@@QEAAX_N@Z @5606
+    ?GetInfo@btkMemoryArray@@QEAA_NIAEAPEAX@Z @4019
