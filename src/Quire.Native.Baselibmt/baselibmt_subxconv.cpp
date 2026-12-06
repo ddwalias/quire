@@ -1817,12 +1817,18 @@ class httpCookie {
 public:
     void SetDiscard(bool value);
     void SetSecure(bool value);
+    bool GetDiscard(bool&);
+    bool GetSecure(bool&);
+    bool GetRFC2965(bool&);
+    void SetRFC2965(bool);
 private:
     unsigned int flags;
     char reserved[0x24];
     bool discard;
     char reserved1[0x27];
     bool secure;
+    char reserved2[0xF];
+    bool rfc2965;
 };
 
 struct trap {};
@@ -3045,6 +3051,31 @@ bool httpEntityHeader::GetContentLength(__int64& length) const {
 void httpEntityHeader::SetContentLength(__int64 length) {
     value |= 0x10;
     contentLength = length;
+}
+bool httpCookie::GetDiscard(bool& value) {
+    if ((flags & 0x20) != 0) {
+        value = discard;
+        return true;
+    }
+    return false;
+}
+bool httpCookie::GetSecure(bool& value) {
+    if ((flags & 0x40) != 0) {
+        value = secure;
+        return true;
+    }
+    return false;
+}
+bool httpCookie::GetRFC2965(bool& value) {
+    if ((flags & 0x800) != 0) {
+        value = rfc2965;
+        return true;
+    }
+    return false;
+}
+void httpCookie::SetRFC2965(bool value) {
+    flags |= 0x800;
+    rfc2965 = value;
 }
 bool btkOPipeSBuf::is_opened() const { return opened; }
 int btkMemoryControlOStreamBuf::getLength() { return length; }

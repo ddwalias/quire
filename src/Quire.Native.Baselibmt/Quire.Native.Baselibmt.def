@@ -1358,3 +1358,7 @@ EXPORTS
     ?SetContentLength@httpEntityHeader@@QEAAX_J@Z @5479
     ?get_timeout@btkIPipeSBuf@@QEAA?AVbtkTimeval@@XZ @6543
     ?set_timeout@btkIPipeSBuf@@QEAAXVbtkTimeval@@@Z @6746
+    ?GetDiscard@httpCookie@@QEAA_NAEA_N@Z @3936
+    ?GetSecure@httpCookie@@QEAA_NAEA_N@Z @4193
+    ?GetRFC2965@httpCookie@@QEAA_NAEA_N@Z @4158
+    ?SetRFC2965@httpCookie@@QEAAX_N@Z @5606
