@@ -104,7 +104,19 @@ internal partial class ap
     private void ag(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private global::Quire.EquationEditor.Tree.Navigation.NavigatorState b(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    private bool a(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private bool a(MathNode A_0, Direction A_1)
+    {
+        if (A_1 != Direction.Left && A_1 != Direction.Right)
+        {
+            throw new InvalidOperationException("Trying to get edges in an unsupported direction.");
+        }
+
+        bool isAtEdge = A_1 == Direction.Left ? A_0.ContainerRoot.IndexInParent == 0 : A_0.ContainerRoot.IndexInParent == A_0.ContainerRoot.Parent.ChildCount - 1;
+        LinkedList<MathNodeAnalysisHandle> handles = c().f().b(A_0.ContainerRoot);
+        bool isFirstOrLastHandle = A_1 == Direction.Left ? A_0 == handles.First.Value.Node : A_0 == handles.Last.Value.Node;
+        return isAtEdge & isFirstOrLastHandle;
+    }
     private void af(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [MirrorVerified("Release IL")]
     private void ae(ao A_0)
