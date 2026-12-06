@@ -31,3 +31,18 @@
 
 - `ap` (about 37 stubs), `g` (about 45 stubs, visual-editor factories), `a2` iterator state machines (`a2+e_`, `a2+f_`),
   `j.a(...)` overload, `m.a4(FindReplaceQuery)` (re-verify park), `ak` (5 stubs), `aw.b` params overload check.
+
+## Batch: `ap` steps (landed on main, through gate-il-b439f5376ec1)
+
+- Exact in this batch (Release IL per `il_diff`): `ak` (`[SkipLocalsInit]`), `ae`, `ad`, `ac`, `b(MathNode)`, `k`, `l`, `h`,
+  `i`, `r`, `s`, `w`, `q`, `z`, `ah` (`[SkipLocalsInit]`, no locals). Earlier `ap` members stay as landed.
+- Parked (main stub text, bodies kept in scratchpad, not in the tree):
+  - `aa`, `ab`: Roslyn lays out the `||` guard returns with a shared exit (`brtrue` to the method end); Mathcad has inline `ret`
+    blocks and an extra slot order for `newNode`. Splitting the guard and reordering locals did not match.
+  - `af`: the Outfix guard is `bne.un` to a shared `ret` in Mathcad; splitting the guard into separate `if`s moves the branch shape.
+  - `f`: after splitting the `Fixity == None` and `CaretSide` guards, Mathcad's body is one byte shorter in the
+    `IsInherentChildOfParent && ChildCount == 1 && Children[0].IsPlaceholder` block.
+  - `c`: same one-byte difference as `f` in that block.
+  - `ag`: the `ContainerRoot.Parent.Children.Count != 1` return is an inline `ret` in Mathcad; Roslyn emits a shared exit.
+- Still unimplemented in `ap`: `aj`, `y`, `d`, `o`, `b(MathNode, Direction)`, `a(MathNode, Direction)`, `b(ao)`, `a(ao)`,
+  `a(MathNode)`, the `a_` internal members, `a(int)`, the `ap+e` iterator (`b()`, `a()`, `MoveNext`, `Reset`, `Current`).
