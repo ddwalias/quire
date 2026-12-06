@@ -396,6 +396,10 @@ public partial class Plot2D
         }
     }
 
+    [global::Quire.Mirror.MirrorStub]
+    [global::Quire.Mirror.MirrorBlocked("Release IL: the body matches Mathcad entry for entry (153 entries), but the lambda ordinal is 21, not Mathcad's 18 (<try_calc_mt_values>b__18_0): the three generated nested types (RangeEnumerator, arg_desc, args) compile before the hand-written members and shift the closure ordinal by three. Same blocker as MultiRangeEnumerator. Measured shapes: flat guard with return false, entry 2 (branch sense); nested guard with a TaskDefinition local, entry 31 (receiver order of Add and the object initializer temporary); nested guard with the initializer inside tasks.Add, body EQUAL but ldftn b__21_0 against b__18_0 at call 7.")]
+    private bool try_calc_mt_values(Function xfn, Function yfn, int index_start, int size, DimVal points, ref MatVal xres, ref MatVal yres) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+
     public object eval_parametric_plot(uint x_tag, DimVal xf, DimVal yf, DimVal points)
     {
         Function function = xf.asFunctionN(1, 1u);

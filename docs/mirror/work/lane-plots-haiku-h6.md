@@ -80,4 +80,13 @@ Still open in this lane. None of these is exact yet:
 
 - Exact: `Efi.Plot2D.eval_range_plot` (300 entries). The argument scan keeps the `rng != rngs[0].m_rng` operand order. The `try_calc_mt_range` success path falls through to the shared end instead of returning inline, so the source uses `if (!try_calc_mt_range(...)) { ... }`. The size, result-matrix and loop locals sit in a nested block, which gives Mathcad's local slot order. The `DimVal` temporary is one variable reused for both `DimOf` calls, as in the IL.
 - Release IL: PASS, 339 checked.
-- Still open: `Plot2D.try_calc_mt_values` (try/catch/finally around the task pool, with a lambda whose name depends on the member ordinal).
+
+## Batch 10: Plot2D.try_calc_mt_values (park, three shapes)
+
+- Body: EQUAL on 153 entries in the best shape (nested size guard, object initializer inside `tasks.Add`, the copy loop in the `finally`). The lambda `<try_calc_mt_values>b__21_0` is named with ordinal 21; Mathcad has `b__18_0`. The gate compares `ldftn` names, so it fails at call 7.
+- Cause: the three generated nested types (`RangeEnumerator`, `arg_desc`, `args`) compile before the hand-written members and shift the closure ordinal by three (same as the `MultiRangeEnumerator` park).
+- Shape 1: flat guard `if (size <= Threads) return false;` with a `TaskDefinition` local: entry 2 (Mathcad branches to the false return).
+- Shape 2: nested guard, `TaskDefinition` local: entry 31 (Mathcad pushes `tasks` before the task is built, and keeps the task in a temporary).
+- Shape 3: nested guard, object initializer inside `tasks.Add`: body EQUAL, lambda name differs (gate call 7).
+- Stub kept in Mathcad position with `[MirrorBlocked]`.
+- Still open: `MultiRangeEnumerator` in `Plot2D` (same blocker; its shapes are not re-measured in this lane).
