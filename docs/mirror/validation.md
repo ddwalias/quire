@@ -226,6 +226,10 @@ source file it records moved; it stays unfinished and is checked once implemente
 generated stub (regeneration mapped another member) is unfinished too when its declaration
 matches its Mathcad counterpart; one without a counterpart still fails.
 
+A body that never matched may be replaced by a generated stub of the same Mathcad member (declaration matching, paired):
+the member is unfinished either way, and the change removes Quire-only logic. A body that was exact keeps its obligation,
+and a non-exact body still cannot become another non-exact body.
+
 Explicit implementation names come from their MethodImpl interface identities. Inventory
 IDs/signatures use that canonical identity, while `declared_signature` retains the compiled
 spelling. Changing `global::` or namespace qualification therefore does not remove a method.

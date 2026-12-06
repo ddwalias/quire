@@ -292,7 +292,8 @@ def compare(before, after, types=(), methods=(), everything=False):
     unfinished methods stay out of the batch. D10 engine-native methods are identified
     by MethodAudit from their original artifact and do not require a managed IL match.
     A generated stub replaced by another generated stub is unchanged, as is a new generated
-    stub declared as its Mathcad counterpart, and removing a never-exact generated stub
+    stub declared as its Mathcad counterpart, a never-exact body replaced by a generated stub of the same member,
+    and removing a never-exact generated stub
     (hand-written code now provides the member) does not fail;
     implemented members and previously exact methods are judged as before.
     Removing a compiler-generated member with no Mathcad counterpart (a renumbered
@@ -362,6 +363,11 @@ def compare(before, after, types=(), methods=(), everything=False):
         # [MirrorStub] counts: MirrorGen re-spells a constructor stub's chaining, and only generated code carries it.
         if changed and previous is not None and stub(previous) and stub(row) \
                 and previous.get('shape_matches') == row.get('shape_matches'):
+            changed = False
+        # A body that never matched may give way to a generated stub of the same Mathcad member: the member is
+        # unfinished either way, and the change only removes Quire-only logic. A body that matched keeps its
+        # obligation, and a non-exact body never replaces another non-exact body.
+        if changed and previous is not None and not stub(previous) and previous.get('exact_match') is not True                 and previous.get('original') is not None and row.get('original') is not None                 and stub(row) and row.get('shape_matches') is True and not native_pair(row):
             changed = False
         # A stub regeneration adds (a member that became mappable) is unfinished too, once declared as Mathcad's.
         if changed and previous is None and stub(row) and row.get('original') is not None \

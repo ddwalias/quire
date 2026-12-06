@@ -105,6 +105,21 @@ class ReleaseIlAcceptanceTests(unittest.TestCase):
         self.assertFalse(compare(inventory(method(exact=True, mirror_stub=True)), inventory())['passed'])
         self.assertFalse(compare(inventory(method(exact=False)), inventory())['passed'])
 
+    def test_a_never_exact_body_may_become_a_generated_stub_of_the_same_member(self):
+        body = method(body='quire logic', exact=False)
+        for stubbed in (method(body='throw', exact=False, stub_body=True),
+                        method(body='throw', exact=False, mirror_stub=True)):
+            self.assertTrue(compare(inventory(body), inventory(stubbed))['passed'])
+        # An exact body keeps its obligation, a stub is not a way out for it.
+        self.assertFalse(compare(inventory(method(body='quire logic')),
+                                 inventory(method(body='throw', exact=False, stub_body=True)))['passed'])
+        # A non-exact body never becomes another non-exact body, and an unpaired or misdeclared stub is checked.
+        self.assertFalse(compare(inventory(body), inventory(method(body='other', exact=False)))['passed'])
+        self.assertFalse(compare(inventory(body), inventory(method(body='throw', exact=False, stub_body=True,
+                                                                   original=None)))['passed'])
+        self.assertFalse(compare(inventory(body), inventory(method(body='throw', exact=False, stub_body=True,
+                                                                   shape_matches=False)))['passed'])
+
     def test_renumbered_generated_member_is_the_same_member(self):
         def lambda_row(n, body='same'):
             row = method(f'<AddLine>b__{n}_5', body=body, exact=False)
