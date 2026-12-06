@@ -19,9 +19,11 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
     [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorName("b")]
     private readonly global::Quire.Native.PtcEquationEditor.f b__;
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public l(global::Quire.EquationEditor.Equation.EquationModel A_0, global::Quire.Native.PtcEquationEditor.f A_1) : base(default(global::Quire.EquationEditor.Equation.EquationModel)) { }
+    [MirrorVerified("Release IL")]
+    public l(global::Quire.EquationEditor.Equation.EquationModel model, global::Quire.Native.PtcEquationEditor.f helper) : base(model)
+    {
+        b__ = helper ?? global::Quire.Native.PtcEquationEditor.f.a_;
+    }
     [MirrorVerified("Release IL")]
     public override EquationEditModeEnum e() => EquationEditModeEnum.Normal;
 
@@ -405,13 +407,169 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
         }
         b();
     }
-    private bool a(string A_0, global::System.Nullable<global::Quire.EquationEditor.Tree.Parsing.Fixity> A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private bool a(string text, Fixity? fixity)
+    {
+        a_ closure = new a_();
+        closure.a__ = this;
+        closure.b = text;
+        return a(new DelegateFunction0<MathNode>(closure.a), fixity);
+    }
     [MirrorVerified("Release IL")]
     public override bool u(string text) => a(text, null);
     [MirrorVerified("Release IL")]
     public override bool v(DelegateFunction0<MathNode> mathNodeFactory) => a(mathNodeFactory, null);
-    public override bool w(global::Quire.EquationEditor.Tree.MathNode A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    public virtual bool a(global::Quire.DelegateFunction0<global::Quire.EquationEditor.Tree.MathNode> A_0, global::System.Nullable<global::Quire.EquationEditor.Tree.Parsing.Fixity> A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public override bool w(MathNode mathNode)
+    {
+        Direction direction = ag().WhatSideOfTheNodeIsTheCaret();
+        if (direction == Direction.Indeterminate)
+        {
+            if (!ag().Current.IsPlaceholder)
+            {
+                return false;
+            }
+
+            direction = Direction.Left;
+        }
+
+        NavigatorState a_ = al().a(direction, ag().Current, mathNode);
+        if (a_.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+
+        base.b(a_);
+        b(a_);
+        base.a(a_);
+        return true;
+    }
+    [MirrorVerified("Release IL")]
+    public virtual bool a(DelegateFunction0<MathNode> mathNodeFactory, Fixity? fixity)
+    {
+        NavigatorState a_;
+        MathNode mathNode = mathNodeFactory();
+        bool isDefinition = mathNode.DescriptorName == "DEFINITION" || mathNode.DescriptorName == "GLOBAL_DEFINITION";
+        bool isInSameFamily = ag().Current.IsInSameFamily(mathNode);
+        NavigatorState navigatorState = ag();
+        if (isDefinition && a())
+        {
+            navigatorState = bq.c(Direction.Right, base.a_.EquationRoot).f();
+        }
+
+        if (navigatorState.Current.NoLogicOnlyVisual)
+        {
+            navigatorState = new NavigatorState(navigatorState.Current.Parent);
+        }
+
+        if (!base.a_.IsReplacingPreviouseOperator && base.a_.CurrentOperatorMayBeReplaced)
+        {
+            base.a_.ReplaceDirectionForMultiKeyOp = ar(navigatorState);
+        }
+
+        string equationSExpression = base.a_.EquationSExpression;
+        if (base.a_.IsReplacingPreviouseOperator && !base.a_.PrevStepForMultiKeyOpFailed)
+        {
+            if (base.a_.ReplaceDirectionForMultiKeyOp == Direction.Indeterminate)
+            {
+                a_ = al().a(false, navigatorState.Current, mathNodeFactory);
+            }
+            else
+            {
+                MathNode replacedNode = new bq(navigatorState).a(base.a_.ReplaceDirectionForMultiKeyOp);
+                al().a(false, replacedNode, mathNodeFactory);
+                a_ = navigatorState;
+            }
+        }
+        else if (navigatorState.Current.DistinctNodeEdges && navigatorState.CaretPosition.HasValue)
+        {
+            a_ = NavigatorState.Empty;
+        }
+        else if (navigatorState.Current.CarriesValue && navigatorState.Current.HasCaretPositions && !navigatorState.Current.DistinctNodeEdges)
+        {
+            int selectionStart = navigatorState.SelectionStart ?? (-1);
+            int selectionEnd = navigatorState.SelectionEnd ?? (-1);
+            a_ = al().a(navigatorState.Current, selectionStart, selectionEnd, mathNodeFactory, fixity);
+            if (!a_.Equals(NavigatorState.Empty) && mathNode.DescriptorName == "GROUPING" && a_.Current.IsPlaceholder)
+            {
+                a(a_);
+            }
+        }
+        else
+        {
+            if (((navigatorState.WhatSideOfTheNodeIsTheCaret() == Direction.Indeterminate) & isInSameFamily) && !mathNode.IsPairNary)
+            {
+                return false;
+            }
+
+            if (navigatorState.WhatSideOfTheNodeIsTheCaret() == Direction.Indeterminate && (navigatorState.NodeSide == Direction.Indeterminate || (ag().Current.Fixity == Fixity.Special && ag().NodeSide != Direction.Indeterminate)))
+            {
+                bool parenthesizeOperands = false;
+                if (base.a_.Settings != null)
+                {
+                    parenthesizeOperands = base.a_.Settings.ParenthesizeOperands;
+                }
+
+                a_ = al().a(parenthesizeOperands, navigatorState.Current, ag(), mathNodeFactory);
+                if (!a_.Equals(NavigatorState.Empty) && a_.Current.RestrictFromNavigation)
+                {
+                    a_ = bq.c(Direction.Left, a_.Current[1]).f();
+                }
+            }
+            else if (navigatorState.Current.Family != OperatorFamily.Paren && navigatorState.Current.Fixity == Fixity.Outfix && mathNode.Fixity == Fixity.Outfix && navigatorState.Current.Descriptor.IsNary == mathNode.Descriptor.IsNary)
+            {
+                a_ = al().a(false, navigatorState.Current, mathNodeFactory);
+                a_ = new NavigatorState(a_.Current, a_.CaretSide, navigatorState.NodeSide, a_.EnterSide);
+            }
+            else
+            {
+                Direction direction = navigatorState.WhatSideOfTheNodeIsTheCaret();
+                MathNode current = navigatorState.Current;
+                if (current.DescriptorName == "ScriptableControl")
+                {
+                    direction = Direction.Left;
+                    new bq(navigatorState).b(navigatorState.NodeSide);
+                }
+                else if (direction == Direction.Indeterminate)
+                {
+                    NavigatorState navigatorState2 = new bq(navigatorState).b(navigatorState.NodeSide);
+                    current = navigatorState2.Current;
+                    direction = navigatorState2.WhatSideOfTheNodeIsTheCaret();
+                    if (direction == Direction.Indeterminate)
+                    {
+                        direction = DirectionOps.Opposite(navigatorState.NodeSide);
+                    }
+                }
+
+                a_ = al().b(direction, current, mathNodeFactory, fixity);
+            }
+        }
+
+        if (a_.Equals(NavigatorState.Empty))
+        {
+            if (base.a_.CurrentOperatorMayBeReplaced)
+            {
+                base.a_.PrevStepForMultiKeyOpFailed = true;
+            }
+
+            return false;
+        }
+
+        base.b(a_);
+        b(a_);
+        base.a(a_);
+        if (base.a_.EquationSExpression.Equals(equationSExpression))
+        {
+            return false;
+        }
+
+        if (mathNode.DescriptorName == "MATRIX" || mathNode.DescriptorName == "ScriptableControl1")
+        {
+            base.a_.HookupMatrixFormatChanged(a_.Current.Parent);
+        }
+
+        return true;
+    }
     [MirrorVerified("Release IL")]
     private new static void a(NavigatorState state)
     {
@@ -438,16 +596,105 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
             identifierNodeInfo.IdLabel = IdLabels.Keyword;
         }
     }
-    private bool a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
-    public override bool x(FormattedString A_0) => base.x(A_0);
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
-    public override bool y(InputControlTypes A_0) => base.y(A_0);
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: closure layout differs from Mathcad")]
-    public override bool z(string A_0) => base.z(A_0);
+    [MirrorVerified("Release IL")]
+    private new bool a()
+    {
+        bool result = false;
+        MathNode current = ag().Current;
+        MathNode parent = current.ContainerRoot.Parent;
+        if (current.CarriesValue && current.HasCaretPositions && ag().CaretPosition == current.NodeInfoValueLength && current == bq.c(Direction.Right, current.ContainerRoot).e() && ((parent.IsInfix && current.ContainerRoot.IndexInParent == 1) || parent.Fixity == Fixity.Outfix))
+        {
+            bq navigator = new bq(ag());
+            while (navigator.d(Direction.Right))
+            {
+                NavigatorState navigatorState = navigator.b(Direction.Right);
+                current = navigatorState.Current;
+                parent = current.ContainerRoot.Parent;
+                if (navigatorState.NodeSide != Direction.Right && (navigatorState.CaretSide != Direction.Right || current != bq.c(Direction.Right, current.ContainerRoot).e() || (!current.ContainerRoot.IsEquationRoot && (!parent.IsInfix || current.ContainerRoot.IndexInParent != 1) && parent.Fixity != Fixity.Outfix)))
+                {
+                    break;
+                }
+            }
+
+            if (!navigator.d(Direction.Right))
+            {
+                result = true;
+            }
+        }
+
+        return result;
+    }
+    [global::Quire.Mirror.MirrorBlocked("unfinished: LIMIT_SIDE section and shared return order; Roslyn places the return-false block before the LIMIT body")]
+    public override bool x(FormattedString input) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorBlocked("unfinished: ComboBox case stores Empty before reading Current; Roslyn cannot spill Current first")]
+    public override bool y(InputControlTypes inputControlType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    public override bool z(string text)
+    {
+        e_ closure = new e_();
+        closure.a__ = this;
+        closure.b = text;
+        NavigatorState empty = NavigatorState.Empty;
+        if (!ag().Current.CarriesValue || (ag().Current.ExplicitValue && !ag().CaretPosition.HasValue))
+        {
+            Direction direction = ag().WhatSideOfTheNodeIsTheCaret() != Direction.Right ? Direction.Left : Direction.Right;
+            empty = al().a(direction, ag().Current, new DelegateFunction0<MathNode>(closure.a));
+        }
+        else if (ag().Current.ExplicitValue)
+        {
+            empty = al().b(ag().Current, ag().CaretPosition.Value, closure.b);
+        }
+        else
+        {
+            f_ nodeTextClosure = new f_();
+            nodeTextClosure.b = closure;
+            if (ag().Current.NodeInfo is IdentifierNodeInfo identifierNodeInfo)
+            {
+                if (!identifierNodeInfo.Value.IsSimpleString)
+                {
+                    return false;
+                }
+
+                nodeTextClosure.a_ = identifierNodeInfo.Value.Text;
+            }
+            else
+            {
+                StringValueNodeInfo stringValueNodeInfo = (StringValueNodeInfo)ag().Current.NodeInfo;
+                nodeTextClosure.a_ = stringValueNodeInfo.Value;
+            }
+
+            int value = ag().CaretPosition.Value;
+            empty = al().a(false, ag().Current, new DelegateFunction0<MathNode>(nodeTextClosure.a));
+            if (!empty.Equals(NavigatorState.Empty))
+            {
+                if (string.IsNullOrEmpty(nodeTextClosure.b.b) && !string.IsNullOrEmpty(nodeTextClosure.a_) && value == nodeTextClosure.a_.Length)
+                {
+                    empty = new NavigatorState(empty.Current, Direction.Right);
+                }
+                else
+                {
+                    empty = empty.ChangeValueRange(value);
+                }
+                if (!string.IsNullOrEmpty(nodeTextClosure.b.b))
+                {
+                    NavigatorState navigatorState = al().a(empty.Current, value, nodeTextClosure.b.b);
+                    if (!navigatorState.Equals(NavigatorState.Empty))
+                    {
+                        empty = navigatorState;
+                    }
+                }
+            }
+        }
+
+        if (empty.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+
+        base.b(empty);
+        b(empty);
+        return true;
+    }
     [global::Quire.Mirror.MirrorStub]
     [MirrorVerified("Release IL")]
     public override bool aa(FormattedString A_0, int A_1, IdLabels? A_2)
@@ -459,16 +706,210 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
         closure.d = A_1;
         return a(new DelegateFunction0<MathNode>(closure.a), Fixity.None);
     }
-    public bool a(global::Quire.EquationEditor.Tree.FormattedString A_0, int A_1, global::System.Nullable<global::Quire.Controls.Core.IdLabels> A_2, string[] A_3) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override bool ab(global::Quire.EquationEditor.Tree.MathNode A_0) => base.ab(A_0);
+    [MirrorVerified("Release IL")]
+    public new bool a(FormattedString text, int caretPosition, IdLabels? labels, string[] names)
+    {
+        MathNode[] nodes = new MathNode[names.Length];
+        names.Length.Times((int index) =>
+        {
+            nodes[index] = global::Quire.Native.PtcEquationEditor.r.a_.a(names[index]);
+        });
+        return a(() => a3().a(global::Quire.Native.PtcEquationEditor.r.a_.a(text), labels, nodes), Fixity.None);
+    }
+    [MirrorVerified("Release IL")]
+    public override bool ab(MathNode child)
+    {
+        MathNode current = f().Current;
+        bool isRootPlaceholder = false;
+        MathNode target;
+        MathNode nearestAncestor = current.GetNearestAncestor("SYMBOLIC_KEYWORD_STACK");
+        if (nearestAncestor != null)
+        {
+            if (current.IsPlaceholder)
+            {
+                target = current;
+            }
+            else
+            {
+                NavigatorState navigatorState = c(Direction.Indeterminate);
+                if (navigatorState.Equals(NavigatorState.Empty))
+                {
+                    return false;
+                }
+
+                target = navigatorState.Current;
+            }
+        }
+        else
+        {
+            MathNode evaluation = current.DescriptorName == "SYMBOLIC_EVALUATION" ? current : null;
+            if (evaluation == null)
+            {
+                evaluation = current.GetNearestAncestor("SYMBOLIC_EVALUATION");
+                while (evaluation != null && current.GetBranchIndexInAncestor(evaluation) != 0)
+                {
+                    evaluation = evaluation.GetNearestAncestor("SYMBOLIC_EVALUATION");
+                }
+            }
+
+            MathNode definition = current.DescriptorName == "DEFINITION" || current.DescriptorName == "GLOBAL_DEFINITION" ? current : current.GetNearestAncestor("DEFINITION") ?? current.GetNearestAncestor("GLOBAL_DEFINITION");
+            if (definition != null && (current == definition || current.GetBranchIndexInAncestor(definition) == 0))
+            {
+                evaluation = MathNode.Utilities.GetEvaluationNodes(base.a_.EquationRoot).EmptyIfNull().FirstOrDefault();
+            }
+
+            if (evaluation != null && evaluation.DescriptorName != "SYMBOLIC_EVALUATION")
+            {
+                evaluation = null;
+            }
+
+            if (evaluation != null)
+            {
+                nearestAncestor = evaluation[1];
+                if (nearestAncestor.ChildCount == 1 && nearestAncestor[0].IsPlaceholder)
+                {
+                    target = nearestAncestor[0];
+                }
+                else
+                {
+                    nearestAncestor.InsertChildren(0, a3().c());
+                    target = nearestAncestor[0];
+                }
+            }
+            else
+            {
+                isRootPlaceholder = current.IsPlaceholder && current.IsEquationRoot;
+                NavigatorState navigatorState2 = k();
+                if (navigatorState2.Equals(NavigatorState.Empty))
+                {
+                    return false;
+                }
+
+                evaluation = navigatorState2.Current.GetNearestAncestor("SYMBOLIC_EVALUATION");
+                target = evaluation[1][0];
+            }
+        }
+
+        NavigatorState result = al().a(Direction.Left, target, child);
+        if (result.Equals(NavigatorState.Empty))
+        {
+            return false;
+        }
+
+        if (isRootPlaceholder)
+        {
+            result = new NavigatorState(result.Current.EquationRootNode[0]);
+        }
+
+        base.b(result);
+        b(result);
+        base.a(result);
+        return true;
+    }
     [global::Quire.Mirror.MirrorStub]
     [MirrorVerified("Release IL")]
     public override bool ac(MathNode mathNode) => ab(mathNode);
 
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override void ad() => base.ad();
+    [MirrorVerified("Release IL")]
+    public override void ad()
+    {
+        NavigatorState navigatorState = ag();
+        int index = 1;
+        MathNode nearestAncestor = navigatorState.Current.GetNearestAncestor("RSCALE");
+        if (nearestAncestor != null && navigatorState.Current.PathFromAncestor(nearestAncestor)[0] == 0)
+        {
+            index = 0;
+        }
+
+        base.ad();
+        if (navigatorState.Current.EquationRootNode == base.a_.EquationRoot)
+        {
+            c(navigatorState);
+            return;
+        }
+
+        if (base.a_.EvaluationRoot == null || base.a_.EvaluationRoot.DescriptorName != "EVALUATION")
+        {
+            throw new InvalidOperationException("Logic Error: root should be an Evaluation node");
+        }
+
+        MathNode current = navigatorState.Current;
+        MathNode equationRootNode = current.EquationRootNode;
+        MathNode mathNode = base.a_.EvaluationRoot[1][index];
+        if (equationRootNode.DescriptorName == "MATRIX" && mathNode.DescriptorName == "MATRIX")
+        {
+            if (current.IsEquationRoot)
+            {
+                b(navigatorState.ChangeCurrent(mathNode));
+                return;
+            }
+
+            MathNode mathNode2 = equationRootNode;
+            MathNode mathNode3 = mathNode;
+            IList<int> path;
+            bool flag = true;
+            do
+            {
+                MatrixNodeInfo matrixNodeInfo = mathNode2.NodeInfo as MatrixNodeInfo;
+                int matrixCellIndex = current.GetMatrixCellIndex(mathNode2);
+                int num = matrixCellIndex / matrixNodeInfo.ViewportSize.Columns + matrixNodeInfo.ViewportOffset.Row;
+                int num2 = matrixCellIndex % matrixNodeInfo.ViewportSize.Columns + matrixNodeInfo.ViewportOffset.Column;
+                path = current.PathFromAncestor(mathNode2[matrixCellIndex]);
+                mathNode2 = mathNode2[matrixCellIndex];
+                if (!(mathNode3.NodeInfo is MatrixNodeInfo matrixNodeInfo2))
+                {
+                    flag = false;
+                    break;
+                }
+
+                int num3 = num - matrixNodeInfo2.ViewportOffset.Row;
+                if (num3 >= matrixNodeInfo2.ViewportSize.Rows - 1)
+                {
+                    num3 = matrixNodeInfo2.ViewportSize.Rows - 1;
+                }
+
+                if (num3 < 0)
+                {
+                    num3 = 0;
+                }
+
+                int num4 = num2 - matrixNodeInfo2.ViewportOffset.Column;
+                if (num4 >= matrixNodeInfo2.ViewportSize.Columns - 1)
+                {
+                    num4 = matrixNodeInfo2.ViewportSize.Columns - 1;
+                }
+
+                if (num4 < 0)
+                {
+                    num4 = 0;
+                }
+
+                mathNode3 = mathNode3[num3 * matrixNodeInfo2.ViewportSize.Columns + num4];
+                if (num3 + matrixNodeInfo2.ViewportOffset.Row != num || num4 + matrixNodeInfo2.ViewportOffset.Column != num2)
+                {
+                    flag = false;
+                    break;
+                }
+            }
+            while (mathNode2.DescriptorName == "MATRIX" && current != mathNode2);
+            if (current.DescriptorName == "MATRIX")
+            {
+                b(navigatorState.ChangeCurrent(mathNode3));
+            }
+            else if (flag && mathNode2.SExpression == mathNode3.SExpression)
+            {
+                b(navigatorState.ChangeCurrent(mathNode3.NodeFromPath(path)));
+            }
+            else
+            {
+                b(bq.c(Direction.Left, mathNode3).f());
+            }
+        }
+        else
+        {
+            b(bq.c(Direction.Right, mathNode).f());
+        }
+    }
     [MirrorVerified("Release IL")]
     public override void ae()
     {
@@ -567,9 +1008,11 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
             c();
         }
     }
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("unfinished: base call stub, ordinal placeholder")]
-    public override void ap() => base.ap();
+    [MirrorVerified("Release IL")]
+    public override void ap()
+    {
+        a(aa().e);
+    }
     [MirrorVerified("Release IL")]
     protected override bool aq(Direction direction, MathNode node)
     {
