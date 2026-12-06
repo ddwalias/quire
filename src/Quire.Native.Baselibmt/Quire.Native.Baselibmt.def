@@ -1340,3 +1340,11 @@ EXPORTS
     ??N@YA_NAEBVbtkTime@@0@Z @2284
     ??O@YA_NAEBVbtkTime@@0@Z @2315
     ??P@YA_NAEBVbtkTime@@0@Z @2348
+    ?SetEvent@Event@btkEventProcessor@@QEAAXPEAVbtkEvent@@@Z @5513
+    ?uriEscape4@@YADD@Z @6854
+    ?uriEscape4@@YA_W_W@Z @6855
+    ?uriUnescape4@@YADD@Z @6879
+    ?uriUnescape4@@YA_W_W@Z @6880
+    ??0btkPathTree@@QEAA@$$QEAV0@@Z @949
+    ?IsRoot@btkPathTree@@QEBA_NXZ @4582
+    ?IsDescendant@btkPathTree@@QEBA_NXZ @4468

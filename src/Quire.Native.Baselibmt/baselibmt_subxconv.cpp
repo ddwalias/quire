@@ -1713,7 +1713,10 @@ private:
 
 class btkPathTree {
 public:
+    btkPathTree(btkPathTree&&);
     bool IsDangling() const;
+    bool IsRoot() const;
+    bool IsDescendant() const;
 private:
     void* node;
 };
@@ -2888,6 +2891,9 @@ unsigned __int64 btkWinHTTPStreamBuf::GetBufSize() {
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + offset + 0x28);
 }
 bool btkPathTree::IsDangling() const { return node == nullptr; }
+btkPathTree::btkPathTree(btkPathTree&& other) : node(other.node) { other.node = nullptr; }
+bool btkPathTree::IsRoot() const { return node == nullptr ? false : node == *static_cast<void* const*>(node); }
+bool btkPathTree::IsDescendant() const { return node != nullptr && node != *static_cast<void* const*>(node); }
 bool btkHTTPStream::NeedsRedirection(char const*, btkString&) { return false; }
 bool btkProperties::IsAwareOf(char const*) const { return true; }
 bool btkNetThread::IsExitSignaled() { return true; }
@@ -3067,6 +3073,26 @@ btkDNSErr btkDNSHeader::GetOpCode() const { return static_cast<btkDNSErr>((*rein
 int btkDNSHeader::GetResponseCode() const { return reinterpret_cast<unsigned char const*>(this)[3] & 0xf; }
 bool btkDNSHeader::IsQuery() const { return ((*reinterpret_cast<unsigned int const*>(this) >> 23) & 1) == 0; }
 void btkDNSHeader::SetQuery() { *reinterpret_cast<unsigned int*>(this) &= 0xff7fffff; }
+char uriEscape4(char c) {
+    unsigned char nibble = static_cast<unsigned char>(c) & 0x0F;
+    return static_cast<char>((nibble >= 10 ? 'W' : '0') + nibble);
+}
+wchar_t uriEscape4(wchar_t c) {
+    unsigned short nibble = static_cast<unsigned short>(c) & 0x0F;
+    return static_cast<wchar_t>((nibble >= 10 ? L'W' : L'0') + nibble);
+}
+char uriUnescape4(char c) {
+    if (c <= '9') {
+        return static_cast<char>(c - '0');
+    }
+    return static_cast<char>((c | 0x20) - 'W');
+}
+wchar_t uriUnescape4(wchar_t c) {
+    if (c <= L'9') {
+        return static_cast<wchar_t>(c - L'0');
+    }
+    return static_cast<wchar_t>((c | 0x20) - L'W');
+}
 char* btkCBuf::GetData() const { return data; }
 int btkCBuf::GetSize() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(data) - 8) - 1; }
 void btkCBuf::MemCpy(char* destination, char const* source, int size) { std::memcpy(destination, source, static_cast<__int64>(size)); }
