@@ -239,9 +239,68 @@ public partial class WorksheetPasteHandler
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("closure ordinal anchor; Modern Roslyn StackOptimizer elides single-use prevLocation local in GetPastedItemLocation")]
-    private static IDictionary<IWhiteboardItem, Vector> ProcessXamlObject(object xamlObject, ITextStyleChangedHandler textStyleChangedHandler) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private static IDictionary<IWhiteboardItem, Vector> ProcessXamlObject(object xamlObject, ITextStyleChangedHandler textStyleChangedHandler)
+    {
+        // Declared before the lambda below: Release IL numbers this local function 0 and the lambda 1.
+        static Point GetPastedItemLocation(IWhiteboardItem pastedItem)
+        {
+            DependencyObject dependencyObject = pastedItem as DependencyObject;
+            if (dependencyObject != null && AttachedProperties.PreviousLocationHasLocalValue(dependencyObject))
+            {
+                Point previousLocation = AttachedProperties.GetPreviousLocation(dependencyObject);
+                AttachedProperties.ClearPreviousLocation(dependencyObject);
+                return previousLocation;
+            }
+            Point itemLocation = ItemManager.GetItemLocation(pastedItem);
+            if (itemLocation.Equals(new Point(double.NaN, double.NaN)))
+            {
+                return default(Point);
+            }
+            return itemLocation;
+        }
+        if (!(xamlObject is WhiteboardItemsCollection whiteboardItemsCollection))
+        {
+            return null;
+        }
+        Dictionary<IWhiteboardItem, Point> previousLocations = new Dictionary<IWhiteboardItem, Point>();
+        Point pastedItemsTopLeft = new Point(double.MaxValue, double.MaxValue);
+        foreach (IWhiteboardItem item in whiteboardItemsCollection)
+        {
+            if (item is RichTextWithEmbeddedItem richTextWithEmbeddedItem)
+            {
+                richTextWithEmbeddedItem.TextStyleChangedHandler = textStyleChangedHandler;
+            }
+            // The as-cast local keeps the pattern temporaries in Mathcad slot order.
+            Control control = item as Control;
+            if (control != null && control.DataContext is IWhiteboardViewModel dataContext)
+            {
+                foreach (IWhiteboardItem whiteboardItem in dataContext.WhiteboardItems)
+                {
+                    if (whiteboardItem is RichTextWithEmbeddedItem richTextWithEmbeddedItem2)
+                    {
+                        richTextWithEmbeddedItem2.TextStyleChangedHandler = textStyleChangedHandler;
+                    }
+                }
+            }
+            Point value = GetPastedItemLocation(item);
+            previousLocations[item] = value;
+            if (value.X < pastedItemsTopLeft.X)
+            {
+                pastedItemsTopLeft.X = value.X;
+            }
+            if (value.Y < pastedItemsTopLeft.Y)
+            {
+                pastedItemsTopLeft.Y = value.Y;
+            }
+            ItemManager.DeselectItem(item);
+        }
+        Dictionary<IWhiteboardItem, Vector> addItemsWithOffset = new Dictionary<IWhiteboardItem, Vector>();
+        whiteboardItemsCollection.Each((IWhiteboardItem item) =>
+        {
+            addItemsWithOffset.Add(item, previousLocations[item] - pastedItemsTopLeft);
+        });
+        return addItemsWithOffset;
+    }
 
     private static string ConvertToValidSExpressionIfANegativeNumber(string value)
     {
