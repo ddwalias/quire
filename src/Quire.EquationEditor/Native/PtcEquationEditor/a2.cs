@@ -9,6 +9,15 @@ namespace Quire.Native.PtcEquationEditor;
 
 internal partial class a2
 {
+    [MirrorName("a")]
+    private readonly a5 a__;
+
+    [MirrorName("b")]
+    private readonly global::System.Collections.Generic.IEnumerable<a_> b__;
+
+    [MirrorName("c")]
+    private readonly global::System.Collections.Generic.IEnumerable<a_> c__;
+
     public a2(a5 descriptorFactory)
     {
         a__ = descriptorFactory ?? a5.a_;
@@ -927,6 +936,9 @@ internal partial class a2
 
     partial class d_
     {
+        [MirrorName("a")]
+        public b_ a_;
+
         internal bool a(IMathNodeDescriptor descriptor)
         {
             if (a2.a((IMathNodeDescriptor)a_.b__.Descriptor, descriptor))
@@ -948,6 +960,25 @@ internal partial class a2
 
     partial class b_
     {
+        [MirrorName("a")]
+        public readonly a5 a_;
+
+        [MirrorName("b")]
+        public readonly MathNode b__;
+
+        [MirrorName("c")]
+        public readonly NavigatorState? c_;
+
+        [MirrorName("d")]
+        public readonly MathNode d_;
+
+        private readonly a1 e;
+        public readonly ay f;
+        public MathNodeDescriptor g;
+        public INodeInfo h;
+        public NavigatorState i;
+        public bool j;
+
         public b_(a5 descriptorFactory, MathNode node, NavigatorState? navigatorState, MathNode descriptorNode, a1 flags)
         {
             a_ = descriptorFactory;

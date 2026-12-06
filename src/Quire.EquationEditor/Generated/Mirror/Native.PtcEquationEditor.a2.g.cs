@@ -11,45 +11,12 @@ namespace Quire.Native.PtcEquationEditor;
 [global::Quire.Mirror.MirrorOf("a2, Ptc.EquationEditor")]
 internal partial class a2
 {
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("a")]
-    private readonly global::Quire.Native.PtcEquationEditor.a5 a__;
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("b")]
-    private readonly global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> b__;
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorName("c")]
-    private readonly global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> c__;
     [global::Quire.Mirror.MirrorOf("a2+a, Ptc.EquationEditor")]
     private delegate void a_(global::Quire.Native.PtcEquationEditor.a2.b_ A_0);
 
     [global::Quire.Mirror.MirrorOf("a2+b, Ptc.EquationEditor")]
     private partial class b_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public readonly global::Quire.Native.PtcEquationEditor.a5 a_;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("b")]
-        public readonly global::Quire.EquationEditor.Tree.MathNode b__;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("c")]
-        public readonly global::System.Nullable<global::Quire.EquationEditor.Tree.Navigation.NavigatorState> c_;
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("d")]
-        public readonly global::Quire.EquationEditor.Tree.MathNode d_;
-        [global::Quire.Mirror.MirrorStub]
-        private readonly global::Quire.Native.PtcEquationEditor.a1 e;
-        [global::Quire.Mirror.MirrorStub]
-        public readonly global::Quire.Native.PtcEquationEditor.ay f;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.MathNodeDescriptor g;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.INodeInfo h;
-        [global::Quire.Mirror.MirrorStub]
-        public global::Quire.EquationEditor.Tree.Navigation.NavigatorState i;
-        [global::Quire.Mirror.MirrorStub]
-        public bool j;
     }
 
     [global::Quire.Mirror.MirrorOf("a2+c, Ptc.EquationEditor")]
@@ -60,9 +27,6 @@ internal partial class a2
     [global::Quire.Mirror.MirrorOf("a2+d, Ptc.EquationEditor")]
     private sealed partial class d_
     {
-        [global::Quire.Mirror.MirrorStub]
-        [global::Quire.Mirror.MirrorName("a")]
-        public global::Quire.Native.PtcEquationEditor.a2.b_ a_;
     }
 
     [global::Quire.Mirror.MirrorOf("a2+e, Ptc.EquationEditor")]
