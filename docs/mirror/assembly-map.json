@@ -14976,13 +14976,20 @@
       "name": "Quire.Mirror",
       "role": "support (no Mathcad counterpart)",
       "hosts": []
+    },
+    {
+      "name": "Quire.Mpl.Runtime",
+      "role": "support (no Mathcad counterpart)",
+      "hosts": []
     }
   ],
   "support": [
-    "Quire.Mirror"
+    "Quire.Mirror",
+    "Quire.Mpl.Runtime"
   ],
   "available": [
-    "Quire.Mirror"
+    "Quire.Mirror",
+    "Quire.Mpl.Runtime"
   ],
   "ready_now": [
     "Quire.Automation",
