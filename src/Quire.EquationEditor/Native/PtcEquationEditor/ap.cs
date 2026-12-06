@@ -103,7 +103,41 @@ internal partial class ap
 
     private void ag(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
-    private global::Quire.EquationEditor.Tree.Navigation.NavigatorState b(global::Quire.EquationEditor.Tree.MathNode A_0, global::Quire.Direction A_1) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private NavigatorState b(MathNode A_0, Direction A_1)
+    {
+        MathNode parent = A_0.ContainerRoot.Parent;
+        MatrixNodeInfo matrixNodeInfo = (MatrixNodeInfo)parent.NodeInfo;
+        List<MathNode> otherChildren = new List<MathNode>();
+        parent.Children.Each((MathNode mathNode2) =>
+        {
+            if (mathNode2 != A_0)
+            {
+                otherChildren.Add(mathNode2);
+            }
+        });
+        int rows = matrixNodeInfo.FullSize.Columns == 1 ? matrixNodeInfo.FullSize.Rows - 1 : matrixNodeInfo.FullSize.Rows;
+        int columns = matrixNodeInfo.FullSize.Rows == 1 ? matrixNodeInfo.FullSize.Columns - 1 : matrixNodeInfo.FullSize.Columns;
+        MathNode mathNode;
+        if (parent.DescriptorName == "MATRIX")
+        {
+            mathNode = c().e().a(rows, columns, otherChildren.ToArray());
+        }
+        else
+        {
+            mathNode = c().e().a(new TableSize(rows, columns), 0, new TableCoordinate(0, 0), new TableSize(rows, columns), false, false, matrixNodeInfo, otherChildren.ToArray());
+        }
+        MathNode.Utilities.ReplaceNode(parent, mathNode);
+        if (mathNode.IsRooted)
+        {
+            (mathNode.RootNode as RootMathNode).FireMatrixDescendantAdded(mathNode);
+        }
+
+        int indexInParent = A_0.IndexInParent;
+        int index = indexInParent - (A_1 == Direction.Left ? 1 : 0);
+        index = Math.Min(Math.Max(index, 0), mathNode.ChildCount - 1);
+        return bq.c(index < indexInParent ? Direction.Right : Direction.Left, mathNode.Children[index]).f();
+    }
     [MirrorVerified("Release IL")]
     private bool a(MathNode A_0, Direction A_1)
     {
