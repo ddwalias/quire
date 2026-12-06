@@ -624,8 +624,10 @@ internal partial class l : global::Quire.EquationEditor.Equation.EquationModel.b
 
         return result;
     }
+    [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: LIMIT_SIDE section and shared return order; Roslyn places the return-false block before the LIMIT body")]
     public override bool x(FormattedString input) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [global::Quire.Mirror.MirrorStub]
     [global::Quire.Mirror.MirrorBlocked("unfinished: ComboBox case stores Empty before reading Current; Roslyn cannot spill Current first")]
     public override bool y(InputControlTypes inputControlType) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [MirrorVerified("Release IL")]
