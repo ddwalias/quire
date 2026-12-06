@@ -16,6 +16,31 @@ internal partial class a2
         c__ = a();
     }
 
+    private global::System.Collections.Generic.IEnumerable<a_> b()
+    {
+        yield return a;
+        yield return c_.a ??= new a_(p);
+        yield return c_.b ??= new a_(o);
+        yield return c_.c ??= new a_(n);
+        yield return m;
+        yield return l;
+        yield return k;
+        yield return j;
+        yield return i;
+        yield return h;
+        yield return g;
+        yield return c_.d ??= new a_(f);
+        yield return d;
+        yield return e;
+        yield return c;
+        yield return b;
+    }
+
+    private global::System.Collections.Generic.IEnumerable<a_> a()
+    {
+        yield return q;
+    }
+
     public NavigatorState a(MathNode node, MathNode insertedNode, MathNodeDescriptor descriptor, bool isOvertype)
     {
         return a(node, (NavigatorState?)null, insertedNode, descriptor, isOvertype);
@@ -849,5 +874,13 @@ internal partial class a2
 
         [MirrorVerified("Release IL")]
         public r c() => a_.e();
+    }
+
+    private static partial class c_
+    {
+        public static a_ a;
+        public static a_ b;
+        public static a_ c;
+        public static a_ d;
     }
 }

@@ -21,10 +21,6 @@ internal partial class a2
     [global::Quire.Mirror.MirrorName("c")]
     private readonly global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> c__;
     [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> b() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private global::System.Collections.Generic.IEnumerable<global::Quire.Native.PtcEquationEditor.a2.a_> a() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private void a(global::Quire.Native.PtcEquationEditor.a2.b_ A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
     [global::Quire.Mirror.MirrorOf("a2+a, Ptc.EquationEditor")]
     private delegate void a_(global::Quire.Native.PtcEquationEditor.a2.b_ A_0);
@@ -61,14 +57,6 @@ internal partial class a2
     [global::Quire.Mirror.MirrorOf("a2+c, Ptc.EquationEditor")]
     private static partial class c_
     {
-        [global::Quire.Mirror.MirrorStub]
-        public static global::Quire.Native.PtcEquationEditor.a2.a_ a;
-        [global::Quire.Mirror.MirrorStub]
-        public static global::Quire.Native.PtcEquationEditor.a2.a_ b;
-        [global::Quire.Mirror.MirrorStub]
-        public static global::Quire.Native.PtcEquationEditor.a2.a_ c;
-        [global::Quire.Mirror.MirrorStub]
-        public static global::Quire.Native.PtcEquationEditor.a2.a_ d;
     }
 
     [global::Quire.Mirror.MirrorOf("a2+d, Ptc.EquationEditor")]
