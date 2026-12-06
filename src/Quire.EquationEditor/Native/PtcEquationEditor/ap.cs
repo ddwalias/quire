@@ -248,10 +248,42 @@ internal partial class ap
         A_0.f = true;
         A_0.a(null);
     }
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private static void l(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private static void k(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static void l(ao A_0)
+    {
+        NavigatorState navState = A_0.b;
+        MathNode current = navState.Current;
+        if (current.DescriptorName != "ComboBoxControl")
+        {
+            return;
+        }
+
+        if (navState.WhatSideOfTheNodeIsTheCaret() == A_0.c)
+        {
+            return;
+        }
+
+        A_0.a(new TypeoverState(current, current, navState));
+        A_0.f = true;
+    }
+    [MirrorVerified("Release IL")]
+    private static void k(ao A_0)
+    {
+        NavigatorState navState = A_0.b;
+        MathNode current = navState.Current;
+        if (!current.CarriesValue)
+        {
+            return;
+        }
+
+        if (navState.WhatSideOfTheNodeIsTheCaret() == A_0.c)
+        {
+            return;
+        }
+
+        A_0.f = true;
+        A_0.a(new TypeoverState(current, current, navState));
+    }
     [MirrorVerified("Release IL")]
     private void j(ao A_0)
     {
@@ -276,9 +308,79 @@ internal partial class ap
         }
     }
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private static void i(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static void i(ao A_0)
+    {
+        bool isEmptyFunctionLeft = A_0.b.Current.DescriptorName == "EMPTY_FUNCTION_NAME" && A_0.c == Direction.Left;
+        NavigatorState navigatorState = A_0.b;
+        if (!(A_0.b.Current.DescriptorName == "ARGUMENT_LIST") || A_0.b.NodeSide == Direction.Indeterminate)
+        {
+            bq navigator = new bq(A_0.b);
+            if (isEmptyFunctionLeft)
+            {
+                navigatorState = navigator.b(DirectionOps.Opposite(A_0.c));
+            }
+            else
+            {
+                navigatorState = navigator.b(A_0.c);
+            }
+            if (NavigatorState.Empty.Equals(navigatorState))
+            {
+                return;
+            }
+        }
+
+        if (navigatorState.Current.DescriptorName == "ARGUMENT_LIST" && navigatorState.NodeSide != Direction.Indeterminate)
+        {
+            A_0.f = true;
+            MathNode parent = navigatorState.Current.Parent;
+            MathNode current = navigatorState.Current;
+            if (isEmptyFunctionLeft)
+            {
+                A_0.a(new TypeoverState(A_0.b.Current, current, A_0.b));
+            }
+            else
+            {
+                A_0.a(new TypeoverState(parent, current, A_0.b));
+            }
+        }
+    }
     [global::Quire.Mirror.MirrorBlocked("unfinished: Release IL shape differs")]
-    private static void h(global::Quire.Native.PtcEquationEditor.ao A_0) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    [MirrorVerified("Release IL")]
+    private static void h(ao A_0)
+    {
+        NavigatorState navigatorState = A_0.b;
+        bool isRightward = false;
+        if (!(A_0.b.Current.DescriptorName == "MATRIX_INDEX"))
+        {
+            if (A_0.c == Direction.Right)
+            {
+                isRightward = true;
+            }
+
+            bq navigator = new bq(A_0.b);
+            navigatorState = navigator.b(A_0.c);
+            if (NavigatorState.Empty.Equals(navigatorState))
+            {
+                return;
+            }
+        }
+
+        if (navigatorState.Current.DescriptorName == "MATRIX_INDEX")
+        {
+            A_0.f = true;
+            MathNode current = navigatorState.Current;
+            MathNode left = navigatorState.Current[0];
+            if (isRightward)
+            {
+                A_0.a(new TypeoverState(current, current, A_0.b));
+            }
+            else
+            {
+                A_0.a(new TypeoverState(left, current, A_0.b));
+            }
+        }
+    }
     [MirrorVerified("Release IL")]
     private static void g(ao A_0)
     {
