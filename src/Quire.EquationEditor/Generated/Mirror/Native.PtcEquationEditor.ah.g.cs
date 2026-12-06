@@ -11,6 +11,4 @@ namespace Quire.Native.PtcEquationEditor;
 [global::Quire.Mirror.MirrorOf("ah, Ptc.EquationEditor")]
 internal partial class ah : global::Quire.EquationEditor.Tree.Transform.IResultTreeFormatter, global::System.ICloneable
 {
-    [global::Quire.Mirror.MirrorStub]
-    global::Quire.EquationEditor.Tree.MathExpr global::Quire.EquationEditor.Tree.Transform.IResultTreeFormatter.Format(global::Quire.Calculation.Core.IResultNode result, global::Quire.Controls.Core.ResultFormatOptions format) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 }
