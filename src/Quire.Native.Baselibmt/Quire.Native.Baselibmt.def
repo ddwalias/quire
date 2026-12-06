@@ -1135,3 +1135,23 @@ EXPORTS
     ??7btkStreamBase@@QEAA_NXZ @2004
     ?CheckIORC@btkStreamBase@@IEAAXW4btkIORC@@@Z @3171
     ?Use@btkStreamBase@@QEAAXPEAVbtkIOSerializer@@@Z @5969
+    ??A?$btkXArrayBase@HVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAHI@Z @2114
+    ??A?$btkXArrayBase@PEAUOtherHeader@httpOtherHeaders@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAUOtherHeader@httpOtherHeaders@@I@Z @2115
+    ??A?$btkXArrayBase@PEAUbtkLogArea@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAUbtkLogArea@@I@Z @2116
+    ??A?$btkXArrayBase@PEAUbtkLogTie@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAUbtkLogTie@@I@Z @2117
+    ??A?$btkXArrayBase@PEAUbtkMPHeader@btkMPHeaders@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAUbtkMPHeader@btkMPHeaders@@I@Z @2118
+    ??A?$btkXArrayBase@PEAUthrOnExitFuncReg@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAUthrOnExitFuncReg@@I@Z @2119
+    ??A?$btkXArrayBase@PEAUthrStartupInfo@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAUthrStartupInfo@@I@Z @2120
+    ??A?$btkXArrayBase@PEAV?$btkXArray@PEAX@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAV?$btkXArray@PEAX@@I@Z @2121
+    ??A?$btkXArrayBase@PEAVEvent@btkEventProcessor@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVEvent@btkEventProcessor@@I@Z @2122
+    ??A?$btkXArrayBase@PEAVbtkEvent@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVbtkEvent@@I@Z @2123
+    ??A?$btkXArrayBase@PEAVbtkFSEntryInfo@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVbtkFSEntryInfo@@I@Z @2124
+    ??A?$btkXArrayBase@PEAVbtkImplLogSubStream@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVbtkImplLogSubStream@@I@Z @2125
+    ??A?$btkXArrayBase@PEAVbtkImplLogger@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVbtkImplLogger@@I@Z @2126
+    ??A?$btkXArrayBase@PEAVbtkLogConfig@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVbtkLogConfig@@I@Z @2127
+    ??A?$btkXArrayBase@PEAVbtkNMSRecord@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVbtkNMSRecord@@I@Z @2128
+    ??A?$btkXArrayBase@PEAVbtkSocketStream@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVbtkSocketStream@@I@Z @2129
+    ??A?$btkXArrayBase@PEAVthrLocalObject@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVthrLocalObject@@I@Z @2130
+    ??A?$btkXArrayBase@PEAVthrMutex@@VbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAVthrMutex@@I@Z @2131
+    ??A?$btkXArrayBase@PEAXVbtkXArrayImpl@@VbtkIterImpl@@@@QEBAAEAPEAXI@Z @2132
+    ??A?$btkXArrayBase@VbtkString@@VbtkClassXArrayImpl@@VbtkIterImpl@@@@QEBAAEAVbtkString@@I@Z @2137

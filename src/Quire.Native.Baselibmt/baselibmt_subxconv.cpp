@@ -625,6 +625,7 @@ public:
     T* GetDataPtr() const;
     unsigned int GetSize() const;
     bool IsEmpty() const;
+    T& operator[](unsigned int index) const;
 private:
     char reserved[8];
     T* data;
@@ -2196,6 +2197,50 @@ unsigned int btkXArrayBase<T, ArrayImpl, IterImpl>::GetSize() const { return siz
 template<class T, class ArrayImpl, class IterImpl>
 bool btkXArrayBase<T, ArrayImpl, IterImpl>::IsEmpty() const { return size == 0; }
 
+template<>
+int& btkXArrayBase<int, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+httpOtherHeaders::OtherHeader*& btkXArrayBase<httpOtherHeaders::OtherHeader*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkLogArea*& btkXArrayBase<btkLogArea*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkLogTie*& btkXArrayBase<btkLogTie*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkMPHeaders::btkMPHeader*& btkXArrayBase<btkMPHeaders::btkMPHeader*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+thrOnExitFuncReg*& btkXArrayBase<thrOnExitFuncReg*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+thrStartupInfo*& btkXArrayBase<thrStartupInfo*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkXArray<void*>*& btkXArrayBase<btkXArray<void*>*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkEventProcessor::Event*& btkXArrayBase<btkEventProcessor::Event*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkEvent*& btkXArrayBase<btkEvent*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkFSEntryInfo*& btkXArrayBase<btkFSEntryInfo*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkImplLogSubStream*& btkXArrayBase<btkImplLogSubStream*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkImplLogger*& btkXArrayBase<btkImplLogger*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkLogConfig*& btkXArrayBase<btkLogConfig*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkNMSRecord*& btkXArrayBase<btkNMSRecord*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkSocketStream*& btkXArrayBase<btkSocketStream*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+thrLocalObject*& btkXArrayBase<thrLocalObject*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+thrMutex*& btkXArrayBase<thrMutex*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+void*& btkXArrayBase<void*, btkXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+template<>
+btkString& btkXArrayBase<btkString, btkClassXArrayImpl, btkIterImpl>::operator[](unsigned int index) const { return data[index]; }
+
+// Types without an operator[] definition here are instantiated without it on purpose (C4661 is expected).
+#pragma warning(push)
+#pragma warning(disable : 4661)
 template class btkXArrayBase<char, btkXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<int, btkXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<char*, btkXArrayImpl, btkIterImpl>;
@@ -2224,6 +2269,7 @@ template class btkXArrayBase<ftpEntry, btkClassXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<btkString, btkClassXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<btkMOEvent*, btkXArrayImpl, btkIterImpl>;
 template class btkXArrayBase<btkNetAsyncRequest*, btkXArrayImpl, btkIterImpl>;
+#pragma warning(pop)
 
 template<class Key, class Value, class ArrayImpl, class IterImpl>
 btkPair<Key, Value>* btkMapBase<Key, Value, ArrayImpl, IterImpl>::GetDataPtr() const {
