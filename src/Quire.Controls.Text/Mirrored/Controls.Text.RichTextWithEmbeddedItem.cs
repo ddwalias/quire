@@ -593,9 +593,33 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         MessageBoxManager.ShowWarning(Application.Current.MainWindow, (TryFindResource(messageKey) as string) ?? string.Empty, WpfUtils.ApplicationFullName);
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the if (false) validation block (ldc.i4.0; brfalse.s around ValidateURL); Roslyn Release drops a constant-false branch, and no non-constant form emits the same ldc.i4.0 test")]
-    private void OpenHyperlinkUrl(global::System.Uri path) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    private void OpenHyperlinkUrl(global::System.Uri path)
+    {
+        global::System.Uri uri = ResolveUrl(path);
+        // Release IL keeps the disabled validation block behind a non-constant false test; a literal if (false) is dropped by Roslyn.
+        bool validate = false;
+        if (validate)
+        {
+            NavigateUrlErrorWarningKeys? navigateUrlErrorWarningKeys = ValidateURL(uri);
+            if (navigateUrlErrorWarningKeys.HasValue)
+            {
+                ShowWarningDialog(navigateUrlErrorWarningKeys.Value, path.ToString());
+                return;
+            }
+            if (uri.IsFile && !ShowQuestionWarningDialog(NavigateUrlErrorWarningKeys.UntrustedSource, path.ToString()))
+            {
+                return;
+            }
+        }
+        if (uri == null)
+        {
+            ShowWarningDialog(NavigateUrlErrorWarningKeys.FailedToOpenUrl);
+        }
+        else if (!UrlUtils.TryOpenUrl(uri.IsFile ? uri.LocalPath : uri.AbsoluteUri, _internetURLSchemes.Contains(uri.Scheme), assert: false))
+        {
+            ShowWarningDialog(uri.IsFile ? NavigateUrlErrorWarningKeys.FileNotExist : NavigateUrlErrorWarningKeys.FailedToOpenUrl);
+        }
+    }
 
     private static NavigateUrlErrorWarningKeys? ValidateURL(System.Uri absolutePath)
     {
@@ -2175,7 +2199,7 @@ private static void RequestNavigateHandler(object sender, System.Windows.Navigat
         return true;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps dead locals (List<string>, TextPointer, int, string, TextPointerContext) with .initlocals True in an otherwise empty body; Roslyn Release drops unused locals")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps five unused locals (List<string>, TextPointer, int, string, TextPointerContext) and maxstack 6; Roslyn Release drops unused locals. Three measured shapes: empty Conditional(DEBUG) body (maxstack 8 vs 6), body using a list (12 changed lines), empty body without the attribute (12)")]
     private void LogDocumentContents(string suffix = default) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     public IEnumerable<object> EmbeddedObjects

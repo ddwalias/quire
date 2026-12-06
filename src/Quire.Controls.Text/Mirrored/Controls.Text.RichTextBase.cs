@@ -900,7 +900,7 @@ public partial class RichTextBase
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad constructs the (int,int) tuple with newobj ValueTuple..ctor; Roslyn emits ldloca+call .ctor for the tuple local under both the tuple literal and an explicit new (two attempts)")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad builds the (int, int) tuple with newobj and stloc at #14; Roslyn Release emits ldloca and call .ctor for a tuple local. Three measured shapes: tuple literal (4 changed lines), explicit new ValueTuple (4), separate int locals (14)")]
     private void ClearFormatPropertiesInRange(global::Quire.Core.TextFormat textFormat, global::System.Windows.Documents.TextRange range) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void ClearSelectedRegionFormatProperties(TextFormat textFormat)
@@ -913,7 +913,7 @@ public partial class RichTextBase
         }
     }
 
-    protected (ScriptState, double)? CurrentInsertionScriptState { get; set; }
+    protected (ScriptState scriptState, double reviveFontSize)? CurrentInsertionScriptState { get; set; }
 
     private void HandleToggleSubscriptCommand(object sender, global::System.Windows.Input.ExecutedRoutedEventArgs e)
     {
@@ -941,8 +941,7 @@ public partial class RichTextBase
         }
     }
 
-    [global::Quire.Mirror.MirrorStub]
-    [global::Quire.Mirror.MirrorBlocked("Mathcad keeps the CurrentInsertionScriptState copy in its own local (stloc.s 4; ldloca.s 4; dup) and materializes the Item1 != scriptState test as ceq; ldc.i4.0; ceq; the Roslyn form is 8 bytes shorter in the isEmpty arm; a bool local for the test and the direct ternary both give 137 entries against 143")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad materializes the !HasValue || Item1 != scriptState test as a bool value (dup/pop, ceq/ldc.i4.0/ceq) and copies the nullable to a local; Roslyn emits brtrue and bne.un at #71. Three measured shapes: unnamed tuple property (22 changed lines), named tuple property (23), bool local for the condition (23)")]
     private void HandleToggleSubSuperScriptCommand(global::System.Func<global::Quire.Controls.Text.ScriptState, global::Quire.Controls.Text.ScriptState> computeToggleToState) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected virtual void ExecuteToggleScriptUndoCommand(DocumentTextRange toggleRange, ScriptState toggleToState)
@@ -1627,7 +1626,7 @@ public partial class RichTextBase
 
     private readonly global::System.Collections.Generic.Queue<double> _splitData = new global::System.Collections.Generic.Queue<double>(2);
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the Each lambda reads TextFormat.TextIndent with callvirt where Mathcad uses call on the non-virtual getter; three shapes measured: field ?. reads (callvirt at #15, captured isNewRun loaded in another order), local currentTextFormat2?.TextIndent (callvirt at #15), explicit null-check local with callvirt on TextDecorations (the original park); no shape gives the call")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the Each lambda reads TextFormat.TextIndent with callvirt where Mathcad uses call on the non-virtual getter; the TextDecorations reads match only with the null-conditional form. Four measured shapes: field ?. TextIndent reads (callvirt at #15, captured isNewRun loaded in another order); local currentTextFormat2?.TextIndent (callvirt at #15); explicit null-check local with callvirt on TextDecorations (the earlier park); static TextIndentOf helper (gate fails: a new member has no Mathcad counterpart, the lambda calls the helper instead of get_TextIndent, and the Activate closure shifts from b__261 to b__262)")]
     protected void UpdateCurrentRuns(global::System.Windows.Documents.TextRange range, bool isNewRun = false, bool textRemoved = false) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     protected void UpdateCurrentProofingLanguage(DocumentTextRange range)
@@ -2397,7 +2396,7 @@ public partial class RichTextBase
         return scriptState;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: the then-block of the scriptRun check is laid out 15 bytes longer in Mathcad (ble.s 33 vs Quire ble.s 18 at the first join); two honest attempts (inline and hoisted scriptRun) did not close it")]
+    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad creates the closure before the Count check, which needs scriptRun declared at method scope with no initializer, and then keeps a br.s/ldc.i4.0 pair after Enumerable.All that Roslyn Release does not emit. Three measured shapes: scriptRun in the if block (6 changed lines), method scope with = null (5), method scope uninitialized (2)")]
     private bool IsInvalidOperation(global::Quire.Controls.Core.FindReplaceQuery query, global::System.Collections.Generic.List<global::System.Windows.Documents.Run> selectionRuns) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
 
     private void ToggleRangeToState(global::System.Windows.Documents.TextPointer startPointer, int startOffset, int endOffset, global::Quire.Controls.Text.ScriptState state)
@@ -2514,8 +2513,24 @@ public partial class RichTextBase
         return baseline * fontSize;
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: Mathcad keeps the TransformToAncestor receiver on the evaluation stack across the Padding.Top and Baseline reads (no named local for obj); C# always stores the ternary in a local")]
-    public virtual double VerticalAlignmentOffset { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
+    public virtual double VerticalAlignmentOffset
+    {
+        get
+        {
+            if (!IsMeasureValid)
+            {
+                return _cachedVerticalAlignmentOffset;
+            }
+            ApplyTemplate();
+            global::System.Windows.UIElement uIElement = (global::System.Windows.UIElement)Template.FindName("PART_ContentHost", this);
+            global::System.Windows.Media.GeneralTransform obj = DebugTools.AssertNotNull(FindCommonVisualAncestor(uIElement), null).Failed ? global::System.Windows.Media.Transform.Identity : uIElement.TransformToAncestor(this);
+            double top = Padding.Top;
+            double num = Baseline + top;
+            double y = obj.Transform(new global::System.Windows.Point(0.0, num)).Y;
+            _cachedVerticalAlignmentOffset = -y;
+            return _cachedVerticalAlignmentOffset;
+        }
+    }
 
     public bool IsNotEmpty => !IsEmpty;
 
@@ -2815,8 +2830,78 @@ public partial class RichTextBase
         }
     }
 
-    [global::Quire.Mirror.MirrorStub, global::Quire.Mirror.MirrorBlocked("Release IL: structure and both ternaries match after inverting them, but the while-loop back-edge is one byte longer in Quire (br 140 vs Mathcad br 139) at the first join after the nested for; three attempts")]
-    internal static global::System.Windows.Documents.TextPointer GetTextBoundary(global::System.Windows.Documents.LogicalDirection direction, out string partialText, global::Quire.Controls.Text.TextFromRunsStops stopFlags, global::System.Windows.Documents.TextRange range) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
+    internal static global::System.Windows.Documents.TextPointer GetTextBoundary(global::System.Windows.Documents.LogicalDirection direction, out string partialText, global::Quire.Controls.Text.TextFromRunsStops stopFlags, global::System.Windows.Documents.TextRange range)
+    {
+        if (DebugTools.AssertNotNull(range, null).Failed)
+        {
+            partialText = null;
+            return null;
+        }
+        TextPointer textPointer = null;
+        bool flag = stopFlags.HasFlag(TextFromRunsStops.StopOnWhitespace);
+        bool flag2 = stopFlags.HasFlag(TextFromRunsStops.StopOnPunctuation);
+        bool flag3 = stopFlags.HasFlag(TextFromRunsStops.StopOnHyperlink);
+        TextPointer textPointer2 = direction == LogicalDirection.Forward ? range.Start : range.End;
+        TextPointer textPointer3 = direction == LogicalDirection.Forward ? range.End : range.Start;
+        TextPointer insertionPosition = textPointer2.GetInsertionPosition(LogicalDirection.Forward);
+        textPointer3 = textPointer3.GetInsertionPosition(LogicalDirection.Backward);
+        global::System.Text.StringBuilder stringBuilder = new global::System.Text.StringBuilder();
+        int num = direction == LogicalDirection.Backward ? -1 : 1;
+        int num2 = 1;
+        TextPointer textPointer4 = insertionPosition;
+        while (textPointer4 != null && textPointer3.CompareTo(textPointer4) == num && textPointer == null)
+        {
+            DependencyObject adjacentElement = textPointer4.GetAdjacentElement(direction);
+            if (stopFlags != TextFromRunsStops.None && (adjacentElement is Block || adjacentElement is LineBreak || (flag3 && adjacentElement is Hyperlink) || textPointer4.GetPointerContext(direction) == TextPointerContext.EmbeddedElement))
+            {
+                textPointer = textPointer4;
+            }
+            else if (textPointer4.GetPointerContext(direction) == TextPointerContext.Text)
+            {
+                string textInRun = textPointer4.GetTextInRun(direction);
+                int length = textInRun.Length;
+                int num3 = Math.Min(length, Math.Abs(textPointer4.GetOffsetToPosition(textPointer3)));
+                int i = 0;
+                int num4 = direction == LogicalDirection.Forward ? 0 : length - 1;
+                for (; i < num3; i++)
+                {
+                    char c = textInRun[num4 + num * i];
+                    if ((flag && char.IsWhiteSpace(c)) || (flag2 && char.IsPunctuation(c) && !c.Equals('_')))
+                    {
+                        break;
+                    }
+                }
+                if (i < num3)
+                {
+                    TextPointer positionAtOffset = textPointer4.GetPositionAtOffset(i * num);
+                    if (DebugTools.AssertNotNull(positionAtOffset, null).Passed)
+                    {
+                        textPointer = positionAtOffset;
+                    }
+                }
+                if (i == 0)
+                {
+                    DebugTools.DevAssert(textPointer != null, null);
+                }
+                else
+                {
+                    num2 = i;
+                    if (direction == LogicalDirection.Forward)
+                    {
+                        stringBuilder.Append(textInRun, 0, num2);
+                    }
+                    else
+                    {
+                        stringBuilder.AppendReverse(textInRun, length - num2, num2);
+                    }
+                }
+            }
+            textPointer4 = textPointer4.GetPositionAtOffset(num2 * num);
+            num2 = 1;
+        }
+        partialText = direction == LogicalDirection.Forward ? stringBuilder.ToString() : stringBuilder.ToStringReverse();
+        return textPointer ?? textPointer3;
+    }
 
     internal TextPointer GetTextBoundary(LogicalDirection direction, out string partialText, TextFromRunsStops stopFlags = TextFromRunsStops.FindWord)
     {
