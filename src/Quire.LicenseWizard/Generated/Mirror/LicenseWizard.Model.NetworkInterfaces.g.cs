@@ -12,31 +12,5 @@ namespace Quire.LicenseWizard.Model;
 public partial class NetworkInterfaces
 {
     [global::Quire.Mirror.MirrorStub]
-    private static global::System.Collections.Generic.List<global::System.Net.NetworkInformation.NetworkInterface> _networks;
-    [global::Quire.Mirror.MirrorStub]
-    private static readonly global::Quire.License.ILicenseProvider _licenseProvider;
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Collections.Generic.IEnumerable<global::System.Net.NetworkInformation.NetworkInterface> Interfaces { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Collections.Generic.IEnumerable<global::System.Net.NetworkInformation.NetworkInterface> EligibleInterfaces { get => throw global::Quire.Mirror.MirrorStub.NotImplemented(); }
-    [global::Quire.Mirror.MirrorStub]
-    public static global::System.Collections.Generic.IList<string> GetHostIds() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public static bool IsValidHostId(string hostId) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    internal static global::System.Collections.Generic.IList<string> GetHostIds(global::System.Collections.Generic.IEnumerable<string> macIds, string ptcHostId) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
     private static global::System.Collections.Generic.IEnumerable<string> GetMACs() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static global::System.Collections.Generic.IEnumerable<string> GetMACs2() => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool IsEthernet(global::System.Net.NetworkInformation.NetworkInterface nic) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static bool IsWireless(global::System.Net.NetworkInformation.NetworkInterface nic) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static string FormatMACAddress(global::System.Net.NetworkInformation.PhysicalAddress address) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    private static string FormatMACAddress(string address) => throw global::Quire.Mirror.MirrorStub.NotImplemented();
-    [global::Quire.Mirror.MirrorStub]
-    public NetworkInterfaces() { }
 }

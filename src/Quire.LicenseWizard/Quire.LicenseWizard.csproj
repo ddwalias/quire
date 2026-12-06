@@ -6,6 +6,11 @@
   <ItemGroup>
     <PackageReference Include="System.ServiceModel.Http" Version="10.0.652802" />
     <PackageReference Include="System.ServiceModel.Primitives" Version="10.0.652802" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
+  </ItemGroup>
+  <!-- NetworkInterfaces creates Quire.PtcLicensePlpf.LicenseImpl (the host-id provider) from Quire.License.Plpf. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Quire.License.Plpf\Quire.License.Plpf.csproj" />
   </ItemGroup>
   <Import Project="Generated\Mirror.props" />
 </Project>
